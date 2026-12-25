@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>布林带波动率挤压策略 | Module 04: Price Action &amp; Quantitative Technicals | InvestLearning</title>
+  <meta name="description" content="布林带波动率挤压策略 (Price Action &amp; Quantitative Technicals): 前三课聚焦裸 K 结构，本课引入经过数学严谨清洗的辅助滤波器——如何利用布林带带宽极端挤压（Squeeze）捕捉盘整后的暴利单边主升浪，并在信号中彻底消除前视偏差；最后，下一课（L05）将成交量与价格结合，完成量价时空闭环。">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m04_l04.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="布林带波动率挤压策略 | InvestLearning">
+  <meta property="og:description" content="布林带波动率挤压策略 (Price Action &amp; Quantitative Technicals): 前三课聚焦裸 K 结构，本课引入经过数学严谨清洗的辅助滤波器——如何利用布林带带宽极端挤压（Squeeze）捕捉盘整后的暴利单边主升浪，并在信号中彻底消除前视偏差；最后，下一课（L05）将成交量与价格结合，完成量价时空闭环。">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m04_l04.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "布林带波动率挤压策略 — Module 04 Lesson 04", "description": "布林带波动率挤压策略 (Price Action & Quantitative Technicals): 前三课聚焦裸 K 结构，本课引入经过数学严谨清洗的辅助滤波器——如何利用布林带带宽极端挤压（Squeeze）捕捉盘整后的暴利单边主升浪，并在信号中彻底消除前视偏差；最后，下一课（L05）将成交量与价格结合，完成量价时空闭环。", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l04.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "深入解构 价格行为学与技术分析 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。", "掌握标准：彻底改掉在强趋势中单纯依据“RSI > 70 超买”就盲目做空的错误认知"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m04_l04">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · Lesson 04</div>
+      <h1>布林带波动率挤压策略</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m04_l04</span>
+        <span class="pill">Module: 价格行为学与技术分析</span>
+        <span class="pill">Est. Study Time: 50 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 前三课聚焦裸 K 结构，本课引入经过数学严谨清洗的辅助滤波器——如何利用布林带带宽极端挤压（Squeeze）捕捉盘整后的暴利单边主升浪，并在信号中彻底消除前视偏差；最后，下一课（L05）将成交量与价格结合，完成量价时空闭环。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m04_l04">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。</li><li>掌握标准：彻底改掉在强趋势中单纯依据“RSI &gt; 70 超买”就盲目做空的错误认知</li></ul>
+      <h2>First-Principles Intuition</h2><p>布林带（Bollinger Bands）就像给价格套上了一根橡皮筋通道：上下轨代表价格正常波动的边界。当市场横盘震荡好几个月、成交极度低迷时，布林带的上轨和下轨会收得像针眼一样细（波动率挤压 Squeeze）——这就像把一根弹簧死死压扁到极限！弹簧压得越扁、时间越久，一旦某天突然放量大阳线撑破上轨，弹射出去的单边主升浪就越猛烈！</p>
+      <h2>Core Review Questions</h2><ul><li>RSI 指标的“钝化伪失效”与“极值背离”：在单边大牛市或流动性极度宽松环境中，RSI 持续高于 70（理论超买）往往长达数周；为什么盲目做空会导致惨重亏损？如何通过“价格创新高而动量无法创新高”的顶背离提高均值回归胜率？</li><li>波动率挤压（Volatility Squeeze）与波动率聚集（Volatility Clustering）：曼德博（Mandelbrot）指出金融时间序列具有强烈的波动率聚集特征。布林带的带宽（BandWidth = (Upper - Lower)/Middle）压缩至历史极值低分位数（如 5% 分位）时，为何往往预示着爆发性的单边大趋势即将来临？交易员应如何避免在挤压区内被假突破洗出？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m04_l03.html">← Previous: 底部反转形态量化识别</a><a class="btn" href="m04_l05.html">Next: 筹码分布与成交量加权均价 (VWAP) →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全天候资产配置策略 | Module 01: Macroeconomics &amp; Liquidity Cycles | InvestLearning</title>
+  <meta name="description" content="全天候资产配置策略 (Macroeconomics &amp; Liquidity Cycles): 本课将前四课（L01-L04）的净流动性脉冲与市场恐慌指数（VIX）融合为马尔可夫宏观状态机与个人极简全天候 ETF 组合。明确了顶层仓位配比后，下一模块（模块02）将深入交易所内部，探究资金在盘口是如何一笔笔撮合成交的。">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m01_l05.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="全天候资产配置策略 | InvestLearning">
+  <meta property="og:description" content="全天候资产配置策略 (Macroeconomics &amp; Liquidity Cycles): 本课将前四课（L01-L04）的净流动性脉冲与市场恐慌指数（VIX）融合为马尔可夫宏观状态机与个人极简全天候 ETF 组合。明确了顶层仓位配比后，下一模块（模块02）将深入交易所内部，探究资金在盘口是如何一笔笔撮合成交的。">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m01_l05.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "全天候资产配置策略 — Module 01 Lesson 05", "description": "全天候资产配置策略 (Macroeconomics & Liquidity Cycles): 本课将前四课（L01-L04）的净流动性脉冲与市场恐慌指数（VIX）融合为马尔可夫宏观状态机与个人极简全天候 ETF 组合。明确了顶层仓位配比后，下一模块（模块02）将深入交易所内部，探究资金在盘口是如何一笔笔撮合成交的。", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l05.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "深入解构 宏观经济与流动性传导 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握马尔可夫宏观体制切换（Regime Switching）状态机原理。", "掌握标准：能够独立搭建面向个人投资者的场内极简全天候 ETF 资产配置组合（股、债、金、商），掌握年度机械再平衡纪律，实现穿越牛熊的低回撤稳定复利。"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m01_l05">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 01 · Macroeconomics &amp; Liquidity Cycles · Lesson 05</div>
+      <h1>全天候资产配置策略</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m01_l05</span>
+        <span class="pill">Module: 宏观经济与流动性传导</span>
+        <span class="pill">Est. Study Time: 55 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 本课将前四课（L01-L04）的净流动性脉冲与市场恐慌指数（VIX）融合为马尔可夫宏观状态机与个人极简全天候 ETF 组合。明确了顶层仓位配比后，下一模块（模块02）将深入交易所内部，探究资金在盘口是如何一笔笔撮合成交的。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m01_l05">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：掌握马尔可夫宏观体制切换（Regime Switching）状态机原理。</li><li>掌握标准：能够独立搭建面向个人投资者的场内极简全天候 ETF 资产配置组合（股、债、金、商），掌握年度机械再平衡纪律，实现穿越牛熊的低回撤稳定复利。</li></ul>
+      <h2>First-Principles Intuition</h2><p>单押股票就像只带短袖去环游世界——遇到夏天很爽，遇到寒冬就会冻死。达利欧“全天候配置”的秘密是：把你的钱分成四份，分别雇佣四个在不同天气下表现最好的保镖（股票管经济增长、长债管经济衰退、黄金商品管恶性通胀、现金管流动性危机）。不管明年是通胀还是衰退，总有一个保镖大赚替你兜底，让你的总资产像坐动车一样平稳向上。</p>
+      <h2>Core Review Questions</h2><ul><li>为什么基于宏观指标的择时与体制切换策略在超高频（如日度、分钟级）往往胜率较低甚至充斥伪信号，而在中长周期（季度至年度、6~18个月）却具有极高的稳健性与穿透力？请从宏观经济变量的发布滞后性、信号噪声比（SNR）与信贷周期传导惯性推导。</li><li>经典风险平价（Risk Parity）全天候模型在面临 2022 年“高通胀 + 美联储暴力加息”引发的股债双杀时，为什么遭遇了重大净值回撤？怎样通过引入“宏观通胀/流动性体制先验过滤器”来修补这一缺陷？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m01_l04.html">← Previous: 汇率机制与跨境资本流动</a><a class="btn" href="m02_l01.html">Next: 限价订单簿与微观撮合机制 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

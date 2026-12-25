@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>机器学习因子合成与防过拟合 | Module 05: Quantitative Multi-Factor &amp; StatArb | InvestLearning</title>
+  <meta name="description" content="机器学习因子合成与防过拟合 (Quantitative Multi-Factor &amp; StatArb): 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成…">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m05_l04.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="机器学习因子合成与防过拟合 | InvestLearning">
+  <meta property="og:description" content="机器学习因子合成与防过拟合 (Quantitative Multi-Factor &amp; StatArb): 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成…">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m05_l04.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "机器学习因子合成与防过拟合 — Module 05 Lesson 04", "description": "机器学习因子合成与防过拟合 (Quantitative Multi-Factor & StatArb): 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l04.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "深入解构 量化多因子与统计套利 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。", "掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m05_l04">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 04</div>
+      <h1>机器学习因子合成与防过拟合</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m05_l04</span>
+        <span class="pill">Module: 量化多因子与统计套利</span>
+        <span class="pill">Est. Study Time: 50 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成 Alpha；最后，下一课（L05）将落地全球最赚钱的经典量化策略之一——动量复合轮动。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m05_l04">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。</li><li>掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。</li></ul>
+      <h2>First-Principles Intuition</h2><p>传统线性选股就像死板的相亲条件：“身高加分 + 存款加分”。但如果遇到一个“市盈率很低（看似便宜），但同时负债率极高（快破产了）”的股票，线性加法还是会给它打高分！机器学习决策树（GBDT）则像聪明的老媒人，懂条件转折：“如果负债率低，那么市盈率越低越好；但如果负债率极高，市盈率再低也是价值陷阱，直接负分！”不过，训练机器学习最怕“偷看考卷答案（时序数据泄露）”，必须在训练和测试之间留出严格的隔离带（Purge &amp; Embargo）。</p>
+      <h2>Core Review Questions</h2><ul><li>金融时序中的样本重叠与 Purging / Embargo 机制：传统机器学习的 K-Fold 随机交叉验证为什么在金融资产回报率预测中是完全失效的？请从前向持有期重叠（Overlapping Labels）导致的严重信息泄露（Information Leakage）推导 López de Prado 的 Purged K-Fold 算法设计原理。</li><li>线性多因子加权 vs 树模型集成（GBDT/LightGBM）：在挖掘 Alpha 时，树模型相比传统线性 IC 加权的核心优势是什么？树模型如何天然捕获多因子之间的“非线性条件交互”（例如：只有在低估值且高研发支出时，动量因子才显著有效）？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m05_l03.html">← Previous: 协整检验与统计套利配对</a><a class="btn" href="m05_l05.html">Next: 截面动量与时序趋势双动量策略 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

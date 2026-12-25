@@ -72,8 +72,8 @@ description: End-to-end engineering skill for building, optimizing, and deployin
      - 任何外部工具/生产力推荐（如海外 AI 充值推荐）严格隔离在总览页展示 **1 次**，确保所有课程内页 100% 纯净无推广干扰。
   2. **单课顶部「本课脉络与章节路径」（`#lessonSystemContextBox`）**：
      - 展示 1 句话的 **本课承上启下脉络**（回答“上一课解决了什么 $\to$ 为什么引出本课 $\to$ 如何通向下一课”）+ 单行水平滚动的 **`L01 ➔ L02 ➔ L03...` 章节胶囊导航条**（当前课陶土红高亮，点击任意胶囊秒级跳转）。
-  3. **经典文献文库双通道审核（`#librarySection`）**：
-     - 彻底杜绝 `/search?q=` 搜索中转链接与 404 错误页！有公开合法源的提供 `📖 官方开放阅读直达`，受商业版权保护的明确标明 `🔒 仅限下载借阅` 并提供基于真实 MD5 的 `📥 Anna's Archive 极速下载直达`（`https://annas-archive.org/md5/{md5}`）。
+  3. **经典文献文库合规检索通道（`#librarySection`）**：
+     - 严禁包含任何盗版/影子图书馆链接或伪造 MD5 哈希！有公开合法源的提供 `📖 官方开放阅读直达`，受商业版权保护的提供正版与公共图书馆检索通道（Open Library、Amazon、Google Scholar）。
 
 ### 铁律十：防御性前端工程——本地常驻 KaTeX、纯 HTML 输出防重影、自愈渲染与防缓存版本戳
 - **强制标准**：

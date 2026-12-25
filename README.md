@@ -64,9 +64,9 @@
 4. **第四阶段（高维武器与绝对收益）**：`08_derivatives_hedge`（期权对冲） → `09_special_situations`（转债与事件套利）
 5. **第五阶段（操盘心性与实盘系统落地）**：`07_psychology_execution`（克服人性偏差） → `10_system_infra`（搭建实盘风控系统）
 
-## 📚 开源经典资料库与 Anna's Archive 专栏
+## 📚 开源经典资料库与正版文献索引
 
-课程配套的权威参考书单详见 [`resources/books_curated.md`](./resources/books_curated.md)，包含全球 50+ 本投资经典的详细导读与 Anna's Archive 官方免费检索直达链接：
+课程配套的权威参考书单详见 [`resources/books_curated.md`](./resources/books_curated.md)，包含全球 50+ 本投资经典的详细导读，以及 Open Library、Amazon、Google Scholar 与官方开放获取链接：
 - **宏观与流动性**：曼昆《宏观经济学》、盛松成《中央银行与货币供给》、达利欧《债务危机》
 - **微观结构**：Larry Harris《Trading and Exchanges》、Maureen O'Hara《Market Microstructure Theory》
 - **基本面估值**：格雷厄姆《证券分析》、达摩达兰《Damodaran on Valuation》、薛云奎《怎样阅读财务报表》

@@ -1,0 +1,106 @@
+{
+  "name": "InvestLearning Quant Finance Agent",
+  "description": "Deterministic quantitative finance calculation tools (macro liquidity, Kelly sizing, portfolio risk/VaR/CVaR, Black-Scholes Greeks/IV, anti-lookahead backtest audit) and 46-lesson open-source curriculum index. Educational and research purpose only; not investment advice.",
+  "url": "https://hsthanb4.github.io/investlearning/en/",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "InvestLearning Open-Source Project",
+    "url": "https://github.com/hsthanb4/investlearning"
+  },
+  "documentationUrl": "https://hsthanb4.github.io/investlearning/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "mcp": {
+      "protocolVersion": "2025-03-26",
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "localCommand": "node mcp-server/src/server.mjs",
+      "httpEndpointPath": "/mcp",
+      "openapiSpec": "https://github.com/hsthanb4/investlearning/blob/main/mcp-server/openapi.json"
+    }
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "authentication": {
+    "schemes": [
+      "none",
+      "apiKey"
+    ],
+    "apiKeyHeader": "X-API-Key",
+    "notes": "Free and unauthenticated by default for local stdio/dev; hosted HTTP deployments may enable REQUIRE_API_KEY=true returning HTTP 402 Payment Required when missing/exhausted."
+  },
+  "skills": [
+    {
+      "id": "get_macro_liquidity",
+      "name": "Federal Reserve Net Liquidity & Macro Snapshot",
+      "description": "Returns structured WALCL, TGA, ON RRP, Net Liquidity, 10Y-2Y yield curve, VIX, and DXY with dates and source.",
+      "tags": [
+        "macro",
+        "liquidity",
+        "fred",
+        "yield-curve",
+        "vix"
+      ]
+    },
+    {
+      "id": "calc_kelly_position",
+      "name": "Kelly Position Sizing & Geometric Growth Drag",
+      "description": "Computes exact full/half Kelly fraction, geometric growth drag g = mu - 0.5*sigma^2, and drawdown-constrained sizing.",
+      "tags": [
+        "kelly",
+        "position-sizing",
+        "risk"
+      ]
+    },
+    {
+      "id": "calc_portfolio_risk",
+      "name": "Portfolio Risk, Sharpe/Sortino & VaR/CVaR",
+      "description": "Computes annualized return, volatility, Sharpe, Sortino, Max Drawdown, and historical VaR/CVaR (95%/99%).",
+      "tags": [
+        "portfolio",
+        "sharpe",
+        "sortino",
+        "var",
+        "cvar"
+      ]
+    },
+    {
+      "id": "calc_option_greeks",
+      "name": "Black-Scholes-Merton Greeks & Implied Volatility",
+      "description": "Exact BSM European option price, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility solver.",
+      "tags": [
+        "options",
+        "black-scholes",
+        "greeks",
+        "implied-volatility"
+      ]
+    },
+    {
+      "id": "run_backtest_audit",
+      "name": "Anti-Lookahead Backtest & Cost Audit",
+      "description": "Enforces signal[t-1] * return[t] execution with commission/slippage bps and reports lookahead bias flags.",
+      "tags": [
+        "backtest",
+        "lookahead-bias",
+        "slippage",
+        "audit"
+      ]
+    }
+  ],
+  "legal": {
+    "disclaimer": "https://hsthanb4.github.io/investlearning/legal/disclaimer.html",
+    "terms": "https://hsthanb4.github.io/investlearning/legal/terms.html",
+    "privacy": "https://hsthanb4.github.io/investlearning/legal/privacy.html",
+    "license": "MIT"
+  }
+}
