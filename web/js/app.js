@@ -33,6 +33,11 @@ class InvestLearningApp {
     this.theme = localStorage.getItem("investlearning_theme") || "light";
     this.locale = this.detectInitialLocale();
     this.completedLessons = this.loadCompletedLessons();
+    this.curriculumIndex = [];
+    this._moduleCache = new Map();
+    this._modulePromises = new Map();
+    this._legacyScriptPromise = null;
+    this._lessonRenderSeq = 0;
     this._pyodide = null;
     this._pyodidePromise = null;
     this._pyodideRunning = false;
@@ -103,10 +108,90 @@ class InvestLearningApp {
     this.applyLocale(this.locale === "en" ? "zh" : "en");
   }
 
+  loadLegacyCurriculumFallback() {
+    if (typeof CURRICULUM_DATA !== "undefined" && Array.isArray(CURRICULUM_DATA)) {
+      this._hydrateFromLegacyGlobal(CURRICULUM_DATA);
+      return Promise.resolve(this.curriculumIndex);
+    }
+    if (this._legacyScriptPromise) return this._legacyScriptPromise;
+    this._legacyScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "js/data-curriculum.js?v=20261225_v42";
+      s.onload = () => {
+        if (typeof CURRICULUM_DATA !== "undefined" && Array.isArray(CURRICULUM_DATA)) {
+          this._hydrateFromLegacyGlobal(CURRICULUM_DATA);
+          resolve(this.curriculumIndex);
+        } else {
+          reject(new Error("CURRICULUM_DATA missing after fallback script load."));
+        }
+      };
+      s.onerror = () => reject(new Error("Failed to load fallback js/data-curriculum.js."));
+      document.head.appendChild(s);
+    });
+    return this._legacyScriptPromise;
+  }
+
+  _hydrateFromLegacyGlobal(modules) {
+    this.curriculumIndex = modules;
+    modules.forEach((mod, idx) => this._moduleCache.set(idx, mod));
+  }
+
+  async loadCurriculumIndex() {
+    if (this.curriculumIndex.length > 0) return this.curriculumIndex;
+    if (typeof CURRICULUM_DATA !== "undefined" && Array.isArray(CURRICULUM_DATA)) {
+      this._hydrateFromLegacyGlobal(CURRICULUM_DATA);
+      return this.curriculumIndex;
+    }
+    try {
+      const res = await fetch("data/curriculum-index.json");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      this.curriculumIndex = await res.json();
+      return this.curriculumIndex;
+    } catch (err) {
+      if (window.location.protocol === "file:") {
+        return this.loadLegacyCurriculumFallback();
+      }
+      throw err;
+    }
+  }
+
+  async loadModuleChunk(modIdx) {
+    if (this._moduleCache.has(modIdx)) return this._moduleCache.get(modIdx);
+    if (this._modulePromises.has(modIdx)) return this._modulePromises.get(modIdx);
+    const meta = this.curriculumIndex[modIdx];
+    if (!meta) return null;
+
+    const p = (async () => {
+      try {
+        const res = await fetch(meta.chunk || `data/${meta.id}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const fullMod = await res.json();
+        this._moduleCache.set(modIdx, fullMod);
+        return fullMod;
+      } catch (err) {
+        if (window.location.protocol === "file:") {
+          await this.loadLegacyCurriculumFallback();
+          return this._moduleCache.get(modIdx) || null;
+        }
+        throw err;
+      } finally {
+        this._modulePromises.delete(modIdx);
+      }
+    })();
+
+    this._modulePromises.set(modIdx, p);
+    return p;
+  }
+
+  getLoadedLesson(modIdx = this.currentModuleIndex, lIdx = this.currentLessonIndex) {
+    const mod = this._moduleCache.get(modIdx);
+    return mod?.lessons?.[lIdx] || null;
+  }
+
   findLessonById(lessonId) {
-    if (!lessonId || typeof CURRICULUM_DATA === "undefined") return null;
-    for (let m = 0; m < CURRICULUM_DATA.length; m++) {
-      const lessons = CURRICULUM_DATA[m].lessons || [];
+    if (!lessonId || !this.curriculumIndex.length) return null;
+    for (let m = 0; m < this.curriculumIndex.length; m++) {
+      const lessons = this.curriculumIndex[m].lessons || [];
       for (let l = 0; l < lessons.length; l++) {
         if (lessons[l].id === lessonId) return { modIdx: m, lIdx: l };
       }
@@ -114,7 +199,7 @@ class InvestLearningApp {
     return null;
   }
 
-  handleHashRoute() {
+  async handleHashRoute() {
     const raw = (window.location.hash || "").replace(/^#/, "").trim();
     if (!raw) return false;
     if (raw === "library" || raw === "librarySection") {
@@ -127,23 +212,33 @@ class InvestLearningApp {
     }
     const found = this.findLessonById(raw);
     if (found) {
-      this.selectLesson(found.modIdx, found.lIdx, false);
+      await this.selectLesson(found.modIdx, found.lIdx, false);
       return true;
     }
     return false;
   }
 
-  init() {
+  async init() {
     this.applyTheme(this.theme);
     this.applyLocale(this.locale);
+    try {
+      await this.loadCurriculumIndex();
+    } catch (err) {
+      console.error("Failed to load curriculum index:", err);
+    }
     this.renderSidebar();
-    this.renderCurrentLesson();
     this.initVisualizers();
     this.renderBooks();
     this.bindEvents();
     this._initialized = true;
-    if (!this.handleHashRoute()) {
+    const routed = await this.handleHashRoute();
+    if (!routed) {
       this.switchMainView("overview");
+      this.loadModuleChunk(0)
+        .then(() => {
+          if (this.currentModuleIndex === 0) this.renderCurrentLesson();
+        })
+        .catch(() => {});
     }
     this.syncLiveMarketData(false);
   }
@@ -297,6 +392,14 @@ class InvestLearningApp {
         sidebar.classList.remove('collapsed');
       }
       this.switchTab(this.currentTab || 'theory');
+      if (!this._moduleCache.has(this.currentModuleIndex)) {
+        this.loadModuleChunk(this.currentModuleIndex)
+          .then(() => {
+            this.renderCurrentLesson();
+            this.applyLiveDataToCurrentDashboard();
+          })
+          .catch(() => {});
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (viewName === 'library') {
       if (overviewSec) overviewSec.style.display = 'none';
@@ -663,8 +766,7 @@ class InvestLearningApp {
       tsEl.textContent = `实时同步: ${this.liveMarketData.updated_at}`;
     }
 
-    const mod = CURRICULUM_DATA[this.currentModuleIndex];
-    const lesson = mod?.lessons[this.currentLessonIndex];
+    const lesson = this.getLoadedLesson();
     if (!lesson) return;
 
     const m = this.liveMarketData.metrics || {};
@@ -847,7 +949,7 @@ class InvestLearningApp {
     // Re-render Mermaid diagrams in the new theme
     const theoryBody = document.getElementById("lessonTheoryBody");
     if (theoryBody && this.currentView === 'curriculum') {
-      const currentLesson = CURRICULUM_DATA[this.currentModuleIndex]?.lessons[this.currentLessonIndex];
+      const currentLesson = this.getLoadedLesson();
       if (currentLesson) {
         theoryBody.innerHTML = this.sanitizeSvgHtml(currentLesson.theory);
         this.renderMath(theoryBody);
@@ -865,7 +967,7 @@ class InvestLearningApp {
     if (!container) return;
 
     let html = "";
-    CURRICULUM_DATA.forEach((mod, modIdx) => {
+    this.curriculumIndex.forEach((mod, modIdx) => {
       const modTitle = this.locale === "en" ? (mod.title_en || mod.title) : mod.title;
       const q = filterQuery.toLowerCase();
       let filteredLessons = mod.lessons.filter(l => {
@@ -939,20 +1041,38 @@ class InvestLearningApp {
     }
   }
 
-  selectLesson(modIdx, lIdx, updateHash = true) {
+  async selectLesson(modIdx, lIdx, updateHash = true) {
     this.currentModuleIndex = modIdx;
     this.currentLessonIndex = lIdx;
     if (!this.expandedModules) this.expandedModules = new Set([0]);
     this.expandedModules.add(modIdx);
-    const lesson = CURRICULUM_DATA[modIdx]?.lessons?.[lIdx];
-    if (updateHash && lesson?.id && window.location.hash !== `#${lesson.id}`) {
-      history.replaceState(null, "", `#${lesson.id}`);
+    const lessonMeta = this.curriculumIndex[modIdx]?.lessons?.[lIdx];
+    if (updateHash && lessonMeta?.id && window.location.hash !== `#${lessonMeta.id}`) {
+      history.replaceState(null, "", `#${lessonMeta.id}`);
     }
     this.switchMainView('curriculum');
     this.renderSidebar();
-    this.renderCurrentLesson();
     this.closeMobileSidebar();
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const seq = ++this._lessonRenderSeq;
+    if (!this._moduleCache.has(modIdx)) {
+      const theoryBody = document.getElementById("lessonTheoryBody");
+      if (theoryBody) {
+        theoryBody.innerHTML = `<p style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.85rem;">${this.t("正在按需加载模块讲义...", "Loading module chunk...")}</p>`;
+      }
+      try {
+        await this.loadModuleChunk(modIdx);
+      } catch (err) {
+        if (theoryBody) {
+          theoryBody.innerHTML = `<p style="color:var(--status-crimson);">Failed to load module chunk: ${err?.message || err}</p>`;
+        }
+        return;
+      }
+    }
+    if (seq !== this._lessonRenderSeq) return;
+    this.renderCurrentLesson();
+    this.applyLiveDataToCurrentDashboard();
   }
 
   closeMobileSidebar() {
@@ -966,7 +1086,7 @@ class InvestLearningApp {
   // Lesson Content View Rendering
   // ==========================================
   renderCurrentLesson() {
-    const mod = CURRICULUM_DATA[this.currentModuleIndex];
+    const mod = this._moduleCache.get(this.currentModuleIndex);
     if (!mod) return;
     const lesson = mod.lessons[this.currentLessonIndex] || mod.lessons[0];
     if (!lesson) return;
@@ -1162,7 +1282,7 @@ class InvestLearningApp {
     this.initLessonSimulator();
 
     // Unified Single-Page Display: Theory + (Guide for Non-Quant OR Code for Quant) + Q&A all expanded together!
-    const currentMod = CURRICULUM_DATA[this.currentModuleIndex];
+    const currentMod = mod;
     const isQuant = ['m05', 'm06', 'm10'].includes(currentMod?.id);
 
     const btnGuide = document.getElementById("tabBtn_guide");
@@ -1209,8 +1329,8 @@ class InvestLearningApp {
       let prevLesIdx = this.currentLessonIndex - 1;
       if (prevLesIdx < 0) {
         prevModIdx = this.currentModuleIndex - 1;
-        if (prevModIdx >= 0) {
-          prevLesIdx = CURRICULUM_DATA[prevModIdx].lessons.length - 1;
+        if (prevModIdx >= 0 && this.curriculumIndex[prevModIdx]) {
+          prevLesIdx = this.curriculumIndex[prevModIdx].lessons.length - 1;
         }
       }
 
@@ -1221,11 +1341,11 @@ class InvestLearningApp {
         nextLesIdx = 0;
       }
 
-      const hasPrev = prevModIdx >= 0 && prevLesIdx >= 0;
-      const hasNext = nextModIdx < CURRICULUM_DATA.length;
+      const hasPrev = prevModIdx >= 0 && prevLesIdx >= 0 && Boolean(this.curriculumIndex[prevModIdx]);
+      const hasNext = nextModIdx < this.curriculumIndex.length;
 
-      const prevLessonObj = hasPrev ? CURRICULUM_DATA[prevModIdx].lessons[prevLesIdx] : null;
-      const nextLessonObj = hasNext ? CURRICULUM_DATA[nextModIdx].lessons[nextLesIdx] : null;
+      const prevLessonObj = hasPrev ? this.curriculumIndex[prevModIdx].lessons[prevLesIdx] : null;
+      const nextLessonObj = hasNext ? this.curriculumIndex[nextModIdx].lessons[nextLesIdx] : null;
       const prevTitle = prevLessonObj ? (this.locale === "en" ? (prevLessonObj.title_en || prevLessonObj.title) : prevLessonObj.title) : "";
       const nextTitle = nextLessonObj ? (this.locale === "en" ? (nextLessonObj.title_en || nextLessonObj.title) : nextLessonObj.title) : "";
 
@@ -1617,7 +1737,7 @@ class InvestLearningApp {
   // Real Browser Python Execution via Lazy-Loaded Pyodide (WASM)
   // ==========================================
   resetLessonCode() {
-    const lesson = CURRICULUM_DATA[this.currentModuleIndex]?.lessons?.[this.currentLessonIndex];
+    const lesson = this.getLoadedLesson();
     const editor = document.getElementById("workbenchEditor");
     if (editor && lesson) {
       editor.value = lesson.code || "";
@@ -1774,12 +1894,13 @@ with redirect_stdout(_out), redirect_stderr(_err):
           scoreBadge.textContent = this.t("PASS (真实运行通过)", "PASS (Verified)");
           scoreBadge.className = "lesson-badge badge-easy";
         }
-        const lesson = CURRICULUM_DATA[this.currentModuleIndex]?.lessons?.[this.currentLessonIndex];
+        const lesson = this.getLoadedLesson();
         if (lesson) {
           this.completedLessons.add(lesson.id);
           localStorage.setItem("investlearning_completed", JSON.stringify([...this.completedLessons]));
           this.renderSidebar();
         }
+        window.investTrack?.("pyodide_run", { lesson_id: lesson?.id || "", ok: true, elapsed_ms: Number(elapsedMs) });
       } else {
         output += `\n✖ FAIL — Python raised an exception:\n${res.traceback}`;
         setStatus(this.t(`执行失败 (${elapsedMs}ms)`, `Failed (${elapsedMs}ms)`));
@@ -1787,6 +1908,8 @@ with redirect_stdout(_out), redirect_stderr(_err):
           scoreBadge.textContent = this.t("FAIL (运行报错)", "FAIL (Exception)");
           scoreBadge.className = "lesson-badge badge-hard";
         }
+        const lesson = this.getLoadedLesson();
+        window.investTrack?.("pyodide_run", { lesson_id: lesson?.id || "", ok: false, elapsed_ms: Number(elapsedMs) });
       }
       consoleEl.textContent = output;
     } catch (err) {

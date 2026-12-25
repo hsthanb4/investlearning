@@ -1,18 +1,40 @@
 {
-  "name": "investlearning-quant-mcp",
+  "name": "investlearning-mcp",
   "version": "1.0.0",
   "description": "Deterministic Quantitative Finance MCP Server (stdio & Streamable HTTP JSON-RPC 2.0) for InvestLearning",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hsthanb4/investlearning.git",
+    "directory": "mcp-server"
+  },
+  "homepage": "https://hsthanb4.github.io/investlearning/en/#mcp",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "quantitative-finance",
+    "backtest",
+    "kelly-criterion",
+    "black-scholes",
+    "macro-liquidity"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
   "bin": {
-    "investlearning-mcp": "./src/server.mjs"
+    "investlearning-mcp": "./src/cli.mjs"
   },
+  "files": [
+    "src/",
+    "vendor/",
+    "openapi.json",
+    "README.md"
+  ],
   "scripts": {
-    "start": "node src/server.mjs",
-    "start:http": "MCP_TRANSPORT=http node src/server.mjs",
-    "test": "node --test test/server.test.mjs"
+    "start": "node src/cli.mjs",
+    "start:http": "MCP_TRANSPORT=http node src/cli.mjs",
+    "test": "node --test test/server.test.mjs",
+    "pack:verify": "node scripts/build-standalone-pkg.mjs"
   }
 }

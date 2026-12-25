@@ -19,13 +19,14 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from en_lessons_data import EN_FLAGSHIP_BY_ID, EN_FLAGSHIP_LESSONS
 from render_en_deepdive import build_english_deep_dive_pages
+from render_en_pricing import build_english_pricing_page
 
 WEB_DIR = REPO_ROOT / "web"
 CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://hsthanb4.github.io/investlearning"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261225_v41"
+CSS_VERSION = "20261225_v42"
 
 FONTS_HEAD = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -186,6 +187,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         summary_en_html = f"<p><strong>English Overview:</strong> {esc(summary_en)}</p>" if summary_en else ""
         bridge_html = f"<p><strong>Curriculum Context (中文脉络):</strong> {esc(bridge)}</p>" if bridge else ""
 
+        og_img = f"{BASE_URL}/assets/og/{lid}.png" if has_en_deepdive else f"{BASE_URL}/assets/og/home-en.png"
         page_html = f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -199,7 +201,11 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <meta property="og:title" content="{esc(title_en)} | {esc(title)} | InvestLearning">
   <meta property="og:description" content="{esc(meta_desc)}">
   <meta property="og:url" content="{canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{og_img}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{og_img}">
   {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
   <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">
@@ -378,12 +384,19 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <link rel="alternate" hreflang="en" href="{BASE_URL}/en/">
   <link rel="alternate" hreflang="zh-CN" href="{BASE_URL}/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
   <meta property="og:description" content="10 modules, {total_lessons} lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 5 deterministic Quant MCP tools.">
   <meta property="og:url" content="{BASE_URL}/en/">
+  <meta property="og:image" content="{BASE_URL}/assets/og/home-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{BASE_URL}/assets/og/home-en.png">
   {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
   <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">
+  <script defer src="../js/funnel-telemetry.js?v={CSS_VERSION}"></script>
   <script type="application/ld+json">{json.dumps(course_ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -395,9 +408,10 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="#macro">Live Macro</a>
-        <a href="#deepdives">English Deep Dives</a>
+        <a href="#deepdives">Deep Dives</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#mcp">Quant MCP</a>
+        <a href="pricing.html">Pricing</a>
       </nav>
       <div class="ed-header-actions">
         <a href="../index.html?lang=zh" class="ed-pill-link">中文主站</a>
@@ -486,7 +500,13 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       </div>
       <div class="macro-feed-foot">
         <span>Updated: <span class="tabular" id="enUpdatedAt">{esc(updated_at)}</span> · Source: <span id="enSource">{esc(source)}</span></span>
-        <span>JSON Feed: <a href="../js/live-market-data.json">live-market-data.json</a> · Agent Discovery: <a href="../.well-known/agent-card.json">agent-card.json</a> · <a href="../llms.txt">llms.txt</a></span>
+        <div class="ed-cta-row">
+          <button class="ed-btn ed-btn-sm" id="openEmbedModalBtn" type="button">Embed Live Widget</button>
+          <a class="ed-btn ed-btn-sm" href="../widget/macro-liquidity.html" target="_blank" rel="noopener">Open Standalone Widget</a>
+          <a href="../js/live-market-data.json">JSON Feed</a>
+          <a href="../.well-known/agent-card.json">Agent Card</a>
+          <a href="../llms.txt">llms.txt</a>
+        </div>
       </div>
     </section>
 
@@ -558,14 +578,15 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
           <pre class="terminal-body"><code id="mcpSnippetCode">{{
   "mcpServers": {{
     "investlearning-quant": {{
-      "command": "node",
-      "args": ["mcp-server/src/server.mjs"]
+      "command": "npx",
+      "args": ["-y", "investlearning-mcp"]
     }}
   }}
 }}</code></pre>
           <div class="terminal-meta">
             <span>Node &gt;= 18 · Zero external dependencies</span>
             <a href="{REPO_URL}/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+            <a href="{REPO_URL}/tree/main/skills/quant-risk-auditor" target="_blank" rel="noopener">Quant Risk Auditor Skill</a>
             <a href="../.well-known/agent-card.json">A2A Agent Card</a>
           </div>
         </div>
@@ -580,22 +601,22 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       </div>
       <div class="roadmap-columns">
         <div class="roadmap-col featured">
-          <div class="roadmap-kicker">OPEN CURRICULUM &amp; LOCAL MCP</div>
-          <div class="roadmap-price">$0 · MIT</div>
-          <h3>Full Platform &amp; Local Server</h3>
-          <p>All {total_lessons} lessons, Jupyter notebooks, browser Pyodide sandbox, and local stdio/HTTP Quant MCP server remain free and open-source.</p>
+          <div class="roadmap-kicker">OPEN CORE · MIT LICENSE</div>
+          <div class="roadmap-price">$0 · Forever</div>
+          <h3>Full Curriculum &amp; Local MCP</h3>
+          <p>All {total_lessons} lessons, browser Pyodide sandbox, live macro widget, and local <code>npx -y investlearning-mcp</code> server remain permanently free under MIT.</p>
         </div>
         <div class="roadmap-col">
-          <div class="roadmap-kicker">HOSTED DEPLOYMENT READY</div>
-          <div class="roadmap-price">HTTP 402</div>
-          <h3>Metered Quant MCP Endpoint</h3>
-          <p>Built-in <code>X-API-Key</code> authentication and HTTP <code>402 Payment Required</code> quota middleware ready for self-hosted or managed API deployments.</p>
+          <div class="roadmap-kicker">QUANT PRO · NOTEBOOK PACK</div>
+          <div class="roadmap-price">$19/mo · $149/yr</div>
+          <h3>92 Institutional Notebooks &amp; Sync</h3>
+          <p>Offline Jupyter pack (46 problems + 46 verified solutions), curated backtest audit templates, cloud progress sync, and monthly hosted MCP credits. <a href="pricing.html">View tiers &rarr;</a></p>
         </div>
         <div class="roadmap-col">
-          <div class="roadmap-kicker">UPCOMING MILESTONES</div>
-          <div class="roadmap-price">2026+</div>
-          <h3>Global Research Expansion</h3>
-          <p>Full English lesson prose translations, additional FRED and BIS macro liquidity series, and expanded derivatives surface diagnostics.</p>
+          <div class="roadmap-kicker">QUANT AGENT API · HTTP 402</div>
+          <div class="roadmap-price">Pay-As-You-Go</div>
+          <h3>Metered Remote Quant Endpoints</h3>
+          <p>Hosted <code>POST /mcp</code> with Prepaid Credits, HTTP 402 / x402 machine payments, and PPP regional pricing. <a href="pricing.html">Compare plans &rarr;</a></p>
         </div>
       </div>
     </section>
@@ -605,10 +626,56 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     </div>
   </main>
 
+  <!-- Embed Live Widget Modal -->
+  <div class="ed-modal-overlay" id="embedWidgetModal" role="dialog" aria-modal="true" aria-labelledby="embedModalTitle">
+    <div class="ed-modal-card">
+      <div class="ed-modal-head">
+        <div>
+          <div class="ed-eyebrow">EMBEDDABLE LIVE TELEMETRY</div>
+          <h3 id="embedModalTitle">Embed Live Federal Reserve Net Liquidity Widget</h3>
+          <p>Drop directly into Substack, Notion, Ghost, or quantitative research blogs. Updates automatically from our daily FRED snapshot.</p>
+        </div>
+        <button class="ed-icon-btn" id="closeEmbedModalBtn" type="button" aria-label="Close embed modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="ed-widget-controls">
+        <div class="ed-seg-group" role="group" aria-label="Widget theme">
+          <button class="ed-seg-btn active" type="button" data-w-theme="light">Light</button>
+          <button class="ed-seg-btn" type="button" data-w-theme="dark">Dark</button>
+        </div>
+        <div class="ed-seg-group" role="group" aria-label="Widget language">
+          <button class="ed-seg-btn active" type="button" data-w-lang="en">English</button>
+          <button class="ed-seg-btn" type="button" data-w-lang="zh">中文</button>
+        </div>
+      </div>
+
+      <div class="ed-widget-preview-box">
+        <iframe id="embedPreviewFrame" src="../widget/macro-liquidity.html?theme=light&amp;lang=en" title="Live Macro Liquidity Widget Preview" loading="lazy"></iframe>
+      </div>
+
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">HTML &lt;iframe&gt; Embed Snippet</span>
+          <button class="terminal-copy-btn" id="copyEmbedBtn" type="button">Copy Snippet</button>
+        </div>
+        <pre class="terminal-body"><code id="embedSnippetCode">&lt;iframe src="{BASE_URL}/widget/macro-liquidity.html?theme=light&amp;lang=en" title="InvestLearning Live Fed Net Liquidity" width="100%" height="238" style="max-width:740px;border:0;border-radius:12px;overflow:hidden;" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+
   <footer class="ed-footer">
     <div class="ed-footer-inner">
       <span>InvestLearning Contributors · MIT License</span>
       <div class="ed-footer-links">
+        <a href="pricing.html">Pricing</a>
+        <a href="../widget/macro-liquidity.html">Macro Widget</a>
         <a href="../legal/disclaimer.html">Disclaimer</a>
         <a href="../legal/terms.html">Terms</a>
         <a href="../legal/privacy.html">Privacy</a>
@@ -622,15 +689,17 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <script>
     (function() {{
       var SNIPPETS = {{
-        claude: '{{\\n  "mcpServers": {{\\n    "investlearning-quant": {{\\n      "command": "node",\\n      "args": ["mcp-server/src/server.mjs"]\\n    }}\\n  }}\\n}}',
-        stdio: '# Local stdio MCP server (Node >= 18, zero dependencies)\\nnode mcp-server/src/server.mjs',
-        http: '# HTTP Streamable JSON-RPC endpoint (POST /mcp)\\nMCP_TRANSPORT=http PORT=8787 node mcp-server/src/server.mjs'
+        claude: '{{\\n  "mcpServers": {{\\n    "investlearning-quant": {{\\n      "command": "npx",\\n      "args": ["-y", "investlearning-mcp"]\\n    }}\\n  }}\\n}}',
+        stdio: '# Local stdio MCP server (Node >= 18, zero dependencies)\\nnpx -y investlearning-mcp\\n# Or from a local clone:\\nnode mcp-server/src/cli.mjs',
+        http: '# HTTP Streamable JSON-RPC endpoint (POST /mcp)\\nMCP_TRANSPORT=http PORT=8787 node mcp-server/src/cli.mjs'
       }};
       var codeEl = document.getElementById('mcpSnippetCode');
       var copyBtn = document.getElementById('copyMcpBtn');
+      var activeSnippet = 'claude';
       document.querySelectorAll('.terminal-tab').forEach(function(tab) {{
         tab.addEventListener('click', function() {{
           var key = tab.getAttribute('data-snippet');
+          activeSnippet = key || 'claude';
           document.querySelectorAll('.terminal-tab').forEach(function(t) {{
             var active = t === tab;
             t.classList.toggle('active', active);
@@ -643,7 +712,73 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
         copyBtn.addEventListener('click', function() {{
           navigator.clipboard.writeText(codeEl.textContent || '').then(function() {{
             copyBtn.textContent = 'Copied';
+            if (typeof window.investTrack === 'function') {{
+              window.investTrack('mcp_snippet_copied', {{ tab: activeSnippet }});
+            }}
             setTimeout(function() {{ copyBtn.textContent = 'Copy'; }}, 1800);
+          }}).catch(function() {{}});
+        }});
+      }}
+
+      // Embed Live Widget Modal
+      var embedModal = document.getElementById('embedWidgetModal');
+      var openEmbedBtn = document.getElementById('openEmbedModalBtn');
+      var closeEmbedBtn = document.getElementById('closeEmbedModalBtn');
+      var embedFrame = document.getElementById('embedPreviewFrame');
+      var embedCodeEl = document.getElementById('embedSnippetCode');
+      var copyEmbedBtn = document.getElementById('copyEmbedBtn');
+      var widgetState = {{ theme: 'light', lang: 'en' }};
+
+      function syncEmbedWidget() {{
+        var qs = '?theme=' + widgetState.theme + '&lang=' + widgetState.lang;
+        if (embedFrame) embedFrame.src = '../widget/macro-liquidity.html' + qs;
+        if (embedCodeEl) {{
+          embedCodeEl.textContent =
+            '<iframe src="{BASE_URL}/widget/macro-liquidity.html' + qs +
+            '" title="InvestLearning Live Fed Net Liquidity" width="100%" height="238" ' +
+            'style="max-width:740px;border:0;border-radius:12px;overflow:hidden;" loading="lazy"></iframe>';
+        }}
+      }}
+
+      if (openEmbedBtn && embedModal) {{
+        openEmbedBtn.addEventListener('click', function() {{
+          embedModal.classList.add('open');
+          syncEmbedWidget();
+        }});
+      }}
+      if (closeEmbedBtn && embedModal) {{
+        closeEmbedBtn.addEventListener('click', function() {{ embedModal.classList.remove('open'); }});
+      }}
+      if (embedModal) {{
+        embedModal.addEventListener('click', function(e) {{
+          if (e.target === embedModal) embedModal.classList.remove('open');
+        }});
+      }}
+      document.addEventListener('keydown', function(e) {{
+        if (e.key === 'Escape' && embedModal) embedModal.classList.remove('open');
+      }});
+      document.querySelectorAll('[data-w-theme]').forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          widgetState.theme = btn.getAttribute('data-w-theme') === 'dark' ? 'dark' : 'light';
+          document.querySelectorAll('[data-w-theme]').forEach(function(b) {{ b.classList.toggle('active', b === btn); }});
+          syncEmbedWidget();
+        }});
+      }});
+      document.querySelectorAll('[data-w-lang]').forEach(function(btn) {{
+        btn.addEventListener('click', function() {{
+          widgetState.lang = btn.getAttribute('data-w-lang') === 'zh' ? 'zh' : 'en';
+          document.querySelectorAll('[data-w-lang]').forEach(function(b) {{ b.classList.toggle('active', b === btn); }});
+          syncEmbedWidget();
+        }});
+      }});
+      if (copyEmbedBtn && embedCodeEl) {{
+        copyEmbedBtn.addEventListener('click', function() {{
+          navigator.clipboard.writeText(embedCodeEl.textContent || '').then(function() {{
+            copyEmbedBtn.textContent = 'Copied';
+            if (typeof window.investTrack === 'function') {{
+              window.investTrack('embed_copied', {{ theme: widgetState.theme, lang: widgetState.lang }});
+            }}
+            setTimeout(function() {{ copyEmbedBtn.textContent = 'Copy Snippet'; }}, 1800);
           }}).catch(function() {{}});
         }});
       }}
@@ -709,6 +844,8 @@ def build_sitemap(lesson_ids: list[str], en_deepdive_ids: list[str]) -> None:
         [
             (f"{BASE_URL}/", "1.0"),
             (f"{BASE_URL}/en/", "0.9"),
+            (f"{BASE_URL}/en/pricing.html", "0.8"),
+            (f"{BASE_URL}/widget/macro-liquidity.html", "0.7"),
             (f"{BASE_URL}/llms.txt", "0.8"),
             (f"{BASE_URL}/legal/disclaimer.html", "0.4"),
             (f"{BASE_URL}/legal/terms.html", "0.4"),
@@ -772,10 +909,13 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
         "",
         "## Core Entry Points",
         f"- [English Overview & Quant MCP Guide]({BASE_URL}/en/)",
+        f"- [Pricing: Open Core ($0), Quant Pro & HTTP 402 Agent API]({BASE_URL}/en/pricing.html)",
+        f"- [Embeddable Live Macro Net Liquidity Widget]({BASE_URL}/widget/macro-liquidity.html)",
         f"- [Interactive Platform (ZH/EN)]({BASE_URL}/)",
         f"- [Live Macro Liquidity JSON]({BASE_URL}/js/live-market-data.json) — Updated {live_data.get('updated_at', '')}; Net Liquidity ${fed.get('net_liquidity_b', '')}B, 10Y-2Y {yc.get('spread_bps', '')} bps",
         f"- [A2A Agent Discovery Card]({BASE_URL}/.well-known/agent-card.json)",
-        f"- [GitHub Repository & MCP Server]({REPO_URL})",
+        f"- [Quant Risk Auditor Agent Skill]({REPO_URL}/tree/main/skills/quant-risk-auditor)",
+        f"- [GitHub Repository & MCP Server (`npx -y investlearning-mcp`)]({REPO_URL})",
         "",
         "## Deterministic Quant Finance MCP Tools (`mcp-server/`)",
         "- `get_macro_liquidity`: Read live Fed Net Liquidity (WALCL - TGA - RRP), 10Y-2Y yield curve, VIX, and DXY snapshot.",
@@ -812,8 +952,8 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
     )
     content = "\n".join(lines)
     size = len(content.encode("utf-8"))
-    if size > 15360:
-        raise ValueError(f"web/llms.txt exceeds 15KB limit ({size} bytes)")
+    if size > 15000:
+        raise ValueError(f"web/llms.txt exceeds 15,000-byte limit ({size} bytes)")
     (WEB_DIR / "llms.txt").write_text(content, encoding="utf-8")
     return size
 
@@ -835,7 +975,7 @@ def build_agent_card() -> None:
             "mcp": {
                 "protocolVersion": "2025-03-26",
                 "transports": ["stdio", "streamable-http"],
-                "localCommand": "node mcp-server/src/server.mjs",
+                "localCommand": "npx -y investlearning-mcp",
                 "httpEndpointPath": "/mcp",
                 "openapiSpec": f"{REPO_URL}/blob/main/mcp-server/openapi.json",
             },
@@ -904,13 +1044,24 @@ def main() -> None:
         theme_toggle_script=THEME_TOGGLE_SCRIPT,
     )
     build_english_landing(modules, live_data)
+    build_english_pricing_page(
+        web_dir=WEB_DIR,
+        base_url=BASE_URL,
+        repo_url=REPO_URL,
+        css_version=CSS_VERSION,
+        fonts_head=FONTS_HEAD,
+        theme_boot_script=THEME_BOOT_SCRIPT,
+        brand_mark_svg=BRAND_MARK_SVG,
+        theme_toggle_script=THEME_TOGGLE_SCRIPT,
+        total_lessons=len(lesson_ids),
+    )
     build_sitemap(lesson_ids, en_deepdive_ids)
     build_robots()
     llms_bytes = build_llms_txt(modules, live_data)
     build_agent_card()
     print(
         f"Generated {len(lesson_ids)} bilingual lesson pages, {len(en_deepdive_ids)} English deep-dive pages, "
-        f"web/en/index.html, web/sitemap.xml, web/robots.txt, web/llms.txt ({llms_bytes} bytes), "
+        f"web/en/index.html, web/en/pricing.html, web/sitemap.xml, web/robots.txt, web/llms.txt ({llms_bytes} bytes), "
         f"web/.well-known/agent-card.json"
     )
 

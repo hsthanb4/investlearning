@@ -22,21 +22,27 @@ Zero-dependency, deterministic quantitative finance **Model Context Protocol (MC
 {
   "mcpServers": {
     "investlearning-quant": {
-      "command": "node",
-      "args": ["/absolute/path/to/investlearning/mcp-server/src/server.mjs"]
+      "command": "npx",
+      "args": ["-y", "investlearning-mcp"]
     }
   }
 }
+```
+
+Or run directly from a local clone:
+
+```bash
+node mcp-server/src/cli.mjs
 ```
 
 ### 2. Streamable HTTP JSON-RPC 2.0
 
 ```bash
 # Free local development mode (no API key required by default)
-MCP_TRANSPORT=http PORT=8787 node mcp-server/src/server.mjs
+MCP_TRANSPORT=http PORT=8787 node mcp-server/src/cli.mjs
 
 # Optional metered / paid HTTP mode (returns HTTP 402 Payment Required without valid X-API-Key)
-REQUIRE_API_KEY=true MCP_API_KEYS="demo-key:100,pro-key" PORT=8787 node mcp-server/src/server.mjs --http
+REQUIRE_API_KEY=true MCP_API_KEYS="demo-key:100,pro-key" PORT=8787 node mcp-server/src/cli.mjs --http
 ```
 
 Endpoints in HTTP mode:
@@ -45,8 +51,8 @@ Endpoints in HTTP mode:
 - `GET /openapi.json` — OpenAPI 3.1.0 spec
 - `GET /.well-known/agent-card.json` — A2A Agent Discovery Card
 
-## Running Tests
+## Running Tests & Standalone Pack Verification
 
 ```bash
-cd mcp-server && node --test
+cd mcp-server && npm test && npm run pack:verify
 ```

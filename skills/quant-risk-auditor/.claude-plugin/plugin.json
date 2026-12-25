@@ -1,0 +1,32 @@
+{
+  "name": "quant-risk-auditor",
+  "version": "1.0.0",
+  "description": "Deterministic quantitative risk audit skill enforcing anti-lookahead backtests, fractional Kelly sizing, VaR/CVaR tail risk checks, BSM Greeks validation, and live Fed Net Liquidity context via investlearning-mcp.",
+  "author": {
+    "name": "InvestLearning Contributors",
+    "url": "https://github.com/hsthanb4/investlearning"
+  },
+  "homepage": "https://hsthanb4.github.io/investlearning/en/",
+  "repository": "https://github.com/hsthanb4/investlearning",
+  "license": "MIT",
+  "keywords": [
+    "quantitative-finance",
+    "risk-management",
+    "backtest-audit",
+    "kelly-criterion",
+    "black-scholes",
+    "mcp"
+  ],
+  "skills": [
+    "./SKILL.md"
+  ],
+  "mcpServers": {
+    "investlearning-quant": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "investlearning-mcp"
+      ]
+    }
+  }
+}
