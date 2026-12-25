@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build static SEO pages, English landing page, sitemap.xml, robots.txt,
+Build static SEO pages, flagship English landing page, sitemap.xml, robots.txt,
 llms.txt (<= 15KB), and .well-known/agent-card.json from curriculum & live data.
 """
 
@@ -19,46 +19,53 @@ CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://hsthanb4.github.io/investlearning"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
+CSS_VERSION = "20261225_v40"
 
-SHARED_CSS = """
-:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
-nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
-main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
-h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
-h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
-h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
-.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
-.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
-.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
-.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
-.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
-.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
-.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
-.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
-.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
-.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
-.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
-.kpi-sub { font-size:0.78rem; color:var(--muted); }
-.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
-.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
-.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
-.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
-.lesson-links li { margin:6px 0; font-size:0.86rem; }
-.lesson-links a { color:var(--ink); text-decoration:none; }
-.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
-.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
-pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
-footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-footer a { color:var(--muted); text-decoration:none; }
-footer a:hover { color:var(--accent); }
-""".strip()
+FONTS_HEAD = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    '  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
+)
+
+THEME_BOOT_SCRIPT = (
+    "<script>"
+    "(function(){try{var t=localStorage.getItem('investlearning_theme');"
+    "if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);"
+    "}catch(e){}})();"
+    "</script>"
+)
+
+BRAND_MARK_SVG = (
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
+    '<polyline points="4 17 10 11 14 15 20 7"/>'
+    '<polyline points="15 7 20 7 20 12"/>'
+    "</svg>"
+)
+
+THEME_TOGGLE_SCRIPT = """
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+""".rstrip()
 
 
 def load_curriculum() -> list[dict[str, Any]]:
@@ -110,12 +117,12 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
 
         qa_items = [strip_html(item.get("q", "")) for item in lesson.get("qa", []) if item.get("q")]
         prev_link = (
-            f'<a class="btn" href="{flat[idx - 1][1]["id"]}.html">← Previous: {esc(flat[idx - 1][1]["title"])}</a>'
+            f'<a class="ed-btn ed-btn-sm" href="{flat[idx - 1][1]["id"]}.html">Previous: {esc(flat[idx - 1][1]["title"])}</a>'
             if idx > 0
             else "<span></span>"
         )
         next_link = (
-            f'<a class="btn" href="{flat[idx + 1][1]["id"]}.html">Next: {esc(flat[idx + 1][1]["title"])} →</a>'
+            f'<a class="ed-btn ed-btn-sm" href="{flat[idx + 1][1]["id"]}.html">Next: {esc(flat[idx + 1][1]["title"])}</a>'
             if idx + 1 < len(flat)
             else "<span></span>"
         )
@@ -150,7 +157,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         bridge_html = f"<p><strong>Curriculum Context:</strong> {esc(bridge)}</p>" if bridge else ""
 
         page_html = f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -163,53 +170,74 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <meta property="og:description" content="{esc(meta_desc)}">
   <meta property="og:url" content="{canonical}">
   <meta name="twitter:card" content="summary">
+  {FONTS_HEAD}
+  {THEME_BOOT_SCRIPT}
+  <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">
   <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
-  <style>{SHARED_CSS}</style>
 </head>
 <body>
-  <header>
-    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
-    <nav>
-      <a href="../en/index.html">English Overview</a>
-      <a href="../index.html#{esc(lid)}">Interactive Lesson</a>
-      <a href="../llms.txt">llms.txt</a>
-      <a href="../legal/disclaimer.html">Disclaimer</a>
-    </nav>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true">{BRAND_MARK_SVG}</span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../en/index.html">English Hub</a>
+        <a href="../index.html#{esc(lid)}" class="active">Interactive Lesson</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
   </header>
-  <main>
-    <article class="card">
-      <div class="eyebrow">Module {esc(mod['num'])} · {esc(mod_en)} · Lesson {esc(lesson['num'])}</div>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module {esc(mod['num'])} · {esc(mod_en)} · Lesson {esc(lesson['num'])}</div>
       <h1>{esc(title)}</h1>
-      <div class="meta-row">
-        <span class="pill">ID: {esc(lid)}</span>
-        <span class="pill">Module: {esc(mod['title'])}</span>
-        <span class="pill">Est. Study Time: {esc(lesson.get('time', '35 min'))}</span>
-        <span class="pill">MIT Open-Source</span>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: {esc(lid)}</span>
+        <span class="ed-pill">{esc(mod['title'])}</span>
+        <span class="ed-pill">{esc(lesson.get('time', '35 min'))}</span>
+        <span class="ed-pill">MIT Open-Source</span>
       </div>
       {bridge_html}
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#{esc(lid)}">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
-        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="../index.html#{esc(lid)}">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
-    <section class="card">
+    <section class="ed-article-card">
       <h2>Learning Objectives</h2>
       <ul>{obj_html}</ul>
       {analogy_html}
       {qa_html}
     </section>
 
-    <div class="disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="pager">{prev_link}{next_link}</div>
+    <div class="ed-pager">{prev_link}{next_link}</div>
   </main>
-  <footer>
-    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
-    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../legal/terms.html">Terms</a>
+        <a href="../legal/privacy.html">Privacy</a>
+        <a href="../index.html">Home</a>
+      </div>
+    </div>
   </footer>
+{THEME_TOGGLE_SCRIPT}
 </body>
 </html>
 """
@@ -229,21 +257,47 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     updated_at = live_data.get("updated_at", "Daily snapshot")
     source = live_data.get("source", "FRED & Global Market Feeds")
 
+    net_raw = fed.get("net_liquidity_b")
+    net_fmt = f"${net_raw:,.1f} B" if isinstance(net_raw, (int, float)) else "-"
+    impulse_raw = fed.get("impulse_4w_pct", 0)
+    impulse_fmt = f"{'+' if isinstance(impulse_raw, (int, float)) and impulse_raw >= 0 else ''}{impulse_raw}%"
+    spread_raw = yc.get("spread_bps", 0)
+    spread_fmt = f"{'+' if isinstance(spread_raw, (int, float)) and spread_raw >= 0 else ''}{spread_raw} bps"
+
     total_lessons = sum(len(mod.get("lessons", [])) for mod in modules)
+
+    # Exact 10-cell asymmetric bento layout: 2-wide + 3-col + 3-col + 2-wide = 10 cells (zero empty slots)
+    bento_variants = {
+        0: "bento-wide bento-slate",
+        1: "bento-wide bento-tinted",
+        4: "bento-tinted",
+        8: "bento-wide",
+        9: "bento-wide bento-slate",
+    }
+
     mod_cards = []
-    for mod in modules:
+    for idx, mod in enumerate(modules):
+        variant = bento_variants.get(idx, "")
         links = "".join(
-            f'<li><code>L{esc(l["num"])}</code> <a href="../lessons/{esc(l["id"])}.html">{esc(l["title"])}</a> '
-            f'(<a href="../index.html#{esc(l["id"])}" style="color:var(--warm);">interactive</a>)</li>'
+            f'<li>'
+            f'<span class="bento-lesson-main"><span class="bento-lesson-num">L{esc(l["num"])}</span>'
+            f'<a href="../lessons/{esc(l["id"])}.html">{esc(l["title"])}</a></span>'
+            f'<a class="bento-open-link" href="../index.html#{esc(l["id"])}">Lab</a>'
+            f"</li>"
             for l in mod.get("lessons", [])
         )
         mod_cards.append(
-            f'<div class="mod-card">'
-            f'<div class="eyebrow">Module {esc(mod["num"])} · {len(mod.get("lessons", []))} Lessons</div>'
-            f'<h3>{esc(mod.get("title_en", mod["title"]))}</h3>'
-            f'<div style="font-size:0.82rem;color:var(--muted);">{esc(mod["title"])}</div>'
-            f'<ul class="lesson-links">{links}</ul>'
+            f'<article class="bento-card {variant}">'
+            f"<div>"
+            f'<div class="bento-head">'
+            f'<span class="bento-num">MODULE {esc(mod["num"])}</span>'
+            f'<span class="bento-count">{len(mod.get("lessons", []))} lessons</span>'
             f"</div>"
+            f'<h3>{esc(mod.get("title_en", mod["title"]))}</h3>'
+            f'<div class="bento-zh">{esc(mod["title"])}</div>'
+            f"</div>"
+            f'<ul class="bento-lessons">{links}</ul>'
+            f"</article>"
         )
 
     course_ld = {
@@ -259,7 +313,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     }
 
     page_html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -272,139 +326,310 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
   <meta property="og:description" content="10 modules, {total_lessons} lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 5 deterministic Quant MCP tools.">
   <meta property="og:url" content="{BASE_URL}/en/">
+  {FONTS_HEAD}
+  {THEME_BOOT_SCRIPT}
+  <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">
   <script type="application/ld+json">{json.dumps(course_ld, ensure_ascii=False)}</script>
-  <style>{SHARED_CSS}</style>
 </head>
 <body>
-  <header>
-    <a href="index.html">InvestLearning · Global Quant &amp; Agent Hub</a>
-    <nav>
-      <a href="#macro">Live Macro</a>
-      <a href="#curriculum">Curriculum ({total_lessons} Lessons)</a>
-      <a href="#mcp">Quant MCP Server</a>
-      <a href="#roadmap">Access &amp; Roadmap</a>
-      <a href="../index.html?lang=en">Interactive App</a>
-      <a href="../index.html?lang=zh">中文主站</a>
-    </nav>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true">{BRAND_MARK_SVG}</span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="#macro">Live Macro</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#mcp">Quant MCP</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../index.html?lang=zh" class="ed-pill-link">中文主站</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <a href="{REPO_URL}" target="_blank" rel="noopener" class="ed-icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="card">
-      <div class="eyebrow">Open-Source Quantitative Finance for Humans &amp; AI Agents</div>
-      <h1>First-Principles Quantitative Finance Curriculum &amp; Deterministic Quant MCP Tools</h1>
-      <p>InvestLearning is a transparent, MIT-licensed quantitative engineering project combining <strong>10 structured modules ({total_lessons} lessons)</strong>, interactive browser charts, real client-side <strong>Pyodide (WASM Python)</strong> execution, daily Federal Reserve liquidity snapshots, and a zero-hallucination <strong>Quant Finance MCP Server</strong>.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html?lang=en">Launch Interactive Platform →</a>
-        <a class="btn btn-accent" href="#mcp">Connect Quant MCP Server</a>
-        <a class="btn" href="../llms.txt">llms.txt</a>
-        <a class="btn" href="../.well-known/agent-card.json">A2A Agent Card</a>
-        <a class="btn" href="{REPO_URL}" target="_blank" rel="noopener">GitHub Repo</a>
+  <main class="ed-main">
+    <!-- Section 1: Split Editorial Hero + Live Macro Telemetry Card -->
+    <section class="ed-hero">
+      <div>
+        <div class="ed-eyebrow">OPEN-SOURCE QUANTITATIVE ENGINEERING</div>
+        <h1 class="ed-hero-h1">Quantitative Finance for Humans &amp; AI Agents</h1>
+        <p class="ed-hero-sub">Ten structured modules, browser Pyodide Python execution, live Federal Reserve telemetry, and five deterministic Quant MCP tools.</p>
+        <div class="ed-cta-row">
+          <a class="ed-btn ed-btn-primary" href="../index.html?lang=en">Launch Platform</a>
+          <a class="ed-btn" href="#mcp">Connect Quant MCP</a>
+        </div>
+      </div>
+
+      <aside class="telemetry-card" aria-label="Live Federal Reserve Macro Telemetry">
+        <div class="telemetry-card-head">
+          <span class="telemetry-title">
+            <span class="status-dot" id="heroStatusDot" aria-hidden="true"></span>
+            <span>Macro Liquidity Telemetry</span>
+          </span>
+          <span class="telemetry-ts" id="heroUpdatedAt">{esc(updated_at)}</span>
+        </div>
+        <div class="telemetry-primary-metric">
+          <div class="telemetry-label">Federal Reserve Net Liquidity</div>
+          <div class="telemetry-value-lg" id="heroNetLiq">{esc(net_fmt)}</div>
+          <div class="telemetry-equation" id="heroEquation">WALCL ${esc(fed.get("walcl_b", "-"))}B − TGA ${esc(fed.get("tga_b", "-"))}B − RRP ${esc(fed.get("rrp_b", "-"))}B</div>
+        </div>
+        <div class="telemetry-subgrid">
+          <div>
+            <div class="telemetry-label">4W Impulse</div>
+            <div class="telemetry-mini-val" id="heroImpulse">{esc(impulse_fmt)}</div>
+            <div class="telemetry-mini-sub">vs ${esc(fed.get("net_liq_4w_b", "-"))} B</div>
+          </div>
+          <div>
+            <div class="telemetry-label">US 10Y − 2Y</div>
+            <div class="telemetry-mini-val" id="heroSpread">{esc(spread_fmt)}</div>
+            <div class="telemetry-mini-sub" id="heroYc">{esc(yc.get("us10y", "-"))}% / {esc(yc.get("us02y", "-"))}%</div>
+          </div>
+          <div>
+            <div class="telemetry-label">VIX / DXY</div>
+            <div class="telemetry-mini-val" id="heroVixDxy">{esc(vix.get("value", "-"))} / {esc(dxy.get("value", "-"))}</div>
+            <div class="telemetry-mini-sub">Spot regime</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Section 2: Live Macro Telemetry Strip -->
+    <section class="ed-section" id="macro">
+      <div class="ed-section-head">
+        <h2>Federal Reserve Liquidity &amp; Regime Feed</h2>
+        <p>Daily structured telemetry fetched from public Federal Reserve H.4.1 and Treasury feeds, served identically to the interactive app and AI Agents.</p>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-strip-cell">
+          <div class="telemetry-label">Fed Net Liquidity</div>
+          <div class="macro-strip-val" id="enNetLiq">{esc(net_fmt)}</div>
+          <div class="macro-strip-meta" id="enNetLiqSub">As of {esc(fed.get("date", ""))}</div>
+        </div>
+        <div class="macro-strip-cell">
+          <div class="telemetry-label">4-Week Impulse</div>
+          <div class="macro-strip-val" id="enImpulse">{esc(impulse_fmt)}</div>
+          <div class="macro-strip-meta">4W baseline: ${esc(fed.get("net_liq_4w_b", "-"))} B</div>
+        </div>
+        <div class="macro-strip-cell">
+          <div class="telemetry-label">US 10Y − 2Y Spread</div>
+          <div class="macro-strip-val" id="enSpread">{esc(spread_fmt)}</div>
+          <div class="macro-strip-meta" id="enYcSub">10Y {esc(yc.get("us10y", "-"))}% / 2Y {esc(yc.get("us02y", "-"))}% ({esc(yc.get("date", ""))})</div>
+        </div>
+        <div class="macro-strip-cell">
+          <div class="telemetry-label">CBOE VIX / DXY</div>
+          <div class="macro-strip-val" id="enVixDxy">{esc(vix.get("value", "-"))} / {esc(dxy.get("value", "-"))}</div>
+          <div class="macro-strip-meta">VIX ({esc(vix.get("date", ""))}) · DXY ({esc(dxy.get("date", ""))})</div>
+        </div>
+      </div>
+      <div class="macro-feed-foot">
+        <span>Updated: <span class="tabular" id="enUpdatedAt">{esc(updated_at)}</span> · Source: <span id="enSource">{esc(source)}</span></span>
+        <span>JSON Feed: <a href="../js/live-market-data.json">live-market-data.json</a> · Agent Discovery: <a href="../.well-known/agent-card.json">agent-card.json</a> · <a href="../llms.txt">llms.txt</a></span>
       </div>
     </section>
 
-    <section class="card" id="macro">
-      <div class="eyebrow">Live Macro Liquidity Snapshot</div>
-      <h2>Federal Reserve Net Liquidity &amp; Market Regime</h2>
-      <p style="font-size:0.86rem;color:var(--muted);">Updated: <span id="enUpdatedAt">{esc(updated_at)}</span> · Source: <span id="enSource">{esc(source)}</span></p>
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-label">Fed Net Liquidity</div>
-          <div class="kpi-val" id="enNetLiq">${esc(fed.get("net_liquidity_b", "-"))} B</div>
-          <div class="kpi-sub" id="enNetLiqSub">WALCL ${esc(fed.get("walcl_b", "-"))}B − TGA ${esc(fed.get("tga_b", "-"))}B − RRP ${esc(fed.get("rrp_b", "-"))}B ({esc(fed.get("date", ""))})</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">4-Week Impulse</div>
-          <div class="kpi-val" id="enImpulse">{esc(fed.get("impulse_4w_pct", "-"))}%</div>
-          <div class="kpi-sub">Baseline 4W ago: ${esc(fed.get("net_liq_4w_b", "-"))} B</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">US 10Y − 2Y Spread</div>
-          <div class="kpi-val" id="enSpread">{esc(yc.get("spread_bps", "-"))} bps</div>
-          <div class="kpi-sub" id="enYcSub">10Y {esc(yc.get("us10y", "-"))}% / 2Y {esc(yc.get("us02y", "-"))}% ({esc(yc.get("date", ""))})</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">CBOE VIX / DXY</div>
-          <div class="kpi-val" id="enVixDxy">{esc(vix.get("value", "-"))} / {esc(dxy.get("value", "-"))}</div>
-          <div class="kpi-sub">VIX ({esc(vix.get("date", ""))}) · DXY ({esc(dxy.get("date", ""))})</div>
-        </div>
+    <!-- Section 3: 10-Module Curriculum Bento Grid -->
+    <section class="ed-section" id="curriculum">
+      <div class="ed-section-head">
+        <h2>Curriculum Architecture ({total_lessons} Lessons)</h2>
+        <p>Every lesson ships as a crawlable static overview page with Schema.org metadata and links directly into the interactive workbook and Pyodide sandbox.</p>
       </div>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0;">JSON feed: <a href="../js/live-market-data.json"><code>../js/live-market-data.json</code></a> · Also accessible to AI Agents via the <code>get_macro_liquidity</code> MCP tool.</p>
+      <div class="bento-grid">{''.join(mod_cards)}</div>
     </section>
 
-    <section class="card" id="curriculum">
-      <div class="eyebrow">Complete Syllabus · 10 Modules · {total_lessons} Static &amp; Interactive Lessons</div>
-      <h2>Curriculum Architecture</h2>
-      <p>Every lesson has a crawlable static overview page (with Schema.org metadata) and deep-links straight into the interactive workbook (<code>../index.html#&lt;lesson_id&gt;</code>).</p>
-      <div class="mod-grid">{''.join(mod_cards)}</div>
-    </section>
+    <!-- Section 4: Pyodide Sandbox & Deterministic Quant MCP Showcase -->
+    <section class="ed-section" id="mcp">
+      <div class="ed-section-head">
+        <div class="ed-eyebrow">DETERMINISTIC AGENT INFRASTRUCTURE</div>
+        <h2>Pyodide Sandbox &amp; Quant Finance MCP Server</h2>
+        <p>Run verified Python modules directly in browser WebAssembly, or wire Claude Desktop, Cursor, and custom agents to five zero-hallucination quantitative tools.</p>
+      </div>
 
-    <section class="card" id="mcp">
-      <div class="eyebrow">Deterministic Agent Infrastructure · Model Context Protocol (MCP)</div>
-      <h2>Quant Finance MCP Server (Zero-Hallucination Math)</h2>
-      <p>Connect Claude Desktop, Cursor, or custom AI Agents to <code>mcp-server/</code> over local <strong>stdio</strong> or <strong>HTTP Streamable JSON-RPC 2.0</strong> to execute deterministic quantitative finance calculations:</p>
-      <ul>
-        <li><code>get_macro_liquidity</code> — Structured Fed Net Liquidity (WALCL − TGA − RRP), 10Y-2Y yield curve, VIX, and DXY snapshot.</li>
-        <li><code>calc_kelly_position</code> — Exact full/half Kelly sizing, geometric growth drag (<code>g = μ − ½σ²</code>), and drawdown-aware sizing caps.</li>
-        <li><code>calc_portfolio_risk</code> — Annualized return, volatility, Sharpe, Sortino, Max Drawdown, and historical VaR/CVaR (95% &amp; 99%).</li>
-        <li><code>calc_option_greeks</code> — Exact Black-Scholes-Merton price, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility solver.</li>
-        <li><code>run_backtest_audit</code> — Strict anti-lookahead (<code>signal[t-1] × return[t]</code>) backtest with commission/slippage bps and lookahead-bias audit flags.</li>
-      </ul>
-      <pre><code># Local stdio MCP server (free, Node &gt;= 18, zero external dependencies)
-node mcp-server/src/server.mjs
-
-# HTTP Streamable JSON-RPC endpoint (POST /mcp, optional X-API-Key / 402 billing hook)
-MCP_TRANSPORT=http PORT=8787 node mcp-server/src/server.mjs</code></pre>
-      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0;">See <a href="{REPO_URL}/tree/main/mcp-server" target="_blank" rel="noopener"><code>mcp-server/README.md</code></a>, <code>mcp-server/openapi.json</code>, and <a href="../.well-known/agent-card.json"><code>.well-known/agent-card.json</code></a>.</p>
-    </section>
-
-    <section class="card" id="roadmap">
-      <div class="eyebrow">Transparent Access &amp; Roadmap</div>
-      <h2>Pricing &amp; Open-Source Roadmap</h2>
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-label">Open Curriculum &amp; Local MCP</div>
-          <div class="kpi-val">$0 (MIT)</div>
-          <div class="kpi-sub">All {total_lessons} lessons, Notebooks, browser Pyodide sandbox, and local stdio/HTTP Quant MCP server remain free and open-source.</div>
+      <div class="mcp-split">
+        <div class="tool-list">
+          <div class="tool-item">
+            <div class="tool-item-name">get_macro_liquidity</div>
+            <p class="tool-item-desc">Reads structured Fed Net Liquidity (WALCL − TGA − RRP), 10Y−2Y yield curve, VIX, and DXY snapshots with timestamps.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-name">calc_kelly_position</div>
+            <p class="tool-item-desc">Computes exact full/half Kelly sizing, geometric growth drag (g = μ − ½σ²), and drawdown-constrained position caps.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-name">calc_portfolio_risk</div>
+            <p class="tool-item-desc">Returns annualized return, volatility, Sharpe, Sortino, Maximum Drawdown, and historical VaR/CVaR (95% &amp; 99%).</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-name">calc_option_greeks</div>
+            <p class="tool-item-desc">Exact Black-Scholes-Merton pricing, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility solver.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-name">run_backtest_audit</div>
+            <p class="tool-item-desc">Enforces strict anti-lookahead execution (signal[t-1] × return[t]) with commission/slippage bps and bias audit flags.</p>
+          </div>
         </div>
-        <div class="kpi">
-          <div class="kpi-label">Managed Quant MCP API (Planned)</div>
-          <div class="kpi-sub" style="margin-top:6px;">Metered HTTP endpoint with <code>X-API-Key</code> authentication and HTTP <code>402 Payment Required</code> quota middleware already built into <code>mcp-server/</code>.</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Upcoming Milestones</div>
-          <div class="kpi-sub" style="margin-top:6px;">Full English lesson prose translations, additional FRED/BIS macro feeds, and expanded derivatives surface diagnostics.</div>
+
+        <div class="terminal-frame">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+            </div>
+            <div class="terminal-tabs" role="tablist" aria-label="MCP transport configuration">
+              <button class="terminal-tab active" data-snippet="claude" role="tab" aria-selected="true">claude_desktop.json</button>
+              <button class="terminal-tab" data-snippet="stdio" role="tab" aria-selected="false">stdio</button>
+              <button class="terminal-tab" data-snippet="http" role="tab" aria-selected="false">HTTP JSON-RPC</button>
+            </div>
+            <button class="terminal-copy-btn" id="copyMcpBtn" type="button">Copy</button>
+          </div>
+          <pre class="terminal-body"><code id="mcpSnippetCode">{{
+  "mcpServers": {{
+    "investlearning-quant": {{
+      "command": "node",
+      "args": ["mcp-server/src/server.mjs"]
+    }}
+  }}
+}}</code></pre>
+          <div class="terminal-meta">
+            <span>Node &gt;= 18 · Zero external dependencies</span>
+            <a href="{REPO_URL}/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+            <a href="../.well-known/agent-card.json">A2A Agent Card</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="disclaimer">
+    <!-- Section 5: Transparent Access & Open-Source Roadmap -->
+    <section class="ed-section" id="roadmap">
+      <div class="ed-section-head">
+        <h2>Open-Source Access &amp; Roadmap</h2>
+        <p>Core curriculum, browser execution, and local MCP tooling remain permanently open-source under the MIT License.</p>
+      </div>
+      <div class="roadmap-columns">
+        <div class="roadmap-col featured">
+          <div class="roadmap-kicker">OPEN CURRICULUM &amp; LOCAL MCP</div>
+          <div class="roadmap-price">$0 · MIT</div>
+          <h3>Full Platform &amp; Local Server</h3>
+          <p>All {total_lessons} lessons, Jupyter notebooks, browser Pyodide sandbox, and local stdio/HTTP Quant MCP server remain free and open-source.</p>
+        </div>
+        <div class="roadmap-col">
+          <div class="roadmap-kicker">HOSTED DEPLOYMENT READY</div>
+          <div class="roadmap-price">HTTP 402</div>
+          <h3>Metered Quant MCP Endpoint</h3>
+          <p>Built-in <code>X-API-Key</code> authentication and HTTP <code>402 Payment Required</code> quota middleware ready for self-hosted or managed API deployments.</p>
+        </div>
+        <div class="roadmap-col">
+          <div class="roadmap-kicker">UPCOMING MILESTONES</div>
+          <div class="roadmap-price">2026+</div>
+          <h3>Global Research Expansion</h3>
+          <p>Full English lesson prose translations, additional FRED and BIS macro liquidity series, and expanded derivatives surface diagnostics.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
       <strong>Educational Purpose Only — Not Financial or Investment Advice:</strong> InvestLearning is an open-source educational project and is not registered with the SEC, FINRA, CFTC, FCA, CSRC, or any financial regulator. Hypothetical and backtested results have inherent limitations and do not guarantee future performance. Read our <a href="../legal/disclaimer.html">Disclaimer</a>, <a href="../legal/terms.html">Terms of Use</a>, and <a href="../legal/privacy.html">Privacy Policy</a>.
     </div>
   </main>
 
-  <footer>
-    <span>© InvestLearning Contributors · MIT License</span>
-    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../llms.txt">llms.txt</a> · <a href="../index.html">Chinese Edition</a></span>
+  <footer class="ed-footer">
+    <div class="ed-footer-inner">
+      <span>InvestLearning Contributors · MIT License</span>
+      <div class="ed-footer-links">
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../legal/terms.html">Terms</a>
+        <a href="../legal/privacy.html">Privacy</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../.well-known/agent-card.json">Agent Card</a>
+        <a href="../index.html?lang=zh">Chinese Edition</a>
+      </div>
+    </div>
   </footer>
-
+{THEME_TOGGLE_SCRIPT}
   <script>
-    fetch('../js/live-market-data.json?t=' + Date.now())
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {{
-        if (!data || !data.metrics) return;
-        const f = data.metrics.fed_liquidity || {{}};
-        const y = data.metrics.yield_curve || {{}};
-        const v = data.metrics.vix || {{}};
-        const d = data.metrics.dxy || {{}};
-        const set = (id, val) => {{ const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; }};
-        set('enUpdatedAt', data.updated_at);
-        set('enSource', data.source);
-        if (f.net_liquidity_b !== undefined) set('enNetLiq', '$' + f.net_liquidity_b + ' B');
-        if (f.impulse_4w_pct !== undefined) set('enImpulse', (f.impulse_4w_pct >= 0 ? '+' : '') + f.impulse_4w_pct + '%');
-        if (y.spread_bps !== undefined) set('enSpread', (y.spread_bps >= 0 ? '+' : '') + y.spread_bps + ' bps');
-        if (v.value !== undefined && d.value !== undefined) set('enVixDxy', v.value + ' / ' + d.value);
-      }})
-      .catch(() => {{}});
+    (function() {{
+      var SNIPPETS = {{
+        claude: '{{\\n  "mcpServers": {{\\n    "investlearning-quant": {{\\n      "command": "node",\\n      "args": ["mcp-server/src/server.mjs"]\\n    }}\\n  }}\\n}}',
+        stdio: '# Local stdio MCP server (Node >= 18, zero dependencies)\\nnode mcp-server/src/server.mjs',
+        http: '# HTTP Streamable JSON-RPC endpoint (POST /mcp)\\nMCP_TRANSPORT=http PORT=8787 node mcp-server/src/server.mjs'
+      }};
+      var codeEl = document.getElementById('mcpSnippetCode');
+      var copyBtn = document.getElementById('copyMcpBtn');
+      document.querySelectorAll('.terminal-tab').forEach(function(tab) {{
+        tab.addEventListener('click', function() {{
+          var key = tab.getAttribute('data-snippet');
+          document.querySelectorAll('.terminal-tab').forEach(function(t) {{
+            var active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          }});
+          if (codeEl && SNIPPETS[key]) codeEl.textContent = SNIPPETS[key];
+        }});
+      }});
+      if (copyBtn && codeEl) {{
+        copyBtn.addEventListener('click', function() {{
+          navigator.clipboard.writeText(codeEl.textContent || '').then(function() {{
+            copyBtn.textContent = 'Copied';
+            setTimeout(function() {{ copyBtn.textContent = 'Copy'; }}, 1800);
+          }}).catch(function() {{}});
+        }});
+      }}
+
+      fetch('../js/live-market-data.json?t=' + Date.now())
+        .then(function(r) {{ return r.ok ? r.json() : null; }})
+        .then(function(data) {{
+          if (!data || !data.metrics) return;
+          var f = data.metrics.fed_liquidity || {{}};
+          var y = data.metrics.yield_curve || {{}};
+          var v = data.metrics.vix || {{}};
+          var d = data.metrics.dxy || {{}};
+          var set = function(id, val) {{
+            var el = document.getElementById(id);
+            if (el && val !== undefined) el.textContent = val;
+          }};
+          set('heroUpdatedAt', data.updated_at);
+          set('enUpdatedAt', data.updated_at);
+          set('enSource', data.source);
+          if (f.net_liquidity_b !== undefined) {{
+            var fmtNet = '$' + Number(f.net_liquidity_b).toLocaleString('en-US', {{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}) + ' B';
+            set('heroNetLiq', fmtNet);
+            set('enNetLiq', fmtNet);
+          }}
+          if (f.walcl_b !== undefined && f.tga_b !== undefined && f.rrp_b !== undefined) {{
+            set('heroEquation', 'WALCL $' + f.walcl_b + 'B − TGA $' + f.tga_b + 'B − RRP $' + f.rrp_b + 'B');
+          }}
+          if (f.impulse_4w_pct !== undefined) {{
+            var imp = (f.impulse_4w_pct >= 0 ? '+' : '') + f.impulse_4w_pct + '%';
+            set('heroImpulse', imp);
+            set('enImpulse', imp);
+            var dot = document.getElementById('heroStatusDot');
+            if (dot) {{
+              dot.className = 'status-dot' + (f.impulse_4w_pct < -1 ? ' status-dot-crimson' : (f.impulse_4w_pct < 1 ? ' status-dot-amber' : ''));
+            }}
+          }}
+          if (y.spread_bps !== undefined) {{
+            var sp = (y.spread_bps >= 0 ? '+' : '') + y.spread_bps + ' bps';
+            set('heroSpread', sp);
+            set('enSpread', sp);
+          }}
+          if (y.us10y !== undefined && y.us02y !== undefined) {{
+            set('heroYc', y.us10y + '% / ' + y.us02y + '%');
+            set('enYcSub', '10Y ' + y.us10y + '% / 2Y ' + y.us02y + '% (' + (y.date || '') + ')');
+          }}
+          if (v.value !== undefined && d.value !== undefined) {{
+            set('heroVixDxy', v.value + ' / ' + d.value);
+            set('enVixDxy', v.value + ' / ' + d.value);
+          }}
+        }})
+        .catch(function() {{}});
+    }})();
   </script>
 </body>
 </html>

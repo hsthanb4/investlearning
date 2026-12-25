@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,88 +12,96 @@
   <meta property="og:description" content="机构订单块与假突破识别 (Price Action &amp; Quantitative Technicals): 上一课（L01）确立了趋势突破框架，但实战中散户最怕遇到“假突破真出货”。本课深入微观订单块（Order Blocks）与流动性扫荡（Liquidity Sweep），教你识破主力故意刺破阻力位打掉止损盘的陷阱；掌握局部…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m04_l02.html">
   <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "机构订单块与假突破识别 — Module 04 Lesson 02", "description": "机构订单块与假突破识别 (Price Action & Quantitative Technicals): 上一课（L01）确立了趋势突破框架，但实战中散户最怕遇到“假突破真出货”。本课深入微观订单块（Order Blocks）与流动性扫荡（Liquidity Sweep），教你识破主力故意刺破阻力位打掉止损盘的陷阱；掌握局部…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "深入解构 价格行为学与技术分析 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：理解机构订单块（Order Blocks）未成交筹码吸收本质。", "掌握标准：能够在主力发动流动性猎杀后收盘跌回阻力位下方的瞬间，准确判定假突破诱多，从容反手平多开空，获取高盈亏比利润。"]}</script>
-  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
-nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
-main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
-h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
-h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
-h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
-.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
-.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
-.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
-.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
-.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
-.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
-.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
-.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
-.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
-.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
-.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
-.kpi-sub { font-size:0.78rem; color:var(--muted); }
-.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
-.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
-.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
-.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
-.lesson-links li { margin:6px 0; font-size:0.86rem; }
-.lesson-links a { color:var(--ink); text-decoration:none; }
-.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
-.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
-pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
-footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-footer a { color:var(--muted); text-decoration:none; }
-footer a:hover { color:var(--accent); }</style>
 </head>
 <body>
-  <header>
-    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
-    <nav>
-      <a href="../en/index.html">English Overview</a>
-      <a href="../index.html#m04_l02">Interactive Lesson</a>
-      <a href="../llms.txt">llms.txt</a>
-      <a href="../legal/disclaimer.html">Disclaimer</a>
-    </nav>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../en/index.html">English Hub</a>
+        <a href="../index.html#m04_l02" class="active">Interactive Lesson</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
   </header>
-  <main>
-    <article class="card">
-      <div class="eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · Lesson 02</div>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · Lesson 02</div>
       <h1>机构订单块与假突破识别</h1>
-      <div class="meta-row">
-        <span class="pill">ID: m04_l02</span>
-        <span class="pill">Module: 价格行为学与技术分析</span>
-        <span class="pill">Est. Study Time: 40 分钟</span>
-        <span class="pill">MIT Open-Source</span>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m04_l02</span>
+        <span class="ed-pill">价格行为学与技术分析</span>
+        <span class="ed-pill">40 分钟</span>
+        <span class="ed-pill">MIT Open-Source</span>
       </div>
       <p><strong>Curriculum Context:</strong> 上一课（L01）确立了趋势突破框架，但实战中散户最怕遇到“假突破真出货”。本课深入微观订单块（Order Blocks）与流动性扫荡（Liquidity Sweep），教你识破主力故意刺破阻力位打掉止损盘的陷阱；掌握局部供需区后，下一课（L03）将其扩展为经典的底部反转形态。</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#m04_l02">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
-        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="../index.html#m04_l02">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
-    <section class="card">
+    <section class="ed-article-card">
       <h2>Learning Objectives</h2>
       <ul><li>核心内容：理解机构订单块（Order Blocks）未成交筹码吸收本质。</li><li>掌握标准：能够在主力发动流动性猎杀后收盘跌回阻力位下方的瞬间，准确判定假突破诱多，从容反手平多开空，获取高盈亏比利润。</li></ul>
       <h2>First-Principles Intuition</h2><p>想象一个主力庄家手里有 5000 万股想在高位卖掉，但如果他直接往盘口砸卖单，股价瞬间就跌停了。怎么才能让散户高高兴兴来接盘？主力会看准前高阻力位（比如 20.00 元，无数散户在 20.05 元挂了突破追多单，做空的人也在 20.05 元挂了止损买单），主力只花小钱把股价瞬间拉到 20.30 元！散户一看“突破前高了！”蜂拥冲进来抢买，主力趁机把 5000 万股卖单全部倒给追高的散户，下午收盘股价跌回 19.60 元，留下一根长长的上影线——这就是“流动性扫荡（假突破诱多）”。</p>
       <h2>Core Review Questions</h2><ul><li>机构订单块（Order Blocks）形成的微观记账原理：为什么在发生暴力脉冲（Displacement）突破前的那根“最后相反方向蜡烛线”会留存海量机构未平仓买单/卖单？机构为何倾向于在未来引导价格回踩该区域（Mitigation）？</li><li>外在流动性（BSL / SSL）与内在流动性（FVG / Order Blocks）的循环导航：请从做市商商业模式与对手盘撮合容量的角度，剖析为什么市场价格总是从一个外在流动性池扫荡至内在失衡区，再发起下一轮主推？</li></ul>
     </section>
 
-    <div class="disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="pager"><a class="btn" href="m04_l01.html">← Previous: 价格行为学与趋势结构突破</a><a class="btn" href="m04_l03.html">Next: 底部反转形态量化识别 →</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l01.html">Previous: 价格行为学与趋势结构突破</a><a class="ed-btn ed-btn-sm" href="m04_l03.html">Next: 底部反转形态量化识别</a></div>
   </main>
-  <footer>
-    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
-    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../legal/terms.html">Terms</a>
+        <a href="../legal/privacy.html">Privacy</a>
+        <a href="../index.html">Home</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

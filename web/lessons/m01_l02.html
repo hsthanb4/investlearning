@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,88 +12,96 @@
   <meta property="og:description" content="国债收益率曲线与利差倒挂 (Macroeconomics &amp; Liquidity Cycles): 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m01_l02.html">
   <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "国债收益率曲线与利差倒挂 — Module 01 Lesson 02", "description": "国债收益率曲线与利差倒挂 (Macroeconomics & Liquidity Cycles): 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "深入解构 宏观经济与流动性传导 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握利率期限结构的三次样条插值与远期利率推导。", "掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型"]}</script>
-  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
-nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
-main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
-h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
-h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
-h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
-.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
-.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
-.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
-.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
-.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
-.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
-.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
-.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
-.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
-.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
-.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
-.kpi-sub { font-size:0.78rem; color:var(--muted); }
-.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
-.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
-.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
-.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
-.lesson-links li { margin:6px 0; font-size:0.86rem; }
-.lesson-links a { color:var(--ink); text-decoration:none; }
-.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
-.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
-pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
-footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-footer a { color:var(--muted); text-decoration:none; }
-footer a:hover { color:var(--accent); }</style>
 </head>
 <body>
-  <header>
-    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
-    <nav>
-      <a href="../en/index.html">English Overview</a>
-      <a href="../index.html#m01_l02">Interactive Lesson</a>
-      <a href="../llms.txt">llms.txt</a>
-      <a href="../legal/disclaimer.html">Disclaimer</a>
-    </nav>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../en/index.html">English Hub</a>
+        <a href="../index.html#m01_l02" class="active">Interactive Lesson</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
   </header>
-  <main>
-    <article class="card">
-      <div class="eyebrow">Module 01 · Macroeconomics &amp; Liquidity Cycles · Lesson 02</div>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 01 · Macroeconomics &amp; Liquidity Cycles · Lesson 02</div>
       <h1>国债收益率曲线与利差倒挂</h1>
-      <div class="meta-row">
-        <span class="pill">ID: m01_l02</span>
-        <span class="pill">Module: 宏观经济与流动性传导</span>
-        <span class="pill">Est. Study Time: 40 分钟</span>
-        <span class="pill">MIT Open-Source</span>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m01_l02</span>
+        <span class="ed-pill">宏观经济与流动性传导</span>
+        <span class="ed-pill">40 分钟</span>
+        <span class="ed-pill">MIT Open-Source</span>
       </div>
       <p><strong>Curriculum Context:</strong> 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#m01_l02">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
-        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="../index.html#m01_l02">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
-    <section class="card">
+    <section class="ed-article-card">
       <h2>Learning Objectives</h2>
       <ul><li>核心内容：掌握利率期限结构的三次样条插值与远期利率推导。</li><li>掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型</li></ul>
       <h2>First-Principles Intuition</h2><p>正常情况下，你把钱存银行 10 年（长端利率）的利息，肯定比存 2 年（短端利率）高，因为锁定期长、风险大。如果哪天反过来了——存 2 年给 5% 利息，存 10 年反而只给 4%（利差倒挂），为什么？因为全市场的聪明资金都预见到明年经济要大衰退、央行要被迫大幅降息，所以大家疯抢 10 年期国债想提前锁住 4% 的长期收益，把 10 年期收益率买得比 2 年期还低！</p>
       <h2>Core Review Questions</h2><ul><li>为什么在历史统计中，利差刚发生倒挂的时刻（First Inversion），股票市场往往还在继续创出新高；而在倒挂结束、“曲线重新变陡”（Un-inversion / Bull Steepening）时，美股反而会迎来最惨烈的暴跌？请从货币政策转向时滞与实体违约传导的角度阐述因果逻辑。</li><li>为什么在量化估值（DCF 模型）中，实际利率（TIPS 收益率）对长久期资产（如纳斯达克科技股、生物医药）估值的压制弹性，远大于名义利率？高通胀环境如何扭曲这一折现机制？</li></ul>
     </section>
 
-    <div class="disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="pager"><a class="btn" href="m01_l01.html">← Previous: 央行资产负债表与净流动性</a><a class="btn" href="m01_l03.html">Next: 库存周期与大类资产轮动 →</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m01_l01.html">Previous: 央行资产负债表与净流动性</a><a class="ed-btn ed-btn-sm" href="m01_l03.html">Next: 库存周期与大类资产轮动</a></div>
   </main>
-  <footer>
-    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
-    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../legal/terms.html">Terms</a>
+        <a href="../legal/privacy.html">Privacy</a>
+        <a href="../index.html">Home</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

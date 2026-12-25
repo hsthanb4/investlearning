@@ -1,44 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Use | InvestLearning</title>
   <meta name="description" content="Terms of Use for InvestLearning open-source quantitative finance curriculum and deterministic Quant MCP server.">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/legal/terms.html">
-  <style>
-    :root { --bg: #faf9f6; --surface: #ffffff; --ink: #18191c; --muted: #656058; --accent: #1e3a5f; --border: #e5dfd5; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    nav { display: flex; gap: 16px; flex-wrap: wrap; }
-    main { max-width: 820px; margin: 36px auto; padding: 0 20px 60px; }
-    article { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 32px; }
-    h1 { font-family: Georgia, "Newsreader", serif; font-size: 1.9rem; margin: 0 0 8px; }
-    h2 { font-family: Georgia, "Newsreader", serif; font-size: 1.2rem; margin: 28px 0 10px; color: var(--accent); }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; }
-    footer { max-width: 820px; margin: 0 auto 40px; padding: 16px 20px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
 </head>
 <body>
-  <header>
-    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
-    <nav>
-      <a href="../en/index.html">English Overview</a>
-      <a href="../index.html">Interactive Platform</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg>
+        </span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../en/index.html">English Hub</a>
+        <a href="../index.html">Interactive Platform</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms.html" class="active">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../en/index.html" class="ed-pill-link">Overview</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
   </header>
-  <main>
-    <article>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">LEGAL &amp; LICENSING</div>
       <h1>Terms of Use</h1>
-      <div class="meta">Effective Date: 2026-12-25 · InvestLearning Open-Source Project</div>
+      <div class="ed-meta-row">
+        <span class="ed-pill">Effective: 2026-12-25</span>
+        <span class="ed-pill">MIT Open-Source License</span>
+      </div>
 
       <h2>1. Acceptance of Terms</h2>
       <p>By accessing the InvestLearning website, static lesson pages, source code, Jupyter notebooks, or Quant MCP Server, you agree to these Terms of Use and our <a href="disclaimer.html">Financial &amp; Educational Disclaimer</a>.</p>
@@ -60,9 +64,21 @@
       <p>本项目的原创教学文本、代码与量化 MCP 工具基于 <strong>MIT 开源协议</strong>按“现状（AS-IS）”提供，不作任何明示或默示担保。第三方经典书单仅提供官方开放获取来源及正版/图书馆检索入口，不托管任何受版权保护的第三方电子书。使用本项目代码或计算结果产生的一切交易盈亏与法律责任均由使用者自行承担。</p>
     </article>
   </main>
-  <footer>
-    <span>© InvestLearning Contributors · MIT License</span>
-    <span><a href="disclaimer.html">Disclaimer</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Contributors · MIT License</span>
+      <div class="ed-footer-links">
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="../index.html">Home</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function(){var S='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',M='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',b=document.getElementById('edThemeToggle');function u(){if(b)b.innerHTML=document.documentElement.getAttribute('data-theme')==='dark'?S:M;}u();if(b)b.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('investlearning_theme',n);}catch(e){}u();});})();
+  </script>
 </body>
 </html>
