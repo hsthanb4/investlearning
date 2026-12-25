@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "InvestLearning Deterministic Quant Finance MCP Server",
-    "version": "1.0.0",
-    "description": "Zero-hallucination deterministic quantitative finance JSON-RPC 2.0 MCP server exposing macro liquidity, Kelly sizing, portfolio risk (Sharpe/Sortino/VaR/CVaR), Black-Scholes Greeks & IV, and anti-lookahead backtest auditing. Educational and research purpose only; not investment advice.",
+    "version": "1.1.0",
+    "description": "Zero-hallucination deterministic quantitative finance JSON-RPC 2.0 MCP server exposing macro liquidity, Kelly sizing, portfolio risk (Sharpe/Sortino/VaR/CVaR), Black-Scholes Greeks & IV, anti-lookahead backtest auditing (with walk-forward OOS retention, cost survival matrix, and regime attribution), and institutional strategy stress testing (parameter cliff detection + seeded Monte Carlo permutation p-value). Educational and research purpose only; not investment advice.",
     "license": {
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
@@ -42,7 +42,8 @@
                   "calc_kelly_position",
                   "calc_portfolio_risk",
                   "calc_option_greeks",
-                  "run_backtest_audit"
+                  "run_backtest_audit",
+                  "run_strategy_stress_test"
                 ]
               },
               "arguments": { "type": "object" }

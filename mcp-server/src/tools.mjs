@@ -9,6 +9,7 @@ import {
   calcOptionGreeks,
   runBacktestAudit,
 } from "./math.mjs";
+import { runStrategyStressTest } from "./stress.mjs";
 
 export const TOOL_DEFINITIONS = [
   {
@@ -82,7 +83,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "run_backtest_audit",
     description:
-      "Audit a price/signal series with strict anti-lookahead execution (signal[t-1] applied to return[t]), configurable commission and slippage bps, equity curve statistics, turnover, and lookahead bias checks.",
+      "Audit a price/signal series with strict anti-lookahead execution (signal[t-1] applied to return[t]), configurable commission and slippage bps, equity curve statistics, walk-forward IS/OOS retention, round-trip transaction cost survival matrix, and macro/volatility regime attribution.",
     inputSchema: {
       type: "object",
       properties: {
@@ -102,8 +103,79 @@ export const TOOL_DEFINITIONS = [
         slippage_bps: { type: "number", description: "One-way slippage in basis points (default 5)." },
         periods_per_year: { type: "number", description: "Annualization factor (default 252)." },
         initial_capital: { type: "number", description: "Starting portfolio capital (default 100000)." },
+        include_walk_forward: {
+          type: "boolean",
+          description: "Include expanding walk-forward IS/OOS Sharpe retention audit (default true).",
+        },
+        walk_forward_folds: {
+          type: "integer",
+          minimum: 1,
+          maximum: 20,
+          description: "Number of walk-forward IS/OOS folds (default 4).",
+        },
+        cost_grid_bps: {
+          type: "array",
+          items: { type: "number" },
+          description: "Round-trip friction bps grid for cost sensitivity matrix (default [0, 5, 15, 30, 50]).",
+        },
+        regime_labels: {
+          type: "array",
+          items: { type: "string" },
+          description:
+            "Optional regime labels aligned with prices length (e.g. easing, tightening, high_vol, low_vol); auto-derives rolling volatility regimes when omitted.",
+        },
       },
       required: ["prices", "signals"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "run_strategy_stress_test",
+    description:
+      "Run institutional overfitting & stress-testing diagnostics on a parameterized strategy (ma_cross, momentum, or vol_target): +/-20% parameter cliff detection, deterministic Mulberry32 Monte Carlo permutation p-value, walk-forward OOS retention, round-trip cost survival matrix, macro/volatility regime attribution, and PASS/CAUTION/REJECT deployment verdict.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        prices: {
+          type: "array",
+          items: { type: "number" },
+          minItems: 20,
+          description: "Chronological asset price array (at least 20 positive prices).",
+        },
+        strategy: {
+          type: "string",
+          enum: ["ma_cross", "momentum", "vol_target"],
+          description: "Built-in causal strategy template to stress-test.",
+        },
+        params: {
+          type: "object",
+          description:
+            "Strategy parameters: ma_cross ({ fast, slow }), momentum ({ lookback, threshold }), or vol_target ({ lookback, target_vol, max_leverage }).",
+        },
+        allow_short: { type: "boolean", description: "Allow short (-1) signals for ma_cross/momentum (default false)." },
+        commission_bps: { type: "number", description: "One-way commission in basis points (default 5)." },
+        slippage_bps: { type: "number", description: "One-way slippage in basis points (default 5)." },
+        periods_per_year: { type: "number", description: "Annualization factor (default 252)." },
+        folds: { type: "integer", minimum: 1, maximum: 20, description: "Walk-forward IS/OOS fold count (default 4)." },
+        cost_grid_bps: {
+          type: "array",
+          items: { type: "number" },
+          description: "Round-trip friction bps grid (default [0, 5, 15, 30, 50]).",
+        },
+        n_sims: {
+          type: "integer",
+          minimum: 10,
+          maximum: 2000,
+          description: "Number of seeded Monte Carlo return permutations (default 200).",
+        },
+        seed: { type: "integer", description: "Deterministic Mulberry32 PRNG seed (default 42)." },
+        regime_labels: {
+          type: "array",
+          items: { type: "string" },
+          description: "Optional macro/volatility regime labels aligned with prices length.",
+        },
+      },
+      required: ["prices", "strategy"],
       additionalProperties: false,
     },
   },
@@ -115,6 +187,7 @@ const HANDLERS = {
   calc_portfolio_risk: (args) => calcPortfolioRisk(args),
   calc_option_greeks: (args) => calcOptionGreeks(args),
   run_backtest_audit: (args) => runBacktestAudit(args),
+  run_strategy_stress_test: (args) => runStrategyStressTest(args),
 };
 
 export function callTool(name, args = {}) {
