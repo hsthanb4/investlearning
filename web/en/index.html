@@ -35,6 +35,7 @@
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="#macro">Live Macro</a>
+        <a href="../lab/index.html">Quant Lab</a>
         <a href="#deepdives">Deep Dives</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#mcp">Quant MCP</a>
@@ -56,10 +57,10 @@
       <div>
         <div class="ed-eyebrow">OPEN-SOURCE QUANTITATIVE ENGINEERING</div>
         <h1 class="ed-hero-h1">Quantitative Finance for Humans &amp; AI Agents</h1>
-        <p class="ed-hero-sub">Ten structured modules, browser Pyodide Python execution, live Federal Reserve telemetry, and five deterministic Quant MCP tools.</p>
+        <p class="ed-hero-sub">Ten structured modules, live FRED regime radar &amp; crisis replay, Pyodide backtesting, and six deterministic Quant MCP tools.</p>
         <div class="ed-cta-row">
-          <a class="ed-btn ed-btn-primary" href="#deepdives">Read 10 English Deep Dives</a>
-          <a class="ed-btn" href="../index.html?lang=en">Launch Interactive Platform</a>
+          <a class="ed-btn ed-btn-primary" href="../lab/index.html">Open Quant &amp; Crisis Lab</a>
+          <a class="ed-btn" href="#deepdives">Read 10 English Deep Dives</a>
           <a class="ed-btn" href="#mcp">Connect Quant MCP</a>
         </div>
       </div>
@@ -184,7 +185,11 @@
           </div>
           <div class="tool-item">
             <div class="tool-item-name">run_backtest_audit</div>
-            <p class="tool-item-desc">Enforces strict anti-lookahead execution (signal[t-1] × return[t]) with commission/slippage bps and bias audit flags.</p>
+            <p class="tool-item-desc">Enforces strict anti-lookahead execution (signal[t-1] × return[t]) with walk-forward OOS retention, cost survival bps, and regime attribution.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-name">run_strategy_stress_test</div>
+            <p class="tool-item-desc">Overfitting gate: ±20% parameter cliff detection, seeded Monte Carlo permutation p-value, breakeven friction bps, and PASS/CAUTION/REJECT verdict.</p>
           </div>
         </div>
 
@@ -301,6 +306,7 @@
     <div class="ed-footer-inner">
       <span>InvestLearning Contributors · MIT License</span>
       <div class="ed-footer-links">
+        <a href="../lab/index.html">Quant Lab</a>
         <a href="pricing.html">Pricing</a>
         <a href="../widget/macro-liquidity.html">Macro Widget</a>
         <a href="../legal/disclaimer.html">Disclaimer</a>

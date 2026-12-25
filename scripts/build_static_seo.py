@@ -408,6 +408,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="#macro">Live Macro</a>
+        <a href="../lab/index.html">Quant Lab</a>
         <a href="#deepdives">Deep Dives</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#mcp">Quant MCP</a>
@@ -429,10 +430,10 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       <div>
         <div class="ed-eyebrow">OPEN-SOURCE QUANTITATIVE ENGINEERING</div>
         <h1 class="ed-hero-h1">Quantitative Finance for Humans &amp; AI Agents</h1>
-        <p class="ed-hero-sub">Ten structured modules, browser Pyodide Python execution, live Federal Reserve telemetry, and five deterministic Quant MCP tools.</p>
+        <p class="ed-hero-sub">Ten structured modules, live FRED regime radar &amp; crisis replay, Pyodide backtesting, and six deterministic Quant MCP tools.</p>
         <div class="ed-cta-row">
-          <a class="ed-btn ed-btn-primary" href="#deepdives">Read 10 English Deep Dives</a>
-          <a class="ed-btn" href="../index.html?lang=en">Launch Interactive Platform</a>
+          <a class="ed-btn ed-btn-primary" href="../lab/index.html">Open Quant &amp; Crisis Lab</a>
+          <a class="ed-btn" href="#deepdives">Read 10 English Deep Dives</a>
           <a class="ed-btn" href="#mcp">Connect Quant MCP</a>
         </div>
       </div>
@@ -557,7 +558,11 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
           </div>
           <div class="tool-item">
             <div class="tool-item-name">run_backtest_audit</div>
-            <p class="tool-item-desc">Enforces strict anti-lookahead execution (signal[t-1] × return[t]) with commission/slippage bps and bias audit flags.</p>
+            <p class="tool-item-desc">Enforces strict anti-lookahead execution (signal[t-1] × return[t]) with walk-forward OOS retention, cost survival bps, and regime attribution.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-item-name">run_strategy_stress_test</div>
+            <p class="tool-item-desc">Overfitting gate: ±20% parameter cliff detection, seeded Monte Carlo permutation p-value, breakeven friction bps, and PASS/CAUTION/REJECT verdict.</p>
           </div>
         </div>
 
@@ -674,6 +679,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     <div class="ed-footer-inner">
       <span>InvestLearning Contributors · MIT License</span>
       <div class="ed-footer-links">
+        <a href="../lab/index.html">Quant Lab</a>
         <a href="pricing.html">Pricing</a>
         <a href="../widget/macro-liquidity.html">Macro Widget</a>
         <a href="../legal/disclaimer.html">Disclaimer</a>
@@ -844,6 +850,7 @@ def build_sitemap(lesson_ids: list[str], en_deepdive_ids: list[str]) -> None:
         [
             (f"{BASE_URL}/", "1.0"),
             (f"{BASE_URL}/en/", "0.9"),
+            (f"{BASE_URL}/lab/", "0.9"),
             (f"{BASE_URL}/en/pricing.html", "0.8"),
             (f"{BASE_URL}/widget/macro-liquidity.html", "0.7"),
             (f"{BASE_URL}/llms.txt", "0.8"),
@@ -909,10 +916,13 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
         "",
         "## Core Entry Points",
         f"- [English Overview & Quant MCP Guide]({BASE_URL}/en/)",
+        f"- [Quant Research & Historical Crisis Lab (FRED Radar, Blind Replay & Pyodide Backtest)]({BASE_URL}/lab/)",
         f"- [Pricing: Open Core ($0), Quant Pro & HTTP 402 Agent API]({BASE_URL}/en/pricing.html)",
         f"- [Embeddable Live Macro Net Liquidity Widget]({BASE_URL}/widget/macro-liquidity.html)",
         f"- [Interactive Platform (ZH/EN)]({BASE_URL}/)",
         f"- [Live Macro Liquidity JSON]({BASE_URL}/js/live-market-data.json) — Updated {live_data.get('updated_at', '')}; Net Liquidity ${fed.get('net_liquidity_b', '')}B, 10Y-2Y {yc.get('spread_bps', '')} bps",
+        f"- [Historical Macro Regime JSON (FRED 2007-2026 Weekly)]({BASE_URL}/data/macro-history.json)",
+        f"- [Anonymized Historical Crisis Episodes JSON (FRED)]({BASE_URL}/data/crisis-episodes.json)",
         f"- [A2A Agent Discovery Card]({BASE_URL}/.well-known/agent-card.json)",
         f"- [Quant Risk Auditor Agent Skill]({REPO_URL}/tree/main/skills/quant-risk-auditor)",
         f"- [GitHub Repository & MCP Server (`npx -y investlearning-mcp`)]({REPO_URL})",
@@ -922,7 +932,8 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
         "- `calc_kelly_position`: Compute exact full/half Kelly sizing, geometric growth drag (g = mu - 0.5*sigma^2), and drawdown cap.",
         "- `calc_portfolio_risk`: Compute annualized return, volatility, Sharpe, Sortino, Max Drawdown, and historical VaR/CVaR (95%/99%).",
         "- `calc_option_greeks`: Exact Black-Scholes-Merton price, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility.",
-        "- `run_backtest_audit`: Strict anti-lookahead (signal[t-1] * return[t]) backtest with commission/slippage bps and bias flags.",
+        "- `run_backtest_audit`: Strict anti-lookahead (signal[t-1] * return[t]) backtest with walk-forward IS/OOS retention, cost survival matrix, and regime attribution.",
+        "- `run_strategy_stress_test`: Institutional overfitting & stress test (+/-20% parameter cliff detection, seeded Monte Carlo permutation p-value, breakeven friction bps, regime vulnerability, and PASS/CAUTION/REJECT verdict).",
         "",
         "## Flagship Native English Deep-Dive Lessons (10 Modules)",
     ]
@@ -963,9 +974,9 @@ def build_agent_card() -> None:
     well_known.mkdir(parents=True, exist_ok=True)
     card = {
         "name": "InvestLearning Quant Finance Agent",
-        "description": "Deterministic quantitative finance calculation tools (macro liquidity, Kelly sizing, portfolio risk/VaR/CVaR, Black-Scholes Greeks/IV, anti-lookahead backtest audit) and 46-lesson open-source curriculum index. Educational and research purpose only; not investment advice.",
+        "description": "Deterministic quantitative finance calculation & institutional strategy stress-testing tools (macro liquidity, Kelly sizing, portfolio risk/VaR/CVaR, Black-Scholes Greeks/IV, anti-lookahead walk-forward backtest audit, parameter cliff & Monte Carlo overfitting stress test) plus 46-lesson open-source curriculum index. Educational and research purpose only; not investment advice.",
         "url": f"{BASE_URL}/en/",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "provider": {"organization": "InvestLearning Open-Source Project", "url": REPO_URL},
         "documentationUrl": f"{BASE_URL}/llms.txt",
         "capabilities": {
@@ -1014,9 +1025,15 @@ def build_agent_card() -> None:
             },
             {
                 "id": "run_backtest_audit",
-                "name": "Anti-Lookahead Backtest & Cost Audit",
-                "description": "Enforces signal[t-1] * return[t] execution with commission/slippage bps and reports lookahead bias flags.",
-                "tags": ["backtest", "lookahead-bias", "slippage", "audit"],
+                "name": "Anti-Lookahead Backtest, Walk-Forward & Regime Audit",
+                "description": "Enforces signal[t-1] * return[t] execution with commission/slippage bps, walk-forward IS/OOS Sharpe retention, round-trip cost survival matrix, and macro/volatility regime attribution.",
+                "tags": ["backtest", "lookahead-bias", "walk-forward", "slippage", "regime-attribution", "audit"],
+            },
+            {
+                "id": "run_strategy_stress_test",
+                "name": "Institutional Strategy Overfitting & Stress Test",
+                "description": "Evaluates parameterized strategies (ma_cross, momentum, vol_target) via +/-20% parameter cliff detection, seeded Mulberry32 Monte Carlo permutation p-value, walk-forward retention, breakeven transaction cost bps, regime vulnerability warnings, and PASS/CAUTION/REJECT deployment verdict.",
+                "tags": ["stress-test", "overfitting", "parameter-cliff", "monte-carlo", "walk-forward", "regime-attribution"],
             },
         ],
         "legal": {

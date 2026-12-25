@@ -24,15 +24,17 @@ jobs:
           python-version: '3.12'
 
       - name: Fetch Live FRED & Market Data
-        run: python3 scripts/fetch_live_data.py
+        run: |
+          python3 scripts/fetch_live_data.py
+          python3 scripts/build_historical_datasets.py
 
       - name: Commit and Push Updated Live Data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -n $(git status --porcelain web/js/live-market-data.json) ]]; then
-            git add web/js/live-market-data.json
-            git commit -m "chore(data): auto-update live FRED & market data snapshot [skip ci]"
+          if [[ -n $(git status --porcelain web/js/live-market-data.json web/data/macro-history.json web/data/crisis-episodes.json) ]]; then
+            git add web/js/live-market-data.json web/data/macro-history.json web/data/crisis-episodes.json
+            git commit -m "chore(data): auto-update live FRED & historical regime snapshots [skip ci]"
             git push origin main
             git subtree push --prefix web origin gh-pages
           else
