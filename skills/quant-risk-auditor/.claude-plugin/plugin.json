@@ -1,7 +1,7 @@
 {
   "name": "quant-risk-auditor",
-  "version": "1.0.0",
-  "description": "Deterministic quantitative risk audit skill enforcing anti-lookahead backtests, fractional Kelly sizing, VaR/CVaR tail risk checks, BSM Greeks validation, and live Fed Net Liquidity context via investlearning-mcp.",
+  "version": "1.1.0",
+  "description": "5-gate deterministic quantitative risk & overfitting audit skill enforcing anti-lookahead backtests, walk-forward OOS retention, parameter cliff & seeded Monte Carlo permutation stress tests, breakeven cost survival, regime attribution, fractional Kelly sizing, VaR/CVaR checks, BSM Greeks validation, and live Fed Net Liquidity context via investlearning-mcp.",
   "author": {
     "name": "InvestLearning Contributors",
     "url": "https://github.com/hsthanb4/investlearning"
@@ -13,6 +13,10 @@
     "quantitative-finance",
     "risk-management",
     "backtest-audit",
+    "walk-forward",
+    "stress-testing",
+    "overfitting",
+    "monte-carlo",
     "kelly-criterion",
     "black-scholes",
     "mcp"

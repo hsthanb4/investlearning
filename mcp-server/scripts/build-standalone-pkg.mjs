@@ -2,7 +2,7 @@
 /**
  * Stage standalone vendor data for `investlearning-mcp`, pack tarball via `npm pack`,
  * extract to a fresh /tmp directory outside the repo, and execute a real stdio
- * JSON-RPC 2.0 smoke test covering initialize, tools/list, and all 5 tools.
+ * JSON-RPC 2.0 smoke test covering initialize, tools/list, and all 6 tools.
  */
 
 import assert from "node:assert/strict";
@@ -26,7 +26,7 @@ function syncVendorAssets() {
 
   const cardSrc = path.join(REPO_ROOT, "web/.well-known/agent-card.json");
   const cardDst = path.join(VENDOR_DIR, "agent-card.json");
-  if (fs.existsSync(cardSrc)) {
+  if (!fs.existsSync(cardDst) && fs.existsSync(cardSrc)) {
     fs.copyFileSync(cardSrc, cardDst);
   }
 
@@ -94,7 +94,12 @@ async function runStdioSmokeTest(cliPath, cwd) {
       "calc_portfolio_risk",
       "get_macro_liquidity",
       "run_backtest_audit",
+      "run_strategy_stress_test",
     ]);
+
+    const smokePrices = Array.from({ length: 64 }, (_, i) =>
+      Number((100 * Math.exp(0.002 * i + 0.08 * Math.sin(i / 6))).toFixed(4))
+    );
 
     const calls = [
       { id: 3, name: "get_macro_liquidity", args: {} },
@@ -110,12 +115,22 @@ async function runStdioSmokeTest(cliPath, cwd) {
         name: "run_backtest_audit",
         args: { prices: [100, 100, 110, 110], signals: [0, 1, 0, 0], commission_bps: 5, slippage_bps: 5 },
       },
+      {
+        id: 8,
+        name: "run_strategy_stress_test",
+        args: { prices: smokePrices, strategy: "ma_cross", params: { fast: 5, slow: 15 }, n_sims: 50, seed: 42 },
+      },
     ];
 
     for (const c of calls) {
       const resp = await sendRpc(c.id, "tools/call", { name: c.name, arguments: c.args });
       assert.equal(resp.result.isError, false, `${c.name} returned error: ${JSON.stringify(resp)}`);
       assert.ok(resp.result.structuredContent, `${c.name} missing structuredContent`);
+      if (c.name === "run_strategy_stress_test") {
+        assert.ok(["PASS", "CAUTION", "REJECT"].includes(resp.result.structuredContent.deployment_verdict));
+        assert.equal(typeof resp.result.structuredContent.monte_carlo.p_value, "number");
+        assert.equal(typeof resp.result.structuredContent.parameter_sensitivity.cliff_ratio, "number");
+      }
     }
 
     assert.equal(stderrBuf.trim(), "", `Unexpected stderr output: ${stderrBuf}`);
@@ -145,16 +160,25 @@ async function main() {
 
     const pkgRoot = path.join(extractDir, "package");
     const cliPath = path.join(pkgRoot, "src/cli.mjs");
+    const stressPath = path.join(pkgRoot, "src/stress.mjs");
+    const stressCorePath = path.join(pkgRoot, "src/stress-core.mjs");
     const vendorLivePath = path.join(pkgRoot, "vendor/live-market-data.json");
+    const vendorCardPath = path.join(pkgRoot, "vendor/agent-card.json");
 
     assert.ok(fs.existsSync(cliPath), "Extracted package missing src/cli.mjs");
+    assert.ok(fs.existsSync(stressPath), "Extracted package missing src/stress.mjs");
+    assert.ok(fs.existsSync(stressCorePath), "Extracted package missing src/stress-core.mjs");
     assert.ok(fs.existsSync(vendorLivePath), "Extracted package missing vendor/live-market-data.json");
+    assert.ok(fs.existsSync(vendorCardPath), "Extracted package missing vendor/agent-card.json");
+
+    const packedCard = JSON.parse(fs.readFileSync(vendorCardPath, "utf-8"));
+    assert.equal(packedCard.skills.length, 6, "Packed vendor/agent-card.json must list all 6 skills");
 
     await runStdioSmokeTest(cliPath, extractDir);
 
     const tgzSize = fs.statSync(tarballPath).size;
     console.log(
-      `PASS: Packed ${tarballName} (${(tgzSize / 1024).toFixed(1)} KB), extracted to ${extractDir}, and verified all 5 MCP tools over real stdio JSON-RPC 2.0.`
+      `PASS: Packed ${tarballName} (${(tgzSize / 1024).toFixed(1)} KB), extracted to ${extractDir}, and verified all 6 MCP tools over real stdio JSON-RPC 2.0.`
     );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

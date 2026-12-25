@@ -6,6 +6,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  DEFAULT_COST_GRID_BPS,
+  simulateCausalSeries,
+  walkForwardAudit,
+  costSensitivityMatrix,
+  regimeAttribution,
+  runStrategyStressTest,
+} from "./stress.mjs";
+
+export { walkForwardAudit, costSensitivityMatrix, regimeAttribution, runStrategyStressTest };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const VENDOR_LIVE_DATA_PATH = path.resolve(__dirname, "../vendor/live-market-data.json");
@@ -367,7 +377,7 @@ export function calcOptionGreeks(params = {}) {
   };
 }
 
-/** Tool 5: Strict anti-lookahead backtest audit with transaction cost & bias checks */
+/** Tool 5: Strict anti-lookahead backtest audit with walk-forward, cost survival, and regime attribution */
 export function runBacktestAudit(params = {}) {
   const {
     prices,
@@ -376,6 +386,10 @@ export function runBacktestAudit(params = {}) {
     slippage_bps = 5,
     periods_per_year = 252,
     initial_capital = 100000,
+    include_walk_forward = true,
+    walk_forward_folds = 4,
+    cost_grid_bps = DEFAULT_COST_GRID_BPS,
+    regime_labels,
   } = params;
 
   if (!Array.isArray(prices) || prices.length < 3) {
@@ -394,39 +408,22 @@ export function runBacktestAudit(params = {}) {
   assertFiniteNumber(periods_per_year, "periods_per_year");
   assertFiniteNumber(initial_capital, "initial_capital");
   if (commission_bps < 0 || slippage_bps < 0) throw new Error("Cost bps parameters must be >= 0.");
+  if (typeof include_walk_forward !== "boolean") {
+    throw new Error("Parameter 'include_walk_forward' must be a boolean.");
+  }
 
-  const totalCostRate = (commission_bps + slippage_bps) / 10000;
-  const netReturns = [];
-  const grossReturns = [];
-  const naiveLookaheadReturns = [];
+  const oneWayCostBps = commission_bps + slippage_bps;
+  const sim = simulateCausalSeries(prices, signals, oneWayCostBps);
+  const { assetReturns, grossReturns, netReturns, totalTurnover, totalCostDrag, tradeCount } = sim;
+
+  const naiveLookaheadReturns = new Array(netReturns.length);
   const equityCurve = [initial_capital];
-
-  let prevPos = 0;
-  let totalTurnover = 0;
-  let totalCostDrag = 0;
-  let tradeCount = 0;
   let equity = initial_capital;
 
-  // Strict causal execution: position for bar t is signal[t - 1]
-  for (let t = 1; t < prices.length; t++) {
-    const assetRet = prices[t] / prices[t - 1] - 1;
-    const pos = signals[t - 1];
-    const deltaPos = Math.abs(pos - prevPos);
-    const cost = deltaPos * totalCostRate;
-
-    if (deltaPos > 1e-12) tradeCount++;
-    totalTurnover += deltaPos;
-    totalCostDrag += cost;
-
-    const grossRet = pos * assetRet;
-    const netRet = grossRet - cost;
-    grossReturns.push(grossRet);
-    netReturns.push(netRet);
-    naiveLookaheadReturns.push(signals[t] * assetRet);
-
-    equity *= 1 + netRet;
+  for (let i = 0; i < netReturns.length; i++) {
+    naiveLookaheadReturns[i] = signals[i + 1] * assetReturns[i];
+    equity *= 1 + netReturns[i];
     equityCurve.push(round(equity, 2));
-    prevPos = pos;
   }
 
   const netStats = calcPortfolioRisk({ returns: netReturns, periods_per_year });
@@ -434,6 +431,34 @@ export function runBacktestAudit(params = {}) {
   const naiveCum = naiveLookaheadReturns.reduce((eq, r) => eq * (1 + r), 1) - 1;
   const lookaheadGap = naiveCum - grossCum;
   const annualizedTurnover = (totalTurnover / netReturns.length) * periods_per_year;
+
+  const walkForward = include_walk_forward
+    ? walkForwardAudit({
+        prices,
+        signals,
+        folds: walk_forward_folds,
+        commission_bps,
+        slippage_bps,
+        periods_per_year,
+        _sim: sim,
+      })
+    : null;
+  const costSensitivity = costSensitivityMatrix({
+    prices,
+    signals,
+    cost_grid_bps,
+    periods_per_year,
+    _sim: sim,
+  });
+  const regimes = regimeAttribution({
+    prices,
+    signals,
+    regime_labels,
+    commission_bps,
+    slippage_bps,
+    periods_per_year,
+    _sim: sim,
+  });
 
   return {
     execution_rule: "position[t] = signal[t - 1] applied to return[t] = prices[t]/prices[t - 1] - 1",
@@ -451,7 +476,7 @@ export function runBacktestAudit(params = {}) {
     trade_count: tradeCount,
     total_turnover: round(totalTurnover),
     annualized_turnover: round(annualizedTurnover),
-    total_cost_bps_per_side: commission_bps + slippage_bps,
+    total_cost_bps_per_side: oneWayCostBps,
     cumulative_cost_drag: round(totalCostDrag),
     equity_curve: equityCurve,
     bias_checks: {
@@ -462,6 +487,9 @@ export function runBacktestAudit(params = {}) {
       high_turnover_warning: annualizedTurnover > 50,
       cost_erosion_warning: grossCum > 0 && totalCostDrag > 0.3 * grossCum,
     },
+    walk_forward: walkForward,
+    cost_sensitivity: costSensitivity,
+    regime_attribution: regimes,
     disclaimer: DISCLAIMER,
   };
 }

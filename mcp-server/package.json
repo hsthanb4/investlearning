@@ -1,6 +1,6 @@
 {
   "name": "investlearning-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Deterministic Quantitative Finance MCP Server (stdio & Streamable HTTP JSON-RPC 2.0) for InvestLearning",
   "type": "module",
   "license": "MIT",
@@ -15,6 +15,9 @@
     "model-context-protocol",
     "quantitative-finance",
     "backtest",
+    "walk-forward",
+    "stress-testing",
+    "monte-carlo",
     "kelly-criterion",
     "black-scholes",
     "macro-liquidity"

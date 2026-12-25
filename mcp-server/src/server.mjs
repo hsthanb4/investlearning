@@ -22,7 +22,7 @@ const AGENT_CARD_PATH = fs.existsSync(VENDOR_AGENT_CARD_PATH) ? VENDOR_AGENT_CAR
 
 const SERVER_INFO = {
   name: "investlearning-quant-mcp",
-  version: "1.0.0",
+  version: "1.1.0",
 };
 const PROTOCOL_VERSION = "2025-03-26";
 
