@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvestLearning | Quantitative Research &amp; Historical Crisis Lab</title>
+  <meta name="description" content="Zero-server interactive quantitative research lab powered by public Federal Reserve (FRED) historical data: Macro Regime Percentile & Similarity Radar, Blind Historical Crisis Replay Simulator, and Client-Side Pyodide Backtest Lab.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/editorial.css">
+  <link rel="stylesheet" href="./lab.css">
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../en/index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg>
+        </span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Lab navigation">
+        <a href="#radar" data-nav-tab="radar" data-i18n="nav_radar">Regime Radar</a>
+        <a href="#replay" data-nav-tab="replay" data-i18n="nav_replay">Crisis Replay</a>
+        <a href="#backtest" data-nav-tab="backtest" data-i18n="nav_backtest">Pyodide Backtest</a>
+        <a href="../en/index.html" data-i18n="nav_home">Curriculum</a>
+      </nav>
+      <div class="ed-header-actions">
+        <button type="button" class="ed-pill-link" id="langToggleBtn" aria-label="Switch language">中文</button>
+        <button type="button" class="ed-icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener" class="ed-icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab-main">
+    <div class="lab-disclaimer" role="note">
+      <div class="lab-disclaimer-left">
+        <span class="lab-disclaimer-tag" data-i18n="disc_tag">Educational Only</span>
+        <span data-i18n="disc_text">Educational &amp; Historical Reference Only — Not Financial Advice. Powered exclusively by public Federal Reserve (FRED) historical time series.</span>
+      </div>
+      <span class="tabular" id="datasetMetaStamp">FRED 2007-2026</span>
+    </div>
+
+    <section class="lab-hero">
+      <div class="lab-hero-copy">
+        <div class="ed-eyebrow" data-i18n="hero_eyebrow">ZERO-SERVER QUANTITATIVE RESEARCH LAB</div>
+        <h1 class="lab-hero-h1" data-i18n="hero_title">Macro Regime Radar, Crisis Replay &amp; Client-Side Backtest Lab</h1>
+        <p class="lab-hero-sub" data-i18n="hero_sub">Inspect 20 years of Federal Reserve liquidity and credit cycles, stress-test portfolio discipline in blind historical crises, and run anti-lookahead NumPy/Pandas backtests locally in WebAssembly.</p>
+      </div>
+      <div class="lab-meta-pills">
+        <span class="lab-meta-pill" id="metaWeeksPill">-- weeks</span>
+        <span class="lab-meta-pill" id="metaLatestPill">Latest: --</span>
+        <span class="lab-meta-pill" data-i18n="meta_cost">$0/mo · 100% Client-Side</span>
+      </div>
+    </section>
+
+    <div class="lab-tabs" role="tablist" aria-label="Research Lab Modules">
+      <button type="button" class="lab-tab-btn active" role="tab" aria-selected="true" data-tab="radar" id="tabBtnRadar">
+        <span class="lab-tab-kicker">01 · FRED MACRO</span>
+        <span class="lab-tab-title" data-i18n="tab_radar">Macro Regime Percentile &amp; Similarity Radar</span>
+      </button>
+      <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-tab="replay" id="tabBtnReplay">
+        <span class="lab-tab-kicker">02 · BEHAVIORAL SIM</span>
+        <span class="lab-tab-title" data-i18n="tab_replay">Blind Historical Crisis Replay</span>
+      </button>
+      <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-tab="backtest" id="tabBtnBacktest">
+        <span class="lab-tab-kicker">03 · PYODIDE WASM</span>
+        <span class="lab-tab-title" data-i18n="tab_backtest">Zero-Server Real-Data Backtest Lab</span>
+      </button>
+    </div>
+
+    <!-- ============================================================
+         TAB 1: MACRO REGIME PERCENTILE & SIMILARITY RADAR
+         ============================================================ -->
+    <section class="lab-panel active" id="panel-radar" role="tabpanel" aria-labelledby="tabBtnRadar">
+      <div class="lab-toolbar">
+        <div class="lab-toolbar-group" style="flex:1 1 320px;">
+          <span class="lab-label" data-i18n="radar_inspect_date">Inspect Week</span>
+          <input type="range" id="radarDateSlider" class="lab-range" min="52" max="1000" value="1000" style="flex:1 1 180px; min-width:140px;" aria-label="Select historical week">
+          <span class="tabular" id="radarSelectedDate" style="font-weight:700; min-width:92px;">----</span>
+        </div>
+        <div class="lab-toolbar-group">
+          <div class="lab-seg" role="group" aria-label="Quick date presets">
+            <button type="button" class="lab-seg-btn active" data-radar-jump="latest" data-i18n="jump_latest">Latest</button>
+            <button type="button" class="lab-seg-btn" data-radar-jump="2008-10-15">2008 GFC</button>
+            <button type="button" class="lab-seg-btn" data-radar-jump="2020-03-18">2020 COVID</button>
+            <button type="button" class="lab-seg-btn" data-radar-jump="2022-10-12">2022 Hike</button>
+          </div>
+          <div class="lab-seg" role="group" aria-label="Percentile lookback window">
+            <button type="button" class="lab-seg-btn active" data-radar-window="p5y">5Y</button>
+            <button type="button" class="lab-seg-btn" data-radar-window="p10y">10Y</button>
+            <button type="button" class="lab-seg-btn" data-radar-window="pAll" data-i18n="win_all">All (20Y)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gauge-grid" id="radarGauges"></div>
+
+      <div class="lab-card">
+        <div class="lab-card-head">
+          <div>
+            <h2 class="lab-card-title" data-i18n="radar_chart_title">Multi-Year FRED Historical Series &amp; Similar Regime Markers</h2>
+            <p class="lab-card-sub" data-i18n="radar_chart_sub">Strictly causal Wednesday alignment (2007–2026). Vertical callouts mark the inspected week and Top 3 historically similar regimes.</p>
+          </div>
+          <div class="lab-seg" role="group" aria-label="Chart metric selector" id="radarMetricSeg">
+            <button type="button" class="lab-seg-btn active" data-radar-metric="nl" data-i18n="m_nl">Net Liquidity</button>
+            <button type="button" class="lab-seg-btn" data-radar-metric="yc" data-i18n="m_yc">10Y-2Y</button>
+            <button type="button" class="lab-seg-btn" data-radar-metric="vix">VIX</button>
+            <button type="button" class="lab-seg-btn" data-radar-metric="cs" data-i18n="m_cs">Credit Spread</button>
+            <button type="button" class="lab-seg-btn" data-radar-metric="ndx">NASDAQ</button>
+          </div>
+        </div>
+        <div class="chart-hover-bar" id="radarHoverBar">
+          <span id="radarHoverDate">Hover chart to inspect weekly observation</span>
+          <span id="radarHoverVals">--</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="radarSvg" class="chart-svg" viewBox="0 0 960 280" role="img" aria-label="Multi-year Federal Reserve macro history chart"></svg>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="lab-card-head" style="margin-bottom:10px;">
+          <div>
+            <h2 class="lab-card-title" data-i18n="similar_title">Top 3 Historically Similar Macro Regimes</h2>
+            <p class="lab-card-sub" data-i18n="similar_sub">Matched via z-score RMS Euclidean distance across Net Liquidity 4W impulse, 10Y-2Y spread, VIX, and Baa-10Y credit spread with 52-week minimum separation. Forward NASDAQ statistics are historical reference distributions only — not predictions.</p>
+          </div>
+        </div>
+        <div class="similar-grid" id="similarRegimesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: BLIND HISTORICAL CRISIS REPLAY SIMULATOR
+         ============================================================ -->
+    <section class="lab-panel" id="panel-replay" role="tabpanel" aria-labelledby="tabBtnReplay">
+      <div class="episode-grid" id="episodeSelector"></div>
+
+      <div class="hud-strip">
+        <div class="hud-cell">
+          <div class="lab-label" data-i18n="hud_equity">Portfolio Equity</div>
+          <div class="hud-val" id="hudEquity">$100,000</div>
+          <div class="hud-sub" id="hudReturn">0.00%</div>
+        </div>
+        <div class="hud-cell">
+          <div class="lab-label" data-i18n="hud_dd">Max Drawdown</div>
+          <div class="hud-val" id="hudMaxDd">0.00%</div>
+          <div class="hud-sub" id="hudStatusNote" data-i18n="hud_blind_mode">Blind Period Active</div>
+        </div>
+        <div class="hud-cell">
+          <div class="lab-label" data-i18n="hud_alloc">Equity / Cash</div>
+          <div class="hud-val" id="hudAlloc">60% / 40%</div>
+          <div class="hud-sub" id="hudCashRate">Cash: FRED 2Y</div>
+        </div>
+        <div class="hud-cell">
+          <div class="lab-label" data-i18n="hud_cost">Tx Cost (10 bps)</div>
+          <div class="hud-val" id="hudTxCost">$0</div>
+          <div class="hud-sub" id="hudTrades">0 rebalances</div>
+        </div>
+        <div class="hud-cell">
+          <div class="lab-label" data-i18n="hud_progress">Horizon</div>
+          <div class="hud-val" id="hudProgress">W0 / 0</div>
+          <div class="hud-sub" id="hudProgressPct">0% complete</div>
+        </div>
+      </div>
+
+      <div class="replay-layout">
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <div>
+              <h2 class="lab-card-title" id="replayChartTitle">Episode A — Progressive Blind Tape</h2>
+              <p class="lab-card-sub" data-i18n="replay_chart_sub">Real weekly FRED NASDAQ Composite normalized to 100.0 at Week 0. Dates remain masked until completion.</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span><span data-i18n="leg_price">Indexed Price</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--status-amber);"></span><span>VIX</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--status-emerald);"></span><span>10Y-2Y</span></span>
+            </div>
+          </div>
+          <div class="telemetry-inline" id="replayTelemetryStrip"></div>
+          <div class="chart-wrap">
+            <svg id="replaySvg" class="chart-svg" viewBox="0 0 740 340" role="img" aria-label="Progressive blind historical crisis price and macro telemetry chart"></svg>
+          </div>
+        </div>
+
+        <div class="lab-card">
+          <div class="control-block">
+            <div class="alloc-readout">
+              <span class="lab-label" data-i18n="ctrl_target_alloc">Target Equity Allocation</span>
+              <span class="alloc-big" id="allocValueLabel">60%</span>
+            </div>
+            <input type="range" id="allocSlider" class="lab-range" min="0" max="100" step="5" value="60" style="width:100%;" aria-label="Target equity allocation percent">
+            <div class="quick-alloc-row">
+              <button type="button" class="ed-btn ed-btn-sm" data-quick-alloc="0" data-i18n="alloc_cash">Cash 0%</button>
+              <button type="button" class="ed-btn ed-btn-sm" data-quick-alloc="20" data-i18n="alloc_def">Def 20%</button>
+              <button type="button" class="ed-btn ed-btn-sm" data-quick-alloc="60" data-i18n="alloc_bal">Bal 60%</button>
+              <button type="button" class="ed-btn ed-btn-sm" data-quick-alloc="100" data-i18n="alloc_full">Full 100%</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div>
+                <label class="lab-label" for="trailingStopSelect" data-i18n="ctrl_stop" style="display:block; margin-bottom:6px;">Trailing Stop</label>
+                <select id="trailingStopSelect" class="lab-select" style="width:100%;">
+                  <option value="0" data-i18n="stop_off">Off</option>
+                  <option value="0.10">10% Equity DD</option>
+                  <option value="0.15">15% Equity DD</option>
+                  <option value="0.20">20% Equity DD</option>
+                </select>
+              </div>
+              <div>
+                <label class="lab-label" for="cashYieldSelect" data-i18n="ctrl_cash_yield" style="display:block; margin-bottom:6px;">Cash Yield</label>
+                <select id="cashYieldSelect" class="lab-select" style="width:100%;">
+                  <option value="1" data-i18n="cash_dgs2">FRED 2Y Yield</option>
+                  <option value="0" data-i18n="cash_zero">0% Idle Cash</option>
+                </select>
+              </div>
+            </div>
+            <div class="stop-alert" id="replayStopAlert"></div>
+          </div>
+
+          <div class="control-block">
+            <span class="lab-label" data-i18n="ctrl_step" style="display:block;">Step Forward</span>
+            <div class="step-btn-row">
+              <button type="button" class="ed-btn ed-btn-primary ed-btn-sm" id="step1Btn">+1 Week</button>
+              <button type="button" class="ed-btn ed-btn-sm" id="step4Btn">+4 Weeks</button>
+              <button type="button" class="ed-btn ed-btn-sm" id="autoPlayBtn" data-i18n="btn_autoplay">Auto Play</button>
+              <button type="button" class="ed-btn ed-btn-sm" id="finishReplayBtn" data-i18n="btn_finish">Complete &amp; Reveal</button>
+            </div>
+            <button type="button" class="ed-btn ed-btn-sm" id="resetReplayBtn" style="width:100%; margin-top:8px;" data-i18n="btn_reset">Reset Episode</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-panel" id="replayRevealPanel">
+        <div class="reveal-banner">
+          <div class="ed-eyebrow" id="revealPeriodTag">HISTORICAL REVEAL</div>
+          <h3 id="revealTitle"></h3>
+          <p id="revealSummary"></p>
+          <ul class="reveal-lessons" id="revealLessons"></ul>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-card-head">
+            <div>
+              <h3 class="lab-card-title" data-i18n="sc_title">Behavioral Post-Mortem Scorecard</h3>
+              <p class="lab-card-sub" data-i18n="sc_sub">Your net-of-cost equity path vs 100% Buy &amp; Hold, plus Disposition Effect and Half-Kelly sizing discipline audit.</p>
+            </div>
+            <div class="lab-toolbar-group">
+              <button type="button" class="ed-btn ed-btn-primary ed-btn-sm" id="copyScorecardBtn" data-i18n="btn_copy_sc">Copy Scorecard Summary</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="scorecardSvg" class="chart-svg" viewBox="0 0 920 260" role="img" aria-label="Portfolio vs Buy and Hold post-mortem equity curve"></svg>
+          </div>
+          <div class="scorecard-grid" id="scorecardMetrics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: ZERO-SERVER PYODIDE REAL-DATA BACKTEST LAB
+         ============================================================ -->
+    <section class="lab-panel" id="panel-backtest" role="tabpanel" aria-labelledby="tabBtnBacktest">
+      <div class="lab-toolbar">
+        <div class="lab-toolbar-group">
+          <span class="lab-label" data-i18n="bt_preset">Preset</span>
+          <div class="lab-seg" role="group" aria-label="Backtest strategy presets" id="btPresetSeg">
+            <button type="button" class="lab-seg-btn active" data-bt-preset="dual_ma" data-i18n="p_dual_ma">Dual MA Trend</button>
+            <button type="button" class="lab-seg-btn" data-bt-preset="macro_regime" data-i18n="p_macro">Macro Liquidity Regime</button>
+            <button type="button" class="lab-seg-btn" data-bt-preset="inv_vol" data-i18n="p_inv_vol">Inverse-Vol Target</button>
+          </div>
+        </div>
+        <div class="lab-toolbar-group">
+          <label class="lab-label" for="btCostBps">Cost (bps)</label>
+          <input type="number" id="btCostBps" class="lab-input" value="10" min="0" max="100" step="1" style="width:68px;">
+          <label class="file-upload-label" for="btCsvInput">
+            <span data-i18n="bt_upload_csv">Upload CSV</span>
+            <input type="file" id="btCsvInput" accept=".csv,text/csv" class="visually-hidden">
+          </label>
+          <button type="button" class="ed-btn ed-btn-sm" id="btUseFredBtn" style="display:none;" data-i18n="bt_use_fred">Use FRED Data</button>
+        </div>
+      </div>
+
+      <div class="backtest-grid">
+        <div class="terminal-frame">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+            </div>
+            <span class="tabular" id="btDataSourceBadge" style="font-size:0.72rem; color:var(--code-muted);">FRED Weekly (NASDAQCOM + Macro)</span>
+            <div class="lab-toolbar-group">
+              <button type="button" class="ed-btn ed-btn-sm" id="btResetCodeBtn" data-i18n="bt_reset">Reset</button>
+              <button type="button" class="ed-btn ed-btn-primary ed-btn-sm" id="btRunBtn" data-i18n="bt_run">Run Python Backtest</button>
+            </div>
+          </div>
+          <textarea id="btCodeEditor" class="code-editor" spellcheck="false" aria-label="Python backtest strategy code"></textarea>
+          <div style="border-top:1px solid var(--code-border); padding:8px 14px; background:var(--code-header); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tabular" style="font-size:0.72rem; color:var(--code-muted);" id="btRuntimeStatus">Pyodide WASM idle (lazy-loaded on first run)</span>
+            <span class="tabular" style="font-size:0.7rem; color:var(--code-muted);">signal.shift(1) enforced</span>
+          </div>
+          <pre class="console-pre" id="btConsole">Ready. Click "Run Python Backtest" to execute NumPy/Pandas in-browser against real FRED data.</pre>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+          <div class="lab-card">
+            <div class="lab-card-head">
+              <div>
+                <h2 class="lab-card-title" data-i18n="bt_audit_title">Automated Backtest Audit Lights</h2>
+                <p class="lab-card-sub" data-i18n="bt_audit_sub">Static anti-lookahead check + turnover, drawdown, and statistical realism gates.</p>
+              </div>
+            </div>
+            <div class="audit-grid" id="btAuditGrid"></div>
+
+            <div class="lab-card-head" style="margin-top:6px; margin-bottom:8px;">
+              <h3 class="lab-card-title" style="font-size:0.9rem;" data-i18n="bt_eq_title">Equity Curve &amp; Underwater Drawdown</h3>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span><span data-i18n="leg_strat">Strategy</span></span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--ink-muted);"></span><span data-i18n="leg_bh">Buy &amp; Hold</span></span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="btChartsSvg" class="chart-svg" viewBox="0 0 580 300" role="img" aria-label="Backtest equity curve and underwater drawdown chart"></svg>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <div class="lab-card-head" style="margin-bottom:10px;">
+              <h3 class="lab-card-title" style="font-size:0.92rem;" data-i18n="bt_metrics_title">Performance Attribution (Net of Transaction Costs)</h3>
+            </div>
+            <div class="perf-table-wrap">
+              <table class="perf-table" id="btPerfTable">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_metric">Metric</th>
+                    <th data-i18n="th_strat">Strategy</th>
+                    <th data-i18n="th_bh">Buy &amp; Hold</th>
+                  </tr>
+                </thead>
+                <tbody id="btPerfBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner">
+      <span data-i18n="footer_copy">InvestLearning Open-Source Quantitative Lab · Public Federal Reserve (FRED) Data · Educational Use Only</span>
+      <div class="ed-footer-links">
+        <a href="../en/index.html" data-i18n="footer_en">English Home</a>
+        <a href="../index.html" data-i18n="footer_zh">Interactive Curriculum</a>
+        <a href="../legal/disclaimer.html" data-i18n="footer_disc">Disclaimer</a>
+        <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./lab.mjs"></script>
+</body>
+</html>
