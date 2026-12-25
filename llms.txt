@@ -4,10 +4,13 @@
 
 ## Core Entry Points
 - [English Overview & Quant MCP Guide](https://hsthanb4.github.io/investlearning/en/)
+- [Quant Research & Historical Crisis Lab (FRED Radar, Blind Replay & Pyodide Backtest)](https://hsthanb4.github.io/investlearning/lab/)
 - [Pricing: Open Core ($0), Quant Pro & HTTP 402 Agent API](https://hsthanb4.github.io/investlearning/en/pricing.html)
 - [Embeddable Live Macro Net Liquidity Widget](https://hsthanb4.github.io/investlearning/widget/macro-liquidity.html)
 - [Interactive Platform (ZH/EN)](https://hsthanb4.github.io/investlearning/)
 - [Live Macro Liquidity JSON](https://hsthanb4.github.io/investlearning/js/live-market-data.json) — Updated 2026-12-24 19:37 UTC; Net Liquidity $5873.0B, 10Y-2Y 14 bps
+- [Historical Macro Regime JSON (FRED 2007-2026 Weekly)](https://hsthanb4.github.io/investlearning/data/macro-history.json)
+- [Anonymized Historical Crisis Episodes JSON (FRED)](https://hsthanb4.github.io/investlearning/data/crisis-episodes.json)
 - [A2A Agent Discovery Card](https://hsthanb4.github.io/investlearning/.well-known/agent-card.json)
 - [Quant Risk Auditor Agent Skill](https://github.com/hsthanb4/investlearning/tree/main/skills/quant-risk-auditor)
 - [GitHub Repository & MCP Server (`npx -y investlearning-mcp`)](https://github.com/hsthanb4/investlearning)
@@ -17,7 +20,8 @@
 - `calc_kelly_position`: Compute exact full/half Kelly sizing, geometric growth drag (g = mu - 0.5*sigma^2), and drawdown cap.
 - `calc_portfolio_risk`: Compute annualized return, volatility, Sharpe, Sortino, Max Drawdown, and historical VaR/CVaR (95%/99%).
 - `calc_option_greeks`: Exact Black-Scholes-Merton price, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility.
-- `run_backtest_audit`: Strict anti-lookahead (signal[t-1] * return[t]) backtest with commission/slippage bps and bias flags.
+- `run_backtest_audit`: Strict anti-lookahead (signal[t-1] * return[t]) backtest with walk-forward IS/OOS retention, cost survival matrix, and regime attribution.
+- `run_strategy_stress_test`: Institutional overfitting & stress test (+/-20% parameter cliff detection, seeded Monte Carlo permutation p-value, breakeven friction bps, regime vulnerability, and PASS/CAUTION/REJECT verdict).
 
 ## Flagship Native English Deep-Dive Lessons (10 Modules)
 - [m01_l01: Federal Reserve Balance Sheet & Net Liquidity Transmission](https://hsthanb4.github.io/investlearning/en/lessons/m01_l01.html) (MCP: `get_macro_liquidity`)
