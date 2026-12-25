@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>价格复权算法与时序数据对齐 | Module 10: System Architecture &amp; Execution Engineering | InvestLearning</title>
+  <meta name="description" content="价格复权算法与时序数据对齐 (System Architecture &amp; Execution Engineering): 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，…">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m10_l03.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="价格复权算法与时序数据对齐 | InvestLearning">
+  <meta property="og:description" content="价格复权算法与时序数据对齐 (System Architecture &amp; Execution Engineering): 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，…">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m10_l03.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "价格复权算法与时序数据对齐 — Module 10 Lesson 03", "description": "价格复权算法与时序数据对齐 (System Architecture & Execution Engineering): 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "深入解构 量化系统架构与实盘工程 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。", "掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m10_l03">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 10 · System Architecture &amp; Execution Engineering · Lesson 03</div>
+      <h1>价格复权算法与时序数据对齐</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m10_l03</span>
+        <span class="pill">Module: 量化系统架构与实盘工程</span>
+        <span class="pill">Est. Study Time: 45 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，最后一课（L04）将正式迈入真金白银的实盘交易网关。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m10_l03">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。</li><li>掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。</li></ul>
+      <h2>First-Principles Intuition</h2><p>某只大牛股昨天收盘价是 100 元，今天公司实施“10股送10股（高送转除权）”，股数翻了一倍，今天开盘价自然变成了 50 元（你的总市值其实一分没少，还是 100 元）。但如果你直接拿没处理过的“原始价格（100元 ➔ 50元）”喂给电脑程序，电脑会吓得尖叫：“天哪！股价一天暴跌了 50%，赶紧清仓止损！”前复权算法就是用一把熨斗，把历史上因为分红、送股造成的台阶缺口全部按比例平滑熨平，让K线和均线还原出最真实的涨跌轨迹。</p>
+      <h2>Core Review Questions</h2><ul><li>为什么在做量化多因子回测与技术指标计算时必须使用“前复权（Backward Adjustment）”，而在统计长期投资组合资产净值（NAV）与复合年化收益率（CAGR）时更推荐使用“后复权（Forward Adjustment）”？</li><li>很多开源量化库从通用财经网站爬取财务报表时，直接以“报告期（如 06-30、12-31）”作为时序主键。请说明这种做法会给中低频基本面量化策略带来几个月的“幽灵超额（Ghost Alpha）”，并在系统架构层面给出设计工业级 PIT 数据湖的元数据表结构方案。</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m10_l02.html">← Previous: 真实滑点与交易税费撮合仿真</a><a class="btn" href="m10_l04.html">Next: 实盘前置风控网关与熔断机制 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

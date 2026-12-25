@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>现金并购要约套利策略 | Module 09: Special Situations &amp; Arbitrage | InvestLearning</title>
+  <meta name="description" content="现金并购要约套利策略 (Special Situations &amp; Arbitrage): 开辟独立于大盘涨跌的特殊事件驱动赛道。本课首先剖析华尔街最经典的现金要约收购套利（Merger Arbitrage），推导市场隐含交易破裂概率公式，教散户如何申报预受要约锁定确定性利差；从单次并购事件出发，下一课（L02）将进入 A 股可…">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m09_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="现金并购要约套利策略 | InvestLearning">
+  <meta property="og:description" content="现金并购要约套利策略 (Special Situations &amp; Arbitrage): 开辟独立于大盘涨跌的特殊事件驱动赛道。本课首先剖析华尔街最经典的现金要约收购套利（Merger Arbitrage），推导市场隐含交易破裂概率公式，教散户如何申报预受要约锁定确定性利差；从单次并购事件出发，下一课（L02）将进入 A 股可…">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m09_l01.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "现金并购要约套利策略 — Module 09 Lesson 01", "description": "现金并购要约套利策略 (Special Situations & Arbitrage): 开辟独立于大盘涨跌的特殊事件驱动赛道。本课首先剖析华尔街最经典的现金要约收购套利（Merger Arbitrage），推导市场隐含交易破裂概率公式，教散户如何申报预受要约锁定确定性利差；从单次并购事件出发，下一课（L02）将进入 A 股可…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l01.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "深入解构 特殊事件驱动与套利 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握现金要约收购并购套利模型。", "掌握标准：能够准确核算并购套利的净利差与折合年化收益率"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m09_l01">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 09 · Special Situations &amp; Arbitrage · Lesson 01</div>
+      <h1>现金并购要约套利策略</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m09_l01</span>
+        <span class="pill">Module: 特殊事件驱动与套利</span>
+        <span class="pill">Est. Study Time: 35 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 开辟独立于大盘涨跌的特殊事件驱动赛道。本课首先剖析华尔街最经典的现金要约收购套利（Merger Arbitrage），推导市场隐含交易破裂概率公式，教散户如何申报预受要约锁定确定性利差；从单次并购事件出发，下一课（L02）将进入 A 股可重复性最强的品种——可转债。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m09_l01">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：掌握现金要约收购并购套利模型。</li><li>掌握标准：能够准确核算并购套利的净利差与折合年化收益率</li></ul>
+      <h2>First-Principles Intuition</h2><p>假设甲巨头宣布：“我要以每股 100 元现金全资收购乙公司，三个月后交割打钱！”消息一出，乙公司的股价立刻从 75 元跳涨到 96 元——为什么不是直接涨到 100 元，中间还留着 4 元（4.1%）的差价？因为市场担心万一监管局反垄断不批准、或者甲公司毁约，收购黄了，乙公司股价就会重新跌回 75 元！并购套利就是算清楚“交易成功的概率有多大”，在 96 元买进，等三个月后按 100 元拿钱走人，赚这笔与大盘涨跌毫无关系的制度确定性差价。</p>
+      <h2>Core Review Questions</h2><ul><li>为什么华尔街将并购套利（Merger Arbitrage）形象地比喻为“在压路机前捡硬币（Picking up nickels in front of a steamroller）”？从其收益分布的偏度（Skewness）与峰度（Kurtosis）角度进行推导。</li><li>对于“换股收购（Stock-for-Stock Merger，即 1 股目标公司股票换兑收 0.8 股收购方股票）”，对冲基金如何通过配对交易（Pairs Trading）彻底消除收购方股票的系统性市场风险？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m08_l04.html">← Previous: 隐含波动率偏度与 VIX 恐慌指数</a><a class="btn" href="m09_l02.html">Next: 可转债定价与双低轮动策略 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

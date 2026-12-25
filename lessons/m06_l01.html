@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>马科维茨均值-方差组合优化 | Module 06: Portfolio Theory &amp; Risk Sizing | InvestLearning</title>
+  <meta name="description" content="马科维茨均值-方差组合优化 (Portfolio Theory &amp; Risk Sizing): 从进攻转向防守与组合构建。本课从现代金融学奠基作——马科维茨均值-方差优化（MVO）出发，数学证明如何利用低相关性资产在不牺牲收益的前提下大幅削减组合波动率；针对 MVO 对收益率估计过于敏感的缺陷，下一课（L02）将升级为更稳健的…">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m06_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="马科维茨均值-方差组合优化 | InvestLearning">
+  <meta property="og:description" content="马科维茨均值-方差组合优化 (Portfolio Theory &amp; Risk Sizing): 从进攻转向防守与组合构建。本课从现代金融学奠基作——马科维茨均值-方差优化（MVO）出发，数学证明如何利用低相关性资产在不牺牲收益的前提下大幅削减组合波动率；针对 MVO 对收益率估计过于敏感的缺陷，下一课（L02）将升级为更稳健的…">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m06_l01.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "马科维茨均值-方差组合优化 — Module 06 Lesson 01", "description": "马科维茨均值-方差组合优化 (Portfolio Theory & Risk Sizing): 从进攻转向防守与组合构建。本课从现代金融学奠基作——马科维茨均值-方差优化（MVO）出发，数学证明如何利用低相关性资产在不牺牲收益的前提下大幅削减组合波动率；针对 MVO 对收益率估计过于敏感的缺陷，下一课（L02）将升级为更稳健的…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l01.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "深入解构 投资组合与仓位风控 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：推导马科维茨均值-方差理论（MVO）二次规划方程。", "掌握标准：深刻理解样本协方差矩阵高维噪声对最优权重的极端扭曲；掌握通过协方差收缩与权重截断技术提升实盘样本外稳定性的核心工程方法。"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m06_l01">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 01</div>
+      <h1>马科维茨均值-方差组合优化</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m06_l01</span>
+        <span class="pill">Module: 投资组合与仓位风控</span>
+        <span class="pill">Est. Study Time: 35 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 从进攻转向防守与组合构建。本课从现代金融学奠基作——马科维茨均值-方差优化（MVO）出发，数学证明如何利用低相关性资产在不牺牲收益的前提下大幅削减组合波动率；针对 MVO 对收益率估计过于敏感的缺陷，下一课（L02）将升级为更稳健的风险平价模型。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m06_l01">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：推导马科维茨均值-方差理论（MVO）二次规划方程。</li><li>掌握标准：深刻理解样本协方差矩阵高维噪声对最优权重的极端扭曲；掌握通过协方差收缩与权重截断技术提升实盘样本外稳定性的核心工程方法。</li></ul>
+      <h2>First-Principles Intuition</h2><p>假设岛上有两家公司：一家卖防晒霜（晴天大赚、雨天亏损），另一家卖雨伞（雨天大赚、晴天亏损）。如果你把全部身家单押防晒霜，遇到连续阴雨年你就破产了；但如果你把钱各分一半同时买下这两家公司，不管老天爷今年是晴天还是雨天，你的总收入每年都稳如泰山！马科维茨均值-方差优化（MVO）就是用数学证明了金融学里唯一免费的午餐：把不相关的好资产组合在一起，可以在不降低收益的前提下，把心惊肉跳的波动风险直接砍掉一半！</p>
+      <h2>Core Review Questions</h2><ul><li>托宾两基金分离定理（Tobin&#x27;s Separation Theorem）与资本市场线（CML）第一性原理：为什么在引入无风险利率 $R_f$ 后，所有理性投资者的最优风险资产配置都会收敛到唯一的“切点组合（Tangency Portfolio / Max Sharpe）”？不同风险偏好的投资者如何通过借贷无风险资产实现效用最大化？</li><li>均值-方差优化“误差放大器（Error Maximizer）”假说：为什么理查德·米肖（Michaud）尖锐指出未加约束的 MVO 优化器实质是在“过度拟合收益率估计误差”？在协方差矩阵求逆 $\Sigma^{-1}$ 运算中，微小的输入预期收益率误差（如 $\Delta \mu = 0.5\%$）为何会导致最优权重发生高达 50% 以上的荒谬极端翻转？工程上如何通过收缩估计（Ledoit-Wolf Shrinkage）或黑石-利特曼（Black-Litterman）模型进行解耦？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m05_l05.html">← Previous: 截面动量与时序趋势双动量策略</a><a class="btn" href="m06_l02.html">Next: 风险平价 (Risk Parity) 模型 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

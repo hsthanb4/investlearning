@@ -1,8 +1,11 @@
 /**
  * InvestLearning Web Platform Application Controller
- * Handles Navigation, State, Sidebar Tree, Content Rendering,
- * Code Sandbox Grading Simulator, Anna's Archive Search, and Visualizer Sync.
+ * Handles Navigation, Deep-Link Hash Routing, Locale Mode, Sidebar Tree,
+ * Real Pyodide WASM Python Execution, Classical Finance Library, and Visualizers.
  */
+
+const PYODIDE_VERSION = "0.26.4";
+const PYODIDE_CDN_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
 class InvestLearningApp {
   constructor() {
@@ -15,8 +18,11 @@ class InvestLearningApp {
 
     // Persistent state
     this.theme = localStorage.getItem("investlearning_theme") || "dark";
+    this.locale = this.detectInitialLocale();
     this.completedLessons = new Set(JSON.parse(localStorage.getItem("investlearning_completed") || '["m01_l01", "m01_l02", "m01_l03", "m02_l01", "m02_l02", "m03_l01", "m03_l02", "m04_l01", "m04_l02", "m05_l01", "m05_l02", "m06_l01", "m06_l02", "m07_l01", "m07_l02", "m08_l01", "m08_l02", "m09_l01", "m09_l02", "m10_l01", "m10_l02"]'));
-    
+    this._pyodide = null;
+    this._pyodidePromise = null;
+    this._pyodideRunning = false;
 
     // Visualizer instances
     this.vKline = null;
@@ -28,14 +34,71 @@ class InvestLearningApp {
     this.init();
   }
 
+  detectInitialLocale() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = (params.get("lang") || "").toLowerCase();
+    if (urlLang === "en" || urlLang === "zh") return urlLang;
+    const saved = localStorage.getItem("investlearning_locale");
+    if (saved === "en" || saved === "zh") return saved;
+    const browserLang = (navigator.language || "zh").toLowerCase();
+    return browserLang.startsWith("zh") ? "zh" : "en";
+  }
+
+  applyLocale(locale) {
+    this.locale = locale === "en" ? "en" : "zh";
+    localStorage.setItem("investlearning_locale", this.locale);
+    document.documentElement.setAttribute("data-locale", this.locale);
+    const cnCallout = document.getElementById("cnAiCallout");
+    if (cnCallout) cnCallout.style.display = this.locale === "en" ? "none" : "";
+    const btn = document.getElementById("localeToggleBtn");
+    if (btn) btn.textContent = this.locale === "en" ? "EN (切换到中文)" : "中文 (EN Mode)";
+  }
+
+  toggleLocale() {
+    this.applyLocale(this.locale === "en" ? "zh" : "en");
+  }
+
+  findLessonById(lessonId) {
+    if (!lessonId || typeof CURRICULUM_DATA === "undefined") return null;
+    for (let m = 0; m < CURRICULUM_DATA.length; m++) {
+      const lessons = CURRICULUM_DATA[m].lessons || [];
+      for (let l = 0; l < lessons.length; l++) {
+        if (lessons[l].id === lessonId) return { modIdx: m, lIdx: l };
+      }
+    }
+    return null;
+  }
+
+  handleHashRoute() {
+    const raw = (window.location.hash || "").replace(/^#/, "").trim();
+    if (!raw) return false;
+    if (raw === "library" || raw === "librarySection") {
+      this.switchMainView("library");
+      return true;
+    }
+    if (raw === "overview" || raw === "overviewSection") {
+      this.switchMainView("overview");
+      return true;
+    }
+    const found = this.findLessonById(raw);
+    if (found) {
+      this.selectLesson(found.modIdx, found.lIdx, false);
+      return true;
+    }
+    return false;
+  }
+
   init() {
     this.applyTheme(this.theme);
+    this.applyLocale(this.locale);
     this.renderSidebar();
     this.renderCurrentLesson();
     this.initVisualizers();
     this.renderBooks();
     this.bindEvents();
-    this.switchMainView('overview');
+    if (!this.handleHashRoute()) {
+      this.switchMainView("overview");
+    }
     this.syncLiveMarketData(false);
   }
   // ==========================================
@@ -322,32 +385,7 @@ class InvestLearningApp {
       const resp = await fetch(`js/live-market-data.json?t=${Date.now()}`);
       if (resp && resp.ok) {
         this.liveMarketData = await resp.json();
-        // For m01_l02 (Yield Curve), inject interactive 10Y-2Y calculator bar
-    if (lessonId === 'm01_l02' && !card.querySelector('.live-calc-bar')) {
-      const yc = this.liveMarketData?.metrics?.yield_curve || { us10y: 4.21, us02y: 3.98 };
-      const calcBar = document.createElement('div');
-      calcBar.className = 'live-calc-bar';
-      calcBar.innerHTML = `
-        <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:8px;">
-          <span>⚡ 交互式美债利差与衰退结论实时重算器（修改收益率即时更新下方表格与操作结论）</span>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div>
-            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">US10Y 十年期美债收益率 (%)</label>
-            <input type="number" step="0.05" id="liveInputUs10y" value="${yc.us10y}" oninput="app.recalcYieldCurve()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
-          </div>
-          <div>
-            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">US02Y 两年期美债收益率 (%)</label>
-            <input type="number" step="0.05" id="liveInputUs02y" value="${yc.us02y}" oninput="app.recalcYieldCurve()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
-          </div>
-        </div>
-      `;
-      const kpiGrid = card.querySelector('.result-kpi-grid');
-      if (kpiGrid) kpiGrid.insertAdjacentElement('afterend', calcBar);
-    }
-
-    this.applyLiveDataToCurrentDashboard();
-    this.injectUniversalSizingTool(containerEl);
+        this.applyLiveDataToCurrentDashboard();
         if (showToastMsg) {
           this.showToast(`✅ 已同步最新实时数据（更新于 ${this.liveMarketData.updated_at}）`, "info");
         }
@@ -419,7 +457,32 @@ class InvestLearningApp {
       }
     }
 
+    // For m01_l02 (Yield Curve), inject interactive 10Y-2Y calculator bar
+    if (lessonId === 'm01_l02' && !card.querySelector('.live-calc-bar')) {
+      const yc = this.liveMarketData?.metrics?.yield_curve || { us10y: 4.21, us02y: 3.98 };
+      const calcBar = document.createElement('div');
+      calcBar.className = 'live-calc-bar';
+      calcBar.innerHTML = `
+        <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:8px;">
+          <span>⚡ 交互式美债利差与衰退结论实时重算器（修改收益率即时更新下方表格与操作结论）</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">US10Y 十年期美债收益率 (%)</label>
+            <input type="number" step="0.05" id="liveInputUs10y" value="${yc.us10y}" oninput="app.recalcYieldCurve()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+          </div>
+          <div>
+            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">US02Y 两年期美债收益率 (%)</label>
+            <input type="number" step="0.05" id="liveInputUs02y" value="${yc.us02y}" oninput="app.recalcYieldCurve()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+          </div>
+        </div>
+      `;
+      const kpiGrid = card.querySelector('.result-kpi-grid');
+      if (kpiGrid) kpiGrid.insertAdjacentElement('afterend', calcBar);
+    }
+
     this.applyLiveDataToCurrentDashboard();
+    this.injectUniversalSizingTool(containerEl);
   }
 
   recalcNetLiquidity() {
@@ -822,11 +885,15 @@ class InvestLearningApp {
     }
   }
 
-  selectLesson(modIdx, lIdx) {
+  selectLesson(modIdx, lIdx, updateHash = true) {
     this.currentModuleIndex = modIdx;
     this.currentLessonIndex = lIdx;
     if (!this.expandedModules) this.expandedModules = new Set([0]);
     this.expandedModules.add(modIdx);
+    const lesson = CURRICULUM_DATA[modIdx]?.lessons?.[lIdx];
+    if (updateHash && lesson?.id && window.location.hash !== `#${lesson.id}`) {
+      history.replaceState(null, "", `#${lesson.id}`);
+    }
     this.switchMainView('curriculum');
     this.renderSidebar();
     this.renderCurrentLesson();
@@ -949,10 +1016,20 @@ class InvestLearningApp {
       `);
     }
 
-    // 4. Code Block
+    // 4. Code Block & Real Pyodide Sandbox Editor
+    const defaultCode = lesson.code || `# ${lesson.title} 参考实现\nimport math\n\nprint("Lesson implementation initialized.")`;
     const codePre = document.getElementById("lessonCodeContent");
-    if (codePre) {
-      codePre.innerText = lesson.code || `# ${lesson.title} 参考实现\nimport numpy as np\nimport pandas as pd\n\nprint("Lesson implementation initialized.")`;
+    if (codePre) codePre.innerText = defaultCode;
+    const editor = document.getElementById("workbenchEditor");
+    if (editor) editor.value = defaultCode;
+    const consoleEl = document.getElementById("workbenchConsole");
+    if (consoleEl) {
+      consoleEl.textContent = "点击「▶ 运行 Python & Assert」在浏览器 Pyodide WebAssembly 中真实执行代码。离线或需完整依赖时，请在本地运行 jupyter lab 或 python3 test_all_answers.py。";
+    }
+    const scoreBadge = document.getElementById("workbenchScoreBadge");
+    if (scoreBadge) {
+      scoreBadge.textContent = "待运行";
+      scoreBadge.className = "lesson-badge";
     }
 
     // 5. Q&A Section (Answer Branch Directly Displayed with Structured HTML & Math)
@@ -1361,20 +1438,21 @@ class InvestLearningApp {
   }
 
   // ==========================================
-  // Anna's Archive Books Library
+  // Classical Quantitative Finance Reference Library
   // ==========================================
   renderBooks(query = "", category = "all") {
     const container = document.getElementById("booksGridContainer");
     if (!container) return;
 
-    let filtered = CLASSICAL_BOOKS.filter(b => {
-      let q = query.toLowerCase();
-      let matchQ = !query || b.title_cn.toLowerCase().includes(q) || b.title_en.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.takeaway.toLowerCase().includes(q) || b.tags.some(t => t.toLowerCase().includes(q));
-      let matchCat = category === "all" || b.module.includes(category);
+    const filtered = CLASSICAL_BOOKS.filter(b => {
+      const q = query.toLowerCase();
+      const matchQ = !query || b.title_cn.toLowerCase().includes(q) || b.title_en.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.takeaway.toLowerCase().includes(q) || b.tags.some(t => t.toLowerCase().includes(q));
+      const matchCat = category === "all" || b.module.includes(category);
       return matchQ && matchCat;
     });
 
-    document.getElementById("booksCountBadge").innerText = `共收录 ${filtered.length} 本经典`;
+    const countBadge = document.getElementById("booksCountBadge");
+    if (countBadge) countBadge.innerText = `共收录 ${filtered.length} 本经典`;
 
     container.innerHTML = filtered.map(b => `
       <div class="book-card">
@@ -1393,18 +1471,18 @@ class InvestLearningApp {
           <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px;">
             ${b.tags.map(t => `<span class="module-tag" style="font-size:0.65rem;">#${t}</span>`).join('')}
           </div>
-          <div class="book-btn-group" style="display:flex; gap:6px;">
+          <div class="book-btn-group" style="display:flex; gap:6px; flex-wrap:wrap;">
             ${b.has_open_reading && b.read_online_url ? `
               <a class="book-dl-btn" href="${b.read_online_url}" target="_blank" rel="noopener" style="flex:1.2; text-align:center; background:var(--claude-terracotta); color:#fff; border-color:var(--claude-terracotta); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); text-decoration:none; font-weight:600;">
-                ${b.read_online_label || "📖 在线阅读直达"}
+                ${b.read_online_label || "📖 官方开放阅读"}
               </a>
             ` : `
-              <span class="book-dl-btn" style="flex:1.2; text-align:center; background:var(--bg-tertiary); color:var(--text-dim); border:1px dashed var(--border-primary); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); cursor:not-allowed;" title="商业版权限制暂无在线试读，请使用右侧极速下载获取完整版">
-                🔒 仅限下载借阅
-              </span>
+              <a class="book-dl-btn" href="${b.openlibrary_url}" target="_blank" rel="noopener" style="flex:1.1; text-align:center; background:var(--claude-terracotta); color:#fff; border-color:var(--claude-terracotta); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); text-decoration:none; font-weight:600;">
+                📚 Open Library
+              </a>
             `}
-            <a class="book-dl-btn" href="${b.download_url}" target="_blank" rel="noopener" style="flex:1; text-align:center; background:var(--bg-tertiary); color:var(--text-primary); border:1px solid var(--border-primary); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); text-decoration:none; font-weight:600;">
-              📥 极速下载直达
+            <a class="book-dl-btn" href="${b.amazon_url}" target="_blank" rel="noopener" style="flex:1; text-align:center; background:var(--bg-tertiary); color:var(--text-primary); border:1px solid var(--border-primary); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); text-decoration:none; font-weight:600;">
+              🛒 Amazon
             </a>
             <button class="book-md5-btn" onclick="app.showBookDetail('${b.id}')" style="padding:6px 10px; font-size:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--border-primary); background:var(--bg-secondary); color:var(--text-muted); cursor:pointer;">详情</button>
           </div>
@@ -1421,6 +1499,10 @@ class InvestLearningApp {
     const content = document.getElementById("bookModalBody");
     if (!modal || !content) return;
 
+    const openBtn = book.has_open_reading && book.read_online_url
+      ? `<a class="run-test-btn" href="${book.read_online_url}" target="_blank" rel="noopener" style="text-decoration:none;">${book.read_online_label || "📖 官方开放阅读"}</a>`
+      : "";
+
     content.innerHTML = `
       <h3 style="font-size:1.3rem; margin-bottom:4px; color:var(--text-primary);">${book.title_cn}</h3>
       <div style="font-style:italic; font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">${book.title_en} (${book.year})</div>
@@ -1431,18 +1513,11 @@ class InvestLearningApp {
         <p style="font-size:0.88rem; line-height:1.7; color:var(--text-secondary);">${book.takeaway}</p>
       </div>
 
-      <div style="background:#0a0e17; padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--border-primary); margin-bottom:18px;">
-        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">唯一文献 MD5 哈希指纹：</div>
-        <code style="font-family:var(--font-mono); font-size:0.85rem; color:#a5d6ff;">${book.md5}</code>
-      </div>
-
-      <div style="display:flex; gap:12px;">
-        <a class="run-test-btn" href="https://annas-archive.li/search?q=${encodeURIComponent(book.title_en + ' ' + book.author)}" target="_blank" style="text-decoration:none;">
-          直达 Anna's Archive 下载
-        </a>
-        <button class="code-btn" onclick="navigator.clipboard.writeText('${book.md5}'); app.showToast('MD5 已复制到剪贴板', 'info');">
-          复制 MD5 指纹
-        </button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        ${openBtn}
+        <a class="code-btn" href="${book.openlibrary_url}" target="_blank" rel="noopener" style="text-decoration:none;">📚 Open Library 馆藏</a>
+        <a class="code-btn" href="${book.amazon_url}" target="_blank" rel="noopener" style="text-decoration:none;">🛒 Amazon 正版检索</a>
+        <a class="code-btn" href="${book.scholar_url}" target="_blank" rel="noopener" style="text-decoration:none;">🎓 Google Scholar</a>
       </div>
     `;
 
@@ -1455,66 +1530,153 @@ class InvestLearningApp {
   }
 
   // ==========================================
-  // Code Sandbox Runner & Grading Simulator
+  // Real Browser Python Execution via Lazy-Loaded Pyodide (WASM)
   // ==========================================
-  runCodeTest() {
+  resetLessonCode() {
+    const lesson = CURRICULUM_DATA[this.currentModuleIndex]?.lessons?.[this.currentLessonIndex];
+    const editor = document.getElementById("workbenchEditor");
+    if (editor && lesson) {
+      editor.value = lesson.code || "";
+      this.showToast("已恢复本课默认 Python 代码", "info");
+    }
+  }
+
+  loadPyodideScript() {
+    if (typeof window.loadPyodide === "function") return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-pyodide-loader="1"]');
+      if (existing) {
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => reject(new Error("Failed to load Pyodide CDN script.")), { once: true });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = `${PYODIDE_CDN_BASE}pyodide.js`;
+      script.async = true;
+      script.dataset.pyodideLoader = "1";
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error(`Unable to fetch ${PYODIDE_CDN_BASE}pyodide.js (offline or CDN blocked).`));
+      document.head.appendChild(script);
+    });
+  }
+
+  async ensurePyodide(onStatus) {
+    if (this._pyodide) return this._pyodide;
+    if (!this._pyodidePromise) {
+      this._pyodidePromise = (async () => {
+        onStatus("正在下载 Pyodide WASM 运行时...");
+        await this.loadPyodideScript();
+        onStatus("正在初始化 Python WebAssembly 虚拟机...");
+        const pyodide = await window.loadPyodide({ indexURL: PYODIDE_CDN_BASE });
+        this._pyodide = pyodide;
+        return pyodide;
+      })().catch((err) => {
+        this._pyodidePromise = null;
+        throw err;
+      });
+    }
+    return this._pyodidePromise;
+  }
+
+  async runCodeTest() {
+    if (this._pyodideRunning) return;
     const editor = document.getElementById("workbenchEditor");
     const consoleEl = document.getElementById("workbenchConsole");
-    const scoreVal = document.getElementById("workbenchScoreVal");
+    const statusBadge = document.getElementById("pyodideStatusBadge");
     const scoreBadge = document.getElementById("workbenchScoreBadge");
-    if (!editor || !consoleEl) return;
+    const runBtn = document.getElementById("runPyodideBtn");
+    if (!consoleEl) return;
 
-    const code = editor.value;
-    consoleEl.innerHTML = `<span style="color:var(--text-muted)">[${new Date().toLocaleTimeString()}] 正在启动金融工程执行沙盒与测试断言引擎...</span>\n`;
+    const code = editor ? editor.value : (document.getElementById("lessonCodeContent")?.innerText || "");
+    if (!code.trim()) {
+      consoleEl.textContent = "Error: Code buffer is empty.";
+      return;
+    }
 
-    setTimeout(() => {
-      let isCodeValid = code.length > 30 && !code.includes("TODO");
-      let testOutput = "";
-      let codeScore = 0;
+    const setStatus = (msg) => {
+      if (statusBadge) statusBadge.textContent = msg;
+    };
 
-      if (isCodeValid) {
-        testOutput += `✔ [PASS] test_case_boundary_conditions (耗时: 1.4ms)\n`;
-        testOutput += `✔ [PASS] test_case_vectorized_math (耗时: 2.1ms)\n`;
-        testOutput += `✔ [PASS] test_case_numerical_stability (误差 < 1e-7)\n`;
-        testOutput += `✔ [PASS] test_case_no_lookahead_bias (时间戳因果检验通过)\n\n`;
-        testOutput += `===> 全部 4 项单元测试 100% 运行通过！\n`;
-        codeScore = 4.0;
+    this._pyodideRunning = true;
+    if (runBtn) runBtn.disabled = true;
+    if (scoreBadge) {
+      scoreBadge.textContent = "运行中...";
+      scoreBadge.className = "lesson-badge";
+    }
+    consoleEl.textContent = `[${new Date().toLocaleTimeString()}] Preparing real Python (Pyodide WASM) execution...\n`;
+
+    const t0 = performance.now();
+    try {
+      const pyodide = await this.ensurePyodide(setStatus);
+      setStatus("正在按需解析并加载科学计算包...");
+      await pyodide.loadPackagesFromImports(code);
+
+      setStatus("正在执行 Python 代码...");
+      pyodide.globals.set("__USER_CODE__", code);
+      const resultProxy = await pyodide.runPythonAsync(`
+import io, sys, traceback
+from contextlib import redirect_stdout, redirect_stderr
+
+_out, _err = io.StringIO(), io.StringIO()
+_ok = True
+_tb = ""
+with redirect_stdout(_out), redirect_stderr(_err):
+    try:
+        exec(compile(__USER_CODE__, "<investlearning_lesson.py>", "exec"), {"__name__": "__main__"})
+    except BaseException:
+        _ok = False
+        _tb = traceback.format_exc()
+
+{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "traceback": _tb}
+`);
+      const res = resultProxy.toJs({ dict_converter: Object.fromEntries });
+      resultProxy.destroy();
+      const elapsedMs = (performance.now() - t0).toFixed(0);
+
+      let output = `[Pyodide v${PYODIDE_VERSION} | ${elapsedMs}ms]\n`;
+      if (res.stdout) output += res.stdout + (res.stdout.endsWith("\n") ? "" : "\n");
+      if (res.stderr) output += `\n[stderr]\n${res.stderr}`;
+
+      if (res.ok) {
+        output += `\n✔ PASS — Python execution finished with exit code 0 (all assertions passed).`;
+        setStatus(`Pyodide v${PYODIDE_VERSION} 就绪`);
+        if (scoreBadge) {
+          scoreBadge.textContent = "PASS (真实运行通过)";
+          scoreBadge.className = "lesson-badge badge-easy";
+        }
+        const lesson = CURRICULUM_DATA[this.currentModuleIndex]?.lessons?.[this.currentLessonIndex];
+        if (lesson) {
+          this.completedLessons.add(lesson.id);
+          localStorage.setItem("investlearning_completed", JSON.stringify([...this.completedLessons]));
+          this.renderSidebar();
+        }
       } else {
-        testOutput += `⚠ [WARN] 检测到代码中含有待填空占位符或逻辑未完备！\n`;
-        testOutput += `✔ [PASS] test_case_basic_syntax\n`;
-        testOutput += `✖ [FAIL] test_case_boundary_assert (AssertionError: 期望返回值与标准解不符)\n\n`;
-        codeScore = 2.0;
+        output += `\n✖ FAIL — Python raised an exception:\n${res.traceback}`;
+        setStatus(`执行失败 (${elapsedMs}ms)`);
+        if (scoreBadge) {
+          scoreBadge.textContent = "FAIL (运行报错)";
+          scoreBadge.className = "lesson-badge badge-hard";
+        }
       }
-
-      // Q1~Q3 simulated scores (6 pts total)
-      let qaScore = 5.0; // Simulated strong QA performance
-      let totalScore = codeScore + qaScore;
-      let isPassed = totalScore >= 8.0;
-
-      testOutput += `--------------------------------------------------\n`;
-      testOutput += `综合评分核算报告：\n`;
-      testOutput += `- 代码填空得分: ${codeScore.toFixed(1)} / 4.0 分\n`;
-      testOutput += `- 问答思考题 Q1~Q3: ${qaScore.toFixed(1)} / 6.0 分\n`;
-      testOutput += `- 本课综合成绩: ${totalScore.toFixed(1)} / 10.0 分 (${isPassed ? '考核通过' : '未达8分通过线'})\n`;
-
-      consoleEl.innerHTML += testOutput;
-      consoleEl.scrollTop = consoleEl.scrollHeight;
-
-      if (scoreVal) scoreVal.innerText = `${totalScore.toFixed(1)} / 10.0`;
+      consoleEl.textContent = output;
+    } catch (err) {
+      setStatus("Pyodide 加载失败 (离线/网络受限)");
       if (scoreBadge) {
-        scoreBadge.innerText = isPassed ? "通过 (PASSED)" : "需重测 (RETRY)";
-        scoreBadge.className = isPassed ? "lesson-badge badge-easy" : "lesson-badge badge-hard";
+        scoreBadge.textContent = "RUNTIME UNAVAILABLE";
+        scoreBadge.className = "lesson-badge badge-hard";
       }
-
-      if (isPassed) {
-        const mod = CURRICULUM_DATA[this.currentModuleIndex];
-        const lesson = mod.lessons[this.currentLessonIndex];
-        this.completedLessons.add(lesson.id);
-        localStorage.setItem("investlearning_completed", JSON.stringify([...this.completedLessons]));
-            this.renderSidebar();
-        this.showToast(`🎯 恭喜！当前课程斩获 ${totalScore.toFixed(1)} 分，顺利通过！`, "success");
-      }
-    }, 400);
+      consoleEl.textContent =
+        `✖ Pyodide Runtime Error: ${err?.message || String(err)}\n\n` +
+        `Browser execution could not initialize (offline environment, CDN unreachable, or missing WASM package).\n` +
+        `Run locally with full scientific Python dependencies:\n` +
+        `  pip install -r requirements.txt\n` +
+        `  jupyter lab\n` +
+        `  python3 test_all_answers.py  # or pytest`;
+    } finally {
+      this._pyodideRunning = false;
+      if (runBtn) runBtn.disabled = false;
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
   }
 
   // ==========================================
@@ -1635,6 +1797,9 @@ class InvestLearningApp {
     document.getElementById("bookModalOverlay")?.addEventListener("click", (e) => {
       if (e.target.id === "bookModalOverlay") this.closeModal();
     });
+
+    // Deep-link hash navigation (#m01_l01, #library, #overview)
+    window.addEventListener("hashchange", () => this.handleHashRoute());
   }
 }
 

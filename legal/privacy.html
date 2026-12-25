@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | InvestLearning</title>
+  <meta name="description" content="Privacy Policy for InvestLearning static web platform and local Quant MCP server.">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/legal/privacy.html">
+  <style>
+    :root { --bg: #faf9f6; --surface: #ffffff; --ink: #18191c; --muted: #656058; --accent: #1e3a5f; --border: #e5dfd5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    main { max-width: 820px; margin: 36px auto; padding: 0 20px 60px; }
+    article { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 32px; }
+    h1 { font-family: Georgia, "Newsreader", serif; font-size: 1.9rem; margin: 0 0 8px; }
+    h2 { font-family: Georgia, "Newsreader", serif; font-size: 1.2rem; margin: 28px 0 10px; color: var(--accent); }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer { max-width: 820px; margin: 0 auto 40px; padding: 16px 20px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html">Interactive Platform</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective Date: 2026-12-25 · InvestLearning Static Web Platform &amp; Local MCP Server</div>
+
+      <h2>1. Data We Do Not Collect</h2>
+      <p>InvestLearning is hosted as a static site (e.g., GitHub Pages). We do <strong>not</strong> require user registration, do not set advertising or analytics tracking cookies, and do not collect, store, or sell personally identifiable information (PII) or portfolio data on our servers.</p>
+
+      <h2>2. Browser Local Storage</h2>
+      <p>To improve your learning experience, the interactive web app stores only lightweight preferences inside your browser's local storage (<code>localStorage</code>):</p>
+      <ul>
+        <li><code>investlearning_theme</code> — your selected dark or light theme.</li>
+        <li><code>investlearning_locale</code> — your selected language display mode (<code>zh</code> or <code>en</code>).</li>
+        <li><code>investlearning_completed</code> — local list of lesson IDs completed in your browser.</li>
+      </ul>
+      <p>This data never leaves your browser and can be cleared anytime via your browser settings.</p>
+
+      <h2>3. Client-Side Python Execution &amp; Third-Party Resources</h2>
+      <ul>
+        <li><strong>Pyodide WASM Sandbox:</strong> When you click "Run Python", the browser lazily downloads the Pyodide WebAssembly runtime from <code>cdn.jsdelivr.net</code> and executes Python code entirely inside your local browser sandbox. Your code is not transmitted to any InvestLearning backend.</li>
+        <li><strong>External Resources &amp; Hosting:</strong> Static hosting (GitHub Pages), Google Fonts, optional CDN fallbacks, and outbound links (Amazon, Open Library, Google Scholar, GitHub) are governed by their respective third-party privacy policies.</li>
+      </ul>
+
+      <h2>4. Local Quant MCP Server</h2>
+      <p>When running <code>mcp-server</code> locally via stdio or HTTP, all financial calculations execute locally on your machine with zero telemetry. If an operator deploys the HTTP server with <code>REQUIRE_API_KEY=true</code>, API key verification and in-memory usage metering occur strictly within that operator's deployment.</p>
+
+      <h2>5. 中文隐私政策摘要</h2>
+      <p>InvestLearning 为纯静态开源学习站点，不要求注册账号，不植入广告追踪 Cookie，也不在服务器端收集或出售任何个人隐私或持仓信息。页面仅在您的本地浏览器 <code>localStorage</code> 中保存深浅色主题、语言偏好与学习进度；浏览器端 Python 沙盒（Pyodide）按需从公共 CDN 加载并在您本机 WebAssembly 中运行，不会向本站服务器上传代码。</p>
+    </article>
+  </main>
+  <footer>
+    <span>© InvestLearning Contributors · MIT License</span>
+    <span><a href="disclaimer.html">Disclaimer</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>
