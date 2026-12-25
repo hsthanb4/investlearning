@@ -121,6 +121,9 @@ PYODIDE_PLAYGROUND_SCRIPT = """
             setStatus('Failed (' + ms + 'ms)');
             if (badgeEl) badgeEl.textContent = 'FAIL';
           }
+          if (typeof window.investTrack === 'function') {
+            window.investTrack('pyodide_run', { page: location.pathname, ok: Boolean(res.ok), elapsed_ms: Number(ms) });
+          }
           consoleEl.textContent = out;
         } catch (err) {
           setStatus('Runtime unavailable');
@@ -148,6 +151,9 @@ PYODIDE_PLAYGROUND_SCRIPT = """
         mcpCopyBtn.addEventListener('click', function() {
           navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
             mcpCopyBtn.textContent = 'Copied';
+            if (typeof window.investTrack === 'function') {
+              window.investTrack('mcp_snippet_copied', { page: location.pathname });
+            }
             setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
           }).catch(function() {});
         });
@@ -250,10 +256,15 @@ def build_english_deep_dive_pages(
   <meta property="og:title" content="{_esc(lesson['title'])} | InvestLearning">
   <meta property="og:description" content="{_esc(lesson['summary'][:165])}">
   <meta property="og:url" content="{canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{base_url}/assets/og/{_esc(lid)}.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{base_url}/assets/og/{_esc(lid)}.png">
   {fonts_head}
   {theme_boot_script}
   <link rel="stylesheet" href="../../css/editorial.css?v={css_version}">
+  <script defer src="../../js/funnel-telemetry.js?v={css_version}"></script>
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
@@ -372,6 +383,7 @@ def build_english_deep_dive_pages(
       <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
       <div class="ed-footer-links">
         <a href="../index.html">English Hub</a>
+        <a href="../pricing.html">Pricing</a>
         <a href="../../legal/disclaimer.html">Disclaimer</a>
         <a href="../../legal/terms.html">Terms</a>
         <a href="../../legal/privacy.html">Privacy</a>

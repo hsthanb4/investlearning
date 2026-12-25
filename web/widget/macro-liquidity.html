@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Federal Reserve Net Liquidity Widget | InvestLearning</title>
+  <meta name="description" content="Embeddable real-time Federal Reserve Net Liquidity (WALCL - TGA - ON RRP), 4-week impulse, US 10Y-2Y yield spread, and VIX regime telemetry widget.">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/widget/macro-liquidity.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Live Federal Reserve Net Liquidity Widget | InvestLearning">
+  <meta property="og:description" content="Self-contained Bloomberg-caliber macro liquidity widget for Substack, Notion, and quantitative research blogs.">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/widget/macro-liquidity.html">
+  <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/widget.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/widget.png">
+  <style>
+    :root {
+      --bg-canvas: #fafafa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --ink-primary: #09090b;
+      --ink-secondary: #3f3f46;
+      --ink-muted: #71717a;
+      --border-hairline: rgba(9, 9, 11, 0.1);
+      --accent: #0f2942;
+      --status-emerald: #0f766e;
+      --status-emerald-bg: rgba(15, 118, 110, 0.1);
+      --status-amber: #b45309;
+      --status-amber-bg: rgba(180, 83, 9, 0.1);
+      --status-crimson: #b91c1c;
+      --status-crimson-bg: rgba(185, 28, 28, 0.1);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #09090b;
+      --bg-surface: #111216;
+      --bg-subtle: #18191f;
+      --ink-primary: #fafafa;
+      --ink-secondary: #a1a1aa;
+      --ink-muted: #8b8e9b;
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --accent: #60a5fa;
+      --status-emerald: #2dd4bf;
+      --status-emerald-bg: rgba(45, 212, 191, 0.14);
+      --status-amber: #fbbf24;
+      --status-amber-bg: rgba(251, 191, 36, 0.14);
+      --status-crimson: #f87171;
+      --status-crimson-bg: rgba(248, 113, 113, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      padding: 10px;
+    }
+
+    .widget-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    .widget-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .regime-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--status-amber);
+      flex-shrink: 0;
+    }
+    .regime-dot.is-emerald { background: var(--status-emerald); }
+    .regime-dot.is-amber { background: var(--status-amber); }
+    .regime-dot.is-crimson { background: var(--status-crimson); }
+
+    .widget-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .regime-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--status-amber-bg);
+      color: var(--status-amber);
+      white-space: nowrap;
+    }
+    .regime-pill.is-emerald { background: var(--status-emerald-bg); color: var(--status-emerald); }
+    .regime-pill.is-amber { background: var(--status-amber-bg); color: var(--status-amber); }
+    .regime-pill.is-crimson { background: var(--status-crimson-bg); color: var(--status-crimson); }
+
+    .widget-ts {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .widget-body {
+      padding: 14px 16px 16px;
+    }
+
+    .primary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .primary-val {
+      font-family: var(--font-mono);
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    .equation {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .sub-cell {
+      min-width: 0;
+    }
+
+    .sub-val {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .sub-meta {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .widget-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 16px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .widget-foot a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .widget-foot a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 420px) {
+      .sub-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .sub-cell {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .sub-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="widget-shell" aria-label="Federal Reserve Net Liquidity Live Widget">
+    <header class="widget-head">
+      <div class="widget-title-group">
+        <span class="regime-dot is-amber" id="wDot" aria-hidden="true"></span>
+        <span class="widget-title" id="wTitle">Fed Net Liquidity</span>
+        <span class="regime-pill is-amber" id="wRegime">Neutral</span>
+      </div>
+      <span class="widget-ts" id="wUpdated">2026-12-24 19:37 UTC</span>
+    </header>
+
+    <div class="widget-body">
+      <div class="primary-row">
+        <div>
+          <div class="metric-label" id="wPrimaryLabel">Federal Reserve Net Liquidity (USD Billions)</div>
+          <div class="primary-val" id="wNetLiq">$5,873.0 B</div>
+        </div>
+        <div class="equation" id="wEquation">WALCL 6743.1 − TGA 867.5 − RRP 2.6</div>
+      </div>
+
+      <div class="sub-grid">
+        <div class="sub-cell">
+          <div class="metric-label" id="wImpulseLabel">4-Week Impulse</div>
+          <div class="sub-val" id="wImpulse">+0.49%</div>
+          <div class="sub-meta" id="wImpulseSub">4W base $5,844.2 B</div>
+        </div>
+        <div class="sub-cell">
+          <div class="metric-label" id="wSpreadLabel">US 10Y − 2Y Spread</div>
+          <div class="sub-val" id="wSpread">+14 bps</div>
+          <div class="sub-meta" id="wSpreadSub">10Y 4.92% / 2Y 4.78%</div>
+        </div>
+        <div class="sub-cell">
+          <div class="metric-label" id="wVixLabel">CBOE VIX</div>
+          <div class="sub-val" id="wVix">20.73</div>
+          <div class="sub-meta" id="wVixSub">As of 2026-12-09</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="widget-foot">
+      <span id="wSource">FRED H.4.1 / DGS · Educational only</span>
+      <a href="https://hsthanb4.github.io/investlearning/en/?utm_source=widget&amp;utm_medium=embed" target="_blank" rel="noopener">
+        <span id="wPowered">Powered by InvestLearning</span>
+      </a>
+    </footer>
+  </article>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var themeParam = (params.get("theme") || "light").toLowerCase();
+      var langParam = (params.get("lang") || "en").toLowerCase() === "zh" ? "zh" : "en";
+
+      var resolvedTheme = themeParam === "dark" ? "dark" : "light";
+      if (themeParam === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        resolvedTheme = "dark";
+      }
+      document.documentElement.setAttribute("data-theme", resolvedTheme);
+      document.documentElement.setAttribute("lang", langParam === "zh" ? "zh-CN" : "en");
+
+      var COPY = {
+        en: {
+          title: "Fed Net Liquidity",
+          primaryLabel: "Federal Reserve Net Liquidity (USD Billions)",
+          impulseLabel: "4-Week Impulse",
+          spreadLabel: "US 10Y − 2Y Spread",
+          vixLabel: "CBOE VIX",
+          source: "FRED H.4.1 / DGS · Educational only",
+          powered: "Powered by InvestLearning",
+          basePrefix: "4W base ",
+          asOfPrefix: "As of ",
+          regimes: { emerald: "Expansion", amber: "Neutral", crimson: "Contraction" }
+        },
+        zh: {
+          title: "美联储净流动性",
+          primaryLabel: "美联储净流动性 (十亿美元)",
+          impulseLabel: "4 周流动性脉冲",
+          spreadLabel: "美债 10Y − 2Y 利差",
+          vixLabel: "CBOE VIX 恐慌指数",
+          source: "FRED H.4.1 / DGS · 仅供教学研究",
+          powered: "Powered by InvestLearning",
+          basePrefix: "4周基数 ",
+          asOfPrefix: "数据日期 ",
+          regimes: { emerald: "扩张偏多", amber: "存量震荡", crimson: "紧缩防守" }
+        }
+      };
+
+      var c = COPY[langParam];
+      function setText(id, val) {
+        var el = document.getElementById(id);
+        if (el && val !== undefined && val !== null) el.textContent = val;
+      }
+
+      setText("wTitle", c.title);
+      setText("wPrimaryLabel", c.primaryLabel);
+      setText("wImpulseLabel", c.impulseLabel);
+      setText("wSpreadLabel", c.spreadLabel);
+      setText("wVixLabel", c.vixLabel);
+      setText("wSource", c.source);
+      setText("wPowered", c.powered);
+
+      function applyRegime(impulse) {
+        var tone = impulse >= 1.0 ? "emerald" : (impulse <= -1.0 ? "crimson" : "amber");
+        var dot = document.getElementById("wDot");
+        var pill = document.getElementById("wRegime");
+        if (dot) dot.className = "regime-dot is-" + tone;
+        if (pill) {
+          pill.className = "regime-pill is-" + tone;
+          pill.textContent = c.regimes[tone];
+        }
+      }
+
+      function render(data) {
+        if (!data || !data.metrics) return;
+        var f = data.metrics.fed_liquidity || {};
+        var y = data.metrics.yield_curve || {};
+        var v = data.metrics.vix || {};
+
+        if (data.updated_at) setText("wUpdated", data.updated_at);
+        if (typeof f.net_liquidity_b === "number") {
+          setText("wNetLiq", "$" + f.net_liquidity_b.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " B");
+        }
+        if (typeof f.walcl_b === "number" && typeof f.tga_b === "number" && typeof f.rrp_b === "number") {
+          setText("wEquation", "WALCL " + f.walcl_b.toFixed(1) + " − TGA " + f.tga_b.toFixed(1) + " − RRP " + f.rrp_b.toFixed(1));
+        }
+        if (typeof f.impulse_4w_pct === "number") {
+          setText("wImpulse", (f.impulse_4w_pct >= 0 ? "+" : "") + f.impulse_4w_pct.toFixed(2) + "%");
+          applyRegime(f.impulse_4w_pct);
+        }
+        if (typeof f.net_liq_4w_b === "number") {
+          setText("wImpulseSub", c.basePrefix + "$" + f.net_liq_4w_b.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " B");
+        }
+        if (typeof y.spread_bps === "number") {
+          setText("wSpread", (y.spread_bps >= 0 ? "+" : "") + y.spread_bps + " bps");
+        }
+        if (typeof y.us10y === "number" && typeof y.us02y === "number") {
+          setText("wSpreadSub", "10Y " + y.us10y.toFixed(2) + "% / 2Y " + y.us02y.toFixed(2) + "%");
+        }
+        if (typeof v.value === "number") {
+          setText("wVix", v.value.toFixed(2));
+        }
+        if (v.date) {
+          setText("wVixSub", c.asOfPrefix + v.date);
+        }
+      }
+
+      applyRegime(0.49);
+      fetch("../js/live-market-data.json?t=" + Math.floor(Date.now() / 60000))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(render)
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

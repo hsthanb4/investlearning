@@ -8,7 +8,20 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const DEFAULT_LIVE_DATA_PATH = path.resolve(__dirname, "../../web/js/live-market-data.json");
+const VENDOR_LIVE_DATA_PATH = path.resolve(__dirname, "../vendor/live-market-data.json");
+const REPO_LIVE_DATA_PATH = path.resolve(__dirname, "../../web/js/live-market-data.json");
+
+export function resolveLiveDataPath() {
+  if (process.env.INVESTLEARNING_LIVE_DATA_PATH && fs.existsSync(process.env.INVESTLEARNING_LIVE_DATA_PATH)) {
+    return process.env.INVESTLEARNING_LIVE_DATA_PATH;
+  }
+  if (fs.existsSync(VENDOR_LIVE_DATA_PATH)) {
+    return VENDOR_LIVE_DATA_PATH;
+  }
+  return REPO_LIVE_DATA_PATH;
+}
+
+export const DEFAULT_LIVE_DATA_PATH = resolveLiveDataPath();
 
 const INV_SQRT_2PI = 1 / Math.sqrt(2 * Math.PI);
 const DISCLAIMER = "Educational and research computation only. Not financial or investment advice.";

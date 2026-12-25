@@ -9,14 +9,21 @@
   <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
   <meta property="og:description" content="10 modules, 46 lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 5 deterministic Quant MCP tools.">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/">
+  <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <script defer src="../js/funnel-telemetry.js?v=20261225_v42"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum", "description": "Open-source 10-module, 46-lesson quantitative finance curriculum with Pyodide browser Python execution and deterministic Quant MCP server for humans and AI Agents.", "url": "https://hsthanb4.github.io/investlearning/en/", "inLanguage": ["en", "zh-CN"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}</script>
 </head>
 <body>
@@ -28,9 +35,10 @@
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="#macro">Live Macro</a>
-        <a href="#deepdives">English Deep Dives</a>
+        <a href="#deepdives">Deep Dives</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#mcp">Quant MCP</a>
+        <a href="pricing.html">Pricing</a>
       </nav>
       <div class="ed-header-actions">
         <a href="../index.html?lang=zh" class="ed-pill-link">中文主站</a>
@@ -119,7 +127,13 @@
       </div>
       <div class="macro-feed-foot">
         <span>Updated: <span class="tabular" id="enUpdatedAt">2026-12-24 19:37 UTC</span> · Source: <span id="enSource">Federal Reserve (FRED H.4.1 / DGS) &amp; Global Market Feeds</span></span>
-        <span>JSON Feed: <a href="../js/live-market-data.json">live-market-data.json</a> · Agent Discovery: <a href="../.well-known/agent-card.json">agent-card.json</a> · <a href="../llms.txt">llms.txt</a></span>
+        <div class="ed-cta-row">
+          <button class="ed-btn ed-btn-sm" id="openEmbedModalBtn" type="button">Embed Live Widget</button>
+          <a class="ed-btn ed-btn-sm" href="../widget/macro-liquidity.html" target="_blank" rel="noopener">Open Standalone Widget</a>
+          <a href="../js/live-market-data.json">JSON Feed</a>
+          <a href="../.well-known/agent-card.json">Agent Card</a>
+          <a href="../llms.txt">llms.txt</a>
+        </div>
       </div>
     </section>
 
@@ -191,14 +205,15 @@
           <pre class="terminal-body"><code id="mcpSnippetCode">{
   "mcpServers": {
     "investlearning-quant": {
-      "command": "node",
-      "args": ["mcp-server/src/server.mjs"]
+      "command": "npx",
+      "args": ["-y", "investlearning-mcp"]
     }
   }
 }</code></pre>
           <div class="terminal-meta">
             <span>Node &gt;= 18 · Zero external dependencies</span>
             <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+            <a href="https://github.com/hsthanb4/investlearning/tree/main/skills/quant-risk-auditor" target="_blank" rel="noopener">Quant Risk Auditor Skill</a>
             <a href="../.well-known/agent-card.json">A2A Agent Card</a>
           </div>
         </div>
@@ -213,22 +228,22 @@
       </div>
       <div class="roadmap-columns">
         <div class="roadmap-col featured">
-          <div class="roadmap-kicker">OPEN CURRICULUM &amp; LOCAL MCP</div>
-          <div class="roadmap-price">$0 · MIT</div>
-          <h3>Full Platform &amp; Local Server</h3>
-          <p>All 46 lessons, Jupyter notebooks, browser Pyodide sandbox, and local stdio/HTTP Quant MCP server remain free and open-source.</p>
+          <div class="roadmap-kicker">OPEN CORE · MIT LICENSE</div>
+          <div class="roadmap-price">$0 · Forever</div>
+          <h3>Full Curriculum &amp; Local MCP</h3>
+          <p>All 46 lessons, browser Pyodide sandbox, live macro widget, and local <code>npx -y investlearning-mcp</code> server remain permanently free under MIT.</p>
         </div>
         <div class="roadmap-col">
-          <div class="roadmap-kicker">HOSTED DEPLOYMENT READY</div>
-          <div class="roadmap-price">HTTP 402</div>
-          <h3>Metered Quant MCP Endpoint</h3>
-          <p>Built-in <code>X-API-Key</code> authentication and HTTP <code>402 Payment Required</code> quota middleware ready for self-hosted or managed API deployments.</p>
+          <div class="roadmap-kicker">QUANT PRO · NOTEBOOK PACK</div>
+          <div class="roadmap-price">$19/mo · $149/yr</div>
+          <h3>92 Institutional Notebooks &amp; Sync</h3>
+          <p>Offline Jupyter pack (46 problems + 46 verified solutions), curated backtest audit templates, cloud progress sync, and monthly hosted MCP credits. <a href="pricing.html">View tiers &rarr;</a></p>
         </div>
         <div class="roadmap-col">
-          <div class="roadmap-kicker">UPCOMING MILESTONES</div>
-          <div class="roadmap-price">2026+</div>
-          <h3>Global Research Expansion</h3>
-          <p>Full English lesson prose translations, additional FRED and BIS macro liquidity series, and expanded derivatives surface diagnostics.</p>
+          <div class="roadmap-kicker">QUANT AGENT API · HTTP 402</div>
+          <div class="roadmap-price">Pay-As-You-Go</div>
+          <h3>Metered Remote Quant Endpoints</h3>
+          <p>Hosted <code>POST /mcp</code> with Prepaid Credits, HTTP 402 / x402 machine payments, and PPP regional pricing. <a href="pricing.html">Compare plans &rarr;</a></p>
         </div>
       </div>
     </section>
@@ -238,10 +253,56 @@
     </div>
   </main>
 
+  <!-- Embed Live Widget Modal -->
+  <div class="ed-modal-overlay" id="embedWidgetModal" role="dialog" aria-modal="true" aria-labelledby="embedModalTitle">
+    <div class="ed-modal-card">
+      <div class="ed-modal-head">
+        <div>
+          <div class="ed-eyebrow">EMBEDDABLE LIVE TELEMETRY</div>
+          <h3 id="embedModalTitle">Embed Live Federal Reserve Net Liquidity Widget</h3>
+          <p>Drop directly into Substack, Notion, Ghost, or quantitative research blogs. Updates automatically from our daily FRED snapshot.</p>
+        </div>
+        <button class="ed-icon-btn" id="closeEmbedModalBtn" type="button" aria-label="Close embed modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="ed-widget-controls">
+        <div class="ed-seg-group" role="group" aria-label="Widget theme">
+          <button class="ed-seg-btn active" type="button" data-w-theme="light">Light</button>
+          <button class="ed-seg-btn" type="button" data-w-theme="dark">Dark</button>
+        </div>
+        <div class="ed-seg-group" role="group" aria-label="Widget language">
+          <button class="ed-seg-btn active" type="button" data-w-lang="en">English</button>
+          <button class="ed-seg-btn" type="button" data-w-lang="zh">中文</button>
+        </div>
+      </div>
+
+      <div class="ed-widget-preview-box">
+        <iframe id="embedPreviewFrame" src="../widget/macro-liquidity.html?theme=light&amp;lang=en" title="Live Macro Liquidity Widget Preview" loading="lazy"></iframe>
+      </div>
+
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">HTML &lt;iframe&gt; Embed Snippet</span>
+          <button class="terminal-copy-btn" id="copyEmbedBtn" type="button">Copy Snippet</button>
+        </div>
+        <pre class="terminal-body"><code id="embedSnippetCode">&lt;iframe src="https://hsthanb4.github.io/investlearning/widget/macro-liquidity.html?theme=light&amp;lang=en" title="InvestLearning Live Fed Net Liquidity" width="100%" height="238" style="max-width:740px;border:0;border-radius:12px;overflow:hidden;" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+
   <footer class="ed-footer">
     <div class="ed-footer-inner">
       <span>InvestLearning Contributors · MIT License</span>
       <div class="ed-footer-links">
+        <a href="pricing.html">Pricing</a>
+        <a href="../widget/macro-liquidity.html">Macro Widget</a>
         <a href="../legal/disclaimer.html">Disclaimer</a>
         <a href="../legal/terms.html">Terms</a>
         <a href="../legal/privacy.html">Privacy</a>
@@ -276,15 +337,17 @@
   <script>
     (function() {
       var SNIPPETS = {
-        claude: '{\n  "mcpServers": {\n    "investlearning-quant": {\n      "command": "node",\n      "args": ["mcp-server/src/server.mjs"]\n    }\n  }\n}',
-        stdio: '# Local stdio MCP server (Node >= 18, zero dependencies)\nnode mcp-server/src/server.mjs',
-        http: '# HTTP Streamable JSON-RPC endpoint (POST /mcp)\nMCP_TRANSPORT=http PORT=8787 node mcp-server/src/server.mjs'
+        claude: '{\n  "mcpServers": {\n    "investlearning-quant": {\n      "command": "npx",\n      "args": ["-y", "investlearning-mcp"]\n    }\n  }\n}',
+        stdio: '# Local stdio MCP server (Node >= 18, zero dependencies)\nnpx -y investlearning-mcp\n# Or from a local clone:\nnode mcp-server/src/cli.mjs',
+        http: '# HTTP Streamable JSON-RPC endpoint (POST /mcp)\nMCP_TRANSPORT=http PORT=8787 node mcp-server/src/cli.mjs'
       };
       var codeEl = document.getElementById('mcpSnippetCode');
       var copyBtn = document.getElementById('copyMcpBtn');
+      var activeSnippet = 'claude';
       document.querySelectorAll('.terminal-tab').forEach(function(tab) {
         tab.addEventListener('click', function() {
           var key = tab.getAttribute('data-snippet');
+          activeSnippet = key || 'claude';
           document.querySelectorAll('.terminal-tab').forEach(function(t) {
             var active = t === tab;
             t.classList.toggle('active', active);
@@ -297,7 +360,73 @@
         copyBtn.addEventListener('click', function() {
           navigator.clipboard.writeText(codeEl.textContent || '').then(function() {
             copyBtn.textContent = 'Copied';
+            if (typeof window.investTrack === 'function') {
+              window.investTrack('mcp_snippet_copied', { tab: activeSnippet });
+            }
             setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1800);
+          }).catch(function() {});
+        });
+      }
+
+      // Embed Live Widget Modal
+      var embedModal = document.getElementById('embedWidgetModal');
+      var openEmbedBtn = document.getElementById('openEmbedModalBtn');
+      var closeEmbedBtn = document.getElementById('closeEmbedModalBtn');
+      var embedFrame = document.getElementById('embedPreviewFrame');
+      var embedCodeEl = document.getElementById('embedSnippetCode');
+      var copyEmbedBtn = document.getElementById('copyEmbedBtn');
+      var widgetState = { theme: 'light', lang: 'en' };
+
+      function syncEmbedWidget() {
+        var qs = '?theme=' + widgetState.theme + '&lang=' + widgetState.lang;
+        if (embedFrame) embedFrame.src = '../widget/macro-liquidity.html' + qs;
+        if (embedCodeEl) {
+          embedCodeEl.textContent =
+            '<iframe src="https://hsthanb4.github.io/investlearning/widget/macro-liquidity.html' + qs +
+            '" title="InvestLearning Live Fed Net Liquidity" width="100%" height="238" ' +
+            'style="max-width:740px;border:0;border-radius:12px;overflow:hidden;" loading="lazy"></iframe>';
+        }
+      }
+
+      if (openEmbedBtn && embedModal) {
+        openEmbedBtn.addEventListener('click', function() {
+          embedModal.classList.add('open');
+          syncEmbedWidget();
+        });
+      }
+      if (closeEmbedBtn && embedModal) {
+        closeEmbedBtn.addEventListener('click', function() { embedModal.classList.remove('open'); });
+      }
+      if (embedModal) {
+        embedModal.addEventListener('click', function(e) {
+          if (e.target === embedModal) embedModal.classList.remove('open');
+        });
+      }
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && embedModal) embedModal.classList.remove('open');
+      });
+      document.querySelectorAll('[data-w-theme]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          widgetState.theme = btn.getAttribute('data-w-theme') === 'dark' ? 'dark' : 'light';
+          document.querySelectorAll('[data-w-theme]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+          syncEmbedWidget();
+        });
+      });
+      document.querySelectorAll('[data-w-lang]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          widgetState.lang = btn.getAttribute('data-w-lang') === 'zh' ? 'zh' : 'en';
+          document.querySelectorAll('[data-w-lang]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+          syncEmbedWidget();
+        });
+      });
+      if (copyEmbedBtn && embedCodeEl) {
+        copyEmbedBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(embedCodeEl.textContent || '').then(function() {
+            copyEmbedBtn.textContent = 'Copied';
+            if (typeof window.investTrack === 'function') {
+              window.investTrack('embed_copied', { theme: widgetState.theme, lang: widgetState.lang });
+            }
+            setTimeout(function() { copyEmbedBtn.textContent = 'Copy Snippet'; }, 1800);
           }).catch(function() {});
         });
       }

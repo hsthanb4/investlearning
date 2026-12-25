@@ -16,7 +16,9 @@ import { createApiKeyGate } from "./auth.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OPENAPI_PATH = path.resolve(__dirname, "../openapi.json");
-const AGENT_CARD_PATH = path.resolve(__dirname, "../../web/.well-known/agent-card.json");
+const VENDOR_AGENT_CARD_PATH = path.resolve(__dirname, "../vendor/agent-card.json");
+const REPO_AGENT_CARD_PATH = path.resolve(__dirname, "../../web/.well-known/agent-card.json");
+const AGENT_CARD_PATH = fs.existsSync(VENDOR_AGENT_CARD_PATH) ? VENDOR_AGENT_CARD_PATH : REPO_AGENT_CARD_PATH;
 
 const SERVER_INFO = {
   name: "investlearning-quant-mcp",
