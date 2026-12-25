@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>期权定价原理与看跌保险策略 | Module 08: Derivatives &amp; Volatility Hedging | InvestLearning</title>
-  <meta name="description" content="期权定价原理与看跌保险策略 (Derivatives &amp; Volatility Hedging): 从一维现货进入四维衍生品世界。本课用直观无套利复制逻辑推导诺奖 BSM 期权定价方程与看涨看跌平价公式，并手把手教个人投资者用 1% 保费买入认跌期权（Protective Put）为股票买暴跌保险；理解了基础定价后，下一课（L…">
+  <title>Black-Scholes-Merton Pricing &amp; Protective Puts | 期权定价原理与看跌保险策略 | InvestLearning</title>
+  <meta name="description" content="Black-Scholes-Merton Pricing &amp; Protective Puts (期权定价原理与看跌保险策略) — Derivatives &amp; Volatility Hedging: Derives the Black-Scholes-Merton PDE and Put-Call Parity via no-a…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m08_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="期权定价原理与看跌保险策略 | InvestLearning">
-  <meta property="og:description" content="期权定价原理与看跌保险策略 (Derivatives &amp; Volatility Hedging): 从一维现货进入四维衍生品世界。本课用直观无套利复制逻辑推导诺奖 BSM 期权定价方程与看涨看跌平价公式，并手把手教个人投资者用 1% 保费买入认跌期权（Protective Put）为股票买暴跌保险；理解了基础定价后，下一课（L…">
+  <meta property="og:title" content="Black-Scholes-Merton Pricing &amp; Protective Puts | 期权定价原理与看跌保险策略 | InvestLearning">
+  <meta property="og:description" content="Black-Scholes-Merton Pricing &amp; Protective Puts (期权定价原理与看跌保险策略) — Derivatives &amp; Volatility Hedging: Derives the Black-Scholes-Merton PDE and Put-Call Parity via no-a…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m08_l01.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "期权定价原理与看跌保险策略 — Module 08 Lesson 01", "description": "期权定价原理与看跌保险策略 (Derivatives & Volatility Hedging): 从一维现货进入四维衍生品世界。本课用直观无套利复制逻辑推导诺奖 BSM 期权定价方程与看涨看跌平价公式，并手把手教个人投资者用 1% 保费买入认跌期权（Protective Put）为股票买暴跌保险；理解了基础定价后，下一课（L…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l01.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "深入解构 衍生品定价与波动率对冲 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握伊藤引理无套利瞬时复制导出 BSM 偏微分方程的过程。", "掌握标准：能在平价公式出现显著偏离时识别无风险转换套利与反转套利机会"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Black-Scholes-Merton Pricing & Protective Puts (期权定价原理与看跌保险策略) — Module 08 Lesson 01", "description": "Black-Scholes-Merton Pricing & Protective Puts (期权定价原理与看跌保险策略) — Derivatives & Volatility Hedging: Derives the Black-Scholes-Merton PDE and Put-Call Parity via no-a…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand Ito's Lemma replication behind the Black-Scholes-Merton PDE and exact Put-Call Parity no-arbitrage bounds.", "Mastery Standard: Detect parity conversion/reversal mispricings and structure cost-effective Protective Put insurance for core equity portfolios.", "核心内容：掌握伊藤引理无套利瞬时复制导出 BSM 偏微分方程的过程。", "掌握标准：能在平价公式出现显著偏离时识别无风险转换套利与反转套利机会"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 08 · Derivatives &amp; Volatility Hedging · Lesson 01</div>
-      <h1>期权定价原理与看跌保险策略</h1>
+      <h1>Black-Scholes-Merton Pricing &amp; Protective Puts</h1>
+      <p class="ed-subtitle">期权定价原理与看跌保险策略</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m08_l01</span>
         <span class="ed-pill">衍生品定价与波动率对冲</span>
         <span class="ed-pill">35 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 从一维现货进入四维衍生品世界。本课用直观无套利复制逻辑推导诺奖 BSM 期权定价方程与看涨看跌平价公式，并手把手教个人投资者用 1% 保费买入认跌期权（Protective Put）为股票买暴跌保险；理解了基础定价后，下一课（L02）将全面拆解影响期权价格的四个偏导数维度（希腊字母）。</p>
+      <p><strong>English Overview:</strong> Derives the Black-Scholes-Merton PDE and Put-Call Parity via no-arbitrage replication, and applies Protective Put hedging to cap equity portfolio tail losses.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 从一维现货进入四维衍生品世界。本课用直观无套利复制逻辑推导诺奖 BSM 期权定价方程与看涨看跌平价公式，并手把手教个人投资者用 1% 保费买入认跌期权（Protective Put）为股票买暴跌保险；理解了基础定价后，下一课（L02）将全面拆解影响期权价格的四个偏导数维度（希腊字母）。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m08_l01">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/lessons/m08_l01.html">Read Native English Deep Dive</a>
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握伊藤引理无套利瞬时复制导出 BSM 偏微分方程的过程。</li><li>掌握标准：能在平价公式出现显著偏离时识别无风险转换套利与反转套利机会</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand Ito&#x27;s Lemma replication behind the Black-Scholes-Merton PDE and exact Put-Call Parity no-arbitrage bounds.</li><li>Mastery Standard: Detect parity conversion/reversal mispricings and structure cost-effective Protective Put insurance for core equity portfolios.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握伊藤引理无套利瞬时复制导出 BSM 偏微分方程的过程。</li><li>掌握标准：能在平价公式出现显著偏离时识别无风险转换套利与反转套利机会</li></ul>
       <h2>First-Principles Intuition</h2><p>期权到底是什么？其实就是日常生活中的“定金与车险”：【看涨期权（Call）】就像你交 1 万块定金，锁定未来半年内以 100 万买下一套房子的权利——如果房价暴涨到 150 万，你按 100 万买下净赚 49 万；如果房价暴跌到 60 万，你直接放弃不买了，最多只损失 1 万块定金！【看跌期权（Put）】就像你给爱车花 2000 块买车险——如果车子没出事，你只损失 2000 块保费；如果车子撞报废了，保险公司按原价赔你一辆新车！</p>
       <h2>Core Review Questions</h2><ul><li>为什么当期权处于极度深度虚值（Deep OTM）时，其绝对价格对标的微小变动极其迟钝，但一旦标的资产发生跳空异动，其百分比收益率可达数十倍甚至上百倍？</li><li>在实际做市商交易柜台（Market Making Desk）中，当出现 Put-Call Parity 价差偏离时，做市商如何通过“转换套利（Conversion）”与“反转套利（Reversal）”实现完全无风险的锁利？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m07_l04.html">Previous: 概率思维与正期望决策系统</a><a class="ed-btn ed-btn-sm" href="m08_l02.html">Next: 期权希腊字母与备兑收租策略</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m07_l04.html">Previous: Probabilistic Thinking &amp; Positive-Expectancy Systems</a><a class="ed-btn ed-btn-sm" href="m08_l02.html">Next: Option Greeks, Dynamic Delta Hedging &amp; Covered Calls</a></div>
   </main>
 
   <footer class="ed-footer">

@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>开仓检查清单与自律状态机 | Module 07: Behavioral Finance &amp; Psychology | InvestLearning</title>
-  <meta name="description" content="开仓检查清单与自律状态机 (Behavioral Finance &amp; Psychology): 上一课（L01）解决了持仓中的处置效应，而散户另一大死因是连续止损后的情绪失控（Tilt）与报复性频繁开仓。本课引入航空级“开仓前五问核验清单”与连亏强制冷静期状态机（COOLDOWN / HALTED），从制度上锁死冲动交易；执行…">
+  <title>Pre-Trade Checklists &amp; Tilt Cooldown State Machines | 开仓检查清单与自律状态机 | InvestLearning</title>
+  <meta name="description" content="Pre-Trade Checklists &amp; Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance &amp; Psychology: Prevents emotional revenge trading after consecutive losses vi…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m07_l02.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="开仓检查清单与自律状态机 | InvestLearning">
-  <meta property="og:description" content="开仓检查清单与自律状态机 (Behavioral Finance &amp; Psychology): 上一课（L01）解决了持仓中的处置效应，而散户另一大死因是连续止损后的情绪失控（Tilt）与报复性频繁开仓。本课引入航空级“开仓前五问核验清单”与连亏强制冷静期状态机（COOLDOWN / HALTED），从制度上锁死冲动交易；执行…">
+  <meta property="og:title" content="Pre-Trade Checklists &amp; Tilt Cooldown State Machines | 开仓检查清单与自律状态机 | InvestLearning">
+  <meta property="og:description" content="Pre-Trade Checklists &amp; Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance &amp; Psychology: Prevents emotional revenge trading after consecutive losses vi…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m07_l02.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "开仓检查清单与自律状态机 — Module 07 Lesson 02", "description": "开仓检查清单与自律状态机 (Behavioral Finance & Psychology): 上一课（L01）解决了持仓中的处置效应，而散户另一大死因是连续止损后的情绪失控（Tilt）与报复性频繁开仓。本课引入航空级“开仓前五问核验清单”与连亏强制冷静期状态机（COOLDOWN / HALTED），从制度上锁死冲动交易；执行…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "深入解构 交易心理学与执行纪律 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：理解大脑杏仁核情绪劫持（Tilt）对理性决策的生理阻断机制。", "掌握标准：建立连亏冷静期隔离机制（连亏 2 笔强制停止交易 3 个周期，单日亏损达 5% 触发全天硬熔断），阻断报复性高频交易导致的本金毁灭。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Module 07 Lesson 02", "description": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance & Psychology: Prevents emotional revenge trading after consecutive losses vi…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand emotional tilt after losing streaks and model behavioral execution controls as a deterministic finite state machine.", "Mastery Standard: Enforce consecutive-loss cooldowns and daily drawdown halts (e.g., 5% daily loss lock) to stop revenge-trading blowups.", "核心内容：理解大脑杏仁核情绪劫持（Tilt）对理性决策的生理阻断机制。", "掌握标准：建立连亏冷静期隔离机制（连亏 2 笔强制停止交易 3 个周期，单日亏损达 5% 触发全天硬熔断），阻断报复性高频交易导致的本金毁灭。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 07 · Behavioral Finance &amp; Psychology · Lesson 02</div>
-      <h1>开仓检查清单与自律状态机</h1>
+      <h1>Pre-Trade Checklists &amp; Tilt Cooldown State Machines</h1>
+      <p class="ed-subtitle">开仓检查清单与自律状态机</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m07_l02</span>
         <span class="ed-pill">交易心理学与执行纪律</span>
         <span class="ed-pill">40 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 上一课（L01）解决了持仓中的处置效应，而散户另一大死因是连续止损后的情绪失控（Tilt）与报复性频繁开仓。本课引入航空级“开仓前五问核验清单”与连亏强制冷静期状态机（COOLDOWN / HALTED），从制度上锁死冲动交易；执行完交易后，下一课（L03）教你如何科学复盘。</p>
+      <p><strong>English Overview:</strong> Prevents emotional revenge trading after consecutive losses via an aviation-style pre-trade verification gate and a deterministic COOLDOWN / HALTED finite state machine.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 上一课（L01）解决了持仓中的处置效应，而散户另一大死因是连续止损后的情绪失控（Tilt）与报复性频繁开仓。本课引入航空级“开仓前五问核验清单”与连亏强制冷静期状态机（COOLDOWN / HALTED），从制度上锁死冲动交易；执行完交易后，下一课（L03）教你如何科学复盘。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m07_l02">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：理解大脑杏仁核情绪劫持（Tilt）对理性决策的生理阻断机制。</li><li>掌握标准：建立连亏冷静期隔离机制（连亏 2 笔强制停止交易 3 个周期，单日亏损达 5% 触发全天硬熔断），阻断报复性高频交易导致的本金毁灭。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand emotional tilt after losing streaks and model behavioral execution controls as a deterministic finite state machine.</li><li>Mastery Standard: Enforce consecutive-loss cooldowns and daily drawdown halts (e.g., 5% daily loss lock) to stop revenge-trading blowups.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：理解大脑杏仁核情绪劫持（Tilt）对理性决策的生理阻断机制。</li><li>掌握标准：建立连亏冷静期隔离机制（连亏 2 笔强制停止交易 3 个周期，单日亏损达 5% 触发全天硬熔断），阻断报复性高频交易导致的本金毁灭。</li></ul>
       <h2>First-Principles Intuition</h2><p>再老练的民航机长，每次起飞前也必须拿着一张纸质《飞行检查清单》逐项打钩确认，绝不允许凭感觉直接推油门！而在投资中，更核心的前提是弄清你人生的‘物理约束’与‘场外造血能力’：老婆、孩子、房贷全靠你，这就是约束！ 场外造血第一定律：稳定的本职工作与场外正向现金流，是你在股市中保持理性的唯一物理铠甲。 没有场外造血能力、妄想靠股市逃避现实工作的人，盘中的每一次微小浮亏都会直接演变成生存危机，动作必然变形！</p>
       <h2>Core Review Questions</h2><ul><li>为什么在职业交易规范中，“止损位只能向盈利方向移动（追踪止损），绝不允许向亏损方向扩大（向下移动止损）”被奉为第一铁律？从破产概率（Risk of Ruin）角度推导其因果。</li><li>在交易状态机中，为何必须区分“连亏冷静期（COOLDOWN）”与“日内彻底熔断（HALTED）”两个不同层级的状态？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m07_l01.html">Previous: 前景理论与处置效应克服</a><a class="ed-btn ed-btn-sm" href="m07_l03.html">Next: 交易日志与贝叶斯复盘归因</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m07_l01.html">Previous: Prospect Theory &amp; Overcoming the Disposition Effect</a><a class="ed-btn ed-btn-sm" href="m07_l03.html">Next: Trade Journaling &amp; Bayesian Post-Mortem Attribution</a></div>
   </main>
 
   <footer class="ed-footer">

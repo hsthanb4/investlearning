@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>央行资产负债表与净流动性 | Module 01: Macroeconomics &amp; Liquidity Cycles | InvestLearning</title>
-  <meta name="description" content="央行资产负债表与净流动性 (Macroeconomics &amp; Liquidity Cycles): 投资首先要看懂钱从哪里来。本课从美联储与中国央行资产负债表出发，拆解真实净流动性公式；掌握了货币总水源后，下一课（L02）将进一步探究资金的时间价格——国债利率期限结构。">
+  <title>Central Bank Balance Sheets &amp; Net Liquidity Transmission | 央行资产负债表与净流动性 | InvestLearning</title>
+  <meta name="description" content="Central Bank Balance Sheets &amp; Net Liquidity Transmission (央行资产负债表与净流动性) — Macroeconomics &amp; Liquidity Cycles: Decomposes Federal Reserve SOMA liabilities (WALCL - TG…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m01_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m01_l01.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="央行资产负债表与净流动性 | InvestLearning">
-  <meta property="og:description" content="央行资产负债表与净流动性 (Macroeconomics &amp; Liquidity Cycles): 投资首先要看懂钱从哪里来。本课从美联储与中国央行资产负债表出发，拆解真实净流动性公式；掌握了货币总水源后，下一课（L02）将进一步探究资金的时间价格——国债利率期限结构。">
+  <meta property="og:title" content="Central Bank Balance Sheets &amp; Net Liquidity Transmission | 央行资产负债表与净流动性 | InvestLearning">
+  <meta property="og:description" content="Central Bank Balance Sheets &amp; Net Liquidity Transmission (央行资产负债表与净流动性) — Macroeconomics &amp; Liquidity Cycles: Decomposes Federal Reserve SOMA liabilities (WALCL - TG…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m01_l01.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "央行资产负债表与净流动性 — Module 01 Lesson 01", "description": "央行资产负债表与净流动性 (Macroeconomics & Liquidity Cycles): 投资首先要看懂钱从哪里来。本课从美联储与中国央行资产负债表出发，拆解真实净流动性公式；掌握了货币总水源后，下一课（L02）将进一步探究资金的时间价格——国债利率期限结构。", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l01.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "深入解构 宏观经济与流动性传导 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：深刻理解美联储资产负债表（SOMA）负债端三方分流机制（商业银行准备金、财政部 TGA 存款、隔夜逆回购 ON RRP）以及中国央行 OMO/MLF/降准数量型调控机制。。", "掌握标准：能够独立计算 4 周流动性脉冲（Impulse），并根据流动性扩张/紧缩状态制定量化仓位策略"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Central Bank Balance Sheets & Net Liquidity Transmission (央行资产负债表与净流动性) — Module 01 Lesson 01", "description": "Central Bank Balance Sheets & Net Liquidity Transmission (央行资产负债表与净流动性) — Macroeconomics & Liquidity Cycles: Decomposes Federal Reserve SOMA liabilities (WALCL - TG…", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the Federal Reserve balance-sheet liability split across bank reserves, Treasury General Account (TGA), and Overnight Reverse Repo (ON RRP), alongside PBoC OMO/MLF/RRR operations.", "Mastery Standard: Compute the 4-week Net Liquidity impulse independently and map expansion versus drainage regimes to systematic equity exposure rules.", "核心内容：深刻理解美联储资产负债表（SOMA）负债端三方分流机制（商业银行准备金、财政部 TGA 存款、隔夜逆回购 ON RRP）以及中国央行 OMO/MLF/降准数量型调控机制。", "掌握标准：能够独立计算 4 周流动性脉冲（Impulse），并根据流动性扩张/紧缩状态制定量化仓位策略"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 01 · Macroeconomics &amp; Liquidity Cycles · Lesson 01</div>
-      <h1>央行资产负债表与净流动性</h1>
+      <h1>Central Bank Balance Sheets &amp; Net Liquidity Transmission</h1>
+      <p class="ed-subtitle">央行资产负债表与净流动性</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m01_l01</span>
         <span class="ed-pill">宏观经济与流动性传导</span>
         <span class="ed-pill">35 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 投资首先要看懂钱从哪里来。本课从美联储与中国央行资产负债表出发，拆解真实净流动性公式；掌握了货币总水源后，下一课（L02）将进一步探究资金的时间价格——国债利率期限结构。</p>
+      <p><strong>English Overview:</strong> Decomposes Federal Reserve SOMA liabilities (WALCL - TGA - ON RRP) and PBoC liquidity tools to measure real bank-reserve impulses driving equity discount rates.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 投资首先要看懂钱从哪里来。本课从美联储与中国央行资产负债表出发，拆解真实净流动性公式；掌握了货币总水源后，下一课（L02）将进一步探究资金的时间价格——国债利率期限结构。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m01_l01">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/lessons/m01_l01.html">Read Native English Deep Dive</a>
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：深刻理解美联储资产负债表（SOMA）负债端三方分流机制（商业银行准备金、财政部 TGA 存款、隔夜逆回购 ON RRP）以及中国央行 OMO/MLF/降准数量型调控机制。。</li><li>掌握标准：能够独立计算 4 周流动性脉冲（Impulse），并根据流动性扩张/紧缩状态制定量化仓位策略</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master the Federal Reserve balance-sheet liability split across bank reserves, Treasury General Account (TGA), and Overnight Reverse Repo (ON RRP), alongside PBoC OMO/MLF/RRR operations.</li><li>Mastery Standard: Compute the 4-week Net Liquidity impulse independently and map expansion versus drainage regimes to systematic equity exposure rules.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：深刻理解美联储资产负债表（SOMA）负债端三方分流机制（商业银行准备金、财政部 TGA 存款、隔夜逆回购 ON RRP）以及中国央行 OMO/MLF/降准数量型调控机制。</li><li>掌握标准：能够独立计算 4 周流动性脉冲（Impulse），并根据流动性扩张/紧缩状态制定量化仓位策略</li></ul>
       <h2>First-Principles Intuition</h2><p>把整个金融市场想象成一片庄稼地（股市），美联储是上游的总水库。很多人以为“水库蓄水量变大（美联储扩表）”庄稼就一定有水喝，其实错了！水库流出的水会先经过两个大坑：一个是政府的私人泳池（财政部 TGA 账户），另一个是货币基金的备用蓄水塘（隔夜逆回购 ON RRP）。只有扣掉这两个大坑截留的水，真正流进商业银行灌溉渠里的水，才是能滋润股市庄稼的“真实净活水（Net Liquidity）”。</p>
       <h2>Core Review Questions</h2><ul><li>为什么当财政部（Treasury）大幅提高国债发债规模补充 TGA 账户时，如果在逆回购（RRP）池子几乎见底枯竭的情况下，标普500往往承受极其剧烈的下行压制？请从商业银行资产负债表与准备金借贷记账因果链推导。</li><li>2023年美联储虽然持续进行量化紧缩（QT, 缩减资产负债表约 1 万亿美元），但美股（尤其是纳斯达克100）却走出单边大牛市。请利用“Net Liquidity = Assets - TGA - RRP”模型，量化拆解该时期美联储净流动性为何不降反升？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><span></span><a class="ed-btn ed-btn-sm" href="m01_l02.html">Next: 国债收益率曲线与利差倒挂</a></div>
+    <div class="ed-pager"><span></span><a class="ed-btn ed-btn-sm" href="m01_l02.html">Next: Treasury Yield Curve &amp; Inversion Recession Models</a></div>
   </main>
 
   <footer class="ed-footer">

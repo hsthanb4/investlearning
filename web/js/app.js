@@ -6,6 +6,19 @@
 
 const PYODIDE_VERSION = "0.26.4";
 const PYODIDE_CDN_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+const PYODIDE_PACKAGE_MAP = {
+  numpy: "numpy",
+  pandas: "pandas",
+  scipy: "scipy",
+  sklearn: "scikit-learn",
+};
+const PYODIDE_OPTIONAL_PACKAGES = {
+  statsmodels: "statsmodels",
+};
+const EN_DEEP_DIVE_IDS = new Set([
+  "m01_l01", "m02_l01", "m03_l01", "m04_l01", "m05_l01",
+  "m06_l01", "m07_l01", "m08_l01", "m09_l01", "m10_l01",
+]);
 
 class InvestLearningApp {
   constructor() {
@@ -16,13 +29,14 @@ class InvestLearningApp {
     this.currentTab = "theory"; // 'theory', 'guide', 'code', 'qa'
     this.activeVisualizer = "kline"; // 'kline', 'lob', 'markowitz', 'kelly', 'dcf'
 
-    // Persistent state
+    // Persistent state (start with empty progress for new visitors)
     this.theme = localStorage.getItem("investlearning_theme") || "light";
     this.locale = this.detectInitialLocale();
-    this.completedLessons = new Set(JSON.parse(localStorage.getItem("investlearning_completed") || '["m01_l01", "m01_l02", "m01_l03", "m02_l01", "m02_l02", "m03_l01", "m03_l02", "m04_l01", "m04_l02", "m05_l01", "m05_l02", "m06_l01", "m06_l02", "m07_l01", "m07_l02", "m08_l01", "m08_l02", "m09_l01", "m09_l02", "m10_l01", "m10_l02"]'));
+    this.completedLessons = this.loadCompletedLessons();
     this._pyodide = null;
     this._pyodidePromise = null;
     this._pyodideRunning = false;
+    this._loadedPyodidePackages = new Set();
 
     // Visualizer instances
     this.vKline = null;
@@ -32,6 +46,19 @@ class InvestLearningApp {
     this.vDcf = null;
 
     this.init();
+  }
+
+  loadCompletedLessons() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("investlearning_completed") || "[]");
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  t(zh, en) {
+    return this.locale === "en" ? en : zh;
   }
 
   detectInitialLocale() {
@@ -48,10 +75,28 @@ class InvestLearningApp {
     this.locale = locale === "en" ? "en" : "zh";
     localStorage.setItem("investlearning_locale", this.locale);
     document.documentElement.setAttribute("data-locale", this.locale);
+    document.documentElement.setAttribute("lang", this.locale === "en" ? "en" : "zh-CN");
     const cnCallout = document.getElementById("cnAiCallout");
-    if (cnCallout) cnCallout.style.display = this.locale === "en" ? "none" : "";
+    if (cnCallout) {
+      cnCallout.hidden = this.locale === "en";
+      cnCallout.style.display = this.locale === "en" ? "none" : "";
+    }
     const btn = document.getElementById("localeToggleBtn");
     if (btn) btn.textContent = this.locale === "en" ? "EN / 中文" : "中文 / EN";
+    const searchInput = document.getElementById("sidebarSearchInput");
+    if (searchInput) {
+      searchInput.placeholder = this.t("检索 10 大模块与 46 门课...", "Search 10 modules & 46 lessons...");
+    }
+    const runBtnSpan = document.querySelector("#runPyodideBtn span");
+    if (runBtnSpan) runBtnSpan.textContent = this.t("运行 Python", "Run Python");
+    const pyStatus = document.getElementById("pyodideStatusBadge");
+    if (pyStatus && !this._pyodideRunning && !this._pyodide) {
+      pyStatus.textContent = this.t("按需初始化", "Lazy-loaded");
+    }
+    if (this._initialized) {
+      this.renderSidebar(searchInput ? searchInput.value.trim() : "");
+      this.renderCurrentLesson();
+    }
   }
 
   toggleLocale() {
@@ -96,6 +141,7 @@ class InvestLearningApp {
     this.initVisualizers();
     this.renderBooks();
     this.bindEvents();
+    this._initialized = true;
     if (!this.handleHashRoute()) {
       this.switchMainView("overview");
     }
@@ -820,8 +866,14 @@ class InvestLearningApp {
 
     let html = "";
     CURRICULUM_DATA.forEach((mod, modIdx) => {
+      const modTitle = this.locale === "en" ? (mod.title_en || mod.title) : mod.title;
+      const q = filterQuery.toLowerCase();
       let filteredLessons = mod.lessons.filter(l => {
-        let matchQuery = !filterQuery || l.title.toLowerCase().includes(filterQuery.toLowerCase()) || mod.title.includes(filterQuery);
+        let matchQuery = !q ||
+          l.title.toLowerCase().includes(q) ||
+          (l.title_en || "").toLowerCase().includes(q) ||
+          mod.title.toLowerCase().includes(q) ||
+          (mod.title_en || "").toLowerCase().includes(q);
         let isDone = this.completedLessons.has(l.id);
         let matchStatus = statusFilter === "all" || 
                           (statusFilter === "completed" && isDone) ||
@@ -842,7 +894,7 @@ class InvestLearningApp {
           <div class="module-header" onclick="app.toggleModuleExpand(${modIdx})">
             <div class="module-header-title">
               <span class="module-num-badge">${mod.num}</span>
-              <span class="module-header-name" title="${mod.title}">${mod.title}</span>
+              <span class="module-header-name" title="${modTitle}">${modTitle}</span>
             </div>
             <div class="module-header-right">
               <span class="module-tag">${mod.lessons_count}</span>
@@ -857,12 +909,13 @@ class InvestLearningApp {
       filteredLessons.forEach((lesson) => {
         const realIdx = mod.lessons.findIndex(item => item.id === lesson.id);
         const lIdx = realIdx >= 0 ? realIdx : 0;
+        const lessonTitle = this.locale === "en" ? (lesson.title_en || lesson.title) : lesson.title;
         let isCurrent = (this.currentView === 'curriculum') && isCurrentMod && lIdx === this.currentLessonIndex;
         html += `
           <div class="lesson-item ${isCurrent ? 'active' : ''}" onclick="app.selectLesson(${modIdx}, ${lIdx})">
             <div class="lesson-left-meta">
               <span class="lesson-num-code">L${lesson.num}</span>
-              <span class="lesson-title-truncate" title="${lesson.title}">${lesson.title}</span>
+              <span class="lesson-title-truncate" title="${lessonTitle}">${lessonTitle}</span>
             </div>
           </div>
         `;
@@ -871,7 +924,7 @@ class InvestLearningApp {
       html += `</div></div>`;
     });
 
-    container.innerHTML = html || `<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.85rem;">未找到匹配课程</div>`;
+    container.innerHTML = html || `<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.85rem;">${this.t("未找到匹配课程", "No matching lessons found")}</div>`;
   }
 
   toggleModuleExpand(modIdx) {
@@ -925,19 +978,26 @@ class InvestLearningApp {
     const modBg = mod.blue_bg || "rgba(30,58,95,0.05)";
     const modBorder = mod.blue_border || "rgba(30,58,95,0.18)";
 
+    const modTitle = this.locale === "en" ? (mod.title_en || mod.title) : mod.title;
+    const lessonTitle = this.locale === "en" ? (lesson.title_en || lesson.title) : lesson.title;
+
     const bMod = document.getElementById("lessonBreadcrumbMod");
-    if (bMod) bMod.innerText = `${mod.num} ${mod.title}`;
+    if (bMod) bMod.innerText = `${mod.num} ${modTitle}`;
     const bLes = document.getElementById("lessonBreadcrumbLesson");
     if (bLes) {
-      bLes.innerText = `第 ${lesson.num} 课`;
+      bLes.innerText = this.locale === "en" ? `Lesson ${lesson.num}` : `第 ${lesson.num} 课`;
     }
     const mTitle = document.getElementById("lessonMainTitle");
-    if (mTitle) mTitle.innerText = lesson.title;
+    if (mTitle) mTitle.innerText = lessonTitle;
 
     const metaMod = document.getElementById("lessonMetaModule");
-    if (metaMod) metaMod.innerText = mod.title;
+    if (metaMod) metaMod.innerText = modTitle;
     const metaTime = document.getElementById("lessonMetaTime");
-    if (metaTime) metaTime.innerText = lesson.time;
+    if (metaTime) {
+      metaTime.innerText = this.locale === "en"
+        ? (lesson.time || "35 min").replace("分钟", "min")
+        : lesson.time;
+    }
     const diffBadge = document.getElementById("lessonMetaDiff");
     if (diffBadge) diffBadge.style.display = "none";
 
@@ -963,11 +1023,17 @@ class InvestLearningApp {
         return `<a href="#" onclick="app.selectLesson(${this.currentModuleIndex}, ${idx}); return false;" class="step-node ${isCurr ? 'current' : ''}" title="${item.title}"><span class="step-node-num">L${item.num}</span><span>${shortName}</span>${isCurr ? '<span class="step-node-curr-dot"></span>' : ''}</a>`;
       }).join('<span class="step-track-sep">›</span>');
 
-            ctxBox.innerHTML = `
+      const deepDiveBanner = (this.locale === "en" && EN_DEEP_DIVE_IDS.has(lesson.id))
+        ? `<div style="margin-top:8px;"><a class="code-btn is-primary" href="en/lessons/${lesson.id}.html">Open Full Native English Deep-Dive Edition &rarr;</a></div>`
+        : "";
+      const bridgeText = this.locale === "en" ? (lesson.summary_en || lesson.chapter_bridge || "") : (lesson.chapter_bridge || "");
+
+      ctxBox.innerHTML = `
         <div class="callout-body" style="font-size:0.86rem; line-height:1.65;">
-          <div style="margin-bottom:8px;"><strong style="color:var(--claude-terracotta);">本课脉络：</strong>${lesson.chapter_bridge || ''}</div>
+          <div style="margin-bottom:8px;"><strong style="color:var(--claude-terracotta);">${this.t("本课脉络：", "Lesson Scope: ")}</strong>${bridgeText}</div>
+          ${deepDiveBanner}
           <div class="chapter-stepper-bar">
-            <span class="chapter-stepper-label">章节路径</span>
+            <span class="chapter-stepper-label">${this.t("章节路径", "Module Path")}</span>
             <div class="chapter-stepper-track">${chainSteps}</div>
           </div>
         </div>
@@ -977,11 +1043,16 @@ class InvestLearningApp {
 
     // 2. Learning Objectives
     const objContainer = document.getElementById("lessonObjectivesList");
-    if (objContainer && lesson.objectives) {
-      objContainer.innerHTML = lesson.objectives.map(o => {
+    const activeObjectives = (this.locale === "en" && Array.isArray(lesson.objectives_en) && lesson.objectives_en.length)
+      ? lesson.objectives_en
+      : lesson.objectives;
+    if (objContainer && activeObjectives) {
+      objContainer.innerHTML = activeObjectives.map(o => {
         let formatted = o
           .replace(/^(核心内容|实战方法)：/, '<strong style="color:var(--text-primary); font-weight:700;">$1：</strong>')
-          .replace(/^(掌握标准)：/, '<strong style="color:var(--claude-terracotta); font-weight:700;">$1：</strong>');
+          .replace(/^(掌握标准)：/, '<strong style="color:var(--claude-terracotta); font-weight:700;">$1：</strong>')
+          .replace(/^(Core Concepts|Practical Method):/, '<strong style="color:var(--text-primary); font-weight:700;">$1:</strong>')
+          .replace(/^(Mastery Standard):/, '<strong style="color:var(--claude-terracotta); font-weight:700;">$1:</strong>');
         return `<li style="margin-bottom:6px; line-height:1.65;">${formatted}</li>`;
       }).join("");
       this.renderMath(objContainer);
@@ -1024,18 +1095,21 @@ class InvestLearningApp {
     }
 
     // 4. Code Block & Real Pyodide Sandbox Editor
-    const defaultCode = lesson.code || `# ${lesson.title} 参考实现\nimport math\n\nprint("Lesson implementation initialized.")`;
+    const defaultCode = lesson.code || `# ${lessonTitle}\nimport math\n\nprint("Lesson implementation initialized.")`;
     const codePre = document.getElementById("lessonCodeContent");
     if (codePre) codePre.innerText = defaultCode;
     const editor = document.getElementById("workbenchEditor");
     if (editor) editor.value = defaultCode;
     const consoleEl = document.getElementById("workbenchConsole");
     if (consoleEl) {
-      consoleEl.textContent = "点击「运行 Python」在浏览器 Pyodide WebAssembly 中真实执行代码与断言。离线环境可本地运行 jupyter lab 或 python3 test_all_answers.py。";
+      consoleEl.textContent = this.t(
+        "点击「运行 Python」在浏览器 Pyodide WebAssembly 中真实执行代码与断言。离线环境可本地运行 jupyter lab 或 python3 test_all_answers.py。",
+        "Click 'Run Python' to execute real Python code and assertions in browser Pyodide WebAssembly. Offline users can run jupyter lab or python3 test_all_answers.py locally."
+      );
     }
     const scoreBadge = document.getElementById("workbenchScoreBadge");
     if (scoreBadge) {
-      scoreBadge.textContent = "待运行";
+      scoreBadge.textContent = this.t("待运行", "READY");
       scoreBadge.className = "lesson-badge";
     }
 
@@ -1150,11 +1224,16 @@ class InvestLearningApp {
       const hasPrev = prevModIdx >= 0 && prevLesIdx >= 0;
       const hasNext = nextModIdx < CURRICULUM_DATA.length;
 
+      const prevLessonObj = hasPrev ? CURRICULUM_DATA[prevModIdx].lessons[prevLesIdx] : null;
+      const nextLessonObj = hasNext ? CURRICULUM_DATA[nextModIdx].lessons[nextLesIdx] : null;
+      const prevTitle = prevLessonObj ? (this.locale === "en" ? (prevLessonObj.title_en || prevLessonObj.title) : prevLessonObj.title) : "";
+      const nextTitle = nextLessonObj ? (this.locale === "en" ? (nextLessonObj.title_en || nextLessonObj.title) : nextLessonObj.title) : "";
+
       const prevBtn = hasPrev
-        ? `<button class="btn-secondary-hairline" onclick="app.selectLesson(${prevModIdx}, ${prevLesIdx})">上一课：${CURRICULUM_DATA[prevModIdx].lessons[prevLesIdx].title}</button>`
+        ? `<button class="btn-secondary-hairline" onclick="app.selectLesson(${prevModIdx}, ${prevLesIdx})">${this.t("上一课：", "Previous: ")}${prevTitle}</button>`
         : `<span></span>`;
       const nextBtn = hasNext
-        ? `<button class="btn-primary-solid" onclick="app.selectLesson(${nextModIdx}, ${nextLesIdx})">下一课：${CURRICULUM_DATA[nextModIdx].lessons[nextLesIdx].title}</button>`
+        ? `<button class="btn-primary-solid" onclick="app.selectLesson(${nextModIdx}, ${nextLesIdx})">${this.t("下一课：", "Next: ")}${nextTitle}</button>`
         : `<span></span>`;
 
       bottomNav.innerHTML = `<div class="lesson-bottom-nav-row">${prevBtn}${nextBtn}</div>`;
@@ -1542,8 +1621,25 @@ class InvestLearningApp {
     const editor = document.getElementById("workbenchEditor");
     if (editor && lesson) {
       editor.value = lesson.code || "";
-      this.showToast("已恢复本课默认 Python 代码", "info");
+      this.showToast(this.t("已恢复本课默认 Python 代码", "Reset to default lesson Python code"), "info");
     }
+  }
+
+  detectPyodidePackages(code) {
+    const required = new Set();
+    const optional = new Set();
+    const importRe = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+    let match;
+    while ((match = importRe.exec(code)) !== null) {
+      const candidates = match[1]
+        ? [match[1]]
+        : match[2].split(",").map((s) => s.trim().split(/\s+as\s+/i)[0].split(".")[0]);
+      for (const root of candidates) {
+        if (PYODIDE_PACKAGE_MAP[root]) required.add(PYODIDE_PACKAGE_MAP[root]);
+        if (PYODIDE_OPTIONAL_PACKAGES[root]) optional.add(PYODIDE_OPTIONAL_PACKAGES[root]);
+      }
+    }
+    return { required: [...required], optional: [...optional] };
   }
 
   loadPyodideScript() {
@@ -1569,9 +1665,9 @@ class InvestLearningApp {
     if (this._pyodide) return this._pyodide;
     if (!this._pyodidePromise) {
       this._pyodidePromise = (async () => {
-        onStatus("正在下载 Pyodide WASM 运行时...");
+        onStatus(this.t("正在下载 Pyodide WASM 运行时...", "Downloading Pyodide WASM runtime..."));
         await this.loadPyodideScript();
-        onStatus("正在初始化 Python WebAssembly 虚拟机...");
+        onStatus(this.t("正在初始化 Python WebAssembly 虚拟机...", "Initializing Python WebAssembly VM..."));
         const pyodide = await window.loadPyodide({ indexURL: PYODIDE_CDN_BASE });
         this._pyodide = pyodide;
         return pyodide;
@@ -1581,6 +1677,36 @@ class InvestLearningApp {
       });
     }
     return this._pyodidePromise;
+  }
+
+  async loadRequiredPyodidePackages(pyodide, code, onStatus) {
+    const { required, optional } = this.detectPyodidePackages(code);
+    const missingRequired = required.filter((pkg) => !this._loadedPyodidePackages.has(pkg));
+    if (missingRequired.length > 0) {
+      const pkgList = missingRequired.join(", ");
+      onStatus(this.t(`正在加载科学计算包: ${pkgList}...`, `Loading Python packages: ${pkgList}...`));
+      await pyodide.loadPackage(missingRequired);
+      missingRequired.forEach((pkg) => this._loadedPyodidePackages.add(pkg));
+    }
+
+    const missingOptional = optional.filter((pkg) => !this._loadedPyodidePackages.has(pkg));
+    for (const pkg of missingOptional) {
+      try {
+        onStatus(this.t(`正在加载可选包: ${pkg}...`, `Loading optional package: ${pkg}...`));
+        await pyodide.loadPackage(pkg);
+        this._loadedPyodidePackages.add(pkg);
+      } catch (optErr) {
+        console.warn(`Optional Pyodide package ${pkg} unavailable; relying on fallback if present:`, optErr);
+      }
+    }
+
+    if (typeof pyodide.loadPackagesFromImports === "function") {
+      try {
+        await pyodide.loadPackagesFromImports(code);
+      } catch (impErr) {
+        console.warn("Pyodide loadPackagesFromImports warning:", impErr);
+      }
+    }
   }
 
   async runCodeTest() {
@@ -1605,7 +1731,7 @@ class InvestLearningApp {
     this._pyodideRunning = true;
     if (runBtn) runBtn.disabled = true;
     if (scoreBadge) {
-      scoreBadge.textContent = "运行中...";
+      scoreBadge.textContent = this.t("运行中...", "RUNNING...");
       scoreBadge.className = "lesson-badge";
     }
     consoleEl.textContent = `[${new Date().toLocaleTimeString()}] Preparing real Python (Pyodide WASM) execution...\n`;
@@ -1613,10 +1739,9 @@ class InvestLearningApp {
     const t0 = performance.now();
     try {
       const pyodide = await this.ensurePyodide(setStatus);
-      setStatus("正在按需解析并加载科学计算包...");
-      await pyodide.loadPackagesFromImports(code);
+      await this.loadRequiredPyodidePackages(pyodide, code, setStatus);
 
-      setStatus("正在执行 Python 代码...");
+      setStatus(this.t("正在执行 Python 代码...", "Executing Python code..."));
       pyodide.globals.set("__USER_CODE__", code);
       const resultProxy = await pyodide.runPythonAsync(`
 import io, sys, traceback
@@ -1644,9 +1769,9 @@ with redirect_stdout(_out), redirect_stderr(_err):
 
       if (res.ok) {
         output += `\n✔ PASS — Python execution finished with exit code 0 (all assertions passed).`;
-        setStatus(`Pyodide v${PYODIDE_VERSION} 就绪`);
+        setStatus(this.t(`Pyodide v${PYODIDE_VERSION} 就绪`, `Pyodide v${PYODIDE_VERSION} Ready`));
         if (scoreBadge) {
-          scoreBadge.textContent = "PASS (真实运行通过)";
+          scoreBadge.textContent = this.t("PASS (真实运行通过)", "PASS (Verified)");
           scoreBadge.className = "lesson-badge badge-easy";
         }
         const lesson = CURRICULUM_DATA[this.currentModuleIndex]?.lessons?.[this.currentLessonIndex];
@@ -1657,15 +1782,15 @@ with redirect_stdout(_out), redirect_stderr(_err):
         }
       } else {
         output += `\n✖ FAIL — Python raised an exception:\n${res.traceback}`;
-        setStatus(`执行失败 (${elapsedMs}ms)`);
+        setStatus(this.t(`执行失败 (${elapsedMs}ms)`, `Failed (${elapsedMs}ms)`));
         if (scoreBadge) {
-          scoreBadge.textContent = "FAIL (运行报错)";
+          scoreBadge.textContent = this.t("FAIL (运行报错)", "FAIL (Exception)");
           scoreBadge.className = "lesson-badge badge-hard";
         }
       }
       consoleEl.textContent = output;
     } catch (err) {
-      setStatus("Pyodide 加载失败 (离线/网络受限)");
+      setStatus(this.t("Pyodide 加载失败 (离线/网络受限)", "Pyodide unavailable (offline/network)"));
       if (scoreBadge) {
         scoreBadge.textContent = "RUNTIME UNAVAILABLE";
         scoreBadge.className = "lesson-badge badge-hard";

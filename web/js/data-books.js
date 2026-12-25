@@ -151,7 +151,7 @@ const CLASSICAL_BOOKS = [
       "幂律法则",
       "价格冲击平方根"
     ],
-    "takeaway": "全球顶级对冲基金 CFM 首席科学家联合编写。运用统计物理与粗粒化模型，首次严密证明价格对交易量的瞬时冲击服从普适‘平方根定律’（Square-root Law）。",
+    "takeaway": "由知名系统化量化资产管理机构 CFM 研究团队联合编写。运用统计物理与粗粒化模型，首次严密证明价格对交易量的瞬时冲击服从普适‘平方根定律’（Square-root Law）。",
     "amazon_url": "https://www.amazon.com/s?k=Trades%2C+Quotes+and+Prices%3A+Financial+Markets+Under+the+Microscope+Jean-Philippe+Bouchaud",
     "openlibrary_url": "https://openlibrary.org/search?q=Trades%2C+Quotes+and+Prices%3A+Financial+Markets+Under+the+Microscope+Jean-Philippe+Bouchaud",
     "scholar_url": "https://scholar.google.com/scholar?q=Trades%2C+Quotes+and+Prices%3A+Financial+Markets+Under+the+Microscope+Jean-Philippe+Bouchaud",

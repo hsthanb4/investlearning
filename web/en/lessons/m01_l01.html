@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Federal Reserve Balance Sheet &amp; Net Liquidity Transmission | Module 01 | InvestLearning</title>
+  <meta name="description" content="Headline Federal Reserve total assets (WALCL) routinely mislead equity allocators. True dollar funding liquidity reaching commercial banks and risk markets equals To">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m01_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m01_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m01_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Federal Reserve Balance Sheet &amp; Net Liquidity Transmission | InvestLearning">
+  <meta property="og:description" content="Headline Federal Reserve total assets (WALCL) routinely mislead equity allocators. True dollar funding liquidity reaching commercial banks and risk markets equals To">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m01_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Federal Reserve Balance Sheet & Net Liquidity Transmission — Module 01 Deep Dive", "description": "Headline Federal Reserve total assets (WALCL) routinely mislead equity allocators. True dollar funding liquidity reaching commercial banks and risk markets equals Total Assets minus the Treasury General Account (TGA) and the Overnight Reverse Repo Facility (ON RRP).", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m01_l01.html", "inLanguage": "en", "educationalLevel": "Foundational Macro Quant", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 01: Macroeconomics & Liquidity Cycles", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Derive the Federal Reserve H.4.1 balance-sheet identity linking total assets (WALCL) to commercial bank reserves via TGA and ON RRP.", "Measure the 4-week Net Liquidity Impulse and distinguish QT-induced reserve drainage from ON RRP buffer absorption.", "Map Net Liquidity regimes to systematic risk-asset exposure bands and cross-verify live macro telemetry via Quant MCP."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m01_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 01 · Macroeconomics &amp; Liquidity Cycles · English Deep Dive</div>
+      <h1>Federal Reserve Balance Sheet &amp; Net Liquidity Transmission</h1>
+      <p class="ed-subtitle">Decomposing WALCL - TGA - ON RRP, bank reserve impulses, and discount-rate transmission into risk assets.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m01_l01</span>
+        <span class="ed-pill">18 min read</span>
+        <span class="ed-pill">Foundational Macro Quant</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Headline Federal Reserve total assets (WALCL) routinely mislead equity allocators. True dollar funding liquidity reaching commercial banks and risk markets equals Total Assets minus the Treasury General Account (TGA) and the Overnight Reverse Repo Facility (ON RRP).</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Derive the Federal Reserve H.4.1 balance-sheet identity linking total assets (WALCL) to commercial bank reserves via TGA and ON RRP.</li><li>Measure the 4-week Net Liquidity Impulse and distinguish QT-induced reserve drainage from ON RRP buffer absorption.</li><li>Map Net Liquidity regimes to systematic risk-asset exposure bands and cross-verify live macro telemetry via Quant MCP.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m01_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. The H.4.1 Accounting Identity: Why Headline QE/QT Misleads</h2>
+<p>Every dollar on the asset side of the Federal Reserve's System Open Market Account (SOMA)—primarily Treasury securities and agency MBS—must be matched by a liability. For equity and credit markets, however, not all central bank liabilities provide market-clearing funding. Two major non-bank liability accounts sterilize base money before it reaches dealer balance sheets: the <strong>U.S. Treasury General Account (TGA, FRED: WTREGEN)</strong> and the <strong>Overnight Reverse Repo Facility (ON RRP, FRED: RRPONTSYD)</strong>.</p><div class='ed-math-box'>$$\text{Net Liquidity}_t = \text{WALCL}_t - \text{TGA}_t - \text{ON RRP}_t \approx \text{Bank Reserves}_t + \text{Currency in Circulation}_t$$</div><p>When the U.S. Treasury issues bills and builds up cash inside the TGA without immediately spending it, private-sector cash moves out of commercial bank deposits and into the Fed's government checking account—mechanically draining bank reserves one-for-one. Conversely, when money-market funds pull cash out of the ON RRP facility to absorb new Treasury bill supply, that drain is buffered by idle ON RRP balances rather than bank reserves.</p>
+<h2>2. Liquidity Impulse &amp; Valuation Multiple Transmission</h2>
+<p>Risk assets respond less to the static level of Net Liquidity than to its <strong>rate of change (impulse)</strong> over 4-week and 13-week windows. Dealer balance-sheet capacity, repo haircuts, and equity risk premia adjust directly to reserve availability:</p><div class='ed-math-box'>$$I_{4w}(t) = \frac{\text{NL}_t - \text{NL}_{t-4}}{\text{NL}_{t-4}} \times 100\%, \qquad \Delta \text{Reserves}_t \approx \Delta \text{WALCL}_t - \Delta \text{TGA}_t - \Delta \text{RRP}_t$$</div><table class='ed-table'><thead><tr><th>Net Liquidity Regime</th><th>4-Week Impulse</th><th>Reserve Mechanics</th><th>Risk Posture Guideline</th></tr></thead><tbody><tr><td><strong>Expansion</strong></td><td class='tabular'>&gt; +1.0%</td><td>TGA drawdown or ON RRP release outpaces QT</td><td>Constructive equity beta (75%–90%)</td></tr><tr><td><strong>Neutral / Churn</strong></td><td class='tabular'>-1.0% to +1.0%</td><td>QT offset by gradual facility drainage</td><td>Balanced core allocation (50%–60%)</td></tr><tr><td><strong>Drainage / Stress</strong></td><td class='tabular'>&lt; -1.0%</td><td>TGA rebuild + QT after ON RRP approaches zero</td><td>Defensive posture (&le; 35% + T-bills)</td></tr></tbody></table>
+<h2>3. Regime Failure Modes &amp; Reserve Scarcity Thresholds</h2>
+<p>Liquidity models fail when treated as mechanical crystal balls rather than conditional risk filters. Two structural constraints matter most in practice: first, once ON RRP approaches depletion (near zero), every subsequent dollar of Treasury TGA rebuild or QT hits commercial bank reserves directly—creating nonlinear funding stress around corporate tax dates and quarter-end GSIB surcharges. Second, Net Liquidity operates primarily on the <em>valuation denominator</em> (real rates and risk premia); sharp earnings recessions can compress equities even while reserves stabilize.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Net Liquidity Impulse &amp; Regime Allocation Model</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import numpy as np
+
+# Weekly H.4.1 balance-sheet snapshots ($ billions): WALCL, TGA, ON_RRP
+weeks = [&quot;W-4&quot;, &quot;W-3&quot;, &quot;W-2&quot;, &quot;W-1&quot;, &quot;W0&quot;]
+walcl = np.array([6860.0, 6835.0, 6805.0, 6772.0, 6743.1])  # Steady QT runoff
+tga   = np.array([ 820.0,  840.0,  855.0,  860.0,  867.5])  # Treasury cash rebuild
+rrp   = np.array([ 195.8,  132.0,   74.0,   28.0,    2.6])  # ON RRP buffer draining
+
+net_liq = walcl - tga - rrp
+impulse_4w = (net_liq[-1] - net_liq[0]) / net_liq[0] * 100.0
+
+def classify_regime(imp_pct: float) -&gt; tuple[str, float]:
+    if imp_pct &gt;= 1.0:
+        return &quot;EXPANSION&quot;, 0.85
+    if imp_pct &lt;= -1.0:
+        return &quot;DRAINAGE&quot;, 0.30
+    return &quot;NEUTRAL&quot;, 0.55
+
+regime, target_beta = classify_regime(float(impulse_4w))
+print(f&quot;Latest Net Liquidity : ${net_liq[-1]:,.1f}B (4W ago: ${net_liq[0]:,.1f}B)&quot;)
+print(f&quot;QT Asset Runoff (4W) : ${walcl[-1] - walcl[0]:+.1f}B&quot;)
+print(f&quot;ON RRP Offset (4W)   : ${-(rrp[-1] - rrp[0]):+.1f}B&quot;)
+print(f&quot;4W Liquidity Impulse : {impulse_4w:+.2f}% -&gt; Regime: {regime} (Target Equity Beta: {target_beta:.0%})&quot;)
+
+# Verify accounting identity and RRP offset dynamics
+assert np.allclose(net_liq, walcl - tga - rrp), &quot;Net liquidity identity violated&quot;
+assert abs(net_liq[-1] - 5873.0) &lt; 1e-6, f&quot;Unexpected latest net liquidity: {net_liq[-1]}&quot;
+assert net_liq[-1] &gt; net_liq[0], &quot;RRP drain should have offset QT and TGA rebuild here&quot;
+assert regime == &quot;NEUTRAL&quot; and 0.50 &lt;= target_beta &lt;= 0.60
+print(&quot;All Federal Reserve Net Liquidity assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why did U.S. equities rally strongly in 2023 despite roughly $1 trillion of Federal Reserve Quantitative Tightening (QT)?</span></summary><div class="ed-qa-answer">Although headline WALCL shrank under QT, money-market funds rotated over $1.5 trillion out of the ON RRP facility into higher-yielding Treasury bills. Because ON RRP carries a minus sign in Net Liquidity = WALCL - TGA - ON RRP, the rapid decline in ON RRP injected reserves back into the banking system faster than QT drained them, keeping Net Liquidity flat-to-rising.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>Why does a TGA rebuild become far more dangerous once ON RRP approaches zero?</span></summary><div class="ed-qa-answer">When ON RRP is large, Treasury bill issuance attracts money-market funds out of ON RRP, leaving bank reserves untouched. Once ON RRP is nearly exhausted, primary dealers and non-bank buyers must fund Treasury settlements by drawing down commercial bank deposits, causing a direct 1:1 drain in bank reserves and pushing SOFR spreads above IORB.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>How should a quantitative portfolio combine Net Liquidity with credit spreads or the yield curve?</span></summary><div class="ed-qa-answer">Net Liquidity measures the supply of high-powered dollar reserves (funding conditions), whereas high-yield credit spreads and the 10Y-2Y curve measure default stress and real-economy growth expectations. Combining a positive 4-week liquidity impulse with contained credit spreads filters out false rallies during credit crunches.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>get_macro_liquidity</code></h2>
+      <p>Query the live Federal Reserve H.4.1 snapshot directly from the InvestLearning Quant MCP Server.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;get_macro_liquidity&quot;,
+    &quot;arguments&quot;: {}
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><span></span><a class="ed-btn ed-btn-sm" href="m02_l01.html">Next: Module 02</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1012,6 +1012,245 @@ a:hover {
 }
 
 /* ===================================================================
+   English Deep-Dive Editorial Components (Math, Tables, Pyodide, Q&A)
+   =================================================================== */
+.ed-lead {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  margin: 0 0 18px;
+}
+
+.ed-subtitle {
+  margin: 0 0 16px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.ed-math-box {
+  margin: 18px 0;
+  padding: 16px 20px;
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.ed-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 0.86rem;
+}
+
+.ed-table th,
+.ed-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--ink-secondary);
+}
+
+.ed-table th {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  background: var(--bg-subtle);
+}
+
+.ed-table td strong {
+  color: var(--ink-primary);
+}
+
+/* Deep-Dive Index Grid on /en/index.html */
+.ed-deepdive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ed-deepdive-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  color: var(--ink-primary);
+  transition: border-color 0.16s ease, transform 0.16s var(--ease-out), box-shadow 0.16s ease;
+}
+
+.ed-deepdive-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+  color: var(--ink-primary);
+}
+
+.ed-deepdive-card h3 {
+  margin: 6px 0 6px;
+  font-size: 1rem;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.ed-deepdive-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.ed-deepdive-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+.bento-badge-en {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.bento-card.bento-slate .bento-badge-en {
+  background: rgba(147, 197, 253, 0.16);
+  border-color: rgba(147, 197, 253, 0.34);
+  color: #bfdbfe;
+}
+
+/* Interactive Pyodide Playground */
+.ed-py-editor {
+  display: block;
+  width: 100%;
+  min-height: 310px;
+  padding: 16px 20px;
+  margin: 0;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.62;
+  tab-size: 4;
+}
+
+.ed-py-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--code-header);
+  border-top: 1px solid var(--code-border);
+  border-bottom: 1px solid var(--code-border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--code-muted);
+}
+
+.ed-py-console {
+  margin: 0;
+  padding: 14px 20px;
+  min-height: 92px;
+  max-height: 280px;
+  overflow: auto;
+  background: #080a0f;
+  color: #d4d4d8;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.58;
+  white-space: pre-wrap;
+}
+
+.ed-py-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--code-muted);
+}
+
+/* Institutional Q&A Accordions */
+.ed-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+details.ed-qa-item {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+details.ed-qa-item[open] {
+  border-color: var(--accent-border);
+  background: var(--bg-surface);
+}
+
+details.ed-qa-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+details.ed-qa-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ed-qa-q-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.ed-qa-answer {
+  padding: 0 18px 16px;
+  font-size: 0.89rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .ed-deepdive-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================================================================
    Unified Minimal Footer
    =================================================================== */
 .ed-footer {

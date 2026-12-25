@@ -12,8 +12,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
-    (function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    (function(){
+      try{
+        var t=localStorage.getItem('investlearning_theme');
+        if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+        var p=new URLSearchParams(window.location.search);
+        var ql=(p.get('lang')||'').toLowerCase();
+        var sl=localStorage.getItem('investlearning_locale');
+        var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));
+        document.documentElement.setAttribute('data-locale',loc);
+      }catch(e){}
+    })();
   </script>
+  <style>[data-locale="en"] #cnAiCallout,[data-locale="en"] .cn-only{display:none!important;}</style>
   <link rel="stylesheet" href="css/style.css?v=20261225_v40">
   <link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script src="vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
@@ -105,7 +116,7 @@
           </div>
 
           <!-- Regional AI Tooling Notice (Chinese Locale Only) -->
-          <div class="callout callout-note" id="cnAiCallout">
+          <div class="callout callout-note cn-only" id="cnAiCallout">
             <div class="callout-title">量化研发工具参考：海外 AI 订阅与 API 充值渠道</div>
             <div class="callout-body">
               在量化策略研发、回测编写与算法调试中，如需订阅海外 AI 服务（Codex、Claude、Gemini、Grok 会员及 API 接口），可参考
@@ -767,9 +778,9 @@
     </footer>
   </div>
 
-  <script src="js/data-curriculum.js?v=20261225_v40"></script>
-  <script src="js/data-books.js?v=20261225_v40"></script>
+  <script src="js/data-curriculum.js?v=20261225_v41"></script>
+  <script src="js/data-books.js?v=20261225_v41"></script>
   <script src="js/charts.js?v=20261225_v40"></script>
-  <script src="js/app.js?v=20261225_v40"></script>
+  <script src="js/app.js?v=20261225_v41"></script>
 </body>
 </html>

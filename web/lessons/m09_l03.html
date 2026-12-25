@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>指数成分股定期调整套利 | Module 09: Special Situations &amp; Arbitrage | InvestLearning</title>
-  <meta name="description" content="指数成分股定期调整套利 (Special Situations &amp; Arbitrage): 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊…">
+  <title>Index Reconstitution &amp; Passive-Flow Arbitrage | 指数成分股定期调整套利 | InvestLearning</title>
+  <meta name="description" content="Index Reconstitution &amp; Passive-Flow Arbitrage (指数成分股定期调整套利) — Special Situations &amp; Arbitrage: Quantifies predictable passive-ETF demand spikes around CSI 300 / S&amp;P…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m09_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="指数成分股定期调整套利 | InvestLearning">
-  <meta property="og:description" content="指数成分股定期调整套利 (Special Situations &amp; Arbitrage): 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊…">
+  <meta property="og:title" content="Index Reconstitution &amp; Passive-Flow Arbitrage | 指数成分股定期调整套利 | InvestLearning">
+  <meta property="og:description" content="Index Reconstitution &amp; Passive-Flow Arbitrage (指数成分股定期调整套利) — Special Situations &amp; Arbitrage: Quantifies predictable passive-ETF demand spikes around CSI 300 / S&amp;P…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m09_l03.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "指数成分股定期调整套利 — Module 09 Lesson 03", "description": "指数成分股定期调整套利 (Special Situations & Arbitrage): 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "深入解构 特殊事件驱动与套利 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握沪深 300 与中证 500 定期调仓机制。", "掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Index Reconstitution & Passive-Flow Arbitrage (指数成分股定期调整套利) — Module 09 Lesson 03", "description": "Index Reconstitution & Passive-Flow Arbitrage (指数成分股定期调整套利) — Special Situations & Arbitrage: Quantifies predictable passive-ETF demand spikes around CSI 300 / S&P…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand mechanical index addition/deletion schedules and price-insensitive closing-auction demand from passive index funds.", "Mastery Standard: Measure days-to-cover passive inflow impact and execute disciplined exits into peak pre-effective-date demand rather than holding past inclusion.", "核心内容：掌握沪深 300 与中证 500 定期调仓机制。", "掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 09 · Special Situations &amp; Arbitrage · Lesson 03</div>
-      <h1>指数成分股定期调整套利</h1>
+      <h1>Index Reconstitution &amp; Passive-Flow Arbitrage</h1>
+      <p class="ed-subtitle">指数成分股定期调整套利</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m09_l03</span>
         <span class="ed-pill">特殊事件驱动与套利</span>
         <span class="ed-pill">45 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊中的清算套利。</p>
+      <p><strong>English Overview:</strong> Quantifies predictable passive-ETF demand spikes around CSI 300 / S&amp;P 500 reconstitution dates and enforces disciplined pre-effective-date liquidity exits.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊中的清算套利。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m09_l03">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握沪深 300 与中证 500 定期调仓机制。</li><li>掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand mechanical index addition/deletion schedules and price-insensitive closing-auction demand from passive index funds.</li><li>Mastery Standard: Measure days-to-cover passive inflow impact and execute disciplined exits into peak pre-effective-date demand rather than holding past inclusion.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握沪深 300 与中证 500 定期调仓机制。</li><li>掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。</li></ul>
       <h2>First-Principles Intuition</h2><p>沪深 300 指数基金（ETF）就像一个有着死板家规的超级富豪管家，管理着上万亿资金。家规写死：“每年 6 月和 12 月的第二个星期五收盘前，必须把新入选沪深 300 名单的股票如数买齐，把被踢出名单的股票全部卖光，哪怕价格再贵也必须买！”更关键的是，谁能入选名单的打分公式（过去一年的日均总市值与成交额排名）是完全公开的！聪明人提前一个月按公式算出名单悄悄买好，等管家在最后一天不计成本来抢货时，高价卖给管家获利走人！</p>
       <h2>Core Review Questions</h2><ul><li>为什么随着量化对冲基金普遍建立“指数调整预测模型”，提前数周甚至数月抢跑（Front-running），导致指数调整官方公布日反而经常出现“利好兑现成利空（Sell the News）”的诡异暴跌？</li><li>在生效日（Implementation Date）收盘集合竞价（MOC - Market-on-Close）阶段，为什么被动 ETF 基金经理即便明知股价被严重拉高，也必须不计成本挂涨停价甚至市价扫盘买齐？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m09_l02.html">Previous: 可转债定价与双低轮动策略</a><a class="ed-btn ed-btn-sm" href="m09_l04.html">Next: 企业分拆上市与破净烟蒂股投资</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m09_l02.html">Previous: Convertible Bond Pricing &amp; Double-Low Rotation</a><a class="ed-btn ed-btn-sm" href="m09_l04.html">Next: Corporate Spinoffs &amp; Net-Net Deep Value Arbitrage</a></div>
   </main>
 
   <footer class="ed-footer">

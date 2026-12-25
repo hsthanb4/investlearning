@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>价格复权算法与时序数据对齐 | Module 10: System Architecture &amp; Execution Engineering | InvestLearning</title>
-  <meta name="description" content="价格复权算法与时序数据对齐 (System Architecture &amp; Execution Engineering): 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，…">
+  <title>Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines | 价格复权算法与时序数据对齐 | InvestLearning</title>
+  <meta name="description" content="Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture &amp; Execution Engineering: Derives cumulative backward-adjustment fac…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m10_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="价格复权算法与时序数据对齐 | InvestLearning">
-  <meta property="og:description" content="价格复权算法与时序数据对齐 (System Architecture &amp; Execution Engineering): 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，…">
+  <meta property="og:title" content="Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines | 价格复权算法与时序数据对齐 | InvestLearning">
+  <meta property="og:description" content="Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture &amp; Execution Engineering: Derives cumulative backward-adjustment fac…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m10_l03.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "价格复权算法与时序数据对齐 — Module 10 Lesson 03", "description": "价格复权算法与时序数据对齐 (System Architecture & Execution Engineering): 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "深入解构 量化系统架构与实盘工程 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。", "掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — Module 10 Lesson 03", "description": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture & Execution Engineering: Derives cumulative backward-adjustment fac…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive exact cumulative backward-adjustment factors for splits/dividends and bi-temporal Point-in-Time (PIT) schema design.", "Mastery Standard: Build reproducible time-series data pipelines that serve only historical snapshots actually knowable on each backtest date.", "核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。", "掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 10 · System Architecture &amp; Execution Engineering · Lesson 03</div>
-      <h1>价格复权算法与时序数据对齐</h1>
+      <h1>Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines</h1>
+      <p class="ed-subtitle">价格复权算法与时序数据对齐</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m10_l03</span>
         <span class="ed-pill">量化系统架构与实盘工程</span>
         <span class="ed-pill">45 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，最后一课（L04）将正式迈入真金白银的实盘交易网关。</p>
+      <p><strong>English Overview:</strong> Derives cumulative backward-adjustment factors for splits and dividends and designs bi-temporal Point-in-Time (PIT) databases immune to restatement lookahead.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，最后一课（L04）将正式迈入真金白银的实盘交易网关。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m10_l03">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。</li><li>掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive exact cumulative backward-adjustment factors for splits/dividends and bi-temporal Point-in-Time (PIT) schema design.</li><li>Mastery Standard: Build reproducible time-series data pipelines that serve only historical snapshots actually knowable on each backtest date.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。</li><li>掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。</li></ul>
       <h2>First-Principles Intuition</h2><p>某只大牛股昨天收盘价是 100 元，今天公司实施“10股送10股（高送转除权）”，股数翻了一倍，今天开盘价自然变成了 50 元（你的总市值其实一分没少，还是 100 元）。但如果你直接拿没处理过的“原始价格（100元 ➔ 50元）”喂给电脑程序，电脑会吓得尖叫：“天哪！股价一天暴跌了 50%，赶紧清仓止损！”前复权算法就是用一把熨斗，把历史上因为分红、送股造成的台阶缺口全部按比例平滑熨平，让K线和均线还原出最真实的涨跌轨迹。</p>
       <h2>Core Review Questions</h2><ul><li>为什么在做量化多因子回测与技术指标计算时必须使用“前复权（Backward Adjustment）”，而在统计长期投资组合资产净值（NAV）与复合年化收益率（CAGR）时更推荐使用“后复权（Forward Adjustment）”？</li><li>很多开源量化库从通用财经网站爬取财务报表时，直接以“报告期（如 06-30、12-31）”作为时序主键。请说明这种做法会给中低频基本面量化策略带来几个月的“幽灵超额（Ghost Alpha）”，并在系统架构层面给出设计工业级 PIT 数据湖的元数据表结构方案。</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m10_l02.html">Previous: 真实滑点与交易税费撮合仿真</a><a class="ed-btn ed-btn-sm" href="m10_l04.html">Next: 实盘前置风控网关与熔断机制</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m10_l02.html">Previous: Realistic Slippage, Fee &amp; Microstructure Matching Sim</a><a class="ed-btn ed-btn-sm" href="m10_l04.html">Next: Live Pre-Trade Risk Gateway &amp; Kill-Switch Architecture</a></div>
   </main>
 
   <footer class="ed-footer">

@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>真实滑点与交易税费撮合仿真 | Module 10: System Architecture &amp; Execution Engineering | InvestLearning</title>
-  <meta name="description" content="真实滑点与交易税费撮合仿真 (System Architecture &amp; Execution Engineering): 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10…">
+  <title>Realistic Slippage, Fee &amp; Microstructure Matching Sim | 真实滑点与交易税费撮合仿真 | InvestLearning</title>
+  <meta name="description" content="Realistic Slippage, Fee &amp; Microstructure Matching Sim (真实滑点与交易税费撮合仿真) — System Architecture &amp; Execution Engineering: Simulates exchange minimum commissions, stamp d…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m10_l02.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="真实滑点与交易税费撮合仿真 | InvestLearning">
-  <meta property="og:description" content="真实滑点与交易税费撮合仿真 (System Architecture &amp; Execution Engineering): 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10…">
+  <meta property="og:title" content="Realistic Slippage, Fee &amp; Microstructure Matching Sim | 真实滑点与交易税费撮合仿真 | InvestLearning">
+  <meta property="og:description" content="Realistic Slippage, Fee &amp; Microstructure Matching Sim (真实滑点与交易税费撮合仿真) — System Architecture &amp; Execution Engineering: Simulates exchange minimum commissions, stamp d…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m10_l02.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "真实滑点与交易税费撮合仿真 — Module 10 Lesson 02", "description": "真实滑点与交易税费撮合仿真 (System Architecture & Execution Engineering): 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "深入解构 量化系统架构与实盘工程 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握微观限价订单簿队列排队撮合仿真原理。", "掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Realistic Slippage, Fee & Microstructure Matching Sim (真实滑点与交易税费撮合仿真) — Module 10 Lesson 02", "description": "Realistic Slippage, Fee & Microstructure Matching Sim (真实滑点与交易税费撮合仿真) — System Architecture & Execution Engineering: Simulates exchange minimum commissions, stamp d…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Model limit-order queue fills, tiered exchange fees/taxes, square-root market impact, and bar-volume participation limits (e.g., <= 10%).", "Mastery Standard: Stress-test high-turnover strategies under realistic friction to verify whether net post-cost Sharpe remains viable.", "核心内容：掌握微观限价订单簿队列排队撮合仿真原理。", "掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 10 · System Architecture &amp; Execution Engineering · Lesson 02</div>
-      <h1>真实滑点与交易税费撮合仿真</h1>
+      <h1>Realistic Slippage, Fee &amp; Microstructure Matching Sim</h1>
+      <p class="ed-subtitle">真实滑点与交易税费撮合仿真</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m10_l02</span>
         <span class="ed-pill">量化系统架构与实盘工程</span>
         <span class="ed-pill">40 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10%）的高保真撮合引擎；有了撮合器，下一课（L03）将下沉至底层数据管道。</p>
+      <p><strong>English Overview:</strong> Simulates exchange minimum commissions, stamp duty, square-root impact slippage, and bar-volume participation caps to expose turnover-fragile paper alpha.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10%）的高保真撮合引擎；有了撮合器，下一课（L03）将下沉至底层数据管道。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m10_l02">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握微观限价订单簿队列排队撮合仿真原理。</li><li>掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Model limit-order queue fills, tiered exchange fees/taxes, square-root market impact, and bar-volume participation limits (e.g., &lt;= 10%).</li><li>Mastery Standard: Stress-test high-turnover strategies under realistic friction to verify whether net post-cost Sharpe remains viable.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握微观限价订单簿队列排队撮合仿真原理。</li><li>掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。</li></ul>
       <h2>First-Principles Intuition</h2><p>纸上谈兵的将军总以为部队一秒钟能瞬移十公里、粮草不花一分钱；很多策略在电脑回测里每年赚 50%，一上实盘却亏 20%，为什么？因为回测时忘了算“过路费和拥堵费”！在 A 股，每卖一次股票国家要收 0.05% 印花税、券商要收佣金（不满 5 块钱还要按 5 块钱硬收！）、盘口吃单还要亏 0.2% 滑点。如果你写一个每天买卖一次的高频倒手策略，一年 250 个交易日下来，光是交给税务局、券商和盘口滑点的摩擦费就高达本金的 60% 以上，纯属给券商打工！</p>
       <h2>Core Review Questions</h2><ul><li>为什么小市值高换手策略（例如年化单边换手率 50~100 倍）在扣除万分之五滑点与真实交易成本后，纸面上 80% 的年化超额收益往往会断崖式暴跌至负收益？请从摩擦成本复利损耗的角度定量推导。</li><li>在基于分钟 Bar 的事件驱动回测中，如果某个 Bar 内限价买单价格为 10.20 元，而该 Bar 的价格区间为 [Low=10.00, High=10.50]，真实市场成交量仅为 500 手（50,000 股），策略下单量为 2,000 手（200,000 股）。为什么绝不能允许这 2,000 手在当前 Bar 全部以 10.20 元成交？如何设计合理的局部成交与排队结转机制？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m10_l01.html">Previous: 回测前视偏差与幸存者偏差审计</a><a class="ed-btn ed-btn-sm" href="m10_l03.html">Next: 价格复权算法与时序数据对齐</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m10_l01.html">Previous: Backtest Lookahead &amp; Survivorship Bias Audits</a><a class="ed-btn ed-btn-sm" href="m10_l03.html">Next: Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines</a></div>
   </main>
 
   <footer class="ed-footer">
