@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black-Scholes Greeks, Volatility Surface &amp; Dynamic Delta Hedging | Module 08 | InvestLearning</title>
+  <meta name="description" content="Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay (Thet">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m08_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Black-Scholes Greeks, Volatility Surface &amp; Dynamic Delta Hedging | InvestLearning">
+  <meta property="og:description" content="Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay (Thet">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Black-Scholes Greeks, Volatility Surface & Dynamic Delta Hedging — Module 08 Deep Dive", "description": "Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay (Theta). Understanding exact BSM pricing, Put-Call Parity, and the Gamma-Theta trade-off unlocks disciplined tail hedging and volatility trading.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html", "inLanguage": "en", "educationalLevel": "Derivatives Quant", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 08: Derivatives & Volatility Hedging", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Compute exact European Black-Scholes-Merton call/put values and verify Put-Call Parity no-arbitrage identities.", "Derive analytical Delta, Gamma, Vega, Theta, and Rho and explain the Gamma-Theta P&L equation under realized vs. implied volatility.", "Invert market option prices via safeguarded Newton-Raphson to map implied volatility skew and term structure."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m08_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 08 · Derivatives &amp; Volatility Hedging · English Deep Dive</div>
+      <h1>Black-Scholes Greeks, Volatility Surface &amp; Dynamic Delta Hedging</h1>
+      <p class="ed-subtitle">No-arbitrage BSM pricing, Put-Call Parity, Gamma-Theta P&amp;L mechanics, and implied volatility skew.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m08_l01</span>
+        <span class="ed-pill">21 min read</span>
+        <span class="ed-pill">Derivatives Quant</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay (Theta). Understanding exact BSM pricing, Put-Call Parity, and the Gamma-Theta trade-off unlocks disciplined tail hedging and volatility trading.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Compute exact European Black-Scholes-Merton call/put values and verify Put-Call Parity no-arbitrage identities.</li><li>Derive analytical Delta, Gamma, Vega, Theta, and Rho and explain the Gamma-Theta P&amp;L equation under realized vs. implied volatility.</li><li>Invert market option prices via safeguarded Newton-Raphson to map implied volatility skew and term structure.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m08_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. Black-Scholes-Merton Closed-Form Pricing &amp; Put-Call Parity</h2>
+<p>Under geometric Brownian motion and frictionless dynamic replication, a European call $C$ and put $P$ on spot $S$, strike $K$, maturity $T$, risk-free rate $r$, continuous dividend yield $q$, and volatility $\sigma$ satisfy:</p><div class='ed-math-box'>$$C = S e^{-qT} N(d_1) - K e^{-rT} N(d_2), \qquad d_{1,2} = \frac{\ln(S/K) + (r - q \pm \tfrac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}$$</div><p>Independently of any volatility model, no-arbitrage replication enforces exact <strong>Put-Call Parity</strong>:</p><div class='ed-math-box'>$$C - P = S e^{-qT} - K e^{-rT}$$</div>
+<h2>2. The Gamma-Theta P&amp;L Identity of Dynamic Delta Hedging</h2>
+<p>When an options desk maintains a delta-neutral portfolio ($\Delta_{\text{port}} = 0$), its short-horizon mark-to-market P&amp;L is governed by the second-order Taylor expansion in spot move $\Delta S$ and elapsed time $\Delta t$:</p><div class='ed-math-box'>$$\text{P\&L}_{\Delta\text{-hedged}} \approx \frac{1}{2} \Gamma (\Delta S)^2 + \Theta \,\Delta t + \mathcal{V}\,\Delta\sigma_{\text{IV}} \approx \frac{1}{2} \Gamma S^2 \big(\sigma_{\text{realized}}^2 - \sigma_{\text{implied}}^2\big) \Delta t$$</div><p>Long-gamma buyers pay daily Theta rent in exchange for convexity that profits whenever <em>realized</em> volatility exceeds <em>implied</em> volatility; short-gamma sellers harvest Theta only when markets move less than implied.</p>
+<h2>3. Volatility Skew, Crash Risk &amp; Earnings IV Crush</h2>
+<p>Real equity option surfaces violate BSM's constant-volatility assumption: out-of-the-money puts trade at markedly higher implied volatility than equidistant calls (<strong>negative crash skew</strong>) due to institutional hedging demand and leverage-induced left-tail jumps. Meanwhile, ahead of scheduled earnings releases, short-dated implied volatility inflates sharply and collapses immediately post-announcement (<strong>IV Crush</strong>), frequently inflicting losses on directional buyers even when they guess the spot direction correctly.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Exact BSM Pricing, Analytical Greeks, Parity &amp; Newton-Raphson IV Solver</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import math
+
+def norm_cdf(x: float) -&gt; float:
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+def norm_pdf(x: float) -&gt; float:
+    return math.exp(-0.5 * x * x) / math.sqrt(2.0 * math.pi)
+
+def bsm_greeks(opt_type: str, S: float, K: float, T: float, r: float, sigma: float, q: float = 0.0) -&gt; dict:
+    sqrt_t = math.sqrt(T)
+    d1 = (math.log(S / K) + (r - q + 0.5 * sigma * sigma) * T) / (sigma * sqrt_t)
+    d2 = d1 - sigma * sqrt_t
+    df_q, df_r = math.exp(-q * T), math.exp(-r * T)
+    pdf_d1 = norm_pdf(d1)
+
+    if opt_type == &quot;call&quot;:
+        price = S * df_q * norm_cdf(d1) - K * df_r * norm_cdf(d2)
+        delta = df_q * norm_cdf(d1)
+        theta = (-S * df_q * pdf_d1 * sigma / (2.0 * sqrt_t) - r * K * df_r * norm_cdf(d2) + q * S * df_q * norm_cdf(d1)) / 365.0
+    else:
+        price = K * df_r * norm_cdf(-d2) - S * df_q * norm_cdf(-d1)
+        delta = df_q * (norm_cdf(d1) - 1.0)
+        theta = (-S * df_q * pdf_d1 * sigma / (2.0 * sqrt_t) + r * K * df_r * norm_cdf(-d2) - q * S * df_q * norm_cdf(-d1)) / 365.0
+
+    gamma = df_q * pdf_d1 / (S * sigma * sqrt_t)
+    vega = S * df_q * pdf_d1 * sqrt_t / 100.0  # per 1% IV move
+    return {&quot;price&quot;: price, &quot;delta&quot;: delta, &quot;gamma&quot;: gamma, &quot;vega&quot;: vega, &quot;theta&quot;: theta}
+
+def solve_iv(opt_type: str, market_px: float, S: float, K: float, T: float, r: float, q: float = 0.0) -&gt; float:
+    sigma = 0.25
+    for _ in range(50):
+        res = bsm_greeks(opt_type, S, K, T, r, sigma, q)
+        diff = res[&quot;price&quot;] - market_px
+        if abs(diff) &lt; 1e-8:
+            return sigma
+        vega_raw = res[&quot;vega&quot;] * 100.0
+        sigma = max(1e-4, min(5.0, sigma - diff / max(vega_raw, 1e-8)))
+    return sigma
+
+S, K, T, r, sigma = 100.0, 100.0, 0.5, 0.05, 0.20
+call = bsm_greeks(&quot;call&quot;, S, K, T, r, sigma)
+put = bsm_greeks(&quot;put&quot;, S, K, T, r, sigma)
+parity_gap = (call[&quot;price&quot;] - put[&quot;price&quot;]) - (S - K * math.exp(-r * T))
+
+# Finite-difference Delta verification &amp; IV round-trip
+eps = 1e-4
+fd_delta = (bsm_greeks(&quot;call&quot;, S + eps, K, T, r, sigma)[&quot;price&quot;] - bsm_greeks(&quot;call&quot;, S - eps, K, T, r, sigma)[&quot;price&quot;]) / (2 * eps)
+recovered_iv = solve_iv(&quot;call&quot;, call[&quot;price&quot;], S, K, T, r)
+
+print(f&quot;ATM Call: ${call[&#x27;price&#x27;]:.4f} | Delta: {call[&#x27;delta&#x27;]:.4f} | Gamma: {call[&#x27;gamma&#x27;]:.4f} | Vega: {call[&#x27;vega&#x27;]:.4f} | Theta/day: {call[&#x27;theta&#x27;]:.4f}&quot;)
+print(f&quot;ATM Put : ${put[&#x27;price&#x27;]:.4f} | Put-Call Parity Residual: {parity_gap:.2e} | Recovered IV: {recovered_iv:.4%}&quot;)
+
+assert abs(parity_gap) &lt; 1e-10, &quot;Put-Call Parity violated&quot;
+assert abs(call[&quot;delta&quot;] - fd_delta) &lt; 1e-6, &quot;Analytical Delta mismatches finite difference&quot;
+assert abs(call[&quot;gamma&quot;] - put[&quot;gamma&quot;]) &lt; 1e-10, &quot;Call and put Gamma must be identical&quot;
+assert abs(recovered_iv - sigma) &lt; 1e-6, &quot;Newton-Raphson IV solver failed round-trip&quot;
+print(&quot;All Black-Scholes Greeks, Put-Call Parity, and IV solver assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why do calls and puts with the same strike and expiration share the exact same Gamma and Vega?</span></summary><div class="ed-qa-answer">Differentiating Put-Call Parity (C - P = S*exp(-qT) - K*exp(-rT)) twice with respect to spot S eliminates the linear forward term, yielding d^2C/dS^2 = d^2P/dS^2 (identical Gamma). Differentiating with respect to sigma eliminates the volatility-independent right-hand side, yielding identical Vega.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>Why can frequent delta-rebalancing hurt a short-gamma desk during choppy range-bound spikes?</span></summary><div class="ed-qa-answer">A short-gamma portfolio has negative convexity: as spot rises, Delta becomes more negative, forcing the hedger to buy high; as spot falls, Delta becomes more positive, forcing the hedger to sell low. High realized volatility with tight rebalancing locks in systematic buy-high/sell-low hedging losses.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>Why does an OTM equity put typically quote a much higher implied volatility than an OTM call of equal distance?</span></summary><div class="ed-qa-answer">Equity returns exhibit negative skewness and volatility clustering (leverage effect: falling prices raise debt/equity ratios and panic). Structural demand from institutions buying downside portfolio insurance pushes OTM put implied volatility well above ATM levels.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>calc_option_greeks</code></h2>
+      <p>Compute exact Black-Scholes Greeks or invert Implied Volatility deterministically via Quant MCP.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 8,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calc_option_greeks&quot;,
+    &quot;arguments&quot;: {
+      &quot;option_type&quot;: &quot;call&quot;,
+      &quot;spot&quot;: 100,
+      &quot;strike&quot;: 100,
+      &quot;time_to_expiry&quot;: 0.5,
+      &quot;risk_free_rate&quot;: 0.05,
+      &quot;volatility&quot;: 0.2
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m07_l01.html">Previous: Module 07</a><a class="ed-btn ed-btn-sm" href="m09_l01.html">Next: Module 09</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

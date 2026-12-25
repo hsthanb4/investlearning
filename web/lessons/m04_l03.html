@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>底部反转形态量化识别 | Module 04: Price Action &amp; Quantitative Technicals | InvestLearning</title>
-  <meta name="description" content="底部反转形态量化识别 (Price Action &amp; Quantitative Technicals): 将前两课（L01-L02）的摆动极值与假突破洗盘结合，就构成了技术分析中最经典的反转形态——双重底（W底）与威科夫弹簧效应（Spring）。本课给出严格的形态几何容差与右侧颈线突破买点；除了形态结构，下一课（L04）将引入…">
+  <title>Quantitative Bottom Reversal Pattern Detection | 底部反转形态量化识别 | InvestLearning</title>
+  <meta name="description" content="Quantitative Bottom Reversal Pattern Detection (底部反转形态量化识别) — Price Action &amp; Quantitative Technicals: Encodes geometric symmetry tolerances for Double Bottom (W) an…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m04_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="底部反转形态量化识别 | InvestLearning">
-  <meta property="og:description" content="底部反转形态量化识别 (Price Action &amp; Quantitative Technicals): 将前两课（L01-L02）的摆动极值与假突破洗盘结合，就构成了技术分析中最经典的反转形态——双重底（W底）与威科夫弹簧效应（Spring）。本课给出严格的形态几何容差与右侧颈线突破买点；除了形态结构，下一课（L04）将引入…">
+  <meta property="og:title" content="Quantitative Bottom Reversal Pattern Detection | 底部反转形态量化识别 | InvestLearning">
+  <meta property="og:description" content="Quantitative Bottom Reversal Pattern Detection (底部反转形态量化识别) — Price Action &amp; Quantitative Technicals: Encodes geometric symmetry tolerances for Double Bottom (W) an…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m04_l03.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "底部反转形态量化识别 — Module 04 Lesson 03", "description": "底部反转形态量化识别 (Price Action & Quantitative Technicals): 将前两课（L01-L02）的摆动极值与假突破洗盘结合，就构成了技术分析中最经典的反转形态——双重底（W底）与威科夫弹簧效应（Spring）。本课给出严格的形态几何容差与右侧颈线突破买点；除了形态结构，下一课（L04）将引入…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "深入解构 价格行为学与技术分析 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：建立双重底（W底）两底间距对称度（容差 = 5%）的严格几何过滤网。", "掌握标准：坚决克服在左侧“脑海中提前画底”盲目接飞刀的坏习惯；只在放量突破颈线右侧或缩量回踩颈线确认支撑时从容进场。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Quantitative Bottom Reversal Pattern Detection (底部反转形态量化识别) — Module 04 Lesson 03", "description": "Quantitative Bottom Reversal Pattern Detection (底部反转形态量化识别) — Price Action & Quantitative Technicals: Encodes geometric symmetry tolerances for Double Bottom (W) an…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Formulate strict geometric tolerance filters (e.g., 5% trough symmetry) for Double Bottom and Wyckoff Spring reversal structures.", "Mastery Standard: Avoid premature left-side knife-catching by requiring confirmed neckline breakouts or low-volume retests before entry.", "核心内容：建立双重底（W底）两底间距对称度（容差 = 5%）的严格几何过滤网。", "掌握标准：坚决克服在左侧“脑海中提前画底”盲目接飞刀的坏习惯；只在放量突破颈线右侧或缩量回踩颈线确认支撑时从容进场。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · Lesson 03</div>
-      <h1>底部反转形态量化识别</h1>
+      <h1>Quantitative Bottom Reversal Pattern Detection</h1>
+      <p class="ed-subtitle">底部反转形态量化识别</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m04_l03</span>
         <span class="ed-pill">价格行为学与技术分析</span>
         <span class="ed-pill">45 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 将前两课（L01-L02）的摆动极值与假突破洗盘结合，就构成了技术分析中最经典的反转形态——双重底（W底）与威科夫弹簧效应（Spring）。本课给出严格的形态几何容差与右侧颈线突破买点；除了形态结构，下一课（L04）将引入波动率缩放与动量爆发指标。</p>
+      <p><strong>English Overview:</strong> Encodes geometric symmetry tolerances for Double Bottom (W) and Wyckoff Spring reversals with right-side neckline volume confirmation.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 将前两课（L01-L02）的摆动极值与假突破洗盘结合，就构成了技术分析中最经典的反转形态——双重底（W底）与威科夫弹簧效应（Spring）。本课给出严格的形态几何容差与右侧颈线突破买点；除了形态结构，下一课（L04）将引入波动率缩放与动量爆发指标。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m04_l03">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：建立双重底（W底）两底间距对称度（容差 = 5%）的严格几何过滤网。</li><li>掌握标准：坚决克服在左侧“脑海中提前画底”盲目接飞刀的坏习惯；只在放量突破颈线右侧或缩量回踩颈线确认支撑时从容进场。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Formulate strict geometric tolerance filters (e.g., 5% trough symmetry) for Double Bottom and Wyckoff Spring reversal structures.</li><li>Mastery Standard: Avoid premature left-side knife-catching by requiring confirmed neckline breakouts or low-volume retests before entry.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：建立双重底（W底）两底间距对称度（容差 = 5%）的严格几何过滤网。</li><li>掌握标准：坚决克服在左侧“脑海中提前画底”盲目接飞刀的坏习惯；只在放量突破颈线右侧或缩量回踩颈线确认支撑时从容进场。</li></ul>
       <h2>First-Principles Intuition</h2><p>股价大跌之后不会直接 V 型起飞，就像一个皮球从楼上掉下来：第一次砸到地面弹起来（左底 ➔ 颈线反弹），再掉下来第二次砸到地面（右底）。如果第二次落地时没有砸穿地板，或者故意稍微刺穿一点点地板把最后一批恐慌割肉盘吓出来后迅速拉回（威科夫弹簧效应 Spring），接着一鼓作气冲破中间的反弹高点（放量突破颈线），就证明地板彻底踩实了（W双底确立）！</p>
       <h2>Core Review Questions</h2><ul><li>经典头肩形态的供需力量衰竭推导：从三次尝试突破的成交量逐级递减、左肩/头/右肩的微观换手率，推导为何颈线破位后常引发量度跌幅的非线性踩踏？</li><li>威科夫弹簧效应（Wyckoff Spring）与次底假摔猎杀：为什么在双底（W-Bottom）结构中，第二个底部略微刺穿第一个底部最低点（Spring）反而比未刺穿的平底具有更高的反弹胜率？从流动性清算与浮筹吸收的角度论述。</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l02.html">Previous: 机构订单块与假突破识别</a><a class="ed-btn ed-btn-sm" href="m04_l04.html">Next: 布林带波动率挤压策略</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l02.html">Previous: Institutional Order Blocks &amp; Liquidity Sweeps</a><a class="ed-btn ed-btn-sm" href="m04_l04.html">Next: Bollinger Volatility Squeeze &amp; Adaptive Momentum</a></div>
   </main>
 
   <footer class="ed-footer">

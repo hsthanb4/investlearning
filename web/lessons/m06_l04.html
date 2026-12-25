@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>尾部风险度量 (CVaR) 与回撤熔断 | Module 06: Portfolio Theory &amp; Risk Sizing | InvestLearning</title>
-  <meta name="description" content="尾部风险度量 (CVaR) 与回撤熔断 (Portfolio Theory &amp; Risk Sizing): 即使严格控制了初始仓位（L03），市场仍会发生罕见的极端肥尾崩盘。本课推导一致性风险度量 CVaR（条件风险价值），并设计高水位（HWM）二级阶梯回撤硬熔断机制（回撤5%减半、回撤10%清仓）；除了被动砍仓防御，下一课（…">
+  <title>Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers | 尾部风险度量 (CVaR) 与回撤熔断 | InvestLearning</title>
+  <meta name="description" content="Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers (尾部风险度量 (CVaR) 与回撤熔断) — Portfolio Theory &amp; Risk Sizing: Contrasts Gaussian VaR against coherent Expected Shortfa…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m06_l04.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="尾部风险度量 (CVaR) 与回撤熔断 | InvestLearning">
-  <meta property="og:description" content="尾部风险度量 (CVaR) 与回撤熔断 (Portfolio Theory &amp; Risk Sizing): 即使严格控制了初始仓位（L03），市场仍会发生罕见的极端肥尾崩盘。本课推导一致性风险度量 CVaR（条件风险价值），并设计高水位（HWM）二级阶梯回撤硬熔断机制（回撤5%减半、回撤10%清仓）；除了被动砍仓防御，下一课（…">
+  <meta property="og:title" content="Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers | 尾部风险度量 (CVaR) 与回撤熔断 | InvestLearning">
+  <meta property="og:description" content="Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers (尾部风险度量 (CVaR) 与回撤熔断) — Portfolio Theory &amp; Risk Sizing: Contrasts Gaussian VaR against coherent Expected Shortfa…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m06_l04.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "尾部风险度量 (CVaR) 与回撤熔断 — Module 06 Lesson 04", "description": "尾部风险度量 (CVaR) 与回撤熔断 (Portfolio Theory & Risk Sizing): 即使严格控制了初始仓位（L03），市场仍会发生罕见的极端肥尾崩盘。本课推导一致性风险度量 CVaR（条件风险价值），并设计高水位（HWM）二级阶梯回撤硬熔断机制（回撤5%减半、回撤10%清仓）；除了被动砍仓防御，下一课（…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l04.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "深入解构 投资组合与仓位风控 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握金融时序收益率的幂律肥尾分布特质。", "掌握标准：深刻理解正态分布假设在黑天鹅暴跌中低估尾部风险几十倍的致命缺陷；在回撤触及预警线时无条件机械执行压降仓位，阻断穿仓灾难。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Tail Risk (CVaR) & High-Water-Mark Circuit Breakers (尾部风险度量 (CVaR) 与回撤熔断) — Module 06 Lesson 04", "description": "Tail Risk (CVaR) & High-Water-Mark Circuit Breakers (尾部风险度量 (CVaR) 与回撤熔断) — Portfolio Theory & Risk Sizing: Contrasts Gaussian VaR against coherent Expected Shortfa…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Model power-law fat-tailed return distributions and derive Conditional Value at Risk (CVaR / Expected Shortfall) as a coherent tail measure.", "Mastery Standard: Demonstrate how Gaussian VaR severely understates crash risk and enforce automated tiered drawdown deleveraging thresholds.", "核心内容：掌握金融时序收益率的幂律肥尾分布特质。", "掌握标准：深刻理解正态分布假设在黑天鹅暴跌中低估尾部风险几十倍的致命缺陷；在回撤触及预警线时无条件机械执行压降仓位，阻断穿仓灾难。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 04</div>
-      <h1>尾部风险度量 (CVaR) 与回撤熔断</h1>
+      <h1>Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers</h1>
+      <p class="ed-subtitle">尾部风险度量 (CVaR) 与回撤熔断</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m06_l04</span>
         <span class="ed-pill">投资组合与仓位风控</span>
         <span class="ed-pill">50 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 即使严格控制了初始仓位（L03），市场仍会发生罕见的极端肥尾崩盘。本课推导一致性风险度量 CVaR（条件风险价值），并设计高水位（HWM）二级阶梯回撤硬熔断机制（回撤5%减半、回撤10%清仓）；除了被动砍仓防御，下一课（L05）将探索如何主动利用黑天鹅获利。</p>
+      <p><strong>English Overview:</strong> Contrasts Gaussian VaR against coherent Expected Shortfall (CVaR) under fat-tailed returns and implements tiered high-water-mark drawdown deleveraging rules.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 即使严格控制了初始仓位（L03），市场仍会发生罕见的极端肥尾崩盘。本课推导一致性风险度量 CVaR（条件风险价值），并设计高水位（HWM）二级阶梯回撤硬熔断机制（回撤5%减半、回撤10%清仓）；除了被动砍仓防御，下一课（L05）将探索如何主动利用黑天鹅获利。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m06_l04">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握金融时序收益率的幂律肥尾分布特质。</li><li>掌握标准：深刻理解正态分布假设在黑天鹅暴跌中低估尾部风险几十倍的致命缺陷；在回撤触及预警线时无条件机械执行压降仓位，阻断穿仓灾难。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Model power-law fat-tailed return distributions and derive Conditional Value at Risk (CVaR / Expected Shortfall) as a coherent tail measure.</li><li>Mastery Standard: Demonstrate how Gaussian VaR severely understates crash risk and enforce automated tiered drawdown deleveraging thresholds.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握金融时序收益率的幂律肥尾分布特质。</li><li>掌握标准：深刻理解正态分布假设在黑天鹅暴跌中低估尾部风险几十倍的致命缺陷；在回撤触及预警线时无条件机械执行压降仓位，阻断穿仓灾难。</li></ul>
       <h2>First-Principles Intuition</h2><p>传统的风险价值（VaR）就像天气预报说：“未来 100 天里，有 95 天降雨量不会超过 10 毫米。”听起来很安全对不对？但它没告诉你的是：剩下的那 5 天一旦下暴雨，降雨量是多少？是 12 毫米，还是直接淹没城市的 1000 毫米海啸？！条件风险价值（CVaR）就是专门问那句保命的话：“一旦最倒霉的那 5% 股灾真的发生了，我平均会亏多少钱？”配合高水位回撤熔断（亏5%砍半仓、亏10%全清仓），才能在百年一遇的黑天鹅海啸里活下来。</p>
       <h2>Core Review Questions</h2><ul><li>风险价值（VaR）的“黑天鹅盲区”与次可加性（Sub-additivity）公理失效：为什么阿茨纳（Artzner et al. 1999）将 VaR 斥为“非一致性风险度量指标”？请构造一个期权空头组合或极端肥尾组合，说明为什么在特定情况下两个低风险子组合合并后，整体组合的 VaR 竟然大于子组合 VaR 之和？为什么巴塞尔协议 III 强制采用 CVaR（Expected Shortfall）替代 VaR？</li><li>参数法正态 VaR 在 2008 / 2020 危机中的系统性穿仓：正态分布假设下，收益率偏离均值 6 个标准差（$6\sigma$）的发生概率为数亿年一次。但在真实金融危机中，为何连续多日出现所谓的 $6\sigma \sim 8\sigma$ 事件？肥尾柯西/帕累托分布如何彻底击穿参数法 VaR 的防线？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l03.html">Previous: 凯利公式与破产风险控制</a><a class="ed-btn ed-btn-sm" href="m06_l05.html">Next: 黑天鹅防御与反脆弱杠铃策略</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l03.html">Previous: Kelly Criterion, Volatility Drag &amp; Risk of Ruin</a><a class="ed-btn ed-btn-sm" href="m06_l05.html">Next: Black Swan Defense &amp; Antifragile Barbell Sizing</a></div>
   </main>
 
   <footer class="ed-footer">

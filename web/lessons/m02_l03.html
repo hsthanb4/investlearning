@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>订单流不平衡 (OFI) 预测 | Module 02: Market Microstructure &amp; Order Flow | InvestLearning</title>
-  <meta name="description" content="订单流不平衡 (OFI) 预测 (Market Microstructure &amp; Order Flow): 前两课掌握了盘口静态结构与制度边界，本课进入动态博弈——如何通过买一卖一挂单量的净变化（订单流不平衡 OFI）与内外盘差额，识破主力托单诱多并预判价格跳跃；看懂盘口吞吐后，下一课（L04）将解决我们自己下单时如何减少冲击…">
+  <title>Order Flow Imbalance (OFI) Short-Horizon Prediction | 订单流不平衡 (OFI) 预测 | InvestLearning</title>
+  <meta name="description" content="Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure &amp; Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m02_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="订单流不平衡 (OFI) 预测 | InvestLearning">
-  <meta property="og:description" content="订单流不平衡 (OFI) 预测 (Market Microstructure &amp; Order Flow): 前两课掌握了盘口静态结构与制度边界，本课进入动态博弈——如何通过买一卖一挂单量的净变化（订单流不平衡 OFI）与内外盘差额，识破主力托单诱多并预判价格跳跃；看懂盘口吞吐后，下一课（L04）将解决我们自己下单时如何减少冲击…">
+  <meta property="og:title" content="Order Flow Imbalance (OFI) Short-Horizon Prediction | 订单流不平衡 (OFI) 预测 | InvestLearning">
+  <meta property="og:description" content="Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure &amp; Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m02_l03.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "订单流不平衡 (OFI) 预测 — Module 02 Lesson 03", "description": "订单流不平衡 (OFI) 预测 (Market Microstructure & Order Flow): 前两课掌握了盘口静态结构与制度边界，本课进入动态博弈——如何通过买一卖一挂单量的净变化（订单流不平衡 OFI）与内外盘差额，识破主力托单诱多并预判价格跳跃；看懂盘口吞吐后，下一课（L04）将解决我们自己下单时如何减少冲击…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "深入解构 市场微观结构与订单流 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。", "掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Module 02 Lesson 03", "description": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure & Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.", "Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.", "核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。", "掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 02 · Market Microstructure &amp; Order Flow · Lesson 03</div>
-      <h1>订单流不平衡 (OFI) 预测</h1>
+      <h1>Order Flow Imbalance (OFI) Short-Horizon Prediction</h1>
+      <p class="ed-subtitle">订单流不平衡 (OFI) 预测</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m02_l03</span>
         <span class="ed-pill">市场微观结构与订单流</span>
         <span class="ed-pill">45 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 前两课掌握了盘口静态结构与制度边界，本课进入动态博弈——如何通过买一卖一挂单量的净变化（订单流不平衡 OFI）与内外盘差额，识破主力托单诱多并预判价格跳跃；看懂盘口吞吐后，下一课（L04）将解决我们自己下单时如何减少冲击成本。</p>
+      <p><strong>English Overview:</strong> Derives the Cont-Kukanov-Stoikov Order Flow Imbalance equation from top-of-book quote updates to forecast short-term mid-price jumps and filter fake breakouts.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 前两课掌握了盘口静态结构与制度边界，本课进入动态博弈——如何通过买一卖一挂单量的净变化（订单流不平衡 OFI）与内外盘差额，识破主力托单诱多并预判价格跳跃；看懂盘口吞吐后，下一课（L04）将解决我们自己下单时如何减少冲击成本。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m02_l03">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。</li><li>掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.</li><li>Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。</li><li>掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。</li></ul>
       <h2>First-Principles Intuition</h2><p>为什么只看“成交量放大”经常被骗？因为成交量里每成交 1 手，既有 1 手买单、也有 1 手卖单，总和永远相等！真正决定价格涨跌的是“谁更着急主动出击”：是买家不计成本往上吃掉卖一（外盘主动买），还是卖家恐慌往下砸穿买一（内盘主动卖）？订单流不平衡（OFI）就是用秒表实时统计盘口买卖双方排队力量的净增减，揪出主力的真实底牌。</p>
       <h2>Core Review Questions</h2><ul><li>为什么 OFI 相比于单纯的“主动买入成交量减主动卖出成交量”（净主动买入额 Net Taker Volume），能够提供信噪比更高、更纯净的短期价格预测能力？请从做市商被动撤单与盘口新挂单事件的信息含量角度推导。</li><li>为什么在实盘高频量化交易中，单步 OFI 对价格变化的解释力在毫秒至秒级极强（R^2 常常达到 50%~70%），但随着预测时间窗口拉长（如 5分钟、15分钟），其预测能力呈现指数级衰减？做市商如何利用 OFI 衰减半衰期设定库存管理风控？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m02_l02.html">Previous: 涨跌停制度与流动性枯竭</a><a class="ed-btn ed-btn-sm" href="m02_l04.html">Next: 交易冲击成本与拆单算法</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m02_l02.html">Previous: Price Limits, T+1 Rules &amp; Liquidity Droughts</a><a class="ed-btn ed-btn-sm" href="m02_l04.html">Next: Market Impact Cost &amp; Almgren-Chriss Optimal Execution</a></div>
   </main>
 
   <footer class="ed-footer">

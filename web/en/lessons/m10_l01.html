@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anti-Lookahead Backtesting, Transaction Cost Modeling &amp; Live Execution Architecture | Module 10 | InvestLearning</title>
+  <meta name="description" content="Most backtests that look extraordinary on paper collapse in live markets because of three engineering failures: lookahead bias (using bar-t close to trade bar-t retu">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m10_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m10_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m10_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Anti-Lookahead Backtesting, Transaction Cost Modeling &amp; Live Execution Architecture | InvestLearning">
+  <meta property="og:description" content="Most backtests that look extraordinary on paper collapse in live markets because of three engineering failures: lookahead bias (using bar-t close to trade bar-t retu">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m10_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Anti-Lookahead Backtesting, Transaction Cost Modeling & Live Execution Architecture — Module 10 Deep Dive", "description": "Most backtests that look extraordinary on paper collapse in live markets because of three engineering failures: lookahead bias (using bar-t close to trade bar-t return), missing transaction costs/slippage, and absent live risk gateways. Strict causal alignment, automated AST audits, and pre-trade kill switches close the gap between research and production.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m10_l01.html", "inLanguage": "en", "educationalLevel": "Production Quant Engineering", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 10: System Architecture & Execution Engineering", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Enforce strict causal alignment (strategy_return[t] = signal[t-1] * asset_return[t] - turnover_cost[t]) in every backtest.", "Build an automated Python AST static scanner to flag common lookahead bugs like shift(-1) or center=True rolling windows.", "Architect a pre-trade risk gateway enforcing fat-finger order caps, gross exposure limits, and an atomic Kill Switch."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m10_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 10 · System Architecture &amp; Execution Engineering · English Deep Dive</div>
+      <h1>Anti-Lookahead Backtesting, Transaction Cost Modeling &amp; Live Execution Architecture</h1>
+      <p class="ed-subtitle">Causal signal[t-1] execution, AST leakage audits, friction-adjusted Sharpe, and pre-trade kill-switch gateways.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m10_l01</span>
+        <span class="ed-pill">20 min read</span>
+        <span class="ed-pill">Production Quant Engineering</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Most backtests that look extraordinary on paper collapse in live markets because of three engineering failures: lookahead bias (using bar-t close to trade bar-t return), missing transaction costs/slippage, and absent live risk gateways. Strict causal alignment, automated AST audits, and pre-trade kill switches close the gap between research and production.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Enforce strict causal alignment (strategy_return[t] = signal[t-1] * asset_return[t] - turnover_cost[t]) in every backtest.</li><li>Build an automated Python AST static scanner to flag common lookahead bugs like shift(-1) or center=True rolling windows.</li><li>Architect a pre-trade risk gateway enforcing fat-finger order caps, gross exposure limits, and an atomic Kill Switch.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m10_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. The Causal Backtest Equation &amp; Lookahead Leakage</h2>
+<p>If a trading signal $s_t$ uses the closing price $P_t$, you cannot earn the return $r_t = P_t / P_{t-1} - 1$ that already occurred before the close. Every production backtest engine enforces a one-bar causal shift and deducts proportional commission plus slippage on every position change:</p><div class='ed-math-box'>$$r_t^{\text{net}} = s_{t-1} \cdot r_t - |s_t - s_{t-1}| \cdot \left(c_{\text{comm}} + c_{\text{slip}}\right)$$</div><p>Even subtle errors—such as computing full-sample Z-scores before walk-forward splitting, calling <code>shift(-1)</code> on features, using <code>rolling(..., center=True)</code>, or testing only surviving index constituents—can fabricate a 2.5+ Sharpe out of pure noise.</p>
+<h2>2. Automated AST Leakage Auditing &amp; Friction Stress Tests</h2>
+<p>Code review alone misses subtle leakage in large research notebooks. Parsing strategy source code into Python's Abstract Syntax Tree (<code>ast</code>) allows automated CI checks to reject negative shifts, centered rolling windows, or global normalization before a strategy ever reaches paper trading. Simultaneously, testing sensitivity across 5 bps, 15 bps, and 30 bps one-way friction immediately exposes turnover-fragile paper alpha.</p>
+<h2>3. Live Pre-Trade Risk Gateway &amp; Kill Switch</h2>
+<p>In live execution, strategy code must never talk directly to a broker API without passing through an isolated <strong>Pre-Trade Risk Gateway</strong>. Every outbound order must clear four deterministic checks synchronously: (1) Kill Switch inactive, (2) single-order notional fat-finger cap, (3) post-trade symbol and gross portfolio exposure limits, and (4) order-rate throttle to prevent runaway loops.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Anti-Lookahead Backtest Engine, AST Leakage Scanner &amp; Pre-Trade Risk Sentinel</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import ast
+import numpy as np
+
+# 1. Static AST Scanner for Common Lookahead Bugs
+def audit_code_for_lookahead(source: str) -&gt; list[str]:
+    tree = ast.parse(source)
+    flags = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if node.func.attr == &quot;shift&quot; and node.args:
+                arg = node.args[0]
+                if isinstance(arg, ast.UnaryOp) and isinstance(arg.op, ast.USub):
+                    flags.append(&quot;Negative shift(-k) leaks future bars&quot;)
+            if node.func.attr == &quot;rolling&quot;:
+                for kw in node.keywords:
+                    if kw.arg == &quot;center&quot; and isinstance(kw.value, ast.Constant) and kw.value.value is True:
+                        flags.append(&quot;rolling(center=True) peeks at future bars&quot;)
+    return flags
+
+buggy_snippet = &quot;sig = df[&#x27;close&#x27;].shift(-1) &gt; df[&#x27;close&#x27;].rolling(10, center=True).mean()&quot;
+clean_snippet = &quot;sig = df[&#x27;close&#x27;].shift(1) &gt; df[&#x27;close&#x27;].rolling(10).mean()&quot;
+buggy_flags = audit_code_for_lookahead(buggy_snippet)
+clean_flags = audit_code_for_lookahead(clean_snippet)
+
+# 2. Causal Backtest vs Leaky Backtest under 10 bps One-Way Friction
+rng = np.random.default_rng(101)
+asset_rets = rng.normal(0.0002, 0.012, size=500)
+# Naive lookahead signal peeks at today&#x27;s return; causal shifts by 1 bar
+raw_signal = np.where(asset_rets &gt; 0, 1.0, -1.0)
+leaky_ret = raw_signal * asset_rets
+causal_sig = np.roll(raw_signal, 1)
+causal_sig[0] = 0.0
+turnover = np.abs(np.diff(causal_sig, prepend=0.0))
+cost_rate = 10.0 / 10_000.0  # 10 bps one-way (5 comm + 5 slip)
+causal_net_ret = causal_sig * asset_rets - turnover * cost_rate
+
+sharpe = lambda r: float(np.mean(r) / (np.std(r, ddof=1) + 1e-12) * np.sqrt(252))
+
+# 3. Pre-Trade Risk Gateway Sentinel
+def pre_trade_check(notional: float, max_order: float, kill_switch: bool) -&gt; tuple[bool, str]:
+    if kill_switch:
+        return False, &quot;REJECT: KILL_SWITCH_ACTIVE&quot;
+    if notional &gt; max_order:
+        return False, &quot;REJECT: FAT_FINGER_LIMIT&quot;
+    return True, &quot;APPROVED&quot;
+
+ok_order = pre_trade_check(25_000, max_order=50_000, kill_switch=False)
+fat_finger = pre_trade_check(250_000, max_order=50_000, kill_switch=False)
+killed = pre_trade_check(10_000, max_order=50_000, kill_switch=True)
+
+print(f&quot;AST Audit -&gt; Buggy flags: {len(buggy_flags)} | Clean flags: {len(clean_flags)}&quot;)
+print(f&quot;Leaky Sharpe (fake): {sharpe(leaky_ret):+.2f} vs Causal Net Sharpe (real): {sharpe(causal_net_ret):+.2f}&quot;)
+print(f&quot;Risk Gateway -&gt; Normal: {ok_order[1]} | Oversized: {fat_finger[1]} | Killed: {killed[1]}&quot;)
+
+assert len(buggy_flags) == 2 and len(clean_flags) == 0
+assert sharpe(leaky_ret) &gt; 10.0 and sharpe(causal_net_ret) &lt; 1.0, &quot;Lookahead bias contrast failed&quot;
+assert ok_order[0] is True and fat_finger[0] is False and killed[0] is False
+print(&quot;All Anti-Lookahead, AST Audit, and Pre-Trade Risk Gateway assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why does standardizing features using the entire dataset&#x27;s mean and standard deviation invalidate a walk-forward backtest?</span></summary><div class="ed-qa-answer">Global normalization leaks future regime means and volatilities (such as a future crash or bull market) backward into early training bars. Every scaler, PCA, or winsorizer must be fit strictly on the rolling past training window and applied forward to out-of-sample data.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>What is Point-in-Time (PIT) financial data, and how does restated earnings data cause silent lookahead bias?</span></summary><div class="ed-qa-answer">Companies frequently restate quarterly financials months or years later, and financial vendors overwrite historical records unless queried bi-temporally. A PIT database indexes every record by both fiscal period end date and actual public announcement timestamp, preventing strategies from trading on earnings weeks before they were published.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>Why must a production Kill Switch live outside the alpha strategy process?</span></summary><div class="ed-qa-answer">If a strategy process hangs, enters an infinite retry loop, or suffers memory exhaustion, an in-process risk check fails alongside it. Isolating the pre-trade risk gateway and Cancel-on-Disconnect (COD) controls in an independent process or broker layer guarantees atomic liquidation protection.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>run_backtest_audit</code></h2>
+      <p>Audit any price/signal series with strict anti-lookahead execution and cost modeling via Quant MCP.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 10,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;run_backtest_audit&quot;,
+    &quot;arguments&quot;: {
+      &quot;prices&quot;: [
+        100,
+        102,
+        101,
+        104,
+        106,
+        103,
+        107,
+        109
+      ],
+      &quot;signals&quot;: [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      &quot;commission_bps&quot;: 5,
+      &quot;slippage_bps&quot;: 5,
+      &quot;periods_per_year&quot;: 252,
+      &quot;initial_capital&quot;: 100000
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m09_l01.html">Previous: Module 09</a><span></span></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelly Criterion, Volatility Drag, Risk Parity &amp; CVaR Circuit Breakers | Module 06 | InvestLearning</title>
+  <meta name="description" content="Positive arithmetic expectancy still leads to ruin under excessive leverage because volatility continuously drags geometric compounding. Institutional sizing combine">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m06_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m06_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m06_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Kelly Criterion, Volatility Drag, Risk Parity &amp; CVaR Circuit Breakers | InvestLearning">
+  <meta property="og:description" content="Positive arithmetic expectancy still leads to ruin under excessive leverage because volatility continuously drags geometric compounding. Institutional sizing combine">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m06_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Kelly Criterion, Volatility Drag, Risk Parity & CVaR Circuit Breakers — Module 06 Deep Dive", "description": "Positive arithmetic expectancy still leads to ruin under excessive leverage because volatility continuously drags geometric compounding. Institutional sizing combines fractional Kelly bounds, Equal Risk Contribution (Risk Parity) diversification, and coherent CVaR drawdown circuit breakers.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m06_l01.html", "inLanguage": "en", "educationalLevel": "Institutional Risk Engineering", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 06: Portfolio Theory & Risk Sizing", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Derive the geometric growth parabola g(f) = r + f(mu - r) - 0.5*f^2*sigma^2 and prove half-Kelly keeps 75% growth with 75% less variance.", "Solve Equal Risk Contribution (Risk Parity) weights via Euler's theorem so no single asset class monopolizes portfolio risk.", "Compute coherent historical CVaR (Expected Shortfall) and wire high-water-mark drawdown deleveraging rules."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m06_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · English Deep Dive</div>
+      <h1>Kelly Criterion, Volatility Drag, Risk Parity &amp; CVaR Circuit Breakers</h1>
+      <p class="ed-subtitle">Compounding geometry (g = mu - 0.5*sigma^2), fractional Kelly variance compression, Equal Risk Contribution, and tail-risk deleveraging.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m06_l01</span>
+        <span class="ed-pill">20 min read</span>
+        <span class="ed-pill">Institutional Risk Engineering</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Positive arithmetic expectancy still leads to ruin under excessive leverage because volatility continuously drags geometric compounding. Institutional sizing combines fractional Kelly bounds, Equal Risk Contribution (Risk Parity) diversification, and coherent CVaR drawdown circuit breakers.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Derive the geometric growth parabola g(f) = r + f(mu - r) - 0.5*f^2*sigma^2 and prove half-Kelly keeps 75% growth with 75% less variance.</li><li>Solve Equal Risk Contribution (Risk Parity) weights via Euler&#x27;s theorem so no single asset class monopolizes portfolio risk.</li><li>Compute coherent historical CVaR (Expected Shortfall) and wire high-water-mark drawdown deleveraging rules.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m06_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. Volatility Drag &amp; Fractional Kelly Geometry</h2>
+<p>Wealth compounds multiplicatively, not additively. For a continuous return stream with drift $\mu$, risk-free rate $r$, and volatility $\sigma$, leverage fraction $f$ yields expected logarithmic growth rate:</p><div class='ed-math-box'>$$g(f) = r + f(\mu - r) - \frac{1}{2} f^2 \sigma^2 \implies f^* = \frac{\mu - r}{\sigma^2}, \qquad f_{\text{binary}}^* = \frac{p b - (1 - p)}{b}$$</div><p>At $f = 2f^*$, geometric growth drops to zero; beyond $2f^*$, a positive-edge strategy compounds mathematically toward ruin. Choosing <strong>Half-Kelly ($f = 0.5f^*$)</strong> sacrifices only 25% of theoretical log-growth ($g(0.5f^*) = 0.75\,g(f^*)$) while cutting portfolio return variance by <strong>75%</strong>—providing an essential buffer against parameter estimation error.</p>
+<h2>2. Risk Parity (Equal Risk Contribution) Across Asset Classes</h2>
+<p>A traditional 60% equity / 40% bond portfolio looks balanced in dollars, yet equities typically contribute ~88%–92% of total variance because equity volatility is 3&times;–4&times; bond volatility. By Euler's homogeneous function theorem, portfolio volatility $\sigma_p = \sqrt{w^\top \Sigma w}$ decomposes cleanly into Total Risk Contributions ($\text{TRC}_i$):</p><div class='ed-math-box'>$$\text{TRC}_i = w_i \frac{\partial \sigma_p}{\partial w_i} = \frac{w_i (\Sigma w)_i}{\sigma_p}, \qquad \sum_{i=1}^N \text{TRC}_i = \sigma_p$$</div><p>Risk Parity enforces $\text{TRC}_1 = \text{TRC}_2 = \dots = \text{TRC}_N = \sigma_p / N$, removing dependence on notoriously noisy expected-return forecasts.</p>
+<h2>3. Coherent Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers</h2>
+<p>Standard Value at Risk ($\text{VaR}_{95\%}$) reports only the quantile threshold and says nothing about how catastrophic losses become beyond that cutoff. <strong>Conditional Value at Risk (CVaR / Expected Shortfall)</strong> averages all losses in the worst $(1 - \alpha)$ tail, satisfying subadditivity and convexity. Pairing CVaR monitoring with automated High-Water-Mark (HWM) circuit breakers (e.g., halving risk at -6% drawdown, flattening to cash at -12%) prevents tail events from becoming irreversible capital impairment.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Fractional Kelly, Risk Parity Solver &amp; Historical CVaR Circuit Breaker</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import numpy as np
+
+# 1. Continuous Kelly &amp; Half-Kelly Variance Compression
+mu, rf, sigma = 0.14, 0.04, 0.20
+f_star = (mu - rf) / (sigma ** 2)
+g_full = rf + f_star * (mu - rf) - 0.5 * (f_star ** 2) * (sigma ** 2)
+f_half = 0.5 * f_star
+g_half = rf + f_half * (mu - rf) - 0.5 * (f_half ** 2) * (sigma ** 2)
+excess_ratio = (g_half - rf) / (g_full - rf)
+var_ratio = ((f_half * sigma) ** 2) / ((f_star * sigma) ** 2)
+
+# 2. Equal Risk Contribution (Risk Parity) via iterative fixed-point update
+vols = np.array([0.18, 0.06, 0.14])  # Equities, Treasuries, Gold
+corr = np.array([[1.0, -0.20, 0.05], [-0.20, 1.0, 0.15], [0.05, 0.15, 1.0]])
+cov = np.outer(vols, vols) * corr
+w = np.ones(3) / 3.0
+for _ in range(500):
+    port_vol = float(np.sqrt(w @ cov @ w))
+    mrc = (cov @ w) / port_vol
+    trc = w * mrc
+    w = w * (port_vol / 3.0) / trc
+    w /= w.sum()
+port_vol = float(np.sqrt(w @ cov @ w))
+risk_shares = (w * (cov @ w) / port_vol) / port_vol
+
+# 3. Historical 95% VaR vs CVaR &amp; Drawdown Circuit Breaker
+rng = np.random.default_rng(19)
+rets = np.concatenate([rng.normal(0.0005, 0.01, 240), np.array([-0.045, -0.052, -0.038, -0.061, -0.031])])
+var_95 = float(-np.quantile(rets, 0.05))
+cvar_95 = float(-rets[rets &lt;= -var_95].mean())
+equity_curve = np.cumprod(1.0 + rets)
+max_dd = float(np.max(1.0 - equity_curve / np.maximum.accumulate(equity_curve)))
+
+print(f&quot;Full Kelly: {f_star:.2f}x | Half Kelly: {f_half:.2f}x (Keeps {excess_ratio:.0%} excess log-growth, {var_ratio:.0%} variance)&quot;)
+print(f&quot;Risk Parity Weights: {np.round(w, 3)} | Risk Shares: {np.round(risk_shares, 4)} | Port Vol: {port_vol:.2%}&quot;)
+print(f&quot;95% VaR: {var_95:.2%} | 95% CVaR: {cvar_95:.2%} | Max Drawdown: {max_dd:.2%}&quot;)
+
+assert abs(excess_ratio - 0.75) &lt; 1e-12 and abs(var_ratio - 0.25) &lt; 1e-12
+assert np.allclose(risk_shares, np.full(3, 1.0 / 3.0), atol=1e-4), &quot;Risk Parity must equalize TRC&quot;
+assert cvar_95 &gt; var_95, &quot;CVaR must strictly exceed VaR in a fat-tailed loss distribution&quot;
+print(&quot;All Kelly, Risk Parity, and CVaR assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why does full Kelly sizing produce painful drawdowns even when the underlying edge is known with certainty?</span></summary><div class="ed-qa-answer">Maximizing asymptotic log-wealth accepts extreme path volatility. Mathematically, a full-Kelly bettor has a 1/3 probability of halving their capital before doubling it, and a 1/5 probability of an 80% drawdown—far beyond institutional LP or human psychological tolerance.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>When can a Risk Parity portfolio experience simultaneous losses across all sleeves?</span></summary><div class="ed-qa-answer">Risk Parity assumes negative or low equity-bond correlation. During sudden inflation-shock rate hikes (such as 2022), stock-bond correlation flips sharply positive, causing both duration and equity sleeves to draw down simultaneously unless commodity/trend sleeves and volatility targeting are active.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>Why is VaR not a coherent risk measure while CVaR is?</span></summary><div class="ed-qa-answer">VaR can violate subadditivity—combining two concentrated credit or short-option positions can produce a higher portfolio VaR than the sum of individual VaRs—and ignores tail severity beyond the alpha quantile. CVaR averages the entire tail, satisfies subadditivity, and penalizes catastrophic left tails properly.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>calc_kelly_position</code></h2>
+      <p>Compute exact fractional Kelly sizing, geometric growth drag, and drawdown caps via Quant MCP.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 6,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calc_kelly_position&quot;,
+    &quot;arguments&quot;: {
+      &quot;mean_return&quot;: 0.14,
+      &quot;volatility&quot;: 0.2,
+      &quot;risk_free_rate&quot;: 0.04,
+      &quot;fraction&quot;: 0.5,
+      &quot;max_drawdown_limit&quot;: 0.2
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l01.html">Previous: Module 05</a><a class="ed-btn ed-btn-sm" href="m07_l01.html">Next: Module 07</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

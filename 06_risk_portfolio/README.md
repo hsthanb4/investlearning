@@ -94,9 +94,9 @@ flowchart TD
 
 ---
 
-## 四、工业界顶级对冲基金风控法则与实盘避坑指南
+## 四、机构量化风控法则与实盘避坑指南
 
-本模块深度凝练了华尔街顶级对冲基金与资产管理机构（Bridgewater Associates, AQR Capital Management, Millennium Management, Citadel）的工业级风控准则：
+本模块梳理了主流机构量化投研与系统化资产管理实践中的风控准则：
 
 1. **协方差矩阵求逆的病态条件数（Ill-conditioned Matrix）**：
    - 资产数量 $N$ 较大而历史样本长度 $T$ 有限时，样本协方差矩阵极易接近奇异矩阵（Singular），直接对其求逆会导致优化器分配出荒谬的极端多空权重（如 +300% 某股票，-290% 另一股票）；

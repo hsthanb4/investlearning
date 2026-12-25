@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>前景理论与处置效应克服 | Module 07: Behavioral Finance &amp; Psychology | InvestLearning</title>
-  <meta name="description" content="前景理论与处置效应克服 (Behavioral Finance &amp; Psychology): 为什么明明设好了止损线（模块06），真跌到位置时手却像被胶水粘住一样砍不下去？本课从诺奖“前景理论”的非对称价值函数出发，揭示盈利区风险厌恶、亏损区风险偏好的生理本能，并给出“买入即挂自动条件单”的物理破解法；解决了平仓心魔后，下一课…">
+  <title>Prospect Theory &amp; Overcoming the Disposition Effect | 前景理论与处置效应克服 | InvestLearning</title>
+  <meta name="description" content="Prospect Theory &amp; Overcoming the Disposition Effect (前景理论与处置效应克服) — Behavioral Finance &amp; Psychology: Models Kahneman-Tversky&#x27;s asymmetric S-shaped value function to…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m07_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m07_l01.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="前景理论与处置效应克服 | InvestLearning">
-  <meta property="og:description" content="前景理论与处置效应克服 (Behavioral Finance &amp; Psychology): 为什么明明设好了止损线（模块06），真跌到位置时手却像被胶水粘住一样砍不下去？本课从诺奖“前景理论”的非对称价值函数出发，揭示盈利区风险厌恶、亏损区风险偏好的生理本能，并给出“买入即挂自动条件单”的物理破解法；解决了平仓心魔后，下一课…">
+  <meta property="og:title" content="Prospect Theory &amp; Overcoming the Disposition Effect | 前景理论与处置效应克服 | InvestLearning">
+  <meta property="og:description" content="Prospect Theory &amp; Overcoming the Disposition Effect (前景理论与处置效应克服) — Behavioral Finance &amp; Psychology: Models Kahneman-Tversky&#x27;s asymmetric S-shaped value function to…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m07_l01.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "前景理论与处置效应克服 — Module 07 Lesson 01", "description": "前景理论与处置效应克服 (Behavioral Finance & Psychology): 为什么明明设好了止损线（模块06），真跌到位置时手却像被胶水粘住一样砍不下去？本课从诺奖“前景理论”的非对称价值函数出发，揭示盈利区风险厌恶、亏损区风险偏好的生理本能，并给出“买入即挂自动条件单”的物理破解法；解决了平仓心魔后，下一课…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l01.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "深入解构 交易心理学与执行纪律 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸。", "掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Module 07 Lesson 01", "description": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Behavioral Finance & Psychology: Models Kahneman-Tversky's asymmetric S-shaped value function to…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Kahneman-Tversky Prospect Theory's S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.", "Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.", "核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。", "掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 07 · Behavioral Finance &amp; Psychology · Lesson 01</div>
-      <h1>前景理论与处置效应克服</h1>
+      <h1>Prospect Theory &amp; Overcoming the Disposition Effect</h1>
+      <p class="ed-subtitle">前景理论与处置效应克服</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m07_l01</span>
         <span class="ed-pill">交易心理学与执行纪律</span>
         <span class="ed-pill">35 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 为什么明明设好了止损线（模块06），真跌到位置时手却像被胶水粘住一样砍不下去？本课从诺奖“前景理论”的非对称价值函数出发，揭示盈利区风险厌恶、亏损区风险偏好的生理本能，并给出“买入即挂自动条件单”的物理破解法；解决了平仓心魔后，下一课（L02）将规范开仓与连亏后的行为纪律。</p>
+      <p><strong>English Overview:</strong> Models Kahneman-Tversky&#x27;s asymmetric S-shaped value function to explain premature profit-taking and refusal to cut losses, mitigated by automated OCO stop orders.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 为什么明明设好了止损线（模块06），真跌到位置时手却像被胶水粘住一样砍不下去？本课从诺奖“前景理论”的非对称价值函数出发，揭示盈利区风险厌恶、亏损区风险偏好的生理本能，并给出“买入即挂自动条件单”的物理破解法；解决了平仓心魔后，下一课（L02）将规范开仓与连亏后的行为纪律。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m07_l01">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/lessons/m07_l01.html">Read Native English Deep Dive</a>
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸。</li><li>掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Kahneman-Tversky Prospect Theory&#x27;s S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.</li><li>Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。</li><li>掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。</li></ul>
       <h2>First-Principles Intuition</h2><p>做个灵魂测试：按钮 A 直接给你 900 元现金；按钮 B 有 90% 概率给你 1000 元、10% 概率一分没有，你会选哪个？绝大多数人秒选 A 锁定 900 元（落袋为安）。但如果换成：方案 A 让你直接亏 900 元；方案 B 有 90% 概率亏 1000 元、10% 概率不亏，绝大多数人却毫不犹豫去赌方案 B 企图侥幸回本（死扛亏损）！更致命的是，当看到身边朋友买某个热门题材三个月翻了几倍时，强烈的嫉妒与踏空焦虑（FOMO）会彻底击垮理智，驱使散户在顶部违背一切原则满仓追高！</p>
       <h2>Core Review Questions</h2><ul><li>为什么散户在买入股票被套 10% 时不愿止损，而在被套 50% 时反而彻底“躺平”不再看盘？请从心理账户与前景理论 S 型价值函数的边际效用一阶导数推导。</li><li>在 Odean (1998) 的实证研究中，为何只统计“买卖胜率”无法识别出处置效应，必须引入“账面未实现收益 (PG) 与账面未实现亏损 (PL)”作为分母？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l05.html">Previous: 黑天鹅防御与反脆弱杠铃策略</a><a class="ed-btn ed-btn-sm" href="m07_l02.html">Next: 开仓检查清单与自律状态机</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l05.html">Previous: Black Swan Defense &amp; Antifragile Barbell Sizing</a><a class="ed-btn ed-btn-sm" href="m07_l02.html">Next: Pre-Trade Checklists &amp; Tilt Cooldown State Machines</a></div>
   </main>
 
   <footer class="ed-footer">

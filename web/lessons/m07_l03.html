@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>交易日志与贝叶斯复盘归因 | Module 07: Behavioral Finance &amp; Psychology | InvestLearning</title>
-  <meta name="description" content="交易日志与贝叶斯复盘归因 (Behavioral Finance &amp; Psychology): 守住了开仓清单与止损纪律（L01-L02）后，如何从历史交割单中提炼真知？本课建立莫布森“过程 vs 结果”四象限与贝叶斯胜率更新模型，重点警示“坏过程+好结果（违背纪律却侥幸赚钱）”这一最危险的成瘾毒药；完成了单笔复盘，下一课（L…">
+  <title>Trade Journaling &amp; Bayesian Post-Mortem Attribution | 交易日志与贝叶斯复盘归因 | InvestLearning</title>
+  <meta name="description" content="Trade Journaling &amp; Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Behavioral Finance &amp; Psychology: Separates process quality from outcome luck via Mauboussin&#x27;s 2…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m07_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="交易日志与贝叶斯复盘归因 | InvestLearning">
-  <meta property="og:description" content="交易日志与贝叶斯复盘归因 (Behavioral Finance &amp; Psychology): 守住了开仓清单与止损纪律（L01-L02）后，如何从历史交割单中提炼真知？本课建立莫布森“过程 vs 结果”四象限与贝叶斯胜率更新模型，重点警示“坏过程+好结果（违背纪律却侥幸赚钱）”这一最危险的成瘾毒药；完成了单笔复盘，下一课（L…">
+  <meta property="og:title" content="Trade Journaling &amp; Bayesian Post-Mortem Attribution | 交易日志与贝叶斯复盘归因 | InvestLearning">
+  <meta property="og:description" content="Trade Journaling &amp; Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Behavioral Finance &amp; Psychology: Separates process quality from outcome luck via Mauboussin&#x27;s 2…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m07_l03.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "交易日志与贝叶斯复盘归因 — Module 07 Lesson 03", "description": "交易日志与贝叶斯复盘归因 (Behavioral Finance & Psychology): 守住了开仓清单与止损纪律（L01-L02）后，如何从历史交割单中提炼真知？本课建立莫布森“过程 vs 结果”四象限与贝叶斯胜率更新模型，重点警示“坏过程+好结果（违背纪律却侥幸赚钱）”这一最危险的成瘾毒药；完成了单笔复盘，下一课（L…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "深入解构 交易心理学与执行纪律 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握莫布森“过程 vs 结果”四象限复盘矩阵。", "掌握标准：能够客观分辨单笔赚钱是靠真实能力还是靠运气"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Trade Journaling & Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Module 07 Lesson 03", "description": "Trade Journaling & Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Behavioral Finance & Psychology: Separates process quality from outcome luck via Mauboussin's 2…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Mauboussin's Process-versus-Outcome attribution matrix and Beta-Binomial Bayesian updating to live trade logs.", "Mastery Standard: Distinguish lucky rule-breaking wins from repeatable process skill and detect true strategy edge decay statistically.", "核心内容：掌握莫布森“过程 vs 结果”四象限复盘矩阵。", "掌握标准：能够客观分辨单笔赚钱是靠真实能力还是靠运气"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 07 · Behavioral Finance &amp; Psychology · Lesson 03</div>
-      <h1>交易日志与贝叶斯复盘归因</h1>
+      <h1>Trade Journaling &amp; Bayesian Post-Mortem Attribution</h1>
+      <p class="ed-subtitle">交易日志与贝叶斯复盘归因</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m07_l03</span>
         <span class="ed-pill">交易心理学与执行纪律</span>
         <span class="ed-pill">45 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 守住了开仓清单与止损纪律（L01-L02）后，如何从历史交割单中提炼真知？本课建立莫布森“过程 vs 结果”四象限与贝叶斯胜率更新模型，重点警示“坏过程+好结果（违背纪律却侥幸赚钱）”这一最危险的成瘾毒药；完成了单笔复盘，下一课（L04）将升华至长期大数定律的概率思维。</p>
+      <p><strong>English Overview:</strong> Separates process quality from outcome luck via Mauboussin&#x27;s 2x2 matrix and updates strategy edge estimates continuously using Beta-Binomial Bayesian inference.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 守住了开仓清单与止损纪律（L01-L02）后，如何从历史交割单中提炼真知？本课建立莫布森“过程 vs 结果”四象限与贝叶斯胜率更新模型，重点警示“坏过程+好结果（违背纪律却侥幸赚钱）”这一最危险的成瘾毒药；完成了单笔复盘，下一课（L04）将升华至长期大数定律的概率思维。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m07_l03">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握莫布森“过程 vs 结果”四象限复盘矩阵。</li><li>掌握标准：能够客观分辨单笔赚钱是靠真实能力还是靠运气</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Apply Mauboussin&#x27;s Process-versus-Outcome attribution matrix and Beta-Binomial Bayesian updating to live trade logs.</li><li>Mastery Standard: Distinguish lucky rule-breaking wins from repeatable process skill and detect true strategy edge decay statistically.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握莫布森“过程 vs 结果”四象限复盘矩阵。</li><li>掌握标准：能够客观分辨单笔赚钱是靠真实能力还是靠运气</li></ul>
       <h2>First-Principles Intuition</h2><p>过马路时你闭着眼睛闯红灯，刚好没被车撞死还捡到了 100 块钱——请问这是“好决策”吗？不，这是“最致命的坏过程 + 侥幸的好结果”！因为它会骗你的大脑下次继续闯红灯，直到被大卡车撞飞！股市里最毒的毒药，就是你违背纪律满仓追高一只垃圾股，结果碰巧涨停赚了大钱（有毒的运气 Dumb Luck）。如果不写交易日志把“过程”和“结果”分开打分，你凭运气赚的每一分钱，最后都会连本带利凭实力亏光。</p>
       <h2>Core Review Questions</h2><ul><li>为什么“坏过程 + 好结果（Dumb Luck / 侥幸获利）”被职业对冲基金经理视为操盘手生涯中最致命的毒药？请结合斯金纳箱（Skinner Box）操作性条件反射解释其机理。</li><li>当一套新量化策略在回测或小样本实盘中取得 10 战 8 胜（胜率 80%）的亮眼战绩时，贝叶斯推断（以 Beta(2,2) 为先验）如何有效抑制交易团队的过度拟合与过度自信？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m07_l02.html">Previous: 开仓检查清单与自律状态机</a><a class="ed-btn ed-btn-sm" href="m07_l04.html">Next: 概率思维与正期望决策系统</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m07_l02.html">Previous: Pre-Trade Checklists &amp; Tilt Cooldown State Machines</a><a class="ed-btn ed-btn-sm" href="m07_l04.html">Next: Probabilistic Thinking &amp; Positive-Expectancy Systems</a></div>
   </main>
 
   <footer class="ed-footer">

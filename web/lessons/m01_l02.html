@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>国债收益率曲线与利差倒挂 | Module 01: Macroeconomics &amp; Liquidity Cycles | InvestLearning</title>
-  <meta name="description" content="国债收益率曲线与利差倒挂 (Macroeconomics &amp; Liquidity Cycles): 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。">
+  <title>Treasury Yield Curve &amp; Inversion Recession Models | 国债收益率曲线与利差倒挂 | InvestLearning</title>
+  <meta name="description" content="Treasury Yield Curve &amp; Inversion Recession Models (国债收益率曲线与利差倒挂) — Macroeconomics &amp; Liquidity Cycles: Constructs zero-coupon term structures and forward rates, and…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m01_l02.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="国债收益率曲线与利差倒挂 | InvestLearning">
-  <meta property="og:description" content="国债收益率曲线与利差倒挂 (Macroeconomics &amp; Liquidity Cycles): 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。">
+  <meta property="og:title" content="Treasury Yield Curve &amp; Inversion Recession Models | 国债收益率曲线与利差倒挂 | InvestLearning">
+  <meta property="og:description" content="Treasury Yield Curve &amp; Inversion Recession Models (国债收益率曲线与利差倒挂) — Macroeconomics &amp; Liquidity Cycles: Constructs zero-coupon term structures and forward rates, and…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m01_l02.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "国债收益率曲线与利差倒挂 — Module 01 Lesson 02", "description": "国债收益率曲线与利差倒挂 (Macroeconomics & Liquidity Cycles): 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "深入解构 宏观经济与流动性传导 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握利率期限结构的三次样条插值与远期利率推导。", "掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Treasury Yield Curve & Inversion Recession Models (国债收益率曲线与利差倒挂) — Module 01 Lesson 02", "description": "Treasury Yield Curve & Inversion Recession Models (国债收益率曲线与利差倒挂) — Macroeconomics & Liquidity Cycles: Constructs zero-coupon term structures and forward rates, and…", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master cubic-spline yield-curve interpolation, implied forward rates, and the bank net-interest-margin channel of curve inversion.", "Mastery Standard: Calibrate a logistic recession-warning model on term spreads and distinguish deep inversion warnings from bull-steepening un-inversion risk windows.", "核心内容：掌握利率期限结构的三次样条插值与远期利率推导。", "掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 01 · Macroeconomics &amp; Liquidity Cycles · Lesson 02</div>
-      <h1>国债收益率曲线与利差倒挂</h1>
+      <h1>Treasury Yield Curve &amp; Inversion Recession Models</h1>
+      <p class="ed-subtitle">国债收益率曲线与利差倒挂</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m01_l02</span>
         <span class="ed-pill">宏观经济与流动性传导</span>
         <span class="ed-pill">40 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。</p>
+      <p><strong>English Overview:</strong> Constructs zero-coupon term structures and forward rates, and calibrates logistic recession-probability models from 10Y-2Y and 10Y-3M yield-curve inversions.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 上一课（L01）解决了央行投放多少基础货币的“数量问题”，本课则解决资金的“价格问题”——长短端国债利差如何反映市场对未来衰退的无套利预期；看懂债市衰退信号后，下一课（L03）将深入实体工业，观察利率如何驱动企业库存周期轮动。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m01_l02">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握利率期限结构的三次样条插值与远期利率推导。</li><li>掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master cubic-spline yield-curve interpolation, implied forward rates, and the bank net-interest-margin channel of curve inversion.</li><li>Mastery Standard: Calibrate a logistic recession-warning model on term spreads and distinguish deep inversion warnings from bull-steepening un-inversion risk windows.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握利率期限结构的三次样条插值与远期利率推导。</li><li>掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型</li></ul>
       <h2>First-Principles Intuition</h2><p>正常情况下，你把钱存银行 10 年（长端利率）的利息，肯定比存 2 年（短端利率）高，因为锁定期长、风险大。如果哪天反过来了——存 2 年给 5% 利息，存 10 年反而只给 4%（利差倒挂），为什么？因为全市场的聪明资金都预见到明年经济要大衰退、央行要被迫大幅降息，所以大家疯抢 10 年期国债想提前锁住 4% 的长期收益，把 10 年期收益率买得比 2 年期还低！</p>
       <h2>Core Review Questions</h2><ul><li>为什么在历史统计中，利差刚发生倒挂的时刻（First Inversion），股票市场往往还在继续创出新高；而在倒挂结束、“曲线重新变陡”（Un-inversion / Bull Steepening）时，美股反而会迎来最惨烈的暴跌？请从货币政策转向时滞与实体违约传导的角度阐述因果逻辑。</li><li>为什么在量化估值（DCF 模型）中，实际利率（TIPS 收益率）对长久期资产（如纳斯达克科技股、生物医药）估值的压制弹性，远大于名义利率？高通胀环境如何扭曲这一折现机制？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m01_l01.html">Previous: 央行资产负债表与净流动性</a><a class="ed-btn ed-btn-sm" href="m01_l03.html">Next: 库存周期与大类资产轮动</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m01_l01.html">Previous: Central Bank Balance Sheets &amp; Net Liquidity Transmission</a><a class="ed-btn ed-btn-sm" href="m01_l03.html">Next: Kitchin Inventory Cycles &amp; Cross-Asset Rotation</a></div>
   </main>
 
   <footer class="ed-footer">

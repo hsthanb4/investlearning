@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merger Arbitrage, Event-Driven Spreads &amp; Asymmetric Payoff Sizing | Module 09 | InvestLearning</title>
+  <meta name="description" content="Cash merger arbitrage delivers low-beta, catalyst-driven returns by capturing the discount between a target&#x27;s trading price and the acquirer&#x27;s definitive cash offer.">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m09_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m09_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m09_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Merger Arbitrage, Event-Driven Spreads &amp; Asymmetric Payoff Sizing | InvestLearning">
+  <meta property="og:description" content="Cash merger arbitrage delivers low-beta, catalyst-driven returns by capturing the discount between a target&#x27;s trading price and the acquirer&#x27;s definitive cash offer.">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m09_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Merger Arbitrage, Event-Driven Spreads & Asymmetric Payoff Sizing — Module 09 Deep Dive", "description": "Cash merger arbitrage delivers low-beta, catalyst-driven returns by capturing the discount between a target's trading price and the acquirer's definitive cash offer. Because payoffs are sharply left-skewed (small capped upside vs. large deal-break downside), probability calibration and strict position sizing determine long-run survival.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m09_l01.html", "inLanguage": "en", "educationalLevel": "Event-Driven Quant", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 09: Special Situations & Arbitrage", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Compute gross spread, annualized yield, and market-implied deal completion probability from cash tender-offer terms.", "Model expected value and asymmetric downside risk when regulatory (antitrust) or financing conditions threaten deal closure.", "Size merger-arbitrage positions using fractional Kelly and hard single-deal loss caps."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m09_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 09 · Special Situations &amp; Arbitrage · English Deep Dive</div>
+      <h1>Merger Arbitrage, Event-Driven Spreads &amp; Asymmetric Payoff Sizing</h1>
+      <p class="ed-subtitle">Extracting market-implied deal-break probabilities, annualized cash-offer yields, and strict loss-asymmetry position caps.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m09_l01</span>
+        <span class="ed-pill">16 min read</span>
+        <span class="ed-pill">Event-Driven Quant</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Cash merger arbitrage delivers low-beta, catalyst-driven returns by capturing the discount between a target&#x27;s trading price and the acquirer&#x27;s definitive cash offer. Because payoffs are sharply left-skewed (small capped upside vs. large deal-break downside), probability calibration and strict position sizing determine long-run survival.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Compute gross spread, annualized yield, and market-implied deal completion probability from cash tender-offer terms.</li><li>Model expected value and asymmetric downside risk when regulatory (antitrust) or financing conditions threaten deal closure.</li><li>Size merger-arbitrage positions using fractional Kelly and hard single-deal loss caps.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m09_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. Cash Offer Spreads &amp; Market-Implied Break Probability</h2>
+<p>Suppose an acquirer signs a definitive agreement to buy a target for cash offer $P_{\text{offer}}$, while the target trades today at $P_{\text{mkt}} < P_{\text{offer}}$ with $T$ days until expected close and unaffected pre-deal fallback price $P_{\text{break}}$. Ignoring minor financing and dividend adjustments, the risk-neutral completion probability $p_{\text{implied}}$ satisfies:</p><div class='ed-math-box'>$$p_{\text{implied}} = \frac{P_{\text{mkt}} - P_{\text{break}}}{P_{\text{offer}} - P_{\text{break}}}, \qquad y_{\text{ann}} = \left(\frac{P_{\text{offer}} - P_{\text{mkt}}}{P_{\text{mkt}}}\right) \cdot \frac{365}{T}$$</div><p>Positive expected value exists only when your fundamental legal/antitrust assessment of true completion probability $p_{\text{true}}$ meaningfully exceeds $p_{\text{implied}}$ after deducting financing cost $r_f$.</p>
+<h2>2. Asymmetric Payoff Risk &amp; Why Deal-Break Correlation Spikes</h2>
+<p>Merger arbitrage behaves like selling deep out-of-the-money puts: a typical friendly cash deal offers +3% to +5% upside over 120 days against -20% to -35% downside if blocked by regulators. Even worse, during systemic credit crises (such as 2008 or March 2020), financing-contingent private-equity buyouts widen simultaneously—turning seemingly uncorrelated deals into correlated drawdowns.</p>
+<h2>3. Portfolio Construction &amp; Deal-Level Risk Budgets</h2>
+<p>Institutional event-driven books bound single-deal downside strictly: define <em>Deal-Break Risk</em> $= w_i \times (P_{\text{mkt}} - P_{\text{break}}) / P_{\text{mkt}}$ and cap single-deal worst-case portfolio impact at 1.0%–2.0% of NAV, diversifying across at least 12–20 independent regulatory jurisdictions and acquirer funding structures.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Cash Merger Arbitrage Implied Probability &amp; Asymmetric Sizing Audit</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import numpy as np
+
+# Cash acquisition terms
+offer_px = 68.00
+mkt_px = 64.80
+break_px = 50.00  # Pre-announcement unaffected price
+days_to_close = 120
+rf_annual = 0.045
+
+upside = (offer_px - mkt_px) / mkt_px
+downside = (mkt_px - break_px) / mkt_px
+payoff_ratio = upside / downside
+ann_spread = upside * (365.0 / days_to_close)
+excess_ann_spread = ann_spread - rf_annual
+
+# Market-implied completion probability vs analyst true probability
+p_implied = (mkt_px - break_px) / (offer_px - break_px)
+p_true = 0.88  # Fundamental antitrust &amp; financing estimate
+
+expected_ret = p_true * upside - (1.0 - p_true) * downside
+# Binary Kelly for asymmetric loss L (downside) and win W (upside): f* = p/L - (1-p)/W
+full_kelly = p_true / downside - (1.0 - p_true) / upside
+quarter_kelly = max(0.0, 0.25 * full_kelly)
+# Hard single-deal break-loss cap: max 1.5% NAV loss if deal collapses
+cap_weight = 0.015 / downside
+final_weight = min(quarter_kelly, cap_weight)
+
+print(f&quot;Gross Spread: {upside:.2%} ({ann_spread:.2%} ann.) | Downside to Break: -{downside:.2%}&quot;)
+print(f&quot;Implied Close Prob: {p_implied:.2%} vs Analyst Est: {p_true:.2%} | Expected Deal Return: {expected_ret:+.2%}&quot;)
+print(f&quot;Full Kelly: {full_kelly:.1%} | 0.25x Kelly: {quarter_kelly:.1%} | 1.5% Loss-Cap Weight: {cap_weight:.1%} -&gt; Final: {final_weight:.1%}&quot;)
+
+assert 0.0 &lt; p_implied &lt; p_true &lt; 1.0, &quot;Positive edge requires true probability &gt; implied probability&quot;
+assert expected_ret &gt; 0.0, &quot;Expected return must be positive when p_true &gt; p_implied&quot;
+assert final_weight * downside &lt;= 0.015 + 1e-12, &quot;Single-deal break loss must never breach 1.5% NAV cap&quot;
+print(&quot;All Merger Arbitrage probability and asymmetric sizing assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>How do you estimate the unaffected break price P_break when the broader sector has moved 15% since announcement?</span></summary><div class="ed-qa-answer">Do not use the raw pre-announcement closing price blindly. Adjust the pre-deal price by the peer-sector index return since the announcement date (beta-adjusted unaffected price) so downside reflects current market multiples.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>How does a stock-for-stock merger arbitrage differ from a pure cash tender offer?</span></summary><div class="ed-qa-answer">In a fixed-ratio stock deal (e.g., 0.50 acquirer shares per target share), the arbitrageur buys 1 share of the target and simultaneously shorts 0.50 shares of the acquirer to isolate the deal spread from market beta, introducing stock-borrow availability and short-rebate costs.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>Why cap single-deal sizing by worst-case break loss instead of using full Kelly?</span></summary><div class="ed-qa-answer">In asymmetric left-skew payoffs, even a 5% error in estimating true completion probability (e.g., 83% actual vs. 88% estimated) flips expected return negative. A hard 1%–2% NAV deal-break cap guarantees that no single unexpected antitrust block impairs portfolio solvency.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>calc_kelly_position</code></h2>
+      <p>Evaluate binary asymmetric Kelly sizing and drawdown caps for an event-driven spread.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 9,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calc_kelly_position&quot;,
+    &quot;arguments&quot;: {
+      &quot;win_prob&quot;: 0.88,
+      &quot;payoff_ratio&quot;: 0.216,
+      &quot;fraction&quot;: 0.25,
+      &quot;max_drawdown_limit&quot;: 0.15
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m08_l01.html">Previous: Module 08</a><a class="ed-btn ed-btn-sm" href="m10_l01.html">Next: Module 10</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Structure, Stan Weinstein Stage Analysis &amp; Breakout-Pullback Execution | Module 04 | InvestLearning</title>
+  <meta name="description" content="Discretionary chart reading fails when rules shift after the fact. Encoding Stan Weinstein&#x27;s 4-stage market cycle alongside explicit swing-high/swing-low Break of St">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m04_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m04_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m04_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Market Structure, Stan Weinstein Stage Analysis &amp; Breakout-Pullback Execution | InvestLearning">
+  <meta property="og:description" content="Discretionary chart reading fails when rules shift after the fact. Encoding Stan Weinstein&#x27;s 4-stage market cycle alongside explicit swing-high/swing-low Break of St">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m04_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Market Structure, Stan Weinstein Stage Analysis & Breakout-Pullback Execution — Module 04 Deep Dive", "description": "Discretionary chart reading fails when rules shift after the fact. Encoding Stan Weinstein's 4-stage market cycle alongside explicit swing-high/swing-low Break of Structure (BOS) and Change of Character (CHoCH) rules turns price action into a testable, causal state machine.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m04_l01.html", "inLanguage": "en", "educationalLevel": "Systematic Technical", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 04: Price Action & Quantitative Technicals", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Classify market regimes deterministically into Stage 1 (Basing), Stage 2 (Advancing), Stage 3 (Topping), and Stage 4 (Declining).", "Distinguish causal Break of Structure (BOS) trend continuation from Change of Character (CHoCH) trend invalidation.", "Execute Stage 2 breakout-pullback entries with ATR-normalized stops and strict 1R/2R/3R risk-unit sizing."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m04_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · English Deep Dive</div>
+      <h1>Market Structure, Stan Weinstein Stage Analysis &amp; Breakout-Pullback Execution</h1>
+      <p class="ed-subtitle">Formalizing swing topology (BOS/CHoCH), four-stage trend transitions, and asymmetric risk-unit execution.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m04_l01</span>
+        <span class="ed-pill">16 min read</span>
+        <span class="ed-pill">Systematic Technical</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Discretionary chart reading fails when rules shift after the fact. Encoding Stan Weinstein&#x27;s 4-stage market cycle alongside explicit swing-high/swing-low Break of Structure (BOS) and Change of Character (CHoCH) rules turns price action into a testable, causal state machine.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Classify market regimes deterministically into Stage 1 (Basing), Stage 2 (Advancing), Stage 3 (Topping), and Stage 4 (Declining).</li><li>Distinguish causal Break of Structure (BOS) trend continuation from Change of Character (CHoCH) trend invalidation.</li><li>Execute Stage 2 breakout-pullback entries with ATR-normalized stops and strict 1R/2R/3R risk-unit sizing.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m04_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. Stan Weinstein&#x27;s Four-Stage Cycle &amp; Causal Slope Filter</h2>
+<p>Before looking for an intraday or daily trigger, institutional trend systems classify the primary regime using price relative to a long-horizon moving average (typically the 30-week or 150-day SMA, $M_t$) and the <strong>slope</strong> of that moving average ($s_t = (M_t - M_{t-k}) / M_{t-k}$):</p><table class='ed-table'><thead><tr><th>Stage</th><th>Price vs. 150D MA</th><th>MA Slope</th><th>Tactical Mandate</th></tr></thead><tbody><tr><td><strong>Stage 1 · Basing</strong></td><td>Oscillating around flat MA</td><td>Flat (&approx; 0)</td><td>Watchlist only; wait for volume breakout</td></tr><tr><td><strong>Stage 2 · Advancing</strong></td><td>Strictly above rising MA</td><td>Positive (&gt; 0)</td><td>Long-only breakouts &amp; higher-low pullbacks</td></tr><tr><td><strong>Stage 3 · Topping</strong></td><td>Churning across flattening MA</td><td>Rolling over</td><td>Tighten trailing stops; prohibit new longs</td></tr><tr><td><strong>Stage 4 · Declining</strong></td><td>Below falling MA</td><td>Negative (&lt; 0)</td><td>Cash or short bias; zero knife-catching</td></tr></tbody></table>
+<h2>2. Swing Topology: BOS vs. CHoCH Without Lookahead</h2>
+<p>A confirmed swing pivot using window $w$ can only be recognized at bar $t + w$ (never at bar $t$) to avoid lookahead bias. In a Stage 2 uptrend, a closing candle above the prior confirmed swing high $H_{\text{prev}}$ prints a <strong>Break of Structure (BOS)</strong>, validating continuation. Conversely, a closing breakdown below the most recent protected higher low $L_{\text{prot}}$ prints a <strong>Change of Character (CHoCH)</strong>, invalidating the trend thesis immediately.</p><div class='ed-math-box'>$$\text{Position Size (Shares)} = \left\lfloor \frac{\text{Equity} \times r_{\max}}{P_{\text{entry}} - P_{\text{stop}}} \right\rfloor, \qquad P_{\text{stop}} = \min\left(L_{\text{prot}},\; P_{\text{entry}} - 1.5 \cdot \text{ATR}_{14}\right)$$</div>
+<h2>3. Breakout-Pullback Geometry &amp; Liquidity Traps</h2>
+<p>Chasing extended breakouts far above the 20-day mean exposes traders to mean-reversion whipsaws and oversized stop distances. Higher expectancy comes from entering either on the initial high-volume Stage 1 &rarr; Stage 2 breakout (relative volume $\ge 1.5\times$) or on the subsequent <strong>low-volume pullback</strong> that retests the broken resistance level (polarity flip) while holding above the rising moving average.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Weinstein Stage Classifier &amp; Breakout-Pullback Risk-Unit Engine</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import numpy as np
+
+# Synthetic 220-day series: Stage 1 base -&gt; Stage 2 breakout &amp; pullback -&gt; Stage 3/4 rollover
+rng = np.random.default_rng(11)
+base = 50.0 + rng.normal(0.0, 0.8, 90)
+trend = np.linspace(52.0, 82.0, 80) + np.sin(np.linspace(0, 5 * np.pi, 80)) * 2.2
+top_decline = np.linspace(81.0, 58.0, 50) + rng.normal(0.0, 0.9, 50)
+close = np.concatenate([base, trend, top_decline])
+
+ma_win = 40
+ma = np.convolve(close, np.ones(ma_win) / ma_win, mode=&quot;valid&quot;)
+# Align indices: ma[i] corresponds to close[i + ma_win - 1]
+stages = []
+for i in range(10, len(ma)):
+    px = close[i + ma_win - 1]
+    slope = (ma[i] - ma[i - 10]) / ma[i - 10]
+    if px &gt; ma[i] and slope &gt; 0.008:
+        stages.append(2)
+    elif px &lt; ma[i] and slope &lt; -0.008:
+        stages.append(4)
+    elif slope &gt;= 0:
+        stages.append(1)
+    else:
+        stages.append(3)
+
+stages = np.array(stages)
+
+# Position sizing for a Stage 2 breakout-pullback entry
+equity, risk_pct = 100_000.0, 0.015
+entry_px, stop_px = 54.50, 51.20
+risk_per_share = entry_px - stop_px
+shares = int((equity * risk_pct) // risk_per_share)
+target_2r = entry_px + 2.0 * risk_per_share
+
+print(f&quot;Stage counts -&gt; S1: {(stages==1).sum()} | S2: {(stages==2).sum()} | S3: {(stages==3).sum()} | S4: {(stages==4).sum()}&quot;)
+print(f&quot;Breakout-Pullback Sizing -&gt; Risk: ${equity*risk_pct:,.0f} | Shares: {shares} | Stop: ${stop_px:.2f} | 2R Target: ${target_2r:.2f}&quot;)
+
+assert (stages == 2).sum() &gt; 40, &quot;Must detect sustained Stage 2 advancing regime&quot;
+assert (stages == 4).sum() &gt; 15, &quot;Must detect Stage 4 declining regime&quot;
+assert shares * risk_per_share &lt;= equity * risk_pct, &quot;Dollar risk must never exceed max risk budget&quot;
+assert abs(target_2r - 61.10) &lt; 1e-6
+print(&quot;All Stage Analysis and Breakout-Pullback assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why does identifying swing pivots with a symmetric 5-bar window introduce lookahead bias if stamped on bar t?</span></summary><div class="ed-qa-answer">To know that bar t is higher than the next 5 bars (t+1..t+5), you must wait until bar t+5 closes. Any backtest that places an entry or stop at bar t using a pivot confirmed at t+5 leaks future prices and dramatically inflates simulated Sharpe.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>What distinguishes a healthy Stage 2 pullback from a genuine Stage 3 distribution breakdown?</span></summary><div class="ed-qa-answer">A constructive Stage 2 pullback occurs on contracting volume, holds above the prior breakout structure and rising long-term moving average, and preserves higher lows. Stage 3 distribution exhibits heavy-volume churning, repeated failed breakouts, a flattening moving average, and a closing CHoCH below the protected higher low.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>Why size trades by stop distance (fixed R) instead of allocating a fixed dollar amount to every breakout?</span></summary><div class="ed-qa-answer">Volatile names require wider stops to survive normal noise. Fixed dollar allocation makes volatile positions dominate portfolio losses; fixed-R sizing equalizes dollar downside across trades regardless of volatility.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>run_backtest_audit</code></h2>
+      <p>Verify a Stage 2 breakout signal with strict t-1 execution lag and friction costs.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 4,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;run_backtest_audit&quot;,
+    &quot;arguments&quot;: {
+      &quot;prices&quot;: [
+        50,
+        50.5,
+        52.0,
+        53.5,
+        52.8,
+        55.2,
+        57.0,
+        56.1,
+        59.0
+      ],
+      &quot;signals&quot;: [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      &quot;commission_bps&quot;: 5,
+      &quot;slippage_bps&quot;: 5
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m03_l01.html">Previous: Module 03</a><a class="ed-btn ed-btn-sm" href="m05_l01.html">Next: Module 05</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

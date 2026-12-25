@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>筹码分布与成交量加权均价 (VWAP) | Module 04: Price Action &amp; Quantitative Technicals | InvestLearning</title>
-  <meta name="description" content="筹码分布与成交量加权均价 (VWAP) (Price Action &amp; Quantitative Technicals): 本课将传统的“时间成交量”升维至“价格筹码分布（Volume Profile）”与事件锚定均价线（AVWAP），精准定位主力建仓成本密集峰。至此，主观单股分析（宏观+微观+基本面+技术面）已臻完备；下一模…">
+  <title>Volume Profile, Value Area &amp; Anchored VWAP | 筹码分布与成交量加权均价 (VWAP) | InvestLearning</title>
+  <meta name="description" content="Volume Profile, Value Area &amp; Anchored VWAP (筹码分布与成交量加权均价 (VWAP)) — Price Action &amp; Quantitative Technicals: Applies Auction Market Theory (VAH/VAL/POC) and event-anc…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m04_l05.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="筹码分布与成交量加权均价 (VWAP) | InvestLearning">
-  <meta property="og:description" content="筹码分布与成交量加权均价 (VWAP) (Price Action &amp; Quantitative Technicals): 本课将传统的“时间成交量”升维至“价格筹码分布（Volume Profile）”与事件锚定均价线（AVWAP），精准定位主力建仓成本密集峰。至此，主观单股分析（宏观+微观+基本面+技术面）已臻完备；下一模…">
+  <meta property="og:title" content="Volume Profile, Value Area &amp; Anchored VWAP | 筹码分布与成交量加权均价 (VWAP) | InvestLearning">
+  <meta property="og:description" content="Volume Profile, Value Area &amp; Anchored VWAP (筹码分布与成交量加权均价 (VWAP)) — Price Action &amp; Quantitative Technicals: Applies Auction Market Theory (VAH/VAL/POC) and event-anc…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m04_l05.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "筹码分布与成交量加权均价 (VWAP) — Module 04 Lesson 05", "description": "筹码分布与成交量加权均价 (VWAP) (Price Action & Quantitative Technicals): 本课将传统的“时间成交量”升维至“价格筹码分布（Volume Profile）”与事件锚定均价线（AVWAP），精准定位主力建仓成本密集峰。至此，主观单股分析（宏观+微观+基本面+技术面）已臻完备；下一模…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l05.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "深入解构 价格行为学与技术分析 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握拍卖市场理论（AMT）70% 价值区（VAH/VAL）与控制点 POC（筹码密集峰）。", "掌握标准：能够准确识别“底部单峰密集（吸筹完毕）”与“高位筹码下移（主力派发完毕）”的本质差异，不在脱离价值区破位时盲目逆势抄底。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Volume Profile, Value Area & Anchored VWAP (筹码分布与成交量加权均价 (VWAP)) — Module 04 Lesson 05", "description": "Volume Profile, Value Area & Anchored VWAP (筹码分布与成交量加权均价 (VWAP)) — Price Action & Quantitative Technicals: Applies Auction Market Theory (VAH/VAL/POC) and event-anc…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Auction Market Theory 70% Value Area (VAH/VAL), Point of Control (POC), and event-anchored VWAP (AVWAP) benchmarks.", "Mastery Standard: Differentiate single-peak bottom accumulation from upward cost-basis migration during distribution, avoiding counter-trend entries outside value.", "核心内容：掌握拍卖市场理论（AMT）70% 价值区（VAH/VAL）与控制点 POC（筹码密集峰）。", "掌握标准：能够准确识别“底部单峰密集（吸筹完毕）”与“高位筹码下移（主力派发完毕）”的本质差异，不在脱离价值区破位时盲目逆势抄底。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · Lesson 05</div>
-      <h1>筹码分布与成交量加权均价 (VWAP)</h1>
+      <h1>Volume Profile, Value Area &amp; Anchored VWAP</h1>
+      <p class="ed-subtitle">筹码分布与成交量加权均价 (VWAP)</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m04_l05</span>
         <span class="ed-pill">价格行为学与技术分析</span>
         <span class="ed-pill">55 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 本课将传统的“时间成交量”升维至“价格筹码分布（Volume Profile）”与事件锚定均价线（AVWAP），精准定位主力建仓成本密集峰。至此，主观单股分析（宏观+微观+基本面+技术面）已臻完备；下一模块（模块05）将开启工业化跃迁——如何用计算机量化模型同时驾驭全市场 5000 只股票。</p>
+      <p><strong>English Overview:</strong> Applies Auction Market Theory (VAH/VAL/POC) and event-anchored VWAP to map institutional cost basis and accumulation-versus-distribution shifts.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 本课将传统的“时间成交量”升维至“价格筹码分布（Volume Profile）”与事件锚定均价线（AVWAP），精准定位主力建仓成本密集峰。至此，主观单股分析（宏观+微观+基本面+技术面）已臻完备；下一模块（模块05）将开启工业化跃迁——如何用计算机量化模型同时驾驭全市场 5000 只股票。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m04_l05">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握拍卖市场理论（AMT）70% 价值区（VAH/VAL）与控制点 POC（筹码密集峰）。</li><li>掌握标准：能够准确识别“底部单峰密集（吸筹完毕）”与“高位筹码下移（主力派发完毕）”的本质差异，不在脱离价值区破位时盲目逆势抄底。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Auction Market Theory 70% Value Area (VAH/VAL), Point of Control (POC), and event-anchored VWAP (AVWAP) benchmarks.</li><li>Mastery Standard: Differentiate single-peak bottom accumulation from upward cost-basis migration during distribution, avoiding counter-trend entries outside value.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握拍卖市场理论（AMT）70% 价值区（VAH/VAL）与控制点 POC（筹码密集峰）。</li><li>掌握标准：能够准确识别“底部单峰密集（吸筹完毕）”与“高位筹码下移（主力派发完毕）”的本质差异，不在脱离价值区破位时盲目逆势抄底。</li></ul>
       <h2>First-Principles Intuition</h2><p>普通的成交量柱子（立在屏幕最底下）只告诉你“哪一天成交多”，却没告诉你“大家到底在多少钱的位置换手最多”。筹码分布图（Volume Profile）把成交量横过来画在价格刻度上：哪一个价格横条最长（控制点 POC），就说明全市场最多的资金都把成本垫在了这个价格上！股价在密集峰上方，这群人就是死死护盘的铁杆支撑军；股价一旦跌破密集峰，这群人瞬间变成急于解套的套牢盘大山！</p>
       <h2>Core Review Questions</h2><ul><li>价值区（Value Area 70% 规则）的数理统计依据：为什么华尔街拍卖市场理论（Auction Market Theory, AMT）将 70% 的成交量区域定义为“价值区（Value Area）”？当价格由内向外有效突破 VAH 或 VAL 时，为什么传统“均值回归”交易者会被迫止损而演变为单边暴利“趋势行情”？</li><li>机构算法交易的 VWAP 基准考核：为什么高盛、摩根士丹利等顶级投行的机构大单执行算法（如 TWAP, VWAP 算法执行器）将当天的日内成交均价是否优于市场 VWAP 作为核心考核 KPI？这如何直接导致市场价格在触及日内 VWAP 时产生天然的强支撑与阻力效应？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l04.html">Previous: 布林带波动率挤压策略</a><a class="ed-btn ed-btn-sm" href="m05_l01.html">Next: 单因子有效性检验 (Rank IC)</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l04.html">Previous: Bollinger Volatility Squeeze &amp; Adaptive Momentum</a><a class="ed-btn ed-btn-sm" href="m05_l01.html">Next: Cross-Sectional Single-Factor Testing (Rank IC &amp; IR)</a></div>
   </main>
 
   <footer class="ed-footer">

@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>实盘前置风控网关与熔断机制 | Module 10: System Architecture &amp; Execution Engineering | InvestLearning</title>
-  <meta name="description" content="实盘前置风控网关与熔断机制 (System Architecture &amp; Execution Engineering): 本课构建生产级实盘订单生命周期状态机（FSM）、网络断线自动撤单（COD）以及物理隔离的事前四层硬风控哨兵与一键自毁开关（Kill Switch）。至此，从【01宏观水源】➔【02微观盘口】➔【03基本面锚…">
+  <title>Live Pre-Trade Risk Gateway &amp; Kill-Switch Architecture | 实盘前置风控网关与熔断机制 | InvestLearning</title>
+  <meta name="description" content="Live Pre-Trade Risk Gateway &amp; Kill-Switch Architecture (实盘前置风控网关与熔断机制) — System Architecture &amp; Execution Engineering: Implements an order-lifecycle Finite State Mac…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m10_l04.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="实盘前置风控网关与熔断机制 | InvestLearning">
-  <meta property="og:description" content="实盘前置风控网关与熔断机制 (System Architecture &amp; Execution Engineering): 本课构建生产级实盘订单生命周期状态机（FSM）、网络断线自动撤单（COD）以及物理隔离的事前四层硬风控哨兵与一键自毁开关（Kill Switch）。至此，从【01宏观水源】➔【02微观盘口】➔【03基本面锚…">
+  <meta property="og:title" content="Live Pre-Trade Risk Gateway &amp; Kill-Switch Architecture | 实盘前置风控网关与熔断机制 | InvestLearning">
+  <meta property="og:description" content="Live Pre-Trade Risk Gateway &amp; Kill-Switch Architecture (实盘前置风控网关与熔断机制) — System Architecture &amp; Execution Engineering: Implements an order-lifecycle Finite State Mac…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m10_l04.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "实盘前置风控网关与熔断机制 — Module 10 Lesson 04", "description": "实盘前置风控网关与熔断机制 (System Architecture & Execution Engineering): 本课构建生产级实盘订单生命周期状态机（FSM）、网络断线自动撤单（COD）以及物理隔离的事前四层硬风控哨兵与一键自毁开关（Kill Switch）。至此，从【01宏观水源】➔【02微观盘口】➔【03基本面锚…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l04.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "深入解构 量化系统架构与实盘工程 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握实盘交易订单生命周期有限状态机（FSM）吸收态仲裁原理。", "掌握标准：达到量化私募自营实盘风控哨兵工程标准：能独立构建事前绝对拦截、事中状态校验、事后极速撤单的生产级高可用自动化交易防御体系。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Live Pre-Trade Risk Gateway & Kill-Switch Architecture (实盘前置风控网关与熔断机制) — Module 10 Lesson 04", "description": "Live Pre-Trade Risk Gateway & Kill-Switch Architecture (实盘前置风控网关与熔断机制) — System Architecture & Execution Engineering: Implements an order-lifecycle Finite State Mac…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Design deterministic order-lifecycle Finite State Machines (FSM), absorbing terminal states, and Cancel-on-Disconnect safeguards.", "Mastery Standard: Architect a physically isolated pre-trade risk gateway with fat-finger caps, position/rate limits, and an immediate global Kill Switch.", "核心内容：掌握实盘交易订单生命周期有限状态机（FSM）吸收态仲裁原理。", "掌握标准：达到量化私募自营实盘风控哨兵工程标准：能独立构建事前绝对拦截、事中状态校验、事后极速撤单的生产级高可用自动化交易防御体系。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 10 · System Architecture &amp; Execution Engineering · Lesson 04</div>
-      <h1>实盘前置风控网关与熔断机制</h1>
+      <h1>Live Pre-Trade Risk Gateway &amp; Kill-Switch Architecture</h1>
+      <p class="ed-subtitle">实盘前置风控网关与熔断机制</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m10_l04</span>
         <span class="ed-pill">量化系统架构与实盘工程</span>
         <span class="ed-pill">50 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 本课构建生产级实盘订单生命周期状态机（FSM）、网络断线自动撤单（COD）以及物理隔离的事前四层硬风控哨兵与一键自毁开关（Kill Switch）。至此，从【01宏观水源】➔【02微观盘口】➔【03基本面锚点】➔【04价格行为择时】➔【05量化广度】➔【06凯利风控】➔【07心理纪律】➔【08期权升维】➔【09特殊套利】➔【10实盘工程】，十大模块 46 门课构成的完整投资致富体系正式达成大圆满闭环！</p>
+      <p><strong>English Overview:</strong> Implements an order-lifecycle Finite State Machine (FSM), Cancel-on-Disconnect (COD), four-layer pre-trade risk sentinels, and an atomic production Kill Switch.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 本课构建生产级实盘订单生命周期状态机（FSM）、网络断线自动撤单（COD）以及物理隔离的事前四层硬风控哨兵与一键自毁开关（Kill Switch）。至此，从【01宏观水源】➔【02微观盘口】➔【03基本面锚点】➔【04价格行为择时】➔【05量化广度】➔【06凯利风控】➔【07心理纪律】➔【08期权升维】➔【09特殊套利】➔【10实盘工程】，十大模块 46 门课构成的完整投资致富体系正式达成大圆满闭环！</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m10_l04">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握实盘交易订单生命周期有限状态机（FSM）吸收态仲裁原理。</li><li>掌握标准：达到量化私募自营实盘风控哨兵工程标准：能独立构建事前绝对拦截、事中状态校验、事后极速撤单的生产级高可用自动化交易防御体系。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Design deterministic order-lifecycle Finite State Machines (FSM), absorbing terminal states, and Cancel-on-Disconnect safeguards.</li><li>Mastery Standard: Architect a physically isolated pre-trade risk gateway with fat-finger caps, position/rate limits, and an immediate global Kill Switch.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握实盘交易订单生命周期有限状态机（FSM）吸收态仲裁原理。</li><li>掌握标准：达到量化私募自营实盘风控哨兵工程标准：能独立构建事前绝对拦截、事中状态校验、事后极速撤单的生产级高可用自动化交易防御体系。</li></ul>
       <h2>First-Principles Intuition</h2><p>2013 年 8 月 16 日，光大证券的一个交易员点错了一个按钮，测试程序瞬间像疯了一样往交易所狂发几百亿的市价买单，几分钟内把整个中国股市（上证指数）直接买暴涨了 5%，最终导致公司被罚没数亿元、相关责任人终身禁入市场（著名的“816乌龙指事件”）！为什么会酿成这种大祸？因为他们的交易程序直接连到了交易所，中间没有装“保险丝和防爆闸门（前置独立硬风控网关）”！实盘工程的铁律是：不管策略多聪明，订单出门前必须先过四道铁门安检，且桌边永远放着一个红色的“一键拔电源开关（Kill Switch）”。</p>
       <h2>Core Review Questions</h2><ul><li>2013 年著名的“光大证券 816 乌龙指事件”（累计错误报单 234 亿元，成交 72.7 亿元）在系统架构与风控网关设计上暴露出哪些致命缺陷？如果在现代量化网关中，如何从“物理隔离前置硬风控”与“总额度熔断器”设计上彻底杜绝此类灾难？</li><li>在异步分布式微服务交易架构中，如果策略发送了撤单请求（Cancel Request），但由于网络抖动，撤单回报（Cancelled）与交易所的完全成交回报（Filled）在极微小的时差内同时或乱序到达，订单状态机该如何处理这种竞态条件（Race Condition）以避免账本资金状态错乱？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m10_l03.html">Previous: 价格复权算法与时序数据对齐</a><span></span></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m10_l03.html">Previous: Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines</a><span></span></div>
   </main>
 
   <footer class="ed-footer">

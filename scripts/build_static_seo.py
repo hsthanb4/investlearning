@@ -9,17 +9,23 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+from en_lessons_data import EN_FLAGSHIP_BY_ID, EN_FLAGSHIP_LESSONS
+from render_en_deepdive import build_english_deep_dive_pages
+
 WEB_DIR = REPO_ROOT / "web"
 CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://hsthanb4.github.io/investlearning"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261225_v40"
+CSS_VERSION = "20261225_v41"
 
 FONTS_HEAD = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -107,66 +113,90 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         lid = lesson["id"]
         generated_ids.append(lid)
         title = lesson["title"]
+        title_en = lesson.get("title_en", title)
+        summary_en = strip_html(lesson.get("summary_en", ""))
         mod_en = mod.get("title_en", mod["title"])
         canonical = f"{BASE_URL}/lessons/{lid}.html"
         objectives = [strip_html(o) for o in lesson.get("objectives", [])]
+        objectives_en = [strip_html(o) for o in lesson.get("objectives_en", [])]
         bridge = strip_html(lesson.get("chapter_bridge", ""))
         analogy = strip_html(lesson.get("feynman_analogy", ""))
-        summary_source = bridge or (objectives[0] if objectives else mod.get("desc", ""))
-        meta_desc = truncate(f"{title} ({mod_en}): {summary_source}", 165)
+        summary_source = summary_en or bridge or (objectives_en[0] if objectives_en else mod.get("desc_en", ""))
+        meta_desc = truncate(f"{title_en} ({title}) — {mod_en}: {summary_source}", 165)
 
         qa_items = [strip_html(item.get("q", "")) for item in lesson.get("qa", []) if item.get("q")]
         prev_link = (
-            f'<a class="ed-btn ed-btn-sm" href="{flat[idx - 1][1]["id"]}.html">Previous: {esc(flat[idx - 1][1]["title"])}</a>'
+            f'<a class="ed-btn ed-btn-sm" href="{flat[idx - 1][1]["id"]}.html">Previous: {esc(flat[idx - 1][1].get("title_en", flat[idx - 1][1]["title"]))}</a>'
             if idx > 0
             else "<span></span>"
         )
         next_link = (
-            f'<a class="ed-btn ed-btn-sm" href="{flat[idx + 1][1]["id"]}.html">Next: {esc(flat[idx + 1][1]["title"])}</a>'
+            f'<a class="ed-btn ed-btn-sm" href="{flat[idx + 1][1]["id"]}.html">Next: {esc(flat[idx + 1][1].get("title_en", flat[idx + 1][1]["title"]))}</a>'
             if idx + 1 < len(flat)
             else "<span></span>"
+        )
+        has_en_deepdive = lid in EN_FLAGSHIP_BY_ID
+        deepdive_cta = (
+            f'<a class="ed-btn" href="../en/lessons/{esc(lid)}.html">Read Native English Deep Dive</a>'
+            if has_en_deepdive
+            else ""
+        )
+        en_alt_link = (
+            f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/en/lessons/{lid}.html">\n'
+            if has_en_deepdive
+            else f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/en/">\n'
         )
 
         json_ld = {
             "@context": "https://schema.org",
             "@type": "LearningResource",
-            "name": f"{title} — Module {mod['num']} Lesson {lesson['num']}",
+            "name": f"{title_en} ({title}) — Module {mod['num']} Lesson {lesson['num']}",
             "description": meta_desc,
             "url": canonical,
-            "inLanguage": ["zh-CN", "en"],
+            "inLanguage": ["en", "zh-CN"],
             "educationalLevel": "Intermediate to Advanced Quantitative Finance",
             "learningResourceType": "Lesson",
             "license": "https://opensource.org/licenses/MIT",
             "isPartOf": {
                 "@type": "Course",
                 "name": f"InvestLearning: {mod_en}",
-                "description": strip_html(mod.get("desc", "")),
+                "description": strip_html(mod.get("desc_en", mod.get("desc", ""))),
                 "url": f"{BASE_URL}/en/",
                 "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": REPO_URL},
             },
-            "teaches": objectives[:4],
+            "teaches": (objectives_en + objectives)[:4],
         }
 
-        obj_html = "".join(f"<li>{esc(o)}</li>" for o in objectives) or "<li>Quantitative mechanism and engineering implementation.</li>"
+        obj_en_html = (
+            "<h2>Learning Objectives (English)</h2><ul>" + "".join(f"<li>{esc(o)}</li>" for o in objectives_en) + "</ul>"
+            if objectives_en
+            else ""
+        )
+        obj_zh_html = (
+            "<h2>学习目标 (中文)</h2><ul>" + "".join(f"<li>{esc(o)}</li>" for o in objectives) + "</ul>"
+            if objectives
+            else ""
+        )
         qa_html = (
             "<h2>Core Review Questions</h2><ul>" + "".join(f"<li>{esc(q)}</li>" for q in qa_items) + "</ul>"
             if qa_items
             else ""
         )
         analogy_html = f"<h2>First-Principles Intuition</h2><p>{esc(analogy)}</p>" if analogy else ""
-        bridge_html = f"<p><strong>Curriculum Context:</strong> {esc(bridge)}</p>" if bridge else ""
+        summary_en_html = f"<p><strong>English Overview:</strong> {esc(summary_en)}</p>" if summary_en else ""
+        bridge_html = f"<p><strong>Curriculum Context (中文脉络):</strong> {esc(bridge)}</p>" if bridge else ""
 
         page_html = f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{esc(title)} | Module {esc(mod['num'])}: {esc(mod_en)} | InvestLearning</title>
+  <title>{esc(title_en)} | {esc(title)} | InvestLearning</title>
   <meta name="description" content="{esc(meta_desc)}">
   <link rel="canonical" href="{canonical}">
-  <meta property="og:type" content="article">
+{en_alt_link}  <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="{esc(title)} | InvestLearning">
+  <meta property="og:title" content="{esc(title_en)} | {esc(title)} | InvestLearning">
   <meta property="og:description" content="{esc(meta_desc)}">
   <meta property="og:url" content="{canonical}">
   <meta name="twitter:card" content="summary">
@@ -198,23 +228,26 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module {esc(mod['num'])} · {esc(mod_en)} · Lesson {esc(lesson['num'])}</div>
-      <h1>{esc(title)}</h1>
+      <h1>{esc(title_en)}</h1>
+      <p class="ed-subtitle">{esc(title)}</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: {esc(lid)}</span>
         <span class="ed-pill">{esc(mod['title'])}</span>
         <span class="ed-pill">{esc(lesson.get('time', '35 min'))}</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
+      {summary_en_html}
       {bridge_html}
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#{esc(lid)}">Open Interactive Lesson</a>
+        {deepdive_cta}
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul>{obj_html}</ul>
+      {obj_en_html}
+      {obj_zh_html}
       {analogy_html}
       {qa_html}
     </section>
@@ -275,17 +308,39 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
         9: "bento-wide bento-slate",
     }
 
+    deepdive_cards = "".join(
+        f'<a class="ed-deepdive-card" href="lessons/{esc(d["id"])}.html">'
+        f"<div>"
+        f'<div class="bento-head"><span class="bento-num">MODULE {esc(d["module_num"])} · {esc(d["id"].upper())}</span>'
+        f'<span class="bento-count">{esc(d["reading_time"])}</span></div>'
+        f'<h3>{esc(d["title"])}</h3>'
+        f'<p>{esc(truncate(d["summary"], 135))}</p>'
+        f"</div>"
+        f'<div class="ed-deepdive-foot"><span>Read Deep Dive + Pyodide Lab</span><span>MCP: {esc(d["mcp_tool"])}</span></div>'
+        f"</a>"
+        for d in EN_FLAGSHIP_LESSONS
+    )
+
     mod_cards = []
     for idx, mod in enumerate(modules):
         variant = bento_variants.get(idx, "")
-        links = "".join(
-            f'<li>'
-            f'<span class="bento-lesson-main"><span class="bento-lesson-num">L{esc(l["num"])}</span>'
-            f'<a href="../lessons/{esc(l["id"])}.html">{esc(l["title"])}</a></span>'
-            f'<a class="bento-open-link" href="../index.html#{esc(l["id"])}">Lab</a>'
-            f"</li>"
-            for l in mod.get("lessons", [])
-        )
+        lesson_items = []
+        for l in mod.get("lessons", []):
+            lid = l["id"]
+            l_en = l.get("title_en", l["title"])
+            if lid in EN_FLAGSHIP_BY_ID:
+                href = f"lessons/{esc(lid)}.html"
+                badge = '<span class="bento-badge-en">EN Deep Dive</span>'
+            else:
+                href = f"../lessons/{esc(lid)}.html"
+                badge = ""
+            lesson_items.append(
+                f"<li>"
+                f'<span class="bento-lesson-main"><span class="bento-lesson-num">L{esc(l["num"])}</span>'
+                f'<a href="{href}">{esc(l_en)}</a>{badge}</span>'
+                f'<a class="bento-open-link" href="../index.html?lang=en#{esc(lid)}">Lab</a>'
+                f"</li>"
+            )
         mod_cards.append(
             f'<article class="bento-card {variant}">'
             f"<div>"
@@ -294,9 +349,9 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
             f'<span class="bento-count">{len(mod.get("lessons", []))} lessons</span>'
             f"</div>"
             f'<h3>{esc(mod.get("title_en", mod["title"]))}</h3>'
-            f'<div class="bento-zh">{esc(mod["title"])}</div>'
+            f'<div class="bento-zh">{esc(mod.get("desc_en", mod["title"]))}</div>'
             f"</div>"
-            f'<ul class="bento-lessons">{links}</ul>'
+            f'<ul class="bento-lessons">{"".join(lesson_items)}</ul>'
             f"</article>"
         )
 
@@ -340,9 +395,9 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="#macro">Live Macro</a>
+        <a href="#deepdives">English Deep Dives</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#mcp">Quant MCP</a>
-        <a href="#roadmap">Roadmap</a>
       </nav>
       <div class="ed-header-actions">
         <a href="../index.html?lang=zh" class="ed-pill-link">中文主站</a>
@@ -362,7 +417,8 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
         <h1 class="ed-hero-h1">Quantitative Finance for Humans &amp; AI Agents</h1>
         <p class="ed-hero-sub">Ten structured modules, browser Pyodide Python execution, live Federal Reserve telemetry, and five deterministic Quant MCP tools.</p>
         <div class="ed-cta-row">
-          <a class="ed-btn ed-btn-primary" href="../index.html?lang=en">Launch Platform</a>
+          <a class="ed-btn ed-btn-primary" href="#deepdives">Read 10 English Deep Dives</a>
+          <a class="ed-btn" href="../index.html?lang=en">Launch Interactive Platform</a>
           <a class="ed-btn" href="#mcp">Connect Quant MCP</a>
         </div>
       </div>
@@ -434,11 +490,21 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       </div>
     </section>
 
-    <!-- Section 3: 10-Module Curriculum Bento Grid -->
+    <!-- Section 3: 10 Flagship Native English Deep-Dive Lessons -->
+    <section class="ed-section" id="deepdives">
+      <div class="ed-section-head">
+        <div class="ed-eyebrow">PUBLICATION-GRADE ENGLISH CURRICULUM</div>
+        <h2>10 Flagship Quantitative Finance Deep Dives</h2>
+        <p>One complete native English deep-dive per module—with KaTeX mathematical derivations, executable Pyodide Python assertions, institutional Q&amp;A checkpoints, and matching Quant MCP JSON-RPC calls.</p>
+      </div>
+      <div class="ed-deepdive-grid">{deepdive_cards}</div>
+    </section>
+
+    <!-- Section 4: 10-Module Curriculum Bento Grid -->
     <section class="ed-section" id="curriculum">
       <div class="ed-section-head">
-        <h2>Curriculum Architecture ({total_lessons} Lessons)</h2>
-        <p>Every lesson ships as a crawlable static overview page with Schema.org metadata and links directly into the interactive workbook and Pyodide sandbox.</p>
+        <h2>Full Curriculum Architecture ({total_lessons} Lessons)</h2>
+        <p>Every lesson ships with English and Chinese metadata, Schema.org markup, and direct entry into the interactive workbook and Pyodide sandbox.</p>
       </div>
       <div class="bento-grid">{''.join(mod_cards)}</div>
     </section>
@@ -637,16 +703,20 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     (en_dir / "index.html").write_text(page_html, encoding="utf-8")
 
 
-def build_sitemap(lesson_ids: list[str]) -> None:
+def build_sitemap(lesson_ids: list[str], en_deepdive_ids: list[str]) -> None:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    urls = [
-        (f"{BASE_URL}/", "1.0"),
-        (f"{BASE_URL}/en/", "0.9"),
-        (f"{BASE_URL}/llms.txt", "0.8"),
-        (f"{BASE_URL}/legal/disclaimer.html", "0.4"),
-        (f"{BASE_URL}/legal/terms.html", "0.4"),
-        (f"{BASE_URL}/legal/privacy.html", "0.4"),
-    ] + [(f"{BASE_URL}/lessons/{lid}.html", "0.8") for lid in lesson_ids]
+    urls = (
+        [
+            (f"{BASE_URL}/", "1.0"),
+            (f"{BASE_URL}/en/", "0.9"),
+            (f"{BASE_URL}/llms.txt", "0.8"),
+            (f"{BASE_URL}/legal/disclaimer.html", "0.4"),
+            (f"{BASE_URL}/legal/terms.html", "0.4"),
+            (f"{BASE_URL}/legal/privacy.html", "0.4"),
+        ]
+        + [(f"{BASE_URL}/en/lessons/{lid}.html", "0.9") for lid in en_deepdive_ids]
+        + [(f"{BASE_URL}/lessons/{lid}.html", "0.8") for lid in lesson_ids]
+    )
 
     entries = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>{prio}</priority>\n  </url>"
@@ -714,13 +784,22 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
         "- `calc_option_greeks`: Exact Black-Scholes-Merton price, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility.",
         "- `run_backtest_audit`: Strict anti-lookahead (signal[t-1] * return[t]) backtest with commission/slippage bps and bias flags.",
         "",
-        "## Curriculum Index (10 Modules / 46 Lessons)",
+        "## Flagship Native English Deep-Dive Lessons (10 Modules)",
     ]
+    for d in EN_FLAGSHIP_LESSONS:
+        lines.append(f"- [{d['id']}: {d['title']}]({BASE_URL}/en/lessons/{d['id']}.html) (MCP: `{d['mcp_tool']}`)")
+    lines.extend(
+        [
+            "",
+            "## Full Bilingual Curriculum Index (10 Modules / 46 Lessons)",
+        ]
+    )
     for mod in modules:
-        lines.append(f"### Module {mod['num']}: {mod.get('title_en', mod['title'])} ({mod['title']})")
+        lines.append(f"### Module {mod['num']}: {mod.get('title_en', mod['title'])}")
         for lesson in mod.get("lessons", []):
             lid = lesson["id"]
-            lines.append(f"- [{lid}: {lesson['title']}]({BASE_URL}/lessons/{lid}.html)")
+            l_en = lesson.get("title_en", lesson["title"])
+            lines.append(f"- [{lid}: {l_en}]({BASE_URL}/lessons/{lid}.html)")
     lines.extend(
         [
             "",
@@ -814,14 +893,25 @@ def main() -> None:
     modules = load_curriculum()
     live_data = load_live_data()
     lesson_ids = build_lesson_pages(modules)
+    en_deepdive_ids = build_english_deep_dive_pages(
+        web_dir=WEB_DIR,
+        base_url=BASE_URL,
+        repo_url=REPO_URL,
+        css_version=CSS_VERSION,
+        fonts_head=FONTS_HEAD,
+        theme_boot_script=THEME_BOOT_SCRIPT,
+        brand_mark_svg=BRAND_MARK_SVG,
+        theme_toggle_script=THEME_TOGGLE_SCRIPT,
+    )
     build_english_landing(modules, live_data)
-    build_sitemap(lesson_ids)
+    build_sitemap(lesson_ids, en_deepdive_ids)
     build_robots()
     llms_bytes = build_llms_txt(modules, live_data)
     build_agent_card()
     print(
-        f"Generated {len(lesson_ids)} lesson pages, web/en/index.html, web/sitemap.xml, "
-        f"web/robots.txt, web/llms.txt ({llms_bytes} bytes), web/.well-known/agent-card.json"
+        f"Generated {len(lesson_ids)} bilingual lesson pages, {len(en_deepdive_ids)} English deep-dive pages, "
+        f"web/en/index.html, web/sitemap.xml, web/robots.txt, web/llms.txt ({llms_bytes} bytes), "
+        f"web/.well-known/agent-card.json"
     )
 
 

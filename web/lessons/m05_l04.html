@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>机器学习因子合成与防过拟合 | Module 05: Quantitative Multi-Factor &amp; StatArb | InvestLearning</title>
-  <meta name="description" content="机器学习因子合成与防过拟合 (Quantitative Multi-Factor &amp; StatArb): 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成…">
+  <title>Machine Learning Factor Synthesis &amp; Purged CV | 机器学习因子合成与防过拟合 | InvestLearning</title>
+  <meta name="description" content="Machine Learning Factor Synthesis &amp; Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor &amp; StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m05_l04.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="机器学习因子合成与防过拟合 | InvestLearning">
-  <meta property="og:description" content="机器学习因子合成与防过拟合 (Quantitative Multi-Factor &amp; StatArb): 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成…">
+  <meta property="og:title" content="Machine Learning Factor Synthesis &amp; Purged CV | 机器学习因子合成与防过拟合 | InvestLearning">
+  <meta property="og:description" content="Machine Learning Factor Synthesis &amp; Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor &amp; StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m05_l04.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "机器学习因子合成与防过拟合 — Module 05 Lesson 04", "description": "机器学习因子合成与防过拟合 (Quantitative Multi-Factor & StatArb): 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l04.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "深入解构 量化多因子与统计套利 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。", "掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Module 05 Lesson 04", "description": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor & StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Triple-Barrier labeling and Purged Walk-Forward Cross-Validation to combine nonlinear alpha signals without temporal leakage.", "Mastery Standard: Detect and eliminate overlapping-horizon leakage and lookahead feature contamination in financial machine learning pipelines.", "核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。", "掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 04</div>
-      <h1>机器学习因子合成与防过拟合</h1>
+      <h1>Machine Learning Factor Synthesis &amp; Purged CV</h1>
+      <p class="ed-subtitle">机器学习因子合成与防过拟合</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m05_l04</span>
         <span class="ed-pill">量化多因子与统计套利</span>
         <span class="ed-pill">50 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成 Alpha；最后，下一课（L05）将落地全球最赚钱的经典量化策略之一——动量复合轮动。</p>
+      <p><strong>English Overview:</strong> Combines nonlinear tree ensembles with Triple-Barrier labeling and Purged Walk-Forward Cross-Validation to prevent temporal label leakage and overfitting.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成 Alpha；最后，下一课（L05）将落地全球最赚钱的经典量化策略之一——动量复合轮动。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m05_l04">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。</li><li>掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Apply Triple-Barrier labeling and Purged Walk-Forward Cross-Validation to combine nonlinear alpha signals without temporal leakage.</li><li>Mastery Standard: Detect and eliminate overlapping-horizon leakage and lookahead feature contamination in financial machine learning pipelines.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。</li><li>掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。</li></ul>
       <h2>First-Principles Intuition</h2><p>传统线性选股就像死板的相亲条件：“身高加分 + 存款加分”。但如果遇到一个“市盈率很低（看似便宜），但同时负债率极高（快破产了）”的股票，线性加法还是会给它打高分！机器学习决策树（GBDT）则像聪明的老媒人，懂条件转折：“如果负债率低，那么市盈率越低越好；但如果负债率极高，市盈率再低也是价值陷阱，直接负分！”不过，训练机器学习最怕“偷看考卷答案（时序数据泄露）”，必须在训练和测试之间留出严格的隔离带（Purge &amp; Embargo）。</p>
       <h2>Core Review Questions</h2><ul><li>金融时序中的样本重叠与 Purging / Embargo 机制：传统机器学习的 K-Fold 随机交叉验证为什么在金融资产回报率预测中是完全失效的？请从前向持有期重叠（Overlapping Labels）导致的严重信息泄露（Information Leakage）推导 López de Prado 的 Purged K-Fold 算法设计原理。</li><li>线性多因子加权 vs 树模型集成（GBDT/LightGBM）：在挖掘 Alpha 时，树模型相比传统线性 IC 加权的核心优势是什么？树模型如何天然捕获多因子之间的“非线性条件交互”（例如：只有在低估值且高研发支出时，动量因子才显著有效）？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l03.html">Previous: 协整检验与统计套利配对</a><a class="ed-btn ed-btn-sm" href="m05_l05.html">Next: 截面动量与时序趋势双动量策略</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l03.html">Previous: Cointegration Testing &amp; Statistical Arbitrage Pairs</a><a class="ed-btn ed-btn-sm" href="m05_l05.html">Next: Cross-Sectional &amp; Time-Series Dual Momentum</a></div>
   </main>
 
   <footer class="ed-footer">
