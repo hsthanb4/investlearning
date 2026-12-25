@@ -13,12 +13,17 @@
   <meta property="og:title" content="Market Structure, Stan Weinstein Stage Analysis &amp; Breakout-Pullback Execution | InvestLearning">
   <meta property="og:description" content="Discretionary chart reading fails when rules shift after the fact. Encoding Stan Weinstein&#x27;s 4-stage market cycle alongside explicit swing-high/swing-low Break of St">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m04_l01.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/m04_l01.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/m04_l01.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v42">
+  <script defer src="../../js/funnel-telemetry.js?v=20261225_v42"></script>
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
@@ -217,6 +222,7 @@ print(&quot;All Stage Analysis and Breakout-Pullback assertions passed.&quot;)</
       <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
       <div class="ed-footer-links">
         <a href="../index.html">English Hub</a>
+        <a href="../pricing.html">Pricing</a>
         <a href="../../legal/disclaimer.html">Disclaimer</a>
         <a href="../../legal/terms.html">Terms</a>
         <a href="../../legal/privacy.html">Privacy</a>
@@ -350,6 +356,9 @@ print(&quot;All Stage Analysis and Breakout-Pullback assertions passed.&quot;)</
             setStatus('Failed (' + ms + 'ms)');
             if (badgeEl) badgeEl.textContent = 'FAIL';
           }
+          if (typeof window.investTrack === 'function') {
+            window.investTrack('pyodide_run', { page: location.pathname, ok: Boolean(res.ok), elapsed_ms: Number(ms) });
+          }
           consoleEl.textContent = out;
         } catch (err) {
           setStatus('Runtime unavailable');
@@ -377,6 +386,9 @@ print(&quot;All Stage Analysis and Breakout-Pullback assertions passed.&quot;)</
         mcpCopyBtn.addEventListener('click', function() {
           navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
             mcpCopyBtn.textContent = 'Copied';
+            if (typeof window.investTrack === 'function') {
+              window.investTrack('mcp_snippet_copied', { page: location.pathname });
+            }
             setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
           }).catch(function() {});
         });

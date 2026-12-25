@@ -4,10 +4,13 @@
 
 ## Core Entry Points
 - [English Overview & Quant MCP Guide](https://hsthanb4.github.io/investlearning/en/)
+- [Pricing: Open Core ($0), Quant Pro & HTTP 402 Agent API](https://hsthanb4.github.io/investlearning/en/pricing.html)
+- [Embeddable Live Macro Net Liquidity Widget](https://hsthanb4.github.io/investlearning/widget/macro-liquidity.html)
 - [Interactive Platform (ZH/EN)](https://hsthanb4.github.io/investlearning/)
 - [Live Macro Liquidity JSON](https://hsthanb4.github.io/investlearning/js/live-market-data.json) — Updated 2026-12-24 19:37 UTC; Net Liquidity $5873.0B, 10Y-2Y 14 bps
 - [A2A Agent Discovery Card](https://hsthanb4.github.io/investlearning/.well-known/agent-card.json)
-- [GitHub Repository & MCP Server](https://github.com/hsthanb4/investlearning)
+- [Quant Risk Auditor Agent Skill](https://github.com/hsthanb4/investlearning/tree/main/skills/quant-risk-auditor)
+- [GitHub Repository & MCP Server (`npx -y investlearning-mcp`)](https://github.com/hsthanb4/investlearning)
 
 ## Deterministic Quant Finance MCP Tools (`mcp-server/`)
 - `get_macro_liquidity`: Read live Fed Net Liquidity (WALCL - TGA - RRP), 10Y-2Y yield curve, VIX, and DXY snapshot.
