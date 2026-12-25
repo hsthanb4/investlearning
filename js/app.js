@@ -17,7 +17,7 @@ class InvestLearningApp {
     this.activeVisualizer = "kline"; // 'kline', 'lob', 'markowitz', 'kelly', 'dcf'
 
     // Persistent state
-    this.theme = localStorage.getItem("investlearning_theme") || "dark";
+    this.theme = localStorage.getItem("investlearning_theme") || "light";
     this.locale = this.detectInitialLocale();
     this.completedLessons = new Set(JSON.parse(localStorage.getItem("investlearning_completed") || '["m01_l01", "m01_l02", "m01_l03", "m02_l01", "m02_l02", "m03_l01", "m03_l02", "m04_l01", "m04_l02", "m05_l01", "m05_l02", "m06_l01", "m06_l02", "m07_l01", "m07_l02", "m08_l01", "m08_l02", "m09_l01", "m09_l02", "m10_l01", "m10_l02"]'));
     this._pyodide = null;
@@ -51,7 +51,7 @@ class InvestLearningApp {
     const cnCallout = document.getElementById("cnAiCallout");
     if (cnCallout) cnCallout.style.display = this.locale === "en" ? "none" : "";
     const btn = document.getElementById("localeToggleBtn");
-    if (btn) btn.textContent = this.locale === "en" ? "EN (切换到中文)" : "中文 (EN Mode)";
+    if (btn) btn.textContent = this.locale === "en" ? "EN / 中文" : "中文 / EN";
   }
 
   toggleLocale() {
@@ -329,47 +329,47 @@ class InvestLearningApp {
     const tool = document.createElement("div");
     tool.className = "interactive-sizing-tool";
     tool.innerHTML = `
-      <div style="font-size:0.8rem; font-weight:700; color:var(--claude-terracotta); margin-top:14px; margin-bottom:8px; padding-top:10px; border-top:1px dashed var(--border-primary); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span>⚡ 操盘手即时以损定量计算器（输入你的账户资金与止损价，即时计算买入股数与止盈目标）</span>
-        <span class="live-status-pill" id="sizingRiskBadge" style="color:var(--claude-terracotta); font-weight:700;">锁定风险: ¥1,500</span>
+      <div style="font-size:0.8rem; font-weight:700; color:var(--accent); margin-top:14px; margin-bottom:10px; padding-top:12px; border-top:1px solid var(--border-primary); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span>以损定量仓位计算器（输入账户资金与止损价，实时核算买入股数与止盈位）</span>
+        <span class="live-status-pill" id="sizingRiskBadge">锁定风险: ¥1,500</span>
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:12px;">
         <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:2px;">账户总资金 (元)</label>
-          <input type="number" id="calcAccountEquity" value="100000" step="5000" oninput="app.calcPositionSizing()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+          <label for="calcAccountEquity" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">账户总资金 (元)</label>
+          <input type="number" class="calc-input" id="calcAccountEquity" value="100000" step="5000" oninput="app.calcPositionSizing()">
         </div>
         <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:2px;">单笔最大风险比例 (%)</label>
-          <input type="number" id="calcRiskPct" value="1.5" step="0.1" min="0.5" max="5.0" oninput="app.calcPositionSizing()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+          <label for="calcRiskPct" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">单笔最大风险 (%)</label>
+          <input type="number" class="calc-input" id="calcRiskPct" value="1.5" step="0.1" min="0.5" max="5.0" oninput="app.calcPositionSizing()">
         </div>
         <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:2px;">计划买入价 (元)</label>
-          <input type="number" id="calcEntryPrice" value="25.00" step="0.1" oninput="app.calcPositionSizing()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+          <label for="calcEntryPrice" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">计划买入价 (元)</label>
+          <input type="number" class="calc-input" id="calcEntryPrice" value="25.00" step="0.1" oninput="app.calcPositionSizing()">
         </div>
         <div>
-          <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:2px;">技术止损价 (元)</label>
-          <input type="number" id="calcStopPrice" value="23.50" step="0.1" oninput="app.calcPositionSizing()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+          <label for="calcStopPrice" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">技术止损价 (元)</label>
+          <input type="number" class="calc-input" id="calcStopPrice" value="23.50" step="0.1" oninput="app.calcPositionSizing()">
         </div>
       </div>
       <div class="result-kpi-grid" style="margin-bottom:0;" id="sizingOutputGrid">
         <div class="result-kpi-box">
           <div class="result-kpi-label">每股风险 ΔP</div>
-          <div class="result-kpi-val" id="sizingDeltaP" style="color:var(--text-primary);">¥1.50</div>
+          <div class="result-kpi-val" id="sizingDeltaP">¥1.50</div>
           <div class="result-kpi-sub" id="sizingDeltaPSub">跌幅 -6.0% 严格止损</div>
         </div>
         <div class="result-kpi-box">
           <div class="result-kpi-label">最大允许买入股数</div>
-          <div class="result-kpi-val" id="sizingShares" style="color:var(--claude-terracotta);">1,000 股</div>
+          <div class="result-kpi-val" id="sizingShares">1,000 股</div>
           <div class="result-kpi-sub" id="sizingLotText">整手: 10 手 (A股)</div>
         </div>
         <div class="result-kpi-box">
           <div class="result-kpi-label">开仓金额 / 仓位占比</div>
-          <div class="result-kpi-val" id="sizingNotional" style="color:var(--text-primary);">¥25,000</div>
+          <div class="result-kpi-val" id="sizingNotional">¥25,000</div>
           <div class="result-kpi-sub" id="sizingPosRatio">占总本金 25.0%</div>
         </div>
         <div class="result-kpi-box">
           <div class="result-kpi-label">止盈路径 (1R / 2R / 3R)</div>
-          <div class="result-kpi-val" id="sizingTargets" style="color:var(--claude-terracotta); font-size:0.92rem;">¥26.50 / ¥28.00 / ¥29.50</div>
+          <div class="result-kpi-val" id="sizingTargets">¥26.50 / ¥28.00 / ¥29.50</div>
           <div class="result-kpi-sub">1R保本 | 2R半仓 | 3R移动止盈</div>
         </div>
       </div>
@@ -387,12 +387,12 @@ class InvestLearningApp {
         this.liveMarketData = await resp.json();
         this.applyLiveDataToCurrentDashboard();
         if (showToastMsg) {
-          this.showToast(`✅ 已同步最新实时数据（更新于 ${this.liveMarketData.updated_at}）`, "info");
+          this.showToast(`已同步最新实时数据（更新于 ${this.liveMarketData.updated_at}）`, "info");
         }
       }
     } catch (e) {
       if (showToastMsg) {
-        this.showToast("✅ 当前已加载最新基准快照数据", "info");
+        this.showToast("当前已加载最新基准快照数据", "info");
       }
     }
   }
@@ -412,9 +412,7 @@ class InvestLearningApp {
           <span class="live-dot"></span>
           <span id="liveTimestampText">实时同步: ${updatedTime}</span>
         </span>
-        <button class="code-btn live-sync-btn" style="padding:4px 10px; font-size:0.74rem; border-color:var(--claude-terracotta); color:var(--claude-terracotta); cursor:pointer;" onclick="app.syncLiveMarketData(true)">
-          🔄 实时刷新数据
-        </button>
+        <button class="code-btn live-sync-btn" onclick="app.syncLiveMarketData(true)">刷新数据</button>
       `;
       const tag = header.querySelector('.result-data-tag');
       if (tag) {
@@ -431,21 +429,21 @@ class InvestLearningApp {
       calcBar.className = 'live-calc-bar';
       calcBar.innerHTML = `
         <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <span>⚡ 交互式净流动性实时重算器（自动拉取 FRED 最新值，亦支持手动输入最新读数即时验算）</span>
-          <span id="liveNetLiqFormulaReadout" style="font-family:var(--font-mono); color:var(--claude-terracotta);">$${fl.net_liquidity_b || 5903.4} B</span>
+          <span>交互式净流动性重算器（支持修改 FRED 最新读数即时验算）</span>
+          <span id="liveNetLiqFormulaReadout" style="font-family:var(--font-mono); color:var(--accent);">$${fl.net_liquidity_b || 5903.4} B</span>
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end;">
           <div>
-            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">WALCL 总资产 ($B)</label>
-            <input type="number" step="0.1" id="liveInputWalcl" value="${fl.walcl_b}" oninput="app.recalcNetLiquidity()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+            <label for="liveInputWalcl" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">WALCL 总资产 ($B)</label>
+            <input type="number" class="calc-input" step="0.1" id="liveInputWalcl" value="${fl.walcl_b}" oninput="app.recalcNetLiquidity()">
           </div>
           <div>
-            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">WTREGEN 财政部 TGA ($B)</label>
-            <input type="number" step="0.1" id="liveInputTga" value="${fl.tga_b}" oninput="app.recalcNetLiquidity()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+            <label for="liveInputTga" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">WTREGEN 财政部 TGA ($B)</label>
+            <input type="number" class="calc-input" step="0.1" id="liveInputTga" value="${fl.tga_b}" oninput="app.recalcNetLiquidity()">
           </div>
           <div>
-            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">RRPONTSYD 逆回购 ($B)</label>
-            <input type="number" step="0.1" id="liveInputRrp" value="${fl.rrp_b}" oninput="app.recalcNetLiquidity()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+            <label for="liveInputRrp" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">RRPONTSYD 逆回购 ($B)</label>
+            <input type="number" class="calc-input" step="0.1" id="liveInputRrp" value="${fl.rrp_b}" oninput="app.recalcNetLiquidity()">
           </div>
         </div>
       `;
@@ -464,16 +462,16 @@ class InvestLearningApp {
       calcBar.className = 'live-calc-bar';
       calcBar.innerHTML = `
         <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:8px;">
-          <span>⚡ 交互式美债利差与衰退结论实时重算器（修改收益率即时更新下方表格与操作结论）</span>
+          <span>交互式美债利差与衰退结论重算器（修改收益率即时更新下方表格与结论）</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div>
-            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">US10Y 十年期美债收益率 (%)</label>
-            <input type="number" step="0.05" id="liveInputUs10y" value="${yc.us10y}" oninput="app.recalcYieldCurve()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+            <label for="liveInputUs10y" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">US10Y 十年期美债收益率 (%)</label>
+            <input type="number" class="calc-input" step="0.05" id="liveInputUs10y" value="${yc.us10y}" oninput="app.recalcYieldCurve()">
           </div>
           <div>
-            <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">US02Y 两年期美债收益率 (%)</label>
-            <input type="number" step="0.05" id="liveInputUs02y" value="${yc.us02y}" oninput="app.recalcYieldCurve()" style="width:100%; padding:5px 8px; font-family:var(--font-mono); font-size:0.82rem; background:var(--bg-primary); border:1px solid var(--border-primary); color:var(--text-primary); border-radius:4px;">
+            <label for="liveInputUs02y" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">US02Y 两年期美债收益率 (%)</label>
+            <input type="number" class="calc-input" step="0.05" id="liveInputUs02y" value="${yc.us02y}" oninput="app.recalcYieldCurve()">
           </div>
         </div>
       `;
@@ -504,17 +502,17 @@ class InvestLearningApp {
     const ts = this.liveMarketData?.updated_at || '刚刚实时重算';
 
     if (impulseVal >= 1.0) {
-      kpiSubText = `4周脉冲 ${impulseStr} (🟢 加速扩张)`;
-      tableSignal = `🟢 净活水充裕 (建议 80%~90% 仓位)`;
-      conclusionHtml = `💡 <b>实时动态结论（同步于 ${ts}）</b>：当前核算美联储净流动性为 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（🟢 正脉冲扩张期）</b>；国内 R007-DR007 利差平稳。资金正从逆回购/国库流入市场，分母端折现率下行，<b>当前决策结论：维持【积极进攻（建议权益仓位 80%~90%）】，重点超配纳指科技与沪深300等高弹性宽基 ETF。</b>`;
+      kpiSubText = `4周脉冲 ${impulseStr}（加速扩张）`;
+      tableSignal = `净活水充裕（建议 80%~90% 仓位）`;
+      conclusionHtml = `<span class="status-dot"></span> <b>实时动态结论（同步于 ${ts}）</b>：当前核算美联储净流动性为 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（正脉冲扩张期）</b>；国内 R007-DR007 利差平稳。资金正从逆回购/国库流入市场，分母端折现率下行，<b>当前决策结论：维持积极进攻（建议权益仓位 80%~90%），重点超配高弹性宽基 ETF。</b>`;
     } else if (impulseVal >= -1.0) {
-      kpiSubText = `4周脉冲 ${impulseStr} (🟡 存量震荡)`;
-      tableSignal = `🟡 存量拉锯 (建议 50%~60% 标配)`;
-      conclusionHtml = `💡 <b>实时动态结论（同步于 ${ts}）</b>：当前核算美联储净流动性为 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（🟡 存量均衡期）</b>。总水源未出现大幅增量，市场以结构性轮动为主，<b>当前决策结论：执行【稳健标配（建议权益仓位 50%~60%）】，回避高估值纯题材炒作，逢低配置高现金流红利与核心蓝筹。</b>`;
+      kpiSubText = `4周脉冲 ${impulseStr}（存量震荡）`;
+      tableSignal = `存量拉锯（建议 50%~60% 标配）`;
+      conclusionHtml = `<span class="status-dot status-dot-amber"></span> <b>实时动态结论（同步于 ${ts}）</b>：当前核算美联储净流动性为 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（存量均衡期）</b>。总水源未出现大幅增量，市场以结构性轮动为主，<b>当前决策结论：执行稳健标配（建议权益仓位 50%~60%），回避高估值纯题材炒作，逢低配置高现金流红利与核心蓝筹。</b>`;
     } else {
-      kpiSubText = `4周脉冲 ${impulseStr} (🔴 净抽水警报)`;
-      tableSignal = `🔴 紧缩抽水 (建议 ≤30% 防御仓位)`;
-      conclusionHtml = `💡 <b>实时动态结论（同步于 ${ts}）</b>：🚨 <b>流动性紧缩警报！</b>当前核算美联储净流动性已降至 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（🔴 显著负脉冲抽水）</b>。因 TGA 发债抽水或缩表加速，银行准备金水位正在快速退潮，<b>当前决策结论：立即启动【紧缩防御模式（将股票仓位压缩至 30% 以内）】，将多余资金转入超短债 ETF（511360）或货币基金规避杀估值风险！</b>`;
+      kpiSubText = `4周脉冲 ${impulseStr}（净抽水警报）`;
+      tableSignal = `紧缩抽水（建议 ≤30% 防御仓位）`;
+      conclusionHtml = `<span class="status-dot status-dot-crimson"></span> <b>实时动态结论（同步于 ${ts}）</b>：<b>流动性紧缩警报。</b>当前核算美联储净流动性已降至 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（显著负脉冲抽水）</b>。银行准备金水位退潮，<b>当前决策结论：启动紧缩防御模式（将股票仓位压缩至 30% 以内），多余资金转入超短债 ETF 或货币基金规避杀估值风险。</b>`;
     }
 
     const readout = document.getElementById('liveNetLiqFormulaReadout');
@@ -570,17 +568,17 @@ class InvestLearningApp {
     let conclusionHtml = '';
 
     if (spreadBps < -20) {
-      regimeTitle = '🔴 深度倒挂预警期';
-      actionSignal = '🟡 持股警惕 (不加高倍杠杆)';
-      conclusionHtml = `💡 <b>实时动态结论（同步于 ${ts}）</b>：当前 10Y-2Y 利差为 <b>${spreadStr}（深度倒挂）</b>。商业银行借短贷长净息差（NIM）严重承压，未来 12 个月经济衰退概率突破 70%。<b>当前决策结论：处于衰退倒计时预警期（但初次倒挂期股市常有末日轮上涨），宜持有低负债核心资产、严禁使用融资杠杆，紧盯倒挂解除时刻！</b>`;
+      regimeTitle = '深度倒挂预警期';
+      actionSignal = '持股警惕（禁用高倍杠杆）';
+      conclusionHtml = `<span class="status-dot status-dot-crimson"></span> <b>实时动态结论（同步于 ${ts}）</b>：当前 10Y-2Y 利差为 <b>${spreadStr}（深度倒挂）</b>。商业银行净息差承压，未来 12 个月经济衰退概率升高，<b>当前决策结论：处于衰退倒计时预警期，宜持有低负债核心资产、严禁融资杠杆，紧盯倒挂解除时刻。</b>`;
     } else if (spreadBps >= -20 && spreadBps <= 35) {
-      regimeTitle = '🟡 倒挂解除 (牛陡观察窗)';
-      actionSignal = '🟡 股60% + 30年国债/黄金40%';
-      conclusionHtml = `💡 <b>实时动态结论（同步于 ${ts}）</b>：当前 10Y-2Y 利差为 <b>${spreadStr}（处于倒挂解除转正临界窗口）</b>。按过去 60 年历史规律，利差从深度负值回升转正阶段往往对应降息周期开启与实体盈利考验，<b>当前决策结论：执行【攻守兼备配置（股票 60% + 30年国债 ETF / 黄金 ETF 40%）】，用长久期国债锁定降息资本利得并对冲潜在衰退波动。</b>`;
+      regimeTitle = '倒挂解除（牛陡观察窗）';
+      actionSignal = '股60% + 30年国债/黄金40%';
+      conclusionHtml = `<span class="status-dot status-dot-amber"></span> <b>实时动态结论（同步于 ${ts}）</b>：当前 10Y-2Y 利差为 <b>${spreadStr}（倒挂解除转正临界窗口）</b>。利差由负转正阶段常对应降息周期与实体盈利考验，<b>当前决策结论：执行攻守兼备配置（股票 60% + 30 年国债 / 黄金 ETF 40%）。</b>`;
     } else {
-      regimeTitle = '🟢 常态陡峭复苏期';
-      actionSignal = '🟢 顺周期进攻 (权益 80%)';
-      conclusionHtml = `💡 <b>实时动态结论（同步于 ${ts}）</b>：当前 10Y-2Y 利差为 <b>${spreadStr}（健康正斜率陡峭形态）</b>。长短端利差充裕，商业银行信贷扩张意愿良好，经济处于常态增长周期，<b>当前决策结论：维持【顺周期进攻配置（权益仓位 80%）】，超配顺周期蓝筹与成长龙头。</b>`;
+      regimeTitle = '常态陡峭复苏期';
+      actionSignal = '顺周期进攻（权益 80%）';
+      conclusionHtml = `<span class="status-dot"></span> <b>实时动态结论（同步于 ${ts}）</b>：当前 10Y-2Y 利差为 <b>${spreadStr}（健康正斜率陡峭形态）</b>。商业银行信贷扩张意愿良好，<b>当前决策结论：维持顺周期进攻配置（权益仓位 80%），超配顺周期蓝筹与成长龙头。</b>`;
     }
 
     const card = document.querySelector('#lessonGuideBody .result-data-card');
@@ -650,10 +648,11 @@ class InvestLearningApp {
         }
         const footnote = card.querySelector('.result-table-footnote');
         if (footnote) {
+          const dotClass = vx.value > 35 ? 'status-dot status-dot-crimson' : (vx.value < 13 ? 'status-dot status-dot-amber' : 'status-dot');
           const advice = vx.value > 35
-            ? '🔥 当前 VIX 突破 35 极度恐慌阈值，历史级黄金坑出现，结论：分批满仓抄底宽基 ETF！'
-            : (vx.value < 13 ? '🟡 当前 VIX 低于 13 极度自满阈值，期权保费极便宜，结论：兑现部分浮盈并花 1% 保费买入认沽期权防身。' : '🟢 当前 VIX 处于常态平稳区间（13~25），市场无系统性去杠杆风险，结论：按趋势与基本面正常持仓。');
-          footnote.innerHTML = `💡 <b>实时动态结论（同步于 ${this.liveMarketData.updated_at}）</b>：最新 CBOE VIX 读数为 <b>${vx.value}</b>（${vx.date}）。${advice}`;
+            ? '当前 VIX 突破 35 极度恐慌阈值，历史级估值折价窗口出现，可分批逆向布局宽基 ETF。'
+            : (vx.value < 13 ? '当前 VIX 低于 13 极度自满阈值，期权保费偏低，可兑现部分浮盈并配置保护性认沽期权。' : '当前 VIX 处于常态平稳区间（13~25），市场无系统性去杠杆风险，按趋势与基本面正常持仓。');
+          footnote.innerHTML = `<span class="${dotClass}"></span> <b>实时动态结论（同步于 ${this.liveMarketData.updated_at}）</b>：最新 CBOE VIX 读数为 <b>${vx.value}</b>（${vx.date}）。${advice}`;
         }
       }
     }
@@ -675,13 +674,13 @@ class InvestLearningApp {
       const titleEl = card.querySelector('.diagram-title');
       const titleText = titleEl ? titleEl.textContent.trim() : '科学图解高清放大视图';
 
-      // Add "🔍 点击放大图表" button in header if not already added
+      // Add "全屏放大" button in header if not already added
       const header = card.querySelector('.diagram-header');
       if (header && !header.querySelector('.diagram-zoom-btn')) {
         const zoomBtn = document.createElement('button');
         zoomBtn.className = 'code-btn diagram-zoom-btn';
-        zoomBtn.style.cssText = 'padding:3px 10px; font-size:0.74rem; color:var(--claude-terracotta); border-color:var(--claude-terracotta); cursor:pointer; margin-left:auto; margin-right:8px;';
-        zoomBtn.innerHTML = '🔍 点击全屏放大';
+        zoomBtn.style.marginLeft = 'auto';
+        zoomBtn.innerHTML = '全屏放大';
         zoomBtn.onclick = (e) => {
           e.stopPropagation();
           this.openDiagramLightbox(svgEl.outerHTML, titleText);
@@ -791,9 +790,9 @@ class InvestLearningApp {
     this.theme = theme;
     const btn = document.getElementById("themeToggleBtn");
     if (btn) {
-      btn.innerHTML = theme === "dark" 
-        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
-        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      btn.innerHTML = theme === "dark"
+        ? `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>`
+        : `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
     }
   }
 
@@ -842,12 +841,14 @@ class InvestLearningApp {
         <div class="module-group ${expandedClass}" data-mod-idx="${modIdx}">
           <div class="module-header" onclick="app.toggleModuleExpand(${modIdx})">
             <div class="module-header-title">
-              <span>${mod.icon}</span>
-              <span>${mod.num}. ${mod.title}</span>
+              <span class="module-num-badge">${mod.num}</span>
+              <span class="module-header-name" title="${mod.title}">${mod.title}</span>
             </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="module-tag" style="background:${mod.blue_bg || "rgba(30,58,95,0.05)"}; color:${mod.blue_color || "#1E3A5F"}; border-color:${mod.blue_border || "rgba(30,58,95,0.18)"}">${mod.lessons_count}课</span>
-              <span class="module-chevron">▶</span>
+            <div class="module-header-right">
+              <span class="module-tag">${mod.lessons_count}</span>
+              <span class="module-chevron" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
             </div>
           </div>
           <div class="lesson-list">
@@ -860,8 +861,8 @@ class InvestLearningApp {
         html += `
           <div class="lesson-item ${isCurrent ? 'active' : ''}" onclick="app.selectLesson(${modIdx}, ${lIdx})">
             <div class="lesson-left-meta">
-              <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted)">L${lesson.num}</span>
-              <span style="overflow:hidden; text-overflow:ellipsis;" title="${lesson.title}">${lesson.title}</span>
+              <span class="lesson-num-code">L${lesson.num}</span>
+              <span class="lesson-title-truncate" title="${lesson.title}">${lesson.title}</span>
             </div>
           </div>
         `;
@@ -897,7 +898,15 @@ class InvestLearningApp {
     this.switchMainView('curriculum');
     this.renderSidebar();
     this.renderCurrentLesson();
+    this.closeMobileSidebar();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  closeMobileSidebar() {
+    const sb = document.getElementById("courseSidebar");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (sb) sb.classList.remove("mobile-open");
+    if (bd) bd.classList.remove("open");
   }
 
   // ==========================================
@@ -921,7 +930,6 @@ class InvestLearningApp {
     const bLes = document.getElementById("lessonBreadcrumbLesson");
     if (bLes) {
       bLes.innerText = `第 ${lesson.num} 课`;
-      bLes.style.color = modColor;
     }
     const mTitle = document.getElementById("lessonMainTitle");
     if (mTitle) mTitle.innerText = lesson.title;
@@ -1010,8 +1018,7 @@ class InvestLearningApp {
         <h3>核心理论概述</h3>
         <p>本课围绕 <strong>${lesson.title}</strong> 展开深入数学推导与实战机理拆解。请阅读核心代码并完成课后思考题与自测判分。</p>
         <div class="callout callout-info">
-          <div class="callout-icon">💡</div>
-          <div>本课详细讲义可在本地或仓库对应分支通过 Jupyter Notebook / Quarto 深入研读。</div>
+          <div class="callout-body">本课详细讲义可在本地或仓库对应分支通过 Jupyter Notebook / Quarto 深入研读。</div>
         </div>
       `);
     }
@@ -1024,7 +1031,7 @@ class InvestLearningApp {
     if (editor) editor.value = defaultCode;
     const consoleEl = document.getElementById("workbenchConsole");
     if (consoleEl) {
-      consoleEl.textContent = "点击「▶ 运行 Python & Assert」在浏览器 Pyodide WebAssembly 中真实执行代码。离线或需完整依赖时，请在本地运行 jupyter lab 或 python3 test_all_answers.py。";
+      consoleEl.textContent = "点击「运行 Python」在浏览器 Pyodide WebAssembly 中真实执行代码与断言。离线环境可本地运行 jupyter lab 或 python3 test_all_answers.py。";
     }
     const scoreBadge = document.getElementById("workbenchScoreBadge");
     if (scoreBadge) {
@@ -1039,24 +1046,23 @@ class InvestLearningApp {
         qaContainer.innerHTML = lesson.qa.map((item, idx) => {
           let cleanQ = (item.q || "").replace(/^Q\d+[:：]\s*/i, "");
           let ansText = item.a || item.ans || item.answer || "";
-          let hintHtml = item.hint ? `<div class="qa-hint-box"><b>💡 思考提示：</b> ${item.hint}</div>` : "";
+          let hintHtml = item.hint ? `<div class="qa-hint-box"><strong>思考提示：</strong>${item.hint}</div>` : "";
           return `
           <div class="qa-card open" id="qaCard_${idx}">
             <div class="qa-header" onclick="app.toggleQA(${idx})">
-              <div class="qa-title" style="align-items:flex-start; line-height:1.6;">
-                <span class="qa-badge" style="flex-shrink:0; margin-top:2px;">Q${idx + 1}</span>
+              <div class="qa-title">
+                <span class="qa-badge">Q${idx + 1}</span>
                 <span>${cleanQ}</span>
               </div>
-              <span class="qa-toggle-icon" style="flex-shrink:0; margin-left:12px;">▲</span>
+              <span class="qa-toggle-icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
             </div>
             <div class="qa-body">
               ${hintHtml}
               <div class="qa-answer-box">
-                <div style="color:var(--claude-terracotta); font-weight:700; font-size:0.88rem; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--border-subtle); display:flex; align-items:center; gap:6px;">
-                  <span>✔</span>
-                  <span>参考解析</span>
-                </div>
-                <div class="qa-answer-content" style="line-height:1.72; font-size:0.9rem; color:var(--text-secondary);">${ansText}</div>
+                <div class="qa-answer-label">参考解析</div>
+                <div class="qa-answer-content">${ansText}</div>
               </div>
             </div>
           </div>
@@ -1145,13 +1151,13 @@ class InvestLearningApp {
       const hasNext = nextModIdx < CURRICULUM_DATA.length;
 
       const prevBtn = hasPrev
-        ? `<button class="code-btn" style="padding:10px 18px; font-size:0.88rem;" onclick="app.selectLesson(${prevModIdx}, ${prevLesIdx})">⬅ 上一课：${CURRICULUM_DATA[prevModIdx].lessons[prevLesIdx].title}</button>`
+        ? `<button class="btn-secondary-hairline" onclick="app.selectLesson(${prevModIdx}, ${prevLesIdx})">上一课：${CURRICULUM_DATA[prevModIdx].lessons[prevLesIdx].title}</button>`
         : `<span></span>`;
       const nextBtn = hasNext
-        ? `<button class="code-btn" style="padding:10px 18px; font-size:0.88rem; background:var(--claude-terracotta); color:#fff; border-color:var(--claude-terracotta); font-weight:600;" onclick="app.selectLesson(${nextModIdx}, ${nextLesIdx})">下一课：${CURRICULUM_DATA[nextModIdx].lessons[nextLesIdx].title} ➡</button>`
+        ? `<button class="btn-primary-solid" onclick="app.selectLesson(${nextModIdx}, ${nextLesIdx})">下一课：${CURRICULUM_DATA[nextModIdx].lessons[nextLesIdx].title}</button>`
         : `<span></span>`;
 
-      bottomNav.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:36px; padding-top:20px; border-top:1px solid var(--border-primary);">${prevBtn}${nextBtn}</div>`;
+      bottomNav.innerHTML = `<div class="lesson-bottom-nav-row">${prevBtn}${nextBtn}</div>`;
     }
     if (qaContainer) this.renderMath(qaContainer);
   }
@@ -1159,9 +1165,7 @@ class InvestLearningApp {
   toggleQA(idx) {
     const card = document.getElementById(`qaCard_${idx}`);
     if (card) {
-      const isOpen = card.classList.toggle("open");
-      const icon = card.querySelector(".qa-toggle-icon");
-      if (icon) icon.innerText = isOpen ? "▲" : "▼";
+      card.classList.toggle("open");
     }
   }
 
@@ -1454,11 +1458,15 @@ class InvestLearningApp {
     const countBadge = document.getElementById("booksCountBadge");
     if (countBadge) countBadge.innerText = `共收录 ${filtered.length} 本经典`;
 
+    const stripEmoji = (s) => (s || "").replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "").trim();
+
     container.innerHTML = filtered.map(b => `
       <div class="book-card">
         <div>
           <div class="book-card-top">
-            <div class="book-cover-mock">📖</div>
+            <div class="book-cover-mark" aria-hidden="true">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
             <div class="book-info">
               <div class="book-title-cn" title="${b.title_cn}">${b.title_cn}</div>
               <div class="book-title-en" title="${b.title_en}">${b.title_en} (${b.year})</div>
@@ -1468,23 +1476,19 @@ class InvestLearningApp {
           <div class="book-takeaway">${b.takeaway}</div>
         </div>
         <div>
-          <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px;">
-            ${b.tags.map(t => `<span class="module-tag" style="font-size:0.65rem;">#${t}</span>`).join('')}
+          <div class="book-tags">
+            ${b.tags.map(t => `<span class="module-tag">${t}</span>`).join('')}
           </div>
-          <div class="book-btn-group" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="book-btn-group">
             ${b.has_open_reading && b.read_online_url ? `
-              <a class="book-dl-btn" href="${b.read_online_url}" target="_blank" rel="noopener" style="flex:1.2; text-align:center; background:var(--claude-terracotta); color:#fff; border-color:var(--claude-terracotta); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); text-decoration:none; font-weight:600;">
-                ${b.read_online_label || "📖 官方开放阅读"}
+              <a class="book-action-link is-primary" href="${b.read_online_url}" target="_blank" rel="noopener">
+                ${stripEmoji(b.read_online_label) || "官方开放阅读"}
               </a>
             ` : `
-              <a class="book-dl-btn" href="${b.openlibrary_url}" target="_blank" rel="noopener" style="flex:1.1; text-align:center; background:var(--claude-terracotta); color:#fff; border-color:var(--claude-terracotta); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); text-decoration:none; font-weight:600;">
-                📚 Open Library
-              </a>
+              <a class="book-action-link is-primary" href="${b.openlibrary_url}" target="_blank" rel="noopener">Open Library</a>
             `}
-            <a class="book-dl-btn" href="${b.amazon_url}" target="_blank" rel="noopener" style="flex:1; text-align:center; background:var(--bg-tertiary); color:var(--text-primary); border:1px solid var(--border-primary); padding:6px 8px; font-size:0.75rem; border-radius:var(--radius-sm); text-decoration:none; font-weight:600;">
-              🛒 Amazon
-            </a>
-            <button class="book-md5-btn" onclick="app.showBookDetail('${b.id}')" style="padding:6px 10px; font-size:0.75rem; border-radius:var(--radius-sm); border:1px solid var(--border-primary); background:var(--bg-secondary); color:var(--text-muted); cursor:pointer;">详情</button>
+            <a class="book-action-link" href="${b.amazon_url}" target="_blank" rel="noopener">Amazon</a>
+            <button class="book-action-link" onclick="app.showBookDetail('${b.id}')">详情</button>
           </div>
         </div>
       </div>
@@ -1499,25 +1503,26 @@ class InvestLearningApp {
     const content = document.getElementById("bookModalBody");
     if (!modal || !content) return;
 
+    const stripEmoji = (s) => (s || "").replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "").trim();
     const openBtn = book.has_open_reading && book.read_online_url
-      ? `<a class="run-test-btn" href="${book.read_online_url}" target="_blank" rel="noopener" style="text-decoration:none;">${book.read_online_label || "📖 官方开放阅读"}</a>`
+      ? `<a class="code-btn is-primary" href="${book.read_online_url}" target="_blank" rel="noopener">${stripEmoji(book.read_online_label) || "官方开放阅读"}</a>`
       : "";
 
     content.innerHTML = `
-      <h3 style="font-size:1.3rem; margin-bottom:4px; color:var(--text-primary);">${book.title_cn}</h3>
-      <div style="font-style:italic; font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">${book.title_en} (${book.year})</div>
-      <div style="font-size:0.88rem; color:var(--accent-blue); margin-bottom:16px;"><b>作者：</b>${book.author} | <b>所属模块：</b>${book.module_name}</div>
+      <h3 style="font-size:1.25rem; margin-bottom:4px; color:var(--text-primary);">${book.title_cn}</h3>
+      <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">${book.title_en} (${book.year})</div>
+      <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;"><strong>作者：</strong>${book.author} · <strong>所属模块：</strong>${book.module_name}</div>
       
-      <div style="background:var(--bg-tertiary); padding:16px; border-radius:var(--radius-md); margin-bottom:18px;">
-        <h4 style="font-size:0.9rem; color:var(--accent-gold); margin-bottom:8px;">📌 核心研读精要与经典洞见：</h4>
-        <p style="font-size:0.88rem; line-height:1.7; color:var(--text-secondary);">${book.takeaway}</p>
+      <div style="background:var(--bg-tertiary); padding:16px; border-radius:var(--radius-control); margin-bottom:18px;">
+        <h4 style="font-size:0.86rem; color:var(--text-primary); margin-bottom:8px;">核心研读精要</h4>
+        <p style="font-size:0.87rem; line-height:1.68; color:var(--text-secondary);">${book.takeaway}</p>
       </div>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
         ${openBtn}
-        <a class="code-btn" href="${book.openlibrary_url}" target="_blank" rel="noopener" style="text-decoration:none;">📚 Open Library 馆藏</a>
-        <a class="code-btn" href="${book.amazon_url}" target="_blank" rel="noopener" style="text-decoration:none;">🛒 Amazon 正版检索</a>
-        <a class="code-btn" href="${book.scholar_url}" target="_blank" rel="noopener" style="text-decoration:none;">🎓 Google Scholar</a>
+        <a class="code-btn" href="${book.openlibrary_url}" target="_blank" rel="noopener">Open Library</a>
+        <a class="code-btn" href="${book.amazon_url}" target="_blank" rel="noopener">Amazon</a>
+        <a class="code-btn" href="${book.scholar_url}" target="_blank" rel="noopener">Google Scholar</a>
       </div>
     `;
 
@@ -1688,13 +1693,29 @@ with redirect_stdout(_out), redirect_stderr(_err):
 
     // Daily check-in
     
-    // Sidebar toggle (Desktop & Mobile)
+    // Sidebar toggle (Desktop collapse / Mobile drawer)
     document.getElementById("sidebarToggleBtn")?.addEventListener("click", () => {
       const sb = document.getElementById("courseSidebar");
-      if (sb) {
-        sb.style.display = "";
-        sb.classList.toggle("mobile-open");
+      const bd = document.getElementById("sidebarBackdrop");
+      if (!sb) return;
+      if (window.innerWidth <= 1024) {
+        const opened = sb.classList.toggle("mobile-open");
+        sb.classList.remove("collapsed");
+        if (bd) bd.classList.toggle("open", opened);
+      } else {
         sb.classList.toggle("collapsed");
+      }
+    });
+
+    document.getElementById("sidebarBackdrop")?.addEventListener("click", () => {
+      this.closeMobileSidebar();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        this.closeDiagramLightbox();
+        this.closeModal();
+        this.closeMobileSidebar();
       }
     });
 
