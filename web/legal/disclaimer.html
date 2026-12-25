@@ -1,47 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Financial &amp; Educational Disclaimer | InvestLearning</title>
   <meta name="description" content="InvestLearning Financial, Educational, and Hypothetical Backtest Performance Disclaimer. Educational purpose only; not investment or financial advice.">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/legal/disclaimer.html">
-  <style>
-    :root { --bg: #faf9f6; --surface: #ffffff; --ink: #18191c; --muted: #656058; --accent: #1e3a5f; --border: #e5dfd5; --warn-bg: #fff8f3; --warn-border: #d97757; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    nav { display: flex; gap: 16px; flex-wrap: wrap; }
-    main { max-width: 820px; margin: 36px auto; padding: 0 20px 60px; }
-    article { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 32px; }
-    h1 { font-family: Georgia, "Newsreader", serif; font-size: 1.9rem; margin: 0 0 8px; }
-    h2 { font-family: Georgia, "Newsreader", serif; font-size: 1.2rem; margin: 28px 0 10px; color: var(--accent); }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
-    .notice { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 16px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 0.94rem; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; }
-    footer { max-width: 820px; margin: 0 auto 40px; padding: 16px 20px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
 </head>
 <body>
-  <header>
-    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
-    <nav>
-      <a href="../en/index.html">English Overview</a>
-      <a href="../index.html">Interactive Platform</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg>
+        </span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../en/index.html">English Hub</a>
+        <a href="../index.html">Interactive Platform</a>
+        <a href="disclaimer.html" class="active">Disclaimer</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../en/index.html" class="ed-pill-link">Overview</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
   </header>
-  <main>
-    <article>
-      <h1>Financial &amp; Educational Disclaimer</h1>
-      <div class="meta">Effective Date: 2026-12-25 · Applies to InvestLearning Website, Static Lesson Pages, Notebooks, and Quant MCP Server</div>
 
-      <div class="notice">
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">LEGAL &amp; COMPLIANCE</div>
+      <h1>Financial &amp; Educational Disclaimer</h1>
+      <div class="ed-meta-row">
+        <span class="ed-pill">Effective: 2026-12-25</span>
+        <span class="ed-pill">Website · Lessons · Notebooks · MCP Server</span>
+      </div>
+
+      <div class="ed-disclaimer">
         <strong>Educational Purpose Only — Not Financial or Investment Advice.</strong>
         InvestLearning is an open-source educational curriculum and quantitative engineering toolkit. Nothing published on this site, in its repositories, notebooks, interactive calculators, live macro snapshots, or MCP server outputs constitutes personalized or general financial, investment, trading, legal, or tax advice.
       </div>
@@ -54,7 +57,7 @@
       <ul>
         <li>Unlike actual trading records, simulated results do not represent real trading or actual capital at risk.</li>
         <li>Backtests are designed with the benefit of hindsight and cannot fully account for market impact, sudden liquidity freezes, borrow constraints, regime shifts, or operational failures.</li>
-        <li>Past performance—whether historical or simulated—is never a guarantee or reliable indicator of future results.</li>
+        <li>Past performance, whether historical or simulated, is never a guarantee or reliable indicator of future results.</li>
       </ul>
 
       <h2>3. Market Data &amp; Calculation Accuracy</h2>
@@ -67,9 +70,21 @@
       <p><strong>仅限教育与学术研究用途，绝不构成任何投资建议：</strong>InvestLearning 为开源量化金融工程教学项目，非任何国家或地区的持牌投资顾问、证券或期货咨询机构（与 SEC、FINRA、FCA、中国证监会等监管机构无任何注册或隶属关系）。全站课程讲义、实时宏观数据看板、数学模型、Python 代码及 MCP 工具输出均仅供教学演示与学术研究，所有历史回测与模拟数据均存在固有局限性，不代表未来实际收益。市场有风险，投资需独立判断并自担全部风险。</p>
     </article>
   </main>
-  <footer>
-    <span>© InvestLearning Contributors · MIT License</span>
-    <span><a href="disclaimer.html">Disclaimer</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Contributors · MIT License</span>
+      <div class="ed-footer-links">
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="../index.html">Home</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function(){var S='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',M='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',b=document.getElementById('edThemeToggle');function u(){if(b)b.innerHTML=document.documentElement.getAttribute('data-theme')==='dark'?S:M;}u();if(b)b.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('investlearning_theme',n);}catch(e){}u();});})();
+  </script>
 </body>
 </html>

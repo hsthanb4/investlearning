@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,88 +12,96 @@
   <meta property="og:description" content="黑天鹅防御与反脆弱杠铃策略 (Portfolio Theory &amp; Risk Sizing): 本课引入极值理论（EVT）与塔勒布“90%超短国债 + 10%深度虚值期权”的反脆弱杠铃架构，实现危机时刻的非对称暴利。至此，数学层面的仓位与风控规则已完美无瑕；但为什么无数懂凯利公式和止损规则的人在实盘中依然会满仓死扛到爆仓？下一…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m06_l05.html">
   <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "黑天鹅防御与反脆弱杠铃策略 — Module 06 Lesson 05", "description": "黑天鹅防御与反脆弱杠铃策略 (Portfolio Theory & Risk Sizing): 本课引入极值理论（EVT）与塔勒布“90%超短国债 + 10%深度虚值期权”的反脆弱杠铃架构，实现危机时刻的非对称暴利。至此，数学层面的仓位与风控规则已完美无瑕；但为什么无数懂凯利公式和止损规则的人在实盘中依然会满仓死扛到爆仓？下一…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l05.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "深入解构 投资组合与仓位风控 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握极值理论（EVT）超阈值模型（POT）对极端尾部风险的量化建模。", "掌握标准：能够跳出线性均值方差框架，利用凸性（Convexity）在系统性危机中实现非对称暴利，让投资系统具备越受外力冲击越具弹性的反脆弱生命力。"]}</script>
-  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
-nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
-main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
-h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
-h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
-h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
-.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
-.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
-.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
-.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
-.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
-.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
-.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
-.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
-.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
-.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
-.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
-.kpi-sub { font-size:0.78rem; color:var(--muted); }
-.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
-.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
-.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
-.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
-.lesson-links li { margin:6px 0; font-size:0.86rem; }
-.lesson-links a { color:var(--ink); text-decoration:none; }
-.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
-.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
-pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
-footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-footer a { color:var(--muted); text-decoration:none; }
-footer a:hover { color:var(--accent); }</style>
 </head>
 <body>
-  <header>
-    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
-    <nav>
-      <a href="../en/index.html">English Overview</a>
-      <a href="../index.html#m06_l05">Interactive Lesson</a>
-      <a href="../llms.txt">llms.txt</a>
-      <a href="../legal/disclaimer.html">Disclaimer</a>
-    </nav>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../en/index.html">English Hub</a>
+        <a href="../index.html#m06_l05" class="active">Interactive Lesson</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
   </header>
-  <main>
-    <article class="card">
-      <div class="eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 05</div>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 05</div>
       <h1>黑天鹅防御与反脆弱杠铃策略</h1>
-      <div class="meta-row">
-        <span class="pill">ID: m06_l05</span>
-        <span class="pill">Module: 投资组合与仓位风控</span>
-        <span class="pill">Est. Study Time: 55 分钟</span>
-        <span class="pill">MIT Open-Source</span>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m06_l05</span>
+        <span class="ed-pill">投资组合与仓位风控</span>
+        <span class="ed-pill">55 分钟</span>
+        <span class="ed-pill">MIT Open-Source</span>
       </div>
       <p><strong>Curriculum Context:</strong> 本课引入极值理论（EVT）与塔勒布“90%超短国债 + 10%深度虚值期权”的反脆弱杠铃架构，实现危机时刻的非对称暴利。至此，数学层面的仓位与风控规则已完美无瑕；但为什么无数懂凯利公式和止损规则的人在实盘中依然会满仓死扛到爆仓？下一模块（模块07）将直面投资中最难攻克的堡垒——人性与大脑生理缺陷。</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#m06_l05">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
-        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="../index.html#m06_l05">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
-    <section class="card">
+    <section class="ed-article-card">
       <h2>Learning Objectives</h2>
       <ul><li>核心内容：掌握极值理论（EVT）超阈值模型（POT）对极端尾部风险的量化建模。</li><li>掌握标准：能够跳出线性均值方差框架，利用凸性（Convexity）在系统性危机中实现非对称暴利，让投资系统具备越受外力冲击越具弹性的反脆弱生命力。</li></ul>
       <h2>First-Principles Intuition</h2><p>什么是“脆弱”、“强韧”与“反脆弱（Antifragile）”？玻璃杯摔在地上就碎了，叫脆弱；塑料杯摔在地上不碎但也没变好，叫强韧；而神话里的九头蛇，你砍掉它一个头，它反而长出两个新头变得更强，这就叫“反脆弱”！塔勒布的“杠铃配置”就是把 90% 的钱放进绝对不会碎的保险箱（国债/存款），只拿 10% 的钱去买“一旦发生大股灾就会暴涨 50 倍”的虚值期权或极高弹性资产。平时最多损失一点利息，一旦爆发金融危机，别人倾家荡产，你的 10% 暴赚 5 倍让总资产直接起飞！</p>
       <h2>Core Review Questions</h2><ul><li>塔勒布反脆弱杠铃策略（Barbell Strategy）对中间派平庸资产的彻底否定：为什么将 85%~90% 资金置于零违约风险的超短国债，同时将 10%~15% 资金配置于具有极端凸性（Convexity）的虚值看跌期权，其抗脆弱性远高于持有 100%“中等风险、中等收益”的普通股债混合组合？从极端黑天鹅事件下的生存概率推导。</li><li>收益率分布的高阶矩：负偏度（Negative Skewness）与超额厚尾峰度（Excess Kurtosis）：为什么在量化私募基金中，单纯看年化夏普比率高达 3.0 的策略往往是潜伏的巨型炸弹（如压路机前捡硬币的卖出深度虚值期权策略）？如何通过高阶统计矩穿透识别其隐蔽的尾部穿仓风险？</li></ul>
     </section>
 
-    <div class="disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="pager"><a class="btn" href="m06_l04.html">← Previous: 尾部风险度量 (CVaR) 与回撤熔断</a><a class="btn" href="m07_l01.html">Next: 前景理论与处置效应克服 →</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l04.html">Previous: 尾部风险度量 (CVaR) 与回撤熔断</a><a class="ed-btn ed-btn-sm" href="m07_l01.html">Next: 前景理论与处置效应克服</a></div>
   </main>
-  <footer>
-    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
-    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../legal/terms.html">Terms</a>
+        <a href="../legal/privacy.html">Privacy</a>
+        <a href="../index.html">Home</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
