@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>真实滑点与交易税费撮合仿真 | Module 10: System Architecture &amp; Execution Engineering | InvestLearning</title>
+  <meta name="description" content="真实滑点与交易税费撮合仿真 (System Architecture &amp; Execution Engineering): 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10…">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m10_l02.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="真实滑点与交易税费撮合仿真 | InvestLearning">
+  <meta property="og:description" content="真实滑点与交易税费撮合仿真 (System Architecture &amp; Execution Engineering): 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10…">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m10_l02.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "真实滑点与交易税费撮合仿真 — Module 10 Lesson 02", "description": "真实滑点与交易税费撮合仿真 (System Architecture & Execution Engineering): 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "深入解构 量化系统架构与实盘工程 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握微观限价订单簿队列排队撮合仿真原理。", "掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m10_l02">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 10 · System Architecture &amp; Execution Engineering · Lesson 02</div>
+      <h1>真实滑点与交易税费撮合仿真</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m10_l02</span>
+        <span class="pill">Module: 量化系统架构与实盘工程</span>
+        <span class="pill">Est. Study Time: 40 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 即使代码没有偷看未来（L01），如果回测假设“都能按收盘价无限量免税成交”，依然是纸上富贵。本课承接模块02的微观结构，构建包含 A 股最低 5 元佣金、印花税、平方根冲击滑点与单 Bar 成交量上限（10%）的高保真撮合引擎；有了撮合器，下一课（L03）将下沉至底层数据管道。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m10_l02">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：掌握微观限价订单簿队列排队撮合仿真原理。</li><li>掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。</li></ul>
+      <h2>First-Principles Intuition</h2><p>纸上谈兵的将军总以为部队一秒钟能瞬移十公里、粮草不花一分钱；很多策略在电脑回测里每年赚 50%，一上实盘却亏 20%，为什么？因为回测时忘了算“过路费和拥堵费”！在 A 股，每卖一次股票国家要收 0.05% 印花税、券商要收佣金（不满 5 块钱还要按 5 块钱硬收！）、盘口吃单还要亏 0.2% 滑点。如果你写一个每天买卖一次的高频倒手策略，一年 250 个交易日下来，光是交给税务局、券商和盘口滑点的摩擦费就高达本金的 60% 以上，纯属给券商打工！</p>
+      <h2>Core Review Questions</h2><ul><li>为什么小市值高换手策略（例如年化单边换手率 50~100 倍）在扣除万分之五滑点与真实交易成本后，纸面上 80% 的年化超额收益往往会断崖式暴跌至负收益？请从摩擦成本复利损耗的角度定量推导。</li><li>在基于分钟 Bar 的事件驱动回测中，如果某个 Bar 内限价买单价格为 10.20 元，而该 Bar 的价格区间为 [Low=10.00, High=10.50]，真实市场成交量仅为 500 手（50,000 股），策略下单量为 2,000 手（200,000 股）。为什么绝不能允许这 2,000 手在当前 Bar 全部以 10.20 元成交？如何设计合理的局部成交与排队结转机制？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m10_l01.html">← Previous: 回测前视偏差与幸存者偏差审计</a><a class="btn" href="m10_l03.html">Next: 价格复权算法与时序数据对齐 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

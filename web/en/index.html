@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvestLearning | Open-Source Quantitative Finance Curriculum &amp; Quant MCP Server</title>
+  <meta name="description" content="Global open-source quantitative finance curriculum (10 modules, 46 lessons), live Federal Reserve net liquidity snapshot, browser Pyodide Python sandbox, and deterministic Quant Finance MCP server for AI Agents.">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
+  <meta property="og:description" content="10 modules, 46 lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 5 deterministic Quant MCP tools.">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum", "description": "Open-source 10-module, 46-lesson quantitative finance curriculum with Pyodide browser Python execution and deterministic Quant MCP server for humans and AI Agents.", "url": "https://hsthanb4.github.io/investlearning/en/", "inLanguage": ["en", "zh-CN"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="index.html">InvestLearning · Global Quant &amp; Agent Hub</a>
+    <nav>
+      <a href="#macro">Live Macro</a>
+      <a href="#curriculum">Curriculum (46 Lessons)</a>
+      <a href="#mcp">Quant MCP Server</a>
+      <a href="#roadmap">Access &amp; Roadmap</a>
+      <a href="../index.html?lang=en">Interactive App</a>
+      <a href="../index.html?lang=zh">中文主站</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="eyebrow">Open-Source Quantitative Finance for Humans &amp; AI Agents</div>
+      <h1>First-Principles Quantitative Finance Curriculum &amp; Deterministic Quant MCP Tools</h1>
+      <p>InvestLearning is a transparent, MIT-licensed quantitative engineering project combining <strong>10 structured modules (46 lessons)</strong>, interactive browser charts, real client-side <strong>Pyodide (WASM Python)</strong> execution, daily Federal Reserve liquidity snapshots, and a zero-hallucination <strong>Quant Finance MCP Server</strong>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html?lang=en">Launch Interactive Platform →</a>
+        <a class="btn btn-accent" href="#mcp">Connect Quant MCP Server</a>
+        <a class="btn" href="../llms.txt">llms.txt</a>
+        <a class="btn" href="../.well-known/agent-card.json">A2A Agent Card</a>
+        <a class="btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </section>
+
+    <section class="card" id="macro">
+      <div class="eyebrow">Live Macro Liquidity Snapshot</div>
+      <h2>Federal Reserve Net Liquidity &amp; Market Regime</h2>
+      <p style="font-size:0.86rem;color:var(--muted);">Updated: <span id="enUpdatedAt">2026-12-24 19:37 UTC</span> · Source: <span id="enSource">Federal Reserve (FRED H.4.1 / DGS) &amp; Global Market Feeds</span></p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Fed Net Liquidity</div>
+          <div class="kpi-val" id="enNetLiq">$5873.0 B</div>
+          <div class="kpi-sub" id="enNetLiqSub">WALCL $6743.1B − TGA $867.5B − RRP $2.6B (2026-12-09)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">4-Week Impulse</div>
+          <div class="kpi-val" id="enImpulse">0.49%</div>
+          <div class="kpi-sub">Baseline 4W ago: $5844.2 B</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">US 10Y − 2Y Spread</div>
+          <div class="kpi-val" id="enSpread">14 bps</div>
+          <div class="kpi-sub" id="enYcSub">10Y 4.92% / 2Y 4.78% (2026-12-09)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">CBOE VIX / DXY</div>
+          <div class="kpi-val" id="enVixDxy">20.73 / 124.59</div>
+          <div class="kpi-sub">VIX (2026-12-09) · DXY (2026-12-04)</div>
+        </div>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0;">JSON feed: <a href="../js/live-market-data.json"><code>../js/live-market-data.json</code></a> · Also accessible to AI Agents via the <code>get_macro_liquidity</code> MCP tool.</p>
+    </section>
+
+    <section class="card" id="curriculum">
+      <div class="eyebrow">Complete Syllabus · 10 Modules · 46 Static &amp; Interactive Lessons</div>
+      <h2>Curriculum Architecture</h2>
+      <p>Every lesson has a crawlable static overview page (with Schema.org metadata) and deep-links straight into the interactive workbook (<code>../index.html#&lt;lesson_id&gt;</code>).</p>
+      <div class="mod-grid"><div class="mod-card"><div class="eyebrow">Module 01 · 5 Lessons</div><h3>Macroeconomics &amp; Liquidity Cycles</h3><div style="font-size:0.82rem;color:var(--muted);">宏观经济与流动性传导</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m01_l01.html">央行资产负债表与净流动性</a> (<a href="../index.html#m01_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m01_l02.html">国债收益率曲线与利差倒挂</a> (<a href="../index.html#m01_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m01_l03.html">库存周期与大类资产轮动</a> (<a href="../index.html#m01_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m01_l04.html">汇率机制与跨境资本流动</a> (<a href="../index.html#m01_l04" style="color:var(--warm);">interactive</a>)</li><li><code>L05</code> <a href="../lessons/m01_l05.html">全天候资产配置策略</a> (<a href="../index.html#m01_l05" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 02 · 5 Lessons</div><h3>Market Microstructure &amp; Order Flow</h3><div style="font-size:0.82rem;color:var(--muted);">市场微观结构与订单流</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m02_l01.html">限价订单簿与微观撮合机制</a> (<a href="../index.html#m02_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m02_l02.html">涨跌停制度与流动性枯竭</a> (<a href="../index.html#m02_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m02_l03.html">订单流不平衡 (OFI) 预测</a> (<a href="../index.html#m02_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m02_l04.html">交易冲击成本与拆单算法</a> (<a href="../index.html#m02_l04" style="color:var(--warm);">interactive</a>)</li><li><code>L05</code> <a href="../lessons/m02_l05.html">龙虎榜席位与主力资金追踪</a> (<a href="../index.html#m02_l05" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 03 · 5 Lessons</div><h3>Fundamental Analysis &amp; Valuation</h3><div style="font-size:0.82rem;color:var(--muted);">现代基本面财务建模</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m03_l01.html">财务三表勾稽与杜邦分析</a> (<a href="../index.html#m03_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m03_l02.html">财务造假识别与 M-Score 模型</a> (<a href="../index.html#m03_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m03_l03.html">商业护城河与投入资本回报率 (ROIC)</a> (<a href="../index.html#m03_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m03_l04.html">自由现金流折现 (DCF) 估值</a> (<a href="../index.html#m03_l04" style="color:var(--warm);">interactive</a>)</li><li><code>L05</code> <a href="../lessons/m03_l05.html">相对估值法与周期股博弈</a> (<a href="../index.html#m03_l05" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 04 · 5 Lessons</div><h3>Price Action &amp; Quantitative Technicals</h3><div style="font-size:0.82rem;color:var(--muted);">价格行为学与技术分析</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m04_l01.html">价格行为学与趋势结构突破</a> (<a href="../index.html#m04_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m04_l02.html">机构订单块与假突破识别</a> (<a href="../index.html#m04_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m04_l03.html">底部反转形态量化识别</a> (<a href="../index.html#m04_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m04_l04.html">布林带波动率挤压策略</a> (<a href="../index.html#m04_l04" style="color:var(--warm);">interactive</a>)</li><li><code>L05</code> <a href="../lessons/m04_l05.html">筹码分布与成交量加权均价 (VWAP)</a> (<a href="../index.html#m04_l05" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 05 · 5 Lessons</div><h3>Quantitative Multi-Factor &amp; StatArb</h3><div style="font-size:0.82rem;color:var(--muted);">量化多因子与统计套利</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m05_l01.html">单因子有效性检验 (Rank IC)</a> (<a href="../index.html#m05_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m05_l02.html">Barra 多因子风险归因</a> (<a href="../index.html#m05_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m05_l03.html">协整检验与统计套利配对</a> (<a href="../index.html#m05_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m05_l04.html">机器学习因子合成与防过拟合</a> (<a href="../index.html#m05_l04" style="color:var(--warm);">interactive</a>)</li><li><code>L05</code> <a href="../lessons/m05_l05.html">截面动量与时序趋势双动量策略</a> (<a href="../index.html#m05_l05" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 06 · 5 Lessons</div><h3>Portfolio Theory &amp; Risk Sizing</h3><div style="font-size:0.82rem;color:var(--muted);">投资组合与仓位风控</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m06_l01.html">马科维茨均值-方差组合优化</a> (<a href="../index.html#m06_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m06_l02.html">风险平价 (Risk Parity) 模型</a> (<a href="../index.html#m06_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m06_l03.html">凯利公式与破产风险控制</a> (<a href="../index.html#m06_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m06_l04.html">尾部风险度量 (CVaR) 与回撤熔断</a> (<a href="../index.html#m06_l04" style="color:var(--warm);">interactive</a>)</li><li><code>L05</code> <a href="../lessons/m06_l05.html">黑天鹅防御与反脆弱杠铃策略</a> (<a href="../index.html#m06_l05" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 07 · 4 Lessons</div><h3>Behavioral Finance &amp; Psychology</h3><div style="font-size:0.82rem;color:var(--muted);">交易心理学与执行纪律</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m07_l01.html">前景理论与处置效应克服</a> (<a href="../index.html#m07_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m07_l02.html">开仓检查清单与自律状态机</a> (<a href="../index.html#m07_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m07_l03.html">交易日志与贝叶斯复盘归因</a> (<a href="../index.html#m07_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m07_l04.html">概率思维与正期望决策系统</a> (<a href="../index.html#m07_l04" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 08 · 4 Lessons</div><h3>Derivatives &amp; Volatility Hedging</h3><div style="font-size:0.82rem;color:var(--muted);">衍生品定价与波动率对冲</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m08_l01.html">期权定价原理与看跌保险策略</a> (<a href="../index.html#m08_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m08_l02.html">期权希腊字母与备兑收租策略</a> (<a href="../index.html#m08_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m08_l03.html">多腿期权组合与财报隐波陷阱</a> (<a href="../index.html#m08_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m08_l04.html">隐含波动率偏度与 VIX 恐慌指数</a> (<a href="../index.html#m08_l04" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 09 · 4 Lessons</div><h3>Special Situations &amp; Arbitrage</h3><div style="font-size:0.82rem;color:var(--muted);">特殊事件驱动与套利</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m09_l01.html">现金并购要约套利策略</a> (<a href="../index.html#m09_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m09_l02.html">可转债定价与双低轮动策略</a> (<a href="../index.html#m09_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m09_l03.html">指数成分股定期调整套利</a> (<a href="../index.html#m09_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m09_l04.html">企业分拆上市与破净烟蒂股投资</a> (<a href="../index.html#m09_l04" style="color:var(--warm);">interactive</a>)</li></ul></div><div class="mod-card"><div class="eyebrow">Module 10 · 4 Lessons</div><h3>System Architecture &amp; Execution Engineering</h3><div style="font-size:0.82rem;color:var(--muted);">量化系统架构与实盘工程</div><ul class="lesson-links"><li><code>L01</code> <a href="../lessons/m10_l01.html">回测前视偏差与幸存者偏差审计</a> (<a href="../index.html#m10_l01" style="color:var(--warm);">interactive</a>)</li><li><code>L02</code> <a href="../lessons/m10_l02.html">真实滑点与交易税费撮合仿真</a> (<a href="../index.html#m10_l02" style="color:var(--warm);">interactive</a>)</li><li><code>L03</code> <a href="../lessons/m10_l03.html">价格复权算法与时序数据对齐</a> (<a href="../index.html#m10_l03" style="color:var(--warm);">interactive</a>)</li><li><code>L04</code> <a href="../lessons/m10_l04.html">实盘前置风控网关与熔断机制</a> (<a href="../index.html#m10_l04" style="color:var(--warm);">interactive</a>)</li></ul></div></div>
+    </section>
+
+    <section class="card" id="mcp">
+      <div class="eyebrow">Deterministic Agent Infrastructure · Model Context Protocol (MCP)</div>
+      <h2>Quant Finance MCP Server (Zero-Hallucination Math)</h2>
+      <p>Connect Claude Desktop, Cursor, or custom AI Agents to <code>mcp-server/</code> over local <strong>stdio</strong> or <strong>HTTP Streamable JSON-RPC 2.0</strong> to execute deterministic quantitative finance calculations:</p>
+      <ul>
+        <li><code>get_macro_liquidity</code> — Structured Fed Net Liquidity (WALCL − TGA − RRP), 10Y-2Y yield curve, VIX, and DXY snapshot.</li>
+        <li><code>calc_kelly_position</code> — Exact full/half Kelly sizing, geometric growth drag (<code>g = μ − ½σ²</code>), and drawdown-aware sizing caps.</li>
+        <li><code>calc_portfolio_risk</code> — Annualized return, volatility, Sharpe, Sortino, Max Drawdown, and historical VaR/CVaR (95% &amp; 99%).</li>
+        <li><code>calc_option_greeks</code> — Exact Black-Scholes-Merton price, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility solver.</li>
+        <li><code>run_backtest_audit</code> — Strict anti-lookahead (<code>signal[t-1] × return[t]</code>) backtest with commission/slippage bps and lookahead-bias audit flags.</li>
+      </ul>
+      <pre><code># Local stdio MCP server (free, Node &gt;= 18, zero external dependencies)
+node mcp-server/src/server.mjs
+
+# HTTP Streamable JSON-RPC endpoint (POST /mcp, optional X-API-Key / 402 billing hook)
+MCP_TRANSPORT=http PORT=8787 node mcp-server/src/server.mjs</code></pre>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0;">See <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener"><code>mcp-server/README.md</code></a>, <code>mcp-server/openapi.json</code>, and <a href="../.well-known/agent-card.json"><code>.well-known/agent-card.json</code></a>.</p>
+    </section>
+
+    <section class="card" id="roadmap">
+      <div class="eyebrow">Transparent Access &amp; Roadmap</div>
+      <h2>Pricing &amp; Open-Source Roadmap</h2>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Open Curriculum &amp; Local MCP</div>
+          <div class="kpi-val">$0 (MIT)</div>
+          <div class="kpi-sub">All 46 lessons, Notebooks, browser Pyodide sandbox, and local stdio/HTTP Quant MCP server remain free and open-source.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Managed Quant MCP API (Planned)</div>
+          <div class="kpi-sub" style="margin-top:6px;">Metered HTTP endpoint with <code>X-API-Key</code> authentication and HTTP <code>402 Payment Required</code> quota middleware already built into <code>mcp-server/</code>.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Upcoming Milestones</div>
+          <div class="kpi-sub" style="margin-top:6px;">Full English lesson prose translations, additional FRED/BIS macro feeds, and expanded derivatives surface diagnostics.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial or Investment Advice:</strong> InvestLearning is an open-source educational project and is not registered with the SEC, FINRA, CFTC, FCA, CSRC, or any financial regulator. Hypothetical and backtested results have inherent limitations and do not guarantee future performance. Read our <a href="../legal/disclaimer.html">Disclaimer</a>, <a href="../legal/terms.html">Terms of Use</a>, and <a href="../legal/privacy.html">Privacy Policy</a>.
+    </div>
+  </main>
+
+  <footer>
+    <span>© InvestLearning Contributors · MIT License</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../llms.txt">llms.txt</a> · <a href="../index.html">Chinese Edition</a></span>
+  </footer>
+
+  <script>
+    fetch('../js/live-market-data.json?t=' + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.metrics) return;
+        const f = data.metrics.fed_liquidity || {};
+        const y = data.metrics.yield_curve || {};
+        const v = data.metrics.vix || {};
+        const d = data.metrics.dxy || {};
+        const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+        set('enUpdatedAt', data.updated_at);
+        set('enSource', data.source);
+        if (f.net_liquidity_b !== undefined) set('enNetLiq', '$' + f.net_liquidity_b + ' B');
+        if (f.impulse_4w_pct !== undefined) set('enImpulse', (f.impulse_4w_pct >= 0 ? '+' : '') + f.impulse_4w_pct + '%');
+        if (y.spread_bps !== undefined) set('enSpread', (y.spread_bps >= 0 ? '+' : '') + y.spread_bps + ' bps');
+        if (v.value !== undefined && d.value !== undefined) set('enVixDxy', v.value + ' / ' + d.value);
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>期权希腊字母与备兑收租策略 | Module 08: Derivatives &amp; Volatility Hedging | InvestLearning</title>
+  <meta name="description" content="期权希腊字母与备兑收租策略 (Derivatives &amp; Volatility Hedging): 上一课（L01）掌握了期权定价总公式，本课将其拆解为 Delta（方向）、Gamma（凸性加速度）、Theta（时间衰减）与 Vega（波动率），重点传授最适合普通人的“备兑开仓（Covered Call）”收租策略与机构动态…">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m08_l02.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="期权希腊字母与备兑收租策略 | InvestLearning">
+  <meta property="og:description" content="期权希腊字母与备兑收租策略 (Derivatives &amp; Volatility Hedging): 上一课（L01）掌握了期权定价总公式，本课将其拆解为 Delta（方向）、Gamma（凸性加速度）、Theta（时间衰减）与 Vega（波动率），重点传授最适合普通人的“备兑开仓（Covered Call）”收租策略与机构动态…">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m08_l02.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "期权希腊字母与备兑收租策略 — Module 08 Lesson 02", "description": "期权希腊字母与备兑收租策略 (Derivatives & Volatility Hedging): 上一课（L01）掌握了期权定价总公式，本课将其拆解为 Delta（方向）、Gamma（凸性加速度）、Theta（时间衰减）与 Vega（波动率），重点传授最适合普通人的“备兑开仓（Covered Call）”收租策略与机构动态…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "深入解构 衍生品定价与波动率对冲 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：推导期权希腊字母矩阵（Delta 价格敏感度、Gamma 凸性、Vega 波动率敏感度、Theta 时间价值衰减）。", "掌握标准：深刻理解期权买方与卖方的非对称风险特征"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m08_l02">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 08 · Derivatives &amp; Volatility Hedging · Lesson 02</div>
+      <h1>期权希腊字母与备兑收租策略</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m08_l02</span>
+        <span class="pill">Module: 衍生品定价与波动率对冲</span>
+        <span class="pill">Est. Study Time: 40 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 上一课（L01）掌握了期权定价总公式，本课将其拆解为 Delta（方向）、Gamma（凸性加速度）、Theta（时间衰减）与 Vega（波动率），重点传授最适合普通人的“备兑开仓（Covered Call）”收租策略与机构动态 Delta 对冲；掌握单腿期权后，下一课（L03）将进阶至多腿组合策略。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m08_l02">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：推导期权希腊字母矩阵（Delta 价格敏感度、Gamma 凸性、Vega 波动率敏感度、Theta 时间价值衰减）。</li><li>掌握标准：深刻理解期权买方与卖方的非对称风险特征</li></ul>
+      <h2>First-Principles Intuition</h2><p>开汽车时你只需要看速度表（股票只有涨跌一个维度）；但开飞机时，飞行员必须同时盯住四个仪表盘——这就是期权的四个希腊字母：【Delta】是飞机的当前航向速度（股价涨1块，期权涨几毛）；【Gamma】是踩油门时的推背加速度（股价越涨，Delta 变得越快）；【Theta】是油箱里的漏油速度（哪怕股价一动不动，期权每天也在自动贬值缩水）；【Vega】是窗外的狂风颠簸度（市场越恐慌、波动率越大，期权这把伞就卖得越贵）！</p>
+      <h2>Core Review Questions</h2><ul><li>为什么期权卖方（Short Gamma / Short Vega）在平稳温和市场中每天稳收 Theta 时间价值，但在突发黑天鹅暴跌时可能瞬间爆仓破产？</li><li>什么是“伽马挤压（Gamma Squeeze）”？2021 年美股 GameStop (GME) 散户轧空事件中，做市商的动态 Delta 对冲如何沦为火上浇油的暴涨推手？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m08_l01.html">← Previous: 期权定价原理与看跌保险策略</a><a class="btn" href="m08_l03.html">Next: 多腿期权组合与财报隐波陷阱 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>

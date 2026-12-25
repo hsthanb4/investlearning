@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InvestLearning | 投资与量化金融体系课程 (Anthropic Edition)</title>
-  <meta name="description" content="全球顶级对冲基金与专业投资机构的核心认知体系。涵盖宏观周期、订单流微观结构、现代基本面建模、量化多因子统计套利、衍生品定价与分布式交易系统工程。">
+  <title>InvestLearning | Open-Source Quantitative Finance & Engineering Curriculum</title>
+  <meta name="description" content="Open-source quantitative finance curriculum (10 modules, 46 lessons) covering macro liquidity, market microstructure, financial modeling, multi-factor research, risk sizing, derivatives pricing, and execution engineering. Educational purpose only.">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=20261027_v35">
+  <link rel="stylesheet" href="css/style.css?v=20261225_v36">
   
   <!-- KaTeX High-Performance Math Engine (Vendored Local + Cloudflare Fast CDN Fallback) -->
   <link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
@@ -30,7 +33,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
           </div>
           <span>InvestLearning</span>
-          <span class="brand-badge">INSTITUTIONAL</span>
+          <span class="brand-badge">OPEN QUANT</span>
         </a>
       </div>
 
@@ -41,6 +44,8 @@
       </nav>
 
       <div class="nav-right-actions">
+        <a href="en/index.html" class="code-btn" style="padding:5px 10px; font-size:0.78rem; text-decoration:none;" title="English Overview & Quant MCP Docs">EN Docs</a>
+        <button class="code-btn" id="localeToggleBtn" style="padding:5px 10px; font-size:0.78rem; cursor:pointer;" onclick="app.toggleLocale()" title="切换中文/English界面模式">中文 / EN</button>
 
 
         <!-- Theme Toggle -->
@@ -82,27 +87,30 @@
              ========================================================= -->
         <section class="overview-section" id="overviewSection" style="display:block;">
           <div class="overview-hero-header">
-            <div class="overview-eyebrow">INSTITUTIONAL QUANTITATIVE FINANCE CURRICULUM</div>
+            <div class="overview-eyebrow">OPEN-SOURCE QUANTITATIVE FINANCE CURRICULUM</div>
             <h1 class="display-title" style="font-size:2.4rem; margin:10px 0 14px;">
               投资与量化金融体系课程 <em>InvestLearning</em>
             </h1>
             <p style="font-size:1.02rem; line-height:1.75; color:var(--text-secondary); max-width:880px; margin-bottom:20px;">
-              本课程由资深量化投研与对冲基金风控团队打造，严格对标标杆开源课程 <code>hpclearning</code> 的工业级学术标准。
-              全站坚持<strong>冷静的第一性原理</strong>、<strong>视线即达三位一体就近排版</strong>与 <strong>Anthropic 极简素雅三色美学</strong>，
-              全面贯通从宏观流动性、微观订单簿、财报估值、价格行为学到多因子算法、凯利仓位风控与衍生品对冲的完整资本复利闭环。
+              本项目是一套面向全球量化学习者、工程师与 AI Agent 的开源金融工程课程体系，参考开源课程 <code>hpclearning</code> 的结构化教学标准编写。
+              全站坚持<strong>冷静的第一性原理</strong>、<strong>可复现的数学推导与真实代码执行</strong>与<strong>极简素雅阅读排版</strong>，
+              系统贯通宏观流动性、微观订单簿、财报估值、价格行为学、多因子模型、凯利仓位风控与衍生品定价的完整知识闭环（仅限教育与学术研究用途，不构成投资建议）。
             </p>
-            <div style="display:flex; gap:12px; margin-bottom:28px;">
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px;">
               <button class="code-btn" style="padding:10px 22px; font-size:0.92rem; background:var(--claude-terracotta); color:#fff; border-color:var(--claude-terracotta); font-weight:600;" onclick="app.selectLesson(0, 0); app.switchMainView('curriculum');">
                 👉 进入课程研习 (从第 01 课开始)
               </button>
               <button class="code-btn" style="padding:10px 20px; font-size:0.92rem; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); font-weight:600;" onclick="app.switchMainView('library');">
-                🏛️ 查阅 50 本经典文献文库
+                🏛️ 查阅 51 本经典文献索引
               </button>
+              <a href="en/index.html" class="code-btn" style="padding:10px 20px; font-size:0.92rem; background:var(--bg-secondary); border:1px solid var(--border-primary); color:var(--text-primary); font-weight:600; text-decoration:none;">
+                🌐 English &amp; Quant MCP Guide
+              </a>
             </div>
           </div>
 
-          <!-- AI Productivity Notice (Only Displayed Here) -->
-          <div class="callout callout-note" style="margin-bottom:32px;">
+          <!-- Regional AI Tooling Notice (Chinese Locale Only) -->
+          <div class="callout callout-note" id="cnAiCallout" style="margin-bottom:32px;">
             <div class="callout-title">💡 必备科研与量化开发生产力：海外 AI 充值渠道推荐</div>
             <div class="callout-body">
               在量化策略研发、高频回测编写与算法调试中，如需高频订阅海外 AI 服务（Codex、Claude、Gemini、Grok 会员及 API 接口）：推荐使用 
@@ -749,14 +757,31 @@
           <div id="quantResultDashboardContainer" style="margin-bottom:20px;"></div>
           <div class="code-container">
             <div class="code-header-bar">
-              <span class="code-lang-tag">Python 3.12 / NumPy / Pandas</span>
-              <div class="code-actions">
-                <button class="code-btn" onclick="navigator.clipboard.writeText(document.getElementById('lessonCodeContent').innerText); app.showToast('代码已成功复制到剪贴板！', 'info');">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="code-lang-tag">Python (Pyodide WASM Real Sandbox)</span>
+                <span id="pyodideStatusBadge" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">未加载 (点击运行按需初始化)</span>
+              </div>
+              <div class="code-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="code-btn" id="runPyodideBtn" style="background:var(--claude-terracotta); color:#fff; border-color:var(--claude-terracotta); font-weight:600;" onclick="app.runCodeTest()">
+                  ▶ 运行 Python &amp; Assert
+                </button>
+                <button class="code-btn" onclick="app.resetLessonCode()">
+                  ↺ 重置代码
+                </button>
+                <button class="code-btn" onclick="navigator.clipboard.writeText(document.getElementById('workbenchEditor')?.value || document.getElementById('lessonCodeContent')?.innerText || ''); app.showToast('代码已成功复制到剪贴板！', 'info');">
                   复制实现
                 </button>
               </div>
             </div>
-            <pre class="code-pre" id="lessonCodeContent"></pre>
+            <textarea id="workbenchEditor" class="pyodide-editor" spellcheck="false" aria-label="Python Code Sandbox Editor"></textarea>
+            <pre class="code-pre" id="lessonCodeContent" style="display:none;"></pre>
+            <div class="pyodide-console-wrap">
+              <div class="pyodide-console-header">
+                <span>终端输出 (Real stdout / stderr)</span>
+                <span id="workbenchScoreBadge" class="lesson-badge" style="font-size:0.72rem;">待运行</span>
+              </div>
+              <pre class="pyodide-console" id="workbenchConsole">点击「▶ 运行 Python &amp; Assert」在浏览器 Pyodide WebAssembly 中真实执行代码。离线或需完整依赖时，请在本地运行 jupyter lab 或 python3 test_all_answers.py。</pre>
+            </div>
           </div>
         </section>
 
@@ -779,17 +804,17 @@
         
 
         <!-- =========================================================
-             ANNA'S ARCHIVE CLASSICAL FINANCE LIBRARY SECTION
+             CLASSICAL QUANTITATIVE FINANCE REFERENCE LIBRARY SECTION
              ========================================================= -->
         <section class="library-section" id="librarySection" style="display:none;">
           <div class="library-header-bar">
             <div>
               <h2 style="font-size:1.35rem; font-weight:800; color:var(--text-primary); display:flex; align-items:center; gap:8px;">
                 <span>🏛️</span>
-                <span>Anna's Archive 经典文库检索中心</span>
+                <span>经典金融与量化文献索引库</span>
               </h2>
               <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
-                精选 50+ 本世界顶级投资经典与量化工程名著，支持直达去中心化开放知识库检索原著。
+                精选 51 本投资、金融工程与量化系统经典著作，提供官方开放获取直链及 Open Library / Amazon / Google Scholar 正版检索入口。
               </div>
             </div>
 
@@ -858,14 +883,19 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <div>
-        <div style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">InvestLearning 现代投资与量化工程通识课程</div>
-        <div style="font-size:0.75rem;">严谨 • 科学 • 遍历性 • 期望值驱动 | 本项目所有代码与算法均遵循 MIT 开源协议</div>
+      <div style="max-width:760px;">
+        <div style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">InvestLearning · Open-Source Quantitative Finance Curriculum (MIT License)</div>
+        <div style="font-size:0.75rem; line-height:1.55;">
+          <strong>Educational Purpose Only · Not Financial Advice:</strong> All curriculum materials, code, live macro snapshots, and backtest examples are strictly for educational and research purposes. Nothing herein constitutes investment, financial, legal, or tax advice, nor establishes any advisory relationship. Hypothetical or backtested performance has inherent limitations and does not guarantee future results.
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">GitHub 仓库</a>
-        <a href="https://annas-archive.li/" target="_blank" rel="noopener">Anna's Archive</a>
-        <a href="https://payai.top" target="_blank" rel="noopener">AI 充值渠道</a>
+      <div class="footer-links" style="flex-wrap:wrap;">
+        <a href="legal/disclaimer.html">Disclaimer / 免责声明</a>
+        <a href="legal/terms.html">Terms / 服务条款</a>
+        <a href="legal/privacy.html">Privacy / 隐私政策</a>
+        <a href="en/index.html">English</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
   </div>
@@ -873,9 +903,9 @@
 
 
   <!-- Scripts -->
-  <script src="js/data-curriculum.js?v=20261027_v35"></script>
-  <script src="js/data-books.js?v=20261027_v35"></script>
-  <script src="js/charts.js?v=20261027_v35"></script>
-  <script src="js/app.js?v=20261027_v35"></script>
+  <script src="js/data-curriculum.js?v=20261225_v36"></script>
+  <script src="js/data-books.js?v=20261225_v36"></script>
+  <script src="js/charts.js?v=20261225_v36"></script>
+  <script src="js/app.js?v=20261225_v36"></script>
 </body>
 </html>

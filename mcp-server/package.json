@@ -1,0 +1,18 @@
+{
+  "name": "investlearning-quant-mcp",
+  "version": "1.0.0",
+  "description": "Deterministic Quantitative Finance MCP Server (stdio & Streamable HTTP JSON-RPC 2.0) for InvestLearning",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "investlearning-mcp": "./src/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "start:http": "MCP_TRANSPORT=http node src/server.mjs",
+    "test": "node --test test/server.test.mjs"
+  }
+}

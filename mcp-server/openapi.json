@@ -1,0 +1,125 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "InvestLearning Deterministic Quant Finance MCP Server",
+    "version": "1.0.0",
+    "description": "Zero-hallucination deterministic quantitative finance JSON-RPC 2.0 MCP server exposing macro liquidity, Kelly sizing, portfolio risk (Sharpe/Sortino/VaR/CVaR), Black-Scholes Greeks & IV, and anti-lookahead backtest auditing. Educational and research purpose only; not investment advice.",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local Streamable HTTP MCP endpoint"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Optional API key enforced only when REQUIRE_API_KEY=true (returns HTTP 402 Payment Required when missing or exhausted)."
+      }
+    },
+    "schemas": {
+      "JsonRpcRequest": {
+        "type": "object",
+        "required": ["jsonrpc", "id", "method"],
+        "properties": {
+          "jsonrpc": { "type": "string", "const": "2.0" },
+          "id": { "oneOf": [{ "type": "string" }, { "type": "integer" }] },
+          "method": { "type": "string", "enum": ["initialize", "ping", "tools/list", "tools/call"] },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "get_macro_liquidity",
+                  "calc_kelly_position",
+                  "calc_portfolio_risk",
+                  "calc_option_greeks",
+                  "run_backtest_audit"
+                ]
+              },
+              "arguments": { "type": "object" }
+            }
+          }
+        }
+      },
+      "JsonRpcResponse": {
+        "type": "object",
+        "required": ["jsonrpc", "id"],
+        "properties": {
+          "jsonrpc": { "type": "string", "const": "2.0" },
+          "id": { "oneOf": [{ "type": "string" }, { "type": "integer" }, { "type": "null" }] },
+          "result": { "type": "object" },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "integer" },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/mcp": {
+      "post": {
+        "summary": "Execute MCP JSON-RPC 2.0 request (initialize, tools/list, tools/call)",
+        "operationId": "mcpJsonRpc",
+        "security": [{}, { "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/JsonRpcRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/JsonRpcResponse" }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — missing/invalid X-API-Key or quota exceeded when REQUIRE_API_KEY=true"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Server health and auth mode status",
+        "responses": {
+          "200": { "description": "Healthy" }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1.0 specification",
+        "responses": {
+          "200": { "description": "OpenAPI JSON" }
+        }
+      }
+    },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "summary": "A2A Agent Discovery Card",
+        "responses": {
+          "200": { "description": "Agent card JSON" }
+        }
+      }
+    }
+  }
+}

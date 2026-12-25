@@ -1,6 +1,7 @@
 /**
- * InvestLearning - Anna's Archive Classical Finance Library
- * 51 World-Class Investment & Quantitative Classics
+ * InvestLearning - Classical Quantitative Finance Reference Library
+ * Curated Investment, Microstructure, Valuation & Quantitative Engineering Classics
+ * Legitimate Open-Access, Open Library, Google Scholar & Retail Lookup Index
  */
 
 const CLASSICAL_BOOKS = [
@@ -18,9 +19,10 @@ const CLASSICAL_BOOKS = [
       "央行货币化",
       "宏观配置"
     ],
-    "md5": "4a8e99b2c34d88e0b12f6a782103abcd",
     "takeaway": "系统梳理过去百年 48 个主要债务周期，将危机分为通胀萧条与通缩萧条两类，提出‘漂亮的去杠杆’四大手段（紧缩、违约/重组、财富转移、债务货币化）的动态平衡法则。",
-    "download_url": "https://annas-archive.org/md5/4a8e99b2c34d88e0b12f6a782103abcd",
+    "amazon_url": "https://www.amazon.com/s?k=Principles+for+Navigating+Big+Debt+Crises+Ray+Dalio",
+    "openlibrary_url": "https://openlibrary.org/search?q=Principles+for+Navigating+Big+Debt+Crises+Ray+Dalio",
+    "scholar_url": "https://scholar.google.com/scholar?q=Principles+for+Navigating+Big+Debt+Crises+Ray+Dalio",
     "read_online_url": "https://www.bridgewater.com/big-debt-crises",
     "read_online_label": "📖 桥水官方开放阅读",
     "has_open_reading": true
@@ -39,11 +41,12 @@ const CLASSICAL_BOOKS = [
       "ON RRP",
       "欧洲美元"
     ],
-    "md5": "7f12e84c91a03d22b109e87acbc11122",
     "takeaway": "美联储公开市场操作柜台（Desk）前资深交易员撰写，第一手拆解现代央行储备金体系、常备回购便利、影子银行与离岸美元如何操纵全球金融流动性脉搏。",
-    "download_url": "https://annas-archive.org/md5/7f12e84c91a03d22b109e87acbc11122",
+    "amazon_url": "https://www.amazon.com/s?k=Central+Banking+101+Joseph+Wang",
+    "openlibrary_url": "https://openlibrary.org/search?q=Central+Banking+101+Joseph+Wang",
+    "scholar_url": "https://scholar.google.com/scholar?q=Central+Banking+101+Joseph+Wang",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -60,9 +63,10 @@ const CLASSICAL_BOOKS = [
       "信贷扩张",
       "内在脆弱性"
     ],
-    "md5": "3bc8456de91a8270fabc1029384756ef",
     "takeaway": "提出著名的‘金融不稳定假说’。和平与繁荣会自然内生孕育债务激增，从对冲性融资滑向投机性融资最终演变为庞氏融资，直至‘明斯基时刻’资产负债表清算爆发。",
-    "download_url": "https://annas-archive.org/md5/3bc8456de91a8270fabc1029384756ef",
+    "amazon_url": "https://www.amazon.com/s?k=Stabilizing+an+Unstable+Economy+Hyman+P.+Minsky",
+    "openlibrary_url": "https://openlibrary.org/search?q=Stabilizing+an+Unstable+Economy+Hyman+P.+Minsky",
+    "scholar_url": "https://scholar.google.com/scholar?q=Stabilizing+an+Unstable+Economy+Hyman+P.+Minsky",
     "read_online_url": "https://www.levyinstitute.org/pubs/wp_74.pdf",
     "read_online_label": "📖 利维经济研究所原著手稿",
     "has_open_reading": true
@@ -81,11 +85,12 @@ const CLASSICAL_BOOKS = [
       "Q比率",
       "流动性出清"
     ],
-    "md5": "9f0a12e34b56c78d9012e345f67890ab",
     "takeaway": "深入解构美股历史上四大超级熊市底部（1921、1932、1949、1982），阐明真正的大底绝非由估值便宜促成，而是当私人部门极度去杠杆且伴随政府干预重构的结构性拐点。",
-    "download_url": "https://annas-archive.org/md5/9f0a12e34b56c78d9012e345f67890ab",
+    "amazon_url": "https://www.amazon.com/s?k=Anatomy+of+the+Bear%3A+Lessons+from+Wall+Street%27s+Four+Great+Troughs+Russell+Napier",
+    "openlibrary_url": "https://openlibrary.org/search?q=Anatomy+of+the+Bear%3A+Lessons+from+Wall+Street%27s+Four+Great+Troughs+Russell+Napier",
+    "scholar_url": "https://scholar.google.com/scholar?q=Anatomy+of+the+Bear%3A+Lessons+from+Wall+Street%27s+Four+Great+Troughs+Russell+Napier",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -102,9 +107,10 @@ const CLASSICAL_BOOKS = [
       "影子银行",
       "系统性风险"
     ],
-    "md5": "1234567890abcdef1234567890abcdef",
     "takeaway": "普林斯顿与 BIS 顶尖学者的传世论文与专著，首次实证揭示现代投行的资产负债表扩张具有极端‘顺周期性’，杠杆在繁荣期通过回购市场主动放大并在低谷期踩踏收缩。",
-    "download_url": "https://annas-archive.org/md5/1234567890abcdef1234567890abcdef",
+    "amazon_url": "https://www.amazon.com/s?k=Liquidity+and+Leverage+Tobias+Adrian+%26+Hyun+Song+Shin",
+    "openlibrary_url": "https://openlibrary.org/search?q=Liquidity+and+Leverage+Tobias+Adrian+%26+Hyun+Song+Shin",
+    "scholar_url": "https://scholar.google.com/scholar?q=Liquidity+and+Leverage+Tobias+Adrian+%26+Hyun+Song+Shin",
     "read_online_url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr334.pdf",
     "read_online_label": "📖 纽约联储官方原版",
     "has_open_reading": true
@@ -123,11 +129,12 @@ const CLASSICAL_BOOKS = [
       "知情交易",
       "买卖点差"
     ],
-    "md5": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
     "takeaway": "市场微观结构领域的奠基巨著。从做市商存货持有成本模型（Inventory Model）到 Glosten-Milgrom / Easley-O'Hara 信息模型，严密推导买卖利差的知情逆向选择成因。",
-    "download_url": "https://annas-archive.org/md5/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    "amazon_url": "https://www.amazon.com/s?k=Market+Microstructure+Theory+Maureen+O%27Hara",
+    "openlibrary_url": "https://openlibrary.org/search?q=Market+Microstructure+Theory+Maureen+O%27Hara",
+    "scholar_url": "https://scholar.google.com/scholar?q=Market+Microstructure+Theory+Maureen+O%27Hara",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -144,9 +151,10 @@ const CLASSICAL_BOOKS = [
       "幂律法则",
       "价格冲击平方根"
     ],
-    "md5": "fedcba9876543210fedcba9876543210",
     "takeaway": "全球顶级对冲基金 CFM 首席科学家联合编写。运用统计物理与粗粒化模型，首次严密证明价格对交易量的瞬时冲击服从普适‘平方根定律’（Square-root Law）。",
-    "download_url": "https://annas-archive.org/md5/fedcba9876543210fedcba9876543210",
+    "amazon_url": "https://www.amazon.com/s?k=Trades%2C+Quotes+and+Prices%3A+Financial+Markets+Under+the+Microscope+Jean-Philippe+Bouchaud",
+    "openlibrary_url": "https://openlibrary.org/search?q=Trades%2C+Quotes+and+Prices%3A+Financial+Markets+Under+the+Microscope+Jean-Philippe+Bouchaud",
+    "scholar_url": "https://scholar.google.com/scholar?q=Trades%2C+Quotes+and+Prices%3A+Financial+Markets+Under+the+Microscope+Jean-Philippe+Bouchaud",
     "read_online_url": "https://arxiv.org/abs/1705.00109",
     "read_online_label": "📖 arXiv 开放学术原版",
     "has_open_reading": true
@@ -165,9 +173,10 @@ const CLASSICAL_BOOKS = [
       "有效价差",
       "订单流模型"
     ],
-    "md5": "89abcdef0123456789abcdef01234567",
     "takeaway": "详细介绍高频 Tick 数据的实证计量方法，提出著名的结构性 VAR 模型以分离订单流对价格的‘瞬时流动性噪音冲击’与‘永久信息冲击’。",
-    "download_url": "https://annas-archive.org/md5/89abcdef0123456789abcdef01234567",
+    "amazon_url": "https://www.amazon.com/s?k=Empirical+Market+Microstructure+Joel+Hasbrouck",
+    "openlibrary_url": "https://openlibrary.org/search?q=Empirical+Market+Microstructure+Joel+Hasbrouck",
+    "scholar_url": "https://scholar.google.com/scholar?q=Empirical+Market+Microstructure+Joel+Hasbrouck",
     "read_online_url": "https://pages.stern.nyu.edu/~jhasbrou/Research/Working%20Papers/empiricalMicrostructure.pdf",
     "read_online_label": "📖 纽约大学官方研报原版",
     "has_open_reading": true
@@ -186,11 +195,12 @@ const CLASSICAL_BOOKS = [
       "抢跑Front-running",
       "隐蔽订单"
     ],
-    "md5": "456789abcdef0123456789abcdef0123",
     "takeaway": "SEC 前首席经济学家的百科全书级巨作，系统性拆解做市商、知情交易者、噪声交易者与套利者在电子撮合系统中的行为模式与微观机制。",
-    "download_url": "https://annas-archive.org/md5/456789abcdef0123456789abcdef0123",
+    "amazon_url": "https://www.amazon.com/s?k=Trading+and+Exchanges%3A+Market+Microstructure+for+Practitioners+Larry+Harris",
+    "openlibrary_url": "https://openlibrary.org/search?q=Trading+and+Exchanges%3A+Market+Microstructure+for+Practitioners+Larry+Harris",
+    "scholar_url": "https://scholar.google.com/scholar?q=Trading+and+Exchanges%3A+Market+Microstructure+for+Practitioners+Larry+Harris",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -207,11 +217,12 @@ const CLASSICAL_BOOKS = [
       "实施落后IS",
       "暗池智能路由"
     ],
-    "md5": "0123456789abcdef0123456789abcdef",
     "takeaway": "华尔街券商算法交易部门必读工程圣经，详细给出 TWAP、VWAP、POV 与动态落后实施（Implementation Shortfall）算法的伪代码与滑点控制实现。",
-    "download_url": "https://annas-archive.org/md5/0123456789abcdef0123456789abcdef",
+    "amazon_url": "https://www.amazon.com/s?k=Algorithmic+Trading+%26+DMA+Barry+Johnson",
+    "openlibrary_url": "https://openlibrary.org/search?q=Algorithmic+Trading+%26+DMA+Barry+Johnson",
+    "scholar_url": "https://scholar.google.com/scholar?q=Algorithmic+Trading+%26+DMA+Barry+Johnson",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -228,11 +239,12 @@ const CLASSICAL_BOOKS = [
       "内在价值",
       "营运资本保护"
     ],
-    "md5": "aa11bb22cc33dd44ee55ff6600112233",
     "takeaway": "价值投资奠基圣经，巴菲特一生的认知源泉。严密确立了将股票视为企业所有权凭证、通过客观财务数据量化安全边际并防御永久性本金损失的分析哲学。",
-    "download_url": "https://annas-archive.org/md5/aa11bb22cc33dd44ee55ff6600112233",
+    "amazon_url": "https://www.amazon.com/s?k=Security+Analysis%3A+Sixth+Edition+Benjamin+Graham+%26+David+Dodd",
+    "openlibrary_url": "https://openlibrary.org/search?q=Security+Analysis%3A+Sixth+Edition+Benjamin+Graham+%26+David+Dodd",
+    "scholar_url": "https://scholar.google.com/scholar?q=Security+Analysis%3A+Sixth+Edition+Benjamin+Graham+%26+David+Dodd",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -249,11 +261,12 @@ const CLASSICAL_BOOKS = [
       "现金流粉饰",
       "资产负债表欺诈"
     ],
-    "md5": "bb22cc33dd44ee55ff66aa1122334455",
     "takeaway": "机构空头与审计专家必备案头书。分类归纳 25 种财务造假骗局，涵盖过早确认收入、费用资本化隐匿、将融资借款伪装为经营现金流等实战识别技巧。",
-    "download_url": "https://annas-archive.org/md5/bb22cc33dd44ee55ff66aa1122334455",
+    "amazon_url": "https://www.amazon.com/s?k=Financial+Shenanigans%3A+How+to+Detect+Accounting+Gimmicks+Howard+M.+Schilit",
+    "openlibrary_url": "https://openlibrary.org/search?q=Financial+Shenanigans%3A+How+to+Detect+Accounting+Gimmicks+Howard+M.+Schilit",
+    "scholar_url": "https://scholar.google.com/scholar?q=Financial+Shenanigans%3A+How+to+Detect+Accounting+Gimmicks+Howard+M.+Schilit",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -270,9 +283,10 @@ const CLASSICAL_BOOKS = [
       "终值计算",
       "期权估值法"
     ],
-    "md5": "cc33dd44ee55ff66aa11bb2233445566",
     "takeaway": "纽约大学斯特恩商学院‘华尔街估值之神’的权威教材，系统讲解如何根据企业生命周期构建自由现金流折现模型，处理未盈利初创企业与巨型跨国公司的估值难题。",
-    "download_url": "https://annas-archive.org/md5/cc33dd44ee55ff66aa11bb2233445566",
+    "amazon_url": "https://www.amazon.com/s?k=Damodaran+on+Valuation+Aswath+Damodaran",
+    "openlibrary_url": "https://openlibrary.org/search?q=Damodaran+on+Valuation+Aswath+Damodaran",
+    "scholar_url": "https://scholar.google.com/scholar?q=Damodaran+on+Valuation+Aswath+Damodaran",
     "read_online_url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/dam2ed.htm",
     "read_online_label": "📖 达摩达兰 NYU 官方章节",
     "has_open_reading": true
@@ -291,11 +305,12 @@ const CLASSICAL_BOOKS = [
       "网络效应",
       "无形资产壁垒"
     ],
-    "md5": "dd44ee55ff66aa11bb22cc3344556677",
     "takeaway": "晨星研究总监系统化提炼出四大真正持久的经济护城河：无形资产（专利/品牌）、转换成本、网络效应与成本优势，为基本面选股提供结构化定性准则。",
-    "download_url": "https://annas-archive.org/md5/dd44ee55ff66aa11bb22cc3344556677",
+    "amazon_url": "https://www.amazon.com/s?k=The+Little+Book+That+Builds+Wealth%3A+The+Knockout+Formula+for+Finding+Great+Investments+Pat+Dorsey",
+    "openlibrary_url": "https://openlibrary.org/search?q=The+Little+Book+That+Builds+Wealth%3A+The+Knockout+Formula+for+Finding+Great+Investments+Pat+Dorsey",
+    "scholar_url": "https://scholar.google.com/scholar?q=The+Little+Book+That+Builds+Wealth%3A+The+Knockout+Formula+for+Finding+Great+Investments+Pat+Dorsey",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -312,11 +327,12 @@ const CLASSICAL_BOOKS = [
       "会计净资产锚定",
       "去杠杆ROE"
     ],
-    "md5": "ee55ff66aa11bb22cc33dd4455667788",
     "takeaway": "哥伦比亚大学著名会计学教授著作，提出基于会计原则严密推导的剩余收益模型（Residual Income Model），完美统一了资产负债表与未来超额盈利的折现。",
-    "download_url": "https://annas-archive.org/md5/ee55ff66aa11bb22cc33dd4455667788",
+    "amazon_url": "https://www.amazon.com/s?k=Financial+Statement+Analysis+and+Security+Valuation+Stephen+Penman",
+    "openlibrary_url": "https://openlibrary.org/search?q=Financial+Statement+Analysis+and+Security+Valuation+Stephen+Penman",
+    "scholar_url": "https://scholar.google.com/scholar?q=Financial+Statement+Analysis+and+Security+Valuation+Stephen+Penman",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -333,11 +349,12 @@ const CLASSICAL_BOOKS = [
       "形态学",
       "摆动指标"
     ],
-    "md5": "ff66aa11bb22cc33dd44ee5566778899",
     "takeaway": "技术分析领域的圣经级教科书。全面涵盖道氏理论、趋势线通道、反转与中继形态、均线系统、成交量持仓量配合以及跨市场相关性分析。",
-    "download_url": "https://annas-archive.org/md5/ff66aa11bb22cc33dd44ee5566778899",
+    "amazon_url": "https://www.amazon.com/s?k=Technical+Analysis+of+the+Financial+Markets+John+J.+Murphy",
+    "openlibrary_url": "https://openlibrary.org/search?q=Technical+Analysis+of+the+Financial+Markets+John+J.+Murphy",
+    "scholar_url": "https://scholar.google.com/scholar?q=Technical+Analysis+of+the+Financial+Markets+John+J.+Murphy",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -354,11 +371,12 @@ const CLASSICAL_BOOKS = [
       "结构突破",
       "趋势演化"
     ],
-    "md5": "11223344556677889900aabbccddeeff",
     "takeaway": "全球公认的价格行为学宗师 Al Brooks 三部曲之核心。摒弃所有滞后技术指标，仅凭借 Bar by Bar 的裸 K 线高低点结构、实体与影线博弈，透析机构挂单意图。",
-    "download_url": "https://annas-archive.org/md5/11223344556677889900aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Trading+Price+Action+Trends+Al+Brooks",
+    "openlibrary_url": "https://openlibrary.org/search?q=Trading+Price+Action+Trends+Al+Brooks",
+    "scholar_url": "https://scholar.google.com/scholar?q=Trading+Price+Action+Trends+Al+Brooks",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -375,9 +393,10 @@ const CLASSICAL_BOOKS = [
       "Stage 2主升浪",
       "绝对不抄底"
     ],
-    "md5": "9b12a83e0c45199276d1e4cb89a2bc10",
     "takeaway": "趋势交易界封神之作，也是各大实战交易博主（如吴富贵）极力推荐的新手入门基石。首创股票‘筑底-主升-做头-下行’四阶段生命周期理论，以 30 周均线为多空分水岭，制定了‘只做 Stage 2 放量主升浪，绝对不在 Stage 4 抄底接飞刀’的极简暴利纪律。可与只铁《短线英雄》的本土微观量价对照研读，去其玄学糟粕，取其趋势与风控精髓。",
-    "download_url": "https://annas-archive.org/md5/9b12a83e0c45199276d1e4cb89a2bc10",
+    "amazon_url": "https://www.amazon.com/s?k=Stan+Weinstein%27s+Secrets+for+Profiting+in+Bull+and+Bear+Markets+Stan+Weinstein",
+    "openlibrary_url": "https://openlibrary.org/search?q=Stan+Weinstein%27s+Secrets+for+Profiting+in+Bull+and+Bear+Markets+Stan+Weinstein",
+    "scholar_url": "https://scholar.google.com/scholar?q=Stan+Weinstein%27s+Secrets+for+Profiting+in+Bull+and+Bear+Markets+Stan+Weinstein",
     "read_online_url": "https://archive.org/details/stanweinsteinsse00wein",
     "read_online_label": "📖 Archive.org 官方借阅直达",
     "has_open_reading": true
@@ -396,11 +415,12 @@ const CLASSICAL_BOOKS = [
       "吞没形态",
       "启明星/黄昏星"
     ],
-    "md5": "2233445566778899aabbccddeeff0011",
     "takeaway": "首次将拥有数百年历史的日本本间宗久酒田战法完整引入西方现代金融市场，奠定了当今全球所有金融终端中红绿蜡烛图的标准形态学分类规范。",
-    "download_url": "https://annas-archive.org/md5/2233445566778899aabbccddeeff0011",
+    "amazon_url": "https://www.amazon.com/s?k=Japanese+Candlestick+Charting+Techniques+Steve+Nison",
+    "openlibrary_url": "https://openlibrary.org/search?q=Japanese+Candlestick+Charting+Techniques+Steve+Nison",
+    "scholar_url": "https://scholar.google.com/scholar?q=Japanese+Candlestick+Charting+Techniques+Steve+Nison",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -417,11 +437,12 @@ const CLASSICAL_BOOKS = [
       "POC价值中枢",
       "日内拍卖过程"
     ],
-    "md5": "33445566778899aabbccddeeff001122",
     "takeaway": "深入阐述芝加哥期货交易所的 Market Profile（市场轮廓）理论，将价格视为广告、成交量视为响应、时间视为调节器，通过高价值区识别资金吸筹与派发。",
-    "download_url": "https://annas-archive.org/md5/33445566778899aabbccddeeff001122",
+    "amazon_url": "https://www.amazon.com/s?k=Mind+Over+Markets%3A+Power+Trading+with+Market+Generated+Information+James+F.+Dalton",
+    "openlibrary_url": "https://openlibrary.org/search?q=Mind+Over+Markets%3A+Power+Trading+with+Market+Generated+Information+James+F.+Dalton",
+    "scholar_url": "https://scholar.google.com/scholar?q=Mind+Over+Markets%3A+Power+Trading+with+Market+Generated+Information+James+F.+Dalton",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -438,11 +459,12 @@ const CLASSICAL_BOOKS = [
       "假突破概率",
       "目标位预测"
     ],
-    "md5": "445566778899aabbccddeeff00112233",
     "takeaway": "史上最详尽的技术形态统计实证宝典。通过对数万个真实形态样本进行计算机回测统计，量化给出了双底、旗形、头肩顶等形态的真实失败率与期望涨跌幅。",
-    "download_url": "https://annas-archive.org/md5/445566778899aabbccddeeff00112233",
+    "amazon_url": "https://www.amazon.com/s?k=Encyclopedia+of+Chart+Patterns%3A+Third+Edition+Thomas+N.+Bulkowski",
+    "openlibrary_url": "https://openlibrary.org/search?q=Encyclopedia+of+Chart+Patterns%3A+Third+Edition+Thomas+N.+Bulkowski",
+    "scholar_url": "https://scholar.google.com/scholar?q=Encyclopedia+of+Chart+Patterns%3A+Third+Edition+Thomas+N.+Bulkowski",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -459,11 +481,12 @@ const CLASSICAL_BOOKS = [
       "IC广度",
       "Barra风险模型"
     ],
-    "md5": "5566778899aabbccddeeff0011223344",
     "takeaway": "量化投资行业的无上圣经。提出著名的投资基本定律（$IR = IC \times sqrt{Breadth}$），奠定了从单因子测试、风险预算、协方差预测到组合优化的标准范式。",
-    "download_url": "https://annas-archive.org/md5/5566778899aabbccddeeff0011223344",
+    "amazon_url": "https://www.amazon.com/s?k=Active+Portfolio+Management%3A+A+Quantitative+Approach+Richard+C.+Grinold+%26+Ronald+N.+Kahn",
+    "openlibrary_url": "https://openlibrary.org/search?q=Active+Portfolio+Management%3A+A+Quantitative+Approach+Richard+C.+Grinold+%26+Ronald+N.+Kahn",
+    "scholar_url": "https://scholar.google.com/scholar?q=Active+Portfolio+Management%3A+A+Quantitative+Approach+Richard+C.+Grinold+%26+Ronald+N.+Kahn",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -480,9 +503,10 @@ const CLASSICAL_BOOKS = [
       "带惩罚夏普DSR",
       "分数阶差分"
     ],
-    "md5": "66778899aabbccddeeff001122334455",
     "takeaway": "量化界泰斗 Marcos 颠覆传统金融时序建模的革命之作。系统揭露了经典过拟合陷阱，开创性地提出三重障碍标注法、特征重要性 MDI/MDA 与结构化协方差去噪。",
-    "download_url": "https://annas-archive.org/md5/66778899aabbccddeeff001122334455",
+    "amazon_url": "https://www.amazon.com/s?k=Advances+in+Financial+Machine+Learning+Marcos+L%C3%B3pez+de+Prado",
+    "openlibrary_url": "https://openlibrary.org/search?q=Advances+in+Financial+Machine+Learning+Marcos+L%C3%B3pez+de+Prado",
+    "scholar_url": "https://scholar.google.com/scholar?q=Advances+in+Financial+Machine+Learning+Marcos+L%C3%B3pez+de+Prado",
     "read_online_url": "https://ssrn.com/author=447781",
     "read_online_label": "📖 SSRN 德普拉多官方论文库",
     "has_open_reading": true
@@ -501,11 +525,12 @@ const CLASSICAL_BOOKS = [
       "回测陷阱",
       "量化实战"
     ],
-    "md5": "778899aabbccddeeff00112233445566",
     "takeaway": "顶级宽客针对独立量化交易者的实战入门指南，深入讲解如何寻找具有经济学逻辑的策略想法、处理幸存者偏差以及验证协整配对交易。",
-    "download_url": "https://annas-archive.org/md5/778899aabbccddeeff00112233445566",
+    "amazon_url": "https://www.amazon.com/s?k=Quantitative+Trading%3A+How+to+Build+Your+Own+Algorithmic+Trading+Business+Ernest+P.+Chan",
+    "openlibrary_url": "https://openlibrary.org/search?q=Quantitative+Trading%3A+How+to+Build+Your+Own+Algorithmic+Trading+Business+Ernest+P.+Chan",
+    "scholar_url": "https://scholar.google.com/scholar?q=Quantitative+Trading%3A+How+to+Build+Your+Own+Algorithmic+Trading+Business+Ernest+P.+Chan",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -522,11 +547,12 @@ const CLASSICAL_BOOKS = [
       "Alpha合成",
       "换手率控制"
     ],
-    "md5": "8899aabbccddeeff0011223344556677",
     "takeaway": "系统推导因子权重优化、主动风险控制（Tracking Error）、交易摩擦惩罚以及如何将多维度动量、估值、分析师修正因子合成为终极 Alpha 信号。",
-    "download_url": "https://annas-archive.org/md5/8899aabbccddeeff0011223344556677",
+    "amazon_url": "https://www.amazon.com/s?k=Quantitative+Equity+Portfolio+Management+Edward+E.+Qian",
+    "openlibrary_url": "https://openlibrary.org/search?q=Quantitative+Equity+Portfolio+Management+Edward+E.+Qian",
+    "scholar_url": "https://scholar.google.com/scholar?q=Quantitative+Equity+Portfolio+Management+Edward+E.+Qian",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -543,9 +569,10 @@ const CLASSICAL_BOOKS = [
       "机器学习交易",
       "实时套接字"
     ],
-    "md5": "99aabbccddeeff001122334455667788",
     "takeaway": "工业级 Python 金融工程权威指南。涵盖 NumPy/Pandas 矢量化回测体系、Socket 实时行情流接入以及基于 scikit-learn 与神经网络的实时预测执行。",
-    "download_url": "https://annas-archive.org/md5/99aabbccddeeff001122334455667788",
+    "amazon_url": "https://www.amazon.com/s?k=Python+for+Algorithmic+Trading+Yves+Hilpisch",
+    "openlibrary_url": "https://openlibrary.org/search?q=Python+for+Algorithmic+Trading+Yves+Hilpisch",
+    "scholar_url": "https://scholar.google.com/scholar?q=Python+for+Algorithmic+Trading+Yves+Hilpisch",
     "read_online_url": "https://github.com/yhilpisch/py4at",
     "read_online_label": "📖 官方 GitHub 源码库直达",
     "has_open_reading": true
@@ -564,11 +591,12 @@ const CLASSICAL_BOOKS = [
       "非线性凸性",
       "做空波动率风险"
     ],
-    "md5": "aabbccddeeff00112233445566778899",
     "takeaway": "塔勒布在芝加哥期权交易所 20 余年硬核做市经验结晶。彻底批判学院派正态分布模型，系统阐述如何利用 Gamma、Vega、Vanna、Volga 捕捉不对称凸性利润。",
-    "download_url": "https://annas-archive.org/md5/aabbccddeeff00112233445566778899",
+    "amazon_url": "https://www.amazon.com/s?k=Dynamic+Hedging%3A+Managing+Vanilla+and+Exotic+Options+Nassim+Nicholas+Taleb",
+    "openlibrary_url": "https://openlibrary.org/search?q=Dynamic+Hedging%3A+Managing+Vanilla+and+Exotic+Options+Nassim+Nicholas+Taleb",
+    "scholar_url": "https://scholar.google.com/scholar?q=Dynamic+Hedging%3A+Managing+Vanilla+and+Exotic+Options+Nassim+Nicholas+Taleb",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -585,11 +613,12 @@ const CLASSICAL_BOOKS = [
       "概率优势",
       "PNP基金"
     ],
-    "md5": "bbccddeeff00112233445566778899aa",
     "takeaway": "数学天才、量化对冲基金鼻祖索普的传奇自传与策略专著。详述如何利用信息论中的凯利公式进行严格仓位配比，开创历史上首个可转债 Delta 中性对冲基金。",
-    "download_url": "https://annas-archive.org/md5/bbccddeeff00112233445566778899aa",
+    "amazon_url": "https://www.amazon.com/s?k=Beat+the+Dealer+%26+Beat+the+Market+Edward+O.+Thorp",
+    "openlibrary_url": "https://openlibrary.org/search?q=Beat+the+Dealer+%26+Beat+the+Market+Edward+O.+Thorp",
+    "scholar_url": "https://scholar.google.com/scholar?q=Beat+the+Dealer+%26+Beat+the+Market+Edward+O.+Thorp",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -606,11 +635,12 @@ const CLASSICAL_BOOKS = [
       "历史模拟法",
       "巴塞尔协定"
     ],
-    "md5": "ccddeeff00112233445566778899aabb",
     "takeaway": "全球各大商业银行与对冲基金风险管理部的强制培训教材。系统讲解参数法、历史模拟法与蒙特卡洛模拟法在多资产组合风险敞口度量中的应用与边界。",
-    "download_url": "https://annas-archive.org/md5/ccddeeff00112233445566778899aabb",
+    "amazon_url": "https://www.amazon.com/s?k=Value+at+Risk%3A+The+New+Benchmark+for+Managing+Financial+Risk+Philippe+Jorion",
+    "openlibrary_url": "https://openlibrary.org/search?q=Value+at+Risk%3A+The+New+Benchmark+for+Managing+Financial+Risk+Philippe+Jorion",
+    "scholar_url": "https://scholar.google.com/scholar?q=Value+at+Risk%3A+The+New+Benchmark+for+Managing+Financial+Risk+Philippe+Jorion",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -627,11 +657,12 @@ const CLASSICAL_BOOKS = [
       "认知黑天鹅",
       "反脆弱对冲"
     ],
-    "md5": "ddeeff00112233445566778899aabbcc",
     "takeaway": "现代风险哲学的里程碑。揭露金融世界是高度非线性的‘极端斯坦’，正态分布对尾部风险的低估高达数万倍，论证了‘哑铃策略’（极度保守 + 极度进取）的必然性。",
-    "download_url": "https://annas-archive.org/md5/ddeeff00112233445566778899aabbcc",
+    "amazon_url": "https://www.amazon.com/s?k=The+Black+Swan%3A+The+Impact+of+the+Highly+Improbable+Nassim+Nicholas+Taleb",
+    "openlibrary_url": "https://openlibrary.org/search?q=The+Black+Swan%3A+The+Impact+of+the+Highly+Improbable+Nassim+Nicholas+Taleb",
+    "scholar_url": "https://scholar.google.com/scholar?q=The+Black+Swan%3A+The+Impact+of+the+Highly+Improbable+Nassim+Nicholas+Taleb",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -648,9 +679,10 @@ const CLASSICAL_BOOKS = [
       "协方差分散",
       "诺奖经典"
     ],
-    "md5": "eeff00112233445566778899aabbccdd",
     "takeaway": "诺贝尔经济学奖划时代名著。马科维茨首次将数学严谨性引入投资学，确立了收益期望与协方差矩阵的二次规划求解模型，构成了现代金融投资学的起点。",
-    "download_url": "https://annas-archive.org/md5/eeff00112233445566778899aabbccdd",
+    "amazon_url": "https://www.amazon.com/s?k=Portfolio+Selection%3A+Efficient+Diversification+of+Investments+Harry+M.+Markowitz",
+    "openlibrary_url": "https://openlibrary.org/search?q=Portfolio+Selection%3A+Efficient+Diversification+of+Investments+Harry+M.+Markowitz",
+    "scholar_url": "https://scholar.google.com/scholar?q=Portfolio+Selection%3A+Efficient+Diversification+of+Investments+Harry+M.+Markowitz",
     "read_online_url": "https://cowles.yale.edu/sites/default/files/2023-09/m016.pdf",
     "read_online_label": "📖 耶鲁考尔斯基金会原版文献",
     "has_open_reading": true
@@ -669,11 +701,12 @@ const CLASSICAL_BOOKS = [
       "接受亏损",
       "心流状态"
     ],
-    "md5": "ff00112233445566778899aabbccddee",
     "takeaway": "全球交易员人手一册的心理学经典。彻底阐释如何克服恐惧与贪婪，建立纯粹的概率世界观，将‘无论发生什么都完全接受并不受情绪波动的心理状态’内化为纪律。",
-    "download_url": "https://annas-archive.org/md5/ff00112233445566778899aabbccddee",
+    "amazon_url": "https://www.amazon.com/s?k=Trading+in+the+Zone+Mark+Douglas",
+    "openlibrary_url": "https://openlibrary.org/search?q=Trading+in+the+Zone+Mark+Douglas",
+    "scholar_url": "https://scholar.google.com/scholar?q=Trading+in+the+Zone+Mark+Douglas",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -690,11 +723,12 @@ const CLASSICAL_BOOKS = [
       "过度自信偏差",
       "锚定效应"
     ],
-    "md5": "00112233445566778899aabbccddeeff",
     "takeaway": "诺贝尔奖得主卡尼曼的终生成就集大成。解构人类直觉反应（系统1）与理性思考（系统2）的冲突，全面剖析锚定偏差、可得性偏差与损失厌恶对决策的致命影响。",
-    "download_url": "https://annas-archive.org/md5/00112233445566778899aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Thinking%2C+Fast+and+Slow+Daniel+Kahneman",
+    "openlibrary_url": "https://openlibrary.org/search?q=Thinking%2C+Fast+and+Slow+Daniel+Kahneman",
+    "scholar_url": "https://scholar.google.com/scholar?q=Thinking%2C+Fast+and+Slow+Daniel+Kahneman",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -711,11 +745,12 @@ const CLASSICAL_BOOKS = [
       "灰度认知",
       "心理复盘"
     ],
-    "md5": "11223344556677889900aabbccddeeff",
     "takeaway": "世界顶级扑克冠军与认知心理学专家合著。核心教导交易者警惕‘以结果论英雄’（Resulting）的认知陷阱：好决策完全可能因为随机性导致坏结果，反之亦然。",
-    "download_url": "https://annas-archive.org/md5/11223344556677889900aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Thinking+in+Bets+Annie+Duke",
+    "openlibrary_url": "https://openlibrary.org/search?q=Thinking+in+Bets+Annie+Duke",
+    "scholar_url": "https://scholar.google.com/scholar?q=Thinking+in+Bets+Annie+Duke",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -732,9 +767,10 @@ const CLASSICAL_BOOKS = [
       "快速止损",
       "规则至上"
     ],
-    "md5": "22334455667788990011aabbccddeeff",
     "takeaway": "芝加哥期货交易所传奇交易员‘幽灵’的独家纪律手记。提出震撼交易界的‘幽灵规则一’：在市场未证明你的头寸是正确的那一刻起，就要立即离场，而不是等待被证明错误。",
-    "download_url": "https://annas-archive.org/md5/22334455667788990011aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Phantom+of+the+Pits+Arthur+L.+Simpson",
+    "openlibrary_url": "https://openlibrary.org/search?q=Phantom+of+the+Pits+Arthur+L.+Simpson",
+    "scholar_url": "https://scholar.google.com/scholar?q=Phantom+of+the+Pits+Arthur+L.+Simpson",
     "read_online_url": "https://www.trading-naked.com/phantom_of_the_pits.htm",
     "read_online_label": "📖 华尔街幽灵交易员公开版",
     "has_open_reading": true
@@ -753,11 +789,12 @@ const CLASSICAL_BOOKS = [
       "情绪压力调节",
       "认知重构"
     ],
-    "md5": "33445566778899001122aabbccddeeff",
     "takeaway": "华尔街头部对冲基金驻场交易心理学教练执笔，提供 101 个模块化心理辅导工具，教导交易员如何建立每日结构化复盘、应对交易低谷期的心理韧性。",
-    "download_url": "https://annas-archive.org/md5/33445566778899001122aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=The+Daily+Trading+Coach%3A+101+Lessons+for+Becoming+Your+Own+Trading+Psychologist+Brett+N.+Steenbarger",
+    "openlibrary_url": "https://openlibrary.org/search?q=The+Daily+Trading+Coach%3A+101+Lessons+for+Becoming+Your+Own+Trading+Psychologist+Brett+N.+Steenbarger",
+    "scholar_url": "https://scholar.google.com/scholar?q=The+Daily+Trading+Coach%3A+101+Lessons+for+Becoming+Your+Own+Trading+Psychologist+Brett+N.+Steenbarger",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -774,11 +811,12 @@ const CLASSICAL_BOOKS = [
       "二叉树模型",
       "BSM偏微分方程"
     ],
-    "md5": "44556677889900112233aabbccddeeff",
     "takeaway": "全球公认的‘华尔街圣经’。最权威、最严密地推导了所有金融衍生工具的数学原理，从几何布朗运动、伊藤引理、风险中性定价到奇异期权与信用衍生品。",
-    "download_url": "https://annas-archive.org/md5/44556677889900112233aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Options%2C+Futures%2C+and+Other+Derivatives+John+C.+Hull",
+    "openlibrary_url": "https://openlibrary.org/search?q=Options%2C+Futures%2C+and+Other+Derivatives+John+C.+Hull",
+    "scholar_url": "https://scholar.google.com/scholar?q=Options%2C+Futures%2C+and+Other+Derivatives+John+C.+Hull",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -795,11 +833,12 @@ const CLASSICAL_BOOKS = [
       "Delta/Gamma对冲",
       "期权组合利差"
     ],
-    "md5": "55667788990011223344aabbccddeeff",
     "takeaway": "全球期权交易大厅从业者的黄宝书。用极其通俗且精确的逻辑解释了波动率微笑的形成、时间价值衰减规律以及日历价差、比例价差、蝶式价差的实操管理。",
-    "download_url": "https://annas-archive.org/md5/55667788990011223344aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Option+Volatility+and+Pricing+Sheldon+Natenberg",
+    "openlibrary_url": "https://openlibrary.org/search?q=Option+Volatility+and+Pricing+Sheldon+Natenberg",
+    "scholar_url": "https://scholar.google.com/scholar?q=Option+Volatility+and+Pricing+Sheldon+Natenberg",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -816,11 +855,12 @@ const CLASSICAL_BOOKS = [
       "GARCH模型",
       "期权做市风控"
     ],
-    "md5": "66778899001122334455aabbccddeeff",
     "takeaway": "物理学博士、资深对冲基金期权合伙人编写，专注于实盘波动率套利，涵盖如何预测未来波动率、寻找隐含波动率定价错误以及管理残差风险。",
-    "download_url": "https://annas-archive.org/md5/66778899001122334455aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Volatility+Trading+Euan+Sinclair",
+    "openlibrary_url": "https://openlibrary.org/search?q=Volatility+Trading+Euan+Sinclair",
+    "scholar_url": "https://scholar.google.com/scholar?q=Volatility+Trading+Euan+Sinclair",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -837,9 +877,10 @@ const CLASSICAL_BOOKS = [
       "随机波动率Heston",
       "跳跃扩散"
     ],
-    "md5": "77889900112233445566aabbccddeeff",
     "takeaway": "美林证券前量化研究主管传世之作。系统解答了为何 Black-Scholes 常数波动率假定破产，严密推导 Dupire 局部波动率偏微分方程与工业级 SVI 参数化拟合曲面。",
-    "download_url": "https://annas-archive.org/md5/77889900112233445566aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=The+Volatility+Surface%3A+A+Practitioner%27s+Guide+Jim+Gatheral",
+    "openlibrary_url": "https://openlibrary.org/search?q=The+Volatility+Surface%3A+A+Practitioner%27s+Guide+Jim+Gatheral",
+    "scholar_url": "https://scholar.google.com/scholar?q=The+Volatility+Surface%3A+A+Practitioner%27s+Guide+Jim+Gatheral",
     "read_online_url": "https://mfe.baruch.cuny.edu/wp-content/uploads/2014/12/Gatheral_Curriculum_Vitae.pdf",
     "read_online_label": "📖 巴鲁克商学院官方讲义",
     "has_open_reading": true
@@ -858,9 +899,10 @@ const CLASSICAL_BOOKS = [
       "偏微分方程Feynman-Kac",
       "随机微积分"
     ],
-    "md5": "88990011223344556677aabbccddeeff",
     "takeaway": "卡耐基梅隆大学金融数学研究生经典教材。以无懈可击的数学严谨度讲解布朗运动、随机积分、风险中性测度变换与 Feynman-Kac 公式求解偏微分方程。",
-    "download_url": "https://annas-archive.org/md5/88990011223344556677aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Stochastic+Calculus+for+Finance+II%3A+Continuous-Time+Models+Steven+E.+Shreve",
+    "openlibrary_url": "https://openlibrary.org/search?q=Stochastic+Calculus+for+Finance+II%3A+Continuous-Time+Models+Steven+E.+Shreve",
+    "scholar_url": "https://scholar.google.com/scholar?q=Stochastic+Calculus+for+Finance+II%3A+Continuous-Time+Models+Steven+E.+Shreve",
     "read_online_url": "https://www.stat.cmu.edu/~steve/course.html",
     "read_online_label": "📖 卡耐基梅隆官方课程讲义",
     "has_open_reading": true
@@ -879,11 +921,12 @@ const CLASSICAL_BOOKS = [
       "认股权证",
       "合并配股套利"
     ],
-    "md5": "99001122334455667788aabbccddeeff",
     "takeaway": "哥伦比亚大学教授、年化复合收益率超 40% 的对冲基金大师的特殊事件投资指南。详述如何利用公司分拆、破产清算、权利配售与资本重组中的制度性非理性抛售捡漏。",
-    "download_url": "https://annas-archive.org/md5/99001122334455667788aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=You+Can+Be+a+Stock+Market+Genius+Joel+Greenblatt",
+    "openlibrary_url": "https://openlibrary.org/search?q=You+Can+Be+a+Stock+Market+Genius+Joel+Greenblatt",
+    "scholar_url": "https://scholar.google.com/scholar?q=You+Can+Be+a+Stock+Market+Genius+Joel+Greenblatt",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -900,11 +943,12 @@ const CLASSICAL_BOOKS = [
       "债转股博弈",
       "资产剥离清算"
     ],
-    "md5": "00112233445566778899aabbccddeeff",
     "takeaway": "橡树资本等千亿不良资产机构分析师案头红宝书。透彻讲解美国破产法第 11 章运作程序、绝对优先受偿原则（APR）、高收益债评级堕落天使（Fallen Angels）捕食策略。",
-    "download_url": "https://annas-archive.org/md5/00112233445566778899aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Distressed+Debt+Analysis%3A+Strategies+for+Speculative+Investors+Stephen+G.+Moyer",
+    "openlibrary_url": "https://openlibrary.org/search?q=Distressed+Debt+Analysis%3A+Strategies+for+Speculative+Investors+Stephen+G.+Moyer",
+    "scholar_url": "https://scholar.google.com/scholar?q=Distressed+Debt+Analysis%3A+Strategies+for+Speculative+Investors+Stephen+G.+Moyer",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -921,11 +965,12 @@ const CLASSICAL_BOOKS = [
       "反垄断审查",
       "价差计算"
     ],
-    "md5": "11223344556677889900aabbccddeeff",
     "takeaway": "全面分析现金收购与换股收购中的价差结构，系统构建反垄断批准概率模型与重大不利事件（MAC条款）触发条件分析，量化下行破裂风险。",
-    "download_url": "https://annas-archive.org/md5/11223344556677889900aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Merger+Arbitrage%3A+How+to+Profit+from+Event-Driven+Arbitrage+Thomas+Kirchner",
+    "openlibrary_url": "https://openlibrary.org/search?q=Merger+Arbitrage%3A+How+to+Profit+from+Event-Driven+Arbitrage+Thomas+Kirchner",
+    "scholar_url": "https://scholar.google.com/scholar?q=Merger+Arbitrage%3A+How+to+Profit+from+Event-Driven+Arbitrage+Thomas+Kirchner",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -942,11 +987,12 @@ const CLASSICAL_BOOKS = [
       "Delta中性套利",
       "转股价下修"
     ],
-    "md5": "22334455667788990011aabbccddeeff",
     "takeaway": "系统解析可转债这一自带不对称期权保护的混合型金融工具，讲解如何通过纯债底提供下跌硬保护、正股上涨享受无限上行，以及对冲基金的 Gamma Scalping 套利。",
-    "download_url": "https://annas-archive.org/md5/22334455667788990011aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Convertible+Bonds%3A+The+Complete+Guide+Tracy+V.+Maitland",
+    "openlibrary_url": "https://openlibrary.org/search?q=Convertible+Bonds%3A+The+Complete+Guide+Tracy+V.+Maitland",
+    "scholar_url": "https://scholar.google.com/scholar?q=Convertible+Bonds%3A+The+Complete+Guide+Tracy+V.+Maitland",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -963,9 +1009,10 @@ const CLASSICAL_BOOKS = [
       "共识算法",
       "分布式事务"
     ],
-    "md5": "33445566778899001122aabbccddeeff",
     "takeaway": "分布式后端与大数据领域的无争议圣经。深入解析时序数据存储引擎（LSM-Tree vs B-Tree）、分布式锁、复制延迟与数据流式处理，是构建顶级量化系统的工程基石。",
-    "download_url": "https://annas-archive.org/md5/33445566778899001122aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Designing+Data-Intensive+Applications+Martin+Kleppmann",
+    "openlibrary_url": "https://openlibrary.org/search?q=Designing+Data-Intensive+Applications+Martin+Kleppmann",
+    "scholar_url": "https://scholar.google.com/scholar?q=Designing+Data-Intensive+Applications+Martin+Kleppmann",
     "read_online_url": "https://dataintensive.net/",
     "read_online_label": "📖 DDIA 官方书籍主页",
     "has_open_reading": true
@@ -984,9 +1031,10 @@ const CLASSICAL_BOOKS = [
       "高效排序",
       "数学严密性"
     ],
-    "md5": "44556677889900112233aabbccddeeff",
     "takeaway": "计算机科学的旷世经典。量化高频交易引擎中的无锁环形缓冲区（RingBuffer）、高速内存排序与二进制位图运算均发源于此。",
-    "download_url": "https://annas-archive.org/md5/44556677889900112233aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=The+Art+of+Computer+Programming+%28TAOCP%29+Donald+E.+Knuth",
+    "openlibrary_url": "https://openlibrary.org/search?q=The+Art+of+Computer+Programming+%28TAOCP%29+Donald+E.+Knuth",
+    "scholar_url": "https://scholar.google.com/scholar?q=The+Art+of+Computer+Programming+%28TAOCP%29+Donald+E.+Knuth",
     "read_online_url": "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
     "read_online_label": "📖 斯坦福高德纳官方主页",
     "has_open_reading": true
@@ -1005,11 +1053,12 @@ const CLASSICAL_BOOKS = [
       "CPU亲和性",
       "纳秒优化"
     ],
-    "md5": "55667788990011223344aabbccddeeff",
     "takeaway": "聚焦高频量化底层极速优化：CPU 缓存行对齐（Cache-line alignment）、无锁单生产者单消费者队列、内核旁路（Kernel Bypass）网络通信及分支预测规避技巧。",
-    "download_url": "https://annas-archive.org/md5/55667788990011223344aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Building+Low+Latency+Applications+with+C%2B%2B+Sourav+Ghosh",
+    "openlibrary_url": "https://openlibrary.org/search?q=Building+Low+Latency+Applications+with+C%2B%2B+Sourav+Ghosh",
+    "scholar_url": "https://scholar.google.com/scholar?q=Building+Low+Latency+Applications+with+C%2B%2B+Sourav+Ghosh",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -1026,11 +1075,12 @@ const CLASSICAL_BOOKS = [
       "参数敏感性",
       "资金管理系统"
     ],
-    "md5": "66778899001122334455aabbccddeeff",
     "takeaway": "1200 页的量化交易工程巨著，涵盖各类趋势、动量、套利算法的构建方法、滑点模型与系统性运维风控规范。",
-    "download_url": "https://annas-archive.org/md5/66778899001122334455aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=Trading+Systems+and+Methods%3A+Sixth+Edition+Perry+J.+Kaufman",
+    "openlibrary_url": "https://openlibrary.org/search?q=Trading+Systems+and+Methods%3A+Sixth+Edition+Perry+J.+Kaufman",
+    "scholar_url": "https://scholar.google.com/scholar?q=Trading+Systems+and+Methods%3A+Sixth+Edition+Perry+J.+Kaufman",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -1047,11 +1097,12 @@ const CLASSICAL_BOOKS = [
       "统计物理交易",
       "信号降噪"
     ],
-    "md5": "77889900112233445566aabbccddeeff",
     "takeaway": "史上最赚钱对冲基金文艺复兴科技（Renaissance Technologies）的传记实录。记录了西蒙斯如何招募数学家、天文学家和语音识别专家，用纯统计模型统治华尔街的历程。",
-    "download_url": "https://annas-archive.org/md5/77889900112233445566aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=The+Man+Who+Solved+the+Market%3A+How+Jim+Simons+Launched+the+Quant+Revolution+Gregory+Zuckerman",
+    "openlibrary_url": "https://openlibrary.org/search?q=The+Man+Who+Solved+the+Market%3A+How+Jim+Simons+Launched+the+Quant+Revolution+Gregory+Zuckerman",
+    "scholar_url": "https://scholar.google.com/scholar?q=The+Man+Who+Solved+the+Market%3A+How+Jim+Simons+Launched+the+Quant+Revolution+Gregory+Zuckerman",
     "read_online_url": null,
-    "read_online_label": "🔒 商业版权限制 (仅限下载)",
+    "read_online_label": "📚 正版检索 / 馆藏查询",
     "has_open_reading": false
   },
   {
@@ -1068,15 +1119,16 @@ const CLASSICAL_BOOKS = [
       "定期再平衡",
       "被动定投"
     ],
-    "md5": "88990011223344556677aabbccddeeff",
     "takeaway": "神经病学家、资产配置大师威廉·伯恩斯坦写给投资者的硬核指南，运用清晰的概率模拟揭示如何通过跨国界、跨资产类别的负相关性与再平衡获得‘免费午餐’。",
-    "download_url": "https://annas-archive.org/md5/88990011223344556677aabbccddeeff",
+    "amazon_url": "https://www.amazon.com/s?k=The+Intelligent+Asset+Allocator+William+J.+Bernstein",
+    "openlibrary_url": "https://openlibrary.org/search?q=The+Intelligent+Asset+Allocator+William+J.+Bernstein",
+    "scholar_url": "https://scholar.google.com/scholar?q=The+Intelligent+Asset+Allocator+William+J.+Bernstein",
     "read_online_url": "https://www.efficientfrontier.com/",
     "read_online_label": "📖 伯恩斯坦有效边界官方专栏",
     "has_open_reading": true
   }
 ];
 
-if (typeof window !== 'undefined') {
+if (typeof window !== "undefined") {
   window.CLASSICAL_BOOKS = CLASSICAL_BOOKS;
 }

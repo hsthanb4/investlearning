@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>指数成分股定期调整套利 | Module 09: Special Situations &amp; Arbitrage | InvestLearning</title>
+  <meta name="description" content="指数成分股定期调整套利 (Special Situations &amp; Arbitrage): 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊…">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m09_l03.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="指数成分股定期调整套利 | InvestLearning">
+  <meta property="og:description" content="指数成分股定期调整套利 (Special Situations &amp; Arbitrage): 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊…">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m09_l03.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "指数成分股定期调整套利 — Module 09 Lesson 03", "description": "指数成分股定期调整套利 (Special Situations & Arbitrage): 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "深入解构 特殊事件驱动与套利 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握沪深 300 与中证 500 定期调仓机制。", "掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。"]}</script>
+  <style>:root { --bg:#faf9f6; --surface:#ffffff; --subtle:#f3f0ea; --ink:#18191c; --muted:#5f5a52; --accent:#1e3a5f; --warm:#c85a32; --border:#e5dfd5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; }
+header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+header a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.9rem; }
+nav { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+main { max-width:980px; margin:32px auto; padding:0 20px 56px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 28px; margin-bottom:22px; }
+h1,h2,h3 { font-family:Georgia,"Newsreader",serif; margin-top:0; }
+h1 { font-size:2rem; line-height:1.25; margin-bottom:10px; }
+h2 { font-size:1.35rem; color:var(--accent); margin-bottom:12px; }
+.eyebrow { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; letter-spacing:0.08em; color:var(--warm); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.meta-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.84rem; color:var(--muted); margin-bottom:18px; }
+.pill { background:var(--subtle); border:1px solid var(--border); border-radius:999px; padding:3px 11px; font-size:0.78rem; }
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px; }
+.btn { display:inline-block; padding:10px 18px; border-radius:7px; text-decoration:none; font-weight:600; font-size:0.9rem; border:1px solid var(--border); color:var(--ink); background:var(--surface); }
+.btn-primary { background:var(--warm); color:#fff; border-color:var(--warm); }
+.btn-accent { background:var(--accent); color:#fff; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:16px 0; }
+.kpi { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:14px 16px; }
+.kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+.kpi-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.3rem; font-weight:700; color:var(--ink); margin:4px 0; }
+.kpi-sub { font-size:0.78rem; color:var(--muted); }
+.mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.mod-card { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.mod-card h3 { font-size:1.05rem; margin-bottom:6px; color:var(--accent); }
+.lesson-links { list-style:none; padding:0; margin:10px 0 0; }
+.lesson-links li { margin:6px 0; font-size:0.86rem; }
+.lesson-links a { color:var(--ink); text-decoration:none; }
+.lesson-links a:hover { color:var(--warm); text-decoration:underline; }
+.disclaimer { background:#fff8f3; border-left:4px solid var(--warm); padding:14px 16px; border-radius:6px; font-size:0.84rem; color:#4b3b34; }
+pre { background:#18191c; color:#f3f1ec; padding:16px; border-radius:8px; overflow-x:auto; font-size:0.82rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+footer { max-width:980px; margin:0 auto 36px; padding:18px 20px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+footer a { color:var(--muted); text-decoration:none; }
+footer a:hover { color:var(--accent); }</style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">InvestLearning · Open-Source Quant Curriculum</a>
+    <nav>
+      <a href="../en/index.html">English Overview</a>
+      <a href="../index.html#m09_l03">Interactive Lesson</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+    </nav>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Module 09 · Special Situations &amp; Arbitrage · Lesson 03</div>
+      <h1>指数成分股定期调整套利</h1>
+      <div class="meta-row">
+        <span class="pill">ID: m09_l03</span>
+        <span class="pill">Module: 特殊事件驱动与套利</span>
+        <span class="pill">Est. Study Time: 45 分钟</span>
+        <span class="pill">MIT Open-Source</span>
+      </div>
+      <p><strong>Curriculum Context:</strong> 上一课（L02）利用了上市公司促成转股的制度动力，本课则利用被动指数基金（ETF）“不计价格、不问估值、必须在生效日尾盘刚性买满”的契约漏洞，教你如何在沪深300调仓前夕提前埋伏并高位交筹；最后，下一课（L04）将探寻企业分拆与极度深熊中的清算套利。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#m09_l03">Open Interactive Lesson, Charts &amp; Pyodide Sandbox →</a>
+        <a class="btn" href="../en/index.html">All 10 Modules &amp; Quant MCP Docs</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2>Learning Objectives</h2>
+      <ul><li>核心内容：掌握沪深 300 与中证 500 定期调仓机制。</li><li>掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。</li></ul>
+      <h2>First-Principles Intuition</h2><p>沪深 300 指数基金（ETF）就像一个有着死板家规的超级富豪管家，管理着上万亿资金。家规写死：“每年 6 月和 12 月的第二个星期五收盘前，必须把新入选沪深 300 名单的股票如数买齐，把被踢出名单的股票全部卖光，哪怕价格再贵也必须买！”更关键的是，谁能入选名单的打分公式（过去一年的日均总市值与成交额排名）是完全公开的！聪明人提前一个月按公式算出名单悄悄买好，等管家在最后一天不计成本来抢货时，高价卖给管家获利走人！</p>
+      <h2>Core Review Questions</h2><ul><li>为什么随着量化对冲基金普遍建立“指数调整预测模型”，提前数周甚至数月抢跑（Front-running），导致指数调整官方公布日反而经常出现“利好兑现成利空（Sell the News）”的诡异暴跌？</li><li>在生效日（Implementation Date）收盘集合竞价（MOC - Market-on-Close）阶段，为什么被动 ETF 基金经理即便明知股价被严重拉高，也必须不计成本挂涨停价甚至市价扫盘买齐？</li></ul>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. See the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="pager"><a class="btn" href="m09_l02.html">← Previous: 可转债定价与双低轮动策略</a><a class="btn" href="m09_l04.html">Next: 企业分拆上市与破净烟蒂股投资 →</a></div>
+  </main>
+  <footer>
+    <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+    <span><a href="../legal/disclaimer.html">Disclaimer</a> · <a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a> · <a href="../index.html">Home</a></span>
+  </footer>
+</body>
+</html>
