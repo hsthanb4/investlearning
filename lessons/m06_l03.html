@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>凯利公式与破产风险控制 | Module 06: Portfolio Theory &amp; Risk Sizing | InvestLearning</title>
-  <meta name="description" content="凯利公式与破产风险控制 (Portfolio Theory &amp; Risk Sizing): 前两课解决了资金在多个资产间的分散配置，本课则回答交易员最核心的生死之问：面对一个有正期望的机会，究竟该押上百分之几的本金？通过凯利公式推导与蒙特卡洛仿真，揭示超越 $2f^*$ 必死无疑的数学铁律，确立“半凯利”黄金准则；有了仓位法则…">
+  <title>Kelly Criterion, Volatility Drag &amp; Risk of Ruin | 凯利公式与破产风险控制 | InvestLearning</title>
+  <meta name="description" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory &amp; Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m06_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="凯利公式与破产风险控制 | InvestLearning">
-  <meta property="og:description" content="凯利公式与破产风险控制 (Portfolio Theory &amp; Risk Sizing): 前两课解决了资金在多个资产间的分散配置，本课则回答交易员最核心的生死之问：面对一个有正期望的机会，究竟该押上百分之几的本金？通过凯利公式推导与蒙特卡洛仿真，揭示超越 $2f^*$ 必死无疑的数学铁律，确立“半凯利”黄金准则；有了仓位法则…">
+  <meta property="og:title" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin | 凯利公式与破产风险控制 | InvestLearning">
+  <meta property="og:description" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory &amp; Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m06_l03.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "凯利公式与破产风险控制 — Module 06 Lesson 03", "description": "凯利公式与破产风险控制 (Portfolio Theory & Risk Sizing): 前两课解决了资金在多个资产间的分散配置，本课则回答交易员最核心的生死之问：面对一个有正期望的机会，究竟该押上百分之几的本金？通过凯利公式推导与蒙特卡洛仿真，揭示超越 $2f^*$ 必死无疑的数学铁律，确立“半凯利”黄金准则；有了仓位法则…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "深入解构 投资组合与仓位风控 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。", "掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Module 06 Lesson 03", "description": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory & Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f > 2f*.", "Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.", "核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。", "掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,32 +43,35 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 03</div>
-      <h1>凯利公式与破产风险控制</h1>
+      <h1>Kelly Criterion, Volatility Drag &amp; Risk of Ruin</h1>
+      <p class="ed-subtitle">凯利公式与破产风险控制</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m06_l03</span>
         <span class="ed-pill">投资组合与仓位风控</span>
         <span class="ed-pill">45 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 前两课解决了资金在多个资产间的分散配置，本课则回答交易员最核心的生死之问：面对一个有正期望的机会，究竟该押上百分之几的本金？通过凯利公式推导与蒙特卡洛仿真，揭示超越 $2f^*$ 必死无疑的数学铁律，确立“半凯利”黄金准则；有了仓位法则，下一课（L04）将建立组合级尾部风险监控。</p>
+      <p><strong>English Overview:</strong> Derives discrete and continuous-time Kelly sizing, quantifies volatility drag (g = mu - 0.5*sigma^2), and proves why fractional half-Kelly preserves 75% growth with 75% lower variance.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 前两课解决了资金在多个资产间的分散配置，本课则回答交易员最核心的生死之问：面对一个有正期望的机会，究竟该押上百分之几的本金？通过凯利公式推导与蒙特卡洛仿真，揭示超越 $2f^*$ 必死无疑的数学铁律，确立“半凯利”黄金准则；有了仓位法则，下一课（L04）将建立组合级尾部风险监控。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m06_l03">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。</li><li>掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f &gt; 2f*.</li><li>Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。</li><li>掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。</li></ul>
       <h2>First-Principles Intuition</h2><p>假设有一个硬币游戏：正面你赢 2 块钱，反面你输 1 块钱，且正反面概率各 50%。这么划算的正期望游戏，如果你每次都把 100% 全部身家押上去（满仓梭哈），只要遇到一次反面，你直接输光出局，后面赢一万次都跟你没关系了！凯利公式就是从数学上算出“每次到底该押百分之几的本金，长期复利长得最快且绝不破产”。更可怕的是：如果算出来最优该押 25%，你贪心押了超过 50%（两倍凯利 2f*），哪怕游戏本身稳赚，你的账户长期也一定会亏光破产！</p>
-      <h2>Core Review Questions</h2><ul><li>算术平均收益（Arithmetic Return） vs 几何平均收益（Geometric Return）：为什么一个胜率 50%、盈利 60%、亏损 40% 的高期望抛硬币博弈（单次算术期望收益率高达 $+10\%$），若交易者每次满仓下注全部本金，其长期财富必然 100% 破产归零？请推导伯努利对数效用下的复合几何增长率公式。</li><li>全凯利（Full Kelly）的心理折磨与半凯利（Half Kelly）的工程黄金法则：全凯利仓位虽然在数学上渐近最大化长期财富增长率，但其回撤幅度往往超过 80%（有 1/3 的概率发生本金缩水 50% 以上）。为什么华尔街顶级对冲基金（如文艺复兴 Renaissance Technologies）在实盘中普遍将仓位硬性压缩至“半凯利（$0.5 f^*$）甚至 0.3 凯利”？</li></ul>
+      <h2>Core Review Questions</h2><ul><li>算术平均收益（Arithmetic Return） vs 几何平均收益（Geometric Return）：为什么一个胜率 50%、盈利 60%、亏损 40% 的高期望抛硬币博弈（单次算术期望收益率高达 $+10\%$），若交易者每次满仓下注全部本金，其长期财富必然 100% 破产归零？请推导伯努利对数效用下的复合几何增长率公式。</li><li>全凯利（Full Kelly）的心理折磨与半凯利（Half Kelly）的工程黄金法则：全凯利仓位虽然在数学上渐近最大化长期财富增长率，但其回撤幅度往往超过 80%（有 1/3 的概率发生本金缩水 50% 以上）。为什么系统化量化机构在实盘风控标准中普遍将仓位硬性压缩至“半凯利（$0.5 f^*$）甚至 0.3 凯利”？</li></ul>
     </section>
 
     <div class="ed-disclaimer">
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l02.html">Previous: 风险平价 (Risk Parity) 模型</a><a class="ed-btn ed-btn-sm" href="m06_l04.html">Next: 尾部风险度量 (CVaR) 与回撤熔断</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l02.html">Previous: Risk Parity &amp; Equal Risk Contribution Models</a><a class="ed-btn ed-btn-sm" href="m06_l04.html">Next: Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers</a></div>
   </main>
 
   <footer class="ed-footer">

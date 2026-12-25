@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behavioral Finance, Disposition Effect &amp; Bayesian Trade Post-Mortems | Module 07 | InvestLearning</title>
+  <meta name="description" content="Most discretionary and semi-systematic strategies fail not in the model formula, but in the human execution layer. Kahneman-Tversky Prospect Theory explains why trad">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m07_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m07_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m07_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Behavioral Finance, Disposition Effect &amp; Bayesian Trade Post-Mortems | InvestLearning">
+  <meta property="og:description" content="Most discretionary and semi-systematic strategies fail not in the model formula, but in the human execution layer. Kahneman-Tversky Prospect Theory explains why trad">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m07_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Behavioral Finance, Disposition Effect & Bayesian Trade Post-Mortems — Module 07 Deep Dive", "description": "Most discretionary and semi-systematic strategies fail not in the model formula, but in the human execution layer. Kahneman-Tversky Prospect Theory explains why traders cut winners early and hold losers too long; engineering pre-trade checklists, cooldown state machines, and Bayesian trade journals removes behavioral drift.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m07_l01.html", "inLanguage": "en", "educationalLevel": "Behavioral & Process Engineering", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 07: Behavioral Finance & Psychology", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Model Kahneman-Tversky's asymmetric S-shaped value function and quantify the Disposition Effect ratio (PGR / PLR).", "Encode a deterministic behavioral risk state machine (ACTIVE -> COOLDOWN -> HALTED) to block revenge trading after loss streaks.", "Apply Beta-Binomial Bayesian updating to live trade logs to separate genuine strategy decay from normal random variance."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m07_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 07 · Behavioral Finance &amp; Psychology · English Deep Dive</div>
+      <h1>Behavioral Finance, Disposition Effect &amp; Bayesian Trade Post-Mortems</h1>
+      <p class="ed-subtitle">Quantifying Prospect Theory loss aversion, enforcing tilt cooldown state machines, and updating edge estimates via Beta-Binomial inference.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m07_l01</span>
+        <span class="ed-pill">16 min read</span>
+        <span class="ed-pill">Behavioral &amp; Process Engineering</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Most discretionary and semi-systematic strategies fail not in the model formula, but in the human execution layer. Kahneman-Tversky Prospect Theory explains why traders cut winners early and hold losers too long; engineering pre-trade checklists, cooldown state machines, and Bayesian trade journals removes behavioral drift.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Model Kahneman-Tversky&#x27;s asymmetric S-shaped value function and quantify the Disposition Effect ratio (PGR / PLR).</li><li>Encode a deterministic behavioral risk state machine (ACTIVE -&gt; COOLDOWN -&gt; HALTED) to block revenge trading after loss streaks.</li><li>Apply Beta-Binomial Bayesian updating to live trade logs to separate genuine strategy decay from normal random variance.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m07_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. Prospect Theory &amp; The Mathematics of the Disposition Effect</h2>
+<p>Classical utility theory assumes investors evaluate final wealth rationally. Kahneman and Tversky's <strong>Prospect Theory</strong> demonstrated that humans instead evaluate <em>changes</em> from a reference point (typically entry price) using an asymmetric value function:</p><div class='ed-math-box'>$$v(x) = \begin{cases} x^\alpha & x \ge 0 \\ -\lambda (-x)^\beta & x < 0 \end{cases}, \qquad \alpha \approx \beta \approx 0.88,\; \lambda \approx 2.25$$</div><p>Because $v(x)$ is <strong>concave in gains</strong> (risk-averse) and <strong>convex in losses</strong> (risk-seeking), unguarded traders rush to lock in small +5% wins while refusing to realize -15% losses—creating a lethal negative-skew payoff profile. Empirically, the Disposition Effect appears whenever the Proportion of Gains Realized (PGR) far exceeds the Proportion of Losses Realized (PLR).</p>
+<h2>2. Tilt Prevention via Deterministic Execution State Machines</h2>
+<p>After two or three consecutive stop-outs, cognitive fatigue and emotional tilt cause position sizes to escalate right as judgment degrades. Institutional desks solve this with hard mechanical gates rather than willpower: mandatory One-Cancels-Other (OCO) bracket orders at entry, a <strong>COOLDOWN</strong> lock after consecutive losses, and an automatic daily <strong>HALTED</strong> kill switch if intraday drawdown breaches threshold.</p>
+<h2>3. Bayesian Trade Post-Mortems: Skill vs. Variance</h2>
+<p>Abandoning a sound strategy after five losing trades—or scaling up a broken strategy after five lucky wins—both stem from small-sample noise. With a conjugate $\text{Beta}(\alpha_0, \beta_0)$ prior on strategy win probability $p$, observing $W$ wins and $L$ losses updates posterior belief cleanly:</p><div class='ed-math-box'>$$p \mid (W, L) \sim \text{Beta}(\alpha_0 + W,\; \beta_0 + L), \qquad \mathbb{E}[p \mid W, L] = \frac{\alpha_0 + W}{\alpha_0 + \beta_0 + W + L}$$</div><p>Evaluating the posterior probability that expected risk-unit return $E = p b - (1 - p) > 0$ gives an objective statistical rule for scaling or retiring a strategy.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Prospect Theory Value Curve, Tilt State Machine &amp; Bayesian Edge Audit</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import numpy as np
+
+# 1. Kahneman-Tversky Prospect Theory Value Function
+def prospect_value(x: np.ndarray, alpha: float = 0.88, beta: float = 0.88, lam: float = 2.25) -&gt; np.ndarray:
+    return np.where(x &gt;= 0, np.power(np.maximum(x, 0.0), alpha), -lam * np.power(np.maximum(-x, 0.0), beta))
+
+gain_u = float(prospect_value(np.array([1000.0]))[0])
+loss_u = float(prospect_value(np.array([-1000.0]))[0])
+loss_aversion_ratio = abs(loss_u) / gain_u
+
+# 2. Deterministic Tilt Cooldown State Machine
+def evaluate_session_state(trade_r_pnls: list[float], daily_stop_r: float = -3.0) -&gt; list[str]:
+    states, consec_losses, cum_r = [], 0, 0.0
+    for r in trade_r_pnls:
+        cum_r += r
+        consec_losses = consec_losses + 1 if r &lt; 0 else 0
+        if cum_r &lt;= daily_stop_r:
+            states.append(&quot;HALTED&quot;)
+        elif consec_losses &gt;= 2:
+            states.append(&quot;COOLDOWN&quot;)
+        else:
+            states.append(&quot;ACTIVE&quot;)
+    return states
+
+session = evaluate_session_state([1.2, -1.0, -1.0, -1.5, -1.0])
+
+# 3. Beta-Binomial Bayesian Post-Mortem Update (Prior: 52% win rate, 20 pseudo-trades; Payoff b = 1.6)
+a0, b0 = 10.4, 9.6
+wins, losses = 26, 24  # 50 live trades
+a_post, b_post = a0 + wins, b0 + losses
+rng = np.random.default_rng(23)
+p_samples = rng.beta(a_post, b_post, size=20_000)
+payoff_b = 1.6
+exp_samples = p_samples * payoff_b - (1.0 - p_samples)
+post_mean_p = a_post / (a_post + b_post)
+prob_pos_edge = float(np.mean(exp_samples &gt; 0.0))
+
+print(f&quot;Prospect Utility (+$1k vs -$1k): {gain_u:+.1f} vs {loss_u:+.1f} (Loss/Gain Pain Ratio: {loss_aversion_ratio:.2f}x)&quot;)
+print(f&quot;Session FSM States: {session}&quot;)
+print(f&quot;Bayesian Posterior Win Rate: {post_mean_p:.2%} | P(Positive Expectancy | Data): {prob_pos_edge:.2%}&quot;)
+
+assert abs(loss_aversion_ratio - 2.25) &lt; 1e-6, &quot;Loss aversion ratio must equal lambda=2.25&quot;
+assert session == [&quot;ACTIVE&quot;, &quot;ACTIVE&quot;, &quot;COOLDOWN&quot;, &quot;COOLDOWN&quot;, &quot;HALTED&quot;]
+assert 0.50 &lt; post_mean_p &lt; 0.54 and prob_pos_edge &gt; 0.95, &quot;Expected &gt;=95% Bayesian confidence in positive edge&quot;
+print(&quot;All Prospect Theory, Tilt FSM, and Bayesian Post-Mortem assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why is a &#x27;bad process + good outcome&#x27; trade more destructive than a &#x27;good process + losing outcome&#x27; trade?</span></summary><div class="ed-qa-answer">Following Michael Mauboussin&#x27;s 2x2 framework, breaking risk rules (e.g., removing a stop-loss and doubling down) and accidentally recovering reinforces fatal habits via intermittent dopamine reward. Repeated over a career, a single unstopped tail event eventually wipes out years of compounded gains.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>How does a Beta-Binomial Bayesian model improve on a naive rolling 10-trade win-rate rule?</span></summary><div class="ed-qa-answer">A 10-trade sample has enormous binomial variance (a true 55% win-rate system still loses 6+ of 10 trades roughly 26% of the time). Incorporating a sensible prior and tracking the full posterior distribution prevents premature strategy abandonment while still flagging sustained structural decay.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>What is the single highest-leverage structural cure for the Disposition Effect?</span></summary><div class="ed-qa-answer">Pre-commitment before order entry: attach automated exchange-resident OCO stop-loss and trailing profit rules simultaneously with the entry fill, and prohibit manual widening of stops while a position is live.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>calc_kelly_position</code></h2>
+      <p>Translate your Bayesian posterior win rate and payoff ratio into a disciplined fractional Kelly size.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 7,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calc_kelly_position&quot;,
+    &quot;arguments&quot;: {
+      &quot;win_prob&quot;: 0.52,
+      &quot;payoff_ratio&quot;: 1.6,
+      &quot;fraction&quot;: 0.5
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l01.html">Previous: Module 06</a><a class="ed-btn ed-btn-sm" href="m08_l01.html">Next: Module 08</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

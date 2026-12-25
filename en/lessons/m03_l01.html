@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROIC, DuPont Decomposition &amp; DCF Valuation Safety Margin | Module 03 | InvestLearning</title>
+  <meta name="description" content="High headline ROE can disguise fragile debt leverage, and rapid revenue growth destroys shareholder value whenever Return on Invested Capital (ROIC) sits below WACC.">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m03_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m03_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m03_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="ROIC, DuPont Decomposition &amp; DCF Valuation Safety Margin | InvestLearning">
+  <meta property="og:description" content="High headline ROE can disguise fragile debt leverage, and rapid revenue growth destroys shareholder value whenever Return on Invested Capital (ROIC) sits below WACC.">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m03_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "ROIC, DuPont Decomposition & DCF Valuation Safety Margin — Module 03 Deep Dive", "description": "High headline ROE can disguise fragile debt leverage, and rapid revenue growth destroys shareholder value whenever Return on Invested Capital (ROIC) sits below WACC. Pairing five-factor DuPont diagnostics with two-stage FCFF DCF and a 25%–30% margin of safety anchors intrinsic value rigorously.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m03_l01.html", "inLanguage": "en", "educationalLevel": "Fundamental Quant", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 03: Fundamental Analysis & Valuation", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Decompose ROE using the five-factor DuPont identity to isolate tax burden, interest burden, EBIT margin, asset turnover, and leverage.", "Quantify economic moats through the ROIC - WACC Economic Value Added (EVA) spread and reinvestment rate.", "Build a two-stage FCFF Discounted Cash Flow model with WACC/terminal-growth sensitivity and margin-of-safety bounds."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m03_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 03 · Fundamental Analysis &amp; Valuation · English Deep Dive</div>
+      <h1>ROIC, DuPont Decomposition &amp; DCF Valuation Safety Margin</h1>
+      <p class="ed-subtitle">Separating operating moats from financial leverage and inverting market prices via two-stage FCFF DCF.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m03_l01</span>
+        <span class="ed-pill">20 min read</span>
+        <span class="ed-pill">Fundamental Quant</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">High headline ROE can disguise fragile debt leverage, and rapid revenue growth destroys shareholder value whenever Return on Invested Capital (ROIC) sits below WACC. Pairing five-factor DuPont diagnostics with two-stage FCFF DCF and a 25%–30% margin of safety anchors intrinsic value rigorously.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Decompose ROE using the five-factor DuPont identity to isolate tax burden, interest burden, EBIT margin, asset turnover, and leverage.</li><li>Quantify economic moats through the ROIC - WACC Economic Value Added (EVA) spread and reinvestment rate.</li><li>Build a two-stage FCFF Discounted Cash Flow model with WACC/terminal-growth sensitivity and margin-of-safety bounds.</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m03_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. Five-Factor DuPont Identity: Quality vs. Leverage Illusion</h2>
+<p>Two firms reporting an identical 20% Return on Equity can possess completely opposite risk profiles. Five-factor DuPont decomposition breaks ROE into operating efficiency, capital intensity, financing burden, and tax effects:</p><div class='ed-math-box'>$$\text{ROE} = \underbrace{\frac{\text{NI}}{\text{EBT}}}_{\text{Tax Burden}} \times \underbrace{\frac{\text{EBT}}{\text{EBIT}}}_{\text{Interest Burden}} \times \underbrace{\frac{\text{EBIT}}{\text{Revenue}}}_{\text{Operating Margin}} \times \underbrace{\frac{\text{Revenue}}{\text{Assets}}}_{\text{Asset Turnover}} \times \underbrace{\frac{\text{Assets}}{\text{Equity}}}_{\text{Equity Multiplier}}$$</div><p>When ROE expansion is driven primarily by a rising equity multiplier while operating margins and cash conversion deteriorate, equity holders face nonlinear downside during credit tightening.</p>
+<h2>2. ROIC, WACC &amp; Intrinsic Value Creation</h2>
+<p>Because ROE is sensitive to capital structure, institutional analysts evaluate operating moat strength using unlevered <strong>Return on Invested Capital (ROIC)</strong> compared against <strong>WACC</strong>:</p><div class='ed-math-box'>$$\text{ROIC} = \frac{\text{NOPAT}}{\text{Invested Capital}} = \frac{\text{EBIT}(1 - \tau)}{\text{Total Debt} + \text{Equity} - \text{Excess Cash}}, \qquad \text{EVA} = (\text{ROIC} - \text{WACC}) \times \text{IC}$$</div><p>Growth creates intrinsic value <em>if and only if</em> incremental $\text{ROIC} > \text{WACC}$. In a two-stage Free Cash Flow to the Firm (FCFF) valuation, enterprise value discounts explicit cash flows plus a Gordon Growth terminal value ($g < \text{WACC}$):</p><div class='ed-math-box'>$$\text{EV} = \sum_{t=1}^{N} \frac{\text{FCFF}_t}{(1 + \text{WACC})^t} + \frac{\text{FCFF}_N (1 + g)}{(\text{WACC} - g)(1 + \text{WACC})^N}$$</div>
+<h2>3. Reverse DCF &amp; Margin of Safety Discipline</h2>
+<p>Point-estimate DCF targets are hypersensitive to small changes in WACC and terminal growth $g$: a 100 bps rise in WACC can cut fair value by 15%–25% for long-duration compounders. Rather than treating a single spreadsheet cell as truth, compute a <strong>WACC &times; terminal-growth sensitivity matrix</strong> and invert the current market price (Reverse DCF) to check whether market-implied growth is physically achievable. Require a 25%–30% Margin of Safety below conservative intrinsic value before allocating core capital.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>Five-Factor DuPont, ROIC-WACC Spread &amp; Two-Stage FCFF DCF</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import numpy as np
+
+# 1. Five-Factor DuPont Verification ($M)
+revenue, ebit, ebt, net_income = 1200.0, 264.0, 240.0, 187.2
+assets, equity, debt, excess_cash = 960.0, 480.0, 260.0, 140.0
+tax_rate = 1.0 - net_income / ebt
+
+dupont_roe = (
+    (net_income / ebt)
+    * (ebt / ebit)
+    * (ebit / revenue)
+    * (revenue / assets)
+    * (assets / equity)
+)
+direct_roe = net_income / equity
+
+# 2. ROIC vs WACC (EVA Spread)
+nopat = ebit * (1.0 - tax_rate)
+invested_capital = debt + equity - excess_cash
+roic = nopat / invested_capital
+wacc = 0.085
+eva = (roic - wacc) * invested_capital
+
+# 3. Two-Stage FCFF DCF + Sensitivity Matrix
+def dcf_equity_per_share(fcff0: float, g_stage1: float, wacc_r: float, g_term: float,
+                         net_debt: float, shares: float, years: int = 5) -&gt; float:
+    assert wacc_r &gt; g_term, &quot;WACC must strictly exceed terminal growth&quot;
+    fcffs = np.array([fcff0 * ((1.0 + g_stage1) ** t) for t in range(1, years + 1)])
+    disc = np.array([(1.0 + wacc_r) ** t for t in range(1, years + 1)])
+    tv = fcffs[-1] * (1.0 + g_term) / (wacc_r - g_term)
+    ev = float(np.sum(fcffs / disc) + tv / disc[-1])
+    return (ev - net_debt) / shares
+
+fair_val = dcf_equity_per_share(160.0, 0.12, wacc, 0.03, debt - excess_cash, shares=100.0)
+market_price = 32.50
+margin_of_safety = (fair_val - market_price) / fair_val
+
+print(f&quot;DuPont ROE: {dupont_roe:.2%} (Direct: {direct_roe:.2%}) | ROIC: {roic:.2%} vs WACC: {wacc:.2%} -&gt; EVA: ${eva:.1f}M&quot;)
+print(f&quot;Base DCF Value/Share: ${fair_val:.2f} | Market: ${market_price:.2f} | Margin of Safety: {margin_of_safety:.1%}&quot;)
+for w_test in [0.075, 0.085, 0.095]:
+    vals = [dcf_equity_per_share(160.0, 0.12, w_test, gt, debt - excess_cash, 100.0) for gt in [0.02, 0.03, 0.04]]
+    print(f&quot;  WACC {w_test:.1%}: g=2% ${vals[0]:5.2f} | g=3% ${vals[1]:5.2f} | g=4% ${vals[2]:5.2f}&quot;)
+
+assert abs(dupont_roe - direct_roe) &lt; 1e-12, &quot;Five-factor DuPont identity failed&quot;
+assert roic &gt; wacc and eva &gt; 0, &quot;Expected positive economic moat spread&quot;
+assert dcf_equity_per_share(160.0, 0.12, 0.095, 0.03, 120.0, 100.0) &lt; fair_val, &quot;Higher WACC must lower DCF value&quot;
+assert margin_of_safety &gt; 0.15, &quot;Expected meaningful valuation buffer&quot;
+print(&quot;All DuPont, ROIC-WACC, and DCF sensitivity assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why can a fast-growing company with 25% annual revenue growth still destroy shareholder value?</span></summary><div class="ed-qa-answer">If expanding revenue requires heavy working capital and CapEx such that incremental ROIC is 6% while WACC is 9%, every new dollar reinvested carries a negative net present value (EVA &lt; 0). Growth amplifies value only when ROIC exceeds WACC.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>Why should excess cash be subtracted from Total Debt + Equity when computing Invested Capital?</span></summary><div class="ed-qa-answer">Excess cash sits outside core operating assets and earns a low money-market yield. Leaving idle cash inside the Invested Capital denominator artificially depresses measured ROIC of cash-rich moat businesses and conflates capital allocation with operating efficiency.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>Why is terminal value typically 60%–80% of total DCF enterprise value, and how do analysts guard against abuse?</span></summary><div class="ed-qa-answer">Because a going concern generates cash flows far beyond year 5. Analysts bound abuse by capping terminal growth g at or below long-run nominal GDP (2%–3.5%), cross-checking the implied terminal EV/EBITDA exit multiple against historical sector medians, and running a WACC x g sensitivity grid.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>calc_portfolio_risk</code></h2>
+      <p>Evaluate drawdown and risk-adjusted returns of a concentrated fundamental value portfolio.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calc_portfolio_risk&quot;,
+    &quot;arguments&quot;: {
+      &quot;returns&quot;: [
+        0.014,
+        -0.008,
+        0.019,
+        0.005,
+        -0.016,
+        0.022,
+        0.009,
+        -0.004
+      ],
+      &quot;periods_per_year&quot;: 12,
+      &quot;risk_free_rate&quot;: 0.04
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m02_l01.html">Previous: Module 02</a><a class="ed-btn ed-btn-sm" href="m04_l01.html">Next: Module 04</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

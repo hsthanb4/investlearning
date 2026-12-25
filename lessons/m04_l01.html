@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>价格行为学与趋势结构突破 | Module 04: Price Action &amp; Quantitative Technicals | InvestLearning</title>
-  <meta name="description" content="价格行为学与趋势结构突破 (Price Action &amp; Quantitative Technicals): 基本面选出好股后，如何看图择时？本课抛弃一切滞后均线，从道氏理论与价格行为学最底层的波峰（Swing High）波谷（Swing Low）出发，定义顺势突破（BOS）与趋势反转（CHoCH）；看懂大趋势框架后，下一课（…">
+  <title>Market Structure, Stage Analysis &amp; Trend Breakouts | 价格行为学与趋势结构突破 | InvestLearning</title>
+  <meta name="description" content="Market Structure, Stage Analysis &amp; Trend Breakouts (价格行为学与趋势结构突破) — Price Action &amp; Quantitative Technicals: Formalizes swing highs/lows, Break of Structure (BOS), C…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m04_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m04_l01.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="价格行为学与趋势结构突破 | InvestLearning">
-  <meta property="og:description" content="价格行为学与趋势结构突破 (Price Action &amp; Quantitative Technicals): 基本面选出好股后，如何看图择时？本课抛弃一切滞后均线，从道氏理论与价格行为学最底层的波峰（Swing High）波谷（Swing Low）出发，定义顺势突破（BOS）与趋势反转（CHoCH）；看懂大趋势框架后，下一课（…">
+  <meta property="og:title" content="Market Structure, Stage Analysis &amp; Trend Breakouts | 价格行为学与趋势结构突破 | InvestLearning">
+  <meta property="og:description" content="Market Structure, Stage Analysis &amp; Trend Breakouts (价格行为学与趋势结构突破) — Price Action &amp; Quantitative Technicals: Formalizes swing highs/lows, Break of Structure (BOS), C…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m04_l01.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "价格行为学与趋势结构突破 — Module 04 Lesson 01", "description": "价格行为学与趋势结构突破 (Price Action & Quantitative Technicals): 基本面选出好股后，如何看图择时？本课抛弃一切滞后均线，从道氏理论与价格行为学最底层的波峰（Swing High）波谷（Swing Low）出发，定义顺势突破（BOS）与趋势反转（CHoCH）；看懂大趋势框架后，下一课（…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l01.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "深入解构 价格行为学与技术分析 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握裸 K 摆动波峰（Swing High）与波谷（Swing Low）的严格几何拓扑。", "掌握标准：彻底摆脱对传统滞后指标的盲从"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Market Structure, Stage Analysis & Trend Breakouts (价格行为学与趋势结构突破) — Module 04 Lesson 01", "description": "Market Structure, Stage Analysis & Trend Breakouts (价格行为学与趋势结构突破) — Price Action & Quantitative Technicals: Formalizes swing highs/lows, Break of Structure (BOS), C…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Define swing-high/swing-low market topology, Break of Structure (BOS), Change of Character (CHoCH), and multi-stage trend transitions.", "Mastery Standard: Replace lagging indicator guesswork with rule-based structural confirmation and strict invalidation stops.", "核心内容：掌握裸 K 摆动波峰（Swing High）与波谷（Swing Low）的严格几何拓扑。", "掌握标准：彻底摆脱对传统滞后指标的盲从"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · Lesson 01</div>
-      <h1>价格行为学与趋势结构突破</h1>
+      <h1>Market Structure, Stage Analysis &amp; Trend Breakouts</h1>
+      <p class="ed-subtitle">价格行为学与趋势结构突破</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m04_l01</span>
         <span class="ed-pill">价格行为学与技术分析</span>
         <span class="ed-pill">35 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 基本面选出好股后，如何看图择时？本课抛弃一切滞后均线，从道氏理论与价格行为学最底层的波峰（Swing High）波谷（Swing Low）出发，定义顺势突破（BOS）与趋势反转（CHoCH）；看懂大趋势框架后，下一课（L02）将聚焦关键位置上的主力建仓区与诱多假突破。</p>
+      <p><strong>English Overview:</strong> Formalizes swing highs/lows, Break of Structure (BOS), Change of Character (CHoCH), and Stan Weinstein stage transitions for objective trend-following entries.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 基本面选出好股后，如何看图择时？本课抛弃一切滞后均线，从道氏理论与价格行为学最底层的波峰（Swing High）波谷（Swing Low）出发，定义顺势突破（BOS）与趋势反转（CHoCH）；看懂大趋势框架后，下一课（L02）将聚焦关键位置上的主力建仓区与诱多假突破。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m04_l01">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/lessons/m04_l01.html">Read Native English Deep Dive</a>
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握裸 K 摆动波峰（Swing High）与波谷（Swing Low）的严格几何拓扑。</li><li>掌握标准：彻底摆脱对传统滞后指标的盲从</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Define swing-high/swing-low market topology, Break of Structure (BOS), Change of Character (CHoCH), and multi-stage trend transitions.</li><li>Mastery Standard: Replace lagging indicator guesswork with rule-based structural confirmation and strict invalidation stops.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握裸 K 摆动波峰（Swing High）与波谷（Swing Low）的严格几何拓扑。</li><li>掌握标准：彻底摆脱对传统滞后指标的盲从</li></ul>
       <h2>First-Principles Intuition</h2><p>价格上涨就像一个人爬楼梯：正常的爬楼一定是‘每一脚踩的高点比前一步高（Higher High, HH），每一次落脚的台阶也比前一步高（Higher Low, HL）’。在盯微观 K 线前，顶尖操盘手首先会用史丹·温斯坦（Stan Weinstein）的四阶段大局观俯瞰全貌：① 阶段 1（筑底横盘）：筹码换手筑底，均线走平，不盲目左侧猜底；② 阶段 2（主升突破）：**唯一重仓做多的黄金击球区**，放量冲过长期颈线与 30 周均线，趋势确立；③ 阶段 3（高位做头）：振幅剧烈，放量滞涨，主力派发，逐步止盈落袋；④ 阶段 4（破位下行）：跌破均线与颈线，**绝对空仓禁区，跌得再多再便宜也 100% 严禁抄底接飞刀！**</p>
       <h2>Core Review Questions</h2><ul><li>滞后均线 vs 实时价格行为（Price Action）：为什么基于移动平均线（如 MA5/MA20）的金叉死叉信号在震荡市中会导致灾难性的连续假信号与回撤，而基于微观市场结构（Swing Points &amp; BOS）突破能够第一时间识别机构买卖盘意图？</li><li>实体收盘突破（Candle Body Close Break） vs 影线假突破扫荡（Wick Sweep）：在判定 BOS 和 CHoCH 时，为什么机构级交易算法严格要求“K线收盘价有效突破前高/前低”，而将“最高价刺破但收盘跌回”判定为流动性扫荡（Liquidity Sweep）而非有效突破？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m03_l05.html">Previous: 相对估值法与周期股博弈</a><a class="ed-btn ed-btn-sm" href="m04_l02.html">Next: 机构订单块与假突破识别</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m03_l05.html">Previous: Relative Multiples &amp; Cyclical Stock Inversion</a><a class="ed-btn ed-btn-sm" href="m04_l02.html">Next: Institutional Order Blocks &amp; Liquidity Sweeps</a></div>
   </main>
 
   <footer class="ed-footer">

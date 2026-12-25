@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>相对估值法与周期股博弈 | Module 03: Fundamental Analysis &amp; Valuation | InvestLearning</title>
-  <meta name="description" content="相对估值法与周期股博弈 (Fundamental Analysis &amp; Valuation): 本课系统梳理 PE、PB、PS、EV/EBITDA 与 PEG 的适用边界，重点揭示强周期股“买在巨亏高 PE、卖在暴利低 PE”的反向博弈铁律。选出了基本面扎实且低估的标的池后，下一模块（模块04）将解决“具体在哪一天、哪个K线结…">
+  <title>Relative Multiples &amp; Cyclical Stock Inversion | 相对估值法与周期股博弈 | InvestLearning</title>
+  <meta name="description" content="Relative Multiples &amp; Cyclical Stock Inversion (相对估值法与周期股博弈) — Fundamental Analysis &amp; Valuation: Maps PE, PB, PS, EV/EBITDA, and PEG applicability across business mo…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m03_l05.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="相对估值法与周期股博弈 | InvestLearning">
-  <meta property="og:description" content="相对估值法与周期股博弈 (Fundamental Analysis &amp; Valuation): 本课系统梳理 PE、PB、PS、EV/EBITDA 与 PEG 的适用边界，重点揭示强周期股“买在巨亏高 PE、卖在暴利低 PE”的反向博弈铁律。选出了基本面扎实且低估的标的池后，下一模块（模块04）将解决“具体在哪一天、哪个K线结…">
+  <meta property="og:title" content="Relative Multiples &amp; Cyclical Stock Inversion | 相对估值法与周期股博弈 | InvestLearning">
+  <meta property="og:description" content="Relative Multiples &amp; Cyclical Stock Inversion (相对估值法与周期股博弈) — Fundamental Analysis &amp; Valuation: Maps PE, PB, PS, EV/EBITDA, and PEG applicability across business mo…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m03_l05.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "相对估值法与周期股博弈 — Module 03 Lesson 05", "description": "相对估值法与周期股博弈 (Fundamental Analysis & Valuation): 本课系统梳理 PE、PB、PS、EV/EBITDA 与 PEG 的适用边界，重点揭示强周期股“买在巨亏高 PE、卖在暴利低 PE”的反向博弈铁律。选出了基本面扎实且低估的标的池后，下一模块（模块04）将解决“具体在哪一天、哪个K线结…", "url": "https://hsthanb4.github.io/investlearning/lessons/m03_l05.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "深入解构 现代基本面财务建模 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：建立 PE、PB、PS、EV/EBITDA、PEG 相对估值乘数决策树与适用边界。", "掌握标准：深刻领悟强周期股“买在全行业巨亏大底（高 PE / 负利润），卖在业绩狂欢景气顶（PE=3）”的逆向手筋"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Relative Multiples & Cyclical Stock Inversion (相对估值法与周期股博弈) — Module 03 Lesson 05", "description": "Relative Multiples & Cyclical Stock Inversion (相对估值法与周期股博弈) — Fundamental Analysis & Valuation: Maps PE, PB, PS, EV/EBITDA, and PEG applicability across business mo…", "url": "https://hsthanb4.github.io/investlearning/lessons/m03_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Establish a valuation-multiple decision tree defining when PE, PB, PS, EV/EBITDA, and PEG are valid or distorted.", "Mastery Standard: Apply counter-cyclical valuation logic to commodity and cyclical industries, avoiding peak-margin low-PE value traps.", "核心内容：建立 PE、PB、PS、EV/EBITDA、PEG 相对估值乘数决策树与适用边界。", "掌握标准：深刻领悟强周期股“买在全行业巨亏大底（高 PE / 负利润），卖在业绩狂欢景气顶（PE=3）”的逆向手筋"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 03 · Fundamental Analysis &amp; Valuation · Lesson 05</div>
-      <h1>相对估值法与周期股博弈</h1>
+      <h1>Relative Multiples &amp; Cyclical Stock Inversion</h1>
+      <p class="ed-subtitle">相对估值法与周期股博弈</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m03_l05</span>
         <span class="ed-pill">现代基本面财务建模</span>
         <span class="ed-pill">55 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 本课系统梳理 PE、PB、PS、EV/EBITDA 与 PEG 的适用边界，重点揭示强周期股“买在巨亏高 PE、卖在暴利低 PE”的反向博弈铁律。选出了基本面扎实且低估的标的池后，下一模块（模块04）将解决“具体在哪一天、哪个K线结构点位扣动扳机买入”。</p>
+      <p><strong>English Overview:</strong> Maps PE, PB, PS, EV/EBITDA, and PEG applicability across business models and explains why deep cyclicals peak at low PE and trough at high or negative PE.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 本课系统梳理 PE、PB、PS、EV/EBITDA 与 PEG 的适用边界，重点揭示强周期股“买在巨亏高 PE、卖在暴利低 PE”的反向博弈铁律。选出了基本面扎实且低估的标的池后，下一模块（模块04）将解决“具体在哪一天、哪个K线结构点位扣动扳机买入”。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m03_l05">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：建立 PE、PB、PS、EV/EBITDA、PEG 相对估值乘数决策树与适用边界。</li><li>掌握标准：深刻领悟强周期股“买在全行业巨亏大底（高 PE / 负利润），卖在业绩狂欢景气顶（PE=3）”的逆向手筋</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Establish a valuation-multiple decision tree defining when PE, PB, PS, EV/EBITDA, and PEG are valid or distorted.</li><li>Mastery Standard: Apply counter-cyclical valuation logic to commodity and cyclical industries, avoiding peak-margin low-PE value traps.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：建立 PE、PB、PS、EV/EBITDA、PEG 相对估值乘数决策树与适用边界。</li><li>掌握标准：深刻领悟强周期股“买在全行业巨亏大底（高 PE / 负利润），卖在业绩狂欢景气顶（PE=3）”的逆向手筋</li></ul>
       <h2>First-Principles Intuition</h2><p>去买水果时，不能拿榴莲的单价跟西瓜比，必须同类相比（相对估值）。但股市里最反直觉的陷阱在“强周期股（猪肉、航运、煤炭、化工）”：当航运运费暴涨十倍、公司一年狂赚几百亿时，算出来的市盈率（PE）只有 3 倍！新手一看“哇，3倍PE太便宜了”冲进去买，结果第二年全球新造的船全部下水，运费暴跌 80%，公司变成亏损，股价腰斩再腰斩！记住：周期股要在全行业巨亏、高PE时买，在业绩暴利、低PE时逃顶！</p>
       <h2>Core Review Questions</h2><ul><li>周期股“估值反转之谜”：为什么周期股（如航运中远海控、生猪养殖牧原股份、钢铁水泥）在市盈率极低（PE=2~3倍）时往往是股价周期的历史大顶，而在全行业巨亏导致 PE 畸高或为负数时反而是绝佳买点？买方机构在不同周期阶段应选用哪种估值框架（PB-ROE、重置成本或周期归一化盈利 Normalized Earnings）？</li><li>银行与金融机构的“破净”常态：国内多数大中型商业银行长期处于 0.4~0.6 倍 PB 的深度折价状态。从财务与风险定价角度，这种低 PB 是否意味着估值严重低估？市场折价究竟反映了对银行“真实资产质量/不良贷款确认延后”以及“净息差（NIM）收窄与资本补充压力”的何种悲观预期？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m03_l04.html">Previous: 自由现金流折现 (DCF) 估值</a><a class="ed-btn ed-btn-sm" href="m04_l01.html">Next: 价格行为学与趋势结构突破</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m03_l04.html">Previous: Discounted Cash Flow (DCF) &amp; Reverse Valuation</a><a class="ed-btn ed-btn-sm" href="m04_l01.html">Next: Market Structure, Stage Analysis &amp; Trend Breakouts</a></div>
   </main>
 
   <footer class="ed-footer">

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limit Order Book Microstructure, Market Impact &amp; Kyle&#x27;s Lambda | Module 02 | InvestLearning</title>
+  <meta name="description" content="Every market price emerges from a continuous double auction inside a Limit Order Book (LOB). Understanding queue priority, Micro-Price imbalance, Kyle&#x27;s Lambda, and ">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m02_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m02_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m02_l01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="Limit Order Book Microstructure, Market Impact &amp; Kyle&#x27;s Lambda | InvestLearning">
+  <meta property="og:description" content="Every market price emerges from a continuous double auction inside a Limit Order Book (LOB). Understanding queue priority, Micro-Price imbalance, Kyle&#x27;s Lambda, and ">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m02_l01.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v41">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
+  <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
+  <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Limit Order Book Microstructure, Market Impact & Kyle's Lambda — Module 02 Deep Dive", "description": "Every market price emerges from a continuous double auction inside a Limit Order Book (LOB). Understanding queue priority, Micro-Price imbalance, Kyle's Lambda, and the square-root market impact law separates viable live alpha from backtests destroyed by slippage.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m02_l01.html", "inLanguage": "en", "educationalLevel": "Microstructure Quant", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 02: Market Microstructure & Order Flow", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Compute mid-price, bid-ask spread, and volume-weighted Micro-Price from multi-level LOB snapshots.", "Estimate Kyle's Lambda from signed order flow and quantify permanent versus temporary execution impact.", "Apply the Square-Root Market Impact Law to bound trade size relative to average daily volume (ADV)."]}</script>
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="../index.html" class="ed-brand">
+        <span class="ed-brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 14 15 20 7"/><polyline points="15 7 20 7 20 12"/></svg></span>
+        <span>InvestLearning</span>
+      </a>
+      <nav class="ed-nav" aria-label="Primary navigation">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Lab</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+      </nav>
+      <div class="ed-header-actions">
+        <a href="../../lessons/m02_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ed-main-narrow">
+    <article class="ed-article-card">
+      <div class="ed-eyebrow">Module 02 · Market Microstructure &amp; Order Flow · English Deep Dive</div>
+      <h1>Limit Order Book Microstructure, Market Impact &amp; Kyle&#x27;s Lambda</h1>
+      <p class="ed-subtitle">Price-time priority matching, volume-weighted Micro-Price, Kyle&#x27;s Lambda, and square-root market impact.</p>
+      <div class="ed-meta-row">
+        <span class="ed-pill">ID: m02_l01</span>
+        <span class="ed-pill">17 min read</span>
+        <span class="ed-pill">Microstructure Quant</span>
+        <span class="ed-pill">MIT Open-Source</span>
+      </div>
+      <p class="ed-lead">Every market price emerges from a continuous double auction inside a Limit Order Book (LOB). Understanding queue priority, Micro-Price imbalance, Kyle&#x27;s Lambda, and the square-root market impact law separates viable live alpha from backtests destroyed by slippage.</p>
+      <h2>Learning Objectives</h2>
+      <ul><li>Compute mid-price, bid-ask spread, and volume-weighted Micro-Price from multi-level LOB snapshots.</li><li>Estimate Kyle&#x27;s Lambda from signed order flow and quantify permanent versus temporary execution impact.</li><li>Apply the Square-Root Market Impact Law to bound trade size relative to average daily volume (ADV).</li></ul>
+      <div class="ed-cta-row">
+        <a class="ed-btn ed-btn-primary" href="#playground">Run Python Playground</a>
+        <a class="ed-btn" href="../../index.html?lang=en#m02_l01">Open Interactive Workbench</a>
+        <a class="ed-btn" href="../index.html#deepdives">All 10 English Deep Dives</a>
+      </div>
+    </article>
+
+    <article class="ed-article-card">
+      <h2>1. Continuous Double Auction &amp; Volume-Weighted Micro-Price</h2>
+<p>Standard OHLC bars compress thousands of quote revisions into four numbers, hiding liquidity asymmetry at the top of the book. When best-bid depth $V_b$ heavily outweighs best-ask depth $V_a$, the simple mid-price $P_{\text{mid}} = \frac{1}{2}(P_b + P_a)$ understates the true short-horizon clearing price. The volume-weighted <strong>Micro-Price</strong> shifts toward the thinner side of the book where aggressive fills will clear first:</p><div class='ed-math-box'>$$P_{\text{micro}} = \frac{V_b P_a + V_a P_b}{V_b + V_a} = P_{\text{mid}} + \frac{P_a - P_b}{2} \cdot \frac{V_b - V_a}{V_b + V_a}$$</div><p>Notice the counter-intuitive weighting: the ask price $P_a$ is weighted by <em>bid</em> volume $V_b$. Thick bid queues push expected next-tick transaction prices closer to the ask.</p>
+<h2>2. Kyle&#x27;s Lambda &amp; The Square-Root Law of Market Impact</h2>
+<p>In Albert Kyle's (1985) continuous-auction equilibrium, market makers widen prices linearly with unexpected net signed order flow $\Delta Q$ to protect against informed traders:</p><div class='ed-math-box'>$$\Delta P = \lambda \cdot \Delta Q + \varepsilon, \qquad \text{Impact}(Q) \approx Y \cdot \sigma_d \cdot \sqrt{\frac{Q}{\text{ADV}}}$$</div><p>Here $\lambda$ (Kyle's Lambda) measures illiquidity in dollars per share of order imbalance, while empirical institutional meta-order execution obeys the concave <strong>Square-Root Law</strong>: execution cost scales with daily volatility $\sigma_d$, a dimensionless microstructure constant $Y \in [0.5, 1.0]$, and the square root of participation rate $Q / \text{ADV}$. Doubling a parent order's size increases slippage per share by $\sqrt{2} \approx 1.41\times$ and total dollar impact cost by $2\sqrt{2} \approx 2.83\times$.</p>
+<h2>3. Spoofing, Adverse Selection &amp; Execution Discipline</h2>
+<p>Passive limit orders earn the bid-ask spread only at the cost of <strong>adverse selection</strong>: your resting bid fills immediately when informed sellers sweep the book ahead of negative news, but sits unfilled when prices rally. Similarly, oversized resting bids placed two ticks below the touch and canceled before execution (spoofing) artificially skew static depth ratios. Production execution engines therefore measure <em>realized</em> Order Flow Imbalance (OFI) across quote updates and cap per-bar participation at 5%–10% of volume using TWAP/VWAP schedules.</p>
+
+    </article>
+
+    <section class="ed-article-card" id="playground">
+      <div class="ed-eyebrow">INTERACTIVE BROWSER PYTHON · PYODIDE WEBASSEMBLY</div>
+      <h2>LOB Matching, Micro-Price, Kyle&#x27;s Lambda &amp; Square-Root Impact</h2>
+      <p>Edit parameters below and run real Python assertions directly in browser WebAssembly. Packages (<code>numpy</code>, <code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>) load automatically on demand.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status" id="pyStatus">Lazy-loaded Pyodide v0.26.4</span>
+          <div style="display:flex; gap:6px;">
+            <button class="terminal-copy-btn" id="pyRunBtn" type="button">Run Python</button>
+            <button class="terminal-copy-btn" id="pyResetBtn" type="button">Reset</button>
+            <button class="terminal-copy-btn" id="pyCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+        <textarea id="pyEditor" class="ed-py-editor" spellcheck="false" aria-label="Interactive Python code editor">import numpy as np
+
+# 1. Top-of-book Micro-Price vs Mid-Price
+best_bid, bid_vol = 100.00, 4200
+best_ask, ask_vol = 100.04,  800
+mid_price = 0.5 * (best_bid + best_ask)
+micro_price = (bid_vol * best_ask + ask_vol * best_bid) / (bid_vol + ask_vol)
+imbalance = (bid_vol - ask_vol) / (bid_vol + ask_vol)
+
+# 2. Estimate Kyle&#x27;s Lambda via OLS on signed order flow (shares -&gt; price change)
+rng = np.random.default_rng(7)
+signed_flow = rng.normal(0.0, 5000.0, size=400)
+true_lambda = 1.8e-5  # $0.018 per 1,000 net shares
+delta_p = true_lambda * signed_flow + rng.normal(0.0, 0.015, size=400)
+est_lambda = float(np.dot(signed_flow, delta_p) / np.dot(signed_flow, signed_flow))
+
+# 3. Square-Root Law execution impact across participation rates
+sigma_daily = 0.022   # 2.2% daily vol
+adv_shares = 2_000_000
+Y = 0.70
+order_sizes = np.array([20_000, 100_000, 400_000])
+impact_bps = Y * sigma_daily * np.sqrt(order_sizes / adv_shares) * 10_000
+
+print(f&quot;Mid-Price: ${mid_price:.4f} | Micro-Price: ${micro_price:.4f} (Imbalance: {imbalance:+.2f})&quot;)
+print(f&quot;Estimated Kyle&#x27;s Lambda: {est_lambda:.2e} $/share (True: {true_lambda:.2e})&quot;)
+for q, bps in zip(order_sizes, impact_bps):
+    print(f&quot;  Order {q:&gt;7,} sh ({q/adv_shares:&gt;5.1%} ADV) -&gt; Est. Impact: {bps:5.1f} bps&quot;)
+
+assert best_bid &lt; mid_price &lt; micro_price &lt; best_ask, &quot;Thick bid must push Micro-Price above mid&quot;
+assert abs(est_lambda - true_lambda) / true_lambda &lt; 0.15, &quot;Kyle&#x27;s Lambda OLS estimate drifted&quot;
+assert np.all(np.diff(impact_bps) &gt; 0) and impact_bps[1] / impact_bps[0] &lt; 5.0, &quot;Impact must be concave&quot;
+print(&quot;All LOB microstructure and market impact assertions passed.&quot;)</textarea>
+        <div class="ed-py-console-head">
+          <span>stdout / stderr</span>
+          <span id="pyBadge">READY</span>
+        </div>
+        <pre id="pyConsole" class="ed-py-console">Click "Run Python" to execute this quantitative model and verify all assertions in Pyodide WebAssembly.</pre>
+      </div>
+    </section>
+
+    <section class="ed-article-card" id="qa">
+      <div class="ed-eyebrow">INSTITUTIONAL REVIEW</div>
+      <h2>Quantitative Q&amp;A Checkpoints</h2>
+      <div class="ed-qa-list"><details class="ed-qa-item" open><summary><span><span class="ed-qa-q-tag">Q1</span>Why does Micro-Price weight the ask price by bid volume rather than ask volume?</span></summary><div class="ed-qa-answer">A heavy bid queue relative to a thin ask queue means resting buy demand is much harder to exhaust than resting sell supply. The ask level is therefore far more likely to be lifted next, pulling the fair clearing price toward the ask.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q2</span>How do permanent and temporary market impact differ during a multi-hour institutional TWAP execution?</span></summary><div class="ed-qa-answer">Temporary impact reflects localized order-book depletion around the immediate fill and reverts after execution pauses. Permanent impact reflects information revealed by your order flow; it shifts the equilibrium mid-price persistently and cannot be recovered by slowing down indefinitely.</div></details><details class="ed-qa-item"><summary><span><span class="ed-qa-q-tag">Q3</span>Why do high-Sharpe backtests in small-cap equities frequently collapse in live trading?</span></summary><div class="ed-qa-answer">Small-cap stocks exhibit both high daily volatility (sigma) and thin ADV, making Kyle&#x27;s Lambda and Square-Root impact enormous. Once realistic 15–40 bps round-trip slippage and 5%–10% bar-volume participation caps are enforced, high-turnover alpha vanishes.</div></details></div>
+    </section>
+
+    <section class="ed-article-card" id="mcp-snippet">
+      <div class="ed-eyebrow">DETERMINISTIC AGENT TOOLING</div>
+      <h2>Quant MCP Server Tool: <code>run_backtest_audit</code></h2>
+      <p>Stress-test how realistic slippage and commission bps erode a strategy&#x27;s equity curve.</p>
+      <div class="terminal-frame">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <span class="ed-py-status">POST /mcp · JSON-RPC 2.0 (stdio / HTTP)</span>
+          <button class="terminal-copy-btn" id="mcpCopyBtn" type="button">Copy</button>
+        </div>
+        <pre class="terminal-body"><code id="mcpPayloadCode">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 2,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;run_backtest_audit&quot;,
+    &quot;arguments&quot;: {
+      &quot;prices&quot;: [
+        100,
+        101.2,
+        100.8,
+        102.5,
+        103.1,
+        102.0,
+        104.4
+      ],
+      &quot;signals&quot;: [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      &quot;commission_bps&quot;: 5,
+      &quot;slippage_bps&quot;: 12
+    }
+  }
+}</code></pre>
+        <div class="terminal-meta">
+          <span>Local stdio: <code>node mcp-server/src/server.mjs</code></span>
+          <a href="https://github.com/hsthanb4/investlearning/tree/main/mcp-server" target="_blank" rel="noopener">mcp-server/README.md</a>
+          <a href="../../.well-known/agent-card.json">A2A Agent Card</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ed-disclaimer">
+      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson, mathematical framework, and accompanying Python/MCP tooling are provided strictly for quantitative finance education and software engineering study. Hypothetical and simulated results have inherent limitations and do not guarantee future performance. Read our <a href="../../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+    </div>
+
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m01_l01.html">Previous: Module 01</a><a class="ed-btn ed-btn-sm" href="m03_l01.html">Next: Module 03</a></div>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner narrow">
+      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <div class="ed-footer-links">
+        <a href="../index.html">English Hub</a>
+        <a href="../../legal/disclaimer.html">Disclaimer</a>
+        <a href="../../legal/terms.html">Terms</a>
+        <a href="../../legal/privacy.html">Privacy</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
+      var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var btn = document.getElementById('edThemeToggle');
+      function syncIcon() {
+        if (!btn) return;
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.innerHTML = dark ? SUN : MOON;
+      }
+      syncIcon();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
+          syncIcon();
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function() {
+      var PY_VER = '0.26.4';
+      var PY_CDN = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+      var PKG_MAP = { numpy: 'numpy', pandas: 'pandas', scipy: 'scipy', sklearn: 'scikit-learn' };
+      var pyodideInstance = null;
+      var pyodidePromise = null;
+      var loadedPkgs = new Set();
+      var running = false;
+
+      var editor = document.getElementById('pyEditor');
+      var consoleEl = document.getElementById('pyConsole');
+      var statusEl = document.getElementById('pyStatus');
+      var badgeEl = document.getElementById('pyBadge');
+      var runBtn = document.getElementById('pyRunBtn');
+      var resetBtn = document.getElementById('pyResetBtn');
+      var copyBtn = document.getElementById('pyCopyBtn');
+      var defaultCode = editor ? editor.value : '';
+
+      function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+      function detectPackages(code) {
+        var pkgs = new Set();
+        var re = /^\s*(?:from\s+([a-zA-Z0-9_]+)(?:\.[a-zA-Z0-9_]+)*\s+import|import\s+([a-zA-Z0-9_.,\s]+))/gm;
+        var m;
+        while ((m = re.exec(code)) !== null) {
+          var names = m[1] ? [m[1]] : m[2].split(',').map(function(s) { return s.trim().split(/\s+as\s+/i)[0].split('.')[0]; });
+          names.forEach(function(n) { if (PKG_MAP[n]) pkgs.add(PKG_MAP[n]); });
+        }
+        return Array.from(pkgs);
+      }
+
+      function loadScript() {
+        if (typeof window.loadPyodide === 'function') return Promise.resolve();
+        return new Promise(function(resolve, reject) {
+          var s = document.createElement('script');
+          s.src = PY_CDN + 'pyodide.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensurePyodide() {
+        if (pyodideInstance) return pyodideInstance;
+        if (!pyodidePromise) {
+          pyodidePromise = (async function() {
+            setStatus('Downloading Pyodide WASM...');
+            await loadScript();
+            setStatus('Initializing Python runtime...');
+            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            return pyodideInstance;
+          })().catch(function(err) { pyodidePromise = null; throw err; });
+        }
+        return pyodidePromise;
+      }
+
+      async function runPython() {
+        if (running || !editor || !consoleEl) return;
+        var code = editor.value;
+        if (!code.trim()) return;
+        running = true;
+        if (runBtn) runBtn.disabled = true;
+        if (badgeEl) badgeEl.textContent = 'RUNNING';
+        consoleEl.textContent = 'Preparing Pyodide v' + PY_VER + ' execution...\n';
+        var t0 = performance.now();
+        try {
+          var py = await ensurePyodide();
+          var needed = detectPackages(code).filter(function(p) { return !loadedPkgs.has(p); });
+          if (needed.length > 0) {
+            setStatus('Loading packages: ' + needed.join(', ') + '...');
+            await py.loadPackage(needed);
+            needed.forEach(function(p) { loadedPkgs.add(p); });
+          }
+          setStatus('Executing Python...');
+          py.globals.set('__EN_CODE__', code);
+          var proxy = await py.runPythonAsync(
+            'import io, traceback\n' +
+            'from contextlib import redirect_stdout, redirect_stderr\n' +
+            '_out, _err, _ok, _tb = io.StringIO(), io.StringIO(), True, ""\n' +
+            'with redirect_stdout(_out), redirect_stderr(_err):\n' +
+            '    try:\n' +
+            '        exec(compile(__EN_CODE__, "<deepdive.py>", "exec"), {"__name__": "__main__"})\n' +
+            '    except BaseException:\n' +
+            '        _ok = False\n' +
+            '        _tb = traceback.format_exc()\n' +
+            '{"ok": _ok, "stdout": _out.getvalue(), "stderr": _err.getvalue(), "tb": _tb}'
+          );
+          var res = proxy.toJs({ dict_converter: Object.fromEntries });
+          proxy.destroy();
+          var ms = (performance.now() - t0).toFixed(0);
+          var out = '[Pyodide v' + PY_VER + ' | ' + ms + 'ms]\n' + (res.stdout || '');
+          if (res.stderr) out += '\n[stderr]\n' + res.stderr;
+          if (res.ok) {
+            out += (out.endsWith('\n') ? '' : '\n') + 'PASS - Exit code 0 (all assertions verified).';
+            setStatus('Ready (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'PASS';
+          } else {
+            out += '\nFAIL - Exception raised:\n' + res.tb;
+            setStatus('Failed (' + ms + 'ms)');
+            if (badgeEl) badgeEl.textContent = 'FAIL';
+          }
+          consoleEl.textContent = out;
+        } catch (err) {
+          setStatus('Runtime unavailable');
+          if (badgeEl) badgeEl.textContent = 'OFFLINE';
+          consoleEl.textContent = 'Pyodide error: ' + (err && err.message ? err.message : String(err)) +
+            '\nRun this snippet locally with: python3 (numpy installed).';
+        } finally {
+          running = false;
+          if (runBtn) runBtn.disabled = false;
+        }
+      }
+
+      if (runBtn) runBtn.addEventListener('click', runPython);
+      if (resetBtn) resetBtn.addEventListener('click', function() { if (editor) editor.value = defaultCode; });
+      if (copyBtn) copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(editor ? editor.value : '').then(function() {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function() {});
+      });
+
+      var mcpCopyBtn = document.getElementById('mcpCopyBtn');
+      var mcpCodeEl = document.getElementById('mcpPayloadCode');
+      if (mcpCopyBtn && mcpCodeEl) {
+        mcpCopyBtn.addEventListener('click', function() {
+          navigator.clipboard.writeText(mcpCodeEl.textContent || '').then(function() {
+            mcpCopyBtn.textContent = 'Copied';
+            setTimeout(function() { mcpCopyBtn.textContent = 'Copy'; }, 1600);
+          }).catch(function() {});
+        });
+      }
+
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

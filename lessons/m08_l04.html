@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>隐含波动率偏度与 VIX 恐慌指数 | Module 08: Derivatives &amp; Volatility Hedging | InvestLearning</title>
-  <meta name="description" content="隐含波动率偏度与 VIX 恐慌指数 (Derivatives &amp; Volatility Hedging): 本课反解隐含波动率（IV）微笑曲面与左尾负偏斜（Crash Skew），推导华尔街恐慌指数 VIX 的无模型方差互换算法，教你用期权隐波期限结构精准捕捉大盘大顶与黄金坑底。掌握了标准期权后，下一模块（模块09）将进入A股…">
+  <title>Implied Volatility Skew &amp; VIX Regime Diagnostics | 隐含波动率偏度与 VIX 恐慌指数 | InvestLearning</title>
+  <meta name="description" content="Implied Volatility Skew &amp; VIX Regime Diagnostics (隐含波动率偏度与 VIX 恐慌指数) — Derivatives &amp; Volatility Hedging: Inverts Black-Scholes via Newton-Raphson to map volatility…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m08_l04.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="隐含波动率偏度与 VIX 恐慌指数 | InvestLearning">
-  <meta property="og:description" content="隐含波动率偏度与 VIX 恐慌指数 (Derivatives &amp; Volatility Hedging): 本课反解隐含波动率（IV）微笑曲面与左尾负偏斜（Crash Skew），推导华尔街恐慌指数 VIX 的无模型方差互换算法，教你用期权隐波期限结构精准捕捉大盘大顶与黄金坑底。掌握了标准期权后，下一模块（模块09）将进入A股…">
+  <meta property="og:title" content="Implied Volatility Skew &amp; VIX Regime Diagnostics | 隐含波动率偏度与 VIX 恐慌指数 | InvestLearning">
+  <meta property="og:description" content="Implied Volatility Skew &amp; VIX Regime Diagnostics (隐含波动率偏度与 VIX 恐慌指数) — Derivatives &amp; Volatility Hedging: Inverts Black-Scholes via Newton-Raphson to map volatility…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m08_l04.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "隐含波动率偏度与 VIX 恐慌指数 — Module 08 Lesson 04", "description": "隐含波动率偏度与 VIX 恐慌指数 (Derivatives & Volatility Hedging): 本课反解隐含波动率（IV）微笑曲面与左尾负偏斜（Crash Skew），推导华尔街恐慌指数 VIX 的无模型方差互换算法，教你用期权隐波期限结构精准捕捉大盘大顶与黄金坑底。掌握了标准期权后，下一模块（模块09）将进入A股…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l04.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "深入解构 衍生品定价与波动率对冲 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握牛顿-拉夫逊迭代法从期权市价反解隐含波动率（IV）。", "掌握标准：熟练运用恐慌指数捕捉市场极端转折点：在 VIX 连续处于极低位（< 13）时警惕盲目贪婪并提前买保险，在 VIX 飙升突破 35~40 时勇敢捕捉千载难逢的黄金坑买点。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Implied Volatility Skew & VIX Regime Diagnostics (隐含波动率偏度与 VIX 恐慌指数) — Module 08 Lesson 04", "description": "Implied Volatility Skew & VIX Regime Diagnostics (隐含波动率偏度与 VIX 恐慌指数) — Derivatives & Volatility Hedging: Inverts Black-Scholes via Newton-Raphson to map volatility…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Solve implied volatility numerically via Newton-Raphson, map negative crash skew, and understand model-free VIX variance-swap construction.", "Mastery Standard: Use VIX term-structure inversion (backwardation) and extreme complacency ( 35) readings to calibrate portfolio hedges.", "核心内容：掌握牛顿-拉夫逊迭代法从期权市价反解隐含波动率（IV）。", "掌握标准：熟练运用恐慌指数捕捉市场极端转折点：在 VIX 连续处于极低位（< 13）时警惕盲目贪婪并提前买保险，在 VIX 飙升突破 35~40 时勇敢捕捉千载难逢的黄金坑买点。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 08 · Derivatives &amp; Volatility Hedging · Lesson 04</div>
-      <h1>隐含波动率偏度与 VIX 恐慌指数</h1>
+      <h1>Implied Volatility Skew &amp; VIX Regime Diagnostics</h1>
+      <p class="ed-subtitle">隐含波动率偏度与 VIX 恐慌指数</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m08_l04</span>
         <span class="ed-pill">衍生品定价与波动率对冲</span>
         <span class="ed-pill">50 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 本课反解隐含波动率（IV）微笑曲面与左尾负偏斜（Crash Skew），推导华尔街恐慌指数 VIX 的无模型方差互换算法，教你用期权隐波期限结构精准捕捉大盘大顶与黄金坑底。掌握了标准期权后，下一模块（模块09）将进入A股最独特的低风险富矿——内嵌期权的可转债与特殊事件套利。</p>
+      <p><strong>English Overview:</strong> Inverts Black-Scholes via Newton-Raphson to map volatility smiles and crash skew, and interprets model-free VIX levels and term structure for regime timing.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 本课反解隐含波动率（IV）微笑曲面与左尾负偏斜（Crash Skew），推导华尔街恐慌指数 VIX 的无模型方差互换算法，教你用期权隐波期限结构精准捕捉大盘大顶与黄金坑底。掌握了标准期权后，下一模块（模块09）将进入A股最独特的低风险富矿——内嵌期权的可转债与特殊事件套利。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m08_l04">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握牛顿-拉夫逊迭代法从期权市价反解隐含波动率（IV）。</li><li>掌握标准：熟练运用恐慌指数捕捉市场极端转折点：在 VIX 连续处于极低位（&lt; 13）时警惕盲目贪婪并提前买保险，在 VIX 飙升突破 35~40 时勇敢捕捉千载难逢的黄金坑买点。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Solve implied volatility numerically via Newton-Raphson, map negative crash skew, and understand model-free VIX variance-swap construction.</li><li>Mastery Standard: Use VIX term-structure inversion (backwardation) and extreme complacency ( 35) readings to calibrate portfolio hedges.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握牛顿-拉夫逊迭代法从期权市价反解隐含波动率（IV）。</li><li>掌握标准：熟练运用恐慌指数捕捉市场极端转折点：在 VIX 连续处于极低位（&lt; 13）时警惕盲目贪婪并提前买保险，在 VIX 飙升突破 35~40 时勇敢捕捉千载难逢的黄金坑买点。</li></ul>
       <h2>First-Principles Intuition</h2><p>如果所有股票的涨跌概率真是对称的，那么行权价高 10% 的看涨期权和行权价低 10% 的看跌期权应该卖一样的价钱。但在真实股市里，自从 1987 年美股一天暴跌 22% 的“黑色星期一”之后，全世界的机构都患上了崩盘恐惧症——大家宁可出双倍的高价去抢购虚值看跌期权（Put）防身！所以如果把不同行权价算出来的隐含波动率画成一条线，左边（大跌侧）永远高高翘起，像一张歪嘴冷笑的脸（波动率负偏斜 Skew）。通过监控这张脸的翘起程度和 VIX 恐慌指数，就能一眼看穿机构是不是在偷偷买保险准备跑路。</p>
       <h2>Core Review Questions</h2><ul><li>为什么股票指数期权的隐含波动率曲面通常呈现明显的“左高右低”负偏斜（Negative Skewness / Volatility Smirk）？1987 年“黑色星期一”股灾前后该曲面发生了何种范式转变？</li><li>如何利用 VIX 期货的期限结构（Term Structure）状态（Contango 升水 vs Backwardation 贴水）识别市场由平静常态向流动性危机切换的临界点？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m08_l03.html">Previous: 多腿期权组合与财报隐波陷阱</a><a class="ed-btn ed-btn-sm" href="m09_l01.html">Next: 现金并购要约套利策略</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m08_l03.html">Previous: Multi-Leg Option Spreads &amp; Earnings IV Crush Traps</a><a class="ed-btn ed-btn-sm" href="m09_l01.html">Next: Cash Merger Arbitrage &amp; Implied Deal-Break Probability</a></div>
   </main>
 
   <footer class="ed-footer">

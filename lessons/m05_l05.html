@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>截面动量与时序趋势双动量策略 | Module 05: Quantitative Multi-Factor &amp; StatArb | InvestLearning</title>
-  <meta name="description" content="截面动量与时序趋势双动量策略 (Quantitative Multi-Factor &amp; StatArb): 本课深度解剖横截面动量（强者恒强）在熊市反弹期的崩盘机理，并引入大盘时序均线过滤器构建攻守兼备的双动量策略。现在我们有了产生正期望信号的选股模型，但“每只股票到底该买多少仓位才不会破产”？这正是下一模块（模块06）的核心…">
+  <title>Cross-Sectional &amp; Time-Series Dual Momentum | 截面动量与时序趋势双动量策略 | InvestLearning</title>
+  <meta name="description" content="Cross-Sectional &amp; Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Quantitative Multi-Factor &amp; StatArb: Constructs 12-1 cross-sectional momentum portfolios protected by…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m05_l05.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="截面动量与时序趋势双动量策略 | InvestLearning">
-  <meta property="og:description" content="截面动量与时序趋势双动量策略 (Quantitative Multi-Factor &amp; StatArb): 本课深度解剖横截面动量（强者恒强）在熊市反弹期的崩盘机理，并引入大盘时序均线过滤器构建攻守兼备的双动量策略。现在我们有了产生正期望信号的选股模型，但“每只股票到底该买多少仓位才不会破产”？这正是下一模块（模块06）的核心…">
+  <meta property="og:title" content="Cross-Sectional &amp; Time-Series Dual Momentum | 截面动量与时序趋势双动量策略 | InvestLearning">
+  <meta property="og:description" content="Cross-Sectional &amp; Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Quantitative Multi-Factor &amp; StatArb: Constructs 12-1 cross-sectional momentum portfolios protected by…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m05_l05.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "截面动量与时序趋势双动量策略 — Module 05 Lesson 05", "description": "截面动量与时序趋势双动量策略 (Quantitative Multi-Factor & StatArb): 本课深度解剖横截面动量（强者恒强）在熊市反弹期的崩盘机理，并引入大盘时序均线过滤器构建攻守兼备的双动量策略。现在我们有了产生正期望信号的选股模型，但“每只股票到底该买多少仓位才不会破产”？这正是下一模块（模块06）的核心…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l05.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "深入解构 量化多因子与统计套利 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握 12-1 剔除近期微观反转的横截面动量（CSMOM）算法。", "掌握标准：能够回测验证双动量复合轮动策略在大熊市中将最大回撤收窄 50% 以上、在牛市中充分享受领涨龙头复利溢价的平滑净值曲线。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cross-Sectional & Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Module 05 Lesson 05", "description": "Cross-Sectional & Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Quantitative Multi-Factor & StatArb: Constructs 12-1 cross-sectional momentum portfolios protected by…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Implement 12-1 cross-sectional momentum (CSMOM) excluding short-term reversal and diagnose momentum crash convexity in bear rebounds.", "Mastery Standard: Validate via backtest how pairing cross-sectional selection with an absolute time-series trend filter cuts maximum drawdown substantially.", "核心内容：掌握 12-1 剔除近期微观反转的横截面动量（CSMOM）算法。", "掌握标准：能够回测验证双动量复合轮动策略在大熊市中将最大回撤收窄 50% 以上、在牛市中充分享受领涨龙头复利溢价的平滑净值曲线。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 05</div>
-      <h1>截面动量与时序趋势双动量策略</h1>
+      <h1>Cross-Sectional &amp; Time-Series Dual Momentum</h1>
+      <p class="ed-subtitle">截面动量与时序趋势双动量策略</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m05_l05</span>
         <span class="ed-pill">量化多因子与统计套利</span>
         <span class="ed-pill">55 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 本课深度解剖横截面动量（强者恒强）在熊市反弹期的崩盘机理，并引入大盘时序均线过滤器构建攻守兼备的双动量策略。现在我们有了产生正期望信号的选股模型，但“每只股票到底该买多少仓位才不会破产”？这正是下一模块（模块06）的核心使命。</p>
+      <p><strong>English Overview:</strong> Constructs 12-1 cross-sectional momentum portfolios protected by time-series trend filters to mitigate severe bear-market rebound momentum crashes.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 本课深度解剖横截面动量（强者恒强）在熊市反弹期的崩盘机理，并引入大盘时序均线过滤器构建攻守兼备的双动量策略。现在我们有了产生正期望信号的选股模型，但“每只股票到底该买多少仓位才不会破产”？这正是下一模块（模块06）的核心使命。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m05_l05">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握 12-1 剔除近期微观反转的横截面动量（CSMOM）算法。</li><li>掌握标准：能够回测验证双动量复合轮动策略在大熊市中将最大回撤收窄 50% 以上、在牛市中充分享受领涨龙头复利溢价的平滑净值曲线。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Implement 12-1 cross-sectional momentum (CSMOM) excluding short-term reversal and diagnose momentum crash convexity in bear rebounds.</li><li>Mastery Standard: Validate via backtest how pairing cross-sectional selection with an absolute time-series trend filter cuts maximum drawdown substantially.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握 12-1 剔除近期微观反转的横截面动量（CSMOM）算法。</li><li>掌握标准：能够回测验证双动量复合轮动策略在大熊市中将最大回撤收窄 50% 以上、在牛市中充分享受领涨龙头复利溢价的平滑净值曲线。</li></ul>
       <h2>First-Principles Intuition</h2><p>股市里有一条持续了上百年的铁律：“强者恒强（动量效应）”——过去一年涨得最好的前 10% 领头羊股票，未来几个月大概率继续领涨。但为什么只做“买赢家、空输家”的人每隔几年会遭遇一次倾家荡产的“动量崩盘”？因为当大熊市暴跌到底部突然迎来政策惊天大反弹时，之前跌得最惨的垃圾股会像压扁的弹簧一样几天暴涨 100%，把动量策略打得措手不及！解决办法很简单：给动量跑车装上“大盘 200 日均线红绿灯（时序趋势过滤）”和“波动率自动刹车”。</p>
       <h2>Core Review Questions</h2><ul><li>截面动量（CSMOM）与时间序列动量（TSMOM）的源泉与构造差异：请从投资组合净敞口（Dollar Exposure）、Alpha 来源（相对排名溢价 vs 宏观趋势危机 Alpha）对比两种动量范式。为什么 TSMOM 在历次宏观金融危机中能展现强大的非线性正向对冲收益？</li><li>动量崩盘（Momentum Crash）的期权特征与物理机制：Barroso &amp; Santa-Clara (2015) 发现动量策略呈现显著的负偏度（Negative Skewness）与极端左尾崩盘风险。为什么在熊市触底、市场狂暴反弹阶段，做多前期赢家、做空前期输家的纯动量头寸会遭遇高达 50%~70% 的毁灭性单边回撤？从做空低价垃圾股的隐含空头看涨期权（Short Call Option）结构推导。</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l04.html">Previous: 机器学习因子合成与防过拟合</a><a class="ed-btn ed-btn-sm" href="m06_l01.html">Next: 马科维茨均值-方差组合优化</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l04.html">Previous: Machine Learning Factor Synthesis &amp; Purged CV</a><a class="ed-btn ed-btn-sm" href="m06_l01.html">Next: Markowitz Mean-Variance Portfolio Optimization</a></div>
   </main>
 
   <footer class="ed-footer">

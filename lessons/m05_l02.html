@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barra 多因子风险归因 | Module 05: Quantitative Multi-Factor &amp; StatArb | InvestLearning</title>
-  <meta name="description" content="Barra 多因子风险归因 (Quantitative Multi-Factor &amp; StatArb): 上一课（L01）测试了单个因子的预测力，但很多所谓的超额收益其实只是赌对了小市值或行业风格。本课引入诺奖 Fama-French 模型与华尔街 Barra 结构化风险矩阵，将收益精准拆解为风格 Beta 与纯特质 Alph…">
+  <title>Fama-French &amp; Barra Multi-Factor Risk Attribution | Barra 多因子风险归因 | InvestLearning</title>
+  <meta name="description" content="Fama-French &amp; Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Quantitative Multi-Factor &amp; StatArb: Decomposes portfolio returns into style betas and idiosyncr…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m05_l02.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="Barra 多因子风险归因 | InvestLearning">
-  <meta property="og:description" content="Barra 多因子风险归因 (Quantitative Multi-Factor &amp; StatArb): 上一课（L01）测试了单个因子的预测力，但很多所谓的超额收益其实只是赌对了小市值或行业风格。本课引入诺奖 Fama-French 模型与华尔街 Barra 结构化风险矩阵，将收益精准拆解为风格 Beta 与纯特质 Alph…">
+  <meta property="og:title" content="Fama-French &amp; Barra Multi-Factor Risk Attribution | Barra 多因子风险归因 | InvestLearning">
+  <meta property="og:description" content="Fama-French &amp; Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Quantitative Multi-Factor &amp; StatArb: Decomposes portfolio returns into style betas and idiosyncr…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m05_l02.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Barra 多因子风险归因 — Module 05 Lesson 02", "description": "Barra 多因子风险归因 (Quantitative Multi-Factor & StatArb): 上一课（L01）测试了单个因子的预测力，但很多所谓的超额收益其实只是赌对了小市值或行业风格。本课引入诺奖 Fama-French 模型与华尔街 Barra 结构化风险矩阵，将收益精准拆解为风格 Beta 与纯特质 Alph…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l02.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "深入解构 量化多因子与统计套利 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。", "掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fama-French & Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Module 05 Lesson 02", "description": "Fama-French & Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Quantitative Multi-Factor & StatArb: Decomposes portfolio returns into style betas and idiosyncr…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Fama-French five-factor time-series OLS regressions and Barra-style cross-sectional risk decomposition.", "Mastery Standard: Audit fund or strategy track records to separate true idiosyncratic stock-selection alpha from unhedged small-cap or style-beta exposure.", "核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。", "掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 02</div>
-      <h1>Barra 多因子风险归因</h1>
+      <h1>Fama-French &amp; Barra Multi-Factor Risk Attribution</h1>
+      <p class="ed-subtitle">Barra 多因子风险归因</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m05_l02</span>
         <span class="ed-pill">量化多因子与统计套利</span>
         <span class="ed-pill">40 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 上一课（L01）测试了单个因子的预测力，但很多所谓的超额收益其实只是赌对了小市值或行业风格。本课引入诺奖 Fama-French 模型与华尔街 Barra 结构化风险矩阵，将收益精准拆解为风格 Beta 与纯特质 Alpha；除了横截面选股，下一课（L03）将探索配对资产间的统计套利。</p>
+      <p><strong>English Overview:</strong> Decomposes portfolio returns into style betas and idiosyncratic alpha using Fama-French five-factor regressions and Barra structured risk matrices.</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 上一课（L01）测试了单个因子的预测力，但很多所谓的超额收益其实只是赌对了小市值或行业风格。本课引入诺奖 Fama-French 模型与华尔街 Barra 结构化风险矩阵，将收益精准拆解为风格 Beta 与纯特质 Alpha；除了横截面选股，下一课（L03）将探索配对资产间的统计套利。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m05_l02">Open Interactive Lesson</a>
+        
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。</li><li>掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Fama-French five-factor time-series OLS regressions and Barra-style cross-sectional risk decomposition.</li><li>Mastery Standard: Audit fund or strategy track records to separate true idiosyncratic stock-selection alpha from unhedged small-cap or style-beta exposure.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。</li><li>掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。</li></ul>
       <h2>First-Principles Intuition</h2><p>很多基金经理吹嘘自己“选股能力天下第一，今年狂赚 40%”。但如果你用 Barra 风险X光机给他拍个片子，往往会发现：他买的全是微盘股或者全押了煤炭板块，而今年恰好微盘股指数涨了 42%！这说明他根本不是选股厉害（Alpha 其实为 -2%），他只是碰巧坐上了小盘股风格的电梯（Beta 暴露）。一旦明年电梯往下掉，他的基金就会暴跌 50%。多因子风险归因就是帮我们扒下“伪股神”的底裤。</p>
       <h2>Core Review Questions</h2><ul><li>Fama-French 因子与无套利定价理论（APT）：在多因子模型中，为什么一个异象（Anomaly）被确认为“系统性风险因子”后，其超额收益本质是对持有该风险承担者的“风险补偿（Risk Premium）”而非纯免费午餐？为什么当套利资金大规模涌入后，传统价值因子（HML）与规模因子（SMB）往往会发生长期溢价衰减？</li><li>Barra 结构化风险模型的核心降维数学物理意义：全市场有 5000 只股票，直接估计样本协方差矩阵需要估计约 1250 万个参数，存在严重的奇异性与采样噪声（Curse of Dimensionality）。Barra 如何通过 $\Sigma = X F X^T + \Delta$ 的因子分解，将自由度压缩至 $K(K+1)/2 + N$？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l01.html">Previous: 单因子有效性检验 (Rank IC)</a><a class="ed-btn ed-btn-sm" href="m05_l03.html">Next: 协整检验与统计套利配对</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l01.html">Previous: Cross-Sectional Single-Factor Testing (Rank IC &amp; IR)</a><a class="ed-btn ed-btn-sm" href="m05_l03.html">Next: Cointegration Testing &amp; Statistical Arbitrage Pairs</a></div>
   </main>
 
   <footer class="ed-footer">

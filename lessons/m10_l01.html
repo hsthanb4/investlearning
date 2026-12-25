@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>回测前视偏差与幸存者偏差审计 | Module 10: System Architecture &amp; Execution Engineering | InvestLearning</title>
-  <meta name="description" content="回测前视偏差与幸存者偏差审计 (System Architecture &amp; Execution Engineering): 为什么 95% 回测年化翻倍的策略一上实盘就亏钱？本课直击回测三大致命毒药——前视偏差、幸存者偏差与过拟合，构建 AST 抽象语法树静态扫描器与紧缩夏普比率（DSR）；排除了代码未来函数后，下一课（L02…">
+  <title>Backtest Lookahead &amp; Survivorship Bias Audits | 回测前视偏差与幸存者偏差审计 | InvestLearning</title>
+  <meta name="description" content="Backtest Lookahead &amp; Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — System Architecture &amp; Execution Engineering: Builds static AST scanners for future-peeking code bug…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m10_l01.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m10_l01.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
-  <meta property="og:title" content="回测前视偏差与幸存者偏差审计 | InvestLearning">
-  <meta property="og:description" content="回测前视偏差与幸存者偏差审计 (System Architecture &amp; Execution Engineering): 为什么 95% 回测年化翻倍的策略一上实盘就亏钱？本课直击回测三大致命毒药——前视偏差、幸存者偏差与过拟合，构建 AST 抽象语法树静态扫描器与紧缩夏普比率（DSR）；排除了代码未来函数后，下一课（L02…">
+  <meta property="og:title" content="Backtest Lookahead &amp; Survivorship Bias Audits | 回测前视偏差与幸存者偏差审计 | InvestLearning">
+  <meta property="og:description" content="Backtest Lookahead &amp; Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — System Architecture &amp; Execution Engineering: Builds static AST scanners for future-peeking code bug…">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lessons/m10_l01.html">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v40">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "回测前视偏差与幸存者偏差审计 — Module 10 Lesson 01", "description": "回测前视偏差与幸存者偏差审计 (System Architecture & Execution Engineering): 为什么 95% 回测年化翻倍的策略一上实盘就亏钱？本课直击回测三大致命毒药——前视偏差、幸存者偏差与过拟合，构建 AST 抽象语法树静态扫描器与紧缩夏普比率（DSR）；排除了代码未来函数后，下一课（L02…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l01.html", "inLanguage": ["zh-CN", "en"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "深入解构 量化系统架构与实盘工程 的第一性原理数理模型、微观物理机制与机构投决会风控标准。", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["核心内容：深刻理解量化回测三大致命陷阱（前视未来函数、幸存者偏差、过拟合 Snooping Bias）。", "掌握标准：能够独立审计策略回测管道的时间戳因果严谨性，确保所有特征信号时间戳 t_decision 严格滞后于数据可获取时间戳 t_publish，杜绝纸上富贵。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v41">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Backtest Lookahead & Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — Module 10 Lesson 01", "description": "Backtest Lookahead & Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — System Architecture & Execution Engineering: Builds static AST scanners for future-peeking code bug…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Identify the three fatal backtesting biases—lookahead bias, survivorship bias, and multiple-testing overfitting (Deflated Sharpe Ratio).", "Mastery Standard: Audit backtest pipelines to guarantee decision timestamps strictly lag publication timestamps and pass automated AST leakage checks.", "核心内容：深刻理解量化回测三大致命陷阱（前视未来函数、幸存者偏差、过拟合 Snooping Bias）。", "掌握标准：能够独立审计策略回测管道的时间戳因果严谨性，确保所有特征信号时间戳 t_decision 严格滞后于数据可获取时间戳 t_publish，杜绝纸上富贵。"]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -42,23 +43,26 @@
   <main class="ed-main-narrow">
     <article class="ed-article-card">
       <div class="ed-eyebrow">Module 10 · System Architecture &amp; Execution Engineering · Lesson 01</div>
-      <h1>回测前视偏差与幸存者偏差审计</h1>
+      <h1>Backtest Lookahead &amp; Survivorship Bias Audits</h1>
+      <p class="ed-subtitle">回测前视偏差与幸存者偏差审计</p>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m10_l01</span>
         <span class="ed-pill">量化系统架构与实盘工程</span>
         <span class="ed-pill">35 分钟</span>
         <span class="ed-pill">MIT Open-Source</span>
       </div>
-      <p><strong>Curriculum Context:</strong> 为什么 95% 回测年化翻倍的策略一上实盘就亏钱？本课直击回测三大致命毒药——前视偏差、幸存者偏差与过拟合，构建 AST 抽象语法树静态扫描器与紧缩夏普比率（DSR）；排除了代码未来函数后，下一课（L02）将在回测中还原残酷的真实交易摩擦。</p>
+      <p><strong>English Overview:</strong> Builds static AST scanners for future-peeking code bugs, enforces causal signal[t-1] * return[t] execution, and evaluates overfitting via Deflated Sharpe Ratio (DSR).</p>
+      <p><strong>Curriculum Context (中文脉络):</strong> 为什么 95% 回测年化翻倍的策略一上实盘就亏钱？本课直击回测三大致命毒药——前视偏差、幸存者偏差与过拟合，构建 AST 抽象语法树静态扫描器与紧缩夏普比率（DSR）；排除了代码未来函数后，下一课（L02）将在回测中还原残酷的真实交易摩擦。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m10_l01">Open Interactive Lesson</a>
+        <a class="ed-btn" href="../en/lessons/m10_l01.html">Read Native English Deep Dive</a>
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
 
     <section class="ed-article-card">
-      <h2>Learning Objectives</h2>
-      <ul><li>核心内容：深刻理解量化回测三大致命陷阱（前视未来函数、幸存者偏差、过拟合 Snooping Bias）。</li><li>掌握标准：能够独立审计策略回测管道的时间戳因果严谨性，确保所有特征信号时间戳 t_decision 严格滞后于数据可获取时间戳 t_publish，杜绝纸上富贵。</li></ul>
+      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Identify the three fatal backtesting biases—lookahead bias, survivorship bias, and multiple-testing overfitting (Deflated Sharpe Ratio).</li><li>Mastery Standard: Audit backtest pipelines to guarantee decision timestamps strictly lag publication timestamps and pass automated AST leakage checks.</li></ul>
+      <h2>学习目标 (中文)</h2><ul><li>核心内容：深刻理解量化回测三大致命陷阱（前视未来函数、幸存者偏差、过拟合 Snooping Bias）。</li><li>掌握标准：能够独立审计策略回测管道的时间戳因果严谨性，确保所有特征信号时间戳 t_decision 严格滞后于数据可获取时间戳 t_publish，杜绝纸上富贵。</li></ul>
       <h2>First-Principles Intuition</h2><p>如果让你拿着今天晚上已经开奖的双色球号码，穿越回今天下午去买彩票，你肯定把把中一等奖！很多量化新手写的回测程序之所以跑出“年化收益 200%、从不亏钱”的神仙曲线，就是因为代码里不小心混入了“偷看未来答案的虫子（未来函数 / 前视偏差）”——比如用 4 月 30 日才公布的一季报利润，去指导 3 月 31 日的买股决策；或者只拿今天还活着的 300 只好股票回测过去十年，假装当年那些已经暴雷退市的烂股票从来没存在过（幸存者偏差）！</p>
       <h2>Core Review Questions</h2><ul><li>某研究员构建了一个双均线策略（MA5 与 MA20），每日收盘后计算金叉并在“当日收盘价”挂单成交。为什么这在真实的交易所交易机制下属于事实上的“前视偏差”？在工程上应如何设计规范的数据时序流？</li><li>为什么直接读取当前最新的“沪深300成分股”对过去10年进行因子回测会产生严重的幸存者偏差？请推导这种偏差对多头超额收益（Alpha）和组合最大回撤（Max Drawdown）的扭曲方向，并说明生产环境中如何构建真正的点截面（Point-in-Time Universe）数据池？</li></ul>
     </section>
@@ -67,7 +71,7 @@
       <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m09_l04.html">Previous: 企业分拆上市与破净烟蒂股投资</a><a class="ed-btn ed-btn-sm" href="m10_l02.html">Next: 真实滑点与交易税费撮合仿真</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m09_l04.html">Previous: Corporate Spinoffs &amp; Net-Net Deep Value Arbitrage</a><a class="ed-btn ed-btn-sm" href="m10_l02.html">Next: Realistic Slippage, Fee &amp; Microstructure Matching Sim</a></div>
   </main>
 
   <footer class="ed-footer">
