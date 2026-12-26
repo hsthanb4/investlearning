@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Option Greeks, Dynamic Delta Hedging & Covered Calls (期权希腊字母与备兑收租策略) — Module 08 Lesson 02", "description": "Option Greeks, Dynamic Delta Hedging & Covered Calls (期权希腊字母与备兑收租策略) — Derivatives & Volatility Hedging: Computes analytical Delta, Gamma, Vega, Theta, and Rho sens…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the option Greeks matrix (Delta, Gamma, Vega, Theta, Rho) and the Gamma-Theta P&L trade-off under realized versus implied volatility.", "Mastery Standard: Manage asymmetric buyer/seller risk profiles and execute Covered Call yield-enhancement or delta-hedging rebalance rules.", "核心内容：推导期权希腊字母矩阵（Delta 价格敏感度、Gamma 凸性、Vega 波动率敏感度、Theta 时间价值衰减）。", "掌握标准：深刻理解期权买方与卖方的非对称风险特征"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the option Greeks matrix (Delta, Gamma, Vega, Theta, Rho) and the Gamma-Theta P&amp;L trade-off under realized versus implied volatility.</li><li>Mastery Standard: Manage asymmetric buyer/seller risk profiles and execute Covered Call yield-enhancement or delta-hedging rebalance rules.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：推导期权希腊字母矩阵（Delta 价格敏感度、Gamma 凸性、Vega 波动率敏感度、Theta 时间价值衰减）。</li><li>掌握标准：深刻理解期权买方与卖方的非对称风险特征</li></ul>
       <h2>First-Principles Intuition</h2><p>开汽车时你只需要看速度表（股票只有涨跌一个维度）；但开飞机时，飞行员必须同时盯住四个仪表盘——这就是期权的四个希腊字母：【Delta】是飞机的当前航向速度（股价涨1块，期权涨几毛）；【Gamma】是踩油门时的推背加速度（股价越涨，Delta 变得越快）；【Theta】是油箱里的漏油速度（哪怕股价一动不动，期权每天也在自动贬值缩水）；【Vega】是窗外的狂风颠簸度（市场越恐慌、波动率越大，期权这把伞就卖得越贵）！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m08_l02", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m08_l02",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m08_l02'
+        });
+      });
     })();
   </script>
 </body>

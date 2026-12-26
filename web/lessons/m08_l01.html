@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Black-Scholes-Merton Pricing & Protective Puts (期权定价原理与看跌保险策略) — Module 08 Lesson 01", "description": "Black-Scholes-Merton Pricing & Protective Puts (期权定价原理与看跌保险策略) — Derivatives & Volatility Hedging: Derives the Black-Scholes-Merton PDE and Put-Call Parity via no-a…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand Ito's Lemma replication behind the Black-Scholes-Merton PDE and exact Put-Call Parity no-arbitrage bounds.", "Mastery Standard: Detect parity conversion/reversal mispricings and structure cost-effective Protective Put insurance for core equity portfolios.", "核心内容：掌握伊藤引理无套利瞬时复制导出 BSM 偏微分方程的过程。", "掌握标准：能在平价公式出现显著偏离时识别无风险转换套利与反转套利机会"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand Ito&#x27;s Lemma replication behind the Black-Scholes-Merton PDE and exact Put-Call Parity no-arbitrage bounds.</li><li>Mastery Standard: Detect parity conversion/reversal mispricings and structure cost-effective Protective Put insurance for core equity portfolios.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握伊藤引理无套利瞬时复制导出 BSM 偏微分方程的过程。</li><li>掌握标准：能在平价公式出现显著偏离时识别无风险转换套利与反转套利机会</li></ul>
       <h2>First-Principles Intuition</h2><p>期权到底是什么？其实就是日常生活中的“定金与车险”：【看涨期权（Call）】就像你交 1 万块定金，锁定未来半年内以 100 万买下一套房子的权利——如果房价暴涨到 150 万，你按 100 万买下净赚 49 万；如果房价暴跌到 60 万，你直接放弃不买了，最多只损失 1 万块定金！【看跌期权（Put）】就像你给爱车花 2000 块买车险——如果车子没出事，你只损失 2000 块保费；如果车子撞报废了，保险公司按原价赔你一辆新车！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m08_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m08_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m08_l01'
+        });
+      });
     })();
   </script>
 </body>
