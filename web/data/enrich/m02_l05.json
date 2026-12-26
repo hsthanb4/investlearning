@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m02_l05",
+  "module_id": "m02",
+  "version": 2,
+  "title_zh": "龙虎榜席位与主力资金追踪",
+  "feynman": {
+    "hook_question": "涨停股人人抢，为何次日就核按钮？",
+    "everyday_scene": "夜市网红摊前排起长队，看似生意火爆。懂行的人掀帘一看：白天炒热气氛的托儿早已收钱走人，队里全是看了热搜赶来的路人。接手的人越杂、跑掉的人越精，第二天摊子准凉。看谁在排队，更要看谁已离场。",
+    "jargon_bridge": [
+      {
+        "plain": "掀帘看谁在买谁在走",
+        "term": "龙虎榜席位",
+        "role": "盘后披露买卖前五席位身份"
+      },
+      {
+        "plain": "炒热气氛的托儿跑了",
+        "term": "游资出逃",
+        "role": "知名营业部卖出预示次日杀跌"
+      },
+      {
+        "plain": "路人排队接手",
+        "term": "拉萨散户席位",
+        "role": "散户霸榜买入常是接盘信号"
+      }
+    ],
+    "mnemonic": "机构买是背书，散户买是接盘"
+  },
+  "interactive_toy": {
+    "archetype": "orderbook_tape",
+    "title": "龙虎榜席位照妖镜",
+    "subtitle": "拖动机构净买与散户席位占比，看情绪分",
+    "output_label": "净资金情绪分",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "机构净买强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 40,
+        "unit": "%",
+        "weight": 0.8
+      },
+      {
+        "id": "s2",
+        "label": "散户席位占比",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "%",
+        "weight": -0.6
+      }
+    ],
+    "presets": [
+      {
+        "label": "机构合力共振",
+        "values": {
+          "s1": 90,
+          "s2": 10
+        },
+        "note": "三家以上机构净买超亿，次日平均溢价显著"
+      },
+      {
+        "label": "拉萨天团接盘",
+        "values": {
+          "s1": 10,
+          "s2": 90
+        },
+        "note": "游资卖出散户霸榜，次日核按钮概率极高"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "龙虎榜看的不是涨幅，是筹码交给了谁。",
+    "plain_intuition": "机构专用合力净买是基本面背书，游资卖出而散户席位霸榜买入是金蝉脱壳。席位属性决定次日溢价还是核按钮。",
+    "metaphor": "龙虎榜像牌局摊牌，谁拿好牌谁在跑路一目了然。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓只跟机构净买超1亿的标的",
+        "散户席位霸榜个股底仓零参与",
+        "结合北向净流入确认长线资金"
+      ],
+      "metrics_threshold": "绿灯机构三家以上合力，红灯拉萨霸榜立即回避"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "机构共振首日小仓跟随，赔率靠次日溢价与趋势延续",
+        "游资出逃散户接盘时小仓博次日低开回落"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，投机仓分批限价，期权只买限定亏损",
+      "invalidation": "机构次日转卖出或席位结构逆转，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "涨停板敢死队江湖",
+    "year": "2005",
+    "signal_on_tape": "知名营业部席位打板买入，次日溢价跑路",
+    "turning_point": "龙虎榜让游资手法公开化，跟风者若只看涨停不看席位，就在游资出逃日成为接盘侠。",
+    "a9_takeaway": "追涨前先问一句：筹码是谁卖给我的？"
+  },
+  "a9_checklist": [
+    {
+      "id": "m02_l05_c1",
+      "item": "数买入前五机构专用家数",
+      "threshold": "三家以上加分"
+    },
+    {
+      "id": "m02_l05_c2",
+      "item": "查卖出榜是否有知名游资",
+      "threshold": "游资卖出警惕"
+    },
+    {
+      "id": "m02_l05_c3",
+      "item": "看拉萨等散户席位占比",
+      "threshold": "霸榜即回避"
+    },
+    {
+      "id": "m02_l05_c4",
+      "item": "结合北向与两融杠杆变化",
+      "threshold": "双确认才跟随"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "涨停上榜就无脑追进去",
+      "a9_lens": "先穿透席位，散户霸榜是接盘信号"
+    },
+    {
+      "retail_trap": "知名游资买过就安心持有",
+      "a9_lens": "游资次日就跑，看它今天卖没卖"
+    },
+    {
+      "retail_trap": "只看净买入总额大小",
+      "a9_lens": "金额不如身份，机构与散户天差地别"
+    }
+  ],
+  "playable_case": {
+    "title": "龙虎榜照妖镜",
+    "codename": "席位穿透",
+    "briefing": "一只热门股连续大涨登上龙虎榜，热搜刷屏，你有一百万资金正考虑是否跟进。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 机构共振",
+        "situation": "买入前五出现四家机构专用，合计净买1.6亿，北向同步流入。",
+        "signals": [
+          {
+            "label": "机构席位",
+            "value": "4家",
+            "tone": "bull"
+          },
+          {
+            "label": "机构净买",
+            "value": "1.6亿",
+            "tone": "bull"
+          },
+          {
+            "label": "北向资金",
+            "value": "净流入",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓分批跟随机构",
+            "detail": "底仓分批跟随机构",
+            "return_pct": 4.0,
+            "drawdown_pct": 1.5,
+            "feedback": "长线资金背书，次日溢价概率高。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小仓跟共振",
+            "detail": "投机仓小仓跟共振",
+            "return_pct": 8.0,
+            "drawdown_pct": 3.0,
+            "feedback": "席位与资金同向，非对称赔率。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "市价满仓追涨停价",
+            "detail": "市价满仓追涨停价",
+            "return_pct": -5.0,
+            "drawdown_pct": 8.0,
+            "feedback": "方向对但价格纪律全无，回撤难受。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 散户霸榜",
+        "situation": "连涨后买入前五全是散户大本营席位，卖出榜是知名游资。",
+        "signals": [
+          {
+            "label": "散户席位",
+            "value": "霸榜买入",
+            "tone": "bear"
+          },
+          {
+            "label": "游资席位",
+            "value": "大额卖出",
+            "tone": "bear"
+          },
+          {
+            "label": "热搜热度",
+            "value": "爆棚",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓零参与观望",
+            "detail": "底仓零参与观望",
+            "return_pct": 0.5,
+            "drawdown_pct": 0.5,
+            "feedback": "避开接盘陷阱就是赚钱。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓博次日核按钮回落",
+            "detail": "小仓博次日核按钮回落",
+            "return_pct": 7.0,
+            "drawdown_pct": 2.5,
+            "feedback": "筹码发散信号明确，赔率占优。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跟热搜重仓追高",
+            "detail": "跟热搜重仓追高",
+            "return_pct": -11.0,
+            "drawdown_pct": 16.0,
+            "feedback": "次日低开核按钮，接下游资筹码。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 杠杆狂热",
+        "situation": "两融杠杆买入占比飙升，北向转为流出，席位结构开始恶化。",
+        "signals": [
+          {
+            "label": "两融占比",
+            "value": "飙升",
+            "tone": "warn"
+          },
+          {
+            "label": "北向资金",
+            "value": "净流出",
+            "tone": "bear"
+          },
+          {
+            "label": "机构席位",
+            "value": "消失",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓减仓锁定利润",
+            "detail": "底仓减仓锁定利润",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "长线资金撤退时先保果实。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓止盈留小仓观察",
+            "detail": "投机仓止盈留小仓观察",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "吃到主升又避开杠杆踩踏。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "借杠杆加仓博连板",
+            "detail": "借杠杆加仓博连板",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "杠杆加追高，踩踏时无路可逃。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "A股龙虎榜席位博弈的典型筹码迁移",
+      "lesson_summary": "哑铃纪律跟机构背书躲散户接盘，情绪追热搜把筹码接到最高点。",
+      "historical_event": "A股龙虎榜席位博弈的典型筹码迁移",
+      "period": "2005",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律跟机构背书躲散户接盘，情绪追热搜把筹码接到最高点。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m02_l05_q1",
+      "scenario": "买入前五四家机构专用净买超亿，信号偏向？",
+      "options": [
+        "接盘陷阱",
+        "基本面背书偏多",
+        "必跌",
+        "无意义"
+      ],
+      "correct_index": 1,
+      "explanation": "机构合力往往意味着拐点获长线资金认可。"
+    },
+    {
+      "id": "m02_l05_q2",
+      "scenario": "散户席位霸榜买入且游资卖出，次日风险是？",
+      "options": [
+        "继续涨停",
+        "核按钮低开杀跌",
+        "横盘",
+        "分红"
+      ],
+      "correct_index": 1,
+      "explanation": "游资金蝉脱壳，散户接盘后次日抛压集中。"
+    },
+    {
+      "id": "m02_l05_q3",
+      "scenario": "龙虎榜最该穿透看的是什么？",
+      "options": [
+        "涨幅大小",
+        "席位身份属性",
+        "股票名字",
+        "热搜排名"
+      ],
+      "correct_index": 1,
+      "explanation": "筹码交给谁决定次日溢价还是杀跌。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m02_l05_fc1",
+      "front": "四家机构专用合力净买，跟吗？",
+      "back_answer": "偏多背书，可分批跟随。",
+      "back_mnemonic": "机构买是背书",
+      "back_action": "底仓分批限价，止损守纪律"
+    },
+    {
+      "id": "m02_l05_fc2",
+      "front": "拉萨席位霸榜游资卖出，怎么办？",
+      "back_answer": "接盘陷阱，回避或博回落。",
+      "back_mnemonic": "散户买是接盘",
+      "back_action": "底仓零参与，投机小仓设止损"
+    },
+    {
+      "id": "m02_l05_fc3",
+      "front": "两融飙升北向流出意味着？",
+      "back_answer": "杠杆狂热长线撤退，减仓。",
+      "back_mnemonic": "机构买是背书",
+      "back_action": "底仓锁定利润，降低敞口"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：托儿跑路与路人排队",
+    "caption": "看热闹的人接盘，看席位的人躲开",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "涨停上热搜，快追！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "游资卖了，散户在接盘。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他核按钮套牢，我躲开了。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a night market stall with a long queue of latecomers while early promoters slip away through a back curtain, warm ivory paper, terracotta and slate blue, NO text in image",
+    "comic_en": "Three-panel editorial comic: panel1 retail crowd chasing a hot market stall, panel2 calm professional checking who is leaving behind the curtain, panel3 stall cold and crowd trapped while professional walks away, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m02/m02_l05_cover.webp",
+    "comic": "assets/visuals/m02/m02_l05_comic.webp"
+  }
+}

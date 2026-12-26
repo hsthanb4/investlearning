@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Market Impact Cost & Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Module 02 Lesson 04", "description": "Market Impact Cost & Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Market Microstructure & Order Flow: Separates permanent information leakage from temporary liq…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Decompose large-order execution cost into permanent information impact and temporary liquidity depletion under the Almgren-Chriss framework.", "Mastery Standard: Apply intraday volume-curve order slicing (TWAP/VWAP) and strict no-averaging-down rules to minimize execution shortfall.", "核心内容：掌握大额订单执行中永久冲击（信息泄露）与临时冲击（流动性吃空）的正交物理分解。", "掌握标准：严格践行“浮亏绝不加仓”的风控契约；掌握基于日内 U 型成交量曲线的智能分拆委托法则，将单笔执行滑点损耗降至最低。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Decompose large-order execution cost into permanent information impact and temporary liquidity depletion under the Almgren-Chriss framework.</li><li>Mastery Standard: Apply intraday volume-curve order slicing (TWAP/VWAP) and strict no-averaging-down rules to minimize execution shortfall.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握大额订单执行中永久冲击（信息泄露）与临时冲击（流动性吃空）的正交物理分解。</li><li>掌握标准：严格践行“浮亏绝不加仓”的风控契约；掌握基于日内 U 型成交量曲线的智能分拆委托法则，将单笔执行滑点损耗降至最低。</li></ul>
       <h2>First-Principles Intuition</h2><p>如果你去小镇菜市场一次想买 10 斤猪肉，肉摊老板按正常价 15 元/斤卖给你；但如果你冲进去大喊“我要一次性买光全镇 10000 斤猪肉！”，所有肉贩都会瞬间坐地起价到 30 元/斤！大资金买卖股票也是一样：买得越急、单子越大，把价格推高得越狠（市场冲击成本）；可如果拆得太慢分十天买，又怕好消息传开股价早就飞走了（时间波动风险）。最优拆单就是在“怕买贵”和“怕踏空”之间找黄金平衡点。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m02_l04", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m02_l04",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m02_l04'
+        });
+      });
     })();
   </script>
 </body>
