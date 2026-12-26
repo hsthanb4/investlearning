@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m04_l01",
+  "module_id": "m04",
+  "version": 2,
+  "title_zh": "价格行为学与趋势结构突破",
+  "feynman": {
+    "hook_question": "为什么指标全绿时，价格却先崩给你看？",
+    "everyday_scene": "菜市场里老摊主不看天气预报，只记每天最高价和最低价：高价一天比一天高、回落的低点也一天比一天高，就敢多进货；哪天低点突然跌穿前几天，立刻收摊，因为买家已经跑了。",
+    "jargon_bridge": [
+      {
+        "plain": "每天最高价",
+        "term": "摆动波峰 Swing High",
+        "role": "多头力量的天花板标记"
+      },
+      {
+        "plain": "回落的低点",
+        "term": "摆动波谷 Swing Low",
+        "role": "多头最后的防守生命线"
+      },
+      {
+        "plain": "低点跌穿前几天",
+        "term": "结构反转 CHoCH",
+        "role": "趋势质变、必须离场的信号"
+      }
+    ],
+    "mnemonic": "高点抬高低点抬，跌破低点快跑开"
+  },
+  "interactive_toy": {
+    "archetype": "quadrant_clock",
+    "title": "波峰波谷结构机",
+    "subtitle": "拖动新高与低点变化，看趋势健康度0到100分",
+    "output_label": "趋势健康度（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "新高变化幅度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "低点变化幅度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": 0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "2000年纳指见顶",
+        "values": {
+          "s1": -60,
+          "s2": -80
+        },
+        "note": "高点降低、低点跌穿，健康度跌至15分"
+      },
+      {
+        "label": "2009年熊市见底",
+        "values": {
+          "s1": 70,
+          "s2": 60
+        },
+        "note": "低点抬高、新高突破，健康度升至83分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "趋势只看高低点，指标只是迟到的影子",
+    "plain_intuition": "新高更高、新低也更高，上升趋势完好；收盘站上前高是顺势突破，收盘跌破最近抬高的低点是反转质变。只认收盘实体，不认盘中刺破。",
+    "metaphor": "指标是后视镜，波峰波谷是挡风玻璃。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "周线高低点同步抬高才持有底仓",
+        "收盘跌破最近抬高低点，底仓减半",
+        "只用日线收盘确认，不看盘中刺破"
+      ],
+      "metrics_threshold": "绿灯：高低点双抬；红灯：收盘破最近低点"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "放量实体收盘突破前高，回踩不破再加",
+        "跌破关键低点后反抽失败，反手做空"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，现货仓位按止损距离反推",
+      "invalidation": "收盘反向站回关键高低点，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "2000年纳指泡沫破裂",
+    "year": "2000",
+    "signal_on_tape": "指数冲高后高点不再抬高，随后收盘跌破最近抬高的低点",
+    "turning_point": "结构反转确认后仍有人抄底扛单，趋势一路下行近八成",
+    "a9_takeaway": "跌破生命线先离场，抄底等新结构"
+  },
+  "a9_checklist": [
+    {
+      "id": "m04_l01_c1",
+      "item": "标出最近两个波峰波谷",
+      "threshold": "左右各2根确认"
+    },
+    {
+      "id": "m04_l01_c2",
+      "item": "确认高低点是否同步抬高",
+      "threshold": "双抬才算上升"
+    },
+    {
+      "id": "m04_l01_c3",
+      "item": "突破只认收盘实体站上前高",
+      "threshold": "盘中刺破无效"
+    },
+    {
+      "id": "m04_l01_c4",
+      "item": "跌破最近低点立即减仓",
+      "threshold": "收盘确认即执行"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "堆十几个指标等共振才敢动",
+      "a9_lens": "先看高低点结构，指标只作参考"
+    },
+    {
+      "retail_trap": "盘中刺破前高就追涨",
+      "a9_lens": "等日线实体收盘站稳再行动"
+    },
+    {
+      "retail_trap": "跌破低点还幻想是洗盘",
+      "a9_lens": "结构质变先离场，保住利润"
+    }
+  ],
+  "playable_case": {
+    "title": "泡沫顶部的生死线",
+    "codename": "破线之夜",
+    "briefing": "某热门指数连涨数年，高点屡创新高，散户指标全线飘红，但最近一次回落的低点被一根大阴线收盘砸穿。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 高位震荡",
+        "situation": "高点不再抬高，低点暂时守住，指标仍偏多",
+        "signals": [
+          {
+            "label": "新高",
+            "value": "未创新高",
+            "tone": "warn"
+          },
+          {
+            "label": "新低",
+            "value": "仍在抬高",
+            "tone": "bull"
+          },
+          {
+            "label": "指标",
+            "value": "全线飘红",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有底仓，止损设在低点下",
+            "detail": "持有底仓，止损设在低点下",
+            "return_pct": 2.0,
+            "drawdown_pct": 3.0,
+            "feedback": "结构未坏先持有，但生命线必须预设"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓试多，破低点即走",
+            "detail": "小仓试多，破低点即走",
+            "return_pct": 4.0,
+            "drawdown_pct": 4.0,
+            "feedback": "赔率尚可，风险被止损锁死"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "指标全绿，重仓追涨",
+            "detail": "指标全绿，重仓追涨",
+            "return_pct": -8.0,
+            "drawdown_pct": 12.0,
+            "feedback": "用滞后指标代替结构，迟早被反转埋"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 跌破生命线",
+        "situation": "大阴线收盘跌破最近抬高的低点",
+        "signals": [
+          {
+            "label": "结构",
+            "value": "反转质变",
+            "tone": "bear"
+          },
+          {
+            "label": "收盘",
+            "value": "实体破位",
+            "tone": "bear"
+          },
+          {
+            "label": "指标",
+            "value": "开始拐头",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓减半，保留现金",
+            "detail": "底仓减半，保留现金",
+            "return_pct": -1.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先保命，趋势确认反转不再恋战"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "反抽失败小仓做空",
+            "detail": "反抽失败小仓做空",
+            "return_pct": 9.0,
+            "drawdown_pct": 3.0,
+            "feedback": "顺新结构交易，止损在破位点上"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "认定洗盘，逆势抄底",
+            "detail": "认定洗盘，逆势抄底",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "和结构对着干，亏损会自我加速"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 趋势下行",
+        "situation": "反弹高点低于前高，低点继续下移",
+        "signals": [
+          {
+            "label": "高点",
+            "value": "逐级降低",
+            "tone": "bear"
+          },
+          {
+            "label": "低点",
+            "value": "逐级降低",
+            "tone": "bear"
+          },
+          {
+            "label": "情绪",
+            "value": "恐慌蔓延",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "空仓等待新结构形成",
+            "detail": "空仓等待新结构形成",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "不接飞刀，现金也是仓位"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "反弹至前低附近小仓空",
+            "detail": "反弹至前低附近小仓空",
+            "return_pct": 11.0,
+            "drawdown_pct": 4.0,
+            "feedback": "下降结构里只做顺势反弹空"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跌多了必涨，重仓抄底",
+            "detail": "跌多了必涨，重仓抄底",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "没有新高新低结构，抄底只是猜"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2000年纳斯达克泡沫破裂",
+      "lesson_summary": "认结构离场的人保住利润，扛单抄底的人被趋势碾过。",
+      "historical_event": "2000年纳斯达克泡沫破裂",
+      "period": "2000",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "认结构离场的人保住利润，扛单抄底的人被趋势碾过。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m04_l01_q1",
+      "scenario": "上升趋势完好的结构特征是？",
+      "options": [
+        "指标金叉",
+        "高点低点同步抬高",
+        "成交量放大",
+        "均线多头排列"
+      ],
+      "correct_index": 1,
+      "explanation": "道氏理论核心：新高更高、新低也更高。"
+    },
+    {
+      "id": "m04_l01_q2",
+      "scenario": "有效突破前高的确认方式是？",
+      "options": [
+        "盘中刺破",
+        "放量实体收盘站上",
+        "指标突破",
+        "跳空高开"
+      ],
+      "correct_index": 1,
+      "explanation": "只认收盘实体，盘中刺破多为假突破。"
+    },
+    {
+      "id": "m04_l01_q3",
+      "scenario": "收盘跌破最近抬高的低点意味着？",
+      "options": [
+        "洗盘结束",
+        "结构反转质变",
+        "加仓机会",
+        "指标背离"
+      ],
+      "correct_index": 1,
+      "explanation": "多头生命线被砸烂，必须离场或减仓。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m04_l01_fc1",
+      "front": "高点低点双双抬高说明什么？",
+      "back_answer": "上升趋势完好，可持有",
+      "back_mnemonic": "高点抬高低点抬",
+      "back_action": "底仓持有，止损放低点下"
+    },
+    {
+      "id": "m04_l01_fc2",
+      "front": "盘中刺破前高能追吗？",
+      "back_answer": "不能，等收盘实体确认",
+      "back_mnemonic": "刺破不算站稳才算",
+      "back_action": "收盘站上前高再考虑加仓"
+    },
+    {
+      "id": "m04_l01_fc3",
+      "front": "收盘跌破最近低点怎么办？",
+      "back_answer": "结构反转，立即减仓离场",
+      "back_mnemonic": "跌破低点快跑开",
+      "back_action": "底仓减半，投机仓全出"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：指标与结构之争",
+    "caption": "指标迟到，结构先说话",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "指标全绿，冲啊！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "低点破了，我先走。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他套牢，我保住本金。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a mountain ridge trail with rising peaks and valleys, a lone hiker reading the terrain, no text",
+    "comic_en": "Three-panel comic: excited crowd chasing rising chart, calm trader noticing a broken valley line and leaving, crowd trapped as terrain collapses, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m04/m04_l01_cover.webp",
+    "comic": "assets/visuals/m04/m04_l01_comic.webp"
+  }
+}

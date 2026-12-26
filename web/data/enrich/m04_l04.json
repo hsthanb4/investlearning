@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m04_l04",
+  "module_id": "m04",
+  "version": 2,
+  "title_zh": "布林带波动率挤压策略",
+  "feynman": {
+    "hook_question": "最安静的时候，为何最危险也最赚钱？",
+    "everyday_scene": "水库闸门关得越久水压越大，堤坝看起来风平浪静，一旦开闸洪水比平时猛十倍。老农不看水面平不平，只看闸门憋了多久、开闸时水往哪边冲。",
+    "jargon_bridge": [
+      {
+        "plain": "闸门憋压",
+        "term": "布林带挤压 Squeeze",
+        "role": "带宽收缩至历史低位蓄势"
+      },
+      {
+        "plain": "开闸方向",
+        "term": "突破上轨大阳线",
+        "role": "放量打穿上轨确认主升浪"
+      },
+      {
+        "plain": "水压大小",
+        "term": "带宽 BandWidth",
+        "role": "低于10%分位临近引爆点"
+      }
+    ],
+    "mnemonic": "带宽越窄爆发越猛，突破上轨顺势跟"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "波动率弹簧机",
+    "subtitle": "拖动带宽收缩与突破量能，看爆发能量几分",
+    "output_label": "爆发能量（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "带宽收缩程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "突破量能强度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": 0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "挤压后主升浪启动",
+        "values": {
+          "s1": 90,
+          "s2": 80
+        },
+        "note": "带宽历史低位放量破上轨，能量约93分"
+      },
+      {
+        "label": "宽幅震荡无方向",
+        "values": {
+          "s1": -70,
+          "s2": -60
+        },
+        "note": "带宽宽量能散，能量约18分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "极度安静不是安全，是蓄势",
+    "plain_intuition": "布林带以20日均线加减2倍标准差自适应张缩。带宽收缩至近一年最低10%分位是挤压引爆点，放量实体大阳打穿上轨、喇叭口撕开即主升浪。强趋势超买钝化不做空。",
+    "metaphor": "水库闸门关得越久水压越大，堤坝看起来风平浪静，一旦开闸洪水比平时猛十倍。老农不看水面平不平，只看闸门憋了多久、开闸时水往哪边冲。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "带宽低于10%分位列入观察名单",
+        "放量实体突破上轨才进底仓",
+        "跌回中轨下方底仓离场"
+      ],
+      "metrics_threshold": "绿灯：挤压后破上轨；红灯：跌回中轨下"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "挤压末端突破上轨顺势追随",
+        "强趋势超买钝化只做多不做空"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，止损放突破阳线低点下",
+      "invalidation": "收盘跌回上轨内且带宽收窄，离场"
+    }
+  },
+  "war_story": {
+    "title": "布林带挤压抓主升浪",
+    "year": "1983",
+    "signal_on_tape": "上下轨极度靠拢带宽历史最低，随后放量大阳打穿上轨",
+    "turning_point": "喇叭口撕开主升浪启航，逆势做空者连续穿仓",
+    "a9_takeaway": "挤压后顺突破方向，不逆势"
+  },
+  "a9_checklist": [
+    {
+      "id": "m04_l04_c1",
+      "item": "量带宽处于历史什么分位",
+      "threshold": "低于10%警惕"
+    },
+    {
+      "id": "m04_l04_c2",
+      "item": "突破是否放量实体大阳",
+      "threshold": "打穿上轨确认"
+    },
+    {
+      "id": "m04_l04_c3",
+      "item": "上下轨是否喇叭口撕开",
+      "threshold": "同步张开有效"
+    },
+    {
+      "id": "m04_l04_c4",
+      "item": "强趋势超买是否钝化",
+      "threshold": "钝化不做空"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "超买就盲目做空强趋势",
+      "a9_lens": "钝化说明动量强，顺势不逆势"
+    },
+    {
+      "retail_trap": "带宽最窄时嫌无聊离场",
+      "a9_lens": "挤压是引爆前夜，备战等待"
+    },
+    {
+      "retail_trap": "无量刺破上轨就追",
+      "a9_lens": "等放量实体大阳确认"
+    }
+  ],
+  "playable_case": {
+    "title": "弹簧引爆之夜",
+    "codename": "挤压弹簧",
+    "briefing": "某股窄幅震荡数月，上下轨极度靠拢，带宽收缩到一年来最低，散户嫌无聊纷纷离场。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 极度挤压",
+        "situation": "带宽低于10%分位，价格横盘",
+        "signals": [
+          {
+            "label": "带宽",
+            "value": "历史最低",
+            "tone": "warn"
+          },
+          {
+            "label": "量能",
+            "value": "萎缩",
+            "tone": "warn"
+          },
+          {
+            "label": "方向",
+            "value": "未明",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "列入观察等突破确认",
+            "detail": "列入观察等突破确认",
+            "return_pct": 1.0,
+            "drawdown_pct": 1.0,
+            "feedback": "蓄势阶段备战，不猜方向"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓埋伏止损严格",
+            "detail": "小仓埋伏止损严格",
+            "return_pct": 3.0,
+            "drawdown_pct": 3.0,
+            "feedback": "赔率占优但方向未明"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "嫌无聊满仓赌方向",
+            "detail": "嫌无聊满仓赌方向",
+            "return_pct": -9.0,
+            "drawdown_pct": 14.0,
+            "feedback": "挤压方向猜错，爆发反噬"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 放量破上轨",
+        "situation": "实体大阳打穿上轨，喇叭口撕开",
+        "signals": [
+          {
+            "label": "突破",
+            "value": "放量破上轨",
+            "tone": "bull"
+          },
+          {
+            "label": "带宽",
+            "value": "喇叭口张开",
+            "tone": "bull"
+          },
+          {
+            "label": "动量",
+            "value": "超买钝化",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "确认后分批进底仓",
+            "detail": "确认后分批进底仓",
+            "return_pct": 12.0,
+            "drawdown_pct": 3.0,
+            "feedback": "主升浪启航，顺势持有"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "突破追随加码",
+            "detail": "突破追随加码",
+            "return_pct": 18.0,
+            "drawdown_pct": 4.0,
+            "feedback": "弹簧释放，赔率最佳"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "超买了逆势做空",
+            "detail": "超买了逆势做空",
+            "return_pct": -16.0,
+            "drawdown_pct": 22.0,
+            "feedback": "钝化中做空，连续穿仓"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 沿上轨狂奔",
+        "situation": "价格沿上轨外侧连续上行",
+        "signals": [
+          {
+            "label": "趋势",
+            "value": "单边狂飙",
+            "tone": "bull"
+          },
+          {
+            "label": "超买",
+            "value": "持续钝化",
+            "tone": "warn"
+          },
+          {
+            "label": "中轨",
+            "value": "稳步上移",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有，跌回中轨离场",
+            "detail": "持有，跌回中轨离场",
+            "return_pct": 10.0,
+            "drawdown_pct": 2.0,
+            "feedback": "让利润奔跑，纪律守底"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "回踩中轨加仓",
+            "detail": "回踩中轨加仓",
+            "return_pct": 14.0,
+            "drawdown_pct": 3.0,
+            "feedback": "强趋势回调是机会"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "涨太多了重仓做空",
+            "detail": "涨太多了重仓做空",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "和弹簧释放方向对着干"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "布林带挤压后主升浪经典盘面",
+      "lesson_summary": "顺挤压突破方向，赢过超买逆势做空。",
+      "historical_event": "布林带挤压后主升浪经典盘面",
+      "period": "1983",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "顺挤压突破方向，赢过超买逆势做空。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m04_l04_q1",
+      "scenario": "布林带挤压的量化信号是？",
+      "options": [
+        "带宽最高",
+        "带宽低于10%历史分位",
+        "价格新高",
+        "量能最大"
+      ],
+      "correct_index": 1,
+      "explanation": "带宽收缩至历史低位临近引爆。"
+    },
+    {
+      "id": "m04_l04_q2",
+      "scenario": "挤压后主升浪确认信号是？",
+      "options": [
+        "无量刺破",
+        "放量实体大阳打穿上轨",
+        "指标超买",
+        "跳空低开"
+      ],
+      "correct_index": 1,
+      "explanation": "放量大阳加喇叭口撕开才确认。"
+    },
+    {
+      "id": "m04_l04_q3",
+      "scenario": "强趋势中超买钝化应？",
+      "options": [
+        "盲目做空",
+        "顺势持有不逆势",
+        "清仓离场",
+        "加杠杆空"
+      ],
+      "correct_index": 1,
+      "explanation": "钝化是动量强，不是见顶信号。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m04_l04_fc1",
+      "front": "带宽收缩到历史最低意味着？",
+      "back_answer": "挤压蓄势，临近引爆",
+      "back_mnemonic": "带宽越窄爆发越猛",
+      "back_action": "列入观察，等突破确认"
+    },
+    {
+      "id": "m04_l04_fc2",
+      "front": "放量大阳打穿上轨怎么办？",
+      "back_answer": "主升浪启航，顺势跟进",
+      "back_mnemonic": "突破上轨顺势跟",
+      "back_action": "分批买，止损放阳线低点"
+    },
+    {
+      "id": "m04_l04_fc3",
+      "front": "强趋势超买钝化能做空吗？",
+      "back_answer": "不能，钝化是动量强",
+      "back_mnemonic": "超买钝化不做空",
+      "back_action": "持有或回踩中轨加仓"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：弹簧与洪水",
+    "caption": "安静蓄势，爆发顺势",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "超买了，做空！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "挤压突破，顺势跟。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他穿仓，我坐主升浪。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of compressed spring under a dam gate about to release flood, calm farmer watching direction, no text",
+    "comic_en": "Three-panel comic: crowd shorting rising spring, calm trader following breakout flood, crowd swept away while trader rides wave, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m04/m04_l04_cover.webp",
+    "comic": "assets/visuals/m04/m04_l04_comic.webp"
+  }
+}
