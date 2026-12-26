@@ -208,7 +208,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         og_img = f"{BASE_URL}/assets/og/{lid}.png" if has_en_deepdive else f"{BASE_URL}/assets/og/home-en.png"
         has_enrich = (WEB_DIR / "data" / "enrich" / f"{lid}.json").is_file()
         dojo_css_tag = (
-            f'\n  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">\n  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">'
+            f'\n  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v47">\n  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v47">'
             if has_enrich
             else ""
         )
@@ -221,8 +221,8 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         academic_id_attr = ' id="staticAcademicSection"' if has_enrich else ""
         dojo_boot_script = (
             f"""
-  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v47"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v47"></script>
   <script>
     (function() {{
       if (typeof window.A9Dojo === 'undefined') return;
