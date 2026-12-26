@@ -245,7 +245,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         dojo_boot_script = (
             f"""
   <script src="../js/a9-dojo.js?v=20261226_v49"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v50"></script>
   <script>
     (function() {{
       var cachedEnrich = null;
