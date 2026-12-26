@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Multi-Leg Option Spreads & Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Module 08 Lesson 03", "description": "Multi-Leg Option Spreads & Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Derivatives & Volatility Hedging: Constructs vertical spreads, straddles, and iron condors whil…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Analyze payoff surfaces and Greeks of vertical spreads, long straddles, and iron condors across volatility regimes.", "Mastery Standard: Select volatility-appropriate multi-leg structures and avoid buying overpriced pre-earnings far-OTM options exposed to severe IV Crush.", "核心内容：掌握经典多腿期权组合（Covered Call, Protective Put, Long Straddle, Iron Condor 铁鹰式）损益曲面特征。", "掌握标准：能够根据标的资产的预期波动率状态选用合适的多腿期权策略；杜绝在重大财报发布前夕买入深度虚值期权赌单边的送钱行为。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Analyze payoff surfaces and Greeks of vertical spreads, long straddles, and iron condors across volatility regimes.</li><li>Mastery Standard: Select volatility-appropriate multi-leg structures and avoid buying overpriced pre-earnings far-OTM options exposed to severe IV Crush.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握经典多腿期权组合（Covered Call, Protective Put, Long Straddle, Iron Condor 铁鹰式）损益曲面特征。</li><li>掌握标准：能够根据标的资产的预期波动率状态选用合适的多腿期权策略；杜绝在重大财报发布前夕买入深度虚值期权赌单边的送钱行为。</li></ul>
       <h2>First-Principles Intuition</h2><p>为什么很多散户在苹果、英伟达或茅台发财报前一天买入看涨期权，第二天财报果然大超预期、股价也涨了 3%，结果一看账户，手里的看涨期权居然暴跌亏了 60%？！这就叫“隐波崩塌（IV Crush）”！因为在发财报前夕，全市场都屏住呼吸怕出大事，期权保险费被炒到了天价（高隐含波动率 IV）；等第二天财报一公布，靴子落地，悬着的心放下了，恐慌溢价瞬间像戳破的气球一样泄光！买期权不仅要猜对方向，还要小心别在保险费最贵的时候当冤大头。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m08_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m08_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m08_l03'
+        });
+      });
     })();
   </script>
 </body>

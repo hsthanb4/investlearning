@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m08_l03",
+  "module_id": "m08",
+  "version": 2,
+  "title_zh": "多腿期权组合与财报隐波陷阱",
+  "feynman": {
+    "hook_question": "股票涨了，你的看涨票怎么反而腰斩？",
+    "everyday_scene": "庙会前夜人人抢高价雨伞，摊主把伞价炒到天上；第二天雨停天晴，伞再好也无人问津，囤伞的人抱着一堆伞哭。贵不在伞，在那夜的怕。",
+    "jargon_bridge": [
+      {
+        "plain": "庙会前夜抢伞",
+        "term": "隐含波动率IV泡沫",
+        "role": "财报前恐慌把保费炒至100%以上"
+      },
+      {
+        "plain": "雨停伞价崩塌",
+        "term": "IV Crush隐波崩塌",
+        "role": "靴子落地IV断崖跌回30%"
+      },
+      {
+        "plain": "买伞同时卖伞",
+        "term": "垂直价差组合",
+        "role": "卖腿收回溢价抵消隐波崩塌"
+      }
+    ],
+    "mnemonic": "财报前夜伞最贵，靴子落地全崩溃"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "隐波崩塌绞肉机",
+    "subtitle": "拖股价涨跌与恐慌变化，看期权盈亏",
+    "output_label": "单腿期权盈亏",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "股价涨跌",
+        "min": -20,
+        "max": 20,
+        "step": 1,
+        "default": 0,
+        "unit": "%",
+        "weight": 2
+      },
+      {
+        "id": "s2",
+        "label": "恐慌变化",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 0,
+        "unit": "%",
+        "weight": 0.7
+      }
+    ],
+    "presets": [
+      {
+        "label": "财报大涨却腰斩",
+        "values": {
+          "s1": 4,
+          "s2": -70
+        },
+        "note": "股价涨4%恐慌崩塌，期权反亏约41%"
+      },
+      {
+        "label": "低恐慌买跨式",
+        "values": {
+          "s1": 10,
+          "s2": 20
+        },
+        "note": "股价大动恐慌抬升，期权大赚约34%"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "财报前买的是恐慌，不是方向。",
+    "plain_intuition": "财报前IV炒到泡沫，落地即崩塌吞掉方向利润；多腿价差用卖腿收回溢价，锁定最大亏损。",
+    "metaphor": "单腿买期权像高价囤伞，价差组合像买伞同时卖伞对冲。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓财报前用保护性看跌或备兑对冲",
+        "财报周不裸买单腿期权赌方向",
+        "多腿组合最大亏损预先锁定≤净值1%"
+      ],
+      "metrics_threshold": "绿灯组合亏损锁定；红灯财报前裸买单腿"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "牛市看涨价差赌财报，赔率≥3:1",
+        "铁鹰式收高IV租金赌横盘区间"
+      ],
+      "risk_cap": "单笔最大亏损≤总净值1.5%，价差宽度封顶风险",
+      "invalidation": "股价突破价差区间或IV未崩立即离场"
+    }
+  },
+  "war_story": {
+    "title": "财报大涨期权腰斩案",
+    "year": "2024",
+    "signal_on_tape": "科技巨头财报前IV冲至100%以上，散户重仓买看涨",
+    "turning_point": "业绩炸裂股价涨3.5%，IV崩回30%期权暴跌45%",
+    "a9_takeaway": "方向对也亏钱，财报前绝不裸买高IV单腿"
+  },
+  "a9_checklist": [
+    {
+      "id": "m08_l03_c1",
+      "item": "查财报前隐含波动分位",
+      "threshold": "高位不裸买"
+    },
+    {
+      "id": "m08_l03_c2",
+      "item": "核组合最大亏损是否锁定",
+      "threshold": "≤净值1.5%"
+    },
+    {
+      "id": "m08_l03_c3",
+      "item": "看卖腿是否收回溢价",
+      "threshold": "成本降50%+"
+    },
+    {
+      "id": "m08_l03_c4",
+      "item": "定价差区间与止损",
+      "threshold": "突破即离场"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "财报前重仓买虚值看涨赌暴涨",
+      "a9_lens": "IV崩塌吞利润，用价差或铁鹰代替"
+    },
+    {
+      "retail_trap": "只看方向不看IV分位",
+      "a9_lens": "先查IV，高位卖方占便宜"
+    },
+    {
+      "retail_trap": "单腿裸买无亏损上限",
+      "a9_lens": "多腿组合锁定最大亏损再入场"
+    }
+  ],
+  "playable_case": {
+    "title": "财报夜绞肉机推演",
+    "codename": "隐波崩塌",
+    "briefing": "科技巨头今晚发财报，恐慌溢价炒到天上，全网喊买看涨。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 财报前夜",
+        "situation": "IV冲至150%，平值看涨贵得离谱，股价横盘",
+        "signals": [
+          {
+            "label": "IV",
+            "value": "150%",
+            "tone": "warn"
+          },
+          {
+            "label": "股价",
+            "value": "横盘",
+            "tone": "warn"
+          },
+          {
+            "label": "情绪",
+            "value": "狂热",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓备兑收租不对赌",
+            "detail": "底仓备兑收租不对赌",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "收高IV租金不赌方向"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓牛市看涨价差",
+            "detail": "小仓牛市看涨价差",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "卖腿收溢价锁定亏损"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "重仓裸买看涨赌暴涨",
+            "detail": "重仓裸买看涨赌暴涨",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "买的是恐慌泡沫"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 靴子落地",
+        "situation": "业绩炸裂股价涨3.5%，IV一秒崩回30%",
+        "signals": [
+          {
+            "label": "股价",
+            "value": "+3.5%",
+            "tone": "bull"
+          },
+          {
+            "label": "IV",
+            "value": "30%",
+            "tone": "bear"
+          },
+          {
+            "label": "单腿期权",
+            "value": "-45%",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有底仓收租落袋",
+            "detail": "持有底仓收租落袋",
+            "return_pct": 4.0,
+            "drawdown_pct": 4.0,
+            "feedback": "底仓涨加租金双收"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "价差组合止盈离场",
+            "detail": "价差组合止盈离场",
+            "return_pct": 11.0,
+            "drawdown_pct": 6.0,
+            "feedback": "卖腿抵消IV崩塌"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "加仓摊平腰斩期权",
+            "detail": "加仓摊平腰斩期权",
+            "return_pct": -10.0,
+            "drawdown_pct": 16.0,
+            "feedback": "IV已崩摊平更亏"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 尘埃落定",
+        "situation": "IV回归常态，期权价格便宜，趋势明朗",
+        "signals": [
+          {
+            "label": "IV",
+            "value": "常态",
+            "tone": "bull"
+          },
+          {
+            "label": "趋势",
+            "value": "向上",
+            "tone": "bull"
+          },
+          {
+            "label": "保费",
+            "value": "便宜",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "低价买保护性看跌",
+            "detail": "低价买保护性看跌",
+            "return_pct": 8.0,
+            "drawdown_pct": 5.0,
+            "feedback": "便宜保险护底仓"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓买跨式等突破",
+            "detail": "小仓买跨式等突破",
+            "return_pct": 16.0,
+            "drawdown_pct": 7.0,
+            "feedback": "低IV买方占便宜"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "报复性重仓赌下次财报",
+            "detail": "报复性重仓赌下次财报",
+            "return_pct": -9.0,
+            "drawdown_pct": 20.0,
+            "feedback": "重蹈IV崩塌覆辙"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "历年科技巨头财报IV崩塌，股价涨期权腰斩惨剧",
+      "lesson_summary": "多腿价差锁定亏损收回溢价，胜过财报前裸买高IV单腿。",
+      "historical_event": "历年科技巨头财报IV崩塌，股价涨期权腰斩惨剧",
+      "period": "2024",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "多腿价差锁定亏损收回溢价，胜过财报前裸买高IV单腿。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m08_l03_q1",
+      "scenario": "财报股价涨3.5%期权为何跌45%？",
+      "options": [
+        "方向错",
+        "IV崩塌吞利润",
+        "停牌",
+        "手续费"
+      ],
+      "correct_index": 1,
+      "explanation": "IV从泡沫崩回常态，Vega损失远超方向利润。"
+    },
+    {
+      "id": "m08_l03_q2",
+      "scenario": "财报前想赌上涨应选？",
+      "options": [
+        "裸买虚值",
+        "牛市看涨价差",
+        "裸卖",
+        "满仓股票"
+      ],
+      "correct_index": 1,
+      "explanation": "价差卖腿收溢价，最大亏损锁定。"
+    },
+    {
+      "id": "m08_l03_q3",
+      "scenario": "IV极高时谁占便宜？",
+      "options": [
+        "买方",
+        "卖方收高租金",
+        "都亏",
+        "庄家"
+      ],
+      "correct_index": 1,
+      "explanation": "高IV保费贵，铁鹰卖方收租占便宜。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m08_l03_fc1",
+      "front": "财报前IV冲150%想买看涨？",
+      "back_answer": "买的是恐慌泡沫，落地即崩",
+      "back_mnemonic": "财报前夜伞最贵，靴子落地全崩溃",
+      "back_action": "改牛市价差或放弃裸买"
+    },
+    {
+      "id": "m08_l03_fc2",
+      "front": "股价涨了期权却腰斩？",
+      "back_answer": "IV崩塌吞掉方向利润",
+      "back_mnemonic": "财报前夜伞最贵，靴子落地全崩溃",
+      "back_action": "记日志，下次用多腿组合"
+    },
+    {
+      "id": "m08_l03_fc3",
+      "front": "想收高IV租金赌横盘？",
+      "back_answer": "铁鹰式锁定区间收租",
+      "back_mnemonic": "财报前夜伞最贵，靴子落地全崩溃",
+      "back_action": "小仓铁鹰，突破区间离场"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：囤伞与卖伞",
+    "caption": "高价囤伞者雨停哭，买伞卖伞者稳收租",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "财报必涨，满仓看涨！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我做价差，卖腿收溢价。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "股价涨了，他期权腰斩。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of umbrellas priced sky-high before a storm then collapsing after, earnings IV crush metaphor, warm ivory paper, NO text",
+    "comic_en": "3-panel comic: retail hoarding expensive umbrellas before earnings, calm pro buying and selling umbrellas, sun comes out and hoarder cries, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m08/m08_l03_cover.webp",
+    "comic": "assets/visuals/m08/m08_l03_comic.webp"
+  }
+}
