@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m03/m03_l03_cover.webp",
     "comic": "assets/visuals/m03/m03_l03_comic.webp"
+  },
+  "en": {
+    "title": "Economic Moats, ROIC & Value Creation Spreads",
+    "feynman": {
+      "hook_question": "A cheap, shabby shop. Why does buying it keep losing money?",
+      "everyday_scene": "Two small shops. The textile shop spends heavily yearly on new machines, rivals keep crushing its cloth prices, and every profit goes back into machines. The candy shop needs no new equipment, raises prices yearly, customers still queue, and most profit goes straight into the owner's pocket.",
+      "jargon_bridge": [
+        {
+          "plain": "How much each dollar invested earns back",
+          "term": "Return on invested capital (ROIC)",
+          "role": "True earning efficiency of each dollar of capital"
+        },
+        {
+          "plain": "Minimum return owed lenders and owners",
+          "term": "Weighted average cost of capital (WACC)",
+          "role": "If ROIC cannot beat it, expansion destroys value"
+        },
+        {
+          "plain": "Prices rise, customers still queue",
+          "term": "Brand moat",
+          "role": "Pricing power grows profit without fresh investment"
+        }
+      ],
+      "mnemonic": "Cheap bad business is a trap; fair-priced great business is gold"
+    },
+    "interactive_toy": {
+      "archetype": "reservoir_flow",
+      "title": "Cash Cow Detector",
+      "subtitle": "Move earning efficiency and reinvestment to see cow or money pit",
+      "output_label": "Value creation power (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Earning efficiency change",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Reinvestment money drain",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": -0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "See's Candies 1972",
+          "values": {
+            "s1": 90,
+            "s2": -80
+          },
+          "note": "ROIC above 60%, tiny reinvestment, value power near 93"
+        },
+        {
+          "label": "Textile mill 1965",
+          "values": {
+            "s1": -70,
+            "s2": 80
+          },
+          "note": "Profits all fed equipment, value power near 13"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Fair price for excellence beats cheap price for mediocrity.",
+      "plain_intuition": "Expansion creates value only when ROIC persistently beats capital cost; below that, growth destroys value. High ROIC with low capital spending makes cash cows, and pricing-power moats grow profit without reinvestment.",
+      "metaphor": "Candy shops pocket profit; textile shops feed machines."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Select only companies with ROIC above 15% for five straight years",
+          "Exclude from core if ROIC minus WACC is under three points",
+          "Downweight if capital spending exceeds 70% of operating cash flow"
+        ],
+        "metrics_threshold": "Green: ROIC minus WACC above 5%. Red: below zero."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Intact moats beaten down in valuation: scale into repair",
+          "Upward ROIC inflection not yet priced, payoff at least 3:1 tries"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, no leverage",
+        "invalidation": "Exit if ROIC breaks below WACC and pricing power vanishes"
+      }
+    },
+    "war_story": {
+      "title": "The See's Candies epiphany",
+      "year": "1972",
+      "signal_on_tape": "25 million dollars bought a candy maker with 8 million net assets; yearly price hikes, customers queueing",
+      "turning_point": "Over half a century it contributed over 2 billion in profit on only tens of millions reinvested",
+      "a9_takeaway": "Fair price for excellence beats cheap price for mediocrity."
+    },
+    "a9_checklist": [
+      {
+        "id": "m03_l03_c1",
+        "item": "Verify ROIC persistently beats capital cost",
+        "threshold": "Spread above 5% is green"
+      },
+      {
+        "id": "m03_l03_c2",
+        "item": "Check capital-spending money drain",
+        "threshold": "Under 70% of cash flow"
+      },
+      {
+        "id": "m03_l03_c3",
+        "item": "Verify volume holds after price hikes",
+        "threshold": "Pricing-power moat"
+      },
+      {
+        "id": "m03_l03_c4",
+        "item": "Can profit go into owner's pocket",
+        "threshold": "Low-reinvestment cash cow"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Picking cigar butts at sixty percent off",
+        "a9_lens": "First check earning efficiency beats interest cost"
+      },
+      {
+        "retail_trap": "Chasing expansion stocks on revenue explosions",
+        "a9_lens": "ROIC below capital cost means growth destroys value"
+      },
+      {
+        "retail_trap": "Great companies slightly expensive, afraid to buy",
+        "a9_lens": "Fair-priced excellence beats cheap mediocrity"
+      }
+    ],
+    "playable_case": {
+      "title": "Cigar Butt vs. Candy",
+      "codename": "Moat Spring",
+      "briefing": "Two companies before you: a textile mill at sixty percent off replacing machines yearly, and a candy maker at triple premium raising prices yearly.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Cheap trap",
+          "situation": "Textile mill cheap, candy maker expensive",
+          "signals": [
+            {
+              "label": "Textile mill",
+              "value": "Sixty percent off",
+              "tone": "warn"
+            },
+            {
+              "label": "Candy maker",
+              "value": "Triple premium",
+              "tone": "warn"
+            },
+            {
+              "label": "Pricing power",
+              "value": "Candy only",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy candy maker at fair price",
+              "detail": "Buy candy maker at fair price",
+              "return_pct": 8.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Excellent business compounds; core first choice"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small textile rebound try",
+              "detail": "Small textile rebound try",
+              "return_pct": 3.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Last puff of cigar butt, risk your own"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Heavy cheap textile mill",
+              "detail": "Heavy cheap textile mill",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Profits fed machines; more invested, more lost"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Efficiency divergence",
+          "situation": "Candy efficiency above 60%; textile cannot beat interest cost",
+          "signals": [
+            {
+              "label": "Candy efficiency",
+              "value": "Above 60%",
+              "tone": "bull"
+            },
+            {
+              "label": "Textile efficiency",
+              "value": "Below interest cost",
+              "tone": "bear"
+            },
+            {
+              "label": "Reinvestment",
+              "value": "Candy extremely low",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Add to cash cow",
+              "detail": "Add to cash cow",
+              "return_pct": 12.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Spring flows stronger and stronger"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Position in moat-repair stocks",
+              "detail": "Position in moat-repair stocks",
+              "return_pct": 10.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Unpriced efficiency inflection, favorable odds"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Add investment to textile mill",
+              "detail": "Add investment to textile mill",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Leaky bucket leaks more as you fill"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Half-century verdict",
+          "situation": "Candy contributed over 2 billion; textile became the biggest mistake",
+          "signals": [
+            {
+              "label": "Candy profit",
+              "value": "Over 2 billion",
+              "tone": "bull"
+            },
+            {
+              "label": "Reinvestment",
+              "value": "Only tens of millions",
+              "tone": "bull"
+            },
+            {
+              "label": "Textile",
+              "value": "Biggest mistake",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold cow, collect cash",
+              "detail": "Hold cow, collect cash",
+              "return_pct": 15.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Moat compounding for half a century"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Fund new chances with cow cash",
+              "detail": "Fund new chances with cow cash",
+              "return_pct": 18.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Cash delivers ammunition"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Keep picking cheap cigar butts",
+              "detail": "Keep picking cheap cigar butts",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Cheap bad business is a trap"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1972 See's Candies acquisition",
+        "lesson_summary": "Fair price for excellence beat cheap price for mediocrity.",
+        "historical_event": "1972 See's Candies acquisition",
+        "period": "1972",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Fair price for excellence beat cheap price for mediocrity.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m03_l03_q1",
+        "scenario": "ROIC below capital cost, expansion does what?",
+        "options": [
+          "Creates value",
+          "Destroys value",
+          "No effect",
+          "Raises share price"
+        ],
+        "correct_index": 1,
+        "explanation": "Below capital cost, more expansion destroys more value."
+      },
+      {
+        "id": "m03_l03_q2",
+        "scenario": "Cash cow characteristics are what?",
+        "options": [
+          "High spending, low efficiency",
+          "High efficiency, low reinvestment",
+          "High leverage",
+          "Revenue explosion"
+        ],
+        "correct_index": 1,
+        "explanation": "High ROIC with low capital spending makes cows."
+      },
+      {
+        "id": "m03_l03_q3",
+        "scenario": "Volume holding after price hikes signals what?",
+        "options": [
+          "Good luck",
+          "Pricing-power moat",
+          "Illegal monopoly",
+          "Shrinking demand"
+        ],
+        "correct_index": 1,
+        "explanation": "Brand mindshare moat pricing power."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m03_l03_fc1",
+        "front": "Cheap company, ROIC below interest cost. Pick it?",
+        "back_answer": "No. Bad business is a value trap.",
+        "back_mnemonic": "Cheap bad business is a trap",
+        "back_action": "Exclude ROIC below WACC from core"
+      },
+      {
+        "id": "m03_l03_fc2",
+        "front": "Expensive company raises prices yearly, volume holds. Expensive?",
+        "back_answer": "No. Pricing power is the moat.",
+        "back_mnemonic": "Fair-priced great business is gold",
+        "back_action": "Scale into core at fair valuation"
+      },
+      {
+        "id": "m03_l03_fc3",
+        "front": "Revenue exploding, ROIC below capital cost. Chase?",
+        "back_answer": "No. Growth is destroying value.",
+        "back_mnemonic": "More expansion, more destruction",
+        "back_action": "Exclude from core and speculation alike"
+      }
+    ],
+    "comic_panel": {
+      "title": "Cigar Butt vs. Candy",
+      "caption": "Retail picks cheap; veterans buy excellence; half-century verdict",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Sixty percent off. Grab it!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Its profits just feed machines."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Candy earned two billion."
+        }
+      ]
+    }
   }
 }

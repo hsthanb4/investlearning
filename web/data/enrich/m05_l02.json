@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m05/m05_l02_cover.webp",
     "comic": "assets/visuals/m05/m05_l02_comic.webp"
+  },
+  "en": {
+    "title": "Fama-French & Barra Multi-Factor Risk Attribution",
+    "feynman": {
+      "hook_question": "Up 30% one year, halved overnight. How?",
+      "everyday_scene": "A street vendor brags about his cooking because his stall sells out every day. In truth, a festival crowd is flowing past his pitch, and when the festival ends, the customers vanish. Real skill is what remains after you subtract the crowd, the weather, and the location.",
+      "jargon_bridge": [
+        {
+          "plain": "The festival crowd",
+          "term": "Style exposure",
+          "role": "Riding a style tailwind, not picking stocks"
+        },
+        {
+          "plain": "Subtract crowd and location",
+          "term": "Risk attribution",
+          "role": "Split returns into market, style, industry, residual"
+        },
+        {
+          "plain": "The skill left over",
+          "term": "Pure alpha",
+          "role": "Excess return after stripping every exposure"
+        }
+      ],
+      "mnemonic": "Strip the luck, then judge the skill"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Drag to unmask the fake guru",
+      "subtitle": "Drawdown is exposure times reversal; both high means avalanche",
+      "output_label": "Portfolio drawdown (exposure x reversal)",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Micro-cap exposure",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "%",
+          "weight": 0.0045
+        },
+        {
+          "id": "s2",
+          "label": "Style reversal force",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.0045
+        }
+      ],
+      "presets": [
+        {
+          "label": "2023 micro-cap myth",
+          "values": {
+            "s1": 85,
+            "s2": 10
+          },
+          "note": "Exposure high, reversal not yet here: drawdown near 4%"
+        },
+        {
+          "label": "2024 micro-cap avalanche",
+          "values": {
+            "s1": 85,
+            "s2": 90
+          },
+          "note": "Exposure times reversal both extreme: drawdown near 35%"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Split the return first. Believe the manager second.",
+      "plain_intuition": "Returns break into market, style factors like size, and industry. Whatever residual remains after stripping all three is real stock-picking skill.",
+      "metaphor": "Barra is an X-ray for fake gurus."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Keep any single style exposure within 0.3 in absolute terms",
+          "Run attribution monthly; fire managers with negative pure alpha",
+          "No fund with micro-cap exposure above 0.5 enters the core"
+        ],
+        "metrics_threshold": "Green: exposure <= 0.3 and alpha positive; red: otherwise"
+      },
+      "spec_20": {
+        "title": "20% sized high-payoff speculation",
+        "asymmetric_setups": [
+          "After a style stampede, buy wrongly crushed real alpha in tranches at 3:1 or better",
+          "When crowded exposure turns extreme, buy puts at 3:1 payoff or better"
+        ],
+        "risk_cap": "Single-trade stop <= 1.5% of net worth; premium paid upfront, no leverage",
+        "invalidation": "Exit if attribution shows alpha turning negative while exposure grows"
+      }
+    },
+    "war_story": {
+      "title": "The micro-cap fake gurus avalanche",
+      "year": "2024",
+      "signal_on_tape": "A batch of funds gained 20% to 30% in a year, with attribution showing 80% came from micro-cap exposure.",
+      "turning_point": "A micro-cap liquidity stampede cut net asset values by over 35% in two weeks, shattering every unneutralized myth.",
+      "a9_takeaway": "Unsplit exposure, unbelieved guru."
+    },
+    "a9_checklist": [
+      {
+        "id": "m05_l02_c1",
+        "item": "Any single style exposure too high?",
+        "threshold": "Absolute value <= 0.3"
+      },
+      {
+        "id": "m05_l02_c2",
+        "item": "Pure alpha positive after stripping?",
+        "threshold": "> 0"
+      },
+      {
+        "id": "m05_l02_c3",
+        "item": "One style driving most returns?",
+        "threshold": "Share < 50%"
+      },
+      {
+        "id": "m05_l02_c4",
+        "item": "Style neutralization in place?",
+        "threshold": "Monthly attribution"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Crowning a manager after one 30% year",
+        "a9_lens": "Split exposures first, then inspect pure alpha"
+      },
+      {
+        "retail_trap": "Mistaking festival crowds for cooking",
+        "a9_lens": "Only what survives style and industry counts"
+      },
+      {
+        "retail_trap": "Asking why only after the avalanche",
+        "a9_lens": "Cut exposure above 0.5 before the stampede"
+      }
+    ],
+    "playable_case": {
+      "title": "Before the X-ray machine",
+      "codename": "X-Ray Test",
+      "briefing": "A manager up 30% in a year is being crowned a genius, and you are about to invest heavily just as the attribution report lands on your desk.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Coronation day",
+          "situation": "Returns gleam, attribution unread, and sales is pressing you to subscribe.",
+          "signals": [
+            {
+              "label": "Annual return",
+              "value": "30%",
+              "tone": "bull"
+            },
+            {
+              "label": "Attribution report",
+              "value": "Unsplit",
+              "tone": "warn"
+            },
+            {
+              "label": "Micro-cap heat",
+              "value": "Extreme",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Split attribution before deciding",
+              "detail": "Split attribution before deciding",
+              "return_pct": 3.0,
+              "drawdown_pct": 2.0,
+              "feedback": "X-ray first, money second.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculation-sleeve test",
+              "detail": "Small speculation-sleeve test",
+              "return_pct": 6.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Cheap information, no myth-sized bet.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Go all in on the guru",
+              "detail": "Go all in on the guru",
+              "return_pct": -20.0,
+              "drawdown_pct": 25.0,
+              "feedback": "You bought exposure, not skill.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - X-ray results",
+          "situation": "Eighty percent of returns came from micro-cap exposure, and pure alpha is negative.",
+          "signals": [
+            {
+              "label": "Micro-cap exposure",
+              "value": "0.8",
+              "tone": "bear"
+            },
+            {
+              "label": "Pure alpha",
+              "value": "Negative",
+              "tone": "bear"
+            },
+            {
+              "label": "Style share",
+              "value": "80%",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Refuse it a core slot",
+              "detail": "Refuse it a core slot",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Fake gurus never enter the core.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small bet the crowd continues",
+              "detail": "Small bet the crowd continues",
+              "return_pct": 5.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Only speculation money rents the crowd.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Ignore the X-ray, add more",
+              "detail": "Ignore the X-ray, add more",
+              "return_pct": -25.0,
+              "drawdown_pct": 30.0,
+              "feedback": "Festival ends, stall stands empty.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Avalanche stampede",
+          "situation": "Micro-cap liquidity stampedes and unneutralized funds halve within two weeks.",
+          "signals": [
+            {
+              "label": "Micro-cap move",
+              "value": "Crashing",
+              "tone": "bear"
+            },
+            {
+              "label": "Fund NAV",
+              "value": "-35%",
+              "tone": "bear"
+            },
+            {
+              "label": "Redemptions",
+              "value": "Stampede",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Core sits safely aside",
+              "detail": "Core sits safely aside",
+              "return_pct": 1.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Splitting exposure early dodged the avalanche.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Speculation buys crushed real alpha",
+              "detail": "Speculation buys crushed real alpha",
+              "return_pct": 10.0,
+              "drawdown_pct": 5.0,
+              "feedback": "After avalanches, real skill goes on sale.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold on for the guru comeback",
+              "detail": "Hold on for the guru comeback",
+              "return_pct": -35.0,
+              "drawdown_pct": 38.0,
+              "feedback": "Fake gurus do not resurrect.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Early 2024 micro-cap liquidity avalanche",
+        "lesson_summary": "Strip the luck before judging skill, and barbell discipline sidesteps fake-guru avalanches.",
+        "historical_event": "Early 2024 micro-cap liquidity avalanche",
+        "period": "2024",
+        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "what_actually_happened": "Strip the luck before judging skill, and barbell discipline sidesteps fake-guru avalanches.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m05_l02_q1",
+        "scenario": "A manager gains 30% in a year. First check?",
+        "options": [
+          "Subscribe now",
+          "Attribution split of style exposure",
+          "League rankings",
+          "Add leverage"
+        ],
+        "correct_index": 1,
+        "explanation": "Only what remains after stripping style and industry is skill."
+      },
+      {
+        "id": "m05_l02_q2",
+        "scenario": "Eighty percent of returns from micro-cap exposure means?",
+        "options": [
+          "Stock-picking genius",
+          "Riding the style elevator",
+          "Bad luck",
+          "Guaranteed gains"
+        ],
+        "correct_index": 1,
+        "explanation": "Pure alpha may be negative, and reversal means avalanche."
+      },
+      {
+        "id": "m05_l02_q3",
+        "scenario": "Micro-cap exposure of 0.8: core-worthy?",
+        "options": [
+          "Yes",
+          "No, above the 0.5 red line",
+          "Go all in",
+          "Add leverage"
+        ],
+        "correct_index": 1,
+        "explanation": "Core exposure stays within 0.3."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m05_l02_fc1",
+        "front": "Manager up 30%. Chase him?",
+        "back_answer": "Split exposure first, then judge skill.",
+        "back_mnemonic": "Strip the luck",
+        "back_action": "Failed attribution means no core slot"
+      },
+      {
+        "id": "m05_l02_fc2",
+        "front": "Exposure 0.8, pure alpha negative. Now what?",
+        "back_answer": "Fake guru. Refuse the subscription.",
+        "back_mnemonic": "Judge the skill",
+        "back_action": "Speculation sleeve only, never heavy"
+      },
+      {
+        "id": "m05_l02_fc3",
+        "front": "After a style avalanche, buy what?",
+        "back_answer": "Wrongly crushed real alpha.",
+        "back_mnemonic": "Strip the luck",
+        "back_action": "Speculation sleeve buys real skill in tranches"
+      }
+    ],
+    "comic_panel": {
+      "title": "One picture: festival stall vs real cooking",
+      "caption": "When the crowd leaves, skill shows.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Up 30%! A stock god!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Calm professional",
+          "mood": "Clear-eyed",
+          "bubble": "Subtract the festival crowd first."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "The god halved. The X-ray crowd survived."
+        }
+      ]
+    }
   }
 }

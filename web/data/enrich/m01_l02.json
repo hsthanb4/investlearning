@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m01/m01_l02_cover.webp",
     "comic": "assets/visuals/m01/m01_l02_comic.webp"
+  },
+  "en": {
+    "title": "Treasury Yield Curve & Inversion Recession Models",
+    "feynman": {
+      "hook_question": "Why would borrowing for ten years cost less than borrowing for two?",
+      "everyday_scene": "A village lender normally charges more for longer loans. One day he cuts the ten-year rate below the two-year rate. Veterans understand instantly: he expects hard times within two years, when everyone will rush to lock in long-term money for safety. That backwards price is his forecast: hard times are coming.",
+      "jargon_bridge": [
+        {
+          "plain": "Ten-year borrowing is cheaper",
+          "term": "Yield curve inversion",
+          "role": "Long yields below short yields warn of recession"
+        },
+        {
+          "plain": "Lender cuts long-term rates",
+          "term": "Long-end compression",
+          "role": "Long-bond buying locks in yields and bets on future rate cuts"
+        },
+        {
+          "plain": "Rates fall fast as trouble hits",
+          "term": "Bull steepening back to positive",
+          "role": "Recession and market crashes often follow re-steepening"
+        }
+      ],
+      "mnemonic": "Inversion warns, re-steepening storms"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Yield Curve Bend Simulator",
+      "subtitle": "Move short and long rates to bend the curve into inversion",
+      "output_label": "Long-minus-short spread",
+      "output_unit": "bp",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Short-term rate",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": -1
+        },
+        {
+          "id": "s2",
+          "label": "Long-term rate",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": -10,
+          "unit": "%",
+          "weight": 0.8
+        }
+      ],
+      "presets": [
+        {
+          "label": "2022 deep inversion",
+          "values": {
+            "s1": 90,
+            "s2": -70
+          },
+          "note": "Aggressive hikes crushed the front end into a decades-deep inversion"
+        },
+        {
+          "label": "2007 re-steepening crash",
+          "values": {
+            "s1": -80,
+            "s2": 30
+          },
+          "note": "Spread turned positive amid emergency cuts as crisis erupted"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Inversion is the warning. Re-steepening is the starting gun.",
+      "plain_intuition": "Recession odds rise sharply 6 to 18 months after inversion, yet stocks often stage a final melt-up first. The real crash usually comes when the spread turns positive and the central bank is forced to cut.",
+      "metaphor": "Inversion is storm clouds gathering. Re-steepening is the downpour."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Cap the core at 70% during inversion and keep ample cash",
+          "Cut the core to 50% if spread turns positive and unemployment rises",
+          "After 12 months inverted, gradually add long bonds as a hedge"
+        ],
+        "metrics_threshold": "Green: spread above 50bp. Red: positive spread plus rate cuts starting."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Small long in leaders during the final melt-up, with a tight stop",
+          "Buy puts early in re-steepening to bet on recession downside"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; buy only defined-loss options",
+        "invalidation": "Exit if spread widens healthily and earnings estimates rise"
+      }
+    },
+    "war_story": {
+      "title": "Inversion held, re-steepening crashed",
+      "year": "2007",
+      "signal_on_tape": "Stocks made new highs after inversion, leaving early sellers behind",
+      "turning_point": "Spread turned positive, emergency cuts began, credit defaults exploded, and indexes halved",
+      "a9_takeaway": "Do not panic-sell on inversion. Defend for real on re-steepening."
+    },
+    "a9_checklist": [
+      {
+        "id": "m01_l02_c1",
+        "item": "Check the 10-year minus 2-year spread",
+        "threshold": "Negative means inversion warning"
+      },
+      {
+        "id": "m01_l02_c2",
+        "item": "Track months spent inverted",
+        "threshold": "6 to 18 month window"
+      },
+      {
+        "id": "m01_l02_c3",
+        "item": "Watch for spread turning positive",
+        "threshold": "Positive means defend"
+      },
+      {
+        "id": "m01_l02_c4",
+        "item": "Monitor unemployment and rate cuts",
+        "threshold": "Both rising means de-risk"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Selling everything and shorting at first inversion",
+        "a9_lens": "Final melt-ups are common; trim exposure, do not go to zero"
+      },
+      {
+        "retail_trap": "Treating a positive spread as all-clear",
+        "a9_lens": "Re-steepening is the crash starting gun; defend faster"
+      },
+      {
+        "retail_trap": "Reacting to one noisy day of spread data",
+        "a9_lens": "Judge depth, duration, and unemployment confirmation"
+      }
+    ],
+    "playable_case": {
+      "title": "Final Melt-Up and the Steepening Trap",
+      "codename": "Bull Steepener Trap",
+      "briefing": "The curve has been deeply inverted for six months, yet indexes keep making highs. Shorts are getting squeezed and headlines insist this time is different. How do you position?",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Inversion squeeze",
+          "situation": "Inversion persists, economic data stays strong, and the index breaks to new highs",
+          "signals": [
+            {
+              "label": "Long-short spread",
+              "value": "-80bp",
+              "tone": "warn"
+            },
+            {
+              "label": "Unemployment",
+              "value": "Low",
+              "tone": "bull"
+            },
+            {
+              "label": "Index",
+              "value": "New highs",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold 70% core, keep cash",
+              "detail": "Hold 70% core, keep cash",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "You stayed invested without going all-in"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small long in market leaders",
+              "detail": "Small long in market leaders",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "You rode the squeeze with a tight stop"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Heavy short waiting for collapse",
+              "detail": "Heavy short waiting for collapse",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "The squeeze killed shorts before any crash"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Spread narrows",
+          "situation": "Spread climbs toward zero, bank stocks weaken, and credit starts tightening",
+          "signals": [
+            {
+              "label": "Long-short spread",
+              "value": "-15bp",
+              "tone": "warn"
+            },
+            {
+              "label": "Bank lending",
+              "value": "Clearly tightening",
+              "tone": "bear"
+            },
+            {
+              "label": "Earnings estimates",
+              "value": "Being cut",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cut core to 60%, raise cash",
+              "detail": "Cut core to 60%, raise cash",
+              "return_pct": 3.0,
+              "drawdown_pct": 3.0,
+              "feedback": "You defended before re-steepening completed"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Buy put-option insurance",
+              "detail": "Buy put-option insurance",
+              "return_pct": 10.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Cheap tail protection with asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "All-in dip-buying bank stocks",
+              "detail": "All-in dip-buying bank stocks",
+              "return_pct": -10.0,
+              "drawdown_pct": 15.0,
+              "feedback": "You caught the knife as margins inverted"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Positive spread crash",
+          "situation": "Spread turns positive, emergency cuts begin, unemployment surges, and stocks plunge",
+          "signals": [
+            {
+              "label": "Long-short spread",
+              "value": "+30bp",
+              "tone": "bear"
+            },
+            {
+              "label": "Unemployment",
+              "value": "Surging",
+              "tone": "bear"
+            },
+            {
+              "label": "Credit defaults",
+              "value": "Erupting",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "50% core plus long-bond hedge",
+              "detail": "50% core plus long-bond hedge",
+              "return_pct": 2.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Defense preserved capital for later opportunities"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in put insurance and exit",
+              "detail": "Cash in put insurance and exit",
+              "return_pct": 18.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Tail payoff realized without overstaying"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Average down against recession",
+              "detail": "Average down against recession",
+              "return_pct": -16.0,
+              "drawdown_pct": 24.0,
+              "feedback": "Recession crushed earnings and trapped more capital"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The 2006 to 2008 inversion, re-steepening, and subprime crisis crash",
+        "lesson_summary": "Barbell discipline that trimmed on inversion and defended on re-steepening beat emotional sizing.",
+        "historical_event": "The 2006 to 2008 inversion, re-steepening, and subprime crisis crash",
+        "period": "2007",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline that trimmed on inversion and defended on re-steepening beat emotional sizing.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m01_l02_q1",
+        "scenario": "The curve just inverted. What is the right move?",
+        "options": [
+          "Sell everything and short",
+          "Trim exposure, keep cash, stay invested",
+          "Go all-in chasing highs",
+          "Ignore the signal"
+        ],
+        "correct_index": 1,
+        "explanation": "Final melt-ups often follow inversion, so trim rather than exit."
+      },
+      {
+        "id": "m01_l02_q2",
+        "scenario": "Which phase is most dangerous?",
+        "options": [
+          "First inversion",
+          "Positive spread plus rate cuts",
+          "Healthy steepening in recovery",
+          "Spread widening"
+        ],
+        "correct_index": 1,
+        "explanation": "Re-steepening with emergency cuts often marks recession downside."
+      },
+      {
+        "id": "m01_l02_q3",
+        "scenario": "Why do banks tighten lending during inversion?",
+        "options": [
+          "Too many deposits",
+          "Borrow-short lend-long margins turn negative",
+          "Regulators ban lending",
+          "Nobody wants loans"
+        ],
+        "correct_index": 1,
+        "explanation": "Deposit costs exceed loan yields, so lending loses money."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m01_l02_fc1",
+        "front": "Curve inverted, index at highs. Run?",
+        "back_answer": "No. Trim, keep cash, avoid missing the squeeze.",
+        "back_mnemonic": "Inversion warns, re-steepening storms",
+        "back_action": "Cut core to 70%, small trend long"
+      },
+      {
+        "id": "m01_l02_fc2",
+        "front": "Spread turns positive and cuts begin. Meaning?",
+        "back_answer": "Recession starting gun. Crash odds jump.",
+        "back_mnemonic": "Inversion warns, re-steepening storms",
+        "back_action": "Cut core to 50%, add hedges"
+      },
+      {
+        "id": "m01_l02_fc3",
+        "front": "Inverted for 14 months. Prepare what?",
+        "back_answer": "Recession window is near. Raise cash and long bonds.",
+        "back_mnemonic": "Inversion warns, re-steepening storms",
+        "back_action": "Gradually add long-bond hedge exposure"
+      }
+    ],
+    "comic_panel": {
+      "title": "Storm Clouds vs. Downpour",
+      "caption": "Selling the warning misses gains; escaping the re-steepening saves capital.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Panicked",
+          "bubble": "Inversion! Sell everything and short!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Inversion warns. I escape on re-steepening."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He sold early, then got trapped. I got out in time."
+        }
+      ]
+    }
   }
 }

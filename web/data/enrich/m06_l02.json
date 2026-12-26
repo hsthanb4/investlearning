@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m06/m06_l02_cover.webp",
     "comic": "assets/visuals/m06/m06_l02_comic.webp"
+  },
+  "en": {
+    "title": "Risk Parity & Equal Risk Contribution Models",
+    "feynman": {
+      "hook_question": "Sixty percent stocks, forty percent bonds. Why does it fall like all stocks?",
+      "everyday_scene": "Two people carry a water bucket. The weaker one is assigned most of the weight and spills it within steps. Splitting money evenly is not fairness; split by who spills easily. The shaky carrier takes less, the steady one takes more, both spill the same amount, and the bucket travels far.",
+      "jargon_bridge": [
+        {
+          "plain": "The spill-prone carrier takes less",
+          "term": "Risk contribution",
+          "role": "Each asset's true share of portfolio volatility"
+        },
+        {
+          "plain": "Both sides spill equally",
+          "term": "Risk parity",
+          "role": "Equalize risk contributions, not capital weights"
+        },
+        {
+          "plain": "The steady carrier takes more",
+          "term": "Overweight low-volatility assets",
+          "role": "Bonds swing little, so they need more capital to balance"
+        }
+      ],
+      "mnemonic": "Equal money is not equal risk"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "See How Much Risk Stocks Hijack",
+      "subtitle": "Move stock and bond weights to watch equity risk share",
+      "output_label": "Equity risk share",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Equity weight",
+          "min": 10,
+          "max": 60,
+          "step": 5,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.6
+        },
+        {
+          "id": "s2",
+          "label": "Bond weight",
+          "min": 20,
+          "max": 80,
+          "step": 5,
+          "default": 40,
+          "unit": "%",
+          "weight": -0.1
+        }
+      ],
+      "presets": [
+        {
+          "label": "Classic 60/40 portfolio",
+          "values": {
+            "s1": 60,
+            "s2": 40
+          },
+          "note": "Capital splits 60/40, yet stocks hijack about 92% of risk"
+        },
+        {
+          "label": "Risk parity allocation",
+          "values": {
+            "s1": 35,
+            "s2": 80
+          },
+          "note": "Less equity, more bonds; equity risk share near 48%"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "60/40 is fake balance. Ninety percent of risk sits in stocks.",
+      "plain_intuition": "Stocks swing four times as much as bonds, so 60/40 capital means roughly 90/10 risk. Risk parity allocates by risk contribution: less equity, more bonds, equal contributions for true balance.",
+      "metaphor": "Split the bucket by who spills, not by who pays."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Allocate core by risk contribution; cap any asset at 40% of risk",
+          "Hold 15%-25% equity capital; bonds and commodities fill the risk budget",
+          "Recalculate volatility and correlation quarterly; rebalance beyond plus or minus 5%"
+        ],
+        "metrics_threshold": "Green: single-asset risk share at or below 40%. Red: above 70%."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Buy straddles when volatility is extremely low, payoff at least 3:1",
+          "Bet on correlation mean reversion after stocks and bonds fall together, payoff at least 3:1"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
+        "invalidation": "Cut risk budget if rate regime flips and bond volatility doubles"
+      }
+    },
+    "war_story": {
+      "title": "60/40 exposed in two bear markets",
+      "year": "2008",
+      "signal_on_tape": "60/40 portfolios drew down about 30%; the 40% bond sleeve barely defended anything",
+      "turning_point": "Bridgewater showed stocks hijacked 92% of risk. Risk parity allocates by risk, not capital, shaping the all-weather portfolio.",
+      "a9_takeaway": "Compute risk share before discussing capital share."
+    },
+    "a9_checklist": [
+      {
+        "id": "m06_l02_c1",
+        "item": "Compute each asset's risk contribution",
+        "threshold": "Single class at or below 40%"
+      },
+      {
+        "id": "m06_l02_c2",
+        "item": "Cap equity capital weight",
+        "threshold": "At or below 25%"
+      },
+      {
+        "id": "m06_l02_c3",
+        "item": "Cut bonds when bond volatility spikes",
+        "threshold": "Halve if volatility doubles"
+      },
+      {
+        "id": "m06_l02_c4",
+        "item": "Leverage low-volatility assets carefully",
+        "threshold": "Total leverage at or below 1.5x"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Assuming half the money means half the risk",
+        "a9_lens": "Convert to risk contribution; stocks often hold ninety percent"
+      },
+      {
+        "retail_trap": "Holding too few bonds and expecting rescue",
+        "a9_lens": "Low-volatility assets need more capital to balance"
+      },
+      {
+        "retail_trap": "Levering bonds with no cap",
+        "a9_lens": "Rate reversals make leverage bite back; set a hard cap"
+      }
+    ],
+    "playable_case": {
+      "title": "Fake-Balance Portfolio Through a Bear Market",
+      "codename": "60/40 Fake Balance",
+      "briefing": "You inherit retirement money. An advisor recommends classic 60/40, marketed as offense plus defense, after years of rising stocks and rich valuations.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Brochure trap",
+          "situation": "Stock volatility 18%, bond volatility 5%; 60/40 looks balanced",
+          "signals": [
+            {
+              "label": "Equity risk share",
+              "value": "92%",
+              "tone": "warn"
+            },
+            {
+              "label": "Equity valuations",
+              "value": "High",
+              "tone": "bear"
+            },
+            {
+              "label": "Bond yield",
+              "value": "4%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Switch to risk parity: 20% stocks, 60% bonds",
+              "detail": "Switch to risk parity: 20% stocks, 60% bonds",
+              "return_pct": 3.0,
+              "drawdown_pct": 2.0,
+              "feedback": "You exposed fake balance; risk truly split evenly"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Parity core plus small tail hedge",
+              "detail": "Parity core plus small tail hedge",
+              "return_pct": 5.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Balanced core, speculation covered the tail"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Follow brochure: full 60/40",
+              "detail": "Follow brochure: full 60/40",
+              "return_pct": -4.0,
+              "drawdown_pct": 10.0,
+              "feedback": "Ninety percent of risk in stocks; defense was illusion"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Bear market hits",
+          "situation": "Stocks crash forty percent, Treasuries rally, panic spreads",
+          "signals": [
+            {
+              "label": "Stock decline",
+              "value": "-40%",
+              "tone": "bear"
+            },
+            {
+              "label": "Treasury gain",
+              "value": "+10%",
+              "tone": "bull"
+            },
+            {
+              "label": "60/40 drawdown",
+              "value": "-30%",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold parity mix, rebalance by rule",
+              "detail": "Hold parity mix, rebalance by rule",
+              "return_pct": -3.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Drawdown pinned down; you could buy stocks cheap"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in tail hedge, then add",
+              "detail": "Cash in tail hedge, then add",
+              "return_pct": 7.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Hedge paid; contrarian odds deployed"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-sell stocks and bonds",
+              "detail": "Panic-sell stocks and bonds",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Fake balance lost big first; panic locked it in"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Rate regime flips",
+          "situation": "Years later inflation rises, bond volatility doubles, stocks and bonds fall together",
+          "signals": [
+            {
+              "label": "Bond volatility",
+              "value": "10%",
+              "tone": "warn"
+            },
+            {
+              "label": "Stock-bond correlation",
+              "value": "+0.7",
+              "tone": "bear"
+            },
+            {
+              "label": "Cash yield",
+              "value": "5%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Recalculate risk, cut bond leverage",
+              "detail": "Recalculate risk, cut bond leverage",
+              "return_pct": -1.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Risk budget followed volatility, not old weights"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add small commodity and inflation hedges",
+              "detail": "Add small commodity and inflation hedges",
+              "return_pct": 6.0,
+              "drawdown_pct": 5.0,
+              "feedback": "New diversifiers filled the bond-failure gap"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Levered bonds, hold on for rate cuts",
+              "detail": "Levered bonds, hold on for rate cuts",
+              "return_pct": -16.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Low-volatility assumption broke; leverage amplified losses"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "2008 subprime crisis 60/40 drawdown near 30%, then 2022 stock-bond joint selloff",
+        "lesson_summary": "Barbell discipline allocating by risk and adjusting with volatility beat emotional sizing dying in fake balance.",
+        "historical_event": "2008 subprime crisis 60/40 drawdown near 30%, then 2022 stock-bond joint selloff",
+        "period": "2008",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline allocating by risk and adjusting with volatility beat emotional sizing dying in fake balance.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m06_l02_q1",
+        "scenario": "In 60/40, equity risk share is about what?",
+        "options": [
+          "60%",
+          "40%",
+          "About 90%",
+          "20%"
+        ],
+        "correct_index": 2,
+        "explanation": "Stocks swing four times bonds, so stocks hijack risk."
+      },
+      {
+        "id": "m06_l02_q2",
+        "scenario": "Risk parity equalizes what?",
+        "options": [
+          "Capital weights",
+          "Risk contributions",
+          "Returns",
+          "Number of holdings"
+        ],
+        "correct_index": 1,
+        "explanation": "You allocate risk, not money."
+      },
+      {
+        "id": "m06_l02_q3",
+        "scenario": "Bond volatility suddenly doubles. Adjust how?",
+        "options": [
+          "Add bonds",
+          "Change nothing",
+          "Cut bond risk budget",
+          "Sell all stocks"
+        ],
+        "correct_index": 2,
+        "explanation": "Volatility changed, so risk contributions must be rebalanced."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m06_l02_fc1",
+        "front": "Why does 60/40 fall like all stocks?",
+        "back_answer": "Ninety percent of risk is hijacked by stocks.",
+        "back_mnemonic": "Equal money is not equal risk",
+        "back_action": "Cut stocks to twenty percent; add bonds and commodities"
+      },
+      {
+        "id": "m06_l02_fc2",
+        "front": "Can forty percent bonds defend you?",
+        "back_answer": "Volatility too small; risk contribution insufficient.",
+        "back_mnemonic": "Equal money is not equal risk",
+        "back_action": "Raise bond capital to around sixty percent"
+      },
+      {
+        "id": "m06_l02_fc3",
+        "front": "Bond volatility doubled. Still lever and hold?",
+        "back_answer": "No. The low-volatility assumption broke.",
+        "back_mnemonic": "Equal money is not equal risk",
+        "back_action": "Cut leverage at once; recalculate risk budget"
+      }
+    ],
+    "comic_panel": {
+      "title": "Fake Fairness Carrying Water",
+      "caption": "Capital splits 60/40; risk splits 90/10",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Sixty-forty. Balanced enough!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Ninety percent spills from your side."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "His bucket flipped. Parity walked far."
+        }
+      ]
+    }
   }
 }

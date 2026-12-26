@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m07/m07_l01_cover.webp",
     "comic": "assets/visuals/m07/m07_l01_comic.webp"
+  },
+  "en": {
+    "title": "Prospect Theory & Overcoming the Disposition Effect",
+    "feynman": {
+      "hook_question": "Why grab a 5% gain but stubbornly hold a 20% loss?",
+      "everyday_scene": "A watermelon vendor makes five dollars and rushes to discount the rest before they spoil. Down twenty, he refuses to throw anything away, hugging rotting melons while waiting for prices to recover until the whole cart stinks. The melons did not change. His mind is being dragged by a small gain and a big loss.",
+      "jargon_bridge": [
+        {
+          "plain": "Discounting after a tiny gain",
+          "term": "Disposition effect",
+          "role": "The instinct to sell winners fast and hold losers"
+        },
+        {
+          "plain": "Hugging rotting melons for a rebound",
+          "term": "Loss aversion",
+          "role": "Losses hurt about 2.25 times as much as gains please"
+        },
+        {
+          "plain": "The purchase-price line",
+          "term": "Reference point",
+          "role": "Gain and loss feelings flip around your cost basis"
+        }
+      ],
+      "mnemonic": "Do not flee small gains or sleep on big losses"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "How Many Times More Does Losing Hurt?",
+      "subtitle": "Move equal gains and losses to see pain anchored near 2.25x",
+      "output_label": "Loss pain versus gain pleasure",
+      "output_unit": "x",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Unrealized gain size",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.05
+        },
+        {
+          "id": "s2",
+          "label": "Unrealized loss size",
+          "min": -100,
+          "max": 0,
+          "step": 5,
+          "default": -20,
+          "unit": "%",
+          "weight": -0.0625
+        }
+      ],
+      "presets": [
+        {
+          "label": "Equal 20% gain and loss",
+          "values": {
+            "s1": 20,
+            "s2": -20
+          },
+          "note": "At equal size, loss pain is about 2.25x gain pleasure"
+        },
+        {
+          "label": "Sell at +5%, hold at -20%",
+          "values": {
+            "s1": 5,
+            "s2": -20
+          },
+          "note": "Small-gain pleasure cannot offset big-loss pain, so winners get sold"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Your brain sells winners and holds losers. Discipline must reverse it.",
+      "plain_intuition": "In gains you fear giving profits back and sell early. In losses you fear admitting error, hold on, and even add. Write exit decisions as conditional orders in advance and let rules execute, not momentary emotion.",
+      "metaphor": "Emotion is the rotting-melon vendor. Conditional orders are the cold-storage manager."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Place a stop-loss at entry; cap single-trade risk at 1% of net worth",
+          "At +20% unrealized gain, raise the stop instead of manually exiting",
+          "Review sell-winner hold-loser episodes weekly; target zero"
+        ],
+        "metrics_threshold": "Green: 100% stop-loss coverage. Red: any holding without a stop."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Enter only on breakout retests with payoff at least 3:1",
+          "After gains double, trail the stop and let profits run"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; size spot backward from stop, no naked short options",
+        "invalidation": "Exit same day if stop breaks or thesis is falsified"
+      }
+    },
+    "war_story": {
+      "title": "Odean and ten thousand brokerage accounts",
+      "year": "1998",
+      "signal_on_tape": "Retail investors were over 50% more likely to sell winners than losers, dumping future compounders and hugging junk",
+      "turning_point": "The disposition effect got empirical proof: many small gains, then one heavy loss erased everything. The problem was exit discipline, not stock picking.",
+      "a9_takeaway": "Place the stop when you enter. Never cancel it."
+    },
+    "a9_checklist": [
+      {
+        "id": "m07_l01_c1",
+        "item": "Place a stop-loss with every buy",
+        "threshold": "100% coverage"
+      },
+      {
+        "id": "m07_l01_c2",
+        "item": "In gains, raise stops instead of manual exits",
+        "threshold": "Raise by at least 10%"
+      },
+      {
+        "id": "m07_l01_c3",
+        "item": "Never average down in losses",
+        "threshold": "Zero add-ons"
+      },
+      {
+        "id": "m07_l01_c4",
+        "item": "Review disposition episodes weekly",
+        "threshold": "Zero sell-winner hold-loser cases"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Grabbing a 5% gain in anxious relief",
+        "a9_lens": "Raise the stop to lock profit and let the trend finish"
+      },
+      {
+        "retail_trap": "Holding a 20% loss in eerie calm",
+        "a9_lens": "Let conditional stops execute automatically, not willpower"
+      },
+      {
+        "retail_trap": "Averaging down to fantasize about breakeven",
+        "a9_lens": "Add only in profit when the thesis strengthens"
+      }
+    ],
+    "playable_case": {
+      "title": "The Rotting-Melon Vendor's Choice",
+      "codename": "Disposition Trap",
+      "briefing": "You hold two positions: one up 6% with trend intact, one down 18% with weakening fundamentals. News is quiet.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Small-gain temptation",
+          "situation": "The winner is up 6% and you fear giveback; the loser is down 18% and you want breakeven",
+          "signals": [
+            {
+              "label": "Winner trend",
+              "value": "Upward",
+              "tone": "bull"
+            },
+            {
+              "label": "Loser fundamentals",
+              "value": "Weakening",
+              "tone": "bear"
+            },
+            {
+              "label": "Stop-loss status",
+              "value": "Placed",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Raise stop on winner; exit loser on trigger",
+              "detail": "Raise stop on winner; exit loser on trigger",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Anti-disposition discipline: let profits run, cut rot"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add slightly to winner with locked stop",
+              "detail": "Add slightly to winner with locked stop",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Trend add with capped risk meant favorable odds"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Sell winner, average down loser",
+              "detail": "Sell winner, average down loser",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Classic sell-winner hold-loser; rot only got worse"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Pullback test",
+          "situation": "Winner pulls back 4%, loser rebounds 3%, and emotions start wobbling",
+          "signals": [
+            {
+              "label": "Winner pullback",
+              "value": "-4%",
+              "tone": "warn"
+            },
+            {
+              "label": "Loser rebound",
+              "value": "+3%",
+              "tone": "bull"
+            },
+            {
+              "label": "Trend structure",
+              "value": "Intact",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold stops; do not chase rebound",
+              "detail": "Hold stops; do not chase rebound",
+              "return_pct": 5.0,
+              "drawdown_pct": 4.0,
+              "feedback": "A pullback is not an exit signal; rules decide"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small limit add on pullback",
+              "detail": "Small limit add on pullback",
+              "return_pct": 11.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Better odds on weakness, stop raised in sync"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Exit winner, chase loser rebound",
+              "detail": "Exit winner, chase loser rebound",
+              "return_pct": -9.0,
+              "drawdown_pct": 15.0,
+              "feedback": "Reference-point switching got hit from both sides"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Trend pays off",
+          "situation": "Winner gains another 25%; loser falls 30% more to new lows",
+          "signals": [
+            {
+              "label": "Winner gain",
+              "value": "+25%",
+              "tone": "bull"
+            },
+            {
+              "label": "Loser decline",
+              "value": "-30%",
+              "tone": "bear"
+            },
+            {
+              "label": "Trailing stop",
+              "value": "Profit locked",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Trail stop and lock profits in tranches",
+              "detail": "Trail stop and lock profits in tranches",
+              "return_pct": 18.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Letting profits run finally paid out"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Keep core position, raise stop again",
+              "detail": "Keep core position, raise stop again",
+              "return_pct": 24.0,
+              "drawdown_pct": 7.0,
+              "feedback": "No early exit on a big winner; asymmetry maxed"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Winner long sold, loser deeply trapped",
+              "detail": "Winner long sold, loser deeply trapped",
+              "return_pct": -22.0,
+              "drawdown_pct": 28.0,
+              "feedback": "The full disposition-effect tragedy, completed"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Odean's 1998 study of ten thousand retail accounts and the disposition effect",
+        "lesson_summary": "Barbell discipline letting profits run and auto-cutting losses beat sell-winner hold-loser instinct.",
+        "historical_event": "Odean's 1998 study of ten thousand retail accounts and the disposition effect",
+        "period": "1998",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline letting profits run and auto-cutting losses beat sell-winner hold-loser instinct.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m07_l01_q1",
+        "scenario": "Up 6% with trend intact, you itch to take profit. Correct move?",
+        "options": [
+          "Exit immediately",
+          "Raise stop and keep holding",
+          "Sell winner, add to loser",
+          "Cancel the stop-loss"
+        ],
+        "correct_index": 1,
+        "explanation": "Risk aversion in gains is instinct; trail stops and let profits run."
+      },
+      {
+        "id": "m07_l01_q2",
+        "scenario": "Down 20% and wanting to average down reflects which bias?",
+        "options": [
+          "Loss-aversion-driven risk seeking",
+          "Rational dip buying",
+          "Rebalancing",
+          "Profit-taking discipline"
+        ],
+        "correct_index": 0,
+        "explanation": "In losses the brain flips risk-seeking and fantasizes about breakeven."
+      },
+      {
+        "id": "m07_l01_q3",
+        "scenario": "Most reliable tool against the disposition effect?",
+        "options": [
+          "Willpower",
+          "More news",
+          "Preset conditional stop orders",
+          "Watching prices constantly"
+        ],
+        "correct_index": 2,
+        "explanation": "Programmed conditional orders replace a fragile human trigger finger."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m07_l01_fc1",
+        "front": "Up 5% and itching to sell. What now?",
+        "back_answer": "Gain-domain risk aversion is talking.",
+        "back_mnemonic": "Do not flee small gains",
+        "back_action": "Raise stop; no manual exit while trend holds"
+      },
+      {
+        "id": "m07_l01_fc2",
+        "front": "Down 20% yet eerily calm holding?",
+        "back_answer": "Loss aversion is dodging admission of error.",
+        "back_mnemonic": "Do not sleep on big losses",
+        "back_action": "Let the preset stop execute the exit"
+      },
+      {
+        "id": "m07_l01_fc3",
+        "front": "Tempted to average down to breakeven?",
+        "back_answer": "Loss-domain risk seeking is a trap.",
+        "back_mnemonic": "Do not flee gains, do not sleep on losses",
+        "back_action": "No adds; add only in profit with stronger thesis"
+      }
+    ],
+    "comic_panel": {
+      "title": "Selling Winners, Hugging Losers",
+      "caption": "Discount good melons early, hug rotting ones late",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Panicked",
+          "bubble": "Up five dollars. Sell before it fades!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Raise the stop. Let good melons ripen."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "His melons rotted. Mine doubled."
+        }
+      ]
+    }
   }
 }

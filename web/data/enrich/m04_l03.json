@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m04/m04_l03_cover.webp",
     "comic": "assets/visuals/m04/m04_l03_comic.webp"
+  },
+  "en": {
+    "title": "Quantitative Bottom Reversal Pattern Detection",
+    "feynman": {
+      "hook_question": "It has fallen this far. Why still not buy the bottom?",
+      "everyday_scene": "Think of a used-bike stall. The first time the price drops to $100, panicked owners rush in to sell theirs for anything. The price recovers a bit, then sinks back to $100, but this time almost no one shows up to sell. With sellers gone, the stall can raise its asking price past the old $130 mark, and buyers return.",
+      "jargon_bridge": [
+        {
+          "plain": "Falling back near the same low twice",
+          "term": "Double Bottom (W Bottom)",
+          "role": "Valid only when the two lows sit within 2% of each other"
+        },
+        {
+          "plain": "The old threshold",
+          "term": "Neckline",
+          "role": "A volume-backed break above it confirms the reversal"
+        },
+        {
+          "plain": "Nobody left to sell",
+          "term": "Seller Exhaustion at the Second Low",
+          "role": "Sellers are spent; the decisive tell"
+        }
+      ],
+      "mnemonic": "Two level lows, then break the neckline"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Double Bottom Formation Detector",
+      "subtitle": "Drag low symmetry and neckline breakout to score reversal credibility",
+      "output_label": "Reversal Credibility (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Symmetry of the two lows",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Neckline breakout confirmation",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": 0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "1932 Great Depression bottom",
+          "values": {
+            "s1": 80,
+            "s2": 70
+          },
+          "note": "Double bottom forms and breaks the neckline: credibility near 88"
+        },
+        {
+          "label": "Imagining a bottom on the left side",
+          "values": {
+            "s1": -70,
+            "s2": -80
+          },
+          "note": "No second low yet, neckline intact: credibility near 13"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Bottoms are not guessed; a neckline break confirms them",
+      "plain_intuition": "A double bottom passes the geometry filter only when the two lows are within 2% and neckline depth is at least 5%. The first low is panic selling; at the second low, selling dries up or price springs back after a brief undercut. Enter only on a volume break above the neckline, or when a retest confirms it as support.",
+      "metaphor": "At the first $100 low, panicked owners flood in to sell; at the second $100 low, nobody comes, so prices can rise past the old mark."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Watch only when lows are within 2% and neckline depth is at least 5%",
+          "Enter the core after a volume neckline break and a confirming retest",
+          "Exit the core at once if the second low breaks"
+        ],
+        "metrics_threshold": "Green: neckline break holds; Red: second low breaks"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "Buy the spring: a 1% to 2% undercut of the second low that snaps back",
+          "After the neckline break, the measured target is at least the neckline height"
+        ],
+        "risk_cap": "Single-trade stop at most 1.5% of net worth; stop below the second low, spot execution",
+        "invalidation": "A close below the second low, or back below the neckline: exit"
+      }
+    },
+    "war_story": {
+      "title": "The 1932 Great Depression Double Bottom",
+      "year": "1932",
+      "signal_on_tape": "After a long bear market, the first low was panic capitulation; at the second low, selling dried up as holders were flushed out",
+      "turning_point": "The neckline break confirmed the reversal; left-side bottom fishers were already out of the game",
+      "a9_takeaway": "Wait for the neckline break; do not draw bottoms on the left side"
+    },
+    "a9_checklist": [
+      {
+        "id": "m04_l03_c1",
+        "item": "Measure the gap between the two lows",
+        "threshold": "Within 2%"
+      },
+      {
+        "id": "m04_l03_c2",
+        "item": "Measure neckline depth to the second low",
+        "threshold": "At least 5%"
+      },
+      {
+        "id": "m04_l03_c3",
+        "item": "Has selling dried up at the second low?",
+        "threshold": "Volume dried up, sellers gone"
+      },
+      {
+        "id": "m04_l03_c4",
+        "item": "Has price broken the neckline on volume?",
+        "threshold": "Enter on the right side"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Drawing a bottom in your head and buying the left side",
+        "a9_lens": "Wait for the second low and the neckline break"
+      },
+      {
+        "retail_trap": "Calling any two lows a double bottom",
+        "a9_lens": "Filter out anything beyond 2% tolerance"
+      },
+      {
+        "retail_trap": "Fearing the neckline breakout is too high to chase",
+        "a9_lens": "Right-side confirmation still offers the better payoff"
+      }
+    ],
+    "playable_case": {
+      "title": "Falling Knife or Elevator",
+      "codename": "Double Bottom Gate",
+      "briefing": "After a long decline, a stock panics on heavy volume at its first low, bounces into trapped holders, then retests the low on extremely thin volume.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1: Panic at the First Low",
+          "situation": "A brutal slide; capitulation selling floods out",
+          "signals": [
+            {
+              "label": "Volume",
+              "value": "Panic expansion",
+              "tone": "bear"
+            },
+            {
+              "label": "Pattern",
+              "value": "First low only",
+              "tone": "warn"
+            },
+            {
+              "label": "Neckline",
+              "value": "Not formed yet",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Stay in cash; do not catch the knife",
+              "detail": "Stay in cash; do not catch the knife",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "No confirmed bottom; cash is safest"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Tiny probe with a strict stop",
+              "detail": "Tiny probe with a strict stop",
+              "return_pct": -2.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Probing is fine, but never mistake a guess for confirmation"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "It fell enough; buy big",
+              "detail": "It fell enough; buy big",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Drawing bottoms on the left side catches falling knives"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2: Sellers Gone at the Second Low",
+          "situation": "The second low matches the first, volume dries up, and an intraday undercut snaps back",
+          "signals": [
+            {
+              "label": "Gap between lows",
+              "value": "1% tolerance",
+              "tone": "bull"
+            },
+            {
+              "label": "Volume",
+              "value": "Extremely thin",
+              "tone": "bull"
+            },
+            {
+              "label": "Spring",
+              "value": "Undercut, then reclaimed",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Wait for the neckline break",
+              "detail": "Wait for the neckline break",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "The pattern passes; confirmation lives at the neckline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Buy the spring snapback, small size",
+              "detail": "Buy the spring snapback, small size",
+              "return_pct": 10.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Stop below the second low; excellent payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-sell the undercut",
+              "detail": "Panic-sell the undercut",
+              "return_pct": -12.0,
+              "drawdown_pct": 12.0,
+              "feedback": "You take the spring's bait and surrender the last stop"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3: Neckline Breakout",
+          "situation": "Price breaks the neckline on volume; measured upside opens up",
+          "signals": [
+            {
+              "label": "Breakout",
+              "value": "Above neckline on volume",
+              "tone": "bull"
+            },
+            {
+              "label": "Depth",
+              "value": "Neckline depth 8%",
+              "tone": "bull"
+            },
+            {
+              "label": "Retest",
+              "value": "Quiet, support confirmed",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Add to the core on the neckline retest",
+              "detail": "Add to the core on the neckline retest",
+              "return_pct": 12.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Right-side entry: calm and confirmed"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Follow the neckline breakout with size",
+              "detail": "Follow the neckline breakout with size",
+              "return_pct": 16.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Measured target is at least the neckline height"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Short it; it has risen too much",
+              "detail": "Short it; it has risen too much",
+              "return_pct": -14.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Fighting a confirmed reversal head-on"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The 1932 Great Depression double bottom reversal",
+        "lesson_summary": "Wait for confirmation and ride the elevator; left-side knife catchers lose.",
+        "historical_event": "The 1932 Great Depression double bottom reversal",
+        "period": "1932",
+        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "what_actually_happened": "Wait for confirmation and ride the elevator; left-side knife catchers lose.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m04_l03_q1",
+        "scenario": "What tolerance must a valid double bottom's two lows meet?",
+        "options": [
+          "Within 2%",
+          "Within 10%",
+          "Any gap works",
+          "The farther apart, the better"
+        ],
+        "correct_index": 0,
+        "explanation": "Within 2% passes the geometry filter."
+      },
+      {
+        "id": "m04_l03_q2",
+        "scenario": "When is the best double bottom entry?",
+        "options": [
+          "Buying the first low",
+          "Right side of the neckline break, or its confirming retest",
+          "At limit-down",
+          "At the bounce high"
+        ],
+        "correct_index": 1,
+        "explanation": "Enter on right-side confirmation; the left side is a falling knife."
+      },
+      {
+        "id": "m04_l03_q3",
+        "scenario": "What is the spring effect at the second low?",
+        "options": [
+          "A limit-up move",
+          "A 1% to 2% undercut of the first low that snaps back",
+          "A gap open",
+          "A volume-driven decline"
+        ],
+        "correct_index": 1,
+        "explanation": "It hunts stops, then quickly reclaims support."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m04_l03_fc1",
+        "front": "Two level lows: is the pattern deep enough to count?",
+        "back_answer": "It counts only within 2% tolerance and at least 5% depth",
+        "back_mnemonic": "Two level lows, then break the neckline",
+        "back_action": "Watch only after it passes the filter"
+      },
+      {
+        "id": "m04_l03_fc2",
+        "front": "The first low just appeared. Buy the bottom?",
+        "back_answer": "No. The left side catches falling knives",
+        "back_mnemonic": "Guessing the left side catches knives",
+        "back_action": "Stay in cash; wait for the second low and neckline break"
+      },
+      {
+        "id": "m04_l03_fc3",
+        "front": "The second low undercuts, then snaps back fast. What now?",
+        "back_answer": "Sellers just got trapped; a chance to buy the dip",
+        "back_mnemonic": "When the spring snaps back, step in",
+        "back_action": "Buy small, with a stop below the second low"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Falling Knife or Elevator",
+      "caption": "Guessing bottoms on the left; confirming on the right",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail Crowd",
+          "mood": "Blind euphoria",
+          "bubble": "Down enough. Buy the bottom!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned Pro",
+          "mood": "Calm insight",
+          "bubble": "Wait for the neckline break."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months Later",
+          "mood": "Truth revealed",
+          "bubble": "He caught knives; I rode the elevator."
+        }
+      ]
+    }
   }
 }

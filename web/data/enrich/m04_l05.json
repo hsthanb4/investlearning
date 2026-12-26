@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m04/m04_l05_cover.webp",
     "comic": "assets/visuals/m04/m04_l05_comic.webp"
+  },
+  "en": {
+    "title": "Volume Profile, Value Area & Anchored VWAP",
+    "feynman": {
+      "hook_question": "Same surge in volume: why is one accumulating and the other distributing?",
+      "everyday_scene": "At a farmers market, which day sold the most tells you little. What matters is at which price most trading happened. Heavy trading at low stalls means a big buyer was collecting there; heavy trading at high stalls means a big seller was unloading there. When price returns to that level, both sides fight to defend it.",
+      "jargon_bridge": [
+        {
+          "plain": "The price where most trading happened",
+          "term": "Point of Control (POC)",
+          "role": "The fair-value center where trading was densest"
+        },
+        {
+          "plain": "The range where 70% of trading happened",
+          "term": "70% Value Area (VAH/VAL)",
+          "role": "Leaving the value area means trend acceleration or reversal"
+        },
+        {
+          "plain": "The big buyer's average collecting price",
+          "term": "Anchored VWAP (AVWAP)",
+          "role": "The big player's break-even cost line; support on pullbacks"
+        }
+      ],
+      "mnemonic": "Where volume piles, the big money sits"
+    },
+    "interactive_toy": {
+      "archetype": "orderbook_tape",
+      "title": "Volume Mountain Detector",
+      "subtitle": "Drag low-level concentration and high-level migration to see accumulation or distribution",
+      "output_label": "Accumulation Credibility (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Single peak at the lows",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "High-level volume migrating down",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": -0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "Accumulation complete at the lows",
+          "values": {
+            "s1": 90,
+            "s2": -70
+          },
+          "note": "A mountain at the lows, nothing left up high: credibility near 90"
+        },
+        {
+          "label": "Distribution complete at the highs",
+          "values": {
+            "s1": -70,
+            "s2": 90
+          },
+          "note": "Volume migrates down as the big player leaves: credibility near 10"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Where the volume piles up is where the big money is",
+      "plain_intuition": "The POC is the fair-value center where trading was densest, and the edges of the 70% value area are the bull-bear boundary. A single peak locked in at the lows means accumulation is complete; volume migrating down from the highs means distribution is complete. When price breaks out of the value area, never fight it by catching the fall.",
+      "metaphor": "Daily volume bars are a diary; the volume profile is an MRI scan."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Enter only after a single peak at the lows breaks above the value area high",
+          "Add in tranches when an anchored VWAP pullback holds",
+          "Exit the core below the value area low"
+        ],
+        "metrics_threshold": "Green: holding above the value area high; Red: below the value area low"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "Buy the first anchored VWAP pullback in the main advance",
+          "Short a retest of the value area low as high-level volume migrates down"
+        ],
+        "risk_cap": "Single-trade stop at most 1.5% of net worth; stop outside the value area, spot execution",
+        "invalidation": "A close back inside the value area against you: exit at once"
+      }
+    },
+    "war_story": {
+      "title": "The Birth of Market Profile Theory",
+      "year": "1985",
+      "signal_on_tape": "Horizontal volume distribution made institutional accumulation and distribution visible for the first time",
+      "turning_point": "Those who read where volume piled up dodged high-level distribution and caught accumulation at the lows",
+      "a9_takeaway": "First see where the volume sits; only then talk about buying or selling"
+    },
+    "a9_checklist": [
+      {
+        "id": "m04_l05_c1",
+        "item": "Mark the point of control",
+        "threshold": "The densest traded price"
+      },
+      {
+        "id": "m04_l05_c2",
+        "item": "Draw the 70% value area edges",
+        "threshold": "Leaving it means stay alert"
+      },
+      {
+        "id": "m04_l05_c3",
+        "item": "Is the single peak at the lows or the highs?",
+        "threshold": "Lows: accumulation; highs: distribution"
+      },
+      {
+        "id": "m04_l05_c4",
+        "item": "Does the anchored VWAP pullback hold?",
+        "threshold": "Break it and exit"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Guessing institutional intent from daily volume bars alone",
+        "a9_lens": "Look at which price most trading happened at"
+      },
+      {
+        "retail_trap": "Catching the fall below the value area against the trend",
+        "a9_lens": "Leaving the value area accelerates the trend; do not catch it"
+      },
+      {
+        "retail_trap": "Chasing high-level volume as accumulation",
+        "a9_lens": "Volume migrating down from the highs is distribution"
+      }
+    ],
+    "playable_case": {
+      "title": "The Secret of the Volume Mountain",
+      "codename": "Mountain of Goods",
+      "briefing": "A stock bases at low levels for months. Volume looks dull, but the horizontal profile shows shares piled into a single peak at the lows, with almost nothing left up high.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1: Single Peak at the Lows",
+          "situation": "Volume concentrates in one peak at the lows; price goes sideways",
+          "signals": [
+            {
+              "label": "Volume peak",
+              "value": "Single peak at the lows",
+              "tone": "bull"
+            },
+            {
+              "label": "High-level volume",
+              "value": "Almost gone",
+              "tone": "bull"
+            },
+            {
+              "label": "Price",
+              "value": "Inside the value area",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Watch and wait for a value area breakout",
+              "detail": "Watch and wait for a value area breakout",
+              "return_pct": 1.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Accumulation is complete but not launched; prepare first"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small position; out below the value low",
+              "detail": "Small position; out below the value low",
+              "return_pct": 4.0,
+              "drawdown_pct": 3.0,
+              "feedback": "The payoff favors you and the risk is capped"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Bored by the sideways drift; leave",
+              "detail": "Bored by the sideways drift; leave",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "You miss the eve of the launch after completed accumulation"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2: Breaking Out of the Value Area",
+          "situation": "Volume breaks above the value area high; the main advance launches",
+          "signals": [
+            {
+              "label": "Breakout",
+              "value": "Holding above the value high",
+              "tone": "bull"
+            },
+            {
+              "label": "Volume",
+              "value": "Expanding",
+              "tone": "bull"
+            },
+            {
+              "label": "Share base",
+              "value": "Locked in at the lows",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Scale in after confirmation",
+              "detail": "Scale in after confirmation",
+              "return_pct": 12.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Leaving the value area upward accelerates the trend"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add on the anchored VWAP pullback",
+              "detail": "Add on the anchored VWAP pullback",
+              "return_pct": 18.0,
+              "drawdown_pct": 4.0,
+              "feedback": "The big player's cost line is the strongest support"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "It rose; short against the trend",
+              "detail": "It rose; short against the trend",
+              "return_pct": -14.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Fighting a big player who finished accumulating"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3: Distribution at the Highs",
+          "situation": "Volume piles up high, then migrates down; price breaks below the value area",
+          "signals": [
+            {
+              "label": "Volume peak",
+              "value": "Migrating down from the highs",
+              "tone": "bear"
+            },
+            {
+              "label": "Price",
+              "value": "Below the value area low",
+              "tone": "bear"
+            },
+            {
+              "label": "Volume",
+              "value": "Heavy on the decline",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Exit the core; protect profits",
+              "detail": "Exit the core; protect profits",
+              "return_pct": 8.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Distribution is complete; do not linger"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Short a retest of the value low, small size",
+              "detail": "Short a retest of the value low, small size",
+              "return_pct": 10.0,
+              "drawdown_pct": 3.0,
+              "feedback": "With the trend as price leaves the value area downward"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Buy the dip below the value area",
+              "detail": "Buy the dip below the value area",
+              "return_pct": -16.0,
+              "drawdown_pct": 22.0,
+              "feedback": "The big player is gone; you are buying what they dumped"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The full cycle from single-peak accumulation to high-level distribution",
+        "lesson_summary": "Read where volume sits and enter or exit accordingly; you beat guessing from volume bars.",
+        "historical_event": "The full cycle from single-peak accumulation to high-level distribution",
+        "period": "1985",
+        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "what_actually_happened": "Read where volume sits and enter or exit accordingly; you beat guessing from volume bars.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m04_l05_q1",
+        "scenario": "What does the point of control (POC) represent?",
+        "options": [
+          "The highest price",
+          "The fair-value center where trading was densest",
+          "The lowest price",
+          "A moving average crossover"
+        ],
+        "correct_index": 1,
+        "explanation": "The POC is the value center where turnover was fullest."
+      },
+      {
+        "id": "m04_l05_q2",
+        "scenario": "What does a single peak locked in at the lows mean?",
+        "options": [
+          "Institutional distribution",
+          "Accumulation is complete",
+          "Nobody cares",
+          "Delisting is imminent"
+        ],
+        "correct_index": 1,
+        "explanation": "Shares are locked in low, waiting for the breakout launch."
+      },
+      {
+        "id": "m04_l05_q3",
+        "scenario": "Price breaks below the 70% value area low. What now?",
+        "options": [
+          "Catch the fall against the trend",
+          "Exit; do not catch falling knives",
+          "Buy with leverage",
+          "Ignore the signal"
+        ],
+        "correct_index": 1,
+        "explanation": "Leaving the value area accelerates the trend; never fight it."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m04_l05_fc1",
+        "front": "Single peak at the lows, high-level volume gone. What now?",
+        "back_answer": "Accumulation is complete; wait for the value area breakout",
+        "back_mnemonic": "Where volume piles, the big money sits",
+        "back_action": "Watch and prepare; add above the value high"
+      },
+      {
+        "id": "m04_l05_fc2",
+        "front": "Volume at the highs starts migrating down. What does that say?",
+        "back_answer": "The big player is distributing; prepare to exit",
+        "back_mnemonic": "Volume slides down, get out of town",
+        "back_action": "Trim the core; exit fully below the value low"
+      },
+      {
+        "id": "m04_l05_fc3",
+        "front": "An anchored VWAP pullback holds. What now?",
+        "back_answer": "Cost-line support from the big player; a buy-the-dip chance",
+        "back_mnemonic": "Hold the cost line, buy the dip",
+        "back_action": "Scale in; stop if the line breaks"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: The Volume Mountain",
+      "caption": "Volume bars show days; the profile shows prices",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail Crowd",
+          "mood": "Blind euphoria",
+          "bubble": "Volume is surging. Charge!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned Pro",
+          "mood": "Calm insight",
+          "bubble": "That is selling, not buying."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months Later",
+          "mood": "Truth revealed",
+          "bubble": "He bought their exit; I dodged the crash."
+        }
+      ]
+    }
   }
 }

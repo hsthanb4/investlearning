@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m09/m09_l01_cover.webp",
     "comic": "assets/visuals/m09/m09_l01_comic.webp"
+  },
+  "en": {
+    "title": "Cash Merger Arbitrage & Implied Deal-Break Probability",
+    "feynman": {
+      "hook_question": "Why sell for $19 when the buyer promises $20?",
+      "everyday_scene": "A market boss posts a sign: in three months he will buy all cabbages at $20 a pound. Today the stall sells at $19.10 because he might back out and sellers cannot wait. Buy, wait, pocket the gap; if he vanishes, cabbages fall back to $14.",
+      "jargon_bridge": [
+        {
+          "plain": "$20 buy-all sign",
+          "term": "Cash offer price",
+          "role": "Certain cash per share if the deal closes"
+        },
+        {
+          "plain": "Selling at $19.10",
+          "term": "Merger spread",
+          "role": "Pays you for waiting and deal-break risk"
+        },
+        {
+          "plain": "Boss vanishes, back to $14",
+          "term": "Unaffected price",
+          "role": "Where the stock may fall if the deal breaks"
+        }
+      ],
+      "mnemonic": "Posted price, patient wait; small spread, fear the break"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Merger Spread Stress Scale",
+      "subtitle": "Drag close probability and wait months; check if annualized clears 12%",
+      "output_label": "Annualized return",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Close probability",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 90,
+          "unit": "%",
+          "weight": 0.2
+        },
+        {
+          "id": "s2",
+          "label": "Months to close",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "unit": "months",
+          "weight": -2
+        }
+      ],
+      "presets": [
+        {
+          "label": "Buffett partnership era",
+          "values": {
+            "s1": 95,
+            "s2": 2
+          },
+          "note": "High certainty, fast close, about 15% annualized clears the green light"
+        },
+        {
+          "label": "Antitrust stuck deal",
+          "values": {
+            "s1": 50,
+            "s2": 9
+          },
+          "note": "Coin-flip odds, nine-month wait, annualized turns negative; walk away"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "You are paid for waiting and certainty, not upside.",
+      "plain_intuition": "The gap below the cash offer is the market paying you to wait and bear break risk; win small, lose big if it breaks.",
+      "metaphor": "Like holding a place in line for a fixed prize; the surer the line, the thinner the pay."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Only cash deals with financing fully committed",
+          "No single deal above 5% of the core",
+          "Walk away below 8% annualized spread"
+        ],
+        "metrics_threshold": "Green: annualized at least 12% and close odds at least 90%; Red: high antitrust risk"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Sleeve",
+        "asymmetric_setups": [
+          "Probe small when spread widens but facts are unchanged",
+          "Diversify across deals instead of betting one close"
+        ],
+        "risk_cap": "Worst-case loss per deal capped at 1.5% of net worth, no leverage",
+        "invalidation": "Exit at once on regulatory veto, financing failure, or offer withdrawal"
+      }
+    },
+    "war_story": {
+      "title": "Buffett's Special Situations",
+      "year": "1950s-1960s",
+      "signal_on_tape": "Clear cash offer, market price at a discount, returns detached from the broad market",
+      "turning_point": "The partnership kept 30-40% in cash merger arbitrage, compounding certainty instead of guessing the market",
+      "a9_takeaway": "Size the break loss first, then admire the spread."
+    },
+    "a9_checklist": [
+      {
+        "id": "m09_l01_c1",
+        "item": "Check offer price versus market spread",
+        "threshold": "Annualized at least 12%"
+      },
+      {
+        "id": "m09_l01_c2",
+        "item": "Confirm buyer financing is committed",
+        "threshold": "Full cash sourced"
+      },
+      {
+        "id": "m09_l01_c3",
+        "item": "Assess antitrust and regulatory resistance",
+        "threshold": "No major veto risk"
+      },
+      {
+        "id": "m09_l01_c4",
+        "item": "Compute loss if price falls back",
+        "threshold": "Per deal at most 1.5% of net worth"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Buying big just because the spread looks wide",
+        "a9_lens": "Ask why it is wide; danger usually hides inside"
+      },
+      {
+        "retail_trap": "Assuming announcement means certain closing",
+        "a9_lens": "Regulators, financing, or a shareholder vote can break it"
+      },
+      {
+        "retail_trap": "Missing the tender submission deadline",
+        "a9_lens": "Set reminders early and confirm broker procedure"
+      }
+    ],
+    "playable_case": {
+      "title": "The $20 Cabbage Deal",
+      "codename": "Cash Cabbage",
+      "briefing": "A giant announces a $20 cash buyout. The stock jumps to $19.10 from $14 before the announcement. Closing takes three months.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Announcement Jump",
+          "situation": "Spread about 4.7%, financing committed, antitrust risk low.",
+          "signals": [
+            {
+              "label": "Offer price",
+              "value": "$20.00",
+              "tone": "bull"
+            },
+            {
+              "label": "Market price",
+              "value": "$19.10",
+              "tone": "bull"
+            },
+            {
+              "label": "Break price",
+              "value": "$14",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy small, diversify across deals",
+              "detail": "Buy small, diversify across deals",
+              "return_pct": 4.7,
+              "drawdown_pct": 2.0,
+              "feedback": "Earn the waiting fee with size matched to break risk."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Size up moderately with a total risk cap",
+              "detail": "Size up moderately with a total risk cap",
+              "return_pct": 7.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Scale only when the payoff stays controlled."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Full leverage betting on a certain close",
+              "detail": "Full leverage betting on a certain close",
+              "return_pct": -26.0,
+              "drawdown_pct": 30.0,
+              "feedback": "Win-small, lose-big structures punish maximum size."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Review Delay",
+          "situation": "Regulators ask for more material, closing slips two months, price falls to $18.50.",
+          "signals": [
+            {
+              "label": "New price",
+              "value": "$18.50",
+              "tone": "warn"
+            },
+            {
+              "label": "Spread",
+              "value": "8.1%",
+              "tone": "bull"
+            },
+            {
+              "label": "Review",
+              "value": "Delayed",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Recheck risk, hold without adding",
+              "detail": "Recheck risk, hold without adding",
+              "return_pct": 3.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Delay cuts annualized return; recalculate before deciding."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add a little after confirming no veto signal",
+              "detail": "Add a little after confirming no veto signal",
+              "return_pct": 8.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Add only if widening is time, not break risk."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Average down to full size as it falls",
+              "detail": "Average down to full size as it falls",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Mistaking a risk signal for a bargain."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Eve of Closing",
+          "situation": "Regulators approve, shareholders pass it, only tender submission and settlement remain.",
+          "signals": [
+            {
+              "label": "Regulators",
+              "value": "Approved",
+              "tone": "bull"
+            },
+            {
+              "label": "Market price",
+              "value": "$19.80",
+              "tone": "bull"
+            },
+            {
+              "label": "Remaining spread",
+              "value": "1%",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Submit tender and wait for settlement",
+              "detail": "Submit tender and wait for settlement",
+              "return_pct": 1.0,
+              "drawdown_pct": 0.5,
+              "feedback": "The last step is process discipline."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Sell, lock profit, move to the next deal",
+              "detail": "Sell, lock profit, move to the next deal",
+              "return_pct": 0.8,
+              "drawdown_pct": 0.3,
+              "feedback": "The remaining spread is not worth tying up capital."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Forget to tender and miss the offer price",
+              "detail": "Forget to tender and miss the offer price",
+              "return_pct": -5.0,
+              "drawdown_pct": 8.0,
+              "feedback": "A process error can swallow the entire spread."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Cash merger arbitrage in the Buffett partnership era",
+        "lesson_summary": "Small certain spreads compound through diversification and discipline; one concentrated break erases years of gains.",
+        "historical_event": "Cash merger arbitrage in the Buffett partnership era",
+        "period": "1950s-1960s",
+        "asset_focus": "Diversified deal portfolio with core risk controls",
+        "what_actually_happened": "Small certain spreads compound through diversification and discipline; one concentrated break erases years of gains.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m09_l01_q1",
+        "scenario": "Offer $20, market $19.10, three months to close. Annualized return?",
+        "options": [
+          "4.7%",
+          "About 19%",
+          "47%",
+          "1%"
+        ],
+        "correct_index": 1,
+        "explanation": "A 4.7% spread over a quarter year annualizes to about 19%, before break risk."
+      },
+      {
+        "id": "m09_l01_q2",
+        "scenario": "The spread suddenly widens. What do you do first?",
+        "options": [
+          "Go all in at once",
+          "Check regulatory and financing changes",
+          "Watch the broad market",
+          "Chase rumors"
+        ],
+        "correct_index": 1,
+        "explanation": "Widening often signals rising break probability; find the cause first."
+      },
+      {
+        "id": "m09_l01_q3",
+        "scenario": "What is merger arbitrage's most dangerous payoff shape?",
+        "options": [
+          "Win small, lose big",
+          "Win big, lose small",
+          "Fixed interest",
+          "Risk-free"
+        ],
+        "correct_index": 0,
+        "explanation": "Success earns only the spread; a break can fall back to the unaffected price."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m09_l01_fc1",
+        "front": "Market sits $1 below the offer. First move?",
+        "back_answer": "Compute annualized return and break loss before ordering.",
+        "back_mnemonic": "Posted price, patient wait",
+        "back_action": "Pass if annualized under 8% or break loss exceeds cap"
+      },
+      {
+        "id": "m09_l01_fc2",
+        "front": "Spread suddenly widens. Check what first?",
+        "back_answer": "Whether regulators, financing, or the vote deteriorated.",
+        "back_mnemonic": "Small spread, fear the break",
+        "back_action": "Exit at once on veto or financing failure"
+      },
+      {
+        "id": "m09_l01_fc3",
+        "front": "What is the final step before closing?",
+        "back_answer": "Tender on time and confirm the procedure.",
+        "back_mnemonic": "Do not forget to tender",
+        "back_action": "Set a deadline reminder in advance"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: The $19 Cabbage",
+      "caption": "A small spread hides a large break risk",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Buy at nineteen, sell at twenty. Free money!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "First check whether the boss walks away."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Closed: win one. Broke: lose five."
+        }
+      ]
+    }
   }
 }

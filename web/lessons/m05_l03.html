@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cointegration Testing & Statistical Arbitrage Pairs (协整检验与统计套利配对) — Module 05 Lesson 03", "description": "Cointegration Testing & Statistical Arbitrage Pairs (协整检验与统计套利配对) — Quantitative Multi-Factor & StatArb: Applies Engle-Granger cointegration, Augmented Dickey-Fulle…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Distinguish spurious price correlation from true long-run cointegration and estimate Ornstein-Uhlenbeck mean-reversion half-lives.", "Mastery Standard: Parameterize Z-score entry/exit bands and hard 3.5-sigma structural-break stop-losses to prevent ruin when pair relationships break.", "核心内容：深刻理解伪相关与长期协整（Cointegration）的本质区别。", "掌握标准：熟练设定 3.5 倍标准差结构断裂硬止损"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m05_l03" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m05_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 03</div>
-      <h1>Cointegration Testing &amp; Statistical Arbitrage Pairs</h1>
-      <p class="ed-subtitle">协整检验与统计套利配对</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 05 · 量化多因子与统计套利 · 第 03 课" data-i18n-en="Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 03">模块 05 · 量化多因子与统计套利 · 第 03 课</div>
+      <h1 class="i18n-zh-only">协整检验与统计套利配对</h1>
+      <h1 class="i18n-en-only">Cointegration Testing &amp; Statistical Arbitrage Pairs</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m05_l03</span>
-        <span class="ed-pill">量化多因子与统计套利</span>
-        <span class="ed-pill">45 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="量化多因子与统计套利" data-i18n-en="Quantitative Multi-Factor &amp; StatArb">量化多因子与统计套利</span>
+        <span class="ed-pill" data-i18n-zh="45 分钟" data-i18n-en="45 min">45 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Applies Engle-Granger cointegration, Augmented Dickey-Fuller stationarity tests, and Ornstein-Uhlenbeck half-life estimation to build mean-reverting pairs strategies.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 前两课聚焦于全市场横截面多空选股，本课则开辟另一条经典量化赛道——配对交易与统计套利。通过 Engle-Granger 协整检验与 OU 随机过程，捕捉同行业双子星价差的均值回归；回到多因子主线后，下一课（L04）将探讨如何用机器学习将数十个因子合成为最终信号。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Applies Engle-Granger cointegration, Augmented Dickey-Fuller stationarity tests, and Ornstein-Uhlenbeck half-life estimation to build mean-reverting pairs strategies.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>前两课聚焦于全市场横截面多空选股，本课则开辟另一条经典量化赛道——配对交易与统计套利。通过 Engle-Granger 协整检验与 OU 随机过程，捕捉同行业双子星价差的均值回归；回到多因子主线后，下一课（L04）将探讨如何用机器学习将数十个因子合成为最终信号。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m05_l03">Open Interactive Lesson</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m05_l03" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Distinguish spurious price correlation from true long-run cointegration and estimate Ornstein-Uhlenbeck mean-reversion half-lives.</li><li>Mastery Standard: Parameterize Z-score entry/exit bands and hard 3.5-sigma structural-break stop-losses to prevent ruin when pair relationships break.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：深刻理解伪相关与长期协整（Cointegration）的本质区别。</li><li>掌握标准：熟练设定 3.5 倍标准差结构断裂硬止损</li></ul>
-      <h2>First-Principles Intuition</h2><p>什么是“相关性”与“协整（Cointegration）”的区别？两个陌生人碰巧同路往东走了十分钟，这叫“相关性”，下一个路口他们就会分道扬镳越走越远；而一个主人牵着一条拴着狗绳的小狗散步，小狗一会儿往前跑两步、一会儿往后退两步，但因为有“狗绳（共同的基本面供需链）”拴着，每当小狗离主人超过 3 米远时，狗绳必然把它拉回主人身边！配对交易就是找到被狗绳拴住的两只股票（如工商银行与建设银行），当它们价差拉大时，卖掉跑得快的、买进落后的，稳赚价差缩小的钱。</p>
-      <h2>Core Review Questions</h2><ul><li>伪相关（Spurious Correlation）与协整（Cointegration）的本质对立：两只股票的价格序列相关系数可能高达 0.98，但它们为什么在配对套利中仍然可能会导致毁灭性的单边发散穿仓？请从单位根过程 $I(1)$ 与均值平稳 $I(0)$ 的鞅性质推导 Engle-Granger 协整检验的第一性原理。</li><li>Ornstein-Uhlenbeck (OU) 均值回归速率 $\theta$ 与半衰期 $T_{\text{half}}$ 的资金管理约束：在套利交易中，若通过 AR(1) 离散化估算的价差半衰期高达 120 个交易日，为什么该配对对于高换手量化基金而言是“不可交易的”？持仓时间过长会引入哪些致命的宏观体制漂移风险？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Distinguish spurious price correlation from true long-run cointegration and estimate Ornstein-Uhlenbeck mean-reversion half-lives.</li><li>Mastery Standard: Parameterize Z-score entry/exit bands and hard 3.5-sigma structural-break stop-losses to prevent ruin when pair relationships break.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：深刻理解伪相关与长期协整（Cointegration）的本质区别。</li><li>掌握标准：熟练设定 3.5 倍标准差结构断裂硬止损</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>什么是“相关性”与“协整（Cointegration）”的区别？两个陌生人碰巧同路往东走了十分钟，这叫“相关性”，下一个路口他们就会分道扬镳越走越远；而一个主人牵着一条拴着狗绳的小狗散步，小狗一会儿往前跑两步、一会儿往后退两步，但因为有“狗绳（共同的基本面供需链）”拴着，每当小狗离主人超过 3 米远时，狗绳必然把它拉回主人身边！配对交易就是找到被狗绳拴住的两只股票（如工商银行与建设银行），当它们价差拉大时，卖掉跑得快的、买进落后的，稳赚价差缩小的钱。</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>伪相关（Spurious Correlation）与协整（Cointegration）的本质对立：两只股票的价格序列相关系数可能高达 0.98，但它们为什么在配对套利中仍然可能会导致毁灭性的单边发散穿仓？请从单位根过程 $I(1)$ 与均值平稳 $I(0)$ 的鞅性质推导 Engle-Granger 协整检验的第一性原理。</li><li>Ornstein-Uhlenbeck (OU) 均值回归速率 $\theta$ 与半衰期 $T_{\text{half}}$ 的资金管理约束：在套利交易中，若通过 AR(1) 离散化估算的价差半衰期高达 120 个交易日，为什么该配对对于高换手量化基金而言是“不可交易的”？持仓时间过长会引入哪些致命的宏观体制漂移风险？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l02.html">Previous: Fama-French &amp; Barra Multi-Factor Risk Attribution</a><a class="ed-btn ed-btn-sm" href="m05_l04.html">Next: Machine Learning Factor Synthesis &amp; Purged CV</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l02.html" data-i18n-zh="上一课：Barra 多因子风险归因" data-i18n-en="Previous: Fama-French &amp; Barra Multi-Factor Risk Attribution">上一课：Barra 多因子风险归因</a><a class="ed-btn ed-btn-sm" href="m05_l04.html" data-i18n-zh="下一课：机器学习因子合成与防过拟合" data-i18n-en="Next: Machine Learning Factor Synthesis &amp; Purged CV">下一课：机器学习因子合成与防过拟合</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m05_l03", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m05_l03";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m05_l03",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m05_l03'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

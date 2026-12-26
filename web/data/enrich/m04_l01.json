@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m04/m04_l01_cover.webp",
     "comic": "assets/visuals/m04/m04_l01_comic.webp"
+  },
+  "en": {
+    "title": "Market Structure, Stage Analysis & Trend Breakouts",
+    "feynman": {
+      "hook_question": "Why does price collapse first while every indicator still glows green?",
+      "everyday_scene": "A veteran market-stall owner ignores forecasts and tracks only each day's highest and lowest prices. If highs keep rising and pullback lows keep rising too, he stocks more. The day a low suddenly breaks below the last few days, he closes the stall at once, because the buyers have left.",
+      "jargon_bridge": [
+        {
+          "plain": "Each day's highest price",
+          "term": "Swing high",
+          "role": "The ceiling marking buyer strength"
+        },
+        {
+          "plain": "The pullback low",
+          "term": "Swing low",
+          "role": "The buyers' last defensive lifeline"
+        },
+        {
+          "plain": "A low breaking prior days",
+          "term": "Change of character (CHoCH)",
+          "role": "Trend regime change; time to exit"
+        }
+      ],
+      "mnemonic": "Higher highs and higher lows; break the low, and out you go"
+    },
+    "interactive_toy": {
+      "archetype": "quadrant_clock",
+      "title": "Swing High-Low Structure Machine",
+      "subtitle": "Drag new highs and lows to see trend health from 0 to 100",
+      "output_label": "Trend health score",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Change in swing highs",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Change in swing lows",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": 0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "Nasdaq top, 2000",
+          "values": {
+            "s1": -60,
+            "s2": -80
+          },
+          "note": "Lower highs, lows break down; health falls to 15 pts"
+        },
+        {
+          "label": "Bear-market bottom, 2009",
+          "values": {
+            "s1": 70,
+            "s2": 60
+          },
+          "note": "Higher lows, new highs break out; health rises to 83 pts"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Trend is highs and lows. Indicators are just late shadows.",
+      "plain_intuition": "Higher highs plus higher lows mean an intact uptrend. A close above the prior high is a trend breakout; a close below the latest higher low is a regime change. Trust closing bodies, never intraday pokes.",
+      "metaphor": "Indicators are the rear-view mirror; swing highs and lows are the windshield."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "The 80% Steady Compounding Core",
+        "actions": [
+          "Hold the core only while weekly highs and lows rise together",
+          "Halve the core on a close below the latest higher low",
+          "Confirm on daily closes only; ignore intraday pokes"
+        ],
+        "metrics_threshold": "Green: highs and lows both rising. Red: a close below the latest low."
+      },
+      "spec_20": {
+        "title": "The 20% Asymmetric Speculative Sleeve",
+        "asymmetric_setups": [
+          "Add on a retest that holds after a high-volume closing breakout",
+          "Short a failed retest after a key low breaks"
+        ],
+        "risk_cap": "Risk at most 1.5% of net worth per trade; size spot from stop distance",
+        "invalidation": "Exit at once on a close back through the key high or low"
+      }
+    },
+    "war_story": {
+      "title": "The Nasdaq Bubble Bursts",
+      "year": "2000",
+      "signal_on_tape": "After a climax high, highs stopped rising, then price closed below the latest higher low",
+      "turning_point": "Even after the structure flipped, dip-buyers held on while the index trended down nearly 80%.",
+      "a9_takeaway": "Break the lifeline, exit first. Bottom-fish only on new structure."
+    },
+    "a9_checklist": [
+      {
+        "id": "m04_l01_c1",
+        "item": "Mark the latest two swing highs and lows",
+        "threshold": "2 bars each side to confirm"
+      },
+      {
+        "id": "m04_l01_c2",
+        "item": "Check highs and lows rising together",
+        "threshold": "Both rising means uptrend"
+      },
+      {
+        "id": "m04_l01_c3",
+        "item": "Breakouts need a closing body above the prior high",
+        "threshold": "Intraday pokes do not count"
+      },
+      {
+        "id": "m04_l01_c4",
+        "item": "Cut size on a break of the latest low",
+        "threshold": "Act on the confirming close"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Stacking a dozen indicators, waiting for resonance",
+        "a9_lens": "Read high-low structure first; indicators are reference only"
+      },
+      {
+        "retail_trap": "Chasing an intraday poke above the prior high",
+        "a9_lens": "Wait for a daily closing body to hold above it"
+      },
+      {
+        "retail_trap": "Calling a broken low a healthy shakeout",
+        "a9_lens": "Regime change means exit first and keep the profit"
+      }
+    ],
+    "playable_case": {
+      "title": "The Lifeline at the Bubble Top",
+      "codename": "Night of the Break",
+      "briefing": "A hot index has risen for years, highs keep refreshing, and retail indicators glow green. Then one large down candle closes through the latest pullback low.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - High-Level Chop",
+          "situation": "Highs stop rising, the low still holds, and indicators remain bullish.",
+          "signals": [
+            {
+              "label": "Swing high",
+              "value": "No new high",
+              "tone": "warn"
+            },
+            {
+              "label": "Swing low",
+              "value": "Still rising",
+              "tone": "bull"
+            },
+            {
+              "label": "Indicators",
+              "value": "All green",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold core, stop below the low",
+              "detail": "Hold core, stop below the low",
+              "return_pct": 2.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Structure is intact, so hold, but pre-set the lifeline."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small long, exit if the low breaks",
+              "detail": "Small long, exit if the low breaks",
+              "return_pct": 4.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Payoff is acceptable and the stop locks the risk."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "All indicators green: chase big",
+              "detail": "All indicators green: chase big",
+              "return_pct": -8.0,
+              "drawdown_pct": 12.0,
+              "feedback": "Lagging indicators instead of structure get buried by reversals."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - The Lifeline Breaks",
+          "situation": "A large down candle closes below the latest higher low.",
+          "signals": [
+            {
+              "label": "Structure",
+              "value": "Regime change",
+              "tone": "bear"
+            },
+            {
+              "label": "Close",
+              "value": "Body breaks down",
+              "tone": "bear"
+            },
+            {
+              "label": "Indicators",
+              "value": "Starting to turn",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Halve the core, keep cash",
+              "detail": "Halve the core, keep cash",
+              "return_pct": -1.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Survival first; a confirmed reversal ends the romance."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Short a failed retest, small size",
+              "detail": "Short a failed retest, small size",
+              "return_pct": 9.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Trade with the new structure, stop above the break."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Call it a shakeout, buy the dip",
+              "detail": "Call it a shakeout, buy the dip",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Fighting structure makes losses accelerate on themselves."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Downtrend",
+          "situation": "Rally highs stay below the prior high and lows keep stepping down.",
+          "signals": [
+            {
+              "label": "Highs",
+              "value": "Stepping lower",
+              "tone": "bear"
+            },
+            {
+              "label": "Lows",
+              "value": "Stepping lower",
+              "tone": "bear"
+            },
+            {
+              "label": "Sentiment",
+              "value": "Panic spreading",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Stay in cash, wait for new structure",
+              "detail": "Stay in cash, wait for new structure",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Do not catch knives; cash is also a position."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small short into rallies near prior lows",
+              "detail": "Small short into rallies near prior lows",
+              "return_pct": 11.0,
+              "drawdown_pct": 4.0,
+              "feedback": "In a downtrend, only short the rallies with the trend."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Down so much it must bounce: go big",
+              "detail": "Down so much it must bounce: go big",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Without new high-low structure, bottom-fishing is guessing."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The 2000 Nasdaq bubble collapse",
+        "lesson_summary": "Those who read structure and exited kept their profits; dip-buyers who held on were run over by trend.",
+        "historical_event": "The 2000 Nasdaq bubble collapse",
+        "period": "2000",
+        "asset_focus": "Multi-asset portfolios and core risk names",
+        "what_actually_happened": "Those who read structure and exited kept their profits; dip-buyers who held on were run over by trend.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m04_l01_q1",
+        "scenario": "What structure defines an intact uptrend?",
+        "options": [
+          "An indicator golden cross",
+          "Highs and lows rising together",
+          "Expanding volume",
+          "Bullish moving-average alignment"
+        ],
+        "correct_index": 1,
+        "explanation": "The Dow-theory core: higher highs and higher lows."
+      },
+      {
+        "id": "m04_l01_q2",
+        "scenario": "How is a valid breakout above a prior high confirmed?",
+        "options": [
+          "An intraday poke",
+          "A high-volume closing body above it",
+          "An indicator breakout",
+          "A gap-up open"
+        ],
+        "correct_index": 1,
+        "explanation": "Only closing bodies count; intraday pokes are mostly false breakouts."
+      },
+      {
+        "id": "m04_l01_q3",
+        "scenario": "A close below the latest higher low means what?",
+        "options": [
+          "The shakeout is over",
+          "A structural regime change",
+          "A chance to add",
+          "Indicator divergence"
+        ],
+        "correct_index": 1,
+        "explanation": "The buyers' lifeline is smashed; exit or cut size."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m04_l01_fc1",
+        "front": "Highs and lows are both rising. What does that mean?",
+        "back_answer": "The uptrend is intact; holding is fine.",
+        "back_mnemonic": "Higher highs and higher lows",
+        "back_action": "Hold the core, stop below the low"
+      },
+      {
+        "id": "m04_l01_fc2",
+        "front": "Price pokes above the prior high intraday. Chase it?",
+        "back_answer": "No. Wait for a closing body to confirm.",
+        "back_mnemonic": "A poke is not a hold",
+        "back_action": "Consider adding only after a close above"
+      },
+      {
+        "id": "m04_l01_fc3",
+        "front": "Price closes below the latest low. Now what?",
+        "back_answer": "Structure has flipped; cut and exit at once.",
+        "back_mnemonic": "Break the low, out you go",
+        "back_action": "Halve the core, close the speculative sleeve"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Indicators vs Structure",
+      "caption": "Indicators arrive late; structure speaks first",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind euphoria",
+          "bubble": "All indicators green. Charge!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "The low broke. I am out."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He is trapped. I kept my capital."
+        }
+      ]
+    }
   }
 }

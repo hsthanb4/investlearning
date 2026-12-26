@@ -42,6 +42,19 @@ THEME_BOOT_SCRIPT = (
     "</script>"
 )
 
+LOCALE_BOOT_SCRIPT = (
+    "<script>"
+    "(function(){try{"
+    "var p=new URLSearchParams(window.location.search);"
+    "var ql=(p.get('lang')||'').toLowerCase();"
+    "var sl=localStorage.getItem('investlearning_locale');"
+    "var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));"
+    "document.documentElement.setAttribute('data-locale',loc);"
+    "document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');"
+    "}catch(e){}})();"
+    "</script>"
+)
+
 BRAND_MARK_SVG = (
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
     'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'
@@ -144,19 +157,27 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         meta_desc = truncate(f"{title_en} ({title}) — {mod_en}: {summary_source}", 165)
 
         qa_items = [strip_html(item.get("q", "")) for item in lesson.get("qa", []) if item.get("q")]
+        prev_lesson = flat[idx - 1][1] if idx > 0 else None
+        next_lesson = flat[idx + 1][1] if idx + 1 < len(flat) else None
         prev_link = (
-            f'<a class="ed-btn ed-btn-sm" href="{flat[idx - 1][1]["id"]}.html">Previous: {esc(flat[idx - 1][1].get("title_en", flat[idx - 1][1]["title"]))}</a>'
-            if idx > 0
+            f'<a class="ed-btn ed-btn-sm" href="{prev_lesson["id"]}.html" '
+            f'data-i18n-zh="上一课：{esc(prev_lesson["title"])}" '
+            f'data-i18n-en="Previous: {esc(prev_lesson.get("title_en", prev_lesson["title"]))}">'
+            f'上一课：{esc(prev_lesson["title"])}</a>'
+            if prev_lesson
             else "<span></span>"
         )
         next_link = (
-            f'<a class="ed-btn ed-btn-sm" href="{flat[idx + 1][1]["id"]}.html">Next: {esc(flat[idx + 1][1].get("title_en", flat[idx + 1][1]["title"]))}</a>'
-            if idx + 1 < len(flat)
+            f'<a class="ed-btn ed-btn-sm" href="{next_lesson["id"]}.html" '
+            f'data-i18n-zh="下一课：{esc(next_lesson["title"])}" '
+            f'data-i18n-en="Next: {esc(next_lesson.get("title_en", next_lesson["title"]))}">'
+            f'下一课：{esc(next_lesson["title"])}</a>'
+            if next_lesson
             else "<span></span>"
         )
         has_en_deepdive = lid in EN_FLAGSHIP_BY_ID
         deepdive_cta = (
-            f'<a class="ed-btn" href="../en/lessons/{esc(lid)}.html">Read Native English Deep Dive</a>'
+            f'<a class="ed-btn i18n-en-only" href="../en/lessons/{esc(lid)}.html">Read Native English Deep Dive</a>'
             if has_en_deepdive
             else ""
         )
@@ -187,28 +208,30 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         }
 
         obj_en_html = (
-            "<h2>Learning Objectives (English)</h2><ul>" + "".join(f"<li>{esc(o)}</li>" for o in objectives_en) + "</ul>"
+            '<div class="i18n-en-only"><h2>Learning Objectives</h2><ul>' + "".join(f"<li>{esc(o)}</li>" for o in objectives_en) + "</ul></div>"
             if objectives_en
             else ""
         )
         obj_zh_html = (
-            "<h2>学习目标 (中文)</h2><ul>" + "".join(f"<li>{esc(o)}</li>" for o in objectives) + "</ul>"
+            '<div class="i18n-zh-only"><h2>本课学习目标</h2><ul>' + "".join(f"<li>{esc(o)}</li>" for o in objectives) + "</ul></div>"
             if objectives
             else ""
         )
         qa_html = (
-            "<h2>Core Review Questions</h2><ul>" + "".join(f"<li>{esc(q)}</li>" for q in qa_items) + "</ul>"
+            '<div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul>' + "".join(f"<li>{esc(q)}</li>" for q in qa_items) + "</ul></div>"
             if qa_items
             else ""
         )
-        analogy_html = f"<h2>First-Principles Intuition</h2><p>{esc(analogy)}</p>" if analogy else ""
-        summary_en_html = f"<p><strong>English Overview:</strong> {esc(summary_en)}</p>" if summary_en else ""
-        bridge_html = f"<p><strong>Curriculum Context (中文脉络):</strong> {esc(bridge)}</p>" if bridge else ""
+        analogy_html = f'<div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>{esc(analogy)}</p></div>' if analogy else ""
+        summary_en_html = f'<p class="i18n-en-only"><strong>Overview:</strong> {esc(summary_en)}</p>' if summary_en else ""
+        bridge_html = f'<p class="i18n-zh-only"><strong>课程脉络：</strong>{esc(bridge)}</p>' if bridge else ""
+        time_zh = str(lesson.get("time", "35 分钟"))
+        time_en = time_zh.replace("分钟", "min")
 
         og_img = f"{BASE_URL}/assets/og/{lid}.png" if has_en_deepdive else f"{BASE_URL}/assets/og/home-en.png"
         has_enrich = (WEB_DIR / "data" / "enrich" / f"{lid}.json").is_file()
         dojo_css_tag = (
-            f'\n  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">\n  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">'
+            f'\n  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">\n  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">'
             if has_enrich
             else ""
         )
@@ -221,30 +244,68 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         academic_id_attr = ' id="staticAcademicSection"' if has_enrich else ""
         dojo_boot_script = (
             f"""
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {{
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich({json.dumps(lid)}, '../').then(function(enrichData) {{
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = {json.dumps(lid)};
+      function activeLocale() {{
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }}
+      function syncStaticI18n() {{
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {{
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        }});
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {{
+          a.setAttribute('href', spaHref);
+        }});
+      }}
+      function mountDojo() {{
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({{
-          lessonId: {json.dumps(lid)},
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#{esc(lid)}'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         }});
-      }});
+      }}
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {{
+        locBtn.addEventListener('click', function() {{
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try {{ localStorage.setItem('investlearning_locale', next); }} catch (e) {{}}
+          syncStaticI18n();
+          mountDojo();
+        }});
+      }}
+      if (typeof window.A9Dojo !== 'undefined') {{
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {{
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        }});
+      }}
     }})();
   </script>"""
             if has_enrich
             else ""
         )
         page_html = f"""<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -263,6 +324,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <meta name="twitter:image" content="{og_img}">
   {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
+  {LOCALE_BOOT_SCRIPT}
   <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">{dojo_css_tag}
   <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
 </head>
@@ -274,13 +336,13 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#{esc(lid)}" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#{esc(lid)}" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -288,21 +350,21 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module {esc(mod['num'])} · {esc(mod_en)} · Lesson {esc(lesson['num'])}</div>
-      <h1>{esc(title_en)}</h1>
-      <p class="ed-subtitle">{esc(title)}</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 {esc(mod['num'])} · {esc(mod['title'])} · 第 {esc(lesson['num'])} 课" data-i18n-en="Module {esc(mod['num'])} · {esc(mod_en)} · Lesson {esc(lesson['num'])}">模块 {esc(mod['num'])} · {esc(mod['title'])} · 第 {esc(lesson['num'])} 课</div>
+      <h1 class="i18n-zh-only">{esc(title)}</h1>
+      <h1 class="i18n-en-only">{esc(title_en)}</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: {esc(lid)}</span>
-        <span class="ed-pill">{esc(mod['title'])}</span>
-        <span class="ed-pill">{esc(lesson.get('time', '35 min'))}</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="{esc(mod['title'])}" data-i18n-en="{esc(mod_en)}">{esc(mod['title'])}</span>
+        <span class="ed-pill" data-i18n-zh="{esc(time_zh)}" data-i18n-en="{esc(time_en)}">{esc(time_zh)}</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
       {summary_en_html}
       {bridge_html}
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#{esc(lid)}">Open Interactive Lesson</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#{esc(lid)}" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         {deepdive_cta}
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>{dojo_mount_html}
 
@@ -314,7 +376,8 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
     <div class="ed-pager">{prev_link}{next_link}</div>
@@ -322,12 +385,12 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>

@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m09/m09_l04_cover.webp",
     "comic": "assets/visuals/m09/m09_l04_comic.webp"
+  },
+  "en": {
+    "title": "Corporate Spinoffs & Net-Net Deep Value Arbitrage",
+    "feynman": {
+      "hook_question": "The wallet is worth more than the shop. Who is dumping it?",
+      "everyday_scene": "A big mall hands a small shop to its shareholders. Big institutions say it is too small to fit their rules and dump it in week one. The till holds more cash than the asking price. You buy cheap, wait for the dumping to end, and price drifts back to real worth.",
+      "jargon_bridge": [
+        {
+          "plain": "Mall hands out a small shop",
+          "term": "Corporate spinoff",
+          "role": "Subsidiary lists separately, distributed to shareholders"
+        },
+        {
+          "plain": "Too small, dumped blindly",
+          "term": "Institutional forced selling",
+          "role": "Market cap too small for mandates; holders must sell"
+        },
+        {
+          "plain": "More cash than the price",
+          "term": "Net cash above market cap",
+          "role": "Liquidation value gives a huge margin of safety"
+        }
+      ],
+      "mnemonic": "Spun-off shop they scorn; cash above price, pick it up"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Cigar-Butt Safety Scale",
+      "subtitle": "Drag net-cash share and institutional dumping; see mispricing depth",
+      "output_label": "Margin of safety score",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Net cash / market cap",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "default": 120,
+          "unit": "%",
+          "weight": 0.5
+        },
+        {
+          "id": "s2",
+          "label": "Institutional dumping",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 70,
+          "unit": "pts",
+          "weight": 0.3
+        }
+      ],
+      "presets": [
+        {
+          "label": "Spinoff week-one crater",
+          "values": {
+            "s1": 130,
+            "s2": 90
+          },
+          "note": "Net cash exceeds market cap while institutions dump blindly; deepest mispricing"
+        },
+        {
+          "label": "Ordinary below-book trap",
+          "values": {
+            "s1": 20,
+            "s2": 10
+          },
+          "note": "Cheap with no cash cushion may be a value trap"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Pick up good companies institutions are forced to throw away.",
+      "plain_intuition": "Spinoffs are too small for institutional mandates and get dumped. If net cash exceeds market cap, margin of safety is huge; buy diversified and wait for reversion.",
+      "metaphor": "Like finding an unopened wallet beside a trash can."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Only names with net cash near or above market cap",
+          "Hold at least ten cigar-butt stocks, equal weight",
+          "Qualify only if still cheap after liquidation haircuts"
+        ],
+        "metrics_threshold": "Green: net cash at least market cap; Red: persistent cash burn, no catalyst"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Sleeve",
+        "asymmetric_setups": [
+          "Buy in tranches during week-one institutional dumping",
+          "Add when management owns heavily and buybacks catalyze"
+        ],
+        "risk_cap": "Worst loss per name capped at 1.5% of net worth, no leverage",
+        "invalidation": "Exit at once if cash burns away, fraud appears, or delisting threatens"
+      }
+    },
+    "war_story": {
+      "title": "Greenblatt's Spinoff Playbook",
+      "year": "1997",
+      "signal_on_tape": "A giant group spun off a small subsidiary; institutions dumped it over size limits",
+      "turning_point": "Subsidiary managers got equity incentives; after dumping ended, price reverted toward real value",
+      "a9_takeaway": "Cheapness made by forced sellers is real cheapness."
+    },
+    "a9_checklist": [
+      {
+        "id": "m09_l04_c1",
+        "item": "Compute net cash versus market cap",
+        "threshold": "Net cash at least market cap first"
+      },
+      {
+        "id": "m09_l04_c2",
+        "item": "Value with haircut liquidation formula",
+        "threshold": "Price below liquidation value"
+      },
+      {
+        "id": "m09_l04_c3",
+        "item": "Confirm selling comes from mandate limits",
+        "threshold": "Not a fundamental blowup"
+      },
+      {
+        "id": "m09_l04_c4",
+        "item": "Hold diversified, wait for catalysts",
+        "threshold": "At least 10 names, equal weight"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Treating every below-book stock as a cigar butt",
+        "a9_lens": "Below book without net cash is often a trap"
+      },
+      {
+        "retail_trap": "Concentrating in one cigar butt to double money",
+        "a9_lens": "Cigar butts work as a diversified basket, not single miracles"
+      },
+      {
+        "retail_trap": "Ignoring cash authenticity and burn rate",
+        "a9_lens": "Losses burn cash away and the margin vanishes"
+      }
+    ],
+    "playable_case": {
+      "title": "The Spun-Off Shop Game",
+      "codename": "Cigar-Butt Wallet",
+      "briefing": "A $50 billion group spins off a $500 million subsidiary. Institutions call it too small and dump it in week one; its net cash exceeds its market cap.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Spinoff Week One",
+          "situation": "Institutions dump at market; the stock falls 30% in a week.",
+          "signals": [
+            {
+              "label": "Net cash",
+              "value": "Above market cap",
+              "tone": "bull"
+            },
+            {
+              "label": "Institutional selling",
+              "value": "Mandate limits",
+              "tone": "warn"
+            },
+            {
+              "label": "Weekly fall",
+              "value": "30%",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy several mispriced cigar butts, diversified",
+              "detail": "Buy several mispriced cigar butts, diversified",
+              "return_pct": 8.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Margin of safety plus diversification; wait for reversion."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Buy the hardest-dumped name in tranches",
+              "detail": "Buy the hardest-dumped name in tranches",
+              "return_pct": 15.0,
+              "drawdown_pct": 10.0,
+              "feedback": "Deepest mispricing pays best; size stays controlled."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-sell alongside institutions",
+              "detail": "Panic-sell alongside institutions",
+              "return_pct": -20.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Mistaking forced-seller prices for real value."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Dumping Fades",
+          "situation": "Selling volume shrinks; management buys shares and announces a buyback.",
+          "signals": [
+            {
+              "label": "Selling volume",
+              "value": "Shrinking clearly",
+              "tone": "bull"
+            },
+            {
+              "label": "Management",
+              "value": "Buying, buyback",
+              "tone": "bull"
+            },
+            {
+              "label": "Valuation",
+              "value": "Still below book",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold by plan, wait for catalysts",
+              "detail": "Hold by plan, wait for catalysts",
+              "return_pct": 10.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Catalysts arrive; margin of safety starts paying."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add moderately to buyback names",
+              "detail": "Add moderately to buyback names",
+              "return_pct": 18.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Aligned management incentives strengthen the payoff."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Sell everything on the first uptick",
+              "detail": "Sell everything on the first uptick",
+              "return_pct": 3.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Surrendering most upside at reversion's starting line."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Value Reversion",
+          "situation": "Price climbs back above book value; the net-cash edge is gone.",
+          "signals": [
+            {
+              "label": "Share price",
+              "value": "Above book value",
+              "tone": "bull"
+            },
+            {
+              "label": "Margin of safety",
+              "value": "Mostly gone",
+              "tone": "warn"
+            },
+            {
+              "label": "Gain",
+              "value": "Already doubled",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Sell in tranches, rotate into new cigar butts",
+              "detail": "Sell in tranches, rotate into new cigar butts",
+              "return_pct": 12.0,
+              "drawdown_pct": 3.0,
+              "feedback": "When cheapness vanishes, swap into the next cheap name."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Keep a small position for earnings upside",
+              "detail": "Keep a small position for earnings upside",
+              "return_pct": 8.0,
+              "drawdown_pct": 8.0,
+              "feedback": "Small size plays growth; the bulk is banked."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Double down full size after doubling",
+              "detail": "Double down full size after doubling",
+              "return_pct": -18.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Once a cigar butt turns hot, margin of safety turns negative."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Spinoff mispricing opportunities Greenblatt revealed in 1997",
+        "lesson_summary": "Diversified net-cash cigar butts bought from forced sellers win; concentration and chasing after doubling lose most.",
+        "historical_event": "Spinoff mispricing opportunities Greenblatt revealed in 1997",
+        "period": "1997",
+        "asset_focus": "Multi-asset portfolio with core risk controls",
+        "what_actually_happened": "Diversified net-cash cigar butts bought from forced sellers win; concentration and chasing after doubling lose most.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m09_l04_q1",
+        "scenario": "Main cause of a spinoff's week-one plunge is usually?",
+        "options": [
+          "Earnings blowup",
+          "Forced selling from mandate limits",
+          "Retail dislike",
+          "Industry decline"
+        ],
+        "correct_index": 1,
+        "explanation": "Too small for institutional whitelists; mandates force blind selling."
+      },
+      {
+        "id": "m09_l04_q2",
+        "scenario": "Which cigar butt has the highest margin of safety?",
+        "options": [
+          "Below book but burning cash",
+          "Net cash above market cap",
+          "Hot, richly valued",
+          "Just hit limit-up"
+        ],
+        "correct_index": 1,
+        "explanation": "Net cash exceeds market cap; even liquidation value beats the price."
+      },
+      {
+        "id": "m09_l04_q3",
+        "scenario": "Correct way to run a cigar-butt portfolio?",
+        "options": [
+          "Full size in one name",
+          "Ten-plus names, equal weight",
+          "Add leverage",
+          "Only the single cheapest"
+        ],
+        "correct_index": 1,
+        "explanation": "Any one name may be a trap; the basket reverts on average."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m09_l04_fc1",
+        "front": "Institutions dump a spinoff in week one. Check first?",
+        "back_answer": "Whether net cash exceeds market cap.",
+        "back_mnemonic": "Cash above price, pick it up",
+        "back_action": "Only with enough margin, buy diversified in tranches"
+      },
+      {
+        "id": "m09_l04_fc2",
+        "front": "Below-book stock looks cheap. Buy directly?",
+        "back_answer": "No. Check cash and burn rate first.",
+        "back_mnemonic": "Cheap without cash is a trap",
+        "back_action": "Qualify only if cheap after liquidation haircuts"
+      },
+      {
+        "id": "m09_l04_fc3",
+        "front": "Cigar butt doubled above book value. Now what?",
+        "back_answer": "Margin of safety is gone; sell in tranches.",
+        "back_mnemonic": "Cheapness gone, rotate on",
+        "back_action": "Swap into the next net-cash cigar butt"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: The Scorned Shop",
+      "caption": "What institutions throw away may be a wallet",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind scorn",
+          "bubble": "Too small. Throw it away!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Cash exceeds the asking price."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He threw a wallet. I doubled."
+        }
+      ]
+    }
   }
 }

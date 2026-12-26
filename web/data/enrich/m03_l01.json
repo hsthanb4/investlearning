@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m03/m03_l01_cover.webp",
     "comic": "assets/visuals/m03/m03_l01_comic.webp"
+  },
+  "en": {
+    "title": "Three-Statement Reconciliation & Five-Factor DuPont",
+    "feynman": {
+      "hook_question": "How does a wildly profitable company die overnight?",
+      "everyday_scene": "A shop owner brags about a huge year, but his drawer holds only customer IOUs and almost no money reached his bank account, so rent day finds him empty-handed. The shop next door earns less, yet every sale is cash, and its foundation keeps thickening.",
+      "jargon_bridge": [
+        {
+          "plain": "IOUs in the drawer",
+          "term": "Accounts receivable",
+          "role": "Profit booked, cash missing: a danger sign"
+        },
+        {
+          "plain": "Money actually hitting the bank",
+          "term": "Operating cash flow",
+          "role": "Cash-basis lifeline, hardest to fake"
+        },
+        {
+          "plain": "Returns propped up by borrowing",
+          "term": "Equity multiplier leverage",
+          "role": "High leverage can fake a high return"
+        }
+      ],
+      "mnemonic": "Profit is makeup, cash is breath; levered returns flirt with death."
+    },
+    "interactive_toy": {
+      "archetype": "reservoir_flow",
+      "title": "Paper-Wealth Detector",
+      "subtitle": "Drag profit cash content and leverage to see financial health",
+      "output_label": "Financial health (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Cash in profits",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Borrowing leverage",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": -0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "Lehman Brothers, 2008",
+          "values": {
+            "s1": -80,
+            "s2": 90
+          },
+          "note": "Paper profit, cash drained: health near 8"
+        },
+        {
+          "label": "Cash-cow company",
+          "values": {
+            "s1": 90,
+            "s2": -70
+          },
+          "note": "Profits are cash, low leverage: health near 90"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "The balance sheet is the foundation; cash flow is the lifeline",
+      "plain_intuition": "DuPont splits return into net margin times turnover times equity multiplier. High return driven by leverage alone is a trap, and profit without operating cash flow is paper wealth. Reconcile all three statements and you see through it at a glance.",
+      "metaphor": "The income statement is makeup; cash flow is the heartbeat."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "The 80% Steady Compounding Core",
+        "actions": [
+          "Admit to the core only if operating cash flow beats net profit persistently",
+          "Exclude leverage-driven names with an excessive equity multiplier",
+          "Cut weight when receivables grow far faster than revenue"
+        ],
+        "metrics_threshold": "Green: cash flow above net profit. Red: positive profit, negative cash flow."
+      },
+      "spec_20": {
+        "title": "The 20% Asymmetric Speculation Sleeve",
+        "asymmetric_setups": [
+          "Accumulate when cash flow repairs but valuation still lags",
+          "Short or buy puts ahead of a paper-wealth blowup"
+        ],
+        "risk_cap": "Max loss per trade 1.5% of net worth; options cap the downside",
+        "invalidation": "Cash flow turns positive and leverage falls: cover shorts"
+      }
+    },
+    "war_story": {
+      "title": "Lehman Died of Cash-Flow Drought",
+      "year": "2008",
+      "signal_on_tape": "Its final quarterly report still showed hundreds of millions in paper profit while bad loans had drained operating cash flow",
+      "turning_point": "Unable to repay overnight funding, it collapsed into bankruptcy within 72 hours",
+      "a9_takeaway": "Read cash flow first, the income statement second"
+    },
+    "a9_checklist": [
+      {
+        "id": "m03_l01_c1",
+        "item": "Compare operating cash flow with net profit",
+        "threshold": "Cash flow above net profit"
+      },
+      {
+        "id": "m03_l01_c2",
+        "item": "Split return into three factors, find the driver",
+        "threshold": "Leverage-only drive: warning"
+      },
+      {
+        "id": "m03_l01_c3",
+        "item": "Check receivables growth versus revenue growth",
+        "threshold": "Receivables far outpacing revenue: danger"
+      },
+      {
+        "id": "m03_l01_c4",
+        "item": "Verify assets equal liabilities plus equity",
+        "threshold": "The statements must reconcile"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Chasing fast net-profit growth alone",
+        "a9_lens": "Check whether cash actually arrived"
+      },
+      {
+        "retail_trap": "Treating high return as a great company",
+        "a9_lens": "Split the three factors; is leverage propping it up?"
+      },
+      {
+        "retail_trap": "Holding calmly because the income statement shines",
+        "a9_lens": "Drained cash flow can kill suddenly"
+      }
+    ],
+    "playable_case": {
+      "title": "Funeral for Paper Wealth",
+      "codename": "The IOU Shop",
+      "briefing": "A large institution reports hundreds of millions in paper profit and a firm share price, but operating cash flow stays negative, leverage is extreme, and overnight funding keeps it alive.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Paper prosperity",
+          "situation": "Net profit gleams, cash flow is negative",
+          "signals": [
+            {
+              "label": "Net profit",
+              "value": "Hundreds of millions",
+              "tone": "bull"
+            },
+            {
+              "label": "Operating cash flow",
+              "value": "Persistently negative",
+              "tone": "bear"
+            },
+            {
+              "label": "Leverage",
+              "value": "Extreme",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "No core position; cash is king",
+              "detail": "No core position; cash is king",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Never touch paper wealth; survival first"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small position in put options",
+              "detail": "Small position in put options",
+              "return_pct": 8.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Capped loss, favorable odds on a blowup"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Chase profit growth with size",
+              "detail": "Chase profit growth with size",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Fooled by the makeup; the lifeline is cut"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Living on overnight funding",
+          "situation": "Rolling overnight money as bad debts surface",
+          "signals": [
+            {
+              "label": "Funding",
+              "value": "Overnight borrowing",
+              "tone": "bear"
+            },
+            {
+              "label": "Receivables",
+              "value": "Bad debts surging",
+              "tone": "bear"
+            },
+            {
+              "label": "Share price",
+              "value": "Starting to slip",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold cash and wait",
+              "detail": "Hold cash and wait",
+              "return_pct": 1.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Do not catch a blowup knife"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add puts with capped risk",
+              "detail": "Add puts with capped risk",
+              "return_pct": 15.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Cash drought is irreversible; odds widen"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "It fell, it is cheap: buy the dip",
+              "detail": "It fell, it is cheap: buy the dip",
+              "return_pct": -20.0,
+              "drawdown_pct": 28.0,
+              "feedback": "Cheap is the trap; the foundation is hollow"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Collapse in 72 hours",
+          "situation": "Funding cannot be repaid; bankruptcy is declared",
+          "signals": [
+            {
+              "label": "Repayment",
+              "value": "Failed",
+              "tone": "bear"
+            },
+            {
+              "label": "Share price",
+              "value": "Collapsed",
+              "tone": "bear"
+            },
+            {
+              "label": "Cash",
+              "value": "Drained",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cash intact; hunt a real cash cow",
+              "detail": "Cash intact; hunt a real cash cow",
+              "return_pct": 5.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Dodged the blowup; point the core at cash earners"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in puts and leave",
+              "detail": "Cash in puts and leave",
+              "return_pct": 20.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Three-statement work saw through paper wealth"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Bankrupt, yet fantasize about restructuring",
+              "detail": "Bankrupt, yet fantasize about restructuring",
+              "return_pct": -30.0,
+              "drawdown_pct": 40.0,
+              "feedback": "The lifeline is cut; there is no way back"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The bankruptcy of Lehman Brothers in 2008",
+        "lesson_summary": "Watching the cash-flow lifeline beat watching income-statement makeup.",
+        "historical_event": "The bankruptcy of Lehman Brothers in 2008",
+        "period": "2008",
+        "asset_focus": "Multi-asset portfolios and core risk-control holdings",
+        "what_actually_happened": "Watching the cash-flow lifeline beat watching income-statement makeup.",
+        "archetypes": {
+          "core": {
+            "title": "The Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay tightly controlled and core discipline carried you through the chop; at high-conviction turns, a small convexity sleeve can steepen the compounding curve."
+          },
+          "barbell": {
+            "title": "The A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while the 20% high-odds sleeve caps single-trade loss, so you absorbed volatility and captured asymmetric payoffs."
+          },
+          "degen": {
+            "title": "The High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized directional bets blew out drawdowns; set a hard 1.5%-of-net-worth stop per trade before talking offense."
+          },
+          "mixed": {
+            "title": "The Advancing Balanced Trader",
+            "diagnosis": "Offense and defense both show up, with slightly wobbly timing; a quantified checklist for entries and exits will smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m03_l01_q1",
+        "scenario": "DuPont splits return into which three factors?",
+        "options": [
+          "Revenue, profit, cash",
+          "Net margin, turnover, equity multiplier",
+          "Assets, liabilities, equity",
+          "Gross profit, net profit, dividends"
+        ],
+        "correct_index": 1,
+        "explanation": "Net margin times turnover times equity multiplier."
+      },
+      {
+        "id": "m03_l01_q2",
+        "scenario": "What is the classic sign of paper wealth?",
+        "options": [
+          "Cash flow above net profit",
+          "Positive profit, negative operating cash flow",
+          "Low leverage",
+          "Falling receivables"
+        ],
+        "correct_index": 1,
+        "explanation": "Profit without cash collection is the most dangerous pattern. Verify with quantified thresholds before acting."
+      },
+      {
+        "id": "m03_l01_q3",
+        "scenario": "High return driven by the equity multiplier means what?",
+        "options": [
+          "Excellent operations",
+          "A leverage trap; beware",
+          "Fast turnover",
+          "High net margin"
+        ],
+        "correct_index": 1,
+        "explanation": "Returns propped up by borrowing blow up when funding breaks."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m03_l01_fc1",
+        "front": "Net profit surges but cash flow is negative?",
+        "back_answer": "Paper wealth; avoid it firmly",
+        "back_mnemonic": "Profit is makeup, cash is breath",
+        "back_action": "No core position; puts in the speculation sleeve"
+      },
+      {
+        "id": "m03_l01_fc2",
+        "front": "High return held up entirely by borrowing?",
+        "back_answer": "A leverage trap that can snap anytime",
+        "back_mnemonic": "Levered returns flirt with death",
+        "back_action": "Exclude from the core; check the equity multiplier"
+      },
+      {
+        "id": "m03_l01_fc3",
+        "front": "Cash flow beats net profit year after year?",
+        "back_answer": "Real earnings: a cash cow",
+        "back_mnemonic": "Cash collected is profit earned",
+        "back_action": "Prioritize for the core, hold long term"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Makeup vs Lifeline",
+      "caption": "Profit wears makeup; cash has a heartbeat",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blinded",
+          "bubble": "Profits soaring, charge!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Cash flow is negative."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal revealed",
+          "bubble": "It went bankrupt; I dodged the mine."
+        }
+      ]
+    }
   }
 }

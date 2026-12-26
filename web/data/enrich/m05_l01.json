@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m05/m05_l01_cover.webp",
     "comic": "assets/visuals/m05/m05_l01_comic.webp"
+  },
+  "en": {
+    "title": "Cross-Sectional Single-Factor Testing (Rank IC & IR)",
+    "feynman": {
+      "hook_question": "How can a 2% edge print money?",
+      "everyday_scene": "At a melon stall, the veteran never guesses the sweetest melon. He taps each one, sorts them by sound, then checks month after month whether the melons at the front really taste sweeter. Being slightly better at sorting, repeated across thousands of sales a day, turns thin margins into serious money. Betting everything on one miracle melon works until luck runs out.",
+      "jargon_bridge": [
+        {
+          "plain": "Sort by the tap test",
+          "term": "Factor ranking",
+          "role": "Sort stocks from highest to lowest signal"
+        },
+        {
+          "plain": "Is the front really sweeter?",
+          "term": "Rank IC",
+          "role": "Tests if rankings match next month's returns"
+        },
+        {
+          "plain": "Thousands of sales a day",
+          "term": "Breadth",
+          "role": "More independent bets, steadier edge"
+        }
+      ],
+      "mnemonic": "Sort it, score it, every month"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Drag a small edge into big money",
+      "subtitle": "Drag accuracy and breadth to see stability compound",
+      "output_label": "Information ratio score (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Ranking accuracy",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "%",
+          "weight": 0.5
+        },
+        {
+          "id": "s2",
+          "label": "Independent breadth",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%",
+          "weight": 0.5
+        }
+      ],
+      "presets": [
+        {
+          "label": "Accurate but too narrow",
+          "values": {
+            "s1": 10,
+            "s2": 5
+          },
+          "note": "Only a few stocks: score near 8, live trading nearly dead"
+        },
+        {
+          "label": "Industrial-grade factor",
+          "values": {
+            "s1": 60,
+            "s2": 100
+          },
+          "note": "Modest accuracy, full breadth: score near 80, steady monthly"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "A factor must pass its ranking exam before it earns money.",
+      "plain_intuition": "Rank stocks by the factor each month, then check whether next month's return ranking follows. Mean above 0.03, stability above 0.5, and monotonic buckets mean real skill.",
+      "metaphor": "Rank IC is the factor's monthly report card."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Admit factors only with Rank IC > 0.03 and ICIR > 0.50",
+          "Winsorize and standardize first, then neutralize industry and size",
+          "Reject any factor whose bucket returns are not monotonic"
+        ],
+        "metrics_threshold": "Green: IC > 0.03 and t > 2; red: otherwise"
+      },
+      "spec_20": {
+        "title": "20% sized high-payoff speculation",
+        "asymmetric_setups": [
+          "Trial new factors small for three months; scale only at 3:1 payoff or better",
+          "Buy factor-crowding drawdowns in tranches at 3:1 payoff or better"
+        ],
+        "risk_cap": "Single-trade stop <= 1.5% of net worth; premium paid upfront, no leverage",
+        "invalidation": "Exit if IC turns negative three months running or monotonicity vanishes"
+      }
+    },
+    "war_story": {
+      "title": "The research-report miracle factor blows up live",
+      "year": "1980s",
+      "signal_on_tape": "The report claimed 50% a year, propped up by two or three moonshot stocks driving the correlation.",
+      "turning_point": "Switching to rank correlation with neutralization exposed the fake. Real factors win only 2% more often, but breadth makes them steady earners.",
+      "a9_takeaway": "No ranking report card, no capital for the factor."
+    },
+    "a9_checklist": [
+      {
+        "id": "m05_l01_c1",
+        "item": "Mean Rank IC clears the bar?",
+        "threshold": "> 0.03"
+      },
+      {
+        "id": "m05_l01_c2",
+        "item": "ICIR stability clears the bar?",
+        "threshold": "> 0.50"
+      },
+      {
+        "id": "m05_l01_c3",
+        "item": "t-statistic is significant?",
+        "threshold": "t > 2.0"
+      },
+      {
+        "id": "m05_l01_c4",
+        "item": "Bucket returns are monotonic?",
+        "threshold": "Five buckets rising"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Going heavy on backtest returns",
+        "a9_lens": "Check the ranking exam and neutralized performance first"
+      },
+      {
+        "retail_trap": "Moonshot stocks inflating correlation",
+        "a9_lens": "Winsorize, then recheck with rank correlation"
+      },
+      {
+        "retail_trap": "Profits really just a size bet",
+        "a9_lens": "Strip industry and size before judging"
+      }
+    ],
+    "playable_case": {
+      "title": "The miracle factor's monthly exam",
+      "codename": "Ranking Exam",
+      "briefing": "A stock-picking signal shows stunning backtest returns and the team wants to go heavy now, but its monthly exam grades are not out yet.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Backtest temptation",
+          "situation": "The backtest curve is steep, with moonshot stocks contributing most of the gains.",
+          "signals": [
+            {
+              "label": "Backtest return",
+              "value": "50%",
+              "tone": "bull"
+            },
+            {
+              "label": "Moonshot share",
+              "value": "Over half",
+              "tone": "warn"
+            },
+            {
+              "label": "Ranking exam",
+              "value": "Not released",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Stay small until grades pass",
+              "detail": "Stay small until grades pass",
+              "return_pct": 3.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Verify first, scale second.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculation-sleeve trial",
+              "detail": "Small speculation-sleeve trial",
+              "return_pct": 6.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Cheap information, good payoff.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Go all in on the miracle",
+              "detail": "Go all in on the miracle",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Moonshots fade, fake edge vanishes.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Grades are out",
+          "situation": "Rank IC prints 0.04, stability 0.6, and buckets rise monotonically.",
+          "signals": [
+            {
+              "label": "Rank IC",
+              "value": "0.04",
+              "tone": "bull"
+            },
+            {
+              "label": "ICIR",
+              "value": "0.6",
+              "tone": "bull"
+            },
+            {
+              "label": "Buckets",
+              "value": "Monotonic",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Add to core, bet broadly",
+              "detail": "Add to core, bet broadly",
+              "return_pct": 8.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Breadth amplifies a real edge steadily.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Size up the speculation sleeve",
+              "detail": "Size up the speculation sleeve",
+              "return_pct": 12.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Grades passed; risk stays controlled.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Bet only the top-ranked stock",
+              "detail": "Bet only the top-ranked stock",
+              "return_pct": -10.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Dropping breadth turns edge into gambling.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Factor crowding",
+          "situation": "The monthly exam turns negative three months running and buckets scramble.",
+          "signals": [
+            {
+              "label": "Rank IC",
+              "value": "Negative",
+              "tone": "bear"
+            },
+            {
+              "label": "Buckets",
+              "value": "Scrambled",
+              "tone": "bear"
+            },
+            {
+              "label": "Crowding",
+              "value": "High",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cut weight, replace the factor",
+              "detail": "Cut weight, replace the factor",
+              "return_pct": 2.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Fail the exam, lose the paycheck.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small bet on crowding repair",
+              "detail": "Small bet on crowding repair",
+              "return_pct": 5.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Only the speculation sleeve bets on repair.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold on and wait to break even",
+              "detail": "Hold on and wait to break even",
+              "return_pct": -18.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Holding a dead factor compounds losses.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1980s quant industrialization and the rise of rank testing",
+        "lesson_summary": "Verify monthly, then amplify with breadth: barbell discipline beats miracle-factor bets.",
+        "historical_event": "1980s quant industrialization and the rise of rank testing",
+        "period": "1980s",
+        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "what_actually_happened": "Verify monthly, then amplify with breadth: barbell discipline beats miracle-factor bets.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m05_l01_q1",
+        "scenario": "A factor backtests at 50% but leans on moonshots. First check?",
+        "options": [
+          "Go heavy now",
+          "Ranking exam and neutralization",
+          "The report headline",
+          "Add leverage"
+        ],
+        "correct_index": 1,
+        "explanation": "Winsorize and neutralize, then check rankings against returns."
+      },
+      {
+        "id": "m05_l01_q2",
+        "scenario": "What is the hard admission bar for a factor?",
+        "options": [
+          "IC > 0.03 and ICIR > 0.5",
+          "Return > 50%",
+          "Win rate > 90%",
+          "Zero drawdown"
+        ],
+        "correct_index": 0,
+        "explanation": "Industrial grade also needs t > 2 and monotonic buckets."
+      },
+      {
+        "id": "m05_l01_q3",
+        "scenario": "Why can a 2% win-rate edge earn steadily?",
+        "options": [
+          "Good luck",
+          "Huge breadth, repeated bets",
+          "High leverage",
+          "Inside tips"
+        ],
+        "correct_index": 1,
+        "explanation": "Information ratio is roughly accuracy times the square root of breadth."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m05_l01_fc1",
+        "front": "Stunning backtest. Go heavy?",
+        "back_answer": "No. Check the ranking exam first.",
+        "back_mnemonic": "Sort it, score it",
+        "back_action": "Verify IC and neutralized performance"
+      },
+      {
+        "id": "m05_l01_fc2",
+        "front": "New factor: IC 0.02, ICIR 0.4. Core-worthy?",
+        "back_answer": "Below the bar. Watchlist only.",
+        "back_mnemonic": "Every month",
+        "back_action": "Trial small; scale only after passing"
+      },
+      {
+        "id": "m05_l01_fc3",
+        "front": "Monthly exam negative three months. Now what?",
+        "back_answer": "Factor is dead. Cut weight now.",
+        "back_mnemonic": "Sort it, score it",
+        "back_action": "Replace it; never hold and hope"
+      }
+    ],
+    "comic_panel": {
+      "title": "One picture: miracle melon vs the sorted line",
+      "caption": "Real skill is sorting right every month.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "This melon is perfect. All in!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Calm professional",
+          "mood": "Clear-eyed",
+          "bubble": "I sort thousands. Then I check monthly."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "His miracle rotted. My stall got rich."
+        }
+      ]
+    }
   }
 }

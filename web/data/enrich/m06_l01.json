@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m06/m06_l01_cover.webp",
     "comic": "assets/visuals/m06/m06_l01_comic.webp"
+  },
+  "en": {
+    "title": "Markowitz Mean-Variance Portfolio Optimization",
+    "feynman": {
+      "hook_question": "You bought ten things. Why did they all lose money overnight?",
+      "everyday_scene": "Run two street stalls: ice pops sell out on sunny days while hot soup sits unsold, and rainy days flip the pattern completely. An ice-pop-only stand starves through a rainy week. Run both stalls together and money comes in every day, far more steadily.",
+      "jargon_bridge": [
+        {
+          "plain": "Sun and rain flip the winners",
+          "term": "Negative correlation",
+          "role": "Assets moving oppositely cancel each other's risk"
+        },
+        {
+          "plain": "Running both stalls together",
+          "term": "Covariance-based portfolio",
+          "role": "Portfolio risk depends on how assets move together"
+        },
+        {
+          "plain": "Income every single day",
+          "term": "Efficient frontier",
+          "role": "Lowest volatility available for each return level"
+        }
+      ],
+      "mnemonic": "Fear falling together, not falling alone"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "See Diversification Cut Volatility",
+      "subtitle": "Move correlation and equity weight to watch portfolio volatility",
+      "output_label": "Portfolio volatility",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Stock-bond correlation",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.06
+        },
+        {
+          "id": "s2",
+          "label": "Equity weight",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 60,
+          "unit": "%",
+          "weight": 0.12
+        }
+      ],
+      "presets": [
+        {
+          "label": "2008 stocks down, bonds saved you",
+          "values": {
+            "s1": -60,
+            "s2": 60
+          },
+          "note": "Negative correlation offset swings; portfolio volatility near 4%"
+        },
+        {
+          "label": "2022 stocks and bonds fell together",
+          "values": {
+            "s1": 80,
+            "s2": 60
+          },
+          "note": "Positive correlation meant joint losses; volatility rose near 12%"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Diversification means moving oppositely, not owning more names.",
+      "plain_intuition": "Ten stocks that rise and fall together are really one stock. Blend oppositely moving assets at sensible weights and volatility can fall from 22% to 8%. That is the free lunch.",
+      "metaphor": "Two stalls, ice pops for sun and hot soup for rain, earn in every weather."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Blend negatively correlated stocks, bonds, and commodities in the core",
+          "Cap any single asset at 40% to block optimizer extremes",
+          "Shrink covariance estimates and rebalance quarterly"
+        ],
+        "metrics_threshold": "Green: portfolio volatility at or below 10%. Red: above 18%."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Bet on correlation mean reversion after extreme spikes, payoff at least 3:1",
+          "Scale into oversold negatively correlated assets, payoff at least 3:1"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
+        "invalidation": "Cut exposure if stock-bond correlation stays positive with high inflation"
+      }
+    },
+    "war_story": {
+      "title": "A 25-year-old grad student rewires Wall Street",
+      "year": "1952",
+      "signal_on_tape": "Advisors listed the ten highest-return stocks, all railroads moving in lockstep",
+      "turning_point": "Markowitz proved portfolio risk lives in covariance; opposite movers are a free lunch",
+      "a9_takeaway": "Ask whether holdings fall together before counting how many you own."
+    },
+    "a9_checklist": [
+      {
+        "id": "m06_l01_c1",
+        "item": "Check correlations across holdings",
+        "threshold": "Average at or below 0.3"
+      },
+      {
+        "id": "m06_l01_c2",
+        "item": "Cap single-asset weight",
+        "threshold": "At or below 40%"
+      },
+      {
+        "id": "m06_l01_c3",
+        "item": "Set portfolio volatility target",
+        "threshold": "At or below 10%"
+      },
+      {
+        "id": "m06_l01_c4",
+        "item": "Truncate extreme optimizer weights",
+        "threshold": "No naked negative weights"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Buying ten similar stocks and calling it diversified",
+        "a9_lens": "Moving together means one bet; check correlation first"
+      },
+      {
+        "retail_trap": "Trusting extreme optimizer weights blindly",
+        "a9_lens": "Shrink covariance and cap weights against noise"
+      },
+      {
+        "retail_trap": "Clinging to old weights when stocks and bonds fall together",
+        "a9_lens": "When correlation changes, weights must change too"
+      }
+    ],
+    "playable_case": {
+      "title": "Ten Railroad Stocks, Fake Diversification",
+      "codename": "Ice Pops and Hot Soup",
+      "briefing": "An advisor hands you ten high-return stocks, equal-weighted and marketed as diversified. Look closer: every name is a leader in the same industry.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - The fake-diversification list",
+          "situation": "Ten stocks show dazzling past returns, but correlation is 0.9",
+          "signals": [
+            {
+              "label": "Holdings correlation",
+              "value": "0.9",
+              "tone": "warn"
+            },
+            {
+              "label": "Portfolio volatility",
+              "value": "22%",
+              "tone": "bear"
+            },
+            {
+              "label": "Bond yield",
+              "value": "4%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Switch to negatively correlated stocks, bonds, commodities",
+              "detail": "Switch to negatively correlated stocks, bonds, commodities",
+              "return_pct": 4.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Opposite movers steadied returns and halved volatility"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Diversified core plus small leader position",
+              "detail": "Diversified core plus small leader position",
+              "return_pct": 7.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Speculation stayed capped; the core did not share its fate"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Equal-weight all ten at full size",
+              "detail": "Equal-weight all ten at full size",
+              "return_pct": -6.0,
+              "drawdown_pct": 15.0,
+              "feedback": "Ten stocks falling together equal one full-size bet"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Industry crash",
+          "situation": "Bad industry news hits; all ten stocks plunge together while Treasuries rally",
+          "signals": [
+            {
+              "label": "Stock decline",
+              "value": "-35%",
+              "tone": "bear"
+            },
+            {
+              "label": "Treasury gain",
+              "value": "+8%",
+              "tone": "bull"
+            },
+            {
+              "label": "Commodity gain",
+              "value": "+5%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold the negative-correlation mix and rebalance",
+              "detail": "Hold the negative-correlation mix and rebalance",
+              "return_pct": -2.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Ice pops melted, soup queued up, total stayed steady"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Use bond gains to buy oversold stocks",
+              "detail": "Use bond gains to buy oversold stocks",
+              "return_pct": 6.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Negatively correlated assets supplied dip-buying ammunition"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold all ten stocks and wait",
+              "detail": "Hold all ten stocks and wait",
+              "return_pct": -28.0,
+              "drawdown_pct": 35.0,
+              "feedback": "Fake diversification exposed itself in the crash"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Correlation flips",
+          "situation": "Inflation rises, stocks and bonds fall together, and old weights turn volatile",
+          "signals": [
+            {
+              "label": "Stock-bond correlation",
+              "value": "+0.8",
+              "tone": "bear"
+            },
+            {
+              "label": "Portfolio volatility",
+              "value": "12%",
+              "tone": "warn"
+            },
+            {
+              "label": "Cash yield",
+              "value": "5%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cut stocks and bonds, add commodities and cash",
+              "detail": "Cut stocks and bonds, add commodities and cash",
+              "return_pct": 1.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Correlation changed, so weights changed with it"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small bet on correlation mean reversion",
+              "detail": "Small bet on correlation mean reversion",
+              "return_pct": 8.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Extreme correlation eventually reverts toward normal"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Cling to old weights unchanged",
+              "detail": "Cling to old weights unchanged",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Yesterday's free lunch became today's poison"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Markowitz portfolio selection in 1952 and the 2022 stock-bond joint selloff",
+        "lesson_summary": "Barbell discipline sizing by correlation survived; emotional sizing died in fake diversification.",
+        "historical_event": "Markowitz portfolio selection in 1952 and the 2022 stock-bond joint selloff",
+        "period": "1952",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline sizing by correlation survived; emotional sizing died in fake diversification.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m06_l01_q1",
+        "scenario": "Are ten stocks that move together diversified?",
+        "options": [
+          "Yes",
+          "No, they equal one stock",
+          "Halfway",
+          "Depends on count"
+        ],
+        "correct_index": 1,
+        "explanation": "Portfolio risk depends on correlation, not name count."
+      },
+      {
+        "id": "m06_l01_q2",
+        "scenario": "What is the free lunch?",
+        "options": [
+          "Inside information",
+          "Negative correlation cutting volatility",
+          "Leverage amplification",
+          "High-frequency trading"
+        ],
+        "correct_index": 1,
+        "explanation": "Opposite moves cancel, cutting risk without surrendering return."
+      },
+      {
+        "id": "m06_l01_q3",
+        "scenario": "Optimizer outputs extreme weights. What now?",
+        "options": [
+          "Follow them exactly",
+          "Shrink covariance and cap weights",
+          "Add leverage",
+          "Ignore risk"
+        ],
+        "correct_index": 1,
+        "explanation": "Sample noise distorts weights, so shrink and truncate."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m06_l01_fc1",
+        "front": "Ten similar stocks: diversified yet?",
+        "back_answer": "No. Falling together means one bet.",
+        "back_mnemonic": "Fear falling together",
+        "back_action": "Blend negatively correlated assets in the core"
+      },
+      {
+        "id": "m06_l01_fc2",
+        "front": "Why pair oppositely moving stocks and bonds?",
+        "back_answer": "They cancel swings and slash volatility.",
+        "back_mnemonic": "Opposite movers stay steady",
+        "back_action": "Hold stocks, bonds, and commodities together"
+      },
+      {
+        "id": "m06_l01_fc3",
+        "front": "Trust extreme optimizer weights?",
+        "back_answer": "No. Noise distorts them badly.",
+        "back_mnemonic": "Fear falling together",
+        "back_action": "Shrink covariance; cap weights at 40%"
+      }
+    ],
+    "comic_panel": {
+      "title": "Ice-Pop Stall vs. Hot-Soup Stall",
+      "caption": "Opposite movers stay steady in sun and rain",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Ice pops are booming. All ice pops!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I run ice pops and hot soup together."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "His pops melted. My soup has a queue."
+        }
+      ]
+    }
   }
 }

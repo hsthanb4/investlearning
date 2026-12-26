@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m10/m10_l03_cover.webp",
     "comic": "assets/visuals/m10/m10_l03_comic.webp"
+  },
+  "en": {
+    "title": "Price Adjustment Algorithms & Point-in-Time Data Pipelines",
+    "feynman": {
+      "hook_question": "It halved overnight with no crash. How?",
+      "everyday_scene": "Cut one big watermelon into two halves and each half naturally costs half as much; it is still the same melon. Compare the whole-melon old price with the half-melon new price and you will think it crashed and throw it away.",
+      "jargon_bridge": [
+        {
+          "plain": "Melon cut in two",
+          "term": "Stock split / bonus shares",
+          "role": "More shares; price per share mechanically resets"
+        },
+        {
+          "plain": "Old price versus new price",
+          "term": "Unadjusted price",
+          "role": "Dividends and splits create fake crash cliffs"
+        },
+        {
+          "plain": "Price everything by the half",
+          "term": "Backward adjustment",
+          "role": "Rescale past prices so returns stay comparable"
+        }
+      ],
+      "mnemonic": "Cut in two, price halves too; adjust the chart before you sell"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Fake Crash Cliff Gauge",
+      "subtitle": "Ex-rights price = (close - dividend) / (1 + split)",
+      "output_label": "Fake ex-rights drop",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Bonus shares per ten",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 10,
+          "unit": "shares",
+          "weight": 5
+        },
+        {
+          "id": "s2",
+          "label": "Dividend per share",
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "default": 1,
+          "unit": "yuan",
+          "weight": 0.5
+        }
+      ],
+      "presets": [
+        {
+          "label": "Ten-for-ten plus dividend",
+          "values": {
+            "s1": 10,
+            "s2": 1
+          },
+          "note": "100 becomes 49.5; fake drop about 50.5%"
+        },
+        {
+          "label": "Dividend only, no split",
+          "values": {
+            "s1": 0,
+            "s2": 1
+          },
+          "note": "Small gap is dividend reset, not a crash"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Adjust prices before computing signals.",
+      "plain_intuition": "Dividends and splits mechanically gap prices. Unadjusted series create fake cliffs and death crosses; backward adjustment anchors history to today.",
+      "metaphor": "After cutting the melon, keep books by the half."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Compute signals on backward-adjusted prices",
+          "Check dividend and split notices on ex-dates",
+          "Measure long horizons with forward adjustment"
+        ],
+        "metrics_threshold": "Green: continuous prices. Red: fake cliff"
+      },
+      "spec_20": {
+        "title": "20% measured high-payoff speculation",
+        "asymmetric_setups": [
+          "Buy small when fake drops trigger panic",
+          "Try when adjusted trend holds amid selling"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth, no leverage",
+        "invalidation": "Exit if adjusted price truly breaks on volume"
+      }
+    },
+    "war_story": {
+      "title": "100-Yuan Stock Opens at 49.5",
+      "year": "2024",
+      "signal_on_tape": "Ten-for-ten bonus plus dividend; ex-rights open 49.5.",
+      "turning_point": "Unadjusted systems panic-sold a fake halving; adjusted trend never broke.",
+      "a9_takeaway": "See a cliff? Check ex-rights before cutting."
+    },
+    "a9_checklist": [
+      {
+        "id": "m10_l03_c1",
+        "item": "Signals on backward-adjusted prices",
+        "threshold": "Anchored to today"
+      },
+      {
+        "id": "m10_l03_c2",
+        "item": "Check ex-date notices",
+        "threshold": "Dividend and split verified"
+      },
+      {
+        "id": "m10_l03_c3",
+        "item": "Long horizon: forward adjustment",
+        "threshold": "Includes reinvested dividends"
+      },
+      {
+        "id": "m10_l03_c4",
+        "item": "Guard history from backfill",
+        "threshold": "Only point-in-time snapshots"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Halved overnight: stop out fast",
+        "a9_lens": "Check ex-dividend date first"
+      },
+      {
+        "retail_trap": "Death cross means weakening",
+        "a9_lens": "Only if it survives adjustment"
+      },
+      {
+        "retail_trap": "Low price means cheap",
+        "a9_lens": "Share count changed; not comparable"
+      }
+    ],
+    "playable_case": {
+      "title": "Cut Melon, Wrong Cut",
+      "codename": "Fake Crash Day",
+      "briefing": "Your stock closed at 100 and opens at 49.5. Alarms fire.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Cliff alarm",
+          "situation": "Price halved; moving averages show a huge gap.",
+          "signals": [
+            {
+              "label": "Yesterday close",
+              "value": "100 yuan",
+              "tone": "bull"
+            },
+            {
+              "label": "Today open",
+              "value": "49.5 yuan",
+              "tone": "bear"
+            },
+            {
+              "label": "Notice",
+              "value": "Ten-for-ten plus dividend",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Check ex-rights notice first",
+              "detail": "Check ex-rights notice first",
+              "return_pct": 3.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Melon cut in two, not a crash."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Hold after adjusted trend check",
+              "detail": "Hold after adjusted trend check",
+              "return_pct": 6.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Signal intact; do not cut."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Stop out everything on fake crash",
+              "detail": "Stop out everything on fake crash",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Killed by a fake cliff."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Adjustment aligns",
+          "situation": "Backward adjustment smooths history; trend is continuous.",
+          "signals": [
+            {
+              "label": "Adjusted trend",
+              "value": "Intact",
+              "tone": "bull"
+            },
+            {
+              "label": "Fake death cross",
+              "value": "Gone",
+              "tone": "bull"
+            },
+            {
+              "label": "Volume",
+              "value": "Normal",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold on adjusted signal",
+              "detail": "Hold on adjusted signal",
+              "return_pct": 4.0,
+              "drawdown_pct": 1.0,
+              "feedback": "One ruler makes it clear."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add small into panic selling",
+              "detail": "Add small into panic selling",
+              "return_pct": 9.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Others miscut; you buy cheap."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Keep using unadjusted signals",
+              "detail": "Keep using unadjusted signals",
+              "return_pct": -12.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Fake signals will cut again."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - True breakdown",
+          "situation": "Weeks later adjusted price truly breaks on heavy volume.",
+          "signals": [
+            {
+              "label": "Adjusted breakdown",
+              "value": "Confirmed",
+              "tone": "bear"
+            },
+            {
+              "label": "Volume",
+              "value": "Expanding",
+              "tone": "bear"
+            },
+            {
+              "label": "Notice",
+              "value": "No ex-rights",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Exit on true breakdown",
+              "detail": "Exit on true breakdown",
+              "return_pct": 2.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Fake drops hold; true drops go."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Trim and keep small watch",
+              "detail": "Trim and keep small watch",
+              "return_pct": 5.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Protect the profit first."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Assume ex-rights and hold on",
+              "detail": "Assume ex-rights and hold on",
+              "return_pct": -18.0,
+              "drawdown_pct": 24.0,
+              "feedback": "This time it is real."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Classic ex-rights reference-price reset after bonus shares",
+        "lesson_summary": "Adjustment separates fake cliffs from true breakdowns.",
+        "historical_event": "Classic ex-rights reference-price reset after bonus shares",
+        "period": "2024",
+        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "what_actually_happened": "Adjustment separates fake cliffs from true breakdowns.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m10_l03_q1",
+        "scenario": "100-yuan stock, ten-for-ten plus 1 yuan dividend: ex-rights price?",
+        "options": [
+          "100 yuan",
+          "90 yuan",
+          "49.5 yuan",
+          "Exactly 50 yuan"
+        ],
+        "correct_index": 2,
+        "explanation": "100 minus 1, divided by 2, equals 49.5."
+      },
+      {
+        "id": "m10_l03_q2",
+        "scenario": "Which prices should generate trading signals?",
+        "options": [
+          "Unadjusted",
+          "Backward-adjusted",
+          "Raw price",
+          "Highest price"
+        ],
+        "correct_index": 1,
+        "explanation": "Backward adjustment anchors signals to today."
+      },
+      {
+        "id": "m10_l03_q3",
+        "scenario": "Twenty years of reinvested dividends: use which?",
+        "options": [
+          "Backward adjustment",
+          "Unadjusted",
+          "Forward adjustment",
+          "Yesterday close"
+        ],
+        "correct_index": 2,
+        "explanation": "Forward adjustment compounds reinvested dividends."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m10_l03_fc1",
+        "front": "Stock halved overnight. Check what first?",
+        "back_answer": "Check ex-rights notice; do not rush to cut.",
+        "back_mnemonic": "Cut in two, price halves too",
+        "back_action": "Hold if adjusted trend is intact"
+      },
+      {
+        "id": "m10_l03_fc2",
+        "front": "Moving averages show a fake death cross?",
+        "back_answer": "Recompute on backward-adjusted prices.",
+        "back_mnemonic": "Adjust the chart before you sell",
+        "back_action": "Trim only if adjusted cross confirms"
+      },
+      {
+        "id": "m10_l03_fc3",
+        "front": "Adjusted price truly breaks on volume?",
+        "back_answer": "That is a real drop; exit with discipline.",
+        "back_mnemonic": "Fake drops hold; true drops go",
+        "back_action": "Trim or stop out; do not cling"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Cut Melon",
+      "caption": "Same melon, misleading price tag.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Panic",
+          "bubble": "Halved! Cut everything!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Same melon. It was just split."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He miscut. I kept the melon."
+        }
+      ]
+    }
   }
 }

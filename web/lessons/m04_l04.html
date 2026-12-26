@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bollinger Volatility Squeeze & Adaptive Momentum (布林带波动率挤压策略) — Module 04 Lesson 04", "description": "Bollinger Volatility Squeeze & Adaptive Momentum (布林带波动率挤压策略) — Price Action & Quantitative Technicals: Combines Bollinger Bandwidth compression squeezes with Wilde…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand Bollinger Bandwidth volatility compression mechanics and why Wilder RSI remains overbought during persistent trends.", "Mastery Standard: Eliminate naive counter-trend shorting on RSI > 70 and trade volatility-expansion breakouts with causal, non-lookahead filters.", "核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。", "掌握标准：彻底改掉在强趋势中单纯依据“RSI > 70 超买”就盲目做空的错误认知"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m04_l04" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m04_l04" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 04 · Price Action &amp; Quantitative Technicals · Lesson 04</div>
-      <h1>Bollinger Volatility Squeeze &amp; Adaptive Momentum</h1>
-      <p class="ed-subtitle">布林带波动率挤压策略</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 04 · 价格行为学与技术分析 · 第 04 课" data-i18n-en="Module 04 · Price Action &amp; Quantitative Technicals · Lesson 04">模块 04 · 价格行为学与技术分析 · 第 04 课</div>
+      <h1 class="i18n-zh-only">布林带波动率挤压策略</h1>
+      <h1 class="i18n-en-only">Bollinger Volatility Squeeze &amp; Adaptive Momentum</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m04_l04</span>
-        <span class="ed-pill">价格行为学与技术分析</span>
-        <span class="ed-pill">50 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="价格行为学与技术分析" data-i18n-en="Price Action &amp; Quantitative Technicals">价格行为学与技术分析</span>
+        <span class="ed-pill" data-i18n-zh="50 分钟" data-i18n-en="50 min">50 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Combines Bollinger Bandwidth compression squeezes with Wilder RSI regime filters to capture post-consolidation trend expansions without lookahead bias.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 前三课聚焦裸 K 结构，本课引入经过数学严谨清洗的辅助滤波器——如何利用布林带带宽极端挤压（Squeeze）捕捉盘整后的暴利单边主升浪，并在信号中彻底消除前视偏差；最后，下一课（L05）将成交量与价格结合，完成量价时空闭环。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Combines Bollinger Bandwidth compression squeezes with Wilder RSI regime filters to capture post-consolidation trend expansions without lookahead bias.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>前三课聚焦裸 K 结构，本课引入经过数学严谨清洗的辅助滤波器——如何利用布林带带宽极端挤压（Squeeze）捕捉盘整后的暴利单边主升浪，并在信号中彻底消除前视偏差；最后，下一课（L05）将成交量与价格结合，完成量价时空闭环。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m04_l04">Open Interactive Lesson</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m04_l04" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand Bollinger Bandwidth volatility compression mechanics and why Wilder RSI remains overbought during persistent trends.</li><li>Mastery Standard: Eliminate naive counter-trend shorting on RSI &gt; 70 and trade volatility-expansion breakouts with causal, non-lookahead filters.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。</li><li>掌握标准：彻底改掉在强趋势中单纯依据“RSI &gt; 70 超买”就盲目做空的错误认知</li></ul>
-      <h2>First-Principles Intuition</h2><p>布林带（Bollinger Bands）就像给价格套上了一根橡皮筋通道：上下轨代表价格正常波动的边界。当市场横盘震荡好几个月、成交极度低迷时，布林带的上轨和下轨会收得像针眼一样细（波动率挤压 Squeeze）——这就像把一根弹簧死死压扁到极限！弹簧压得越扁、时间越久，一旦某天突然放量大阳线撑破上轨，弹射出去的单边主升浪就越猛烈！</p>
-      <h2>Core Review Questions</h2><ul><li>RSI 指标的“钝化伪失效”与“极值背离”：在单边大牛市或流动性极度宽松环境中，RSI 持续高于 70（理论超买）往往长达数周；为什么盲目做空会导致惨重亏损？如何通过“价格创新高而动量无法创新高”的顶背离提高均值回归胜率？</li><li>波动率挤压（Volatility Squeeze）与波动率聚集（Volatility Clustering）：曼德博（Mandelbrot）指出金融时间序列具有强烈的波动率聚集特征。布林带的带宽（BandWidth = (Upper - Lower)/Middle）压缩至历史极值低分位数（如 5% 分位）时，为何往往预示着爆发性的单边大趋势即将来临？交易员应如何避免在挤压区内被假突破洗出？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Understand Bollinger Bandwidth volatility compression mechanics and why Wilder RSI remains overbought during persistent trends.</li><li>Mastery Standard: Eliminate naive counter-trend shorting on RSI &gt; 70 and trade volatility-expansion breakouts with causal, non-lookahead filters.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。</li><li>掌握标准：彻底改掉在强趋势中单纯依据“RSI &gt; 70 超买”就盲目做空的错误认知</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>布林带（Bollinger Bands）就像给价格套上了一根橡皮筋通道：上下轨代表价格正常波动的边界。当市场横盘震荡好几个月、成交极度低迷时，布林带的上轨和下轨会收得像针眼一样细（波动率挤压 Squeeze）——这就像把一根弹簧死死压扁到极限！弹簧压得越扁、时间越久，一旦某天突然放量大阳线撑破上轨，弹射出去的单边主升浪就越猛烈！</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>RSI 指标的“钝化伪失效”与“极值背离”：在单边大牛市或流动性极度宽松环境中，RSI 持续高于 70（理论超买）往往长达数周；为什么盲目做空会导致惨重亏损？如何通过“价格创新高而动量无法创新高”的顶背离提高均值回归胜率？</li><li>波动率挤压（Volatility Squeeze）与波动率聚集（Volatility Clustering）：曼德博（Mandelbrot）指出金融时间序列具有强烈的波动率聚集特征。布林带的带宽（BandWidth = (Upper - Lower)/Middle）压缩至历史极值低分位数（如 5% 分位）时，为何往往预示着爆发性的单边大趋势即将来临？交易员应如何避免在挤压区内被假突破洗出？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l03.html">Previous: Quantitative Bottom Reversal Pattern Detection</a><a class="ed-btn ed-btn-sm" href="m04_l05.html">Next: Volume Profile, Value Area &amp; Anchored VWAP</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l03.html" data-i18n-zh="上一课：底部反转形态量化识别" data-i18n-en="Previous: Quantitative Bottom Reversal Pattern Detection">上一课：底部反转形态量化识别</a><a class="ed-btn ed-btn-sm" href="m04_l05.html" data-i18n-zh="下一课：筹码分布与成交量加权均价 (VWAP)" data-i18n-en="Next: Volume Profile, Value Area &amp; Anchored VWAP">下一课：筹码分布与成交量加权均价 (VWAP)</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m04_l04", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m04_l04";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m04_l04",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m04_l04'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m03/m03_l02_cover.webp",
     "comic": "assets/visuals/m03/m03_l02_comic.webp"
+  },
+  "en": {
+    "title": "Financial Fraud Detection & Beneish M-Score",
+    "feynman": {
+      "hook_question": "Billions in cash on the books. Why can it not repay a billion in debt?",
+      "everyday_scene": "A shop owner claims his safe is stuffed with cash, then turns around and borrows expensive short-term money to pay rent. People who truly have cash do not leave it idle earning little while borrowing at high rates. The money in that safe is either locked up or does not exist.",
+      "jargon_bridge": [
+        {
+          "plain": "Rich, yet borrowing expensive money",
+          "term": "High cash and high debt together",
+          "role": "A glaring red flag for fake or pledged cash"
+        },
+        {
+          "plain": "IOUs piling up faster and faster",
+          "term": "Receivables outrunning sales",
+          "role": "A signal of stuffing channels to dress up revenue"
+        },
+        {
+          "plain": "An eight-item mine sweep",
+          "term": "Beneish M-Score",
+          "role": "Above -1.78 means high fraud probability"
+        }
+      ],
+      "mnemonic": "High cash, high debt, something is wrong; fraud red lines veto all"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Fraud Mine Detector",
+      "subtitle": "Move IOU abnormality and high-cash-high-debt to see fraud risk",
+      "output_label": "Fraud risk (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "IOU abnormality",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "High cash and high debt",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": 0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "Enron in 1999",
+          "values": {
+            "s1": 90,
+            "s2": 80
+          },
+          "note": "Score of -1.49 broke the red line; risk near 93"
+        },
+        {
+          "label": "Clean cash cow",
+          "values": {
+            "s1": -70,
+            "s2": -80
+          },
+          "note": "Low IOUs, no double-high; risk near 13"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Fraud leaves traces. An eight-factor screen vetoes it.",
+      "plain_intuition": "The M-Score weights eight indicators to estimate fraud probability; above -1.78 is the red line. Receivables outrunning sales, deteriorating margins, profit without cash, or high cash with high debt: run the ten-minute annual-report check, then veto.",
+      "metaphor": "Fraud is makeup. The M-Score is makeup remover."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Compute the M-Score within ten minutes of annual results before holding",
+          "Veto any core holding scoring above -1.78",
+          "Remove high-cash-high-debt companies outright"
+        ],
+        "metrics_threshold": "Green: below -1.78. Red: above -1.78."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Buy puts when fraud red lines trigger, betting on blowup",
+          "Accumulate clean companies wrongly sold off, at low prices"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; options cap maximum loss",
+        "invalidation": "Exit shorts if audit clarifies and cash is verified"
+      }
+    },
+    "war_story": {
+      "title": "Enron fraud spotted two years early",
+      "year": "1999",
+      "signal_on_tape": "M-Score computed -1.49, far above the -1.78 red line, while analysts still shouted strong buy",
+      "turning_point": "Enron collapsed in 2001 and $74 billion in market value vanished",
+      "a9_takeaway": "Trust the screening model, not shouting analysts."
+    },
+    "a9_checklist": [
+      {
+        "id": "m03_l02_c1",
+        "item": "Compute the eight-factor fraud score",
+        "threshold": "Veto above -1.78"
+      },
+      {
+        "id": "m03_l02_c2",
+        "item": "Check high cash with high debt",
+        "threshold": "Double-high means remove"
+      },
+      {
+        "id": "m03_l02_c3",
+        "item": "Check receivables outrunning sales",
+        "threshold": "Faster than revenue growth is dangerous"
+      },
+      {
+        "id": "m03_l02_c4",
+        "item": "Check profit backed by cash",
+        "threshold": "No cash means fluff"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Relaxing because it is a famous innovator",
+        "a9_lens": "Pass the fraud screen before discussing greatness"
+      },
+      {
+        "retail_trap": "Assuming big book cash means safety",
+        "a9_lens": "With high debt too, that cash may be fake"
+      },
+      {
+        "retail_trap": "Following analyst strong-buy calls",
+        "a9_lens": "Model red lines outrank shouting"
+      }
+    ],
+    "playable_case": {
+      "title": "Secret of the Safe",
+      "codename": "Double-High Demon",
+      "briefing": "An energy giant wins innovation awards six years running and analysts shout strong buy, but its eight-factor screen scores far above the fraud red line.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Innovation halo",
+          "situation": "Halo dazzles, screen flashes red",
+          "signals": [
+            {
+              "label": "Honor",
+              "value": "Most innovative",
+              "tone": "bull"
+            },
+            {
+              "label": "Screen score",
+              "value": "-1.49, above red line",
+              "tone": "bear"
+            },
+            {
+              "label": "Analysts",
+              "value": "Strong buy",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Veto it from the core",
+              "detail": "Veto it from the core",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Red line outranks halo; survival first"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small put-option position",
+              "detail": "Small put-option position",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Defined loss betting on blowup odds"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Follow analysts, buy heavy",
+              "detail": "Follow analysts, buy heavy",
+              "return_pct": -14.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Shouting cannot save a fraudulent company"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - High cash, high debt",
+          "situation": "Huge book cash, yet borrowing expensive short-term debt",
+          "signals": [
+            {
+              "label": "Cash",
+              "value": "Billions on books",
+              "tone": "warn"
+            },
+            {
+              "label": "Borrowing",
+              "value": "High-rate short debt",
+              "tone": "bear"
+            },
+            {
+              "label": "Receivables",
+              "value": "Outrunning abnormally",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold cash, stay away",
+              "detail": "Hold cash, stay away",
+              "return_pct": 1.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Double-high means trouble; do not touch"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add puts with defined risk",
+              "detail": "Add puts with defined risk",
+              "return_pct": 14.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Fake-cash evidence chain closed"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Cash-rich and cheap, buy the dip",
+              "detail": "Cash-rich and cheap, buy the dip",
+              "return_pct": -22.0,
+              "drawdown_pct": 30.0,
+              "feedback": "Dip-buying fake cash zeroes capital"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Sudden collapse",
+          "situation": "Fraud exposed, market value evaporates",
+          "signals": [
+            {
+              "label": "Market value",
+              "value": "$74B evaporated",
+              "tone": "bear"
+            },
+            {
+              "label": "Auditor",
+              "value": "Firm dissolved",
+              "tone": "bear"
+            },
+            {
+              "label": "Share price",
+              "value": "Zero",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cash intact, buy clean companies",
+              "detail": "Cash intact, buy clean companies",
+              "return_pct": 5.0,
+              "drawdown_pct": 1.0,
+              "feedback": "You avoided zero; compounding continues"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in puts and exit",
+              "detail": "Cash in puts and exit",
+              "return_pct": 20.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Screening model paid off two years early"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold on fantasizing restructuring",
+              "detail": "Hold on fantasizing restructuring",
+              "return_pct": -35.0,
+              "drawdown_pct": 45.0,
+              "feedback": "Fraudulent companies have no restructuring value"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The 2001 Enron collapse",
+        "lesson_summary": "Eight-factor veto beat halo and shouting.",
+        "historical_event": "The 2001 Enron collapse",
+        "period": "1999",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Eight-factor veto beat halo and shouting.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m03_l02_q1",
+        "scenario": "What is the M-Score fraud red line?",
+        "options": [
+          "Above 0",
+          "Above -1.78",
+          "Below -2",
+          "Equal to 1"
+        ],
+        "correct_index": 1,
+        "explanation": "Above -1.78 means high fraud probability."
+      },
+      {
+        "id": "m03_l02_q2",
+        "scenario": "High cash with high debt means what?",
+        "options": [
+          "Ample cash",
+          "Cash is fake or pledged",
+          "Excellent operations",
+          "Low leverage"
+        ],
+        "correct_index": 1,
+        "explanation": "Rich yet borrowing expensive money means trouble. Verify with quantified thresholds before acting."
+      },
+      {
+        "id": "m03_l02_q3",
+        "scenario": "Fraud red line triggered. What now?",
+        "options": [
+          "Buy the dip",
+          "Veto and remove",
+          "Wait for analysts",
+          "Try a small position"
+        ],
+        "correct_index": 1,
+        "explanation": "Fraud can zero your capital; veto it."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m03_l02_fc1",
+        "front": "Billions in book cash, still borrowing at high rates?",
+        "back_answer": "High cash, high debt: the cash is fake.",
+        "back_mnemonic": "High cash, high debt, something is wrong",
+        "back_action": "Remove outright; veto it"
+      },
+      {
+        "id": "m03_l02_fc2",
+        "front": "Screen score above the red line. Now what?",
+        "back_answer": "High fraud probability. Avoid firmly.",
+        "back_mnemonic": "Fraud red lines veto all",
+        "back_action": "Exit core; speculation buys puts"
+      },
+      {
+        "id": "m03_l02_fc3",
+        "front": "Receivables growing far faster than revenue?",
+        "back_answer": "Aggressive channel stuffing dressing up revenue.",
+        "back_mnemonic": "IOUs outrunning means stuffing",
+        "back_action": "Cut weight, investigate, check cash backing"
+      }
+    ],
+    "comic_panel": {
+      "title": "Demon in the Safe",
+      "caption": "Halo dazzles; screen flashes red",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Innovation giant. Buy it!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "High cash, high debt. Something is wrong."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "It went to zero. I kept my capital."
+        }
+      ]
+    }
   }
 }

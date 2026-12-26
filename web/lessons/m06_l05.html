@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Black Swan Defense & Antifragile Barbell Sizing (黑天鹅防御与反脆弱杠铃策略) — Module 06 Lesson 05", "description": "Black Swan Defense & Antifragile Barbell Sizing (黑天鹅防御与反脆弱杠铃策略) — Portfolio Theory & Risk Sizing: Uses Extreme Value Theory (Peaks-Over-Threshold) and Taleb's barbe…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Extreme Value Theory (EVT) Peaks-Over-Threshold modeling to tail losses and design convex barbell allocations.", "Mastery Standard: Move beyond linear mean-variance assumptions by pairing capital-preserving T-bills with asymmetric convex payoffs for crisis resilience.", "核心内容：掌握极值理论（EVT）超阈值模型（POT）对极端尾部风险的量化建模。", "掌握标准：能够跳出线性均值方差框架，利用凸性（Convexity）在系统性危机中实现非对称暴利，让投资系统具备越受外力冲击越具弹性的反脆弱生命力。"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m06_l05" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m06_l05" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 05</div>
-      <h1>Black Swan Defense &amp; Antifragile Barbell Sizing</h1>
-      <p class="ed-subtitle">黑天鹅防御与反脆弱杠铃策略</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 06 · 投资组合与仓位风控 · 第 05 课" data-i18n-en="Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 05">模块 06 · 投资组合与仓位风控 · 第 05 课</div>
+      <h1 class="i18n-zh-only">黑天鹅防御与反脆弱杠铃策略</h1>
+      <h1 class="i18n-en-only">Black Swan Defense &amp; Antifragile Barbell Sizing</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m06_l05</span>
-        <span class="ed-pill">投资组合与仓位风控</span>
-        <span class="ed-pill">55 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="投资组合与仓位风控" data-i18n-en="Portfolio Theory &amp; Risk Sizing">投资组合与仓位风控</span>
+        <span class="ed-pill" data-i18n-zh="55 分钟" data-i18n-en="55 min">55 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Uses Extreme Value Theory (Peaks-Over-Threshold) and Taleb&#x27;s barbell portfolio (safe short-duration bills plus convex tail hedges) to benefit from volatility spikes.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 本课引入极值理论（EVT）与塔勒布“90%超短国债 + 10%深度虚值期权”的反脆弱杠铃架构，实现危机时刻的非对称暴利。至此，数学层面的仓位与风控规则已完美无瑕；但为什么无数懂凯利公式和止损规则的人在实盘中依然会满仓死扛到爆仓？下一模块（模块07）将直面投资中最难攻克的堡垒——人性与大脑生理缺陷。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Uses Extreme Value Theory (Peaks-Over-Threshold) and Taleb&#x27;s barbell portfolio (safe short-duration bills plus convex tail hedges) to benefit from volatility spikes.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>本课引入极值理论（EVT）与塔勒布“90%超短国债 + 10%深度虚值期权”的反脆弱杠铃架构，实现危机时刻的非对称暴利。至此，数学层面的仓位与风控规则已完美无瑕；但为什么无数懂凯利公式和止损规则的人在实盘中依然会满仓死扛到爆仓？下一模块（模块07）将直面投资中最难攻克的堡垒——人性与大脑生理缺陷。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m06_l05">Open Interactive Lesson</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m06_l05" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Apply Extreme Value Theory (EVT) Peaks-Over-Threshold modeling to tail losses and design convex barbell allocations.</li><li>Mastery Standard: Move beyond linear mean-variance assumptions by pairing capital-preserving T-bills with asymmetric convex payoffs for crisis resilience.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握极值理论（EVT）超阈值模型（POT）对极端尾部风险的量化建模。</li><li>掌握标准：能够跳出线性均值方差框架，利用凸性（Convexity）在系统性危机中实现非对称暴利，让投资系统具备越受外力冲击越具弹性的反脆弱生命力。</li></ul>
-      <h2>First-Principles Intuition</h2><p>什么是“脆弱”、“强韧”与“反脆弱（Antifragile）”？玻璃杯摔在地上就碎了，叫脆弱；塑料杯摔在地上不碎但也没变好，叫强韧；而神话里的九头蛇，你砍掉它一个头，它反而长出两个新头变得更强，这就叫“反脆弱”！塔勒布的“杠铃配置”就是把 90% 的钱放进绝对不会碎的保险箱（国债/存款），只拿 10% 的钱去买“一旦发生大股灾就会暴涨 50 倍”的虚值期权或极高弹性资产。平时最多损失一点利息，一旦爆发金融危机，别人倾家荡产，你的 10% 暴赚 5 倍让总资产直接起飞！</p>
-      <h2>Core Review Questions</h2><ul><li>塔勒布反脆弱杠铃策略（Barbell Strategy）对中间派平庸资产的彻底否定：为什么将 85%~90% 资金置于零违约风险的超短国债，同时将 10%~15% 资金配置于具有极端凸性（Convexity）的虚值看跌期权，其抗脆弱性远高于持有 100%“中等风险、中等收益”的普通股债混合组合？从极端黑天鹅事件下的生存概率推导。</li><li>收益率分布的高阶矩：负偏度（Negative Skewness）与超额厚尾峰度（Excess Kurtosis）：为什么在量化私募基金中，单纯看年化夏普比率高达 3.0 的策略往往是潜伏的巨型炸弹（如压路机前捡硬币的卖出深度虚值期权策略）？如何通过高阶统计矩穿透识别其隐蔽的尾部穿仓风险？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Apply Extreme Value Theory (EVT) Peaks-Over-Threshold modeling to tail losses and design convex barbell allocations.</li><li>Mastery Standard: Move beyond linear mean-variance assumptions by pairing capital-preserving T-bills with asymmetric convex payoffs for crisis resilience.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：掌握极值理论（EVT）超阈值模型（POT）对极端尾部风险的量化建模。</li><li>掌握标准：能够跳出线性均值方差框架，利用凸性（Convexity）在系统性危机中实现非对称暴利，让投资系统具备越受外力冲击越具弹性的反脆弱生命力。</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>什么是“脆弱”、“强韧”与“反脆弱（Antifragile）”？玻璃杯摔在地上就碎了，叫脆弱；塑料杯摔在地上不碎但也没变好，叫强韧；而神话里的九头蛇，你砍掉它一个头，它反而长出两个新头变得更强，这就叫“反脆弱”！塔勒布的“杠铃配置”就是把 90% 的钱放进绝对不会碎的保险箱（国债/存款），只拿 10% 的钱去买“一旦发生大股灾就会暴涨 50 倍”的虚值期权或极高弹性资产。平时最多损失一点利息，一旦爆发金融危机，别人倾家荡产，你的 10% 暴赚 5 倍让总资产直接起飞！</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>塔勒布反脆弱杠铃策略（Barbell Strategy）对中间派平庸资产的彻底否定：为什么将 85%~90% 资金置于零违约风险的超短国债，同时将 10%~15% 资金配置于具有极端凸性（Convexity）的虚值看跌期权，其抗脆弱性远高于持有 100%“中等风险、中等收益”的普通股债混合组合？从极端黑天鹅事件下的生存概率推导。</li><li>收益率分布的高阶矩：负偏度（Negative Skewness）与超额厚尾峰度（Excess Kurtosis）：为什么在量化私募基金中，单纯看年化夏普比率高达 3.0 的策略往往是潜伏的巨型炸弹（如压路机前捡硬币的卖出深度虚值期权策略）？如何通过高阶统计矩穿透识别其隐蔽的尾部穿仓风险？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l04.html">Previous: Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers</a><a class="ed-btn ed-btn-sm" href="m07_l01.html">Next: Prospect Theory &amp; Overcoming the Disposition Effect</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l04.html" data-i18n-zh="上一课：尾部风险度量 (CVaR) 与回撤熔断" data-i18n-en="Previous: Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers">上一课：尾部风险度量 (CVaR) 与回撤熔断</a><a class="ed-btn ed-btn-sm" href="m07_l01.html" data-i18n-zh="下一课：前景理论与处置效应克服" data-i18n-en="Next: Prospect Theory &amp; Overcoming the Disposition Effect">下一课：前景理论与处置效应克服</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m06_l05", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m06_l05";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m06_l05",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m06_l05'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

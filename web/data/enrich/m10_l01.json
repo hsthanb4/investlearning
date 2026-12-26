@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m10/m10_l01_cover.webp",
     "comic": "assets/visuals/m10/m10_l01_comic.webp"
+  },
+  "en": {
+    "title": "Backtest Lookahead & Survivorship Bias Audits",
+    "feynman": {
+      "hook_question": "Backtest doubles yearly. Why does live trading bleed?",
+      "everyday_scene": "At poker, peeking at everyone else's cards wins every hand. Then you delete every losing hand from your review and keep only the wins. At a real table, you cannot see the cards and you cannot dodge the losses, so the illusion collapses instantly.",
+      "jargon_bridge": [
+        {
+          "plain": "Peeking at cards",
+          "term": "Lookahead bias",
+          "role": "Using data that was not public yet"
+        },
+        {
+          "plain": "Deleting losing hands",
+          "term": "Survivorship bias",
+          "role": "Testing only stocks that survived inflates returns"
+        },
+        {
+          "plain": "A real table",
+          "term": "Live validation",
+          "role": "Signals must trade one step after publication"
+        }
+      ],
+      "mnemonic": "Peek ahead, delete the dead; paper riches, live instead"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Backtest Water Pressure Gauge",
+      "subtitle": "Drag peeking and loser-deletion to see the water",
+      "output_label": "Backtest water score",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Peeking ahead",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 60,
+          "unit": "%",
+          "weight": 0.5
+        },
+        {
+          "id": "s2",
+          "label": "Losers deleted",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%",
+          "weight": 0.4
+        }
+      ],
+      "presets": [
+        {
+          "label": "Earnings 24 days early",
+          "values": {
+            "s1": 95,
+            "s2": 80
+          },
+          "note": "Peeking plus deleting losers: all water"
+        },
+        {
+          "label": "True publication audit",
+          "values": {
+            "s1": 0,
+            "s2": 0
+          },
+          "note": "Only data visible then can be trusted"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Audit time before trusting a backtest.",
+      "plain_intuition": "Period-end is not publication day; using earnings early is peeking. Testing only survivors inflates returns. Both create paper riches.",
+      "metaphor": "Peeking wins at home; the real table collects."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Use earnings only after true publication",
+          "Execute signals one step later",
+          "Keep delisted stocks in the sample"
+        ],
+        "metrics_threshold": "Green: time aligned. Red: peeking ahead"
+      },
+      "spec_20": {
+        "title": "20% measured high-payoff speculation",
+        "asymmetric_setups": [
+          "Small size only if out-of-sample still works",
+          "Prefer simple parameters, not optimized ones"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth, no leverage",
+        "invalidation": "Stop at once on lookahead or deleted losers"
+      }
+    },
+    "war_story": {
+      "title": "The 2007 Quant Quake",
+      "year": "2007",
+      "signal_on_tape": "Top quant models looked perfect; leverage multiplied.",
+      "turning_point": "Liquidity stampede; billions lost in days.",
+      "a9_takeaway": "The prettier the backtest, audit peeking first."
+    },
+    "a9_checklist": [
+      {
+        "id": "m10_l01_c1",
+        "item": "Use earnings on publication day",
+        "threshold": "Period-end is not public"
+      },
+      {
+        "id": "m10_l01_c2",
+        "item": "Execute one step later",
+        "threshold": "Decision after publication"
+      },
+      {
+        "id": "m10_l01_c3",
+        "item": "Keep delisted stocks",
+        "threshold": "Do not delete losers"
+      },
+      {
+        "id": "m10_l01_c4",
+        "item": "Validate out of sample",
+        "threshold": "Test on unseen data"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Earnings usable at period-end",
+        "a9_lens": "Wait for true publication day"
+      },
+      {
+        "retail_trap": "Test only today's index members",
+        "a9_lens": "Add delisted blowups back"
+      },
+      {
+        "retail_trap": "Optimized parameters earn most",
+        "a9_lens": "Simple parameters, out-of-sample test"
+      }
+    ],
+    "playable_case": {
+      "title": "Peeking at Cards",
+      "codename": "Paper Riches",
+      "briefing": "Your backtest looks spectacular. You are about to scale it live.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Earnings timing",
+          "situation": "Quarter ends March 31; published April 25.",
+          "signals": [
+            {
+              "label": "Backtest buy",
+              "value": "April 1",
+              "tone": "bear"
+            },
+            {
+              "label": "True publication",
+              "value": "April 25",
+              "tone": "warn"
+            },
+            {
+              "label": "Backtest return",
+              "value": "Doubles",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Use earnings after publication",
+              "detail": "Use earnings after publication",
+              "return_pct": 3.0,
+              "drawdown_pct": 1.0,
+              "feedback": "No peeking; returns become real."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Audit, then small out-of-sample test",
+              "detail": "Audit, then small out-of-sample test",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Verify first, scale later."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Lever up live at once",
+              "detail": "Lever up live at once",
+              "return_pct": -25.0,
+              "drawdown_pct": 30.0,
+              "feedback": "The peeked edge vanishes live."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Deleted losers",
+          "situation": "Sample holds only stocks still listed today.",
+          "signals": [
+            {
+              "label": "Delisted stocks",
+              "value": "Deleted",
+              "tone": "bear"
+            },
+            {
+              "label": "Return inflation",
+              "value": "Over 10%",
+              "tone": "warn"
+            },
+            {
+              "label": "Blowups",
+              "value": "Not in sample",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Add delisted stocks and retest",
+              "detail": "Add delisted stocks and retest",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Losing hands cannot be dodged."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small size if still profitable",
+              "detail": "Small size if still profitable",
+              "return_pct": 5.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Real skill survives losers."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Keep only surviving winners",
+              "detail": "Keep only surviving winners",
+              "return_pct": -20.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Live trading meets blowups."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Out of sample",
+          "situation": "After audit, returns shrink but stay positive.",
+          "signals": [
+            {
+              "label": "Audited return",
+              "value": "Modest",
+              "tone": "bull"
+            },
+            {
+              "label": "Out of sample",
+              "value": "Still profitable",
+              "tone": "bull"
+            },
+            {
+              "label": "Parameters",
+              "value": "Simple",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Run small core allocation long term",
+              "detail": "Run small core allocation long term",
+              "return_pct": 5.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Small and true beats big and fake."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Scale speculation gradually",
+              "detail": "Scale speculation gradually",
+              "return_pct": 9.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Prove it live, slowly."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Retune parameters for more",
+              "detail": "Retune parameters for more",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Overfitting returns."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "August 2007 Quant Quake",
+        "lesson_summary": "Only backtests without peeking deserve scale.",
+        "historical_event": "August 2007 Quant Quake",
+        "period": "2007",
+        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "what_actually_happened": "Only backtests without peeking deserve scale.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m10_l01_q1",
+        "scenario": "Quarter ends March 31. When can earnings be used?",
+        "options": [
+          "April 1",
+          "After true publication",
+          "On period-end day",
+          "Any day"
+        ],
+        "correct_index": 1,
+        "explanation": "Using them earlier peeks 24 days ahead."
+      },
+      {
+        "id": "m10_l01_q2",
+        "scenario": "Testing only stocks still listed today is what?",
+        "options": [
+          "Lookahead bias",
+          "Survivorship bias",
+          "Slippage",
+          "Adjustment"
+        ],
+        "correct_index": 1,
+        "explanation": "Deleting delisted losers inflates returns."
+      },
+      {
+        "id": "m10_l01_q3",
+        "scenario": "When should signals execute most realistically?",
+        "options": [
+          "Same instant",
+          "One step later",
+          "One day early",
+          "Rewritten after close"
+        ],
+        "correct_index": 1,
+        "explanation": "Decisions must follow publication, one step later."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m10_l01_fc1",
+        "front": "Backtest doubles yearly. Check what first?",
+        "back_answer": "Check peeking and deleted losers.",
+        "back_mnemonic": "Peek ahead, paper riches",
+        "back_action": "Move earnings to publication day"
+      },
+      {
+        "id": "m10_l01_fc2",
+        "front": "Sample holds only survivors?",
+        "back_answer": "Survivorship bias; returns are inflated.",
+        "back_mnemonic": "Delete the dead, live instead",
+        "back_action": "Add delisted stocks and retest"
+      },
+      {
+        "id": "m10_l01_fc3",
+        "front": "Audited returns shrink but stay positive?",
+        "back_answer": "Small and true; test small live.",
+        "back_mnemonic": "No peeking, then trust it",
+        "back_action": "Validate out of sample, scale slowly"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Peeking at Cards",
+      "caption": "Peeked wins lose at the real table",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Backtest doubles. Add leverage!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "You peeked at the cards."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He blew up. I earned a little."
+        }
+      ]
+    }
   }
 }

@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m02/m02_l05_cover.webp",
     "comic": "assets/visuals/m02/m02_l05_comic.webp"
+  },
+  "en": {
+    "title": "Institutional Seat Flow & Leverage Diagnostics",
+    "feynman": {
+      "hook_question": "Everyone fights for the limit-up stock. Why does it gap down tomorrow?",
+      "everyday_scene": "A viral night-market stall has a long queue and looks like booming business. An insider lifts the curtain: the hired hype crew that whipped up the buzz has already taken its money and left, and the queue is all passersby who saw it trending. The more random the buyers and the savvier the sellers who left, the colder the stall tomorrow. Watch who is queuing, and even more, who has left.",
+      "jargon_bridge": [
+        {
+          "plain": "Lifting the curtain on buyers and leavers",
+          "term": "Top-trader disclosure list (Dragon-Tiger List)",
+          "role": "After-close disclosure of the top five buy and sell seats"
+        },
+        {
+          "plain": "The hype crew slips away",
+          "term": "Hot-money exit",
+          "role": "Famous speculative seats selling warns of tomorrow's dump"
+        },
+        {
+          "plain": "Passersby queuing to take over",
+          "term": "Retail-dominated brokerage seats",
+          "role": "Branches known for retail crowds dominating buying mark bag-holding"
+        }
+      ],
+      "mnemonic": "Institutions endorse, retail gets left holding"
+    },
+    "interactive_toy": {
+      "archetype": "orderbook_tape",
+      "title": "Seat-Flow X-Ray",
+      "subtitle": "Drag institutional net buying and retail seat share to see sentiment",
+      "output_label": "Net money sentiment score",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Institutional net-buy strength",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 40,
+          "unit": "%",
+          "weight": 0.8
+        },
+        {
+          "id": "s2",
+          "label": "Retail seat share",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "%",
+          "weight": -0.6
+        }
+      ],
+      "presets": [
+        {
+          "label": "Institutions buying together",
+          "values": {
+            "s1": 90,
+            "s2": 10
+          },
+          "note": "Three or more institutions net-buy over 100 million; next-day premium is often strong"
+        },
+        {
+          "label": "Retail crowd takes the bag",
+          "values": {
+            "s1": 10,
+            "s2": 90
+          },
+          "note": "Hot money sells, retail dominates buying; gap-down dump odds are very high"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "The list is not about the gain. It is about who received the chips.",
+      "plain_intuition": "Institutions buying together is fundamental endorsement. Hot money selling while retail seats dominate buying is a clean escape. Seat identity decides tomorrow's premium or gap-down dump.",
+      "metaphor": "The list is a poker showdown: who holds good cards and who is fleeing is plain to see."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "The 80% Steady Compounding Core",
+        "actions": [
+          "Core follows only names with institutional net buying over 100 million",
+          "Zero core participation when retail seats dominate buying",
+          "Confirm long-term money with northbound net inflows"
+        ],
+        "metrics_threshold": "Green: three or more institutions buying together. Red: retail seats dominate, avoid at once."
+      },
+      "spec_20": {
+        "title": "The 20% Asymmetric Speculative Sleeve",
+        "asymmetric_setups": [
+          "Follow institutional resonance small on day one; payoff rides next-day premium and trend",
+          "Fade small when hot money exits into retail bag-holding and a gap-down looms"
+        ],
+        "risk_cap": "Risk at most 1.5% of net worth per trade; split speculative limits, defined-loss options only",
+        "invalidation": "Exit if institutions flip to selling next day or seat structure reverses"
+      }
+    },
+    "war_story": {
+      "title": "The Limit-Up Daredevils' Underworld",
+      "year": "2005",
+      "signal_on_tape": "Famous brokerage seats bought the limit-up, then exited into next-day premium",
+      "turning_point": "The disclosure list made hot-money tactics public. Followers who watched only limit-ups, not seats, became the bag-holders on the day hot money escaped.",
+      "a9_takeaway": "Before chasing, ask one question: who sold me these chips?"
+    },
+    "a9_checklist": [
+      {
+        "id": "m02_l05_c1",
+        "item": "Count institutional seats in the top five buyers",
+        "threshold": "Three or more is a plus"
+      },
+      {
+        "id": "m02_l05_c2",
+        "item": "Check the sell side for famous hot-money seats",
+        "threshold": "Hot-money selling means caution"
+      },
+      {
+        "id": "m02_l05_c3",
+        "item": "Measure retail-dominated seat share of buying",
+        "threshold": "Dominance means avoid"
+      },
+      {
+        "id": "m02_l05_c4",
+        "item": "Cross-check northbound flow and margin leverage",
+        "threshold": "Follow only on double confirmation"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Chasing blindly because a stock hit limit-up and made the list",
+        "a9_lens": "Penetrate the seats first; retail dominance is a bag-holding signal"
+      },
+      {
+        "retail_trap": "Holding calmly because famous hot money once bought it",
+        "a9_lens": "Hot money leaves tomorrow; check whether it sold today"
+      },
+      {
+        "retail_trap": "Watching only total net-buying size",
+        "a9_lens": "Identity beats size; institutions and retail are worlds apart"
+      }
+    ],
+    "playable_case": {
+      "title": "The Seat-Flow X-Ray",
+      "codename": "Seat Penetration",
+      "briefing": "A hot stock surges onto the top-trader disclosure list and floods social media. You have one million and are deciding whether to follow.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Institutional Resonance",
+          "situation": "Four institutional seats appear in the top five buyers, net-buying 160 million combined, with northbound money flowing in too.",
+          "signals": [
+            {
+              "label": "Institutional seats",
+              "value": "4 seats",
+              "tone": "bull"
+            },
+            {
+              "label": "Institutional net buy",
+              "value": "160 million",
+              "tone": "bull"
+            },
+            {
+              "label": "Northbound money",
+              "value": "Net inflow",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Scale in behind institutions with core orders",
+              "detail": "Scale in behind institutions with core orders",
+              "return_pct": 4.0,
+              "drawdown_pct": 1.5,
+              "feedback": "Long-term money endorses it; next-day premium odds are high."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculative follow of the resonance",
+              "detail": "Small speculative follow of the resonance",
+              "return_pct": 8.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Seats and money align; asymmetric payoff."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Market-buy full size at limit-up",
+              "detail": "Market-buy full size at limit-up",
+              "return_pct": -5.0,
+              "drawdown_pct": 8.0,
+              "feedback": "Right direction, zero price discipline, painful drawdown."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Retail Dominates",
+          "situation": "After consecutive gains, the top five buyers are all retail-dominated seats, and the sell side is famous hot money.",
+          "signals": [
+            {
+              "label": "Retail seats",
+              "value": "Dominating buying",
+              "tone": "bear"
+            },
+            {
+              "label": "Hot-money seats",
+              "value": "Selling big",
+              "tone": "bear"
+            },
+            {
+              "label": "Social-media heat",
+              "value": "Exploding",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Zero core participation; stand aside",
+              "detail": "Zero core participation; stand aside",
+              "return_pct": 0.5,
+              "drawdown_pct": 0.5,
+              "feedback": "Dodging a bag-holding trap is making money."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small fade of tomorrow's gap-down dump",
+              "detail": "Small fade of tomorrow's gap-down dump",
+              "return_pct": 7.0,
+              "drawdown_pct": 2.5,
+              "feedback": "Chip dispersion is clear; odds favor the fade."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Chase big with the trending crowd",
+              "detail": "Chase big with the trending crowd",
+              "return_pct": -11.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Tomorrow gaps down hard; you took hot money's chips."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Leverage Frenzy",
+          "situation": "Margin-financed buying share surges, northbound money turns to outflow, and seat structure deteriorates.",
+          "signals": [
+            {
+              "label": "Margin-buy share",
+              "value": "Surging",
+              "tone": "warn"
+            },
+            {
+              "label": "Northbound money",
+              "value": "Net outflow",
+              "tone": "bear"
+            },
+            {
+              "label": "Institutional seats",
+              "value": "Gone",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Trim the core and lock in profit",
+              "detail": "Trim the core and lock in profit",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "When long-term money retreats, protect the fruit first."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Take speculative profit, keep a small watcher",
+              "detail": "Take speculative profit, keep a small watcher",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "You rode the main move and dodged the leverage stampede."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Borrow leverage to chase more limit-ups",
+              "detail": "Borrow leverage to chase more limit-ups",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Leverage plus chasing leaves no escape in a stampede."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "A classic A-share chip migration in top-trader seat battles",
+        "lesson_summary": "Barbell discipline followed institutional endorsement and dodged retail bag-holding; trend-chasers took chips at the very top.",
+        "historical_event": "A classic A-share chip migration in top-trader seat battles",
+        "period": "2005",
+        "asset_focus": "Multi-asset portfolios and core risk names",
+        "what_actually_happened": "Barbell discipline followed institutional endorsement and dodged retail bag-holding; trend-chasers took chips at the very top.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m02_l05_q1",
+        "scenario": "Four institutional seats in the top five net-buy over 100 million. The signal leans?",
+        "options": [
+          "Bag-holding trap",
+          "Bullish fundamental endorsement",
+          "Guaranteed fall",
+          "Meaningless"
+        ],
+        "correct_index": 1,
+        "explanation": "Institutions buying together often mean a turning point won long-term money's approval."
+      },
+      {
+        "id": "m02_l05_q2",
+        "scenario": "Retail seats dominate buying while hot money sells. Tomorrow's risk is?",
+        "options": [
+          "Another limit-up",
+          "Gap-down dump selling",
+          "Sideways chop",
+          "A dividend"
+        ],
+        "correct_index": 1,
+        "explanation": "Hot money escaped cleanly; retail bag-holders face concentrated selling tomorrow."
+      },
+      {
+        "id": "m02_l05_q3",
+        "scenario": "What matters most to penetrate in the list?",
+        "options": [
+          "Size of the gain",
+          "Seat identity",
+          "The stock's name",
+          "Trending rank"
+        ],
+        "correct_index": 1,
+        "explanation": "Who received the chips decides tomorrow's premium or dump."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m02_l05_fc1",
+        "front": "Four institutional seats buying together. Follow?",
+        "back_answer": "Bullish endorsement; scale in gradually.",
+        "back_mnemonic": "Institutions endorse",
+        "back_action": "Scale in with core limit orders, keep stop discipline"
+      },
+      {
+        "id": "m02_l05_fc2",
+        "front": "Retail-dominated seats dominate, hot money sells. Now what?",
+        "back_answer": "Bag-holding trap; avoid it or fade the pullback.",
+        "back_mnemonic": "Retail gets left holding",
+        "back_action": "Zero core participation; small speculative stop only"
+      },
+      {
+        "id": "m02_l05_fc3",
+        "front": "Margin surges, northbound money flows out. Meaning?",
+        "back_answer": "Leverage frenzy, long-term money retreating; trim.",
+        "back_mnemonic": "Institutions endorse",
+        "back_action": "Lock in core profit and cut exposure"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Hype Crew Gone, Crowd Queuing",
+      "caption": "Spectators take the bag; seat-watchers step aside",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind excitement",
+          "bubble": "Limit-up and trending. Chase it!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Hot money sold. Retail is bag-holding."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He got dumped on. I stepped aside."
+        }
+      ]
+    }
   }
 }
