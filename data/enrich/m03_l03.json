@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m03_l03",
+  "module_id": "m03",
+  "version": 2,
+  "title_zh": "商业护城河与投入资本回报率 (ROIC)",
+  "feynman": {
+    "hook_question": "便宜的破店，为何越买越亏钱？",
+    "everyday_scene": "两家小店：纺织铺年年花大钱换新机器，布价还被同行压着打，赚的钱全填回机器；糖果铺不用添设备，年年涨价客人还排队，赚的钱大半能揣进口袋。",
+    "jargon_bridge": [
+      {
+        "plain": "投入一元赚回多少",
+        "term": "投入资本回报率 ROIC",
+        "role": "衡量每元本钱的真实赚钱效率"
+      },
+      {
+        "plain": "借钱与股东的保底价",
+        "term": "加权平均资本成本 WACC",
+        "role": "ROIC跑不赢它，扩张就是毁价值"
+      },
+      {
+        "plain": "涨价客人还排队",
+        "term": "品牌护城河",
+        "role": "定价权让利润不用再投入也能增长"
+      }
+    ],
+    "mnemonic": "便宜烂生意是坑，贵点好生意是金"
+  },
+  "interactive_toy": {
+    "archetype": "reservoir_flow",
+    "title": "现金奶牛检测仪",
+    "subtitle": "拖动赚钱效率与再投入，看奶牛还是吞金兽",
+    "output_label": "价值创造力（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "赚钱效率变化",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "再投入吞钱程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": -0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "1972年喜诗糖果",
+        "values": {
+          "s1": 90,
+          "s2": -80
+        },
+        "note": "ROIC超60%少投入，价值力约93分"
+      },
+      {
+        "label": "1965年纺织厂",
+        "values": {
+          "s1": -70,
+          "s2": 80
+        },
+        "note": "利润全填设备，价值力约13分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "宁要合理价买卓越，不要便宜买平庸",
+    "plain_intuition": "ROIC持续跑赢资本成本，扩张才创造价值；跑不赢则越扩张越毁价值。高ROIC低资本开支才是现金奶牛，定价权护城河让利润免再投入增长。",
+    "metaphor": "两家小店：纺织铺年年花大钱换新机器，布价还被同行压着打，赚的钱全填回机器；糖果铺不用添设备，年年涨价客人还排队，赚的钱大半能揣进口袋。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "只选ROIC连续5年＞15%的公司",
+        "ROIC与WACC差值＜3个百分点不入底仓",
+        "资本开支占经营现金流＞70%降权"
+      ],
+      "metrics_threshold": "绿灯：ROIC-WACC＞5%；红灯：＜0"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "护城河完好但估值杀至低位，分批埋伏修复",
+        "ROIC拐点向上且未被定价，赔率≥3:1试错"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，现货分批不加杠杆",
+      "invalidation": "ROIC跌破WACC且提价权消失，离场"
+    }
+  },
+  "war_story": {
+    "title": "喜诗糖果的顿悟",
+    "year": "1972",
+    "signal_on_tape": "2500万美元买净资产800万糖果商，年年提价客人排队",
+    "turning_point": "半世纪贡献超20亿利润，再投入仅几千万",
+    "a9_takeaway": "合理价买卓越，胜过便宜买平庸"
+  },
+  "a9_checklist": [
+    {
+      "id": "m03_l03_c1",
+      "item": "查ROIC是否持续跑赢成本",
+      "threshold": "差值＞5%绿灯"
+    },
+    {
+      "id": "m03_l03_c2",
+      "item": "查资本开支吞钱程度",
+      "threshold": "占现金流＜70%"
+    },
+    {
+      "id": "m03_l03_c3",
+      "item": "验证提价后销量是否不跌",
+      "threshold": "定价权护城河"
+    },
+    {
+      "id": "m03_l03_c4",
+      "item": "看利润能否揣进口袋",
+      "threshold": "低再投入奶牛"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "四折便宜就捡烟蒂",
+      "a9_lens": "先查赚钱效率跑赢利息没"
+    },
+    {
+      "retail_trap": "营收暴增就追扩张股",
+      "a9_lens": "ROIC低于成本扩张毁价值"
+    },
+    {
+      "retail_trap": "好公司贵一点不敢买",
+      "a9_lens": "合理价卓越胜便宜平庸"
+    }
+  ],
+  "playable_case": {
+    "title": "烟蒂与糖果",
+    "codename": "护城河之泉",
+    "briefing": "两家公司摆在面前：一家四折便宜的纺织厂年年换机器，一家溢价三倍的糖果商年年提价。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 便宜陷阱",
+        "situation": "纺织厂便宜，糖果商昂贵",
+        "signals": [
+          {
+            "label": "纺织厂",
+            "value": "四折便宜",
+            "tone": "warn"
+          },
+          {
+            "label": "糖果商",
+            "value": "溢价三倍",
+            "tone": "warn"
+          },
+          {
+            "label": "提价权",
+            "value": "糖果独有",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "合理价买糖果商",
+            "detail": "合理价买糖果商",
+            "return_pct": 8.0,
+            "drawdown_pct": 2.0,
+            "feedback": "卓越生意复利，底仓首选"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓试纺织厂反弹",
+            "detail": "小仓试纺织厂反弹",
+            "return_pct": 3.0,
+            "drawdown_pct": 5.0,
+            "feedback": "烟蒂最后一口，风险自担"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "重仓便宜纺织厂",
+            "detail": "重仓便宜纺织厂",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "利润全填机器，越投越亏"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 赚钱效率分化",
+        "situation": "糖果效率超60%，纺织跑不赢利息",
+        "signals": [
+          {
+            "label": "糖果效率",
+            "value": "超60%",
+            "tone": "bull"
+          },
+          {
+            "label": "纺织效率",
+            "value": "低于利息",
+            "tone": "bear"
+          },
+          {
+            "label": "再投入",
+            "value": "糖果极低",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "加仓现金奶牛",
+            "detail": "加仓现金奶牛",
+            "return_pct": 12.0,
+            "drawdown_pct": 2.0,
+            "feedback": "泉眼越涌越旺"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "埋伏护城河修复股",
+            "detail": "埋伏护城河修复股",
+            "return_pct": 10.0,
+            "drawdown_pct": 4.0,
+            "feedback": "效率拐点未定价赔率佳"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "给纺织厂追加投资",
+            "detail": "给纺织厂追加投资",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "漏桶越填越漏"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 半世纪见分晓",
+        "situation": "糖果贡献超20亿，纺织成最大错误",
+        "signals": [
+          {
+            "label": "糖果利润",
+            "value": "超20亿",
+            "tone": "bull"
+          },
+          {
+            "label": "再投入",
+            "value": "仅几千万",
+            "tone": "bull"
+          },
+          {
+            "label": "纺织",
+            "value": "最大错误",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有奶牛收现金",
+            "detail": "持有奶牛收现金",
+            "return_pct": 15.0,
+            "drawdown_pct": 1.0,
+            "feedback": "护城河复利半世纪"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "用奶牛现金投新机会",
+            "detail": "用奶牛现金投新机会",
+            "return_pct": 18.0,
+            "drawdown_pct": 3.0,
+            "feedback": "现金输送弹药"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "继续捡便宜烟蒂",
+            "detail": "继续捡便宜烟蒂",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "便宜烂生意是坑"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1972年喜诗糖果收购",
+      "lesson_summary": "合理价买卓越，赢过便宜买平庸。",
+      "historical_event": "1972年喜诗糖果收购",
+      "period": "1972",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "合理价买卓越，赢过便宜买平庸。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m03_l03_q1",
+      "scenario": "ROIC跑不赢资本成本扩张会？",
+      "options": [
+        "创造价值",
+        "毁灭价值",
+        "无影响",
+        "提高股价"
+      ],
+      "correct_index": 1,
+      "explanation": "跑不赢成本越扩张越毁价值。"
+    },
+    {
+      "id": "m03_l03_q2",
+      "scenario": "现金奶牛的特征是？",
+      "options": [
+        "高开支低效率",
+        "高效率低再投入",
+        "高杠杆",
+        "营收暴增"
+      ],
+      "correct_index": 1,
+      "explanation": "高ROIC低资本开支才是奶牛。"
+    },
+    {
+      "id": "m03_l03_q3",
+      "scenario": "提价后销量不跌说明？",
+      "options": [
+        "运气好",
+        "定价权护城河",
+        "垄断违法",
+        "需求萎缩"
+      ],
+      "correct_index": 1,
+      "explanation": "品牌心智护城河的定价权。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m03_l03_fc1",
+      "front": "便宜公司ROIC跑不赢利息，捡吗？",
+      "back_answer": "不捡，烂生意是价值陷阱",
+      "back_mnemonic": "便宜烂生意是坑",
+      "back_action": "底仓剔除ROIC＜WACC标的"
+    },
+    {
+      "id": "m03_l03_fc2",
+      "front": "贵公司年年提价销量不跌，贵吗？",
+      "back_answer": "不贵，定价权就是护城河",
+      "back_mnemonic": "贵点好生意是金",
+      "back_action": "合理估值分批进底仓"
+    },
+    {
+      "id": "m03_l03_fc3",
+      "front": "营收暴增但ROIC低于资本成本，追吗？",
+      "back_answer": "不追，增长正在毁价值",
+      "back_mnemonic": "越扩张越毁钱",
+      "back_action": "不入底仓，投机仓也回避"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：烟蒂与糖果",
+    "caption": "散户捡便宜，老手买卓越，半世纪见分晓",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "四折便宜，捡！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "它赚钱靠喂机器。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "糖果赚了20亿。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of textile mill swallowing coins into machines versus candy shop with queue and overflowing cash, no text",
+    "comic_en": "Three-panel comic: crowd picking cheap cigarette butt, calm trader choosing candy shop, candy shop fountain of cash while mill rusts, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m03/m03_l03_cover.webp",
+    "comic": "assets/visuals/m03/m03_l03_comic.webp"
+  }
+}

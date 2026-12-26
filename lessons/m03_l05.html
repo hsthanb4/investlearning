@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Relative Multiples & Cyclical Stock Inversion (相对估值法与周期股博弈) — Module 03 Lesson 05", "description": "Relative Multiples & Cyclical Stock Inversion (相对估值法与周期股博弈) — Fundamental Analysis & Valuation: Maps PE, PB, PS, EV/EBITDA, and PEG applicability across business mo…", "url": "https://hsthanb4.github.io/investlearning/lessons/m03_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Establish a valuation-multiple decision tree defining when PE, PB, PS, EV/EBITDA, and PEG are valid or distorted.", "Mastery Standard: Apply counter-cyclical valuation logic to commodity and cyclical industries, avoiding peak-margin low-PE value traps.", "核心内容：建立 PE、PB、PS、EV/EBITDA、PEG 相对估值乘数决策树与适用边界。", "掌握标准：深刻领悟强周期股“买在全行业巨亏大底（高 PE / 负利润），卖在业绩狂欢景气顶（PE=3）”的逆向手筋"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Establish a valuation-multiple decision tree defining when PE, PB, PS, EV/EBITDA, and PEG are valid or distorted.</li><li>Mastery Standard: Apply counter-cyclical valuation logic to commodity and cyclical industries, avoiding peak-margin low-PE value traps.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：建立 PE、PB、PS、EV/EBITDA、PEG 相对估值乘数决策树与适用边界。</li><li>掌握标准：深刻领悟强周期股“买在全行业巨亏大底（高 PE / 负利润），卖在业绩狂欢景气顶（PE=3）”的逆向手筋</li></ul>
       <h2>First-Principles Intuition</h2><p>去买水果时，不能拿榴莲的单价跟西瓜比，必须同类相比（相对估值）。但股市里最反直觉的陷阱在“强周期股（猪肉、航运、煤炭、化工）”：当航运运费暴涨十倍、公司一年狂赚几百亿时，算出来的市盈率（PE）只有 3 倍！新手一看“哇，3倍PE太便宜了”冲进去买，结果第二年全球新造的船全部下水，运费暴跌 80%，公司变成亏损，股价腰斩再腰斩！记住：周期股要在全行业巨亏、高PE时买，在业绩暴利、低PE时逃顶！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m03_l05", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m03_l05",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m03_l05'
+        });
+      });
     })();
   </script>
 </body>

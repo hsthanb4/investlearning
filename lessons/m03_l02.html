@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Financial Fraud Detection & Beneish M-Score (财务造假识别与 M-Score 模型) — Module 03 Lesson 02", "description": "Financial Fraud Detection & Beneish M-Score (财务造假识别与 M-Score 模型) — Fundamental Analysis & Valuation: Applies the eight-variable Beneish M-Score forensic accounting…", "url": "https://hsthanb4.github.io/investlearning/lessons/m03_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the eight forensic ratios of the Beneish M-Score earnings-manipulation probability model and core balance-sheet red flags.", "Mastery Standard: Execute a rapid post-filing forensic audit and enforce hard veto rules against simultaneous high cash and high debt or abnormal receivables spikes.", "核心内容：掌握 Beneish M-Score 八维法务会计财务舞弊概率选择模型。", "掌握标准：能在企业年报发布后 10 分钟内完成造假风险排查，对触碰任一舞弊红线的上市公司执行一票否决，彻底杜绝本金归零风险。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master the eight forensic ratios of the Beneish M-Score earnings-manipulation probability model and core balance-sheet red flags.</li><li>Mastery Standard: Execute a rapid post-filing forensic audit and enforce hard veto rules against simultaneous high cash and high debt or abnormal receivables spikes.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握 Beneish M-Score 八维法务会计财务舞弊概率选择模型。</li><li>掌握标准：能在企业年报发布后 10 分钟内完成造假风险排查，对触碰任一舞弊红线的上市公司执行一票否决，彻底杜绝本金归零风险。</li></ul>
       <h2>First-Principles Intuition</h2><p>财务造假就像一个人为了骗取银行贷款而伪造流水。如果一个人在账本上写着“我今年卖货多赚了 5000 万”，那么这 5000 万要么变成银行卡里的现金，要么变成客户打的白条（应收账款），要么变成仓库里的存货。如果他怕被查出白条太多，就会把钱偷偷伪造成“正在盖新大楼（在建工程）”或者“存进银行的定期存款，但同时又高息向银行借钱（存贷双高）”。Beneish M-Score 就是把这 8 个藏假账的死角做成X光机，一照便知真假。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m03_l02", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m03_l02",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m03_l02'
+        });
+      });
     })();
   </script>
 </body>

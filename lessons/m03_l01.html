@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Three-Statement Reconciliation & Five-Factor DuPont (财务三表勾稽与杜邦分析) — Module 03 Lesson 01", "description": "Three-Statement Reconciliation & Five-Factor DuPont (财务三表勾稽与杜邦分析) — Fundamental Analysis & Valuation: Links income statement, balance sheet, and cash flow identitie…", "url": "https://hsthanb4.github.io/investlearning/lessons/m03_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the dynamic accounting linkages across the balance sheet, income statement, and cash-basis statement of cash flows.", "Mastery Standard: Diagnose leverage-inflated ROE illusions via five-factor DuPont analysis and flag accounting earnings unsupported by operating cash flow.", "核心内容：精通资产负债表、利润表与收付实现制现金流量表的动态闭环勾稽方程。", "掌握标准：能够一眼看穿依靠激进高负债财务杠杆单轮驱动的虚假高 ROE 陷阱，准确识别缺乏真实收现支撑的纸面富贵暴雷股。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master the dynamic accounting linkages across the balance sheet, income statement, and cash-basis statement of cash flows.</li><li>Mastery Standard: Diagnose leverage-inflated ROE illusions via five-factor DuPont analysis and flag accounting earnings unsupported by operating cash flow.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：精通资产负债表、利润表与收付实现制现金流量表的动态闭环勾稽方程。</li><li>掌握标准：能够一眼看穿依靠激进高负债财务杠杆单轮驱动的虚假高 ROE 陷阱，准确识别缺乏真实收现支撑的纸面富贵暴雷股。</li></ul>
       <h2>First-Principles Intuition</h2><p>看一家公司的三张财务报表，就像相亲时给对方做全方位家底体检：【资产负债表】是看他现在名下有几套房、几辆车，但同时背了多少万房贷车贷（家底厚不厚）；【利润表】是看他今年工资条上写了年薪百万，扣掉吃喝开销省下多少（面子光不光鲜）；【现金流量表】则是直接查他银行卡里今年到底实打实进账了多少真金白银（里子真不真）。很多骗子公司利润表上写着净赚几个亿，结果一查现金流量表全是欠条（应收账款），银行卡里一分钱没有！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m03_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m03_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m03_l01'
+        });
+      });
     })();
   </script>
 </body>
