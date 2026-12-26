@@ -742,8 +742,8 @@
           if (fc) pack.appendChild(fc);
 
           var hero = view.querySelector(".dojo-hero-card");
-          if (hero && hero.nextSibling) {
-            view.insertBefore(pack, hero.nextSibling);
+          if (hero && hero.parentNode) {
+            hero.parentNode.insertBefore(pack, hero.nextSibling);
           } else {
             view.insertBefore(pack, view.firstChild);
           }
