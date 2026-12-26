@@ -109,6 +109,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -120,7 +122,8 @@ body {
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
@@ -1754,12 +1757,13 @@ details.ed-qa-item summary::-webkit-details-marker {
   }
 
   .ed-article-card {
-    padding: 24px 20px;
+    padding: 18px 14px;
     overflow-x: clip;
   }
 
   .ed-table {
     display: block;
+    max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
