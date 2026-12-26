@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Module 07 Lesson 02", "description": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance & Psychology: Prevents emotional revenge trading after consecutive losses vi…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand emotional tilt after losing streaks and model behavioral execution controls as a deterministic finite state machine.", "Mastery Standard: Enforce consecutive-loss cooldowns and daily drawdown halts (e.g., 5% daily loss lock) to stop revenge-trading blowups.", "核心内容：理解大脑杏仁核情绪劫持（Tilt）对理性决策的生理阻断机制。", "掌握标准：建立连亏冷静期隔离机制（连亏 2 笔强制停止交易 3 个周期，单日亏损达 5% 触发全天硬熔断），阻断报复性高频交易导致的本金毁灭。"]}</script>
 </head>
 <body>
@@ -107,6 +107,24 @@
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();

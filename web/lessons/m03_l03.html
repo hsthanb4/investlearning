@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Economic Moats, ROIC & Value Creation Spreads (商业护城河与投入资本回报率 (ROIC)) — Module 03 Lesson 03", "description": "Economic Moats, ROIC & Value Creation Spreads (商业护城河与投入资本回报率 (ROIC)) — Fundamental Analysis & Valuation: Quantifies competitive advantage through the ROIC-minus-WAC…", "url": "https://hsthanb4.github.io/investlearning/lessons/m03_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive Return on Invested Capital (ROIC), Weighted Average Cost of Capital (WACC), and the Economic Value Added (EVA) value-creation equation.", "Mastery Standard: Distinguish capital-efficient high-ROIC compounders from growth businesses that destroy shareholder value whenever ROIC falls below WACC.", "核心内容：推导投入资本回报率（ROIC）与加权平均资本成本（WACC）的经济增加值（EVA）方程。", "掌握标准：能够量化鉴别高 ROIC、低资本开支的“现金奶牛”商业模式"]}</script>
 </head>
 <body>
@@ -107,6 +107,24 @@
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();
