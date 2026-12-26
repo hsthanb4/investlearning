@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m10_l03",
+  "module_id": "m10",
+  "version": 2,
+  "title_zh": "价格复权算法与时序数据对齐",
+  "feynman": {
+    "hook_question": "没跌停，为何一夜腰斩一半？",
+    "everyday_scene": "一个大西瓜切成两个小瓜，每半价格自然减半，瓜还是那个瓜。若还拿整瓜旧价比半瓜新价，就会误以为西瓜暴跌，吓得把瓜全扔了。",
+    "jargon_bridge": [
+      {
+        "plain": "大瓜切成两半",
+        "term": "送股转增",
+        "role": "股本变多，单股价格机械折算"
+      },
+      {
+        "plain": "拿旧价比新价",
+        "term": "不复权价格",
+        "role": "分红送股造成假暴跌断崖"
+      },
+      {
+        "plain": "统一按半瓜算",
+        "term": "前复权",
+        "role": "以今日价为锚平滑历史价格"
+      }
+    ],
+    "mnemonic": "瓜切两半价减半，复权对齐别误砍"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "假暴跌断崖秤",
+    "subtitle": "除权价=(昨收-分红)÷(1+送股比)",
+    "output_label": "除权假跌幅",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "每十股送股数",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 10,
+        "unit": "股",
+        "weight": 5
+      },
+      {
+        "id": "s2",
+        "label": "每股分红",
+        "min": 0,
+        "max": 5,
+        "step": 0.5,
+        "default": 1,
+        "unit": "元",
+        "weight": 0.5
+      }
+    ],
+    "presets": [
+      {
+        "label": "十送十派十元",
+        "values": {
+          "s1": 10,
+          "s2": 1
+        },
+        "note": "百元变四十九点五，假跌约50.5%"
+      },
+      {
+        "label": "只分红不送股",
+        "values": {
+          "s1": 0,
+          "s2": 1
+        },
+        "note": "小缺口也是分红折算，不是暴跌"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "先复权对齐，再算信号。",
+    "plain_intuition": "分红送股会让股价机械跳空，不复权会砸出假断崖、假死叉，误触发止损；前复权以今日价为锚平滑历史。",
+    "metaphor": "一个大西瓜切成两个小瓜，每半价格自然减半，瓜还是那个瓜。若还拿整瓜旧价比半瓜新价，就会误以为西瓜暴跌，吓得把瓜全扔了。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "信号计算一律用前复权价格",
+        "除权日先核对分红送股公告",
+        "长周期收益用后复权测算"
+      ],
+      "metrics_threshold": "绿灯价格连续，红灯出现假断崖"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "除权假跌引发错杀时小仓接",
+        "复权后趋势未破而恐慌抛售时试"
+      ],
+      "risk_cap": "单笔亏损不超过总净值1.5%，不用杠杆",
+      "invalidation": "复权后真破位且放量立即离场"
+    }
+  },
+  "war_story": {
+    "title": "百元股一夜变四十九",
+    "year": "2024",
+    "signal_on_tape": "十派十元又十转十，除权开盘四十九点五元。",
+    "turning_point": "不复权系统误判暴跌一半疯狂砍仓，复权后趋势根本没破。",
+    "a9_takeaway": "看到断崖先查除权，别让假跌幅砍真仓。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m10_l03_c1",
+      "item": "信号用前复权价格",
+      "threshold": "今日价为锚"
+    },
+    {
+      "id": "m10_l03_c2",
+      "item": "除权日核对公告",
+      "threshold": "分红送股查清"
+    },
+    {
+      "id": "m10_l03_c3",
+      "item": "长周期用后复权",
+      "threshold": "含分红再投资"
+    },
+    {
+      "id": "m10_l03_c4",
+      "item": "历史数据防回补",
+      "threshold": "只用当时快照"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "一夜腰斩赶紧止损",
+      "a9_lens": "先查是否除权除息日"
+    },
+    {
+      "retail_trap": "均线死叉就是转弱",
+      "a9_lens": "复权后死叉还成立才算"
+    },
+    {
+      "retail_trap": "现价低就是便宜",
+      "a9_lens": "送股后股本变了不能直比"
+    }
+  ],
+  "playable_case": {
+    "title": "切瓜误砍记",
+    "codename": "假暴跌日",
+    "briefing": "持仓股昨收一百元，今开四十九点五元，系统报警。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 断崖报警",
+        "situation": "股价腰斩，均线砸出巨大缺口。",
+        "signals": [
+          {
+            "label": "昨收",
+            "value": "100元",
+            "tone": "bull"
+          },
+          {
+            "label": "今开",
+            "value": "49.5元",
+            "tone": "bear"
+          },
+          {
+            "label": "公告",
+            "value": "十转十派十",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "先查除权公告再决定",
+            "detail": "先查除权公告再决定",
+            "return_pct": 3.0,
+            "drawdown_pct": 1.0,
+            "feedback": "瓜切两半，不是暴跌。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "复权确认趋势后持有",
+            "detail": "复权确认趋势后持有",
+            "return_pct": 6.0,
+            "drawdown_pct": 2.0,
+            "feedback": "信号没破就不砍。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "按假暴跌全部止损",
+            "detail": "按假暴跌全部止损",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "被假断崖误杀。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 复权对齐",
+        "situation": "前复权后历史价格平滑，趋势连续。",
+        "signals": [
+          {
+            "label": "复权趋势",
+            "value": "未破",
+            "tone": "bull"
+          },
+          {
+            "label": "假死叉",
+            "value": "消失",
+            "tone": "bull"
+          },
+          {
+            "label": "成交量",
+            "value": "正常",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "按复权信号继续持有",
+            "detail": "按复权信号继续持有",
+            "return_pct": 4.0,
+            "drawdown_pct": 1.0,
+            "feedback": "统一记账才看得清。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "恐慌错杀时小仓加",
+            "detail": "恐慌错杀时小仓加",
+            "return_pct": 9.0,
+            "drawdown_pct": 4.0,
+            "feedback": "别人误砍，你捡便宜。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "仍用不复权算信号",
+            "detail": "仍用不复权算信号",
+            "return_pct": -12.0,
+            "drawdown_pct": 16.0,
+            "feedback": "假信号还会再砍你。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 真破位",
+        "situation": "数周后复权价真破位且放量下跌。",
+        "signals": [
+          {
+            "label": "复权破位",
+            "value": "成立",
+            "tone": "bear"
+          },
+          {
+            "label": "成交量",
+            "value": "放大",
+            "tone": "bear"
+          },
+          {
+            "label": "公告",
+            "value": "无除权",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "真破位按纪律离场",
+            "detail": "真破位按纪律离场",
+            "return_pct": 2.0,
+            "drawdown_pct": 2.0,
+            "feedback": "假跌不砍，真跌要走。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "减仓留小仓观察",
+            "detail": "减仓留小仓观察",
+            "return_pct": 5.0,
+            "drawdown_pct": 4.0,
+            "feedback": "先保住利润。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "以为又是除权死扛",
+            "detail": "以为又是除权死扛",
+            "return_pct": -18.0,
+            "drawdown_pct": 24.0,
+            "feedback": "这次是真跌。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "高送转除权参考价折算的经典场景",
+      "lesson_summary": "复权分清假断崖与真破位，纪律才不误杀。",
+      "historical_event": "高送转除权参考价折算的经典场景",
+      "period": "2024",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "复权分清假断崖与真破位，纪律才不误杀。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m10_l03_q1",
+      "scenario": "百元股十转十派十元，除权价约多少？",
+      "options": [
+        "一百元",
+        "九十元",
+        "四十九点五元",
+        "五十元整"
+      ],
+      "correct_index": 2,
+      "explanation": "一百减一再除以二，等于四十九点五元。"
+    },
+    {
+      "id": "m10_l03_q2",
+      "scenario": "生成交易信号该用哪种价格？",
+      "options": [
+        "不复权",
+        "前复权",
+        "原始价",
+        "最高价"
+      ],
+      "correct_index": 1,
+      "explanation": "前复权以今日价为锚，信号与盘口对齐。"
+    },
+    {
+      "id": "m10_l03_q3",
+      "scenario": "测二十年分红再投资收益用哪种？",
+      "options": [
+        "前复权",
+        "不复权",
+        "后复权",
+        "昨收价"
+      ],
+      "correct_index": 2,
+      "explanation": "后复权向上累乘，含分红再投资复利。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m10_l03_fc1",
+      "front": "股价一夜腰斩，先查什么？",
+      "back_answer": "先查除权公告，别急着砍。",
+      "back_mnemonic": "瓜切两半价减半",
+      "back_action": "复权后趋势未破就持有"
+    },
+    {
+      "id": "m10_l03_fc2",
+      "front": "均线砸出假死叉怎么办？",
+      "back_answer": "换前复权价格重算信号。",
+      "back_mnemonic": "复权对齐别误砍",
+      "back_action": "复权死叉成立才减仓"
+    },
+    {
+      "id": "m10_l03_fc3",
+      "front": "复权后真破位放量呢？",
+      "back_answer": "这是真跌，按纪律离场。",
+      "back_mnemonic": "假跌不砍真跌走",
+      "back_action": "减仓或止损不死扛"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：切瓜记",
+    "caption": "瓜没少，价记错了",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "恐慌",
+        "bubble": "腰斩了，快砍仓！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "瓜切两半而已。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他误砍，我还拿着瓜。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "A watermelon cut into two halves with price tags halved, shopkeeper confused, editorial illustration, NO text in image",
+    "comic_en": "3-panel comic: panicked seller, calm pro showing cut watermelon halves, seller empty-handed, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m10/m10_l03_cover.webp",
+    "comic": "assets/visuals/m10/m10_l03_comic.webp"
+  }
+}
