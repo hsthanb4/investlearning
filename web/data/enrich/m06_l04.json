@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m06_l04",
+  "module_id": "m06",
+  "version": 2,
+  "title_zh": "尾部风险度量 (CVaR) 与回撤熔断",
+  "feynman": {
+    "hook_question": "模型说万年一遇，为何几个月就穿仓？",
+    "everyday_scene": "水库管理员只看平时水位，说堤坝万无一失。老手却问：真来百年洪水，堤外会淹多深？平时再稳没用，要提前算最惨那几天平均淹多少，并备好泄洪闸。",
+    "jargon_bridge": [
+      {
+        "plain": "平时水位线",
+        "term": "VaR",
+        "role": "只报门槛，不报门槛外亏多深"
+      },
+      {
+        "plain": "最惨几天平均淹多深",
+        "term": "CVaR",
+        "role": "极端日子的平均期望损失深度"
+      },
+      {
+        "plain": "提前备好泄洪闸",
+        "term": "回撤熔断",
+        "role": "触线机械降仓，阻断穿仓"
+      }
+    ],
+    "mnemonic": "别问多罕见，要问多惨烈"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "拖动看尾部亏损多深",
+    "subtitle": "拖杠杆与熔断强度，看极端亏损变化",
+    "output_label": "极端日平均亏损",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "杠杆仓位",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 90,
+        "unit": "%",
+        "weight": 0.8
+      },
+      {
+        "id": "s2",
+        "label": "熔断强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 0,
+        "unit": "%",
+        "weight": -0.6
+      }
+    ],
+    "presets": [
+      {
+        "label": "长期资本无熔断",
+        "values": {
+          "s1": 90,
+          "s2": 0
+        },
+        "note": "高杠杆无熔断，极端亏损约72%穿仓"
+      },
+      {
+        "label": "熔断护体组合",
+        "values": {
+          "s1": 90,
+          "s2": 80
+        },
+        "note": "同杠杆加熔断，极端亏损压到约24%"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "VaR只报门槛，CVaR才报深渊。",
+    "plain_intuition": "真实市场是肥尾，极端暴跌远比正态假设频繁。只看99%门槛会低估灾难深度，要算最惨1%平均亏多少并设熔断。",
+    "metaphor": "防洪不看平时水位，看洪水淹多深。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓按最惨5%平均亏损定仓位，上限15%",
+        "回撤达8%降仓三分之一，12%再降一半",
+        "杠杆总敞口≤净值1.5倍，尾部对冲常备"
+      ],
+      "metrics_threshold": "绿灯：极端平均亏损≤15%；红灯：>30%"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "波动率极低时买尾部看跌期权，赔率≥3:1",
+        "熔断踩踏后错杀资产分批低吸，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
+      "invalidation": "回撤触熔断线无条件降仓，不讨论"
+    }
+  },
+  "war_story": {
+    "title": "长期资本46亿美元穿仓",
+    "year": "1998",
+    "signal_on_tape": "模型称单日亏损不超4500万美元，俄罗斯违约引爆流动性挤兑。",
+    "turning_point": "六西格玛事件几个月亏光净资产，美联储召集投行救市。",
+    "a9_takeaway": "先算最惨平均亏多少，再谈收益。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m06_l04_c1",
+      "item": "算最惨5%平均亏损",
+      "threshold": "≤净值15%"
+    },
+    {
+      "id": "m06_l04_c2",
+      "item": "回撤熔断线预设",
+      "threshold": "8%降仓三分之一"
+    },
+    {
+      "id": "m06_l04_c3",
+      "item": "总杠杆敞口上限",
+      "threshold": "≤1.5倍净值"
+    },
+    {
+      "id": "m06_l04_c4",
+      "item": "尾部对冲常备",
+      "threshold": "权利金≤净值1%"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "信模型说万年一遇就放心加杠杆",
+      "a9_lens": "肥尾下极端远比模型频繁"
+    },
+    {
+      "retail_trap": "只看最大回撤门槛不看深度",
+      "a9_lens": "算极端日平均亏损才知生死"
+    },
+    {
+      "retail_trap": "触熔断线还想等反弹再降仓",
+      "a9_lens": "熔断机械执行，不讨论不犹豫"
+    }
+  ],
+  "playable_case": {
+    "title": "诺奖团队的杠杆深渊",
+    "codename": "万年一遇局",
+    "briefing": "你加入明星基金，模型显示策略极稳，合伙人提议加杠杆放大收益，历史回测近乎完美。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 完美回测",
+        "situation": "策略夏普惊人，模型称穿仓万年一遇。",
+        "signals": [
+          {
+            "label": "模型极端概率",
+            "value": "万年一遇",
+            "tone": "bull"
+          },
+          {
+            "label": "总杠杆",
+            "value": "25倍",
+            "tone": "warn"
+          },
+          {
+            "label": "最惨日平均亏损",
+            "value": "未计算",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "先算极端平均亏损再定杠杆",
+            "detail": "先算极端平均亏损再定杠杆",
+            "return_pct": 3.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先量深渊，再决定站多近。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓参与加尾部对冲",
+            "detail": "小仓参与加尾部对冲",
+            "return_pct": 5.0,
+            "drawdown_pct": 3.0,
+            "feedback": "参与但买保险，尾部有上限。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "信模型满杠杆放大",
+            "detail": "信模型满杠杆放大",
+            "return_pct": 8.0,
+            "drawdown_pct": 6.0,
+            "feedback": "平时赚得快，深渊在等你。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 黑天鹅降临",
+        "situation": "主权违约引爆挤兑，价差疯狂扩大，流动性消失。",
+        "signals": [
+          {
+            "label": "价差扩大",
+            "value": "6西格玛",
+            "tone": "bear"
+          },
+          {
+            "label": "流动性",
+            "value": "枯竭",
+            "tone": "bear"
+          },
+          {
+            "label": "回撤",
+            "value": "-20%",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "触熔断线机械降仓",
+            "detail": "触熔断线机械降仓",
+            "return_pct": -6.0,
+            "drawdown_pct": 10.0,
+            "feedback": "疼但活着，阻断穿仓链条。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "尾部对冲兑现补流动性",
+            "detail": "尾部对冲兑现补流动性",
+            "return_pct": 4.0,
+            "drawdown_pct": 8.0,
+            "feedback": "保险在最需要时赔付。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "相信均值回归死扛加仓",
+            "detail": "相信均值回归死扛加仓",
+            "return_pct": -35.0,
+            "drawdown_pct": 55.0,
+            "feedback": "肥尾里回归等不到，杠杆先杀人。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 救市与清算",
+        "situation": "基金濒临穿仓，监管召集投行商讨救市。",
+        "signals": [
+          {
+            "label": "净资产",
+            "value": "近乎亏光",
+            "tone": "bear"
+          },
+          {
+            "label": "保证金追缴",
+            "value": "全面触发",
+            "tone": "bear"
+          },
+          {
+            "label": "救市注资",
+            "value": "谈判中",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "已降仓者保留本金离场",
+            "detail": "已降仓者保留本金离场",
+            "return_pct": -4.0,
+            "drawdown_pct": 10.0,
+            "feedback": "熔断救命，本金还在牌桌上。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "对冲收益低吸错杀资产",
+            "detail": "对冲收益低吸错杀资产",
+            "return_pct": 10.0,
+            "drawdown_pct": 8.0,
+            "feedback": "危机中现金与对冲是最强武器。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "穿仓清算血本无归",
+            "detail": "穿仓清算血本无归",
+            "return_pct": -60.0,
+            "drawdown_pct": 90.0,
+            "feedback": "万年一遇几个月就到，杠杆清零。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1998年长期资本管理公司崩塌，美联储协调救市",
+      "lesson_summary": "哑铃纪律算尾部设熔断，情绪重仓死在肥尾深渊。",
+      "historical_event": "1998年长期资本管理公司崩塌，美联储协调救市",
+      "period": "1998",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律算尾部设熔断，情绪重仓死在肥尾深渊。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m06_l04_q1",
+      "scenario": "VaR最大的盲区是什么？",
+      "options": [
+        "算太慢",
+        "不报门槛外亏多深",
+        "太保守",
+        "不用数据"
+      ],
+      "correct_index": 1,
+      "explanation": "VaR只报门槛，CVaR报极端平均深度。"
+    },
+    {
+      "id": "m06_l04_q2",
+      "scenario": "真实市场收益分布是？",
+      "options": [
+        "正态薄尾",
+        "肥尾幂律",
+        "均匀分布",
+        "无尾部"
+      ],
+      "correct_index": 1,
+      "explanation": "极端暴跌远比正态假设频繁。"
+    },
+    {
+      "id": "m06_l04_q3",
+      "scenario": "回撤触熔断线应如何？",
+      "options": [
+        "等反弹",
+        "机械降仓",
+        "加仓摊平",
+        "关掉软件"
+      ],
+      "correct_index": 1,
+      "explanation": "熔断无条件执行，阻断穿仓。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m06_l04_fc1",
+      "front": "模型说万年一遇能加杠杆吗？",
+      "back_answer": "不能，先算极端平均亏损。",
+      "back_mnemonic": "要问多惨烈",
+      "back_action": "极端亏损超15%就降杠杆"
+    },
+    {
+      "id": "m06_l04_fc2",
+      "front": "只看99%门槛够吗？",
+      "back_answer": "不够，门槛外深度才是生死。",
+      "back_mnemonic": "别问多罕见",
+      "back_action": "补算最惨5%平均亏损"
+    },
+    {
+      "id": "m06_l04_fc3",
+      "front": "回撤触熔断线等反弹吗？",
+      "back_answer": "不等，机械降仓保命。",
+      "back_mnemonic": "要问多惨烈",
+      "back_action": "立刻降仓三分之一"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：水位线与洪水",
+    "caption": "平时水位稳，洪水淹多深？",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "模型说万年一遇！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "真淹了，会淹多深？"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "堤垮了，备闸的活着。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a reservoir dam with calm water level gauge and huge flood wave behind, sluice gate metaphor, warm paper texture, NO text in image",
+    "comic_en": "3-panel comic: manager proudly pointing at calm water gauge, calm pro measuring flood depth, dam bursting while gated reservoir survives, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m06/m06_l04_cover.webp",
+    "comic": "assets/visuals/m06/m06_l04_comic.webp"
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m06_l05",
+  "module_id": "m06",
+  "version": 2,
+  "title_zh": "黑天鹅防御与反脆弱杠铃策略",
+  "feynman": {
+    "hook_question": "股市单日跌22%，为何有人财富自由？",
+    "everyday_scene": "村里人嫌火灾保险费白交，年年退保。老手每年花小钱买足保险，平时少赚一点。真着火那天，退保的倾家荡产，买保险的拿到赔款重建家园。",
+    "jargon_bridge": [
+      {
+        "plain": "每年花小钱买保险",
+        "term": "深度虚值看跌期权",
+        "role": "平时便宜，崩盘时暴涨几十倍"
+      },
+      {
+        "plain": "退保倾家荡产",
+        "term": "脆弱负偏态",
+        "role": "平时赚小钱，极端一次亏光"
+      },
+      {
+        "plain": "赔款重建家园",
+        "term": "反脆弱凸性",
+        "role": "冲击越大，收益跃升越大"
+      }
+    ],
+    "mnemonic": "平时买保险，崩盘反赚钱"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "拖动看反脆弱程度",
+    "subtitle": "拖保险仓位与崩盘强度，看反脆弱评分",
+    "output_label": "反脆弱评分(满分100)",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "尾部保险仓位",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 80,
+        "unit": "%",
+        "weight": 0.6
+      },
+      {
+        "id": "s2",
+        "label": "崩盘强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 90,
+        "unit": "%",
+        "weight": 0.4
+      }
+    ],
+    "presets": [
+      {
+        "label": "1987黑色星期一",
+        "values": {
+          "s1": 80,
+          "s2": 90
+        },
+        "note": "保险充足遇崩盘，评分约84分逆势腾飞"
+      },
+      {
+        "label": "裸卖收租无保险",
+        "values": {
+          "s1": 10,
+          "s2": 90
+        },
+        "note": "无保险遇崩盘，评分约42分倾家荡产"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "放弃中间地带，两头下注才反脆弱。",
+    "plain_intuition": "九成资金放绝对安全的短债，一成买便宜尾部保险。平时小亏保费，黑天鹅来临时保险暴涨，总资产逆势腾飞。",
+    "metaphor": "杠铃两头重，中间空，才举得稳。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓85%-90%放超短期国债与现金类",
+        "放弃中等风险高收益债，中间地带最脆弱",
+        "保险预算每年≤净值2%，用利息支付"
+      ],
+      "metrics_threshold": "绿灯：安全资产≥85%；红灯：中间资产过半"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "深度虚值看跌期权分批布局，赔率≥10:1",
+        "极端低估高弹性品种小仓，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不裸卖",
+      "invalidation": "保险价格涨至昂贵区即暂停买入等便宜"
+    }
+  },
+  "war_story": {
+    "title": "黑色星期一塔勒布暴富",
+    "year": "1987",
+    "signal_on_tape": "道指单日暴跌22.61%，程序化踩踏，资深交易员倾家荡产。",
+    "turning_point": "塔勒布的廉价看跌期权暴涨几十倍，一役财富自由。",
+    "a9_takeaway": "保险要在晴天买，崩盘才赔得起。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m06_l05_c1",
+      "item": "安全资产占比",
+      "threshold": "≥85%"
+    },
+    {
+      "id": "m06_l05_c2",
+      "item": "年度保险预算",
+      "threshold": "≤净值2%"
+    },
+    {
+      "id": "m06_l05_c3",
+      "item": "严禁裸卖期权收租",
+      "threshold": "零容忍"
+    },
+    {
+      "id": "m06_l05_c4",
+      "item": "中间脆弱资产清理",
+      "threshold": "高收益债≤10%"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "嫌保险费白交年年退保",
+      "a9_lens": "保费是生存成本，晴天必买"
+    },
+    {
+      "retail_trap": "裸卖期权收租觉得稳赚",
+      "a9_lens": "负偏态策略，极端一次亏光"
+    },
+    {
+      "retail_trap": "重仓中等风险资产求稳",
+      "a9_lens": "中间地带最脆弱，两头下注"
+    }
+  ],
+  "playable_case": {
+    "title": "晴天买保险的代价",
+    "codename": "黑色星期一",
+    "briefing": "牛市多年，波动率极低，尾部保险便宜得像废纸，同行都在裸卖期权收租嘲笑买保险的人。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 晴天嘲笑",
+        "situation": "市场连涨，保险保费年年打水漂，业绩落后同行。",
+        "signals": [
+          {
+            "label": "波动率",
+            "value": "极低",
+            "tone": "bull"
+          },
+          {
+            "label": "保险价格",
+            "value": "极便宜",
+            "tone": "bull"
+          },
+          {
+            "label": "同行收租收益",
+            "value": "稳定",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "九成短债一成买保险",
+            "detail": "九成短债一成买保险",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "平时少赚，生存无忧。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "杠铃加小仓高弹性品种",
+            "detail": "杠铃加小仓高弹性品种",
+            "return_pct": 5.0,
+            "drawdown_pct": 3.0,
+            "feedback": "两头下注，中间不碰。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "裸卖期权收租冲业绩",
+            "detail": "裸卖期权收租冲业绩",
+            "return_pct": 7.0,
+            "drawdown_pct": 2.0,
+            "feedback": "晴天赚租钱，雨天赔房子。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 黑天鹅降临",
+        "situation": "单日暴跌22%，程序化踩踏，流动性瞬间枯竭。",
+        "signals": [
+          {
+            "label": "单日跌幅",
+            "value": "-22%",
+            "tone": "bear"
+          },
+          {
+            "label": "保险涨幅",
+            "value": "几十倍",
+            "tone": "bull"
+          },
+          {
+            "label": "裸卖账户",
+            "value": "穿仓",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "保险兑现保住本金",
+            "detail": "保险兑现保住本金",
+            "return_pct": 15.0,
+            "drawdown_pct": 3.0,
+            "feedback": "赔款到账，家园可重建。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "兑现保险低吸错杀资产",
+            "detail": "兑现保险低吸错杀资产",
+            "return_pct": 28.0,
+            "drawdown_pct": 5.0,
+            "feedback": "别人恐慌时你有现金抄底。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "裸卖穿仓被迫清算",
+            "detail": "裸卖穿仓被迫清算",
+            "return_pct": -55.0,
+            "drawdown_pct": 70.0,
+            "feedback": "多年租钱一天赔光还倒欠。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 废墟重建",
+        "situation": "市场逐步企稳，优质资产价格腰斩，现金为王。",
+        "signals": [
+          {
+            "label": "优质资产折价",
+            "value": "-50%",
+            "tone": "bull"
+          },
+          {
+            "label": "现金购买力",
+            "value": "极强",
+            "tone": "bull"
+          },
+          {
+            "label": "保险价格",
+            "value": "昂贵",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分批买入优质资产",
+            "detail": "分批买入优质资产",
+            "return_pct": 12.0,
+            "drawdown_pct": 4.0,
+            "feedback": "废墟里捡便宜，复利重启。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "重仓高弹性错杀龙头",
+            "detail": "重仓高弹性错杀龙头",
+            "return_pct": 22.0,
+            "drawdown_pct": 8.0,
+            "feedback": "反脆弱的回报在重建期兑现。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "破产离场无缘反弹",
+            "detail": "破产离场无缘反弹",
+            "return_pct": -40.0,
+            "drawdown_pct": 60.0,
+            "feedback": "死在黎明前，反弹与你无关。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1987年10月19日黑色星期一，塔勒布一役财富自由",
+      "lesson_summary": "哑铃纪律晴天买保险，情绪重仓裸卖死在黑天鹅。",
+      "historical_event": "1987年10月19日黑色星期一，塔勒布一役财富自由",
+      "period": "1987",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律晴天买保险，情绪重仓裸卖死在黑天鹅。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m06_l05_q1",
+      "scenario": "杠铃策略的资金分配是？",
+      "options": [
+        "全仓中等风险",
+        "九成安全一成凸性",
+        "全仓股票",
+        "全仓债券"
+      ],
+      "correct_index": 1,
+      "explanation": "放弃中间，两头下注才反脆弱。"
+    },
+    {
+      "id": "m06_l05_q2",
+      "scenario": "裸卖期权收租的本质是？",
+      "options": [
+        "稳赚策略",
+        "负偏态脆弱策略",
+        "反脆弱",
+        "无风险套利"
+      ],
+      "correct_index": 1,
+      "explanation": "平时赚小钱，极端一次亏光。"
+    },
+    {
+      "id": "m06_l05_q3",
+      "scenario": "尾部保险何时买最划算？",
+      "options": [
+        "崩盘后",
+        "晴天便宜时",
+        "恐慌时",
+        "永不买"
+      ],
+      "correct_index": 1,
+      "explanation": "保险要在晴天买才便宜。 实战中优先用量化阈值验证再行动。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m06_l05_fc1",
+      "front": "保险年年打水漂还买吗？",
+      "back_answer": "买，保费是生存成本。",
+      "back_mnemonic": "平时买保险",
+      "back_action": "预算≤净值2%用利息支付"
+    },
+    {
+      "id": "m06_l05_fc2",
+      "front": "裸卖期权收租稳赚吗？",
+      "back_answer": "不稳，极端一次亏光。",
+      "back_mnemonic": "崩盘反赚钱",
+      "back_action": "零容忍裸卖，只买保险"
+    },
+    {
+      "id": "m06_l05_fc3",
+      "front": "中等风险资产求稳行吗？",
+      "back_answer": "不行，中间地带最脆弱。",
+      "back_mnemonic": "平时买保险",
+      "back_action": "九成短债一成凸性两头下注"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：退保与买保险",
+    "caption": "晴天嫌保费，火灾见真章。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "保险白交钱，退了！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我年年买足保险。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "退保的没了，赔款重建了。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a barbell with heavy safe vault on one end and small explosive option ticket on other, black swan flying over, warm paper texture, NO text in image",
+    "comic_en": "3-panel comic: villager cancelling fire insurance proudly, calm neighbor paying premium, fire destroying uninsured house while insured rebuilds, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m06/m06_l05_cover.webp",
+    "comic": "assets/visuals/m06/m06_l05_comic.webp"
+  }
+}
