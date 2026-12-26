@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m03_l04",
+  "module_id": "m03",
+  "version": 2,
+  "title_zh": "自由现金流折现 (DCF) 估值",
+  "feynman": {
+    "hook_question": "没利润的网站，凭什么值上千美元？",
+    "everyday_scene": "买一家小店，老板说未来十年生意会翻五十倍，要你按那个价付钱。聪明买家反过来算：按他要的价，这店得年年赚多少才回本，算完发现根本不可能，扭头就走。",
+    "jargon_bridge": [
+      {
+        "plain": "未来赚的现钱",
+        "term": "自由现金流",
+        "role": "资产价值等于未来现金折现总和"
+      },
+      {
+        "plain": "反算要赚多少",
+        "term": "逆向反推隐含增速",
+        "role": "用市价反推市场预期是否荒谬"
+      },
+      {
+        "plain": "打七折才买",
+        "term": "安全边际",
+        "role": "保守价值打折买入留容错"
+      }
+    ],
+    "mnemonic": "市价反推增速荒，七折买入才不慌"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "泡沫预期探测仪",
+    "subtitle": "拖动隐含增速与折现率，看泡沫风险几分",
+    "output_label": "泡沫风险（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "隐含增速程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "折现率压低程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": 0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "2000年互联网泡沫",
+        "values": {
+          "s1": 90,
+          "s2": 80
+        },
+        "note": "隐含十年50%增速，风险约93分"
+      },
+      {
+        "label": "七折安全边际买入",
+        "values": {
+          "s1": -70,
+          "s2": -80
+        },
+        "note": "预期保守价格打折，风险约13分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "估值不是预测未来，是反推预期",
+    "plain_intuition": "资产价值等于未来全部自由现金流折现总和。真正用法是把市价代入反推隐含增速，隐含十年50%复合增速毫无容错即泡沫，保守价值打七折才买。",
+    "metaphor": "正算估值是水晶球，反推预期是照妖镜。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "市价反推隐含增速超过15%不入底仓",
+        "保守内在价值打七折才分批买",
+        "永续增速假设超过3%直接否决"
+      ],
+      "metrics_threshold": "绿灯：七折内买入；红灯：隐含增速荒谬"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "隐含预期极低但现金流稳健时埋伏",
+        "泡沫隐含增速极端时买看跌期权"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权限定最大亏损",
+      "invalidation": "现金流超预期兑现，空头离场"
+    }
+  },
+  "war_story": {
+    "title": "互联网泡沫水晶球破灭",
+    "year": "2000",
+    "signal_on_tape": "无利润网站被定上千美元，增速假设从2.5%改5%价值翻三倍",
+    "turning_point": "隐含预期无法实现，泡沫破裂血本无归",
+    "a9_takeaway": "反推预期荒谬，坚决不买单"
+  },
+  "a9_checklist": [
+    {
+      "id": "m03_l04_c1",
+      "item": "用市价反推隐含增速",
+      "threshold": "荒谬高增速否决"
+    },
+    {
+      "id": "m03_l04_c2",
+      "item": "查永续增速假设",
+      "threshold": "超过3%警惕"
+    },
+    {
+      "id": "m03_l04_c3",
+      "item": "算保守内在价值",
+      "threshold": "打七折才买"
+    },
+    {
+      "id": "m03_l04_c4",
+      "item": "看现金流是否真实存在",
+      "threshold": "无现金不估值"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "分析师目标价高就追",
+      "a9_lens": "反推目标价隐含什么增速"
+    },
+    {
+      "retail_trap": "调参数凑出便宜估值",
+      "a9_lens": "增速折现微调价值翻倍是骗局"
+    },
+    {
+      "retail_trap": "没利润讲故事就买",
+      "a9_lens": "无自由现金流无内在价值"
+    }
+  ],
+  "playable_case": {
+    "title": "水晶球的谎言",
+    "codename": "反推之镜",
+    "briefing": "某网站毫无利润甚至无营收，分析师给出上千美元目标价，市价隐含未来十年50%复合增速。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 千元目标价",
+        "situation": "故事动人，现金为零",
+        "signals": [
+          {
+            "label": "利润",
+            "value": "无",
+            "tone": "bear"
+          },
+          {
+            "label": "隐含增速",
+            "value": "十年50%",
+            "tone": "bear"
+          },
+          {
+            "label": "目标价",
+            "value": "上千美元",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "反推荒谬不入底仓",
+            "detail": "反推荒谬不入底仓",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "不为泡沫买单保命"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓看跌期权",
+            "detail": "小仓看跌期权",
+            "return_pct": 7.0,
+            "drawdown_pct": 3.0,
+            "feedback": "限定亏损博泡沫破裂"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跟目标价重仓追",
+            "detail": "跟目标价重仓追",
+            "return_pct": -15.0,
+            "drawdown_pct": 22.0,
+            "feedback": "买的是水晶球不是现金"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 参数游戏",
+        "situation": "增速假设上调价值翻三倍",
+        "signals": [
+          {
+            "label": "增速假设",
+            "value": "2.5%改5%",
+            "tone": "bear"
+          },
+          {
+            "label": "估值",
+            "value": "瞬间翻三倍",
+            "tone": "bear"
+          },
+          {
+            "label": "现金流",
+            "value": "仍为零",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有现金等七折机会",
+            "detail": "持有现金等七折机会",
+            "return_pct": 1.0,
+            "drawdown_pct": 0.0,
+            "feedback": "安全边际不在泡沫里"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "加码看跌限定风险",
+            "detail": "加码看跌限定风险",
+            "return_pct": 14.0,
+            "drawdown_pct": 4.0,
+            "feedback": "参数骗局终将暴露"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "估值便宜了加仓",
+            "detail": "估值便宜了加仓",
+            "return_pct": -20.0,
+            "drawdown_pct": 28.0,
+            "feedback": "调出来的便宜是陷阱"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 泡沫破裂",
+        "situation": "增速无法实现股价崩塌",
+        "signals": [
+          {
+            "label": "增速",
+            "value": "远低于隐含",
+            "tone": "bear"
+          },
+          {
+            "label": "股价",
+            "value": "崩塌",
+            "tone": "bear"
+          },
+          {
+            "label": "现金",
+            "value": "枯竭",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "七折买真现金公司",
+            "detail": "七折买真现金公司",
+            "return_pct": 10.0,
+            "drawdown_pct": 2.0,
+            "feedback": "泡沫后安全边际出现"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "看跌兑现反手埋伏",
+            "detail": "看跌兑现反手埋伏",
+            "return_pct": 18.0,
+            "drawdown_pct": 3.0,
+            "feedback": "反推预期双向赚钱"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跌多了幻想反弹",
+            "detail": "跌多了幻想反弹",
+            "return_pct": -25.0,
+            "drawdown_pct": 35.0,
+            "feedback": "无现金公司无底"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2000年互联网泡沫破裂",
+      "lesson_summary": "反推预期加安全边际，赢过水晶球目标价。",
+      "historical_event": "2000年互联网泡沫破裂",
+      "period": "2000",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "反推预期加安全边际，赢过水晶球目标价。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m03_l04_q1",
+      "scenario": "资产内在价值等于？",
+      "options": [
+        "市价",
+        "未来自由现金流折现总和",
+        "账面净资产",
+        "分析师目标价"
+      ],
+      "correct_index": 1,
+      "explanation": "全部未来现金折现到今天。"
+    },
+    {
+      "id": "m03_l04_q2",
+      "scenario": "估值模型真正用法是？",
+      "options": [
+        "预测十年现金",
+        "市价反推隐含预期",
+        "调参数凑价",
+        "跟目标价"
+      ],
+      "correct_index": 1,
+      "explanation": "逆向工程看预期是否荒谬。"
+    },
+    {
+      "id": "m03_l04_q3",
+      "scenario": "安全边际的买入标准是？",
+      "options": [
+        "市价买入",
+        "保守价值打七折",
+        "目标价买入",
+        "最高价买入"
+      ],
+      "correct_index": 1,
+      "explanation": "打七折留容错空间。 实战中优先用量化阈值验证再行动。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m03_l04_fc1",
+      "front": "市价隐含十年50%增速呢？",
+      "back_answer": "明牌泡沫，坚决不买",
+      "back_mnemonic": "市价反推增速荒",
+      "back_action": "不入底仓，投机仓看跌"
+    },
+    {
+      "id": "m03_l04_fc2",
+      "front": "保守价值打几折才买？",
+      "back_answer": "打七折留安全边际",
+      "back_mnemonic": "七折买入才不慌",
+      "back_action": "七折内分批进底仓"
+    },
+    {
+      "id": "m03_l04_fc3",
+      "front": "调增速假设估值翻三倍？",
+      "back_answer": "参数游戏，水晶球骗局",
+      "back_mnemonic": "调参凑价是骗局",
+      "back_action": "否决估值，反推真实预期"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：水晶球与照妖镜",
+    "caption": "正算骗人，反推识破",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "目标价千元，冲！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "隐含增速太荒谬。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "泡沫破，我躲过灾。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of crystal ball showing inflated shop price versus calm buyer with calculator and mirror, no text",
+    "comic_en": "Three-panel comic: crowd chasing crystal ball valuation, calm trader reversing calculation with mirror, bubble bursting while trader buys discounted shop, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m03/m03_l04_cover.webp",
+    "comic": "assets/visuals/m03/m03_l04_comic.webp"
+  }
+}

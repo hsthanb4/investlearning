@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Discounted Cash Flow (DCF) & Reverse Valuation (自由现金流折现 (DCF) 估值) — Module 03 Lesson 04", "description": "Discounted Cash Flow (DCF) & Reverse Valuation (自由现金流折现 (DCF) 估值) — Fundamental Analysis & Valuation: Builds a two-stage Free Cash Flow to the Firm (FCFF) DCF engin…", "url": "https://hsthanb4.github.io/investlearning/lessons/m03_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Structure a two-stage Discounted Cash Flow (DCF) model with explicit forecast horizons, Gordon Growth terminal value, and WACC sensitivity.", "Mastery Standard: Invert current share prices via Reverse DCF to extract market-implied growth assumptions and enforce a disciplined margin of safety.", "核心内容：掌握两阶段自由现金流折现（DCF）模型时序结构。", "掌握标准：能够通过当前股价反推市场隐含的永续增长率；当市价隐含着未来无法实现的荒谬高增速时，保持冷峻理智，坚决不为泡沫买单。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Structure a two-stage Discounted Cash Flow (DCF) model with explicit forecast horizons, Gordon Growth terminal value, and WACC sensitivity.</li><li>Mastery Standard: Invert current share prices via Reverse DCF to extract market-implied growth assumptions and enforce a disciplined margin of safety.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握两阶段自由现金流折现（DCF）模型时序结构。</li><li>掌握标准：能够通过当前股价反推市场隐含的永续增长率；当市价隐含着未来无法实现的荒谬高增速时，保持冷峻理智，坚决不为泡沫买单。</li></ul>
       <h2>First-Principles Intuition</h2><p>一家公司到底值多少钱？就像买下一家便利店，它的真实价值等于未来每一年能从收银机拿回家的真金白银现金流折现（DCF）。这里面最精妙的核心是‘分母贴现率 $r$’与‘分子利润增速 $g$’的拔河游戏：很多人困惑为什么有时美债利率上升股市大涨、有时却暴跌？为什么降息时股市反而会雪崩？答案全在 $r$ 与 $g$ 的边际变动速度差之中！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m03_l04", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m03_l04",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m03_l04'
+        });
+      });
     })();
   </script>
 </body>
