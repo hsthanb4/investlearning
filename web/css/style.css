@@ -164,6 +164,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -174,7 +176,8 @@ body {
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
@@ -227,6 +230,9 @@ a:hover {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* ===================================================================
@@ -493,6 +499,8 @@ a:hover {
   display: flex;
   flex: 1;
   position: relative;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
 }
 
@@ -778,6 +786,7 @@ a:hover {
    =================================================================== */
 .content-area {
   flex: 1;
+  width: 100%;
   min-width: 0;
   padding: 40px 52px 84px;
   max-width: 1060px;
@@ -1992,6 +2001,8 @@ a:hover {
   padding: 22px 24px;
   margin: 0 0 24px 0;
   box-shadow: var(--shadow-sm);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .feynman-bridge-card {
@@ -2029,6 +2040,17 @@ a:hover {
   line-height: 1.68;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-control);
 }
 
 .feynman-jargon-wrap {
@@ -2892,9 +2914,28 @@ canvas {
 }
 
 /* ===================================================================
-   Responsive Rules (< 1024px Collapsible Drawer, < 640px Mobile)
+   Responsive Rules (< 1180px Compact Nav, < 1024px Drawer, < 768px Mobile)
    =================================================================== */
+@media (max-width: 1180px) {
+  .brand-badge {
+    display: none;
+  }
+
+  .nav-item-btn {
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+}
+
 @media (max-width: 1024px) {
+  .nav-center-menu {
+    display: none;
+  }
+
+  .sidebar-mobile-nav {
+    display: flex;
+  }
+
   .overview-hero-header {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -2918,7 +2959,10 @@ canvas {
   }
 
   .content-area {
-    padding: 28px 24px 64px;
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 20px 60px;
+    overflow-x: clip;
   }
 
   .principles-grid,
@@ -2934,6 +2978,15 @@ canvas {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  body {
+    font-size: 14.5px;
+    line-height: 1.66;
+  }
+
   .top-nav {
     padding: 0 12px;
     gap: 8px;
@@ -2950,7 +3003,7 @@ canvas {
   }
 
   .brand-wordmark {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
   }
 
   .sidebar-mobile-nav {
@@ -2964,6 +3017,13 @@ canvas {
   .nav-pill-btn {
     padding: 0 10px;
     font-size: 0.74rem;
+    height: 32px;
+  }
+
+  .theme-toggle-btn,
+  .sidebar-toggle-btn {
+    width: 34px;
+    height: 34px;
   }
 
   .nav-hide-mobile {
@@ -2971,9 +3031,130 @@ canvas {
   }
 
   .content-area {
-    padding: 20px 14px 56px;
-    max-width: 100vw;
+    width: 100%;
+    max-width: 100%;
+    padding: 16px 14px 52px;
     overflow-x: clip;
+  }
+
+  .display-title {
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+    line-height: 1.22;
+  }
+
+  .lesson-card-header {
+    margin-bottom: 18px;
+  }
+
+  .lesson-breadcrumbs {
+    font-size: 0.74rem;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .lesson-title-main {
+    font-size: clamp(1.36rem, 5.6vw, 1.72rem);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .lesson-tags {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .meta-chip {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+  }
+
+  .callout-box,
+  .learning-objectives-box,
+  .feynman-bridge-card,
+  .result-data-card,
+  .trader-action-card,
+  .interactive-simulator-card,
+  .diagram-card,
+  .qa-card,
+  .stage-card,
+  .rule-item,
+  .principle-card,
+  .syllabus-card {
+    padding: 14px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+
+  .callout-body,
+  .prose,
+  .prose p,
+  .prose li,
+  .objectives-list li,
+  .feynman-analogy-text,
+  .qa-answer-content {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .feynman-analogy-text,
+  .feynman-calc-box,
+  .trader-checklist-box,
+  .trader-calc-box,
+  .result-table-footnote {
+    padding: 11px 12px;
+    font-size: 0.85rem;
+  }
+
+  .chapter-stepper-bar {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .chapter-stepper-track {
+    gap: 5px;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .chapter-stepper-track::-webkit-scrollbar,
+  .content-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .step-node {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  .content-tabs {
+    gap: 2px;
+    margin-bottom: 18px;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tab-btn {
+    padding: 8px 11px;
+    font-size: 0.8rem;
+  }
+
+  .lesson-unified-section {
+    margin-bottom: 30px;
+    scroll-margin-top: 68px;
+  }
+
+  .lesson-section-banner {
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+  }
+
+  .lesson-section-title {
+    font-size: 1.06rem;
   }
 
   .overview-telemetry-subgrid {
@@ -2981,13 +3162,99 @@ canvas {
     gap: 8px;
   }
 
-  .math-block {
-    padding: 14px 12px;
+  .result-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
   }
 
-  .feynman-jargon-term {
-    white-space: normal;
-    width: auto;
+  .result-kpi-box {
+    padding: 10px 10px;
+  }
+
+  .result-kpi-val {
+    font-size: 0.96rem;
+  }
+
+  .result-kpi-label,
+  .result-kpi-sub {
+    font-size: 0.7rem;
+  }
+
+  .result-data-table {
+    font-size: 0.76rem;
+  }
+
+  .result-data-table th,
+  .result-data-table td {
+    padding: 7px 9px;
+  }
+
+  .prose table,
+  .qa-answer-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .trader-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .math-block {
+    padding: 12px 10px;
+    font-size: 0.95rem;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .katex {
+    font-size: 0.9em;
+  }
+
+  .prose p,
+  .prose li {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .code-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .code-pre,
+  .code-editor-textarea,
+  .pyodide-console-pre {
+    padding: 12px;
+    font-size: 0.78rem;
+  }
+
+  .canvas-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 8px;
+  }
+
+  .canvas-wrapper canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .diagram-header {
+    padding: 10px 12px;
+  }
+
+  .diagram-title {
+    font-size: 0.82rem;
+  }
+
+  .diagram-svg-container {
+    padding: 10px;
   }
 
   .diagram-svg-container svg {
@@ -2999,6 +3266,20 @@ canvas {
   .hero-cta-row .btn-primary-solid,
   .hero-cta-row .btn-secondary-hairline {
     flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .lesson-bottom-nav-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .lesson-bottom-nav-row button {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 
   .library-search-input {
@@ -3006,7 +3287,61 @@ canvas {
   }
 
   .site-footer {
-    padding: 24px 16px;
+    padding: 20px 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .feynman-jargon-table thead {
+    display: none;
+  }
+
+  .feynman-jargon-table,
+  .feynman-jargon-table tbody,
+  .feynman-jargon-table tr,
+  .feynman-jargon-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .feynman-jargon-table tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .feynman-jargon-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .feynman-jargon-table td {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .feynman-jargon-term {
+    white-space: normal;
+    width: 100%;
+    font-size: 0.84rem;
+    margin-bottom: 4px;
+  }
+
+  .feynman-jargon-plain {
+    font-size: 0.8rem;
+    line-height: 1.58;
+  }
+}
+
+@media (max-width: 420px) {
+  .content-area {
+    padding: 14px 12px 44px;
+  }
+
+  .top-nav {
+    padding: 0 10px;
+  }
+
+  .brand-wordmark {
+    font-size: 0.88rem;
   }
 }
 

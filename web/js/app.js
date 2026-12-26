@@ -1396,11 +1396,12 @@ class InvestLearningApp {
       }
     }
 
-    // 6. Trigger Math Formatting
+    // 6. Trigger Math Formatting & Responsive Table Wrapping
     if (theoryBody) {
       this.renderMath(theoryBody);
       this.renderMermaid(theoryBody);
       this.bindDiagramZoom(theoryBody);
+      this.wrapResponsiveTables(theoryBody);
     }
     this.initLessonSimulator();
 
@@ -1428,6 +1429,7 @@ class InvestLearningApp {
       guideBody.innerHTML = dashHtml + (this.sanitizeSvgHtml(lesson.practical_guide) || "<p>本课核心实战指南请参见理论推演与投决会问答。</p>");
       this.renderMath(guideBody);
       this.enhanceDashboardCard(guideBody, lesson.id);
+      this.wrapResponsiveTables(guideBody);
     }
 
     // Unlock Pyodide Python Sandbox in PART 03 whenever lesson.code is non-empty (all 46 lessons)
@@ -1476,7 +1478,22 @@ class InvestLearningApp {
 
       bottomNav.innerHTML = `<div class="lesson-bottom-nav-row">${prevBtn}${nextBtn}</div>`;
     }
-    if (qaContainer) this.renderMath(qaContainer);
+    if (qaContainer) {
+      this.renderMath(qaContainer);
+      this.wrapResponsiveTables(qaContainer);
+    }
+  }
+
+  wrapResponsiveTables(container) {
+    if (!container) return;
+    container.querySelectorAll("table").forEach((tbl) => {
+      if (tbl.classList.contains("feynman-jargon-table")) return;
+      if (tbl.parentElement && tbl.parentElement.classList.contains("table-scroll-wrap")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "table-scroll-wrap";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
   }
 
   toggleQA(idx) {
