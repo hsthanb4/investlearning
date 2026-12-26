@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m09_l03",
+  "module_id": "m09",
+  "version": 2,
+  "title_zh": "指数成分股定期调整套利",
+  "feynman": {
+    "hook_question": "谁必须在某天不计价买股票？",
+    "everyday_scene": "学校食堂公布下月菜单，几百个班级到那天必须买同一种菜。你提前按菜单规则猜中菜品，低价囤好，等班级排队抢购前一天卖给他们，晚一天需求就消失。",
+    "jargon_bridge": [
+      {
+        "plain": "公布下月菜单",
+        "term": "指数调仓公告",
+        "role": "提前公开纳入与剔除名单"
+      },
+      {
+        "plain": "班级必须买菜",
+        "term": "被动指数基金",
+        "role": "生效日尾盘刚性买入成分股"
+      },
+      {
+        "plain": "前一天卖给他们",
+        "term": "生效日前兑现",
+        "role": "把筹码倒给刚性买盘锁定收益"
+      }
+    ],
+    "mnemonic": "菜单明牌提前囤，生效前夕卖给人"
+  },
+  "interactive_toy": {
+    "archetype": "orderbook_tape",
+    "title": "刚性买盘抬轿秤",
+    "subtitle": "拖动被动买盘与已涨幅度，看剩余空间",
+    "output_label": "剩余抬轿空间",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "被动买盘强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 60,
+        "unit": "分",
+        "weight": 0.1
+      },
+      {
+        "id": "s2",
+        "label": "已提前涨幅",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "default": 5,
+        "unit": "%",
+        "weight": -0.5
+      }
+    ],
+    "presets": [
+      {
+        "label": "沪深300调仓前夕",
+        "values": {
+          "s1": 90,
+          "s2": 4
+        },
+        "note": "刚性买盘大、提前涨幅小，剩余空间足"
+      },
+      {
+        "label": "公告后追高末班车",
+        "values": {
+          "s1": 40,
+          "s2": 25
+        },
+        "note": "已大涨透支，生效后买盘消失易回落"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "赚被动资金必须买的钱。",
+    "plain_intuition": "指数调仓名单与日期明牌，被动基金生效日必须买；提前潜伏、生效前一两天卖出。",
+    "metaphor": "像提前知道大队人马必经之路，在路口摆摊。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "只做沪深300与中证500定期调仓",
+        "提前一至两个月按规则推算候选",
+        "生效日前1至2天全部卖出"
+      ],
+      "metrics_threshold": "绿灯规则排名靠前，红灯公告后已大涨"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "候选排名边缘但流动性改善时小仓潜伏",
+        "剔除股被错杀后博弈均值反转"
+      ],
+      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆",
+      "invalidation": "未入选公告或生效日未卖出立即离场"
+    }
+  },
+  "war_story": {
+    "title": "被动资金超越主动基金",
+    "year": "近二十年",
+    "signal_on_tape": "指数基金规模暴增，调仓生效日尾盘集中买入",
+    "turning_point": "规则透明使名单可提前推算，套利者潜伏后在生效前兑现",
+    "a9_takeaway": "明牌刚性买盘，提前进、生效前出。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m09_l03_c1",
+      "item": "按市值与流动性推算候选名单",
+      "threshold": "排名靠前优先"
+    },
+    {
+      "id": "m09_l03_c2",
+      "item": "确认公告日与生效日日期",
+      "threshold": "提前标注日历"
+    },
+    {
+      "id": "m09_l03_c3",
+      "item": "检查公告后是否已过度上涨",
+      "threshold": "涨幅过大放弃"
+    },
+    {
+      "id": "m09_l03_c4",
+      "item": "生效日前1至2天卖出",
+      "threshold": "尾盘不留恋"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "公告后才追高买入",
+      "a9_lens": "利润已被提前潜伏者拿走大半"
+    },
+    {
+      "retail_trap": "生效日尾盘还想多赚一点",
+      "a9_lens": "刚性买盘消失后常均值反转"
+    },
+    {
+      "retail_trap": "只猜一只候选股重仓",
+      "a9_lens": "分散多只候选降低未入选风险"
+    }
+  ],
+  "playable_case": {
+    "title": "菜单明牌局",
+    "codename": "调仓抬轿",
+    "briefing": "宽基指数两个月后调仓，某成长股市值与流动性排名快速上升，大量被动资金跟踪该指数。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 规则预测",
+        "situation": "候选排名靠前，股价尚未明显上涨。",
+        "signals": [
+          {
+            "label": "市值排名",
+            "value": "快速上升",
+            "tone": "bull"
+          },
+          {
+            "label": "流动性",
+            "value": "明显改善",
+            "tone": "bull"
+          },
+          {
+            "label": "股价涨幅",
+            "value": "仅3%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分散潜伏多只候选股",
+            "detail": "分散潜伏多只候选股",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "规则预测加分散，降低猜错风险。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "适度集中最强候选",
+            "detail": "适度集中最强候选",
+            "return_pct": 10.0,
+            "drawdown_pct": 6.0,
+            "feedback": "赔率来自提前量，仓位受控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓一只赌必入选",
+            "detail": "满仓一只赌必入选",
+            "return_pct": -14.0,
+            "drawdown_pct": 18.0,
+            "feedback": "未入选时跌幅会被放大。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 官方公告",
+        "situation": "名单官宣确认入选，股价两天涨百分之十二。",
+        "signals": [
+          {
+            "label": "公告",
+            "value": "确认入选",
+            "tone": "bull"
+          },
+          {
+            "label": "两日涨幅",
+            "value": "12%",
+            "tone": "warn"
+          },
+          {
+            "label": "距生效日",
+            "value": "14天",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有等待生效前兑现",
+            "detail": "持有等待生效前兑现",
+            "return_pct": 5.0,
+            "drawdown_pct": 4.0,
+            "feedback": "按时间表走，不被短期波动带偏。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "分批卖出一半锁定利润",
+            "detail": "分批卖出一半锁定利润",
+            "return_pct": 7.0,
+            "drawdown_pct": 3.0,
+            "feedback": "提前兑现部分，剩余博刚性买盘。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "公告后追高加满仓",
+            "detail": "公告后追高加满仓",
+            "return_pct": -10.0,
+            "drawdown_pct": 15.0,
+            "feedback": "买在抬轿高潮，剩余空间不足。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 生效前夕",
+        "situation": "明天生效，被动基金尾盘必须买入，股价冲高。",
+        "signals": [
+          {
+            "label": "生效日",
+            "value": "明天",
+            "tone": "warn"
+          },
+          {
+            "label": "被动买盘",
+            "value": "尾盘集中",
+            "tone": "bull"
+          },
+          {
+            "label": "累计涨幅",
+            "value": "18%",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "今天全部卖出锁定收益",
+            "detail": "今天全部卖出锁定收益",
+            "return_pct": 4.0,
+            "drawdown_pct": 1.0,
+            "feedback": "把筹码倒给刚性买盘，纪律兑现。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "留小仓到生效日尾盘",
+            "detail": "留小仓到生效日尾盘",
+            "return_pct": 5.0,
+            "drawdown_pct": 4.0,
+            "feedback": "小仓博最后冲高，风险可控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "生效后继续死拿等新高",
+            "detail": "生效后继续死拿等新高",
+            "return_pct": -12.0,
+            "drawdown_pct": 16.0,
+            "feedback": "买盘消失后均值反转吞利润。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "沪深300与中证500每年六月十二月定期调仓",
+      "lesson_summary": "明牌调仓靠提前潜伏与生效前兑现赢，公告追高与生效后恋战最亏。",
+      "historical_event": "沪深300与中证500每年六月十二月定期调仓",
+      "period": "近二十年",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "明牌调仓靠提前潜伏与生效前兑现赢，公告追高与生效后恋战最亏。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m09_l03_q1",
+      "scenario": "指数调仓套利最佳卖出时点是？",
+      "options": [
+        "生效后一周",
+        "生效日前1至2天",
+        "公告前卖光",
+        "永远持有"
+      ],
+      "correct_index": 1,
+      "explanation": "生效前把筹码卖给刚性买盘，之后需求消失易回落。"
+    },
+    {
+      "id": "m09_l03_q2",
+      "scenario": "为何候选名单能提前推算？",
+      "options": [
+        "内幕消息",
+        "编制规则公开透明",
+        "看涨停板",
+        "猜主力意图"
+      ],
+      "correct_index": 1,
+      "explanation": "市值与流动性等规则公开，可提前一至两个月推算。"
+    },
+    {
+      "id": "m09_l03_q3",
+      "scenario": "公告后已大涨百分之二十五应？",
+      "options": [
+        "追高满仓",
+        "放弃或兑现",
+        "加杠杆",
+        "等生效后买"
+      ],
+      "correct_index": 1,
+      "explanation": "抬轿空间已被透支，剩余赔率差。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m09_l03_fc1",
+      "front": "候选股排名靠前且未大涨，先做什么？",
+      "back_answer": "分散潜伏，标注生效日。",
+      "back_mnemonic": "菜单明牌提前囤",
+      "back_action": "单只仓位受控并设卖出日"
+    },
+    {
+      "id": "m09_l03_fc2",
+      "front": "公告后股价已冲高很多，还追吗？",
+      "back_answer": "不追，利润已被提前者拿走。",
+      "back_mnemonic": "公告追高是末班",
+      "back_action": "已有仓位分批兑现"
+    },
+    {
+      "id": "m09_l03_fc3",
+      "front": "明天生效日，今天该做什么？",
+      "back_answer": "全部卖出，把筹码给刚性买盘。",
+      "back_mnemonic": "生效前夕卖给人",
+      "back_action": "尾盘不留恋，锁定收益"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：菜单明牌",
+    "caption": "提前囤菜的人，卖给排队的人",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "官宣了，快追高！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我两月前就囤好了。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "生效后，他买我已卖。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration, a public menu board and a long queue of identical buyers forced to purchase one dish, calm early vendor, warm ivory paper, NO text",
+    "comic_en": "Three-panel editorial comic, retail chasing after announcement, calm professional who prepared early, final panel queue buying while professional walks away, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m09/m09_l03_cover.webp",
+    "comic": "assets/visuals/m09/m09_l03_comic.webp"
+  }
+}

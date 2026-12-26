@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Module 09 Lesson 02", "description": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Special Situations & Arbitrage: Values convertible bonds as a bond floor plus embedded call option w…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.", "Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.", "核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。", "掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.</li><li>Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。</li><li>掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。</li></ul>
       <h2>First-Principles Intuition</h2><p>可转债是中国股市里最神奇的“保本彩票”：上市公司向你借 100 块钱（面值100元），承诺到期连本带利还你 110 块（这就是纯债底——哪怕股市跌成渣，只要公司不破产，你最惨也能拿回 110 块保底！）；同时它白送你一个特权：如果公司股票大涨，你可以随时把这张债券换成股票跟着翻倍赚大钱！更妙的是，上市公司老板比你更不想还那笔现金，所以哪怕股票跌了，老板也会主动把换股门槛调低（下修转股价），千方百计送你过河促成转股！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m09_l02", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m09_l02",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m09_l02'
+        });
+      });
     })();
   </script>
 </body>

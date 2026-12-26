@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cash Merger Arbitrage & Implied Deal-Break Probability (现金并购要约套利策略) — Module 09 Lesson 01", "description": "Cash Merger Arbitrage & Implied Deal-Break Probability (现金并购要约套利策略) — Special Situations & Arbitrage: Models cash tender-offer arbitrage spreads, extracts market-im…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive cash merger-arbitrage annualized spread yields and the market-implied deal-break probability equation.", "Mastery Standard: Quantify asymmetric downside in failed deals, compute exact net spread after borrow/funding costs, and cap single-deal sizing.", "核心内容：掌握现金要约收购并购套利模型。", "掌握标准：能够准确核算并购套利的净利差与折合年化收益率"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive cash merger-arbitrage annualized spread yields and the market-implied deal-break probability equation.</li><li>Mastery Standard: Quantify asymmetric downside in failed deals, compute exact net spread after borrow/funding costs, and cap single-deal sizing.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握现金要约收购并购套利模型。</li><li>掌握标准：能够准确核算并购套利的净利差与折合年化收益率</li></ul>
       <h2>First-Principles Intuition</h2><p>假设甲巨头宣布：“我要以每股 100 元现金全资收购乙公司，三个月后交割打钱！”消息一出，乙公司的股价立刻从 75 元跳涨到 96 元——为什么不是直接涨到 100 元，中间还留着 4 元（4.1%）的差价？因为市场担心万一监管局反垄断不批准、或者甲公司毁约，收购黄了，乙公司股价就会重新跌回 75 元！并购套利就是算清楚“交易成功的概率有多大”，在 96 元买进，等三个月后按 100 元拿钱走人，赚这笔与大盘涨跌毫无关系的制度确定性差价。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m09_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m09_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m09_l01'
+        });
+      });
     })();
   </script>
 </body>

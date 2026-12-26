@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m09_l02",
+  "module_id": "m09",
+  "version": 2,
+  "title_zh": "可转债定价与双低轮动策略",
+  "feynman": {
+    "hook_question": "借钱给公司，为何还能分享大涨？",
+    "everyday_scene": "你借一百块给邻居开店，约定到期还本付息；店火了，你还能把欠条换成股份一起赚钱。店冷清时欠条有底价，店爆红时股份不封顶，关键是买欠条别太贵。",
+    "jargon_bridge": [
+      {
+        "plain": "到期还本付息",
+        "term": "纯债底",
+        "role": "正股下跌时转债价格的防守下界"
+      },
+      {
+        "plain": "欠条换股份",
+        "term": "转股期权",
+        "role": "正股大涨时转债跟涨的进攻弹性"
+      },
+      {
+        "plain": "买欠条别太贵",
+        "term": "双低值",
+        "role": "现价加溢价率，越低越便宜"
+      }
+    ],
+    "mnemonic": "下有债底上有股，双低便宜轮着捡"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "双低便宜度压力秤",
+    "subtitle": "拖动转债价格与溢价率，看双低是否够低",
+    "output_label": "双低值",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "转债价格",
+        "min": 80,
+        "max": 160,
+        "step": 1,
+        "default": 110,
+        "unit": "元",
+        "weight": 1
+      },
+      {
+        "id": "s2",
+        "label": "转股溢价率",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "default": 20,
+        "unit": "%",
+        "weight": 1
+      }
+    ],
+    "presets": [
+      {
+        "label": "双低轮动入选区",
+        "values": {
+          "s1": 105,
+          "s2": 10
+        },
+        "note": "价格低溢价低，双低115分靠前入选"
+      },
+      {
+        "label": "高价高溢价陷阱",
+        "values": {
+          "s1": 150,
+          "s2": 60
+        },
+        "note": "双低210分，债底远、跟涨也弱"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "买便宜的可转债，跌有底涨有份。",
+    "plain_intuition": "双低就是价格低、溢价率低；每周轮动最便宜的十五只，让债底防守、转股权进攻。",
+    "metaphor": "像买带安全垫的彩票，垫子越厚越睡得着。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "每周五筛双低最低前15只等权持有",
+        "只选价格低于120元且评级AA-以上",
+        "单只仓位不超过底仓的7%"
+      ],
+      "metrics_threshold": "绿灯双低靠前且价<120元，红灯高价高溢价"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "正股低位且公司有下修动力时小仓埋伏",
+        "强赎临近且溢价低时博弈转股价值"
+      ],
+      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆",
+      "invalidation": "评级下调、违约风险或强赎公告后立即处理"
+    }
+  },
+  "war_story": {
+    "title": "集思录双低轮动十年",
+    "year": "2014-2024年",
+    "signal_on_tape": "低价低溢价转债成批出现，债底在百元附近托底",
+    "turning_point": "每周轮动双低前十五，靠下修与正股反弹修复价值，穿越牛熊",
+    "a9_takeaway": "便宜是第一风控，双低靠前才入选。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m09_l02_c1",
+      "item": "计算双低值并全市场排名",
+      "threshold": "前15名入选"
+    },
+    {
+      "id": "m09_l02_c2",
+      "item": "检查转债价格是否过高",
+      "threshold": "低于120元"
+    },
+    {
+      "id": "m09_l02_c3",
+      "item": "检查评级与到期时间",
+      "threshold": "AA-以上优先"
+    },
+    {
+      "id": "m09_l02_c4",
+      "item": "每周五收盘前等权轮动",
+      "threshold": "单只≤7%仓位"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "只追涨幅最大的热门转债",
+      "a9_lens": "高价高溢价时债底保护已消失"
+    },
+    {
+      "retail_trap": "以为百元附近绝对保本",
+      "a9_lens": "违约与评级下调仍可击穿债底"
+    },
+    {
+      "retail_trap": "强赎公告后还死拿不转股",
+      "a9_lens": "强赎价常远低于市价，必须及时处理"
+    }
+  ],
+  "playable_case": {
+    "title": "百元欠条局",
+    "codename": "双低轮动",
+    "briefing": "一批转债跌到一百零五元附近，溢价率只有一成，正股低迷但公司不想到期还现金。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 熊市低价",
+        "situation": "双低排名靠前，价格一百零五元，评级合格。",
+        "signals": [
+          {
+            "label": "转债价",
+            "value": "105元",
+            "tone": "bull"
+          },
+          {
+            "label": "溢价率",
+            "value": "10%",
+            "tone": "bull"
+          },
+          {
+            "label": "正股",
+            "value": "低迷",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "等权买入双低前十五只",
+            "detail": "等权买入双低前十五只",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "分散加债底，防守中等待修复。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "重仓一只博下修",
+            "detail": "重仓一只博下修",
+            "return_pct": 12.0,
+            "drawdown_pct": 8.0,
+            "feedback": "下修不确定，单只风险偏高。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "追一百五十元热门转债",
+            "detail": "追一百五十元热门转债",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "高价高溢价，跌时没有债底。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 下修博弈",
+        "situation": "正股继续阴跌，公司提议下调转股价。",
+        "signals": [
+          {
+            "label": "转股价",
+            "value": "拟下调",
+            "tone": "bull"
+          },
+          {
+            "label": "转股价值",
+            "value": "将提升",
+            "tone": "bull"
+          },
+          {
+            "label": "到期压力",
+            "value": "公司怕还钱",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "按排名继续轮动持有",
+            "detail": "按排名继续轮动持有",
+            "return_pct": 8.0,
+            "drawdown_pct": 4.0,
+            "feedback": "让规则捕捉下修修复。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓加码下修候选",
+            "detail": "小仓加码下修候选",
+            "return_pct": 14.0,
+            "drawdown_pct": 7.0,
+            "feedback": "赔率来自条款变化，仓位受控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "恐慌卖光低价转债",
+            "detail": "恐慌卖光低价转债",
+            "return_pct": -2.0,
+            "drawdown_pct": 5.0,
+            "feedback": "在债底附近卖出，放弃期权价值。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 强赎临近",
+        "situation": "正股大涨触发强赎条件，公司公告赎回。",
+        "signals": [
+          {
+            "label": "转债价",
+            "value": "145元",
+            "tone": "bull"
+          },
+          {
+            "label": "强赎价",
+            "value": "约103元",
+            "tone": "bear"
+          },
+          {
+            "label": "溢价率",
+            "value": "3%",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "及时卖出或转股锁定",
+            "detail": "及时卖出或转股锁定",
+            "return_pct": 10.0,
+            "drawdown_pct": 2.0,
+            "feedback": "强赎前处理，避免被低价赎回。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "转股后按计划卖正股",
+            "detail": "转股后按计划卖正股",
+            "return_pct": 12.0,
+            "drawdown_pct": 5.0,
+            "feedback": "吃满转股价值但控制波动。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "死拿等更高被强赎",
+            "detail": "死拿等更高被强赎",
+            "return_pct": -28.0,
+            "drawdown_pct": 30.0,
+            "feedback": "强赎价远低于市价，利润瞬间蒸发。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2014-2024年双低轮动策略的长期实践",
+      "lesson_summary": "双低轮动靠便宜与分散赢过追热门，强赎纪律守住最后利润。",
+      "historical_event": "2014-2024年双低轮动策略的长期实践",
+      "period": "2014-2024年",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "双低轮动靠便宜与分散赢过追热门，强赎纪律守住最后利润。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m09_l02_q1",
+      "scenario": "转债110元、溢价率20%，双低值是多少？",
+      "options": [
+        "90",
+        "110",
+        "130",
+        "220"
+      ],
+      "correct_index": 2,
+      "explanation": "双低值等于现价加溢价率乘一百，即110加20等于130。"
+    },
+    {
+      "id": "m09_l02_q2",
+      "scenario": "哪种转债更符合双低入选？",
+      "options": [
+        "150元溢价60%",
+        "105元溢价10%",
+        "130元溢价50%",
+        "160元溢价5%"
+      ],
+      "correct_index": 1,
+      "explanation": "价格与溢价都低，双低值最低，债底保护更近。"
+    },
+    {
+      "id": "m09_l02_q3",
+      "scenario": "强赎公告后最危险的动作是？",
+      "options": [
+        "及时卖出",
+        "转股处理",
+        "死拿不处理",
+        "查看赎回价"
+      ],
+      "correct_index": 2,
+      "explanation": "强赎价常远低于市价，不处理会被低价赎回。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m09_l02_fc1",
+      "front": "看到转债105元溢价10%，先做什么？",
+      "back_answer": "算双低排名，靠前才考虑入选。",
+      "back_mnemonic": "双低便宜轮着捡",
+      "back_action": "查评级与到期后等权纳入"
+    },
+    {
+      "id": "m09_l02_fc2",
+      "front": "转债涨到150元溢价60%，还买吗？",
+      "back_answer": "不买，债底保护已远离。",
+      "back_mnemonic": "下有债底上有股",
+      "back_action": "轮出换双低靠前品种"
+    },
+    {
+      "id": "m09_l02_fc3",
+      "front": "强赎公告出来，第一反应？",
+      "back_answer": "立刻卖出或转股，别死拿。",
+      "back_mnemonic": "强赎临近快落袋",
+      "back_action": "核对赎回价与最后交易日"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：百元欠条",
+    "caption": "便宜欠条有底，热门欠条没垫",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "涨最猛的转债冲！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我只捡双低便宜货。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他跌没底，我涨有份。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration, a paper bond certificate transforming into rising shares above a sturdy safety cushion, warm ivory paper, NO text",
+    "comic_en": "Three-panel editorial comic, retail chasing a hot rising bond, calm professional picking cheap low bonds, final panel cushion protecting one while the other falls, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m09/m09_l02_cover.webp",
+    "comic": "assets/visuals/m09/m09_l02_comic.webp"
+  }
+}
