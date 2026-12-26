@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Module 07 Lesson 01", "description": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Behavioral Finance & Psychology: Models Kahneman-Tversky's asymmetric S-shaped value function to…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Kahneman-Tversky Prospect Theory's S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.", "Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.", "核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。", "掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Kahneman-Tversky Prospect Theory&#x27;s S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.</li><li>Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。</li><li>掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。</li></ul>
       <h2>First-Principles Intuition</h2><p>做个灵魂测试：按钮 A 直接给你 900 元现金；按钮 B 有 90% 概率给你 1000 元、10% 概率一分没有，你会选哪个？绝大多数人秒选 A 锁定 900 元（落袋为安）。但如果换成：方案 A 让你直接亏 900 元；方案 B 有 90% 概率亏 1000 元、10% 概率不亏，绝大多数人却毫不犹豫去赌方案 B 企图侥幸回本（死扛亏损）！更致命的是，当看到身边朋友买某个热门题材三个月翻了几倍时，强烈的嫉妒与踏空焦虑（FOMO）会彻底击垮理智，驱使散户在顶部违背一切原则满仓追高！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m07_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m07_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m07_l01'
+        });
+      });
     })();
   </script>
 </body>

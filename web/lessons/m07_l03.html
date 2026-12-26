@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Trade Journaling & Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Module 07 Lesson 03", "description": "Trade Journaling & Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Behavioral Finance & Psychology: Separates process quality from outcome luck via Mauboussin's 2…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Mauboussin's Process-versus-Outcome attribution matrix and Beta-Binomial Bayesian updating to live trade logs.", "Mastery Standard: Distinguish lucky rule-breaking wins from repeatable process skill and detect true strategy edge decay statistically.", "核心内容：掌握莫布森“过程 vs 结果”四象限复盘矩阵。", "掌握标准：能够客观分辨单笔赚钱是靠真实能力还是靠运气"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Apply Mauboussin&#x27;s Process-versus-Outcome attribution matrix and Beta-Binomial Bayesian updating to live trade logs.</li><li>Mastery Standard: Distinguish lucky rule-breaking wins from repeatable process skill and detect true strategy edge decay statistically.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握莫布森“过程 vs 结果”四象限复盘矩阵。</li><li>掌握标准：能够客观分辨单笔赚钱是靠真实能力还是靠运气</li></ul>
       <h2>First-Principles Intuition</h2><p>过马路时你闭着眼睛闯红灯，刚好没被车撞死还捡到了 100 块钱——请问这是“好决策”吗？不，这是“最致命的坏过程 + 侥幸的好结果”！因为它会骗你的大脑下次继续闯红灯，直到被大卡车撞飞！股市里最毒的毒药，就是你违背纪律满仓追高一只垃圾股，结果碰巧涨停赚了大钱（有毒的运气 Dumb Luck）。如果不写交易日志把“过程”和“结果”分开打分，你凭运气赚的每一分钱，最后都会连本带利凭实力亏光。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m07_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m07_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m07_l03'
+        });
+      });
     })();
   </script>
 </body>
