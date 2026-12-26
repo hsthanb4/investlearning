@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Realistic Slippage, Fee & Microstructure Matching Sim (真实滑点与交易税费撮合仿真) — Module 10 Lesson 02", "description": "Realistic Slippage, Fee & Microstructure Matching Sim (真实滑点与交易税费撮合仿真) — System Architecture & Execution Engineering: Simulates exchange minimum commissions, stamp d…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Model limit-order queue fills, tiered exchange fees/taxes, square-root market impact, and bar-volume participation limits (e.g., <= 10%).", "Mastery Standard: Stress-test high-turnover strategies under realistic friction to verify whether net post-cost Sharpe remains viable.", "核心内容：掌握微观限价订单簿队列排队撮合仿真原理。", "掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Model limit-order queue fills, tiered exchange fees/taxes, square-root market impact, and bar-volume participation limits (e.g., &lt;= 10%).</li><li>Mastery Standard: Stress-test high-turnover strategies under realistic friction to verify whether net post-cost Sharpe remains viable.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握微观限价订单簿队列排队撮合仿真原理。</li><li>掌握标准：能准确评估高换手量化策略在扣除真实印花税、过户费与冲击滑点后的净收益损益，防止将策略虚假利润建立在不可能实现的理想成交假设之上。</li></ul>
       <h2>First-Principles Intuition</h2><p>纸上谈兵的将军总以为部队一秒钟能瞬移十公里、粮草不花一分钱；很多策略在电脑回测里每年赚 50%，一上实盘却亏 20%，为什么？因为回测时忘了算“过路费和拥堵费”！在 A 股，每卖一次股票国家要收 0.05% 印花税、券商要收佣金（不满 5 块钱还要按 5 块钱硬收！）、盘口吃单还要亏 0.2% 滑点。如果你写一个每天买卖一次的高频倒手策略，一年 250 个交易日下来，光是交给税务局、券商和盘口滑点的摩擦费就高达本金的 60% 以上，纯属给券商打工！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m10_l02", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m10_l02",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m10_l02'
+        });
+      });
     })();
   </script>
 </body>

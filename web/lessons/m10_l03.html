@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — Module 10 Lesson 03", "description": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture & Execution Engineering: Derives cumulative backward-adjustment fac…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive exact cumulative backward-adjustment factors for splits/dividends and bi-temporal Point-in-Time (PIT) schema design.", "Mastery Standard: Build reproducible time-series data pipelines that serve only historical snapshots actually knowable on each backtest date.", "核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。", "掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive exact cumulative backward-adjustment factors for splits/dividends and bi-temporal Point-in-Time (PIT) schema design.</li><li>Mastery Standard: Build reproducible time-series data pipelines that serve only historical snapshots actually knowable on each backtest date.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。</li><li>掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。</li></ul>
       <h2>First-Principles Intuition</h2><p>某只大牛股昨天收盘价是 100 元，今天公司实施“10股送10股（高送转除权）”，股数翻了一倍，今天开盘价自然变成了 50 元（你的总市值其实一分没少，还是 100 元）。但如果你直接拿没处理过的“原始价格（100元 ➔ 50元）”喂给电脑程序，电脑会吓得尖叫：“天哪！股价一天暴跌了 50%，赶紧清仓止损！”前复权算法就是用一把熨斗，把历史上因为分红、送股造成的台阶缺口全部按比例平滑熨平，让K线和均线还原出最真实的涨跌轨迹。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m10_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m10_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m10_l03'
+        });
+      });
     })();
   </script>
 </body>

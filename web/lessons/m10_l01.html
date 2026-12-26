@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Backtest Lookahead & Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — Module 10 Lesson 01", "description": "Backtest Lookahead & Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — System Architecture & Execution Engineering: Builds static AST scanners for future-peeking code bug…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Identify the three fatal backtesting biases—lookahead bias, survivorship bias, and multiple-testing overfitting (Deflated Sharpe Ratio).", "Mastery Standard: Audit backtest pipelines to guarantee decision timestamps strictly lag publication timestamps and pass automated AST leakage checks.", "核心内容：深刻理解量化回测三大致命陷阱（前视未来函数、幸存者偏差、过拟合 Snooping Bias）。", "掌握标准：能够独立审计策略回测管道的时间戳因果严谨性，确保所有特征信号时间戳 t_decision 严格滞后于数据可获取时间戳 t_publish，杜绝纸上富贵。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Identify the three fatal backtesting biases—lookahead bias, survivorship bias, and multiple-testing overfitting (Deflated Sharpe Ratio).</li><li>Mastery Standard: Audit backtest pipelines to guarantee decision timestamps strictly lag publication timestamps and pass automated AST leakage checks.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：深刻理解量化回测三大致命陷阱（前视未来函数、幸存者偏差、过拟合 Snooping Bias）。</li><li>掌握标准：能够独立审计策略回测管道的时间戳因果严谨性，确保所有特征信号时间戳 t_decision 严格滞后于数据可获取时间戳 t_publish，杜绝纸上富贵。</li></ul>
       <h2>First-Principles Intuition</h2><p>如果让你拿着今天晚上已经开奖的双色球号码，穿越回今天下午去买彩票，你肯定把把中一等奖！很多量化新手写的回测程序之所以跑出“年化收益 200%、从不亏钱”的神仙曲线，就是因为代码里不小心混入了“偷看未来答案的虫子（未来函数 / 前视偏差）”——比如用 4 月 30 日才公布的一季报利润，去指导 3 月 31 日的买股决策；或者只拿今天还活着的 300 只好股票回测过去十年，假装当年那些已经暴雷退市的烂股票从来没存在过（幸存者偏差）！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m10_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m10_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m10_l01'
+        });
+      });
     })();
   </script>
 </body>

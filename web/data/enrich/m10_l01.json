@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m10_l01",
+  "module_id": "m10",
+  "version": 2,
+  "title_zh": "回测前视偏差与幸存者偏差审计",
+  "feynman": {
+    "hook_question": "回测年化翻倍，为何一实盘就亏？",
+    "everyday_scene": "打牌时偷看别人底牌，当然把把都赢；复盘时又把输掉的牌局全删掉，只留赢的。真上桌既看不到底牌，输局也躲不掉，立刻原形毕露。",
+    "jargon_bridge": [
+      {
+        "plain": "偷看底牌",
+        "term": "前视偏差",
+        "role": "用了当时还没公布的数据"
+      },
+      {
+        "plain": "删掉输局",
+        "term": "幸存者偏差",
+        "role": "只测活下来的股票虚增收益"
+      },
+      {
+        "plain": "真上桌",
+        "term": "实盘验证",
+        "role": "信号必须滞后一拍才成交"
+      }
+    ],
+    "mnemonic": "偷看未来假繁荣，删掉输家更骗人"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "回测水分压力秤",
+    "subtitle": "拖动偷看程度与删输家比例，看水分",
+    "output_label": "回测水分评分",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "偷看未来程度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 60,
+        "unit": "%",
+        "weight": 0.5
+      },
+      {
+        "id": "s2",
+        "label": "删掉输家比例",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50,
+        "unit": "%",
+        "weight": 0.4
+      }
+    ],
+    "presets": [
+      {
+        "label": "财报提前二十四天",
+        "values": {
+          "s1": 95,
+          "s2": 80
+        },
+        "note": "偷看加删输家，回测全是水分"
+      },
+      {
+        "label": "真实见报日审计",
+        "values": {
+          "s1": 0,
+          "s2": 0
+        },
+        "note": "只用当时能看到的数据，才可信"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "先审计时间，再信回测。",
+    "plain_intuition": "财报期末不是披露日，提前用就是偷看未来；只测活下来的股票会虚增收益，两者都让回测变成纸上富贵。",
+    "metaphor": "打牌时偷看别人底牌，当然把把都赢；复盘时又把输掉的牌局全删掉，只留赢的。真上桌既看不到底牌，输局也躲不掉，立刻原形毕露。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "财报只在真实披露日后使用",
+        "信号滞后一拍再撮合成交",
+        "退市股票必须留在样本里"
+      ],
+      "metrics_threshold": "绿灯时间对齐，红灯偷看未来"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "审计通过且样本外仍盈利才小仓试",
+        "参数简单不挑最优的策略优先"
+      ],
+      "risk_cap": "单笔亏损不超过总净值1.5%，不用杠杆",
+      "invalidation": "发现前视或删输家立即停用"
+    }
+  },
+  "war_story": {
+    "title": "二零零七量化大地震",
+    "year": "2007",
+    "signal_on_tape": "顶级量化模型回测完美，杠杆放大数十倍。",
+    "turning_point": "流动性挤兑踩踏，几天亏损数十亿美元。",
+    "a9_takeaway": "回测越完美，越要先查偷看和删输家。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m10_l01_c1",
+      "item": "财报按披露日取用",
+      "threshold": "期末不等于见报"
+    },
+    {
+      "id": "m10_l01_c2",
+      "item": "信号滞后一拍成交",
+      "threshold": "决策晚于发布"
+    },
+    {
+      "id": "m10_l01_c3",
+      "item": "退市股留在样本",
+      "threshold": "不删输家"
+    },
+    {
+      "id": "m10_l01_c4",
+      "item": "样本外再验证一次",
+      "threshold": "没见过的数据测"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "财报期末就能用利润",
+      "a9_lens": "等真实披露日后才可用"
+    },
+    {
+      "retail_trap": "只测现在的成分股",
+      "a9_lens": "把退市暴雷股加回来"
+    },
+    {
+      "retail_trap": "参数调到最优最赚钱",
+      "a9_lens": "简单参数样本外验证"
+    }
+  ],
+  "playable_case": {
+    "title": "偷看底牌记",
+    "codename": "纸上富贵",
+    "briefing": "你的策略回测年化惊人，正准备放大实盘。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 财报时间",
+        "situation": "一季报期末三月三十一，披露四月二十五。",
+        "signals": [
+          {
+            "label": "回测买入日",
+            "value": "四月一日",
+            "tone": "bear"
+          },
+          {
+            "label": "真实披露",
+            "value": "四月二十五",
+            "tone": "warn"
+          },
+          {
+            "label": "回测年化",
+            "value": "翻倍",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "改到披露日后才用财报",
+            "detail": "改到披露日后才用财报",
+            "return_pct": 3.0,
+            "drawdown_pct": 1.0,
+            "feedback": "不偷看，收益才真实。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "审计后小仓样本外验证",
+            "detail": "审计后小仓样本外验证",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "先验真，再放大。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "直接放大杠杆实盘",
+            "detail": "直接放大杠杆实盘",
+            "return_pct": -25.0,
+            "drawdown_pct": 30.0,
+            "feedback": "偷看的优势上桌消失。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 删输家",
+        "situation": "样本只有今天还上市的股票。",
+        "signals": [
+          {
+            "label": "退市股",
+            "value": "被删光",
+            "tone": "bear"
+          },
+          {
+            "label": "年化虚增",
+            "value": "超一成",
+            "tone": "warn"
+          },
+          {
+            "label": "暴雷股",
+            "value": "不在样本",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "把退市股加回重测",
+            "detail": "把退市股加回重测",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "输局躲不掉。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "加回后仍盈利才小仓",
+            "detail": "加回后仍盈利才小仓",
+            "return_pct": 5.0,
+            "drawdown_pct": 2.0,
+            "feedback": "真本事不怕输家。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "只看活下来的赢家",
+            "detail": "只看活下来的赢家",
+            "return_pct": -20.0,
+            "drawdown_pct": 25.0,
+            "feedback": "实盘会遇到暴雷股。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 样本外",
+        "situation": "审计后收益变小但仍为正。",
+        "signals": [
+          {
+            "label": "审计后年化",
+            "value": " modest",
+            "tone": "bull"
+          },
+          {
+            "label": "样本外",
+            "value": "仍盈利",
+            "tone": "bull"
+          },
+          {
+            "label": "参数",
+            "value": "简单",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓小比例长期运行",
+            "detail": "底仓小比例长期运行",
+            "return_pct": 5.0,
+            "drawdown_pct": 2.0,
+            "feedback": "小而真，胜过大而假。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓逐步放大验证",
+            "detail": "投机仓逐步放大验证",
+            "return_pct": 9.0,
+            "drawdown_pct": 4.0,
+            "feedback": "用实盘慢慢证明。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "嫌收益小又调参数",
+            "detail": "嫌收益小又调参数",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "过拟合又回来了。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2007年八月量化大地震",
+      "lesson_summary": "不偷看不删输家的回测，才配放大。",
+      "historical_event": "2007年八月量化大地震",
+      "period": "2007",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "不偷看不删输家的回测，才配放大。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m10_l01_q1",
+      "scenario": "一季报期末三月三十一，何时能用？",
+      "options": [
+        "四月一日",
+        "真实披露日后",
+        "期末当天",
+        "随便哪天"
+      ],
+      "correct_index": 1,
+      "explanation": "披露前用就是偷看未来二十四天。"
+    },
+    {
+      "id": "m10_l01_q2",
+      "scenario": "只测今天还上市的股票叫什么？",
+      "options": [
+        "前视偏差",
+        "幸存者偏差",
+        "滑点",
+        "复权"
+      ],
+      "correct_index": 1,
+      "explanation": "删掉退市输家，收益被虚增。"
+    },
+    {
+      "id": "m10_l01_q3",
+      "scenario": "信号生成后何时撮合更真实？",
+      "options": [
+        "同一瞬间",
+        "滞后一拍",
+        "提前一天",
+        "收盘后改"
+      ],
+      "correct_index": 1,
+      "explanation": "决策必须晚于数据发布，滞后一拍。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m10_l01_fc1",
+      "front": "回测年化翻倍，先查什么？",
+      "back_answer": "查偷看未来和删输家。",
+      "back_mnemonic": "偷看未来假繁荣",
+      "back_action": "财报改披露日后取用"
+    },
+    {
+      "id": "m10_l01_fc2",
+      "front": "样本只有活下来的股票？",
+      "back_answer": "幸存者偏差，收益虚增。",
+      "back_mnemonic": "删掉输家更骗人",
+      "back_action": "退市股加回重测"
+    },
+    {
+      "id": "m10_l01_fc3",
+      "front": "审计后收益变小还盈利？",
+      "back_answer": "小而真，可以小仓验证。",
+      "back_mnemonic": "不偷看才可信",
+      "back_action": "样本外验证后逐步放大"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：偷看底牌",
+    "caption": "偷看赢的局，上桌就输",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "回测翻倍，加杠杆！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "你偷看底牌了。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他爆仓，我小赚。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "A card player peeking at opponents cards while deleting losing score sheets, editorial illustration, NO text in image",
+    "comic_en": "3-panel comic: excited backtester, calm pro pointing at calendar, live trading loss reversal, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m10/m10_l01_cover.webp",
+    "comic": "assets/visuals/m10/m10_l01_comic.webp"
+  }
+}

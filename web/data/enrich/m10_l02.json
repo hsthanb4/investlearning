@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m10_l02",
+  "module_id": "m10",
+  "version": 2,
+  "title_zh": "真实滑点与交易税费撮合仿真",
+  "feynman": {
+    "hook_question": "选股没错，为何越交易越穷？",
+    "everyday_scene": "你开小店天天进货出货，每过一次桥都交过路费，还总被排队的人挤贵几毛。货没卖错，路费交太多，一年下来利润全喂了桥。",
+    "jargon_bridge": [
+      {
+        "plain": "过桥路费",
+        "term": "印花税与佣金",
+        "role": "每次买卖都要付的固定摩擦"
+      },
+      {
+        "plain": "被挤贵几毛",
+        "term": "滑点",
+        "role": "实际成交价比看到的价格更差"
+      },
+      {
+        "plain": "天天过桥",
+        "term": "高换手",
+        "role": "交易越频繁摩擦吃掉越多利润"
+      }
+    ],
+    "mnemonic": "天天换手交路费，利润全喂过桥费"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "摩擦吃利润压力秤",
+    "subtitle": "剩余本金=(1-单次成本)^换手次数",
+    "output_label": "一年摩擦损耗",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "年换手次数",
+        "min": 0,
+        "max": 240,
+        "step": 10,
+        "default": 50,
+        "unit": "次",
+        "weight": 0.003
+      },
+      {
+        "id": "s2",
+        "label": "单次双边成本",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "bp",
+        "weight": 0.001
+      }
+    ],
+    "presets": [
+      {
+        "label": "每天满仓换手",
+        "values": {
+          "s1": 240,
+          "s2": 30
+        },
+        "note": "单次成本0.3%，摩擦吃掉约51.4%"
+      },
+      {
+        "label": "低频底仓持有",
+        "values": {
+          "s1": 10,
+          "s2": 30
+        },
+        "note": "少过桥，摩擦吃掉约3%"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "先扣摩擦，再谈策略收益。",
+    "plain_intuition": "回测若假设按屏幕价足额成交且零成本，利润多半是假的；真实成交有税费、滑点、排队和封板买不到。",
+    "metaphor": "你开小店天天进货出货，每过一次桥都交过路费，还总被排队的人挤贵几毛。货没卖错，路费交太多，一年下来利润全喂了桥。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "年换手控制在二十次以内",
+        "回测单次成本至少按0.3%扣",
+        "涨停封板假设买不到不成交"
+      ],
+      "metrics_threshold": "绿灯扣成本后仍盈利，红灯靠零成本才盈利"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "预期涨幅远大于三倍摩擦才出手",
+        "流动性好且价差小的标的才试"
+      ],
+      "risk_cap": "单笔亏损不超过总净值1.5%，不用杠杆",
+      "invalidation": "扣真实成本后收益转负立即停用"
+    }
+  },
+  "war_story": {
+    "title": "满仓换手腰斩账本",
+    "year": "2024",
+    "signal_on_tape": "单次双边成本约0.3%，每天满仓换手一次。",
+    "turning_point": "二百四十个交易日复利后只剩约48.6%，选股不亏也腰斩。",
+    "a9_takeaway": "换手前先算过桥费，算不过就不交易。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m10_l02_c1",
+      "item": "回测扣除税费滑点",
+      "threshold": "单次至少0.3%"
+    },
+    {
+      "id": "m10_l02_c2",
+      "item": "封板停牌不成交",
+      "threshold": "假设买不到"
+    },
+    {
+      "id": "m10_l02_c3",
+      "item": "单根成交量设上限",
+      "threshold": "不超成交量10%"
+    },
+    {
+      "id": "m10_l02_c4",
+      "item": "小单算五元门槛",
+      "threshold": "实际费率重算"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "屏幕价就是成交价",
+      "a9_lens": "按更差价格和部分成交重测"
+    },
+    {
+      "retail_trap": "佣金万二点五很便宜",
+      "a9_lens": "小单五元门槛会放大费率"
+    },
+    {
+      "retail_trap": "涨停也能回测买入",
+      "a9_lens": "封板排队尾，假设买不到"
+    }
+  ],
+  "playable_case": {
+    "title": "过桥费吃利润记",
+    "codename": "天天过桥",
+    "briefing": "你的策略回测年化惊人，但从没扣过税费和滑点。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 零成本幻觉",
+        "situation": "回测假设按收盘价足额成交，零成本。",
+        "signals": [
+          {
+            "label": "回测年化",
+            "value": "80%",
+            "tone": "bull"
+          },
+          {
+            "label": "交易成本",
+            "value": "0",
+            "tone": "warn"
+          },
+          {
+            "label": "换手",
+            "value": "每天",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "先扣0.3%成本重测",
+            "detail": "先扣0.3%成本重测",
+            "return_pct": 3.0,
+            "drawdown_pct": 1.0,
+            "feedback": "真实收益先露头。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓实盘验证成交",
+            "detail": "小仓实盘验证成交",
+            "return_pct": 5.0,
+            "drawdown_pct": 3.0,
+            "feedback": "用真成交价说话。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓每天换手上线",
+            "detail": "满仓每天换手上线",
+            "return_pct": -18.0,
+            "drawdown_pct": 22.0,
+            "feedback": "过桥费天天收。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 封板买不到",
+        "situation": "强势股涨停封板，回测却假设买到了。",
+        "signals": [
+          {
+            "label": "涨停封单",
+            "value": "巨大",
+            "tone": "warn"
+          },
+          {
+            "label": "回测成交",
+            "value": "足额",
+            "tone": "bear"
+          },
+          {
+            "label": "真实排队",
+            "value": "队尾",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "封板日假设不成交",
+            "detail": "封板日假设不成交",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "买不到就不算利润。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "只做流动性好的标的",
+            "detail": "只做流动性好的标的",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "避开排队陷阱。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "继续假设全买到",
+            "detail": "继续假设全买到",
+            "return_pct": -14.0,
+            "drawdown_pct": 18.0,
+            "feedback": "纸上成交最骗人。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 降换手",
+        "situation": "扣成本后高频版亏损，低频版仍盈利。",
+        "signals": [
+          {
+            "label": "高频净收益",
+            "value": "为负",
+            "tone": "bear"
+          },
+          {
+            "label": "低频净收益",
+            "value": "为正",
+            "tone": "bull"
+          },
+          {
+            "label": "单次成本",
+            "value": "0.3%",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "改低频底仓运行",
+            "detail": "改低频底仓运行",
+            "return_pct": 5.0,
+            "drawdown_pct": 2.0,
+            "feedback": "少过桥，利润留下。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "只抓大波动机会",
+            "detail": "只抓大波动机会",
+            "return_pct": 9.0,
+            "drawdown_pct": 4.0,
+            "feedback": "涨幅盖过摩擦才出手。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "靠更勤交易扳回",
+            "detail": "靠更勤交易扳回",
+            "return_pct": -20.0,
+            "drawdown_pct": 25.0,
+            "feedback": "越勤，路费交越多。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "A股印花税与五元佣金门槛下的换手账本",
+      "lesson_summary": "扣掉摩擦还赚钱的策略，才配谈复利。",
+      "historical_event": "A股印花税与五元佣金门槛下的换手账本",
+      "period": "2024",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "扣掉摩擦还赚钱的策略，才配谈复利。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m10_l02_q1",
+      "scenario": "每天满仓换手、单次成本0.3%，一年大约剩多少？",
+      "options": [
+        "九成",
+        "七成",
+        "约四成九",
+        "几乎不变"
+      ],
+      "correct_index": 2,
+      "explanation": "零点九九七的二百四十次方约等于48.6%。"
+    },
+    {
+      "id": "m10_l02_q2",
+      "scenario": "涨停封板时回测应假设什么？",
+      "options": [
+        "足额买到",
+        "买不到或排队尾",
+        "半价买到",
+        "提前买到"
+      ],
+      "correct_index": 1,
+      "explanation": "封板排队在队尾，真实成交很难足额。"
+    },
+    {
+      "id": "m10_l02_q3",
+      "scenario": "小单佣金为何比名义费率贵？",
+      "options": [
+        "印花税",
+        "五元最低门槛",
+        "滑点",
+        "过户费"
+      ],
+      "correct_index": 1,
+      "explanation": "不足五元按五元收，小单实际费率被放大。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m10_l02_fc1",
+      "front": "回测零成本年化很高，先做什么？",
+      "back_answer": "先扣税费滑点再看还剩多少。",
+      "back_mnemonic": "利润全喂过桥费",
+      "back_action": "单次至少按0.3%重测"
+    },
+    {
+      "id": "m10_l02_fc2",
+      "front": "涨停封板回测说买到了？",
+      "back_answer": "多半假成交，真实排队尾。",
+      "back_mnemonic": "天天换手交路费",
+      "back_action": "封板日假设不成交重测"
+    },
+    {
+      "id": "m10_l02_fc3",
+      "front": "想靠天天换手扳回亏损？",
+      "back_answer": "越换手摩擦吃得越多。",
+      "back_mnemonic": "天天换手交路费",
+      "back_action": "降换手，只抓大机会"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：过桥费",
+    "caption": "选股没错，路费交到破产",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "天天换手抓涨停！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "过桥费算了吗？"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他喂桥腰斩，我低频剩九成。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "A small shopkeeper crossing a toll bridge every day carrying goods, coins leaking at each crossing, editorial illustration, NO text in image",
+    "comic_en": "3-panel comic: excited trader trading daily, calm pro calculating toll fees, trader with half empty money bag, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m10/m10_l02_cover.webp",
+    "comic": "assets/visuals/m10/m10_l02_comic.webp"
+  }
+}
