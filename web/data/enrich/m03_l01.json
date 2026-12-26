@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m03_l01",
+  "module_id": "m03",
+  "version": 2,
+  "title_zh": "财务三表勾稽与杜邦分析",
+  "feynman": {
+    "hook_question": "账面大赚的公司，为何一夜就倒闭？",
+    "everyday_scene": "小店老板吹嘘今年卖货赚了大钱，抽屉里却全是客人打的白条，银行卡里没进几分钱，房租到期拿不出。隔壁店赚得少些，但每单都收现钱，底子越攒越厚。",
+    "jargon_bridge": [
+      {
+        "plain": "抽屉里的白条",
+        "term": "应收账款",
+        "role": "利润有了现金没到账的危险信号"
+      },
+      {
+        "plain": "银行卡真进钱",
+        "term": "经营现金流",
+        "role": "收付实现制下最难造假的命根子"
+      },
+      {
+        "plain": "借钱撑起的赚头",
+        "term": "权益乘数杠杆",
+        "role": "高杠杆驱动的虚假高回报陷阱"
+      }
+    ],
+    "mnemonic": "利润是面子现金是命，杠杆撑的回报要命"
+  },
+  "interactive_toy": {
+    "archetype": "reservoir_flow",
+    "title": "纸面富贵检测仪",
+    "subtitle": "拖动利润含现量与杠杆倍数，看健康度几分",
+    "output_label": "财务健康度（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "利润含现程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "借钱杠杆倍数",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": -0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "2008年雷曼兄弟",
+        "values": {
+          "s1": -80,
+          "s2": 90
+        },
+        "note": "账面盈利现金枯竭，健康度约8分"
+      },
+      {
+        "label": "现金奶牛型公司",
+        "values": {
+          "s1": 90,
+          "s2": -70
+        },
+        "note": "利润全是现钱低杠杆，健康度约90分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "资产负债是底子，现金流是命根子",
+    "plain_intuition": "杜邦把回报拆成净利率乘周转率乘权益乘数。靠高杠杆单轮驱动的高回报是陷阱，利润没有经营现金流支撑是纸面富贵，三表勾稽一眼识破。",
+    "metaphor": "小店老板吹嘘今年卖货赚了大钱，抽屉里却全是客人打的白条，银行卡里没进几分钱，房租到期拿不出。隔壁店赚得少些，但每单都收现钱，底子越攒越厚。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "经营现金流连续大于净利润才入底仓",
+        "权益乘数过高靠杠杆驱动直接剔除",
+        "应收增速远超营收增速降权"
+      ],
+      "metrics_threshold": "绿灯：现金流大于净利；红灯：净利正现金流负"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "现金流修复但估值仍低时埋伏",
+        "纸面富贵暴雷前做空或买看跌期权"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权限定最大亏损",
+      "invalidation": "现金流转正且杠杆下降，空头离场"
+    }
+  },
+  "war_story": {
+    "title": "雷曼死于现金流枯竭",
+    "year": "2008",
+    "signal_on_tape": "倒闭前季报仍账面盈利数亿，经营现金流已被坏账抽干",
+    "turning_point": "无法兑付隔夜拆借，72小时内轰然破产",
+    "a9_takeaway": "先看现金流，再看利润表"
+  },
+  "a9_checklist": [
+    {
+      "id": "m03_l01_c1",
+      "item": "比经营现金流与净利润",
+      "threshold": "现金流大于净利"
+    },
+    {
+      "id": "m03_l01_c2",
+      "item": "拆回报三因子看驱动",
+      "threshold": "杠杆单驱警惕"
+    },
+    {
+      "id": "m03_l01_c3",
+      "item": "查应收增速与营收增速",
+      "threshold": "应收远超营收危险"
+    },
+    {
+      "id": "m03_l01_c4",
+      "item": "核资产等于负债加权益",
+      "threshold": "勾稽必须配平"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "只看净利润高增长追涨",
+      "a9_lens": "查现金流是否真到账"
+    },
+    {
+      "retail_trap": "高回报就当好公司",
+      "a9_lens": "拆三因子看是否杠杆撑的"
+    },
+    {
+      "retail_trap": "利润表繁荣就放心持有",
+      "a9_lens": "现金流枯竭会突然暴毙"
+    }
+  ],
+  "playable_case": {
+    "title": "纸面富贵的葬礼",
+    "codename": "白条之店",
+    "briefing": "某大型机构季报账面盈利数亿，股价坚挺，但经营现金流持续为负，杠杆极高，靠隔夜拆借续命。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 账面繁荣",
+        "situation": "净利润亮眼，现金流为负",
+        "signals": [
+          {
+            "label": "净利润",
+            "value": "盈利数亿",
+            "tone": "bull"
+          },
+          {
+            "label": "经营现金流",
+            "value": "持续为负",
+            "tone": "bear"
+          },
+          {
+            "label": "杠杆",
+            "value": "极高",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "不入底仓，现金为王",
+            "detail": "不入底仓，现金为王",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "纸面富贵不碰，保命第一"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓买看跌期权",
+            "detail": "小仓买看跌期权",
+            "return_pct": 8.0,
+            "drawdown_pct": 3.0,
+            "feedback": "限定亏损博暴雷，赔率占优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "利润高增长重仓追",
+            "detail": "利润高增长重仓追",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "被面子骗了，命根子已断"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 拆借续命",
+        "situation": "靠隔夜资金周转，坏账浮现",
+        "signals": [
+          {
+            "label": "融资",
+            "value": "隔夜拆借",
+            "tone": "bear"
+          },
+          {
+            "label": "应收",
+            "value": "坏账激增",
+            "tone": "bear"
+          },
+          {
+            "label": "股价",
+            "value": "开始松动",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有现金等待",
+            "detail": "持有现金等待",
+            "return_pct": 1.0,
+            "drawdown_pct": 0.0,
+            "feedback": "不接暴雷股的飞刀"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "加码看跌限定风险",
+            "detail": "加码看跌限定风险",
+            "return_pct": 15.0,
+            "drawdown_pct": 4.0,
+            "feedback": "现金枯竭不可逆，赔率放大"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跌了便宜抄底",
+            "detail": "跌了便宜抄底",
+            "return_pct": -20.0,
+            "drawdown_pct": 28.0,
+            "feedback": "便宜是陷阱，底子已空"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 72小时崩塌",
+        "situation": "无法兑付拆借，宣布破产",
+        "signals": [
+          {
+            "label": "兑付",
+            "value": "失败",
+            "tone": "bear"
+          },
+          {
+            "label": "股价",
+            "value": "崩塌",
+            "tone": "bear"
+          },
+          {
+            "label": "现金",
+            "value": "枯竭",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "现金完好寻找真奶牛",
+            "detail": "现金完好寻找真奶牛",
+            "return_pct": 5.0,
+            "drawdown_pct": 1.0,
+            "feedback": "避开暴雷，底仓寻找现金公司"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "看跌期权兑现离场",
+            "detail": "看跌期权兑现离场",
+            "return_pct": 20.0,
+            "drawdown_pct": 2.0,
+            "feedback": "三表识破纸面富贵兑现"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "破产了还幻想重组",
+            "detail": "破产了还幻想重组",
+            "return_pct": -30.0,
+            "drawdown_pct": 40.0,
+            "feedback": "命根子断了，无力回天"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2008年雷曼兄弟破产",
+      "lesson_summary": "看现金流命根子，赢过看利润表面子。",
+      "historical_event": "2008年雷曼兄弟破产",
+      "period": "2008",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "看现金流命根子，赢过看利润表面子。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m03_l01_q1",
+      "scenario": "杜邦分析把回报拆成哪三项？",
+      "options": [
+        "营收利润现金",
+        "净利率周转率权益乘数",
+        "资产负债权益",
+        "毛利净利股利"
+      ],
+      "correct_index": 1,
+      "explanation": "净利率乘周转率乘权益乘数。"
+    },
+    {
+      "id": "m03_l01_q2",
+      "scenario": "纸面富贵的典型信号是？",
+      "options": [
+        "现金流大于净利",
+        "净利正但经营现金流负",
+        "低杠杆",
+        "应收下降"
+      ],
+      "correct_index": 1,
+      "explanation": "利润没收现支撑最危险。 实战中优先用量化阈值验证再行动。"
+    },
+    {
+      "id": "m03_l01_q3",
+      "scenario": "高回报靠权益乘数驱动意味着？",
+      "options": [
+        "经营优秀",
+        "杠杆陷阱要警惕",
+        "周转快",
+        "净利率高"
+      ],
+      "correct_index": 1,
+      "explanation": "借钱撑的回报一断就暴雷。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m03_l01_fc1",
+      "front": "净利润大增但现金流为负呢？",
+      "back_answer": "纸面富贵，坚决回避",
+      "back_mnemonic": "利润是面子现金是命",
+      "back_action": "不入底仓，投机仓看跌"
+    },
+    {
+      "id": "m03_l01_fc2",
+      "front": "高回报全靠借钱撑起来？",
+      "back_answer": "杠杆陷阱，随时会断",
+      "back_mnemonic": "杠杆撑的回报要命",
+      "back_action": "底仓剔除，查权益乘数"
+    },
+    {
+      "id": "m03_l01_fc3",
+      "front": "现金流连续大于净利润说明？",
+      "back_answer": "真赚钱，现金奶牛",
+      "back_mnemonic": "现钱到账才是真赚",
+      "back_action": "优先入底仓长期持有"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：面子与命根子",
+    "caption": "利润化妆，现金心跳",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "利润大增，冲啊！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "现金流是负的。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "它破产，我躲过雷。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of shopkeeper with drawer full of IOU notes and empty cash register versus neighbor with cash, no text",
+    "comic_en": "Three-panel comic: crowd chasing profit chart, calm trader checking empty cash drawer, building collapsing while trader walks away with cash, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m03/m03_l01_cover.webp",
+    "comic": "assets/visuals/m03/m03_l01_comic.webp"
+  }
+}

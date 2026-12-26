@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m03_l05",
+  "module_id": "m03",
+  "version": 2,
+  "title_zh": "相对估值法与周期股博弈",
+  "feynman": {
+    "hook_question": "最便宜的时候，为何恰恰是山顶？",
+    "everyday_scene": "卖西瓜的摊子夏天一天赚平时十倍，旁人按夏天收入算这摊子便宜极了抢着买。冬天一到没人吃瓜，收入雪崩，买摊子的人才发现便宜是按最旺季算的假象。",
+    "jargon_bridge": [
+      {
+        "plain": "按旺季收入算便宜",
+        "term": "周期顶低市盈率陷阱",
+        "role": "利润在顶峰时倍数最低最危险"
+      },
+      {
+        "plain": "不同摊子不同尺子",
+        "term": "估值乘数决策树",
+        "role": "银行看净资产科技看销售额"
+      },
+      {
+        "plain": "便宜还要长得快",
+        "term": "PEG性价比",
+        "role": "倍数除增速小于1才划算"
+      }
+    ],
+    "mnemonic": "周期顶上倍数低，巨亏大底才是机"
+  },
+  "interactive_toy": {
+    "archetype": "quadrant_clock",
+    "title": "周期陷阱探测仪",
+    "subtitle": "拖动景气位置与倍数便宜度，看陷阱风险几分",
+    "output_label": "陷阱风险（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "景气狂欢程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "倍数便宜程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": 0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "2021年航运景气顶",
+        "values": {
+          "s1": 90,
+          "s2": 90
+        },
+        "note": "倍数2.8倍狂赚千亿，风险约95分"
+      },
+      {
+        "label": "行业巨亏大底",
+        "values": {
+          "s1": -80,
+          "s2": -70
+        },
+        "note": "全行业亏损倍数负，风险约13分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "周期股买巨亏卖狂欢",
+    "plain_intuition": "不同商业模式用不同估值尺子，银行看净资产、未盈利科技看销售额、成熟消费看利润倍数。强周期股在巨亏大底买入，在倍数降至3到5倍狂欢顶坚决出逃。",
+    "metaphor": "旺季算便宜是陷阱，淡季捡便宜是机会。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "成熟消费倍数合理且增速匹配入底仓",
+        "银行只看净资产配资产回报率",
+        "周期股不进底仓只做投机仓"
+      ],
+      "metrics_threshold": "绿灯：性价比小于1；红灯：周期顶低倍数"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "全行业巨亏大底分批埋伏周期股",
+        "景气顶倍数3倍时买看跌期权"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权限定最大亏损",
+      "invalidation": "产品价格继续新高且利润兑现，空头离场"
+    }
+  },
+  "war_story": {
+    "title": "航运倍数2.8倍见顶腰斩",
+    "year": "2021",
+    "signal_on_tape": "海运暴涨单年狂赚千亿，静态倍数压缩至2.8倍",
+    "turning_point": "运价雪崩利润断崖，股价一年腰斩",
+    "a9_takeaway": "周期顶低倍数是绞肉机"
+  },
+  "a9_checklist": [
+    {
+      "id": "m03_l05_c1",
+      "item": "先判断商业模式选尺子",
+      "threshold": "选错尺子全错"
+    },
+    {
+      "id": "m03_l05_c2",
+      "item": "查周期股处于景气哪段",
+      "threshold": "顶峰低倍数危险"
+    },
+    {
+      "id": "m03_l05_c3",
+      "item": "成长股算性价比",
+      "threshold": "小于1才划算"
+    },
+    {
+      "id": "m03_l05_c4",
+      "item": "银行查资产回报配净资产",
+      "threshold": "破净不等于便宜"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "倍数低就当价值低估买",
+      "a9_lens": "先看利润是不是周期顶峰"
+    },
+    {
+      "retail_trap": "所有公司都用同一把尺子",
+      "a9_lens": "按商业模式选估值乘数"
+    },
+    {
+      "retail_trap": "巨亏大底不敢买周期股",
+      "a9_lens": "巨亏大底才是周期买点"
+    }
+  ],
+  "playable_case": {
+    "title": "旺季西瓜摊",
+    "codename": "周期绞肉机",
+    "briefing": "某航运巨头运价暴涨单年狂赚千亿，倍数压缩至2.8倍，新手以为捡到超级便宜倾家冲入。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 景气狂欢",
+        "situation": "利润顶峰倍数极低",
+        "signals": [
+          {
+            "label": "利润",
+            "value": "狂赚千亿",
+            "tone": "bull"
+          },
+          {
+            "label": "倍数",
+            "value": "2.8倍",
+            "tone": "warn"
+          },
+          {
+            "label": "运价",
+            "value": "历史顶峰",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "周期股不入底仓",
+            "detail": "周期股不入底仓",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "顶峰利润不可持续"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓看跌期权",
+            "detail": "小仓看跌期权",
+            "return_pct": 8.0,
+            "drawdown_pct": 3.0,
+            "feedback": "限定亏损博运价雪崩"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "便宜倾家冲入接盘",
+            "detail": "便宜倾家冲入接盘",
+            "return_pct": -16.0,
+            "drawdown_pct": 22.0,
+            "feedback": "旺季算便宜正中陷阱"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 运价雪崩",
+        "situation": "产品价格见顶利润断崖",
+        "signals": [
+          {
+            "label": "运价",
+            "value": "雪崩",
+            "tone": "bear"
+          },
+          {
+            "label": "利润",
+            "value": "断崖暴跌",
+            "tone": "bear"
+          },
+          {
+            "label": "股价",
+            "value": "腰斩途中",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有现金等待大底",
+            "detail": "持有现金等待大底",
+            "return_pct": 1.0,
+            "drawdown_pct": 0.0,
+            "feedback": "周期下行不接飞刀"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "看跌兑现等待埋伏",
+            "detail": "看跌兑现等待埋伏",
+            "return_pct": 15.0,
+            "drawdown_pct": 3.0,
+            "feedback": "绞肉机反向赚钱"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "倍数更低了加仓",
+            "detail": "倍数更低了加仓",
+            "return_pct": -22.0,
+            "drawdown_pct": 30.0,
+            "feedback": "利润跌得比股价快"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 巨亏大底",
+        "situation": "全行业巨亏倍数变负无人问津",
+        "signals": [
+          {
+            "label": "行业",
+            "value": "全行业巨亏",
+            "tone": "bear"
+          },
+          {
+            "label": "倍数",
+            "value": "负数",
+            "tone": "warn"
+          },
+          {
+            "label": "情绪",
+            "value": "无人问津",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "观察等待景气拐点",
+            "detail": "观察等待景气拐点",
+            "return_pct": 3.0,
+            "drawdown_pct": 1.0,
+            "feedback": "大底区域备战"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "分批埋伏周期股",
+            "detail": "分批埋伏周期股",
+            "return_pct": 18.0,
+            "drawdown_pct": 5.0,
+            "feedback": "巨亏大底赔率最佳"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "亏损公司坚决不碰",
+            "detail": "亏损公司坚决不碰",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "错过周期最佳买点"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2021年航运景气顶后腰斩",
+      "lesson_summary": "买巨亏卖狂欢，赢过低倍数价值陷阱。",
+      "historical_event": "2021年航运景气顶后腰斩",
+      "period": "2021",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "买巨亏卖狂欢，赢过低倍数价值陷阱。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m03_l05_q1",
+      "scenario": "周期股最佳买点是？",
+      "options": [
+        "倍数3倍狂欢顶",
+        "全行业巨亏大底",
+        "利润新高时",
+        "运价顶峰"
+      ],
+      "correct_index": 1,
+      "explanation": "巨亏大底买，狂欢顶卖。 实战中优先用量化阈值验证再行动。"
+    },
+    {
+      "id": "m03_l05_q2",
+      "scenario": "银行估值应看？",
+      "options": [
+        "销售额倍数",
+        "净资产配资产回报",
+        "利润增速",
+        "现金流"
+      ],
+      "correct_index": 1,
+      "explanation": "重资产银行看净资产与回报。"
+    },
+    {
+      "id": "m03_l05_q3",
+      "scenario": "成长股性价比小于1意味着？",
+      "options": [
+        "贵",
+        "便宜且成长匹配",
+        "亏损",
+        "周期顶"
+      ],
+      "correct_index": 1,
+      "explanation": "倍数除增速小于1才划算。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m03_l05_fc1",
+      "front": "周期股倍数降到3倍狂赚呢？",
+      "back_answer": "景气顶陷阱，坚决出逃",
+      "back_mnemonic": "周期顶上倍数低",
+      "back_action": "清仓或买看跌期权"
+    },
+    {
+      "id": "m03_l05_fc2",
+      "front": "全行业巨亏倍数变负怎么办？",
+      "back_answer": "周期大底，分批埋伏",
+      "back_mnemonic": "巨亏大底才是机",
+      "back_action": "投机仓分批买入"
+    },
+    {
+      "id": "m03_l05_fc3",
+      "front": "所有公司能用同一估值尺子吗？",
+      "back_answer": "不能，按商业模式选",
+      "back_mnemonic": "不同摊子不同尺",
+      "back_action": "先分类再选乘数"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：旺季西瓜摊",
+    "caption": "旺季便宜是陷阱，淡季才是机会",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "倍数才3倍，捡便宜！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "这是景气顶峰。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他腰斩，我躲绞肉机。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of watermelon stall in summer frenzy versus winter empty stall, calm buyer waiting, no text",
+    "comic_en": "Three-panel comic: crowd buying cheap shipping stall at peak, calm trader seeing wave crest, ship sinking while trader waits at trough, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m03/m03_l05_cover.webp",
+    "comic": "assets/visuals/m03/m03_l05_comic.webp"
+  }
+}

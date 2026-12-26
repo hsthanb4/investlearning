@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m03_l02",
+  "module_id": "m03",
+  "version": 2,
+  "title_zh": "财务造假识别与 M-Score 模型",
+  "feynman": {
+    "hook_question": "账上躺着百亿现金，为何还不上十亿债？",
+    "everyday_scene": "小店老板说保险柜里堆满现金，转头却去借高息短债交房租。真有钱的人不会一边把钱闲置吃低息，一边借贵钱。保险柜里的钱要么被锁住了，要么根本不存在。",
+    "jargon_bridge": [
+      {
+        "plain": "有钱还借贵钱",
+        "term": "存贷双高",
+        "role": "现金虚构或被质押的刺眼红线"
+      },
+      {
+        "plain": "白条越堆越多",
+        "term": "应收异常超跑",
+        "role": "激进塞货粉饰收入的信号"
+      },
+      {
+        "plain": "八项排雷筛查",
+        "term": "Beneish M-Score",
+        "role": "高于-1.78判定造假概率高"
+      }
+    ],
+    "mnemonic": "存贷双高必有妖，造假红线一票否"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "造假排雷检测仪",
+    "subtitle": "拖动白条异常与存贷双高，看造假风险几分",
+    "output_label": "造假风险（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "白条异常程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "存贷双高程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": 0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "1999年安然公司",
+        "values": {
+          "s1": 90,
+          "s2": 80
+        },
+        "note": "得分-1.49超红线，风险约93分"
+      },
+      {
+        "label": "干净现金奶牛",
+        "values": {
+          "s1": -70,
+          "s2": -80
+        },
+        "note": "白条低无双高，风险约13分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "造假必留痕，八维筛查一票否决",
+    "plain_intuition": "M-Score用八项指标加权判定造假概率，高于-1.78即红线。应收超跑、毛利恶化、利润无现金、存贷双高任一触碰，年报10分钟排查后一票否决。",
+    "metaphor": "造假是化妆，M-Score是卸妆水。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "年报后10分钟算M-Score再持有",
+        "得分高于-1.78底仓一票否决",
+        "存贷双高公司直接剔除"
+      ],
+      "metrics_threshold": "绿灯：低于-1.78；红灯：高于-1.78"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "造假红线触碰买看跌期权博暴雷",
+        "被误杀的干净公司低位埋伏"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权限定最大亏损",
+      "invalidation": "审计澄清且现金验证，空头离场"
+    }
+  },
+  "war_story": {
+    "title": "安然造假提前两年被识破",
+    "year": "1999",
+    "signal_on_tape": "M-Score算出-1.49远超-1.78红线，分析师仍喊强力买入",
+    "turning_point": "2001年安然崩塌740亿市值灰飞烟灭",
+    "a9_takeaway": "信筛查模型，不信喊单分析师"
+  },
+  "a9_checklist": [
+    {
+      "id": "m03_l02_c1",
+      "item": "算八维造假筛查得分",
+      "threshold": "高于-1.78否决"
+    },
+    {
+      "id": "m03_l02_c2",
+      "item": "查是否存贷双高",
+      "threshold": "双高直接剔除"
+    },
+    {
+      "id": "m03_l02_c3",
+      "item": "查应收是否异常超跑",
+      "threshold": "超营收增速危险"
+    },
+    {
+      "id": "m03_l02_c4",
+      "item": "查利润是否有现金支撑",
+      "threshold": "无现金是水分"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "大白马创新企业就放心",
+      "a9_lens": "先过造假筛查再谈伟大"
+    },
+    {
+      "retail_trap": "账上现金多就安全",
+      "a9_lens": "存贷双高现金可能是假的"
+    },
+    {
+      "retail_trap": "分析师强力买入就跟",
+      "a9_lens": "模型红线优先于喊单"
+    }
+  ],
+  "playable_case": {
+    "title": "保险柜的秘密",
+    "codename": "双高之妖",
+    "briefing": "某能源巨头连续六年获创新大奖，分析师强力买入，但八维筛查得分远超造假红线。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 创新光环",
+        "situation": "光环耀眼，筛查亮红灯",
+        "signals": [
+          {
+            "label": "荣誉",
+            "value": "最具创新",
+            "tone": "bull"
+          },
+          {
+            "label": "筛查得分",
+            "value": "-1.49超红线",
+            "tone": "bear"
+          },
+          {
+            "label": "分析师",
+            "value": "强力买入",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "一票否决不入底仓",
+            "detail": "一票否决不入底仓",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "红线优先光环，保命第一"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓看跌期权",
+            "detail": "小仓看跌期权",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "限定亏损博暴雷赔率"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跟分析师重仓买",
+            "detail": "跟分析师重仓买",
+            "return_pct": -14.0,
+            "drawdown_pct": 20.0,
+            "feedback": "喊单救不了造假公司"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 存贷双高",
+        "situation": "账面巨额现金却借高息短债",
+        "signals": [
+          {
+            "label": "现金",
+            "value": "账面百亿",
+            "tone": "warn"
+          },
+          {
+            "label": "借款",
+            "value": "高息短债",
+            "tone": "bear"
+          },
+          {
+            "label": "应收",
+            "value": "异常超跑",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有现金远离",
+            "detail": "持有现金远离",
+            "return_pct": 1.0,
+            "drawdown_pct": 0.0,
+            "feedback": "双高必有妖，不碰"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "加码看跌限定风险",
+            "detail": "加码看跌限定风险",
+            "return_pct": 14.0,
+            "drawdown_pct": 4.0,
+            "feedback": "现金虚构证据链闭合"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "现金多便宜抄底",
+            "detail": "现金多便宜抄底",
+            "return_pct": -22.0,
+            "drawdown_pct": 30.0,
+            "feedback": "假现金抄底，本金归零"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 轰然崩塌",
+        "situation": "造假曝光，市值灰飞烟灭",
+        "signals": [
+          {
+            "label": "市值",
+            "value": "740亿蒸发",
+            "tone": "bear"
+          },
+          {
+            "label": "审计",
+            "value": "机构解体",
+            "tone": "bear"
+          },
+          {
+            "label": "股价",
+            "value": "归零",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "现金完好买干净公司",
+            "detail": "现金完好买干净公司",
+            "return_pct": 5.0,
+            "drawdown_pct": 1.0,
+            "feedback": "避开归零，复利继续"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "看跌兑现离场",
+            "detail": "看跌兑现离场",
+            "return_pct": 20.0,
+            "drawdown_pct": 2.0,
+            "feedback": "筛查模型提前两年兑现"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "幻想重组死扛",
+            "detail": "幻想重组死扛",
+            "return_pct": -35.0,
+            "drawdown_pct": 45.0,
+            "feedback": "造假公司无重组价值"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2001年安然公司崩塌",
+      "lesson_summary": "八维筛查一票否决，赢过光环与喊单。",
+      "historical_event": "2001年安然公司崩塌",
+      "period": "1999",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "八维筛查一票否决，赢过光环与喊单。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m03_l02_q1",
+      "scenario": "M-Score造假红线是？",
+      "options": [
+        "高于0",
+        "高于-1.78",
+        "低于-2",
+        "等于1"
+      ],
+      "correct_index": 1,
+      "explanation": "高于-1.78判定造假概率高。"
+    },
+    {
+      "id": "m03_l02_q2",
+      "scenario": "存贷双高意味着？",
+      "options": [
+        "现金充足",
+        "现金虚构或被质押",
+        "经营优秀",
+        "低杠杆"
+      ],
+      "correct_index": 1,
+      "explanation": "有钱还借贵钱必有妖。 实战中优先用量化阈值验证再行动。"
+    },
+    {
+      "id": "m03_l02_q3",
+      "scenario": "触碰造假红线应？",
+      "options": [
+        "逢低买入",
+        "一票否决剔除",
+        "等分析师意见",
+        "小仓试试"
+      ],
+      "correct_index": 1,
+      "explanation": "造假风险下本金归零，一票否决。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m03_l02_fc1",
+      "front": "账上百亿现金还借高息债？",
+      "back_answer": "存贷双高，现金是假的",
+      "back_mnemonic": "存贷双高必有妖",
+      "back_action": "直接剔除，一票否决"
+    },
+    {
+      "id": "m03_l02_fc2",
+      "front": "筛查得分高于红线怎么办？",
+      "back_answer": "造假概率高，坚决回避",
+      "back_mnemonic": "造假红线一票否",
+      "back_action": "底仓清仓，投机仓看跌"
+    },
+    {
+      "id": "m03_l02_fc3",
+      "front": "应收增速远超营收增速呢？",
+      "back_answer": "激进塞货粉饰收入",
+      "back_mnemonic": "白条超跑是塞货",
+      "back_action": "降权排查，查现金支撑"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：保险柜之妖",
+    "caption": "光环耀眼，筛查亮灯",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "创新巨头，买！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "存贷双高，有妖。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "它归零，我保本金。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of shopkeeper with overflowing safe borrowing expensive coins at door, calm inspector with checklist, no text",
+    "comic_en": "Three-panel comic: crowd admiring shiny trophy company, calm trader seeing empty safe and debt notes, building collapsing to zero while trader leaves, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m03/m03_l02_cover.webp",
+    "comic": "assets/visuals/m03/m03_l02_comic.webp"
+  }
+}
