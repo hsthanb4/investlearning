@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m02_l01",
+  "module_id": "m02",
+  "version": 2,
+  "title_zh": "限价订单簿与微观撮合机制",
+  "feynman": {
+    "hook_question": "屏幕价明明写着，为何你买贵了三档？",
+    "everyday_scene": "清晨菜市场，摊主在木板上写着白菜两元，可最便宜的三筐早被排队的人预订完。你急着赶车喊全要，伙计只能把后面三元、四元的筐也塞给你。越急着一口吃完，平均价越贵；肯排队等新筐，反而占便宜。",
+    "jargon_bridge": [
+      {
+        "plain": "木板上排队的筐",
+        "term": "限价订单簿",
+        "role": "按价格时间排队等成交的委托清单"
+      },
+      {
+        "plain": "急着全要多付的钱",
+        "term": "滑点",
+        "role": "吃穿多档挂单造成的均价损耗"
+      },
+      {
+        "plain": "最便宜与最贵筐的差",
+        "term": "买卖价差",
+        "role": "立刻成交必须支付的过路费"
+      }
+    ],
+    "mnemonic": "价高先买价低先卖，排队省钱急单挨宰"
+  },
+  "interactive_toy": {
+    "archetype": "orderbook_tape",
+    "title": "吃穿盘口滑点模拟器",
+    "subtitle": "拖动下单急迫与盘口稀薄，看滑点损耗",
+    "output_label": "预估滑点损耗",
+    "output_unit": "bp",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "下单急迫程度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "%",
+        "weight": 0.8
+      },
+      {
+        "id": "s2",
+        "label": "盘口稀薄程度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "%",
+        "weight": 1.2
+      }
+    ],
+    "presets": [
+      {
+        "label": "冷门股市价屠杀",
+        "values": {
+          "s1": 90,
+          "s2": 90
+        },
+        "note": "薄盘口大市价单吃穿十档，滑点吞噬1%至3%"
+      },
+      {
+        "label": "蓝筹限价排队",
+        "values": {
+          "s1": 5,
+          "s2": 10
+        },
+        "note": "厚盘口挂限价做提供者，价差反而补贴你"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "最新价不是成交价，盘口深度才是真价格。",
+    "plain_intuition": "买一卖一只是队首，市价单会逐档吃穿挂单。盘口越薄、下单越大，均价越偏离屏幕价；限价排队则把价差赚回来。",
+    "metaphor": "盘口像楼梯，市价单是闭眼往下跳，限价单是扶着扶手走。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓只用限价单，单笔不超过买一量20%",
+        "价差超过20bp的标的禁止市价进出",
+        "大额调仓分拆5批，每批间隔至少15分钟"
+      ],
+      "metrics_threshold": "绿灯价差<10bp且五档深度>单笔5倍，红灯反之停手"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "冰山压单被吃穿后突破跟随，赔率靠止损贴近压单价",
+        "托单撤单诱多反手做空，目标看托单下方真空区"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，现货分批限价，期权只买限定亏损合约",
+      "invalidation": "压单补量不减或托单真实成交承接，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "电子撮合终结大厅垄断",
+    "year": "1998",
+    "signal_on_tape": "电子通信网络挂单公开排队，价差被竞争迅速压缩",
+    "turning_point": "人工吼叫撮合让位于连续双向拍卖，信息壁垒垮塌，散户第一次能看见真实队列并挂限价排队。",
+    "a9_takeaway": "看得见队列就别付市价税，排队本身就是收益。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m02_l01_c1",
+      "item": "下单前看五档深度与价差",
+      "threshold": "价差<20bp"
+    },
+    {
+      "id": "m02_l01_c2",
+      "item": "单笔量对比买一挂单量",
+      "threshold": "不超20%"
+    },
+    {
+      "id": "m02_l01_c3",
+      "item": "大额托单观察撤单与成交",
+      "threshold": "撤单率>50%警惕"
+    },
+    {
+      "id": "m02_l01_c4",
+      "item": "压单反复补量识别冰山",
+      "threshold": "补量3次以上"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "看见大买单托底就冲进去",
+      "a9_lens": "先看托单是否真成交，频撤多半是诱多"
+    },
+    {
+      "retail_trap": "市价单图省事瞬间成交",
+      "a9_lens": "薄盘口改限价分拆，滑点先算再下单"
+    },
+    {
+      "retail_trap": "卖一压单以为涨不动了",
+      "a9_lens": "盯补量节奏，冰山吃穿常是突破前兆"
+    }
+  ],
+  "playable_case": {
+    "title": "薄盘口的市价陷阱",
+    "codename": "吃穿十档",
+    "briefing": "一只冷门股盘前异动，屏幕价跳涨，盘口五档稀薄，论坛喊着立刻上车，你手握一百万待分配资金。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 异动初现",
+        "situation": "股价跳涨4%，买一量极小，卖盘五档总量不足你计划仓位一半。",
+        "signals": [
+          {
+            "label": "买卖价差",
+            "value": "85bp",
+            "tone": "warn"
+          },
+          {
+            "label": "五档卖盘",
+            "value": "计划量40%",
+            "tone": "bear"
+          },
+          {
+            "label": "涨幅",
+            "value": "+4%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "限价分拆小批试探",
+            "detail": "限价分拆小批试探",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "排队拿到好价，滑点几乎为零。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓限价跟突破",
+            "detail": "小仓限价跟突破",
+            "return_pct": 5.0,
+            "drawdown_pct": 2.0,
+            "feedback": "用小仓换赔率，进出都守限价。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "市价全仓立刻买入",
+            "detail": "市价全仓立刻买入",
+            "return_pct": -3.0,
+            "drawdown_pct": 6.0,
+            "feedback": "吃穿十档，均价高出屏幕价近3%。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 托单登场",
+        "situation": "买一出现巨额托单，股价横盘，托单三次临近成交又撤走。",
+        "signals": [
+          {
+            "label": "托单撤单",
+            "value": "3次",
+            "tone": "warn"
+          },
+          {
+            "label": "真实成交",
+            "value": "近乎为零",
+            "tone": "bear"
+          },
+          {
+            "label": "价差",
+            "value": "60bp",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "暂停加仓观察承接",
+            "detail": "暂停加仓观察承接",
+            "return_pct": 1.0,
+            "drawdown_pct": 0.5,
+            "feedback": "不被假托单牵着走，保住底仓节奏。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓反手博撤单下跌",
+            "detail": "小仓反手博撤单下跌",
+            "return_pct": 6.0,
+            "drawdown_pct": 2.5,
+            "feedback": "诱多识破后赔率站在你这边。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "见托底重仓追买",
+            "detail": "见托底重仓追买",
+            "return_pct": -8.0,
+            "drawdown_pct": 12.0,
+            "feedback": "托单瞬间消失，价格真空下坠。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 冰山吃穿",
+        "situation": "卖一压单反复补量四次后突然被大单吃穿，盘口深度快速增厚。",
+        "signals": [
+          {
+            "label": "压单补量",
+            "value": "4次后消失",
+            "tone": "bull"
+          },
+          {
+            "label": "价差",
+            "value": "12bp",
+            "tone": "bull"
+          },
+          {
+            "label": "成交量",
+            "value": "放大5倍",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "限价分批跟随建仓",
+            "detail": "限价分批跟随建仓",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "真突破加厚盘口，限价也能从容上车。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓限价加码突破",
+            "detail": "投机仓限价加码突破",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "冰山出货结束，赔率与流动性同时改善。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "市价满仓追最高价",
+            "detail": "市价满仓追最高价",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "突破回踩加滑点，满仓瞬间被套。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "电子撮合时代冷门股盘口博弈的典型缩影",
+      "lesson_summary": "哑铃纪律用限价和分仓躲开滑点与假托单，情绪重仓把价差税一次交满。",
+      "historical_event": "电子撮合时代冷门股盘口博弈的典型缩影",
+      "period": "1998",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律用限价和分仓躲开滑点与假托单，情绪重仓把价差税一次交满。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m02_l01_q1",
+      "scenario": "薄盘口冷门股想买入计划量两倍于五档卖盘，该怎么做？",
+      "options": [
+        "市价一次买满",
+        "限价分拆排队买",
+        "追高改市价",
+        "借钱加倍买"
+      ],
+      "correct_index": 1,
+      "explanation": "市价会吃穿多档造成大滑点，限价分拆把均价守住。"
+    },
+    {
+      "id": "m02_l01_q2",
+      "scenario": "买一巨额托单反复撤单且几乎不成交，更像什么？",
+      "options": [
+        "主力真护盘",
+        "托单诱多骗局",
+        "流动性极好",
+        "即将涨停"
+      ],
+      "correct_index": 1,
+      "explanation": "只挂不成交又频撤，是制造安全感诱散户接盘。"
+    },
+    {
+      "id": "m02_l01_q3",
+      "scenario": "同价位两笔买单谁先成交？",
+      "options": [
+        "金额大的",
+        "先到交易所的",
+        "散户的",
+        "随机抽选"
+      ],
+      "correct_index": 1,
+      "explanation": "价格优先之后是时间优先，先到先排队首。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m02_l01_fc1",
+      "front": "屏幕价便宜但五档卖盘极薄，买吗？",
+      "back_answer": "不市价买，均价会被吃穿多档抬高。",
+      "back_mnemonic": "排队省钱急单挨宰",
+      "back_action": "改限价分拆，单笔不超买一量20%"
+    },
+    {
+      "id": "m02_l01_fc2",
+      "front": "大托单频撤不成交说明什么？",
+      "back_answer": "多半诱多，托底是演给你看的。",
+      "back_mnemonic": "排队省钱急单挨宰",
+      "back_action": "暂停加仓，等真实承接出现"
+    },
+    {
+      "id": "m02_l01_fc3",
+      "front": "压单补量多次后被吃穿意味着？",
+      "back_answer": "冰山出货或压制结束，突破概率升。",
+      "back_mnemonic": "价高先买价低先卖",
+      "back_action": "投机仓限价跟随，止损贴压单价"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：市价单吃穿十档",
+    "caption": "同一次买入，急的人交税，排队的人赚钱",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "市价买！晚了就没了！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "五档太薄，我挂限价排队。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他贵三档，我还赚价差。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a vegetable market stall with queued baskets at rising price steps, one hurried buyer grabbing expensive baskets while a calm buyer waits in line, warm ivory paper, terracotta and slate blue, NO text in image",
+    "comic_en": "Three-panel editorial comic: panel1 panicked retail buyer rushing a thin market stall, panel2 calm professional checking the queue of baskets and waiting, panel3 hurried buyer overpaying while calm buyer smiles with fairly priced basket, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m02/m02_l01_cover.webp",
+    "comic": "assets/visuals/m02/m02_l01_comic.webp"
+  }
+}

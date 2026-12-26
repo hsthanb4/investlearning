@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Probabilistic Thinking & Positive-Expectancy Systems (概率思维与正期望决策系统) — Module 07 Lesson 04", "description": "Probabilistic Thinking & Positive-Expectancy Systems (概率思维与正期望决策系统) — Behavioral Finance & Psychology: Reframes trading from single-trade prediction into repeated p…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Formulate probabilistic trade admission gates based on risk-unit expectancy E = p*b - (1-p) and sample-size convergence.", "Mastery Standard: Detach execution discipline from single-trade randomness and evaluate strategy validity over statistically meaningful trade series.", "核心内容：掌握概率思维决策树准入模型（期望收益得分 E = p*b - (1-p) >= 0.20）。", "掌握标准：彻底放下对“预测明天大盘单次涨跌”的执念"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Formulate probabilistic trade admission gates based on risk-unit expectancy E = p*b - (1-p) and sample-size convergence.</li><li>Mastery Standard: Detach execution discipline from single-trade randomness and evaluate strategy validity over statistically meaningful trade series.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握概率思维决策树准入模型（期望收益得分 E = p*b - (1-p) &gt;= 0.20）。</li><li>掌握标准：彻底放下对“预测明天大盘单次涨跌”的执念</li></ul>
       <h2>First-Principles Intuition</h2><p>澳门赌场的轮盘赌上，庄家优势其实只有微弱的 2.7%（胜率 51.35%）。如果只转一次轮盘，赌场老板完全不知道这一把是赌客赢还是赌场赢；所以赌场老板从不找算命先生预测下一把开红还是开黑，他只做两件事：① 确保规则对自己有微弱的正期望；② 规定每张赌桌的单注上限（防止被一个超级富豪一把赢穿），然后让轮盘一年转上百万次！当你把交易当成经营赌场，不再执着于“下一笔必胜”，你就真正得道了。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m07_l04", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m07_l04",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m07_l04'
+        });
+      });
     })();
   </script>
 </body>

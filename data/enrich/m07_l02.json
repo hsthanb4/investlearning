@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m07_l02",
+  "module_id": "m07",
+  "version": 2,
+  "title_zh": "开仓检查清单与自律状态机",
+  "feynman": {
+    "hook_question": "最先进的飞机，为什么漏按一个开关就坠毁？",
+    "everyday_scene": "开车上高速前，老司机绕车一圈：轮胎、油量、刹车逐项看完才上路。新手嫌麻烦直接轰油门，半路爆胎才想起没检查。手艺再好，也敌不过漏看一项。",
+    "jargon_bridge": [
+      {
+        "plain": "绕车逐项打钩",
+        "term": "开仓检查清单",
+        "role": "任一项为否就禁止开仓"
+      },
+      {
+        "plain": "连爆两次胎先停车",
+        "term": "连亏冷静期",
+        "role": "连亏2笔停3个周期防上头"
+      },
+      {
+        "plain": "油表见底强制熄火",
+        "term": "单日硬熔断",
+        "role": "日亏5%全天停止交易"
+      }
+    ],
+    "mnemonic": "清单不过关，双手离键盘"
+  },
+  "interactive_toy": {
+    "archetype": "quadrant_clock",
+    "title": "你现在能开仓吗？",
+    "subtitle": "拖连亏与日亏，满100分即已锁死禁开仓",
+    "output_label": "爆仓风险(满分100已锁死)",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "连亏笔数",
+        "min": 0,
+        "max": 2,
+        "step": 1,
+        "default": 0,
+        "unit": "笔",
+        "weight": 20
+      },
+      {
+        "id": "s2",
+        "label": "单日亏损",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "default": 0,
+        "unit": "%",
+        "weight": 12
+      }
+    ],
+    "presets": [
+      {
+        "label": "冷静就绪可开仓",
+        "values": {
+          "s1": 0,
+          "s2": 0
+        },
+        "note": "0分可开仓：清单全过、风险达标才允许下单"
+      },
+      {
+        "label": "连亏熔断已锁死",
+        "values": {
+          "s1": 2,
+          "s2": 5
+        },
+        "note": "100分已锁死：连亏2笔停3周期，日亏5%全天熔断"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "不是不会交易，是上头时大脑被劫持",
+    "plain_intuition": "连亏后情绪上头，人会报复性高频下单想翻本。清单和状态机提前锁死：连亏2笔停3周期，日亏5%全天熔断。",
+    "metaphor": "清单是飞行员的卡片，状态机是自动刹车"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "主业储蓄定投底仓，不因盘中脉冲改计划",
+        "底仓调仓先过清单，单笔风险≤净值1%",
+        "日亏达5%底仓也不加仓，全天停手"
+      ],
+      "metrics_threshold": "绿灯清单6项全过；红灯任一项为否禁开仓"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "清单全过且赔率≥3:1才开投机仓",
+        "连亏冷静期结束后再评估新机会"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，连亏2笔强制停3周期",
+      "invalidation": "清单任一项为否或日亏5%，立即停手离场"
+    }
+  },
+  "war_story": {
+    "title": "B-17漏解锁开关坠毁",
+    "year": "1935",
+    "signal_on_tape": "最先进轰炸机试飞坠毁，无机械故障，只漏解锁升降舵一个开关",
+    "turning_point": "军方不取消项目，发明飞行前纸质清单逐项打钩，此后长期安全飞行",
+    "a9_takeaway": "复杂决策靠清单，不靠记忆和状态"
+  },
+  "a9_checklist": [
+    {
+      "id": "m07_l02_c1",
+      "item": "开仓六问逐项打钩确认",
+      "threshold": "6项全过才开仓"
+    },
+    {
+      "id": "m07_l02_c2",
+      "item": "连亏后强制进入冷静期",
+      "threshold": "连亏2笔停3周期"
+    },
+    {
+      "id": "m07_l02_c3",
+      "item": "单日亏损触发硬熔断",
+      "threshold": "日亏5%全天停"
+    },
+    {
+      "id": "m07_l02_c4",
+      "item": "场外现金流是否稳定",
+      "threshold": "主业储蓄不断流"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "脉冲大阳线一来冲动市价买",
+      "a9_lens": "先过清单，任一为否双手离键盘"
+    },
+    {
+      "retail_trap": "连亏后报复性高频想翻本",
+      "a9_lens": "状态机锁死，停3周期再回来"
+    },
+    {
+      "retail_trap": "靠感觉记风险不用清单",
+      "a9_lens": "纸质清单逐项打钩不靠记忆"
+    }
+  ],
+  "playable_case": {
+    "title": "漏掉开关的飞行员",
+    "codename": "清单锁仓",
+    "briefing": "你刚连亏两笔，盘中突然脉冲拉升，论坛狂热喊单，你心跳加速想立刻翻本。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 上头时刻",
+        "situation": "连亏2笔后标的脉冲拉升8%，你想市价重仓追入翻本。",
+        "signals": [
+          {
+            "label": "连亏笔数",
+            "value": "2笔",
+            "tone": "bear"
+          },
+          {
+            "label": "盘中脉冲",
+            "value": "+8%",
+            "tone": "bull"
+          },
+          {
+            "label": "清单状态",
+            "value": "未过",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "进冷静期，停3周期不看盘",
+            "detail": "进冷静期，停3周期不看盘",
+            "return_pct": 0.0,
+            "drawdown_pct": 2.0,
+            "feedback": "状态机锁死，阻断报复性交易"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "等冷静期后清单全过小仓",
+            "detail": "等冷静期后清单全过小仓",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "冷静后赔率确认再出手"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "立刻市价重仓追脉冲翻本",
+            "detail": "立刻市价重仓追脉冲翻本",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "情绪上头，报复交易毁本金"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 熔断边缘",
+        "situation": "单日已亏4.5%，再亏一笔就到5%硬熔断线，机会看似诱人。",
+        "signals": [
+          {
+            "label": "单日亏损",
+            "value": "4.5%",
+            "tone": "bear"
+          },
+          {
+            "label": "熔断线",
+            "value": "5%",
+            "tone": "warn"
+          },
+          {
+            "label": "情绪状态",
+            "value": "上头",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "提前停手，明日再战",
+            "detail": "提前停手，明日再战",
+            "return_pct": -4.5,
+            "drawdown_pct": 4.5,
+            "feedback": "保住本金，明天状态重置"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "只观察记录，不下新单",
+            "detail": "只观察记录，不下新单",
+            "return_pct": -4.5,
+            "drawdown_pct": 4.5,
+            "feedback": "把机会写进清单明日评估"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "最后一把梭哈想回本",
+            "detail": "最后一把梭哈想回本",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "熔断线前梭哈，本金毁灭路径"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 冷静回归",
+        "situation": "冷静期结束，清单6项全过，出现赔率3:1的清晰机会。",
+        "signals": [
+          {
+            "label": "清单",
+            "value": "6项全过",
+            "tone": "bull"
+          },
+          {
+            "label": "赔率",
+            "value": "3:1",
+            "tone": "bull"
+          },
+          {
+            "label": "单笔风险",
+            "value": "1%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "按计划小仓开仓设止损",
+            "detail": "按计划小仓开仓设止损",
+            "return_pct": 8.0,
+            "drawdown_pct": 3.0,
+            "feedback": "状态机就绪，纪律内出手"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓按1.5%风险上限开",
+            "detail": "投机仓按1.5%风险上限开",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.0,
+            "feedback": "高赔率加风险封顶，非对称"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "觉得稳了直接满仓梭哈",
+            "detail": "觉得稳了直接满仓梭哈",
+            "return_pct": -10.0,
+            "drawdown_pct": 18.0,
+            "feedback": "清单过了也不能满仓，风险失控"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1935年B-17试飞坠毁与飞行清单诞生",
+      "lesson_summary": "清单加状态机锁死上头时刻，哑铃纪律赢过报复性重仓",
+      "historical_event": "1935年B-17试飞坠毁与飞行清单诞生",
+      "period": "1935",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "清单加状态机锁死上头时刻，哑铃纪律赢过报复性重仓",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m07_l02_q1",
+      "scenario": "连亏2笔后脉冲拉升，你该怎么做？",
+      "options": [
+        "立刻追入翻本",
+        "停3周期进冷静期",
+        "加倍仓位",
+        "换标的继续"
+      ],
+      "correct_index": 1,
+      "explanation": "连亏2笔强制冷静，阻断情绪上头"
+    },
+    {
+      "id": "m07_l02_q2",
+      "scenario": "单日亏损达到多少触发全天熔断？",
+      "options": [
+        "2%",
+        "3%",
+        "5%",
+        "10%"
+      ],
+      "correct_index": 2,
+      "explanation": "日亏5%硬熔断，全天停止交易"
+    },
+    {
+      "id": "m07_l02_q3",
+      "scenario": "开仓清单有一项为否，正确动作？",
+      "options": [
+        "小仓试试",
+        "双手离开键盘",
+        "先开仓后补",
+        "看论坛意见"
+      ],
+      "correct_index": 1,
+      "explanation": "任一为否禁止开仓，如飞行清单"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m07_l02_fc1",
+      "front": "连亏2笔心跳加速想翻本？",
+      "back_answer": "情绪上头了，冷静期已触发",
+      "back_mnemonic": "清单不过关，双手离键盘",
+      "back_action": "停3周期，离开屏幕不下单"
+    },
+    {
+      "id": "m07_l02_fc2",
+      "front": "日亏接近5%还有诱人机会？",
+      "back_answer": "熔断线前不梭哈保本金",
+      "back_mnemonic": "清单不过关，双手离键盘",
+      "back_action": "提前停手，明日状态重置"
+    },
+    {
+      "id": "m07_l02_fc3",
+      "front": "脉冲拉升论坛狂热喊单？",
+      "back_answer": "先过清单再谈开仓",
+      "back_mnemonic": "清单不过关，双手离键盘",
+      "back_action": "6项全过才小仓，任一为否放弃"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：清单与梭哈",
+    "caption": "漏一项坠机，过清单才能一直飞",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "恐慌/盲目",
+        "bubble": "连亏了，梭哈翻本！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "清单没过，锁仓停手。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他爆仓了，我还在飞。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a pilot checking a paper checklist beside a vintage four-engine bomber at dawn, one small switch highlighted, NO text in image",
+    "comic_en": "3-panel comic: panel1 panicked retail trader mashing buy button, panel2 calm professional ticking a checklist with locked keyboard, panel3 crashed plane versus bomber flying safely into sunset, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m07/m07_l02_cover.webp",
+    "comic": "assets/visuals/m07/m07_l02_comic.webp"
+  }
+}

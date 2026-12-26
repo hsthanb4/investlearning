@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m06_l01",
+  "module_id": "m06",
+  "version": 2,
+  "title_zh": "马科维茨均值-方差组合优化",
+  "feynman": {
+    "hook_question": "买十样东西，为何还是一夜全亏光？",
+    "everyday_scene": "街边摆两个摊，晴天冰棍卖爆、热汤没人买，雨天正好反过来。只摆冰棍摊，碰上连雨天就断粮。两摊一起摆，天天都有进账，收入反而稳得多。",
+    "jargon_bridge": [
+      {
+        "plain": "晴雨正好反过来",
+        "term": "负相关",
+        "role": "两资产反向波动，互相抵消风险"
+      },
+      {
+        "plain": "两摊一起摆",
+        "term": "协方差组合",
+        "role": "组合风险取决于资产间联动"
+      },
+      {
+        "plain": "天天都有进账",
+        "term": "有效前沿",
+        "role": "同收益下波动最小的配比集合"
+      }
+    ],
+    "mnemonic": "不怕单跌怕同跌，反着走才稳当"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "拖动看分散如何降波动",
+    "subtitle": "拖相关性与股票仓位，看组合波动",
+    "output_label": "组合波动率",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "股债相关性",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.06
+      },
+      {
+        "id": "s2",
+        "label": "股票仓位",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 60,
+        "unit": "%",
+        "weight": 0.12
+      }
+    ],
+    "presets": [
+      {
+        "label": "2008股债反向救命",
+        "values": {
+          "s1": -60,
+          "s2": 60
+        },
+        "note": "负相关抵消波动，组合波动约4%"
+      },
+      {
+        "label": "2022股债双杀",
+        "values": {
+          "s1": 80,
+          "s2": 60
+        },
+        "note": "正相关同跌，组合波动升至约12%"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "分散的真谛是反着走，不是买得多。",
+    "plain_intuition": "十只同涨同跌的股票等于一只。把反向波动资产按最优权重搭配，波动可从22%降到8%，这就是免费午餐。",
+    "metaphor": "街边摆两个摊，晴天冰棍卖爆、热汤没人买，雨天正好反过来。只摆冰棍摊，碰上连雨天就断粮。两摊一起摆，天天都有进账，收入反而稳得多。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓股债商品三类负相关资产搭配",
+        "单资产权重截断≤40%，防优化器极端解",
+        "协方差收缩处理，每季再平衡一次"
+      ],
+      "metrics_threshold": "绿灯：组合波动≤10%；红灯：>18%"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "相关性极端冲高后押注回归，赔率≥3:1",
+        "负相关资产错杀时分批低吸，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
+      "invalidation": "股债相关性持续为正且通胀高企即降仓"
+    }
+  },
+  "war_story": {
+    "title": "25岁研究生改写华尔街",
+    "year": "1952",
+    "signal_on_tape": "顾问只列十只最高收益股票均分买入，全是同涨同跌的铁路股。",
+    "turning_point": "马科维茨证明组合风险取决于协方差，负相关搭配是免费午餐。",
+    "a9_takeaway": "先看同不同跌，再看买多少只。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m06_l01_c1",
+      "item": "查持仓间相关性",
+      "threshold": "平均≤0.3"
+    },
+    {
+      "id": "m06_l01_c2",
+      "item": "单资产权重上限",
+      "threshold": "≤40%"
+    },
+    {
+      "id": "m06_l01_c3",
+      "item": "组合波动率目标",
+      "threshold": "≤10%"
+    },
+    {
+      "id": "m06_l01_c4",
+      "item": "优化器极端权重截断",
+      "threshold": "禁止负权重裸空"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "买十只同类股以为分散了",
+      "a9_lens": "同涨同跌等于一只，先查相关性"
+    },
+    {
+      "retail_trap": "迷信优化器给出的极端权重",
+      "a9_lens": "协方差收缩加权重截断防噪声"
+    },
+    {
+      "retail_trap": "股债双杀时还死守旧配比",
+      "a9_lens": "相关性变了，配比必须跟着变"
+    }
+  ],
+  "playable_case": {
+    "title": "十只铁路股的假分散",
+    "codename": "冰棍热汤局",
+    "briefing": "顾问给你一份十只高收益股票清单，均分买入号称分散，细看全是同一行业龙头。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 假分散清单",
+        "situation": "十只股票历史收益亮眼，相关性却高达0.9。",
+        "signals": [
+          {
+            "label": "持仓相关性",
+            "value": "0.9",
+            "tone": "warn"
+          },
+          {
+            "label": "组合波动",
+            "value": "22%",
+            "tone": "bear"
+          },
+          {
+            "label": "债券收益",
+            "value": "4%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "改股债商品负相关搭配",
+            "detail": "改股债商品负相关搭配",
+            "return_pct": 4.0,
+            "drawdown_pct": 3.0,
+            "feedback": "反着走才稳当，波动腰斩。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "底仓分散加小仓龙头",
+            "detail": "底仓分散加小仓龙头",
+            "return_pct": 7.0,
+            "drawdown_pct": 5.0,
+            "feedback": "投机有上限，底仓不陪葬。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "照清单十只均分满仓",
+            "detail": "照清单十只均分满仓",
+            "return_pct": -6.0,
+            "drawdown_pct": 15.0,
+            "feedback": "十只同跌等于一只满仓。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 行业崩盘",
+        "situation": "行业利空爆发，十只股票同步暴跌，国债逆势上涨。",
+        "signals": [
+          {
+            "label": "股票跌幅",
+            "value": "-35%",
+            "tone": "bear"
+          },
+          {
+            "label": "国债涨幅",
+            "value": "+8%",
+            "tone": "bull"
+          },
+          {
+            "label": "商品涨幅",
+            "value": "+5%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "守负相关组合再平衡",
+            "detail": "守负相关组合再平衡",
+            "return_pct": -2.0,
+            "drawdown_pct": 5.0,
+            "feedback": "冰棍化了热汤排队，总账稳住。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "债券收益低吸错杀股",
+            "detail": "债券收益低吸错杀股",
+            "return_pct": 6.0,
+            "drawdown_pct": 5.0,
+            "feedback": "负相关资产提供抄底弹药。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "十只股票死扛等反弹",
+            "detail": "十只股票死扛等反弹",
+            "return_pct": -28.0,
+            "drawdown_pct": 35.0,
+            "feedback": "假分散在崩盘时原形毕露。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 相关性反转",
+        "situation": "通胀抬头股债同跌，旧配比波动骤升。",
+        "signals": [
+          {
+            "label": "股债相关性",
+            "value": "+0.8",
+            "tone": "bear"
+          },
+          {
+            "label": "组合波动",
+            "value": "12%",
+            "tone": "warn"
+          },
+          {
+            "label": "现金收益",
+            "value": "5%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "降股债加商品现金重配",
+            "detail": "降股债加商品现金重配",
+            "return_pct": 1.0,
+            "drawdown_pct": 4.0,
+            "feedback": "相关性变了，配比跟着变。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓押注相关性回归",
+            "detail": "小仓押注相关性回归",
+            "return_pct": 8.0,
+            "drawdown_pct": 6.0,
+            "feedback": "极端相关性终将回归均值。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "死守旧配比不调整",
+            "detail": "死守旧配比不调整",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "昨天的免费午餐今天是毒药。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1952年马科维茨组合选择论文与2022年股债双杀",
+      "lesson_summary": "哑铃纪律按相关性配仓，情绪重仓死在假分散。",
+      "historical_event": "1952年马科维茨组合选择论文与2022年股债双杀",
+      "period": "1952",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律按相关性配仓，情绪重仓死在假分散。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m06_l01_q1",
+      "scenario": "十只同涨同跌股票算分散吗？",
+      "options": [
+        "算",
+        "不算等于一只",
+        "半算",
+        "看数量"
+      ],
+      "correct_index": 1,
+      "explanation": "组合风险取决于相关性而非数量。"
+    },
+    {
+      "id": "m06_l01_q2",
+      "scenario": "免费午餐指的是什么？",
+      "options": [
+        "内幕消息",
+        "负相关搭配降波动",
+        "杠杆放大",
+        "高频交易"
+      ],
+      "correct_index": 1,
+      "explanation": "反向波动互相抵消，不牺牲收益降风险。"
+    },
+    {
+      "id": "m06_l01_q3",
+      "scenario": "优化器给出极端权重应如何？",
+      "options": [
+        "照单全收",
+        "收缩协方差并截断",
+        "加杠杆执行",
+        "忽略风险"
+      ],
+      "correct_index": 1,
+      "explanation": "样本噪声扭曲权重，须收缩截断。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m06_l01_fc1",
+      "front": "买十只同类股分散了吗？",
+      "back_answer": "没有，同跌等于一只。",
+      "back_mnemonic": "怕同跌",
+      "back_action": "换负相关资产搭配底仓"
+    },
+    {
+      "id": "m06_l01_fc2",
+      "front": "股债反向波动有什么用？",
+      "back_answer": "互相抵消，波动大降。",
+      "back_mnemonic": "反着走才稳当",
+      "back_action": "股债商品三类一起配"
+    },
+    {
+      "id": "m06_l01_fc3",
+      "front": "优化器权重极端可信吗？",
+      "back_answer": "不可信，噪声扭曲。",
+      "back_mnemonic": "怕同跌",
+      "back_action": "收缩协方差，权重截断40%"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：冰棍摊与热汤摊",
+    "caption": "反着走的搭配，晴雨都稳当。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "冰棍爆卖，全摆冰棍！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我冰棍热汤一起摆。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "冰棍化光了，热汤排长队。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of two street stalls, ice pops melting in rain while hot soup stall queues, balance metaphor, warm paper texture, NO text in image",
+    "comic_en": "3-panel comic: vendor selling only ice pops proudly, calm pro with ice pop and soup stalls, rain melting ice pops while soup queue thrives, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m06/m06_l01_cover.webp",
+    "comic": "assets/visuals/m06/m06_l01_comic.webp"
+  }
+}

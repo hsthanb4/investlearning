@@ -1,0 +1,425 @@
+{
+  "lesson_id": "m08_l01",
+  "module_id": "m08",
+  "version": 2,
+  "title_zh": "期权定价原理与看跌保险策略",
+  "feynman": {
+    "hook_question": "为什么给股票买保险，价格能算到分毫不差？",
+    "everyday_scene": "你开小卖部怕仓库被淹，邻居说：我天天盯水位，水涨一点就多搬一箱货上高架、水退就搬回，照这个法子我能替你兜底，保费就按搬货成本收。",
+    "jargon_bridge": [
+      {
+        "plain": "天天盯水位搬货",
+        "term": "Delta动态复制",
+        "role": "用股票加现金合成期权损益"
+      },
+      {
+        "plain": "替你兜底的保费",
+        "term": "看跌期权权利金",
+        "role": "锁定下跌损失上限的成本"
+      },
+      {
+        "plain": "两种保单价差对不上",
+        "term": "看涨看跌平价",
+        "role": "偏离即现转换与反转套利"
+      }
+    ],
+    "mnemonic": "天晴买伞便宜，暴雨裸奔要命"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "保险费弯曲实验室",
+    "subtitle": "拖动股价涨跌与恐慌(0%=常态波动)，看保费变贵",
+    "output_label": "看跌保费占底仓",
+    "output_unit": "%",
+    "base": 2.9,
+    "output_min": 0,
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "股价涨跌",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": -10,
+        "unit": "%",
+        "weight": -0.02
+      },
+      {
+        "id": "s2",
+        "label": "恐慌波动",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": -20,
+        "unit": "%",
+        "weight": 0.03
+      }
+    ],
+    "presets": [
+      {
+        "label": "天晴低波动买保",
+        "values": {
+          "s1": 5,
+          "s2": -60
+        },
+        "note": "基底2.9%加权后保费约1.0%，最划算"
+      },
+      {
+        "label": "股灾暴跌50%",
+        "values": {
+          "s1": -50,
+          "s2": 80
+        },
+        "note": "基底2.9%加权后保费约6.3%，贵到离谱"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "期权价不是猜的，是复制成本算的。",
+    "plain_intuition": "动态调整股票与现金能合成期权损益，无套利迫使保费等于复制成本；平价偏离就是免费午餐信号。",
+    "metaphor": "期权是股票车险，BSM是精算表，平价是两张保单的对账单。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓大跌风险期买1%-2%虚值看跌保险",
+        "保费年化控制在底仓净值2%以内",
+        "波动低位分批买、恐慌高位不追保"
+      ],
+      "metrics_threshold": "绿灯保费≤2%且行权价距现价5%-10%；红灯保费>4%"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "平价偏离扣费后>0.5%做转换或反转套利",
+        "低波动买跨式等事件跳空，赔率≥3:1"
+      ],
+      "risk_cap": "单笔权利金≤总净值1.5%，到期前两周无行情即止损离场",
+      "invalidation": "平价偏离收敛至费用内或波动率崩塌立即平仓"
+    }
+  },
+  "war_story": {
+    "title": "CBOE开业与公式革命",
+    "year": "1973",
+    "signal_on_tape": "场外期权靠直觉报价，价差荒唐、流动性极差",
+    "turning_point": "BSM论文发表一月后CBOE开业，公式植入报价，期权变标准化保险",
+    "a9_takeaway": "先算复制成本再谈贵贱，平价偏离就是套利信号"
+  },
+  "a9_checklist": [
+    {
+      "id": "m08_l01_c1",
+      "item": "查平价偏离扣费后幅度",
+      "threshold": ">0.5%才套利"
+    },
+    {
+      "id": "m08_l01_c2",
+      "item": "核看跌保费占底仓比例",
+      "threshold": "≤2%绿灯"
+    },
+    {
+      "id": "m08_l01_c3",
+      "item": "看隐含波动所处分位",
+      "threshold": "低位买保险"
+    },
+    {
+      "id": "m08_l01_c4",
+      "item": "定行权价与到期日",
+      "threshold": "虚值5%-10%"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "把期权当彩票重仓买末日合约",
+      "a9_lens": "只用1.5%净值买赔率≥3:1非对称机会"
+    },
+    {
+      "retail_trap": "恐慌暴跌后才追高价保险",
+      "a9_lens": "低波动时分批预买，保费超4%不追"
+    },
+    {
+      "retail_trap": "只看方向不算复制与平价",
+      "a9_lens": "先算BSM与平价偏离再下单"
+    }
+  ],
+  "playable_case": {
+    "title": "保险定价革命推演",
+    "codename": "车险革命",
+    "briefing": "标准化交易所刚开业，报价从讨价还价切换到公式定价，你持有大额股票底仓。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 公式入场",
+        "situation": "新交易所报价透明，虚值看跌保费仅1%，市场平静无人买保险",
+        "signals": [
+          {
+            "label": "保费",
+            "value": "1%",
+            "tone": "bull"
+          },
+          {
+            "label": "波动",
+            "value": "低位",
+            "tone": "bull"
+          },
+          {
+            "label": "平价偏离",
+            "value": "0.8%",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "买1%看跌保险护底仓",
+            "detail": "买1%看跌保险护底仓",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "低价锁定跌幅，底仓安心持有"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓做平价转换套利",
+            "detail": "小仓做平价转换套利",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "偏离扣费后仍有空间，非对称"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "裸卖看跌赚保费重仓",
+            "detail": "裸卖看跌赚保费重仓",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "赚小钱扛尾部，股灾一击致命"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 风暴临近",
+        "situation": "市场传闻利空，波动抬升，保费涨到3%，底仓浮盈回吐",
+        "signals": [
+          {
+            "label": "保费",
+            "value": "3%",
+            "tone": "warn"
+          },
+          {
+            "label": "波动",
+            "value": "抬升",
+            "tone": "bear"
+          },
+          {
+            "label": "股价",
+            "value": "-8%",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有保险不追高加仓",
+            "detail": "持有保险不追高加仓",
+            "return_pct": 4.0,
+            "drawdown_pct": 4.0,
+            "feedback": "保险已生效，不恐慌割肉"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓买跨式等跳空",
+            "detail": "小仓买跨式等跳空",
+            "return_pct": 11.0,
+            "drawdown_pct": 6.0,
+            "feedback": "赔率够才出手，仓位受控"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "恐慌清仓底仓并追保险",
+            "detail": "恐慌清仓底仓并追保险",
+            "return_pct": -10.0,
+            "drawdown_pct": 16.0,
+            "feedback": "高价买保又割肉，双输"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 暴跌兑现",
+        "situation": "股灾暴跌50%，无保险者被迫平仓，你的看跌深度实值",
+        "signals": [
+          {
+            "label": "股价",
+            "value": "-50%",
+            "tone": "bear"
+          },
+          {
+            "label": "看跌价值",
+            "value": "暴涨",
+            "tone": "bull"
+          },
+          {
+            "label": "流动性",
+            "value": "枯竭",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "行权对冲后分批抄底",
+            "detail": "行权对冲后分批抄底",
+            "return_pct": 8.0,
+            "drawdown_pct": 5.0,
+            "feedback": "跌幅锁定，现金抄底优质资产"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "止盈期权转买低估股票",
+            "detail": "止盈期权转买低估股票",
+            "return_pct": 16.0,
+            "drawdown_pct": 7.0,
+            "feedback": "保险变子弹，非对称闭环"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "贪心持有到期赌反弹",
+            "detail": "贪心持有到期赌反弹",
+            "return_pct": -9.0,
+            "drawdown_pct": 20.0,
+            "feedback": "时间价值流失，利润回吐"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1973年BSM发表与CBOE开业，期权标准化定价革命",
+      "lesson_summary": "哑铃纪律低价买保险护底仓、小仓抓平价偏离，胜过裸卖与恐慌追保。",
+      "historical_event": "1973年BSM发表与CBOE开业，期权标准化定价革命",
+      "period": "1973",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律低价买保险护底仓、小仓抓平价偏离，胜过裸卖与恐慌追保。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m08_l01_q1",
+      "scenario": "平价公式扣费后偏离0.8%，应如何？",
+      "options": [
+        "无视",
+        "做转换/反转套利",
+        "重仓买股票",
+        "裸卖期权"
+      ],
+      "correct_index": 1,
+      "explanation": "偏离超费用即无风险套利空间，锁定转换或反转组合。"
+    },
+    {
+      "id": "m08_l01_q2",
+      "scenario": "买看跌保险最佳时点是？",
+      "options": [
+        "暴跌后",
+        "低波动保费便宜时",
+        "保费超4%时",
+        "到期前一天"
+      ],
+      "correct_index": 1,
+      "explanation": "低波动保费低，1%-2%成本锁定尾部风险。"
+    },
+    {
+      "id": "m08_l01_q3",
+      "scenario": "盘面报价比复制成本贵很多时？",
+      "options": [
+        "追买",
+        "卖出或做反转套利",
+        "加仓底仓",
+        "无视"
+      ],
+      "correct_index": 1,
+      "explanation": "报价高于复制成本，卖方或套利组合占便宜。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m08_l01_fc1",
+      "front": "平价偏离扣费后>0.5%怎么办？",
+      "back_answer": "立即做转换或反转套利锁定价差",
+      "back_mnemonic": "天晴买伞便宜，暴雨裸奔要命",
+      "back_action": "小仓锁定组合，偏离收敛即平仓"
+    },
+    {
+      "id": "m08_l01_fc2",
+      "front": "底仓怕股灾又不想割肉？",
+      "back_answer": "低波动买1%-2%虚值看跌保险",
+      "back_mnemonic": "天晴买伞便宜，暴雨裸奔要命",
+      "back_action": "保费≤2%分批买，超4%不追"
+    },
+    {
+      "id": "m08_l01_fc3",
+      "front": "报价比复制成本贵很多怎么办？",
+      "back_answer": "别追买，卖出或做反转套利",
+      "back_mnemonic": "天晴买伞便宜，暴雨裸奔要命",
+      "back_action": "小仓锁定价差，收敛即平仓"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：买保险与裸奔",
+    "caption": "低价买保者睡安稳，裸卖保费者股灾爆仓",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "卖保险赚保费真香！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我花1%买看跌护底仓"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "暴跌50%，他爆仓我抄底"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a stock portfolio shielded by a glowing insurance umbrella over a stormy market, dynamic hedging gears and balance scale, warm ivory paper, NO text",
+    "comic_en": "3-panel comic: retail trader greedily selling umbrellas in sunshine, calm pro buying one cheap umbrella, storm floods market while pro stays dry, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m08/m08_l01_cover.webp",
+    "comic": "assets/visuals/m08/m08_l01_comic.webp"
+  }
+}

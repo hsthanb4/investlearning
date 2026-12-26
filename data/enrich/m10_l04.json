@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m10_l04",
+  "module_id": "m10",
+  "version": 2,
+  "title_zh": "实盘前置风控网关与熔断机制",
+  "feynman": {
+    "hook_question": "代码抽风四十五分钟，能烧掉一家公司？",
+    "everyday_scene": "家里水管爆了，若没有总阀门，水会一直喷到淹没全屋。装个自动阀门，水流异常立刻关闸，最多湿一块地板，不会倾家荡产。",
+    "jargon_bridge": [
+      {
+        "plain": "自动总阀门",
+        "term": "前置风控网关",
+        "role": "订单出门前先过金额价格检查"
+      },
+      {
+        "plain": "水流异常关闸",
+        "term": "熔断开关",
+        "role": "回撤超限立刻停单撤单"
+      },
+      {
+        "plain": "淹没全屋",
+        "term": "乌龙指失控",
+        "role": "错误订单循环放大巨额亏损"
+      }
+    ],
+    "mnemonic": "策略别直通柜台，阀门熔断保命来"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "失控订单熔断秤",
+    "subtitle": "拖动发单速度与熔断线，看损失",
+    "output_label": "失控损失评分",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "错误发单速度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 80,
+        "unit": "分",
+        "weight": 0.6
+      },
+      {
+        "id": "s2",
+        "label": "熔断触发速度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "分",
+        "weight": -0.6
+      }
+    ],
+    "presets": [
+      {
+        "label": "骑士资本四十五分",
+        "values": {
+          "s1": 100,
+          "s2": 0
+        },
+        "note": "无熔断狂发单，四十五分钟亏四亿四"
+      },
+      {
+        "label": "有阀门立刻关闸",
+        "values": {
+          "s1": 100,
+          "s2": 95
+        },
+        "note": "异常即停单，损失锁在小范围"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "策略与柜台之间，必须有阀门。",
+    "plain_intuition": "再聪明的策略也会抽风，前置网关查金额、价格、集中度，熔断在回撤超限时停单，才能把乌龙锁成小事故。",
+    "metaphor": "家里水管爆了，若没有总阀门，水会一直喷到淹没全屋。装个自动阀门，水流异常立刻关闸，最多湿一块地板，不会倾家荡产。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "单笔委托金额设硬上限",
+        "价格偏离市价过大自动拒单",
+        "当日回撤超线自动停单"
+      ],
+      "metrics_threshold": "绿灯订单过阀，红灯异常关闸"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "新策略先小额灰度验证再放大",
+        "异常波动时先撤单再查原因"
+      ],
+      "risk_cap": "单笔亏损不超过总净值1.5%，熔断必开",
+      "invalidation": "订单状态对不上立即停机核查"
+    }
+  },
+  "war_story": {
+    "title": "骑士资本四十五分钟",
+    "year": "2012",
+    "signal_on_tape": "旧测试代码未覆盖，订单误判未完成疯狂循环。",
+    "turning_point": "四十五分钟四百万次交易亏四亿四千万，公司破产重组。",
+    "a9_takeaway": "没有熔断的自动化，是定时炸弹。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m10_l04_c1",
+      "item": "单笔金额硬上限",
+      "threshold": "超限自动拒单"
+    },
+    {
+      "id": "m10_l04_c2",
+      "item": "价格笼子偏离检查",
+      "threshold": "偏离过大拒单"
+    },
+    {
+      "id": "m10_l04_c3",
+      "item": "当日回撤熔断线",
+      "threshold": "超线停单撤单"
+    },
+    {
+      "id": "m10_l04_c4",
+      "item": "订单终态锁定",
+      "threshold": "终态不再重发"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "代码测过就不会错",
+      "a9_lens": "生产环境永远留熔断阀门"
+    },
+    {
+      "retail_trap": "手动拔网线来得及",
+      "a9_lens": "机器发单比人手快万倍"
+    },
+    {
+      "retail_trap": "策略直通柜台更高效",
+      "a9_lens": "中间必须隔独立风控网关"
+    }
+  ],
+  "playable_case": {
+    "title": "水管爆裂记",
+    "codename": "乌龙四十五",
+    "briefing": "新系统上线开盘，订单开始异常循环发送。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 异常发单",
+        "situation": "订单量暴增，成交回报对不上。",
+        "signals": [
+          {
+            "label": "发单速度",
+            "value": "暴增",
+            "tone": "bear"
+          },
+          {
+            "label": "订单状态",
+            "value": "对不上",
+            "tone": "warn"
+          },
+          {
+            "label": "亏损",
+            "value": "扩大中",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "立刻触发熔断停单",
+            "detail": "立刻触发熔断停单",
+            "return_pct": -2.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先关阀门再查漏。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "停单并全部撤单核查",
+            "detail": "停单并全部撤单核查",
+            "return_pct": -1.0,
+            "drawdown_pct": 2.0,
+            "feedback": "损失锁在小范围。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "再观察几分钟看看",
+            "detail": "再观察几分钟看看",
+            "return_pct": -40.0,
+            "drawdown_pct": 45.0,
+            "feedback": "机器不会自己停。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 查根源",
+        "situation": "发现一台旧服务器代码未覆盖。",
+        "signals": [
+          {
+            "label": "旧代码",
+            "value": "未覆盖",
+            "tone": "bear"
+          },
+          {
+            "label": "其他机器",
+            "value": "正常",
+            "tone": "bull"
+          },
+          {
+            "label": "熔断",
+            "value": "已触发",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "全集群版本核对后再启",
+            "detail": "全集群版本核对后再启",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "一台漏网，全屋遭殃。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小额灰度重新上线",
+            "detail": "小额灰度重新上线",
+            "return_pct": 5.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先小水流试阀门。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "直接全量恢复交易",
+            "detail": "直接全量恢复交易",
+            "return_pct": -25.0,
+            "drawdown_pct": 30.0,
+            "feedback": "同一个坑跳两次。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 建阀门",
+        "situation": "要决定长期风控架构。",
+        "signals": [
+          {
+            "label": "单笔上限",
+            "value": "未设",
+            "tone": "warn"
+          },
+          {
+            "label": "价格笼子",
+            "value": "未设",
+            "tone": "warn"
+          },
+          {
+            "label": "回撤熔断",
+            "value": "未设",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "三道阀门全部装上",
+            "detail": "三道阀门全部装上",
+            "return_pct": 4.0,
+            "drawdown_pct": 1.0,
+            "feedback": "睡得着觉的系统。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "阀门加灰度发布",
+            "detail": "阀门加灰度发布",
+            "return_pct": 7.0,
+            "drawdown_pct": 2.0,
+            "feedback": "赚钱和保命都要。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "嫌慢继续直通柜台",
+            "detail": "嫌慢继续直通柜台",
+            "return_pct": -35.0,
+            "drawdown_pct": 40.0,
+            "feedback": "下次爆管更惨。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2012年骑士资本与2013年光大乌龙指",
+      "lesson_summary": "阀门熔断把灭顶之灾锁成小事故。",
+      "historical_event": "2012年骑士资本与2013年光大乌龙指",
+      "period": "2012",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "阀门熔断把灭顶之灾锁成小事故。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m10_l04_q1",
+      "scenario": "骑士资本四十五分钟亏了多少？",
+      "options": [
+        "四百万",
+        "四千四百万",
+        "四亿四千万",
+        "四十四亿"
+      ],
+      "correct_index": 2,
+      "explanation": "无熔断狂发单，四十五分钟亏四亿四千万。"
+    },
+    {
+      "id": "m10_l04_q2",
+      "scenario": "策略订单出门前先过什么？",
+      "options": [
+        "直接柜台",
+        "前置风控网关",
+        "社交媒体",
+        "人工审批每单"
+      ],
+      "correct_index": 1,
+      "explanation": "网关查金额、价格、集中度后才放行。"
+    },
+    {
+      "id": "m10_l04_q3",
+      "scenario": "当日回撤超线该做什么？",
+      "options": [
+        "加仓扳回",
+        "熔断停单撤单",
+        "再观察",
+        "拔网线"
+      ],
+      "correct_index": 1,
+      "explanation": "自动熔断比人手快，先停单再核查。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m10_l04_fc1",
+      "front": "订单异常循环发送，先做什么？",
+      "back_answer": "立刻熔断停单，再查根源。",
+      "back_mnemonic": "阀门熔断保命来",
+      "back_action": "停单撤单，损失先锁住"
+    },
+    {
+      "id": "m10_l04_fc2",
+      "front": "新策略想直通柜台提速？",
+      "back_answer": "不行，中间必须隔风控网关。",
+      "back_mnemonic": "策略别直通柜台",
+      "back_action": "金额价格集中度全检查"
+    },
+    {
+      "id": "m10_l04_fc3",
+      "front": "回撤触及熔断线还想扳回？",
+      "back_answer": "停单，今天不再交易。",
+      "back_mnemonic": "异常关闸不扳本",
+      "back_action": "撤单核查，明日再战"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：总阀门",
+    "caption": "爆管不可怕，没阀门才可怕",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "代码没问题，直通！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "阀门装了吗？"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他淹全屋，我湿地板。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "A burst water pipe with an automatic shutoff valve saving a house from flooding, editorial illustration, NO text in image",
+    "comic_en": "3-panel comic: trader connecting directly, calm pro installing valve, flooded house versus dry floor, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m10/m10_l04_cover.webp",
+    "comic": "assets/visuals/m10/m10_l04_comic.webp"
+  }
+}

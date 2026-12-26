@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m02_l03",
+  "module_id": "m02",
+  "version": 2,
+  "title_zh": "订单流不平衡 (OFI) 预测",
+  "feynman": {
+    "hook_question": "指标还没金叉，价格为何先跳了？",
+    "everyday_scene": "早市卖鱼摊前，左边不断有人挤进来抢着付钱，右边摊主却悄悄把鱼筐往后撤。懂行的人不看墙上昨天的价签，只看两边人流哪边更猛，就知道下一嗓子喊价准往上涨。推价的不是价签，是人流。",
+    "jargon_bridge": [
+      {
+        "plain": "左边抢着付钱的人流",
+        "term": "买方订单流",
+        "role": "买一新增与主动吃单的净推力"
+      },
+      {
+        "plain": "摊主悄悄撤走鱼筐",
+        "term": "卖方撤单",
+        "role": "卖盘消失同样推高下一秒价格"
+      },
+      {
+        "plain": "两边人流差",
+        "term": "订单流不平衡OFI",
+        "role": "净通量差预测短期价格跳动"
+      }
+    ],
+    "mnemonic": "不看价签看人流，净买推价往上走"
+  },
+  "interactive_toy": {
+    "archetype": "orderbook_tape",
+    "title": "订单流推力模拟器",
+    "subtitle": "拖动买盘净流入与卖盘新增，看上跳倾向",
+    "output_label": "价格上跳倾向",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "买盘净流入强度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.6
+      },
+      {
+        "id": "s2",
+        "label": "卖盘新增强度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": -10,
+        "unit": "%",
+        "weight": -0.4
+      }
+    ],
+    "presets": [
+      {
+        "label": "真实扫盘拉升",
+        "values": {
+          "s1": 80,
+          "s2": -20
+        },
+        "note": "买盘持续净流入且卖盘撤单，上跳概率大增"
+      },
+      {
+        "label": "托单诱多假象",
+        "values": {
+          "s1": 10,
+          "s2": 70
+        },
+        "note": "静态大托单好看，卖盘却在悄悄新增压价"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "推动下一秒价格的，是订单净通量不是均线。",
+    "plain_intuition": "传统指标用已收盘价计算必然滞后。OFI盯买一卖一处挂单、吃单、撤单的净差额，净买持续为正，价格下一跳大概率向上。",
+    "metaphor": "均线是后视镜，订单流是挡风玻璃前的车流。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓调仓避开OFI极端为负的5分钟",
+        "分批限价时等净买转正再挂单",
+        "单日底仓换手不超过总仓10%"
+      ],
+      "metrics_threshold": "绿灯OFI连续3分钟为正，红灯净卖占优暂停买入"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "OFI持续为正且撤单率低时小仓跟随扫盘突破",
+        "静态托单大但OFI为负时反手博诱多回落"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，投机仓分批限价，期权只买限定亏损",
+      "invalidation": "OFI转负持续2分钟或撤单率骤升，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "Cont订单流方程诞生",
+    "year": "2014",
+    "signal_on_tape": "纳斯达克分笔数据中买一卖一净通量领先价格跳动",
+    "turning_point": "Cont与Kukanov证明价格变动约等于冲击系数乘净挂单量，高频机构从此盯流量不盯静态盘口与滞后指标。",
+    "a9_takeaway": "静态挂单会骗人，净通量不会撒谎。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m02_l03_c1",
+      "item": "观察买一新增减卖一新增",
+      "threshold": "连续3分钟为正"
+    },
+    {
+      "id": "m02_l03_c2",
+      "item": "检查大托单撤单率",
+      "threshold": "撤单率<30%"
+    },
+    {
+      "id": "m02_l03_c3",
+      "item": "结合多档深度确认推力",
+      "threshold": "五档净买占优"
+    },
+    {
+      "id": "m02_l03_c4",
+      "item": "信号与微观价格同向",
+      "threshold": "双确认才动手"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "等均线金叉才敢追进去",
+      "a9_lens": "金叉时主力已拉升，先看订单净通量"
+    },
+    {
+      "retail_trap": "看见巨额托单就安心买入",
+      "a9_lens": "静态托单可撤，看新增减撤单的净值"
+    },
+    {
+      "retail_trap": "一笔大买单就判定主力进场",
+      "a9_lens": "要持续净流入，单笔脉冲多是噪音"
+    }
+  ],
+  "playable_case": {
+    "title": "盘口推力猎手",
+    "codename": "净通量战",
+    "briefing": "一只活跃股横盘半日，均线毫无信号，但盘口分笔数据开始出现微妙变化，你有一百万待分配。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 暗流涌动",
+        "situation": "股价不动，买一不断新增小单，卖一挂单悄悄被撤。",
+        "signals": [
+          {
+            "label": "净订单流",
+            "value": "连续为正",
+            "tone": "bull"
+          },
+          {
+            "label": "卖盘撤单",
+            "value": "明显增加",
+            "tone": "bull"
+          },
+          {
+            "label": "均线指标",
+            "value": "毫无信号",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "限价小批提前布局",
+            "detail": "限价小批提前布局",
+            "return_pct": 3.0,
+            "drawdown_pct": 1.0,
+            "feedback": "在价格跳动前拿到好位置。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小仓跟随净买",
+            "detail": "投机仓小仓跟随净买",
+            "return_pct": 7.0,
+            "drawdown_pct": 2.5,
+            "feedback": "流量领先价格，赔率站在早到者这边。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "等金叉确认再重仓追",
+            "detail": "等金叉确认再重仓追",
+            "return_pct": -4.0,
+            "drawdown_pct": 7.0,
+            "feedback": "金叉出现时价格已跳完，追在高位。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 托单诱多",
+        "situation": "买一出现巨额托单引人注目，但卖盘新增量持续放大。",
+        "signals": [
+          {
+            "label": "静态托单",
+            "value": "巨额",
+            "tone": "bull"
+          },
+          {
+            "label": "净订单流",
+            "value": "转为负",
+            "tone": "bear"
+          },
+          {
+            "label": "托单撤单率",
+            "value": "快速上升",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "暂停买入等待净流转正",
+            "detail": "暂停买入等待净流转正",
+            "return_pct": 1.0,
+            "drawdown_pct": 0.5,
+            "feedback": "识破假托单，保住底仓节奏。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓反手博诱多回落",
+            "detail": "小仓反手博诱多回落",
+            "return_pct": 6.0,
+            "drawdown_pct": 2.0,
+            "feedback": "流量与托单背离，是高赔率反手点。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "见大托单重仓买入",
+            "detail": "见大托单重仓买入",
+            "return_pct": -9.0,
+            "drawdown_pct": 13.0,
+            "feedback": "托单撤走，卖盘新增把价格砸下。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 扫盘突破",
+        "situation": "净买持续放大，主动吃单扫荡卖盘，撤单率保持低位。",
+        "signals": [
+          {
+            "label": "净订单流",
+            "value": "强正",
+            "tone": "bull"
+          },
+          {
+            "label": "主动吃单",
+            "value": "连续扫盘",
+            "tone": "bull"
+          },
+          {
+            "label": "撤单率",
+            "value": "低位",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓限价分批跟随",
+            "detail": "底仓限价分批跟随",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "真实推力确认，稳健跟随不追价。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓加码突破设止损",
+            "detail": "投机仓加码突破设止损",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "流量价格同向，非对称赔率兑现。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "市价满仓追最高价",
+            "detail": "市价满仓追最高价",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "推力衰竭时满仓接棒，回撤惨重。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2014年Cont订单流不平衡研究揭示的盘口物理",
+      "lesson_summary": "哑铃纪律看净通量提前布局并识破假托单，情绪追指标永远慢半拍接盘。",
+      "historical_event": "2014年Cont订单流不平衡研究揭示的盘口物理",
+      "period": "2014",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律看净通量提前布局并识破假托单，情绪追指标永远慢半拍接盘。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m02_l03_q1",
+      "scenario": "OFI持续为正且撤单率低，下一跳更可能？",
+      "options": [
+        "向下跳",
+        "向上跳",
+        "纹丝不动",
+        "直接跌停"
+      ],
+      "correct_index": 1,
+      "explanation": "净买通量推高价格，真实扫盘时上跳概率大增。"
+    },
+    {
+      "id": "m02_l03_q2",
+      "scenario": "巨额静态托单但净订单流为负，应如何看？",
+      "options": [
+        "主力护盘放心买",
+        "疑似诱多谨慎",
+        "必涨信号",
+        "流动性极好"
+      ],
+      "correct_index": 1,
+      "explanation": "静态挂单可撤，净通量为负说明卖压占优。"
+    },
+    {
+      "id": "m02_l03_q3",
+      "scenario": "传统均线指标的致命死穴是什么？",
+      "options": [
+        "太复杂",
+        "基于收盘价必然滞后",
+        "颜色难看",
+        "需要付费"
+      ],
+      "correct_index": 1,
+      "explanation": "指标算完价格已走完，跟进容易高位接盘。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m02_l03_fc1",
+      "front": "净买持续为正撤单率低，意味着？",
+      "back_answer": "真实资金扫盘，价格易上跳。",
+      "back_mnemonic": "净买推价往上走",
+      "back_action": "小仓限价跟随，止损贴突破位"
+    },
+    {
+      "id": "m02_l03_fc2",
+      "front": "大托单好看但净流为负怎么办？",
+      "back_answer": "疑似诱多，不追买等转正。",
+      "back_mnemonic": "不看价签看人流",
+      "back_action": "暂停加仓或小仓反手博回落"
+    },
+    {
+      "id": "m02_l03_fc3",
+      "front": "均线金叉出现时价格已跳完，教训是？",
+      "back_answer": "指标滞后，要盯订单净通量。",
+      "back_mnemonic": "不看价签看人流",
+      "back_action": "提前用流量信号分批布局"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：后视镜与车流",
+    "caption": "看指标的人接盘，看流量的人先行",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "等金叉确认我再买！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "净买推价，我已提前布局。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他追高位，我吃整段。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a fish market stall with crowds surging in from the left and baskets being withdrawn on the right, price sign ignored, warm ivory paper, terracotta and slate blue, NO text in image",
+    "comic_en": "Three-panel editorial comic: panel1 retail trader staring at lagging chart sign, panel2 calm professional watching crowd flow at market stall, panel3 price jumping while retail chases and professional already positioned, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m02/m02_l03_cover.webp",
+    "comic": "assets/visuals/m02/m02_l03_comic.webp"
+  }
+}

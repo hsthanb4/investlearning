@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cointegration Testing & Statistical Arbitrage Pairs (协整检验与统计套利配对) — Module 05 Lesson 03", "description": "Cointegration Testing & Statistical Arbitrage Pairs (协整检验与统计套利配对) — Quantitative Multi-Factor & StatArb: Applies Engle-Granger cointegration, Augmented Dickey-Fulle…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Distinguish spurious price correlation from true long-run cointegration and estimate Ornstein-Uhlenbeck mean-reversion half-lives.", "Mastery Standard: Parameterize Z-score entry/exit bands and hard 3.5-sigma structural-break stop-losses to prevent ruin when pair relationships break.", "核心内容：深刻理解伪相关与长期协整（Cointegration）的本质区别。", "掌握标准：熟练设定 3.5 倍标准差结构断裂硬止损"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Distinguish spurious price correlation from true long-run cointegration and estimate Ornstein-Uhlenbeck mean-reversion half-lives.</li><li>Mastery Standard: Parameterize Z-score entry/exit bands and hard 3.5-sigma structural-break stop-losses to prevent ruin when pair relationships break.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：深刻理解伪相关与长期协整（Cointegration）的本质区别。</li><li>掌握标准：熟练设定 3.5 倍标准差结构断裂硬止损</li></ul>
       <h2>First-Principles Intuition</h2><p>什么是“相关性”与“协整（Cointegration）”的区别？两个陌生人碰巧同路往东走了十分钟，这叫“相关性”，下一个路口他们就会分道扬镳越走越远；而一个主人牵着一条拴着狗绳的小狗散步，小狗一会儿往前跑两步、一会儿往后退两步，但因为有“狗绳（共同的基本面供需链）”拴着，每当小狗离主人超过 3 米远时，狗绳必然把它拉回主人身边！配对交易就是找到被狗绳拴住的两只股票（如工商银行与建设银行），当它们价差拉大时，卖掉跑得快的、买进落后的，稳赚价差缩小的钱。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m05_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m05_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m05_l03'
+        });
+      });
     })();
   </script>
 </body>

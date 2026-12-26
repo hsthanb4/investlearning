@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Module 06 Lesson 03", "description": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory & Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f > 2f*.", "Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.", "核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。", "掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f &gt; 2f*.</li><li>Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。</li><li>掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。</li></ul>
       <h2>First-Principles Intuition</h2><p>假设有一个硬币游戏：正面你赢 2 块钱，反面你输 1 块钱，且正反面概率各 50%。这么划算的正期望游戏，如果你每次都把 100% 全部身家押上去（满仓梭哈），只要遇到一次反面，你直接输光出局，后面赢一万次都跟你没关系了！凯利公式就是从数学上算出“每次到底该押百分之几的本金，长期复利长得最快且绝不破产”。更可怕的是：如果算出来最优该押 25%，你贪心押了超过 50%（两倍凯利 2f*），哪怕游戏本身稳赚，你的账户长期也一定会亏光破产！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m06_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m06_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m06_l03'
+        });
+      });
     })();
   </script>
 </body>

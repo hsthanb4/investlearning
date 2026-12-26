@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Markowitz Mean-Variance Portfolio Optimization (马科维茨均值-方差组合优化) — Module 06 Lesson 01", "description": "Markowitz Mean-Variance Portfolio Optimization (马科维茨均值-方差组合优化) — Portfolio Theory & Risk Sizing: Derives the quadratic efficient frontier, examines sample-covarianc…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the Markowitz Mean-Variance Optimization (MVO) quadratic program and trace the tangency Sharpe-maximizing frontier.", "Mastery Standard: Mitigate covariance estimation noise and corner-solution instability through Ledoit-Wolf shrinkage and explicit weight bounds.", "核心内容：推导马科维茨均值-方差理论（MVO）二次规划方程。", "掌握标准：深刻理解样本协方差矩阵高维噪声对最优权重的极端扭曲；掌握通过协方差收缩与权重截断技术提升实盘样本外稳定性的核心工程方法。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the Markowitz Mean-Variance Optimization (MVO) quadratic program and trace the tangency Sharpe-maximizing frontier.</li><li>Mastery Standard: Mitigate covariance estimation noise and corner-solution instability through Ledoit-Wolf shrinkage and explicit weight bounds.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：推导马科维茨均值-方差理论（MVO）二次规划方程。</li><li>掌握标准：深刻理解样本协方差矩阵高维噪声对最优权重的极端扭曲；掌握通过协方差收缩与权重截断技术提升实盘样本外稳定性的核心工程方法。</li></ul>
       <h2>First-Principles Intuition</h2><p>假设岛上有两家公司：一家卖防晒霜（晴天大赚、雨天亏损），另一家卖雨伞（雨天大赚、晴天亏损）。如果你把全部身家单押防晒霜，遇到连续阴雨年你就破产了；但如果你把钱各分一半同时买下这两家公司，不管老天爷今年是晴天还是雨天，你的总收入每年都稳如泰山！马科维茨均值-方差优化（MVO）就是用数学证明了金融学里唯一免费的午餐：把不相关的好资产组合在一起，可以在不降低收益的前提下，把心惊肉跳的波动风险直接砍掉一半！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m06_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m06_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m06_l01'
+        });
+      });
     })();
   </script>
 </body>

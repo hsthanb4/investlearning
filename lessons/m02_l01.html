@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Limit Order Book Microstructure & Matching Engine (限价订单簿与微观撮合机制) — Module 02 Lesson 01", "description": "Limit Order Book Microstructure & Matching Engine (限价订单簿与微观撮合机制) — Market Microstructure & Order Flow: Dissects continuous double-auction price-time priority matchi…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand limit order book (LOB) continuous matching rules, bid-ask depth ladders, Kyle's Lambda, and volume-weighted Micro-Price.", "Mastery Standard: Detect deceptive depth spoofing and hidden iceberg liquidity in live order books while applying order-splitting discipline to contain slippage.", "核心内容：深入剖析交易所限价订单簿（LOB）连续竞价撮合机制、买卖盘口深度阶梯与加权微观价格（Micro-Price）的物理本质。", "掌握标准：能够在实盘中准确辨别主力“大额买盘托单诱多”与“隐形冰山压单出货”的盘口骗局，熟练掌握大资金分拆委托与滑点控制技巧。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand limit order book (LOB) continuous matching rules, bid-ask depth ladders, Kyle&#x27;s Lambda, and volume-weighted Micro-Price.</li><li>Mastery Standard: Detect deceptive depth spoofing and hidden iceberg liquidity in live order books while applying order-splitting discipline to contain slippage.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：深入剖析交易所限价订单簿（LOB）连续竞价撮合机制、买卖盘口深度阶梯与加权微观价格（Micro-Price）的物理本质。</li><li>掌握标准：能够在实盘中准确辨别主力“大额买盘托单诱多”与“隐形冰山压单出货”的盘口骗局，熟练掌握大资金分拆委托与滑点控制技巧。</li></ul>
       <h2>First-Principles Intuition</h2><p>股票行情软件上看到的“最新价 10.00 元”，并不是菜市场明码标价的统一价，而是上一秒刚刚成交的“历史遗迹”。真实的交易所盘口像一个双边拍卖集市：左边排着一队想便宜买进的买家（买一 9.99、买二 9.98…），右边排着一队想高价卖出的卖家（卖一 10.01、卖二 10.02…）。如果你性子急直接喊“市价买入”，就等于冲到卖家队伍里从最贵的档位一路往上高价扫货，瞬间被宰一刀（滑点）！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m02_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m02_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m02_l01'
+        });
+      });
     })();
   </script>
 </body>

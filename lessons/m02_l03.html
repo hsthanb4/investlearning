@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Module 02 Lesson 03", "description": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure & Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.", "Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.", "核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。", "掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.</li><li>Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。</li><li>掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。</li></ul>
       <h2>First-Principles Intuition</h2><p>为什么只看“成交量放大”经常被骗？因为成交量里每成交 1 手，既有 1 手买单、也有 1 手卖单，总和永远相等！真正决定价格涨跌的是“谁更着急主动出击”：是买家不计成本往上吃掉卖一（外盘主动买），还是卖家恐慌往下砸穿买一（内盘主动卖）？订单流不平衡（OFI）就是用秒表实时统计盘口买卖双方排队力量的净增减，揪出主力的真实底牌。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m02_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m02_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m02_l03'
+        });
+      });
     })();
   </script>
 </body>

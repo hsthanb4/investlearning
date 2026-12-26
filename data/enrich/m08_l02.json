@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m08_l02",
+  "module_id": "m08",
+  "version": 2,
+  "title_zh": "期权希腊字母与备兑收租策略",
+  "feynman": {
+    "hook_question": "股票没涨没跌，你的钱怎么天天变少？",
+    "everyday_scene": "你把闲置铺面租给卖伞的，约定下月涨价他能低价买走，你先收一笔租金。日子一天天过，租约越来越不值钱，租金稳稳落进你口袋。",
+    "jargon_bridge": [
+      {
+        "plain": "铺面涨价他能买走",
+        "term": "备兑认购Covered Call",
+        "role": "持现货卖认购收权利金租金"
+      },
+      {
+        "plain": "租约天天贬值",
+        "term": "Theta时间衰减",
+        "role": "买方每天损耗、卖方每天收租"
+      },
+      {
+        "plain": "天越阴伞越贵",
+        "term": "Vega波动敏感",
+        "role": "恐慌升1%保费随之上涨"
+      }
+    ],
+    "mnemonic": "有房出租收租金，没房裸卖要人命"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "收租与衰减实验室",
+    "subtitle": "拖股价涨跌与剩余天数，看租金如何落袋",
+    "output_label": "备兑月租金占底仓",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "股价涨跌",
+        "min": -50,
+        "max": 50,
+        "step": 5,
+        "default": 0,
+        "unit": "%",
+        "weight": -0.005
+      },
+      {
+        "id": "s2",
+        "label": "剩余天数",
+        "min": 0,
+        "max": 60,
+        "step": 5,
+        "default": 30,
+        "unit": "天",
+        "weight": 0.03
+      }
+    ],
+    "presets": [
+      {
+        "label": "小跌横盘收租",
+        "values": {
+          "s1": -5,
+          "s2": 45
+        },
+        "note": "股价微跌、时间充裕，租金约1.4%稳稳落袋"
+      },
+      {
+        "label": "暴涨冲破行权价",
+        "values": {
+          "s1": 30,
+          "s2": 5
+        },
+        "note": "租金归零封顶，收益被行权价锁住不穿仓"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "卖方赚时间的钱，买方赌方向的钱。",
+    "plain_intuition": "希腊字母是多维罗盘：Delta看价格、Gamma看加速、Theta看时间、Vega看恐慌；备兑收租用现货打底卖认购。",
+    "metaphor": "备兑收租像有房出租，裸卖期权像没房承诺卖房。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓每月卖虚值5%-10%备兑认购收租",
+        "单月租金目标占底仓0.5%-1.5%",
+        "股价冲破行权价接受被行权不追高"
+      ],
+      "metrics_threshold": "绿灯有现货全覆盖；红灯裸卖无现货打底"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "恐慌高波动卖虚值认沽收高租金接货",
+        "低波动买跨式赌跳空赔率≥3:1"
+      ],
+      "risk_cap": "单笔风险≤总净值1.5%，卖认沽须备足接货现金",
+      "invalidation": "股价跌破接货价且逻辑证伪立即止损"
+    }
+  },
+  "war_story": {
+    "title": "巴菲特卖认沽收750万",
+    "year": "1993",
+    "signal_on_tape": "看好可口可乐想低价加仓，不愿追高买入",
+    "turning_point": "卖500万股35美元虚值认沽，先收750万美元权利金",
+    "a9_takeaway": "想买的价卖认沽，不跌收租、跌了便宜接货"
+  },
+  "a9_checklist": [
+    {
+      "id": "m08_l02_c1",
+      "item": "查现货是否全覆盖备兑",
+      "threshold": "100%覆盖才卖"
+    },
+    {
+      "id": "m08_l02_c2",
+      "item": "核行权价虚值幅度",
+      "threshold": "5%-10%"
+    },
+    {
+      "id": "m08_l02_c3",
+      "item": "看剩余天数与Theta",
+      "threshold": "20-40天收租"
+    },
+    {
+      "id": "m08_l02_c4",
+      "item": "查波动恐慌分位",
+      "threshold": "高波动租金贵"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "裸卖认购赚租金无现货打底",
+      "a9_lens": "无现货绝不裸卖，暴涨穿仓要人命"
+    },
+    {
+      "retail_trap": "只看Delta不看Theta衰减",
+      "a9_lens": "买方天天掉血，横盘也亏钱"
+    },
+    {
+      "retail_trap": "备兑后股价暴涨追高买回",
+      "a9_lens": "接受封顶行权，不情绪追高"
+    }
+  ],
+  "playable_case": {
+    "title": "收租宗师推演",
+    "codename": "备兑收租",
+    "briefing": "你持有稳健蓝筹底仓，市场横盘震荡，机构都在卖认购收月租。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 横盘收租",
+        "situation": "股价横盘，虚值认购租金每月1%，波动平稳",
+        "signals": [
+          {
+            "label": "租金",
+            "value": "1%/月",
+            "tone": "bull"
+          },
+          {
+            "label": "股价",
+            "value": "横盘",
+            "tone": "warn"
+          },
+          {
+            "label": "波动",
+            "value": "平稳",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "卖虚值备兑认购收租",
+            "detail": "卖虚值备兑认购收租",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "现货打底收时间租金"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓卖认沽等接货",
+            "detail": "小仓卖认沽等接货",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "备足现金才敢接货收租"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "裸卖认购加倍收租",
+            "detail": "裸卖认购加倍收租",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "无现货暴涨即穿仓"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 恐慌抬升",
+        "situation": "市场恐慌波动跳升，期权租金翻倍，股价小跌",
+        "signals": [
+          {
+            "label": "租金",
+            "value": "2%/月",
+            "tone": "bull"
+          },
+          {
+            "label": "波动",
+            "value": "跳升",
+            "tone": "warn"
+          },
+          {
+            "label": "股价",
+            "value": "-5%",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "继续备兑不恐慌平仓",
+            "detail": "继续备兑不恐慌平仓",
+            "return_pct": 4.0,
+            "drawdown_pct": 4.0,
+            "feedback": "高租金补偿小跌"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓卖虚值认沽收高租",
+            "detail": "小仓卖虚值认沽收高租",
+            "return_pct": 11.0,
+            "drawdown_pct": 6.0,
+            "feedback": "恐慌时租金最肥"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "重仓买认沽追恐慌",
+            "detail": "重仓买认沽追恐慌",
+            "return_pct": -10.0,
+            "drawdown_pct": 16.0,
+            "feedback": "高价买保Theta天天掉血"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 暴涨封顶",
+        "situation": "股价暴涨30%冲破行权价，备兑收益封顶，裸卖者爆仓",
+        "signals": [
+          {
+            "label": "股价",
+            "value": "+30%",
+            "tone": "bull"
+          },
+          {
+            "label": "行权价",
+            "value": "已突破",
+            "tone": "warn"
+          },
+          {
+            "label": "裸卖者",
+            "value": "爆仓",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "接受行权落袋租金",
+            "detail": "接受行权落袋租金",
+            "return_pct": 8.0,
+            "drawdown_pct": 5.0,
+            "feedback": "封顶但稳赚租金加涨幅"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "止盈后换低估标的收租",
+            "detail": "止盈后换低估标的收租",
+            "return_pct": 16.0,
+            "drawdown_pct": 7.0,
+            "feedback": "轮动收租不停歇"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "追高买回认购赌更高",
+            "detail": "追高买回认购赌更高",
+            "return_pct": -9.0,
+            "drawdown_pct": 20.0,
+            "feedback": "情绪追高把租金吐回"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1993年巴菲特卖可口可乐认沽收750万美元权利金",
+      "lesson_summary": "有现货备兑收租稳赚时间钱，裸卖与追高终被尾部吞没。",
+      "historical_event": "1993年巴菲特卖可口可乐认沽收750万美元权利金",
+      "period": "1993",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "有现货备兑收租稳赚时间钱，裸卖与追高终被尾部吞没。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m08_l02_q1",
+      "scenario": "横盘一月买方为何亏钱？",
+      "options": [
+        "方向错",
+        "Theta时间衰减",
+        "手续费",
+        "停牌"
+      ],
+      "correct_index": 1,
+      "explanation": "时间价值每天流逝，买方横盘也掉血。"
+    },
+    {
+      "id": "m08_l02_q2",
+      "scenario": "备兑收租前提是？",
+      "options": [
+        "裸卖",
+        "持有现货全覆盖",
+        "借钱",
+        "追涨"
+      ],
+      "correct_index": 1,
+      "explanation": "现货打底卖认购，暴涨最多收益封顶不穿仓。"
+    },
+    {
+      "id": "m08_l02_q3",
+      "scenario": "恐慌波动跳升时租金如何？",
+      "options": [
+        "变便宜",
+        "变贵Vega推高保费",
+        "不变",
+        "归零"
+      ],
+      "correct_index": 1,
+      "explanation": "Vega使保费随恐慌上涨，卖方租金更肥。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m08_l02_fc1",
+      "front": "横盘不动期权买方天天亏？",
+      "back_answer": "Theta衰减在天天扣血",
+      "back_mnemonic": "有房出租收租金，没房裸卖要人命",
+      "back_action": "买方设时限，卖方备兑收租"
+    },
+    {
+      "id": "m08_l02_fc2",
+      "front": "底仓横盘想增厚收益？",
+      "back_answer": "卖虚值备兑认购收月租",
+      "back_mnemonic": "有房出租收租金，没房裸卖要人命",
+      "back_action": "虚值5%-10%每月滚动卖"
+    },
+    {
+      "id": "m08_l02_fc3",
+      "front": "无现货想裸卖认购收租？",
+      "back_answer": "暴涨穿仓风险无限，绝不裸卖",
+      "back_mnemonic": "有房出租收租金，没房裸卖要人命",
+      "back_action": "无现货立刻放弃该交易"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：有房与裸卖",
+    "caption": "有房收租睡安稳，没房裸卖暴涨爆仓",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "裸卖收租，月月印钞！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我有现货才敢出租。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "暴涨30%，他爆仓我收租。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a landlord collecting rent from a covered call contract over a stable blue-chip building, hourglass time decay, warm ivory paper, NO text",
+    "comic_en": "3-panel comic: retail naked selling options greedily, calm pro with house collecting rent, stock rockets and naked seller blown up, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m08/m08_l02_cover.webp",
+    "comic": "assets/visuals/m08/m08_l02_comic.webp"
+  }
+}

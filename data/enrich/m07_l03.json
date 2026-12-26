@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m07_l03",
+  "module_id": "m07",
+  "version": 2,
+  "title_zh": "交易日志与贝叶斯复盘归因",
+  "feynman": {
+    "hook_question": "闭眼闯红灯没被撞，你就成好司机了？",
+    "everyday_scene": "打牌时新手乱出牌却连赢三把，拍桌子说自己是高手；老手按牌理打输一把，却默默记下每手牌。赢一把靠运气，记一百把才知道谁真会打。",
+    "jargon_bridge": [
+      {
+        "plain": "乱出牌连赢三把",
+        "term": "坏过程好结果",
+        "role": "最毒象限，运气强化坏习惯"
+      },
+      {
+        "plain": "按牌理打输一把",
+        "term": "好过程坏结果",
+        "role": "合理代价，是正常商业成本"
+      },
+      {
+        "plain": "记下一百把牌",
+        "term": "贝叶斯后验修正",
+        "role": "用大样本剥离运气看真能力"
+      }
+    ],
+    "mnemonic": "赢钱先问过程，输钱别怪运气"
+  },
+  "interactive_toy": {
+    "archetype": "quadrant_clock",
+    "title": "这笔钱是本事吗？",
+    "subtitle": "拖过程质量与结果盈亏，看长期能力分",
+    "output_label": "长期能力分(满分100)",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "过程质量",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 80,
+        "unit": "分",
+        "weight": 0.6
+      },
+      {
+        "id": "s2",
+        "label": "结果盈亏",
+        "min": -50,
+        "max": 50,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": 0.4
+      }
+    ],
+    "presets": [
+      {
+        "label": "坏过程赚大钱",
+        "values": {
+          "s1": 10,
+          "s2": 50
+        },
+        "note": "能力分仅26：有毒的运气，最危险象限"
+      },
+      {
+        "label": "好过程正常止损",
+        "values": {
+          "s1": 90,
+          "s2": -20
+        },
+        "note": "能力分46更高：合理代价，过程对就坚持"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "赚钱不等于做对，亏钱不等于做错",
+    "plain_intuition": "把每笔交易按过程好坏与结果好坏分四象限记日志。最毒的是坏过程赚大钱，它让你误以为违规是捷径，下次加杠杆全军覆没。",
+    "metaphor": "打牌时新手乱出牌却连赢三把，拍桌子说自己是高手；老手按牌理打输一把，却默默记下每手牌。赢一把靠运气，记一百把才知道谁真会打。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓每笔调仓记日志，标注过程质量分",
+        "月复盘四象限占比，好过程占比≥80%",
+        "底仓止损属合理代价，不因单笔改系统"
+      ],
+      "metrics_threshold": "绿灯好过程≥80%；红灯坏过程好结果出现"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "投机仓样本≥30笔再评估真实胜率赔率",
+        "只放大好过程好结果的策略仓位"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，坏过程盈利禁止加仓",
+      "invalidation": "坏过程占比超20%立即停投机仓复盘"
+    }
+  },
+  "war_story": {
+    "title": "莫布森四象限复盘矩阵",
+    "year": "2012",
+    "signal_on_tape": "新手盲买概念股三周翻倍，老基金经理守纪律却被黑天鹅止损",
+    "turning_point": "莫布森指出结果与决策质量不能画等号，坏过程好结果是最毒象限",
+    "a9_takeaway": "复盘先评过程，再看盈亏"
+  },
+  "a9_checklist": [
+    {
+      "id": "m07_l03_c1",
+      "item": "每笔交易当天记入日志",
+      "threshold": "记录率100%"
+    },
+    {
+      "id": "m07_l03_c2",
+      "item": "标注过程与结果四象限",
+      "threshold": "每笔必标象限"
+    },
+    {
+      "id": "m07_l03_c3",
+      "item": "月度统计好过程占比",
+      "threshold": "好过程≥80%"
+    },
+    {
+      "id": "m07_l03_c4",
+      "item": "坏过程盈利禁止加仓放大",
+      "threshold": "加仓次数=0"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "违规满仓赚了就以为找到捷径",
+      "a9_lens": "标为有毒运气，禁止加杠杆放大"
+    },
+    {
+      "retail_trap": "守纪律止损就怀疑系统失效",
+      "a9_lens": "标为合理代价，大样本再评估"
+    },
+    {
+      "retail_trap": "只看账户盈亏不记过程",
+      "a9_lens": "日志先记决策理由再记结果"
+    }
+  ],
+  "playable_case": {
+    "title": "闯红灯的幸运儿",
+    "codename": "有毒运气",
+    "briefing": "你听消息满仓单押一只概念股无止损，碰巧连续涨停赚了50%，朋友劝你借钱加杠杆。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 毒药时刻",
+        "situation": "违规满仓赚50%，你觉得自己找到了暴富捷径。",
+        "signals": [
+          {
+            "label": "过程质量",
+            "value": "违规满仓",
+            "tone": "bear"
+          },
+          {
+            "label": "结果盈亏",
+            "value": "+50%",
+            "tone": "bull"
+          },
+          {
+            "label": "象限",
+            "value": "坏过程好结果",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "落袋记日志，标有毒运气",
+            "detail": "落袋记日志，标有毒运气",
+            "return_pct": 20.0,
+            "drawdown_pct": 3.0,
+            "feedback": "认清运气，不强化坏习惯"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "利润转底仓，投机仓恢复小仓",
+            "detail": "利润转底仓，投机仓恢复小仓",
+            "return_pct": 25.0,
+            "drawdown_pct": 5.0,
+            "feedback": "运气钱落袋为安不放大"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "借钱加杠杆再满仓单押",
+            "detail": "借钱加杠杆再满仓单押",
+            "return_pct": -30.0,
+            "drawdown_pct": 45.0,
+            "feedback": "毒药发作，连本带利全军覆没"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 合理代价",
+        "situation": "你守纪律开仓，突发黑天鹅触发止损亏2%。",
+        "signals": [
+          {
+            "label": "过程质量",
+            "value": "计划内",
+            "tone": "bull"
+          },
+          {
+            "label": "结果盈亏",
+            "value": "-2%",
+            "tone": "bear"
+          },
+          {
+            "label": "象限",
+            "value": "好过程坏结果",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "记日志标合理代价，坚持系统",
+            "detail": "记日志标合理代价，坚持系统",
+            "return_pct": 5.0,
+            "drawdown_pct": 3.0,
+            "feedback": "正常商业成本，不推翻系统"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "复盘样本，微调仓位不改逻辑",
+            "detail": "复盘样本，微调仓位不改逻辑",
+            "return_pct": 8.0,
+            "drawdown_pct": 4.0,
+            "feedback": "贝叶斯修正而非情绪推翻"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "怀疑系统，改听消息满仓",
+            "detail": "怀疑系统，改听消息满仓",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "因坏结果抛弃好过程最致命"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 大样本真相",
+        "situation": "日志积累50笔，好过程占比85%，真实胜率与赔率清晰。",
+        "signals": [
+          {
+            "label": "样本量",
+            "value": "50笔",
+            "tone": "bull"
+          },
+          {
+            "label": "好过程占比",
+            "value": "85%",
+            "tone": "bull"
+          },
+          {
+            "label": "期望值",
+            "value": "为正",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "按期望值稳定执行底仓计划",
+            "detail": "按期望值稳定执行底仓计划",
+            "return_pct": 12.0,
+            "drawdown_pct": 4.0,
+            "feedback": "大样本验证的复利底座"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "只放大验证过的策略仓位",
+            "detail": "只放大验证过的策略仓位",
+            "return_pct": 18.0,
+            "drawdown_pct": 6.0,
+            "feedback": "放大真能力而非运气"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "嫌慢，单押一把想翻倍",
+            "detail": "嫌慢，单押一把想翻倍",
+            "return_pct": -20.0,
+            "drawdown_pct": 30.0,
+            "feedback": "抛弃大样本回到赌运气"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "莫布森《实力与运气》四象限矩阵",
+      "lesson_summary": "日志分清运气与本事，哑铃纪律放大真能力胜过赌运气",
+      "historical_event": "莫布森《实力与运气》四象限矩阵",
+      "period": "2012",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "日志分清运气与本事，哑铃纪律放大真能力胜过赌运气",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m07_l03_q1",
+      "scenario": "违规满仓赚50%，属于哪个象限？",
+      "options": [
+        "理所应当成功",
+        "合理代价",
+        "坏过程好结果毒药",
+        "正常惩罚"
+      ],
+      "correct_index": 2,
+      "explanation": "有毒运气强化坏习惯，最危险"
+    },
+    {
+      "id": "m07_l03_q2",
+      "scenario": "守纪律止损亏2%，正确复盘是？",
+      "options": [
+        "推翻系统",
+        "标合理代价坚持",
+        "加倍翻本",
+        "改听消息"
+      ],
+      "correct_index": 1,
+      "explanation": "好过程坏结果是正常商业成本"
+    },
+    {
+      "id": "m07_l03_q3",
+      "scenario": "分辨能力与运气靠什么？",
+      "options": [
+        "单笔盈亏",
+        "大样本日志统计",
+        "感觉",
+        "论坛评价"
+      ],
+      "correct_index": 1,
+      "explanation": "贝叶斯后验用大样本剥离运气"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m07_l03_fc1",
+      "front": "违规满仓大赚想加杠杆？",
+      "back_answer": "坏过程好结果是有毒运气",
+      "back_mnemonic": "赢钱先问过程，输钱别怪运气",
+      "back_action": "落袋记日志，禁止放大仓位"
+    },
+    {
+      "id": "m07_l03_fc2",
+      "front": "守纪律止损后怀疑系统？",
+      "back_answer": "好过程坏结果是合理代价",
+      "back_mnemonic": "赢钱先问过程，输钱别怪运气",
+      "back_action": "记日志标象限，大样本再评估"
+    },
+    {
+      "id": "m07_l03_fc3",
+      "front": "想判断策略是真本事吗？",
+      "back_answer": "看50笔日志好过程占比",
+      "back_mnemonic": "赢钱先问过程，输钱别怪运气",
+      "back_action": "好过程≥80%才考虑放大"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：闯红灯与老司机",
+    "caption": "闯红灯没撞不等于会开车",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "恐慌/盲目",
+        "bubble": "满仓赚了，我是股神！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "坏过程好结果，毒药。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "加杠杆后，他全没了。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a card player celebrating a lucky hand while a calm player writes every hand in a notebook, four-quadrant light on table, NO text in image",
+    "comic_en": "3-panel comic: panel1 euphoric retail trader going all-in and winning, panel2 calm professional marking a quadrant journal, panel3 leveraged trader wiped out while journal keeper compounds steadily, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m07/m07_l03_cover.webp",
+    "comic": "assets/visuals/m07/m07_l03_comic.webp"
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m04_l05",
+  "module_id": "m04",
+  "version": 2,
+  "title_zh": "筹码分布与成交量加权均价 (VWAP)",
+  "feynman": {
+    "hook_question": "同样放量，为何有人吸筹有人出逃？",
+    "everyday_scene": "菜市场看哪天卖得多没用，要看货都堆在哪个价位成交：低价摊位堆成山说明大买家在那收货，高价摊位堆成山说明大卖家在那卸货。价格回到堆货价，买卖双方都会拼命守。",
+    "jargon_bridge": [
+      {
+        "plain": "堆货最高的价位",
+        "term": "筹码控制点 POC",
+        "role": "成交最密集的公允价值中枢"
+      },
+      {
+        "plain": "七成货成交的区间",
+        "term": "70%价值区 VAH/VAL",
+        "role": "脱离价值区即趋势加速或反转"
+      },
+      {
+        "plain": "大买家收货均价",
+        "term": "锚定均价 AVWAP",
+        "role": "主力保本成本线回踩支撑"
+      }
+    ],
+    "mnemonic": "筹码堆哪主力在哪，脱离价值别抄底"
+  },
+  "interactive_toy": {
+    "archetype": "orderbook_tape",
+    "title": "筹码山峰探测仪",
+    "subtitle": "拖动低位密集与高位下移，看吸筹还是派发",
+    "output_label": "吸筹可信度（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "底部单峰密集度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "高位筹码下移度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": -0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "底部单峰吸筹完毕",
+        "values": {
+          "s1": 90,
+          "s2": -70
+        },
+        "note": "低位堆山高位空，可信度约90分"
+      },
+      {
+        "label": "高位派发完毕",
+        "values": {
+          "s1": -70,
+          "s2": 90
+        },
+        "note": "筹码下移主力走，可信度约10分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "筹码堆在哪，主力就在哪",
+    "plain_intuition": "POC是成交最密集的公允中枢，70%价值区上下沿是多空边界。底部单峰密集是吸筹完毕，高位筹码下移是派发完毕，脱离价值区破位不逆势抄底。",
+    "metaphor": "时间量柱是日记，筹码分布是核磁共振。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底部单峰密集且突破价值区上沿再进",
+        "回踩锚定均价不破分批加仓",
+        "跌破价值区下沿底仓离场"
+      ],
+      "metrics_threshold": "绿灯：站上价值区上沿；红灯：跌破下沿"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "主升浪首次回踩锚定均价低吸",
+        "高位筹码下移反抽价值区下沿做空"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，止损放价值区外现货执行",
+      "invalidation": "收盘反向站回价值区内，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "市场轮廓理论诞生",
+    "year": "1985",
+    "signal_on_tape": "横向筹码分布让主力吸筹派发轨迹首次清晰成像",
+    "turning_point": "看懂筹码堆积位置者避开高位派发，抓住底部吸筹",
+    "a9_takeaway": "先看筹码在哪，再谈买卖"
+  },
+  "a9_checklist": [
+    {
+      "id": "m04_l05_c1",
+      "item": "标出筹码控制点位置",
+      "threshold": "成交最密集价"
+    },
+    {
+      "id": "m04_l05_c2",
+      "item": "画70%价值区上下沿",
+      "threshold": "脱离即警惕"
+    },
+    {
+      "id": "m04_l05_c3",
+      "item": "判断单峰在底部还是高位",
+      "threshold": "底部吸筹高位派发"
+    },
+    {
+      "id": "m04_l05_c4",
+      "item": "回踩锚定均价是否守住",
+      "threshold": "破位离场"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "只看每日量柱猜主力",
+      "a9_lens": "看筹码堆在哪个价格"
+    },
+    {
+      "retail_trap": "跌破价值区还逆势抄底",
+      "a9_lens": "脱离价值区趋势加速，不接"
+    },
+    {
+      "retail_trap": "高位放量当吸筹追涨",
+      "a9_lens": "高位筹码下移是派发"
+    }
+  ],
+  "playable_case": {
+    "title": "筹码山峰的秘密",
+    "codename": "堆货之山",
+    "briefing": "某股低位横盘数月，成交量看似平淡，但横向分布显示筹码在低位堆成单峰，高位筹码几乎消失。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 底部单峰",
+        "situation": "低位筹码单峰密集，价格横盘",
+        "signals": [
+          {
+            "label": "筹码峰",
+            "value": "底部单峰",
+            "tone": "bull"
+          },
+          {
+            "label": "高位筹码",
+            "value": "几乎消失",
+            "tone": "bull"
+          },
+          {
+            "label": "价格",
+            "value": "价值区内",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "观察等待突破价值区",
+            "detail": "观察等待突破价值区",
+            "return_pct": 1.0,
+            "drawdown_pct": 1.0,
+            "feedback": "吸筹完毕但未启动，先备战"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓埋伏，破下沿走",
+            "detail": "小仓埋伏，破下沿走",
+            "return_pct": 4.0,
+            "drawdown_pct": 3.0,
+            "feedback": "赔率占优，风险锁死"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "嫌横盘无聊离场",
+            "detail": "嫌横盘无聊离场",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "错过吸筹完毕的启动前夜"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 突破价值区",
+        "situation": "放量突破价值区上沿，主升浪启动",
+        "signals": [
+          {
+            "label": "突破",
+            "value": "站上上沿",
+            "tone": "bull"
+          },
+          {
+            "label": "量能",
+            "value": "放大",
+            "tone": "bull"
+          },
+          {
+            "label": "筹码",
+            "value": "低位锁定",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "确认后分批加仓",
+            "detail": "确认后分批加仓",
+            "return_pct": 12.0,
+            "drawdown_pct": 3.0,
+            "feedback": "脱离价值区向上，趋势加速"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "回踩锚定均价加码",
+            "detail": "回踩锚定均价加码",
+            "return_pct": 18.0,
+            "drawdown_pct": 4.0,
+            "feedback": "主力成本线支撑最强"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "涨了怕高逆势做空",
+            "detail": "涨了怕高逆势做空",
+            "return_pct": -14.0,
+            "drawdown_pct": 18.0,
+            "feedback": "和吸筹完毕的主力对着干"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 高位派发",
+        "situation": "高位筹码堆积后开始下移，价格跌破价值区",
+        "signals": [
+          {
+            "label": "筹码峰",
+            "value": "高位下移",
+            "tone": "bear"
+          },
+          {
+            "label": "价格",
+            "value": "跌破下沿",
+            "tone": "bear"
+          },
+          {
+            "label": "量能",
+            "value": "放量下跌",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓离场保利润",
+            "detail": "底仓离场保利润",
+            "return_pct": 8.0,
+            "drawdown_pct": 2.0,
+            "feedback": "派发完毕，不恋战"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "反抽下沿小仓做空",
+            "detail": "反抽下沿小仓做空",
+            "return_pct": 10.0,
+            "drawdown_pct": 3.0,
+            "feedback": "脱离价值区向下顺势"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跌破价值区抄底",
+            "detail": "跌破价值区抄底",
+            "return_pct": -16.0,
+            "drawdown_pct": 22.0,
+            "feedback": "主力已走，抄底接派发盘"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "底部单峰吸筹到高位派发完整周期",
+      "lesson_summary": "看懂筹码位置进退，赢过只看量柱猜测。",
+      "historical_event": "底部单峰吸筹到高位派发完整周期",
+      "period": "1985",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "看懂筹码位置进退，赢过只看量柱猜测。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m04_l05_q1",
+      "scenario": "筹码控制点POC代表什么？",
+      "options": [
+        "最高价",
+        "成交最密集的公允中枢",
+        "最低价",
+        "均线交叉"
+      ],
+      "correct_index": 1,
+      "explanation": "POC是换手最充分的价值中枢。"
+    },
+    {
+      "id": "m04_l05_q2",
+      "scenario": "底部单峰密集意味着？",
+      "options": [
+        "主力派发",
+        "吸筹完毕",
+        "无人关注",
+        "即将退市"
+      ],
+      "correct_index": 1,
+      "explanation": "低位筹码锁定，等待突破启动。"
+    },
+    {
+      "id": "m04_l05_q3",
+      "scenario": "跌破70%价值区下沿应？",
+      "options": [
+        "逆势抄底",
+        "离场不接飞刀",
+        "加杠杆买",
+        "无视信号"
+      ],
+      "correct_index": 1,
+      "explanation": "脱离价值区趋势加速，不逆势。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m04_l05_fc1",
+      "front": "底部单峰密集高位筹码消失呢？",
+      "back_answer": "吸筹完毕，等突破价值区",
+      "back_mnemonic": "筹码堆哪主力在哪",
+      "back_action": "观察埋伏，破上沿加仓"
+    },
+    {
+      "id": "m04_l05_fc2",
+      "front": "高位筹码开始下移说明什么？",
+      "back_answer": "主力派发，准备离场",
+      "back_mnemonic": "高位下移快跑开",
+      "back_action": "底仓减仓，跌破下沿清仓"
+    },
+    {
+      "id": "m04_l05_fc3",
+      "front": "回踩锚定均价不破怎么办？",
+      "back_answer": "主力成本支撑，低吸机会",
+      "back_mnemonic": "回踩成本线再上车",
+      "back_action": "分批买入，破线止损"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：筹码山峰",
+    "caption": "量柱看天，筹码看价",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "放量了，冲啊！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "筹码在高位下移。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他接派发，我躲崩盘。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of horizontal mountain of stacked crates at a market price level, calm merchant observing, no text",
+    "comic_en": "Three-panel comic: crowd chasing volume spike, calm trader seeing crates moving down from high shelf, crowd trapped while trader leaves, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m04/m04_l05_cover.webp",
+    "comic": "assets/visuals/m04/m04_l05_comic.webp"
+  }
+}

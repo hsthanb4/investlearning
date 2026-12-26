@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m02_l04",
+  "module_id": "m02",
+  "version": 2,
+  "title_zh": "交易冲击成本与拆单算法",
+  "feynman": {
+    "hook_question": "大买家一出手，为何先把自己买贵？",
+    "everyday_scene": "酒楼老板要办百桌宴，清晨冲进菜市场喊包圆所有青菜。摊主们一听大客户来了，立刻把价签全往上翻。聪明的采购员分三天、派几个人在不同摊位慢慢买，价格纹丝不动。大张旗鼓，本身就贵。",
+    "jargon_bridge": [
+      {
+        "plain": "喊包圆后价签全翻",
+        "term": "永久冲击",
+        "role": "意图泄露让市场提前抬价"
+      },
+      {
+        "plain": "一口买空摊位",
+        "term": "临时冲击",
+        "role": "吃空流动性造成的瞬时滑点"
+      },
+      {
+        "plain": "分几天慢慢买",
+        "term": "拆单算法TWAP",
+        "role": "均匀分批把冲击成本压到最低"
+      }
+    ],
+    "mnemonic": "大单拆小慢慢买，喊包圆的先挨宰"
+  },
+  "interactive_toy": {
+    "archetype": "orderbook_tape",
+    "title": "拆单冲击成本模拟",
+    "subtitle": "拖动下单速度与单笔占比，看滑点损耗",
+    "output_label": "预估冲击滑点",
+    "output_unit": "bp",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "下单急迫程度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "%",
+        "weight": 0.7
+      },
+      {
+        "id": "s2",
+        "label": "单笔下单占比",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.5
+      }
+    ],
+    "presets": [
+      {
+        "label": "五亿市价扫涨停",
+        "values": {
+          "s1": 100,
+          "s2": 100
+        },
+        "note": "一笔市价扫空卖盘直达涨停，多付数千万冤枉钱"
+      },
+      {
+        "label": "均匀拆单慢建仓",
+        "values": {
+          "s1": 10,
+          "s2": 10
+        },
+        "note": "滑点压向个位数，但要承担战线拉长的踏空风险"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "大单的敌人是自己，拆得越急买得越贵。",
+    "plain_intuition": "冲击分两种：意图泄露的永久抬价，与吃空盘口的临时滑点。拆单在怕买贵与怕踏空之间找平衡，按成交量活跃时段多下单。",
+    "metaphor": "大资金进场像大象进瓷器店，拆单是把脚步放轻。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓单笔不超当日成交量5%",
+        "按早尾盘活跃时段分批限价执行",
+        "浮亏绝不加仓摊成本，先停手复核"
+      ],
+      "metrics_threshold": "绿灯滑点<10bp，红灯单笔超量5%立即拆单"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "大资金拆单建仓痕迹出现时小仓跟随，赔率靠其持续买盘",
+        "冲击砸出非理性低价时限价承接博均值回归"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，投机仓分批限价，期权只买限定亏损",
+      "invalidation": "跟随买盘消失或浮亏触发止损，立即离场不加仓"
+    }
+  },
+  "war_story": {
+    "title": "最佳执行模型诞生",
+    "year": "2000",
+    "signal_on_tape": "大额订单一笔打入即扫空盘口，均价畸高",
+    "turning_point": "Almgren与Chriss给出风险厌恶约束下的最优拆单轨迹，怕买贵与怕踏空第一次有了数理平衡点。",
+    "a9_takeaway": "执行也是 alpha，省下的滑点就是利润。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m02_l04_c1",
+      "item": "单笔量对比当日成交量",
+      "threshold": "不超5%"
+    },
+    {
+      "id": "m02_l04_c2",
+      "item": "下单时段匹配成交活跃度",
+      "threshold": "早尾盘多午盘少"
+    },
+    {
+      "id": "m02_l04_c3",
+      "item": "浮亏时检查是否想加仓",
+      "threshold": "浮亏零加仓"
+    },
+    {
+      "id": "m02_l04_c4",
+      "item": "复盘实际均价对基准价差",
+      "threshold": "滑点<10bp"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "看好就一笔市价全仓买满",
+      "a9_lens": "先算冲击，分批限价把均价守住"
+    },
+    {
+      "retail_trap": "浮亏了加仓摊低成本",
+      "a9_lens": "浮亏绝不加仓，错了先停手复核"
+    },
+    {
+      "retail_trap": "午盘清淡时大额下单",
+      "a9_lens": "等早尾盘流动性厚时再执行大单"
+    }
+  ],
+  "playable_case": {
+    "title": "五亿建仓执行战",
+    "codename": "大象进店",
+    "briefing": "你负责为组合建仓一只中盘科技股，仓位不小，盘口深度一般，投委会要求本周内完成。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 开盘抉择",
+        "situation": "开盘流动性涌入，卖盘五档总量只够计划仓位三成。",
+        "signals": [
+          {
+            "label": "盘口深度",
+            "value": "计划量30%",
+            "tone": "warn"
+          },
+          {
+            "label": "价差",
+            "value": "35bp",
+            "tone": "warn"
+          },
+          {
+            "label": "成交活跃度",
+            "value": "早盘高峰",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "按量拆单限价分批买",
+            "detail": "按量拆单限价分批买",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "冲击压到最低，均价贴近基准。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "前置加速买入三成仓",
+            "detail": "前置加速买入三成仓",
+            "return_pct": 5.0,
+            "drawdown_pct": 2.5,
+            "feedback": "怕踏空时适度前置，平衡两种风险。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "一笔市价全部买满",
+            "detail": "一笔市价全部买满",
+            "return_pct": -6.0,
+            "drawdown_pct": 9.0,
+            "feedback": "扫空卖盘拉高均价，自己买贵自己。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 午盘清淡",
+        "situation": "午盘成交量萎缩，价差拉宽，你的买盘痕迹已被市场察觉。",
+        "signals": [
+          {
+            "label": "成交量",
+            "value": "萎缩60%",
+            "tone": "bear"
+          },
+          {
+            "label": "价差",
+            "value": "70bp",
+            "tone": "warn"
+          },
+          {
+            "label": "跟风盘",
+            "value": "开始出现",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "午盘暂停等尾盘流动性",
+            "detail": "午盘暂停等尾盘流动性",
+            "return_pct": 1.5,
+            "drawdown_pct": 0.5,
+            "feedback": "避开清淡时段，冲击成本大降。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小单试探跟风盘强度",
+            "detail": "小单试探跟风盘强度",
+            "return_pct": 4.0,
+            "drawdown_pct": 2.0,
+            "feedback": "用小单测意图泄露程度再决策。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "午盘继续大单硬买",
+            "detail": "午盘继续大单硬买",
+            "return_pct": -8.0,
+            "drawdown_pct": 12.0,
+            "feedback": "薄盘口加泄露，永久冲击全面抬价。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 浮亏考验",
+        "situation": "大盘回调，已建仓部分浮亏3%，同事建议加倍买入摊成本。",
+        "signals": [
+          {
+            "label": "浮亏",
+            "value": "-3%",
+            "tone": "bear"
+          },
+          {
+            "label": "大盘",
+            "value": "回调中",
+            "tone": "bear"
+          },
+          {
+            "label": "原计划仓位",
+            "value": "已达八成",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "守计划不加仓复核逻辑",
+            "detail": "守计划不加仓复核逻辑",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "浮亏不加仓，纪律保住组合。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小仓博超跌反弹",
+            "detail": "投机仓小仓博超跌反弹",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "用限定风险仓位博赔率，不动底仓纪律。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "加倍补仓摊平成本",
+            "detail": "加倍补仓摊平成本",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "浮亏加仓把小错放大成大祸。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2000年Almgren-Chriss最佳执行模型奠定拆单科学",
+      "lesson_summary": "哑铃纪律用拆单省滑点、用不加仓守底线，情绪硬买把成本与风险一起放大。",
+      "historical_event": "2000年Almgren-Chriss最佳执行模型奠定拆单科学",
+      "period": "2000",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律用拆单省滑点、用不加仓守底线，情绪硬买把成本与风险一起放大。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m02_l04_q1",
+      "scenario": "大额市价单扫空卖盘造成均价畸高，属于哪种冲击？",
+      "options": [
+        "永久冲击",
+        "临时冲击",
+        "无冲击",
+        "分红冲击"
+      ],
+      "correct_index": 1,
+      "explanation": "吃空流动性的瞬时滑点是临时冲击，拆单可缓解。"
+    },
+    {
+      "id": "m02_l04_q2",
+      "scenario": "拆单太慢的主要代价是什么？",
+      "options": [
+        "手续费太高",
+        "踏空与价格波动风险",
+        "软件卡顿",
+        "被监管调查"
+      ],
+      "correct_index": 1,
+      "explanation": "战线拉长要承受全程价格方差，怕踏空是另一极。"
+    },
+    {
+      "id": "m02_l04_q3",
+      "scenario": "持仓浮亏时正确的风控契约是？",
+      "options": [
+        "加倍补仓摊成本",
+        "浮亏绝不加仓",
+        "借钱加仓",
+        "关掉账户"
+      ],
+      "correct_index": 1,
+      "explanation": "浮亏加仓放大错误，先停手复核逻辑。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m02_l04_fc1",
+      "front": "单笔量占当日成交量15%，怎么下？",
+      "back_answer": "超5%红线，必须拆单分批限价。",
+      "back_mnemonic": "大单拆小慢慢买",
+      "back_action": "按早尾盘活跃度分批执行"
+    },
+    {
+      "id": "m02_l04_fc2",
+      "front": "持仓浮亏3%想补仓摊成本，行吗？",
+      "back_answer": "不行，浮亏绝不加仓是铁律。",
+      "back_mnemonic": "大单拆小慢慢买",
+      "back_action": "停手复核逻辑，守原计划仓位"
+    },
+    {
+      "id": "m02_l04_fc3",
+      "front": "午盘清淡价差拉宽，大单该下吗？",
+      "back_answer": "不下，等尾盘流动性变厚。",
+      "back_mnemonic": "喊包圆的先挨宰",
+      "back_action": "暂停执行，尾盘再分批限价"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：包圆与慢买",
+    "caption": "喊包圆的人抬价自己，慢买的人不动声色",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "市价全买，晚了没了！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "拆小慢慢买，不惊动市场。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他买贵一截，我省下利润。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a banquet buyer shouting to buy all vegetables while stall owners raise price tags, contrasted with quiet buyers purchasing gradually at separate stalls, warm ivory paper, terracotta and slate blue, NO text in image",
+    "comic_en": "Three-panel editorial comic: panel1 hurried buyer sweeping a market stall empty, panel2 calm professional splitting purchases across stalls and days, panel3 hurried buyer overpaying while calm buyer finishes at fair price, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m02/m02_l04_cover.webp",
+    "comic": "assets/visuals/m02/m02_l04_comic.webp"
+  }
+}

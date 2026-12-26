@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m02_l02",
+  "module_id": "m02",
+  "version": 2,
+  "title_zh": "涨跌停制度与流动性枯竭",
+  "feynman": {
+    "hook_question": "跌停明明只跌一成，为何几天就腰斩？",
+    "everyday_scene": "小镇集市规定摊位每天最多降价一成，本想让大家冷静。结果坏消息一来，人人抢着在开市前排队退货，摊前却一个接手的人都没有。门被堵死三天，货一天比一天不值钱，想跑的人只能干瞪眼。",
+    "jargon_bridge": [
+      {
+        "plain": "每天最多降一成",
+        "term": "涨跌停板",
+        "role": "限制单日涨跌幅度的价格边界"
+      },
+      {
+        "plain": "没人接手门被堵死",
+        "term": "流动性枯竭",
+        "role": "想卖卖不掉，变现功能丧失"
+      },
+      {
+        "plain": "开市前抢着排队",
+        "term": "磁吸效应",
+        "role": "越接近跌停越加速抛售踩踏"
+      }
+    ],
+    "mnemonic": "跌停堵门跑不掉，单股两成是铁律"
+  },
+  "interactive_toy": {
+    "archetype": "reservoir_flow",
+    "title": "跌停锁死逃生模拟",
+    "subtitle": "拖动仓位与对冲，看净值如何被锁死侵蚀",
+    "output_label": "组合净值回撤",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "单股仓位占比",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.45
+      },
+      {
+        "id": "s2",
+        "label": "对冲保险覆盖",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50,
+        "unit": "%",
+        "weight": -0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "2015千股跌停",
+        "values": {
+          "s1": 90,
+          "s2": 0
+        },
+        "note": "一字跌停买盘归零，杠杆盘无法斩仓只能砸白马"
+      },
+      {
+        "label": "1987黑色星期一",
+        "values": {
+          "s1": 50,
+          "s2": 10
+        },
+        "note": "单日暴跌22.61%催生全市场熔断断路器"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "跌停不是止损线，是锁死你的铁门。",
+    "plain_intuition": "一字跌停时买盘为零，卖单排在几十万手队尾根本成交不了。每天复利跌一成，连环跌停会把重仓迅速侵蚀，且无法自救。",
+    "metaphor": "涨跌停像水库闸门，平时控流，洪水时把人锁在坝内。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "单股持仓严禁超过总净值20%",
+        "底仓分散至少5个不相关行业",
+        "预留股指期货或期权对冲额度"
+      ],
+      "metrics_threshold": "绿灯单股<20%且可当日变现，红灯一字跌停立即启动对冲"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "连续跌停打开放量换手后小仓博反弹，赔率靠止损明确",
+        "系统性恐慌时买入看跌期权保险，对冲底仓尾部风险"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，投机仓单股不超5%，期权只买限定亏损",
+      "invalidation": "打开跌停后再次封死或利空被证实，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "千股一字跌停冰冻",
+    "year": "2015",
+    "signal_on_tape": "千股封死跌停，买一至买五挂单量全为零",
+    "turning_point": "现货卖不掉，杠杆盘被迫砸银行白马与股指期货变现，恐慌跨品种传染；有对冲与仓位上限者才活下来。",
+    "a9_takeaway": "卖不掉的风险要在买入前定价，仓位上限就是命。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m02_l02_c1",
+      "item": "检查单股仓位占比",
+      "threshold": "不超20%"
+    },
+    {
+      "id": "m02_l02_c2",
+      "item": "跌停初期禁止左侧补仓",
+      "threshold": "封板日零补仓"
+    },
+    {
+      "id": "m02_l02_c3",
+      "item": "确认对冲工具可用额度",
+      "threshold": "覆盖底仓50%以上"
+    },
+    {
+      "id": "m02_l02_c4",
+      "item": "评估连续跌停极端回撤",
+      "threshold": "5连跌停可承受"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "跌停便宜了赶紧补仓摊成本",
+      "a9_lens": "连环跌停初期补仓是往锁死的门里添人"
+    },
+    {
+      "retail_trap": "只跌10%明天就能跑",
+      "a9_lens": "一字板买盘为零，明天大概率继续排队"
+    },
+    {
+      "retail_trap": "重仓一只股信仰拉满",
+      "a9_lens": "单股超20%就是把命交给一扇铁门"
+    }
+  ],
+  "playable_case": {
+    "title": "千股跌停逃生战",
+    "codename": "冰冻黑洞",
+    "briefing": "杠杆牛市尾声，你持仓多只热门股，监管去杠杆消息突袭，次日开盘大面积接近跌停。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 恐慌初现",
+        "situation": "多只持仓股跌8%，卖盘汹涌，买盘迅速变薄。",
+        "signals": [
+          {
+            "label": "跌停家数",
+            "value": "快速增加",
+            "tone": "bear"
+          },
+          {
+            "label": "买盘深度",
+            "value": "骤降70%",
+            "tone": "warn"
+          },
+          {
+            "label": "杠杆余额",
+            "value": "高位",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "减仓至单股20%内并对冲",
+            "detail": "减仓至单股20%内并对冲",
+            "return_pct": -2.0,
+            "drawdown_pct": 3.0,
+            "feedback": "先保流动性，底仓不被锁死。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "买看跌期权保险护底仓",
+            "detail": "买看跌期权保险护底仓",
+            "return_pct": 3.0,
+            "drawdown_pct": 2.0,
+            "feedback": "小保费换尾部保护，赔率极佳。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跌停附近补仓摊成本",
+            "detail": "跌停附近补仓摊成本",
+            "return_pct": -10.0,
+            "drawdown_pct": 15.0,
+            "feedback": "补进去的钱明天一起被锁死。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 一字封死",
+        "situation": "持仓股一字跌停，买盘为零，卖单排队几十万手。",
+        "signals": [
+          {
+            "label": "买一挂单",
+            "value": "0手",
+            "tone": "bear"
+          },
+          {
+            "label": "卖单排队",
+            "value": "数十万手",
+            "tone": "bear"
+          },
+          {
+            "label": "股指期货",
+            "value": "仍可交易",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "期货做空对冲系统风险",
+            "detail": "期货做空对冲系统风险",
+            "return_pct": 1.0,
+            "drawdown_pct": 4.0,
+            "feedback": "现货锁死时用衍生品替换流动性。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓空期货博恐慌延续",
+            "detail": "小仓空期货博恐慌延续",
+            "return_pct": 8.0,
+            "drawdown_pct": 3.0,
+            "feedback": "对冲仓同时成为非对称收益来源。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "砸未跌停白马补保证金",
+            "detail": "砸未跌停白马补保证金",
+            "return_pct": -14.0,
+            "drawdown_pct": 20.0,
+            "feedback": "被迫贱卖好资产，恐慌自我传染。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 打开跌停",
+        "situation": "连续跌停后终于打开，放量换手，利空逐步明朗。",
+        "signals": [
+          {
+            "label": "换手率",
+            "value": "放大8倍",
+            "tone": "warn"
+          },
+          {
+            "label": "买盘",
+            "value": "重新出现",
+            "tone": "bull"
+          },
+          {
+            "label": "估值",
+            "value": "腰斩后",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分批恢复底仓严控单股",
+            "detail": "分批恢复底仓严控单股",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "流动性回来才谈价值，仓位仍守铁律。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓博超跌反弹设止损",
+            "detail": "小仓博超跌反弹设止损",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "打开跌停后的赔率远好于封板补仓。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓抄底想一次回本",
+            "detail": "满仓抄底想一次回本",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "二次封板风险未除，满仓再被锁。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2015年A股杠杆去化千股一字跌停危机",
+      "lesson_summary": "哑铃纪律靠仓位上限与对冲活过锁死期，情绪补仓把回撤变成灭顶之灾。",
+      "historical_event": "2015年A股杠杆去化千股一字跌停危机",
+      "period": "2015",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律靠仓位上限与对冲活过锁死期，情绪补仓把回撤变成灭顶之灾。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m02_l02_q1",
+      "scenario": "一字跌停买盘为零时挂卖单，结果大概率是？",
+      "options": [
+        "立刻成交",
+        "排队尾几乎不成交",
+        "优先成交",
+        "按昨收成交"
+      ],
+      "correct_index": 1,
+      "explanation": "时间优先下散户排在数十万手之后，成交概率近零。"
+    },
+    {
+      "id": "m02_l02_q2",
+      "scenario": "单股仓位上限铁律是多少？",
+      "options": [
+        "50%",
+        "35%",
+        "20%",
+        "无上限"
+      ],
+      "correct_index": 2,
+      "explanation": "单股严禁超20%，防连续跌停锁死毁掉组合。"
+    },
+    {
+      "id": "m02_l02_q3",
+      "scenario": "现货跌停锁死时对冲系统风险靠什么？",
+      "options": [
+        "补仓摊成本",
+        "股指期货或期权",
+        "关掉软件",
+        "借钱加仓"
+      ],
+      "correct_index": 1,
+      "explanation": "衍生品可双向交易，流动性替换现货敞口。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m02_l02_fc1",
+      "front": "持仓股一字跌停买盘为零怎么办？",
+      "back_answer": "卖不掉，立刻用期货期权对冲。",
+      "back_mnemonic": "跌停堵门跑不掉",
+      "back_action": "启动对冲，禁止补仓摊成本"
+    },
+    {
+      "id": "m02_l02_fc2",
+      "front": "单股已占组合35%，该怎么办？",
+      "back_answer": "已超20%铁律，立即减仓到20%以内。",
+      "back_mnemonic": "单股两成是铁律",
+      "back_action": "分批减仓并分散到不相关行业"
+    },
+    {
+      "id": "m02_l02_fc3",
+      "front": "连续跌停初期能左侧抄底吗？",
+      "back_answer": "不能，流动性未恢复前是自杀式补仓。",
+      "back_mnemonic": "跌停堵门跑不掉",
+      "back_action": "等打开放量换手再小仓试探"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：跌停铁门锁死谁",
+    "caption": "重仓补仓者被锁，守仓位者用对冲逃生",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "跌停便宜，补仓摊成本！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "单股两成，我先上对冲。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他锁五天，我已保住本金。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a market gate frozen shut with a long queue of sellers and no buyers, one calm trader opening a side bridge over icy water, warm ivory paper, terracotta and slate blue, NO text in image",
+    "comic_en": "Three-panel editorial comic: panel1 retail trader rushing into a frozen market gate, panel2 calm professional using a side bridge with insurance umbrella, panel3 retail trapped behind ice while professional walks free, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m02/m02_l02_cover.webp",
+    "comic": "assets/visuals/m02/m02_l02_comic.webp"
+  }
+}

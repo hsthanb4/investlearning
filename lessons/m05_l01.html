@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Module 05 Lesson 01", "description": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Quantitative Multi-Factor & StatArb: Implements MAD winsorization, cross-sectional Z-sco…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the institutional factor preprocessing pipeline: MAD outlier clipping, cross-sectional Z-scoring, and industry/market-cap OLS neutralization.", "Mastery Standard: Build an end-to-end factor evaluation harness enforcing production thresholds (Rank IC > 0.03, ICIR > 0.50, t-stat > 2.0, monotonic quintiles).", "核心内容：掌握单因子检验标准流程（MAD 去极值、截面 Z-Score 标准化、行业市值中性化 OLS 残差提取）。", "掌握标准：达到工业级量化研究员标准：能独立构建单因子回测管道，制定因子入库门槛（Rank IC > 0.03, ICIR > 0.50, t > 2.0 且分组单调）。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master the institutional factor preprocessing pipeline: MAD outlier clipping, cross-sectional Z-scoring, and industry/market-cap OLS neutralization.</li><li>Mastery Standard: Build an end-to-end factor evaluation harness enforcing production thresholds (Rank IC &gt; 0.03, ICIR &gt; 0.50, t-stat &gt; 2.0, monotonic quintiles).</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握单因子检验标准流程（MAD 去极值、截面 Z-Score 标准化、行业市值中性化 OLS 残差提取）。</li><li>掌握标准：达到工业级量化研究员标准：能独立构建单因子回测管道，制定因子入库门槛（Rank IC &gt; 0.03, ICIR &gt; 0.50, t &gt; 2.0 且分组单调）。</li></ul>
       <h2>First-Principles Intuition</h2><p>普通人炒股像老中医看病，一次望闻问切只能看 3 只股票；而量化多因子就像给全市场 5000 只股票同时做标准化高考体检！每一个因子（比如市盈率低、ROE高、换手率适中）就是一门考试科目。怎么知道这门科目能不能挑出未来的牛股？我们就看“这次考试的排名”和“下个月股票涨跌幅排名”的重合度（这叫秩相关系数 Rank IC）。哪怕单次相关性只有 0.05（比抛硬币高一点点），只要每天在几千只股票上重复考，大数定律就能让你稳稳跑赢市场！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m05_l01", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m05_l01",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m05_l01'
+        });
+      });
     })();
   </script>
 </body>

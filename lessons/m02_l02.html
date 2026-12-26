@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Price Limits, T+1 Rules & Liquidity Droughts (涨跌停制度与流动性枯竭) — Module 02 Lesson 02", "description": "Price Limits, T+1 Rules & Liquidity Droughts (涨跌停制度与流动性枯竭) — Market Microstructure & Order Flow: Contrasts T+1 and daily price-limit constraints against T+0 market-…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Contrast T+1 settlement and daily price-limit boundaries against T+0 dealer-supported liquidity mechanics under stress.", "Mastery Standard: Enforce strict single-name position concentration limits (<= 20%) and eliminate premature averaging-down during consecutive limit-down liquidity freezes.", "核心内容：系统对比 A 股 T+1 交易制度、涨跌停限制与境外成熟市场 T+0、做市商制度的流动性边界差异。", "掌握标准：建立严格的单股仓位上限风控铁律（单股持仓严禁超过 20%），杜绝在连续跌停初期盲目左侧补仓摊平成本的自杀式操作。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Contrast T+1 settlement and daily price-limit boundaries against T+0 dealer-supported liquidity mechanics under stress.</li><li>Mastery Standard: Enforce strict single-name position concentration limits (&lt;= 20%) and eliminate premature averaging-down during consecutive limit-down liquidity freezes.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：系统对比 A 股 T+1 交易制度、涨跌停限制与境外成熟市场 T+0、做市商制度的流动性边界差异。</li><li>掌握标准：建立严格的单股仓位上限风控铁律（单股持仓严禁超过 20%），杜绝在连续跌停初期盲目左侧补仓摊平成本的自杀式操作。</li></ul>
       <h2>First-Principles Intuition</h2><p>A 股的“T+1（今天买明天才能卖）”和“10% 涨跌停板”就像电影院只有一个狭窄的安全出口：平时大家进出井然有序；可一旦突发火灾（公司财务造假或重大利空），所有人同时冲向出口，门被瞬间堵死（跌停板买一挂单量为 0，几十万手卖单排队封死）。你手里拿着票却根本卖不出去，只能眼睁睁看着第二天、第三天继续一字跌停！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m02_l02", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m02_l02",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m02_l02'
+        });
+      });
     })();
   </script>
 </body>

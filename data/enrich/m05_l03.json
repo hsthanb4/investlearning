@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m05_l03",
+  "module_id": "m05",
+  "version": 2,
+  "title_zh": "协整检验与统计套利配对",
+  "feynman": {
+    "hook_question": "同涨同跌，为何套利必死？",
+    "everyday_scene": "两条狗拴在同一根弹簧绳上，一条跑远，绳子就把它拽回来。路边两棵树看着一起晃，其实没绳子，风一停各走各的。配对要找有绳子的，不找一起晃的。",
+    "jargon_bridge": [
+      {
+        "plain": "弹簧绳拽回来",
+        "term": "协整",
+        "role": "价差长期被拉回均值，可配对"
+      },
+      {
+        "plain": "一起晃没绳子",
+        "term": "伪相关",
+        "role": "相关再高价差也无限发散"
+      },
+      {
+        "plain": "绳子拉太开",
+        "term": "价差偏离",
+        "role": "偏离越大回归获利空间越大"
+      }
+    ],
+    "mnemonic": "有绳才配对，无绳莫乱配"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "拖动看弹簧拽回价差",
+    "subtitle": "拖价差偏离与弹簧强度，看回归把握",
+    "output_label": "回归把握评分(满分100)",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "价差偏离",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 60,
+        "unit": "%",
+        "weight": 0.5
+      },
+      {
+        "id": "s2",
+        "label": "弹簧强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 80,
+        "unit": "%",
+        "weight": 0.5
+      }
+    ],
+    "presets": [
+      {
+        "label": "真协整双子星",
+        "values": {
+          "s1": 80,
+          "s2": 90
+        },
+        "note": "偏离大弹簧强，评分约85分等回归"
+      },
+      {
+        "label": "伪相关陷阱",
+        "values": {
+          "s1": 80,
+          "s2": 5
+        },
+        "note": "看着同涨同跌没绳子，评分约43分危险"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "配对先验绳子，再等价差回归。",
+    "plain_intuition": "相关高不算数，价差残差须通过平稳检验确认均值回归，拉开时做空贵做多便宜。",
+    "metaphor": "两条狗拴在同一根弹簧绳上，一条跑远，绳子就把它拽回来。路边两棵树看着一起晃，其实没绳子，风一停各走各的。配对要找有绳子的，不找一起晃的。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "配对须通过平稳检验才进底仓观察池",
+        "价差偏离2倍标准差才小仓入场",
+        "偏离3.5倍标准差硬止损离场"
+      ],
+      "metrics_threshold": "绿灯：检验通过且偏离2倍；红灯：3.5倍"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "同行业双子价差极端撕裂，赔率≥3:1小仓配对",
+        "结构未断裂的回归交易，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，3.5倍标准差必砍",
+      "invalidation": "价差破3.5倍或检验失效即离场"
+    }
+  },
+  "war_story": {
+    "title": "大摩地下室配对传奇",
+    "year": "1980年代",
+    "signal_on_tape": "双子星价差被情绪撕裂，大盘牛熊都不影响回归。",
+    "turning_point": "协整理论奠基后，配对净值如尺子般平滑，伪相关则发散必死。",
+    "a9_takeaway": "没验绳子，不做配对。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m05_l03_c1",
+      "item": "价差残差平稳检验是否通过",
+      "threshold": "必须通过"
+    },
+    {
+      "id": "m05_l03_c2",
+      "item": "入场偏离是否足够大",
+      "threshold": "≥2倍标准差"
+    },
+    {
+      "id": "m05_l03_c3",
+      "item": "硬止损线是否设好",
+      "threshold": "3.5倍标准差"
+    },
+    {
+      "id": "m05_l03_c4",
+      "item": "是否同行业真双子",
+      "threshold": "同行业优先"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "相关0.9就配对套利",
+      "a9_lens": "先验价差平稳，没绳子不配"
+    },
+    {
+      "retail_trap": "价差越拉越加仓扛",
+      "a9_lens": "破3.5倍标准差硬止损"
+    },
+    {
+      "retail_trap": "冰淇淋溺水式伪相关",
+      "a9_lens": "查共同外因，剔除假双子"
+    }
+  ],
+  "playable_case": {
+    "title": "弹簧绳配对关头",
+    "codename": "双子弹簧",
+    "briefing": "两只同行业股票价差被撕开，另一对看着同涨同跌也很诱人。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 选双子",
+        "situation": "一对检验通过，一对相关0.95但没验绳子。",
+        "signals": [
+          {
+            "label": "双子甲检验",
+            "value": "通过",
+            "tone": "bull"
+          },
+          {
+            "label": "双子乙相关",
+            "value": "0.95",
+            "tone": "warn"
+          },
+          {
+            "label": "价差偏离",
+            "value": "2倍",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "配对检验通过的双子",
+            "detail": "配对检验通过的双子",
+            "return_pct": 5.0,
+            "drawdown_pct": 2.0,
+            "feedback": "有绳子才敢等回归。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小注真双子",
+            "detail": "投机仓小注真双子",
+            "return_pct": 8.0,
+            "drawdown_pct": 4.0,
+            "feedback": "小仓博回归，风险受控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "重仓相关0.95假双子",
+            "detail": "重仓相关0.95假双子",
+            "return_pct": -18.0,
+            "drawdown_pct": 22.0,
+            "feedback": "没绳子，价差无限发散。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 价差拉开",
+        "situation": "真双子偏离扩大到3倍，情绪恐慌。",
+        "signals": [
+          {
+            "label": "偏离",
+            "value": "3倍",
+            "tone": "warn"
+          },
+          {
+            "label": "检验",
+            "value": "仍通过",
+            "tone": "bull"
+          },
+          {
+            "label": "止损线",
+            "value": "3.5倍",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "守仓等回归不加码",
+            "detail": "守仓等回归不加码",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "绳子还在，耐心等拽回。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小幅加注",
+            "detail": "投机仓小幅加注",
+            "return_pct": 10.0,
+            "drawdown_pct": 5.0,
+            "feedback": "止损线内博更大回归。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "恐慌砍仓真双子",
+            "detail": "恐慌砍仓真双子",
+            "return_pct": -8.0,
+            "drawdown_pct": 10.0,
+            "feedback": "弹簧最紧时离场最亏。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 结构断裂",
+        "situation": "另一对价差破3.5倍，绳子疑似断裂。",
+        "signals": [
+          {
+            "label": "偏离",
+            "value": "3.8倍",
+            "tone": "bear"
+          },
+          {
+            "label": "基本面",
+            "value": "突变",
+            "tone": "bear"
+          },
+          {
+            "label": "回归",
+            "value": "无迹象",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "硬止损立刻离场",
+            "detail": "硬止损立刻离场",
+            "return_pct": -3.0,
+            "drawdown_pct": 4.0,
+            "feedback": "绳子断了，小亏保命。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "止损后小仓观望",
+            "detail": "止损后小仓观望",
+            "return_pct": 2.0,
+            "drawdown_pct": 3.0,
+            "feedback": "先活下来再找新双子。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "死扛等价差回来",
+            "detail": "死扛等价差回来",
+            "return_pct": -30.0,
+            "drawdown_pct": 35.0,
+            "feedback": "结构断裂，扛单必死。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1980年代大摩配对交易与协整理论",
+      "lesson_summary": "有绳才配对、破线就止损，哑铃纪律赢过扛单。",
+      "historical_event": "1980年代大摩配对交易与协整理论",
+      "period": "1980年代",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "有绳才配对、破线就止损，哑铃纪律赢过扛单。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m05_l03_q1",
+      "scenario": "相关0.95就能配对套利吗？",
+      "options": [
+        "能",
+        "不能，须验价差平稳",
+        "满仓",
+        "加杠杆"
+      ],
+      "correct_index": 1,
+      "explanation": "伪相关价差无限发散必死。"
+    },
+    {
+      "id": "m05_l03_q2",
+      "scenario": "价差破3.5倍标准差怎么办？",
+      "options": [
+        "加仓",
+        "硬止损离场",
+        "死扛",
+        "装没看见"
+      ],
+      "correct_index": 1,
+      "explanation": "结构可能断裂，必须砍。 实战中优先用量化阈值验证再行动。"
+    },
+    {
+      "id": "m05_l03_q3",
+      "scenario": "配对入场偏离门槛约？",
+      "options": [
+        "0倍",
+        "2倍标准差",
+        "10倍",
+        "随意"
+      ],
+      "correct_index": 1,
+      "explanation": "拉开足够才有回归空间。 实战中优先用量化阈值验证再行动。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m05_l03_fc1",
+      "front": "相关0.95的双子能配吗？",
+      "back_answer": "没验绳子，不能配。",
+      "back_mnemonic": "有绳才配对",
+      "back_action": "先做平稳检验再入场"
+    },
+    {
+      "id": "m05_l03_fc2",
+      "front": "价差偏离2倍且检验通过？",
+      "back_answer": "可小仓配对等回归。",
+      "back_mnemonic": "无绳莫乱配",
+      "back_action": "做空贵做多便宜，设止损"
+    },
+    {
+      "id": "m05_l03_fc3",
+      "front": "价差破3.5倍还扛吗？",
+      "back_answer": "不扛，硬止损离场。",
+      "back_mnemonic": "有绳才配对",
+      "back_action": "立刻砍仓保命"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：弹簧狗与晃树",
+    "caption": "有绳拽得回，无绳各走各。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "同涨同跌，配对套利！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "先看有没有弹簧绳。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "没绳的散了，有绳的回来了。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of two dogs linked by a spring leash versus two trees swaying without connection, warm ivory paper, no text",
+    "comic_en": "Three panel comic: excited trader pairing two similar stocks, calm pro checking spring leash, leashed pair returning while unlinked pair drifts apart, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m05/m05_l03_cover.webp",
+    "comic": "assets/visuals/m05/m05_l03_comic.webp"
+  }
+}

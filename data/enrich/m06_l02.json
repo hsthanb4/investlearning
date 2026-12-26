@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m06_l02",
+  "module_id": "m06",
+  "version": 2,
+  "title_zh": "风险平价 (Risk Parity) 模型",
+  "feynman": {
+    "hook_question": "六成股票四成债，为何跌得像满仓股？",
+    "everyday_scene": "两人抬水桶，一人力气小却分到大半桶，走两步就洒光。钱分得平均不算公平，要按谁容易洒来分：容易晃的少抬点，稳当的多抬点，两边洒水一样多，桶才走得远。",
+    "jargon_bridge": [
+      {
+        "plain": "容易洒的人少抬",
+        "term": "风险贡献",
+        "role": "每类资产对组合波动的真实占比"
+      },
+      {
+        "plain": "两边洒水一样多",
+        "term": "风险平价",
+        "role": "让各资产风险贡献相等而非资金相等"
+      },
+      {
+        "plain": "稳当的多抬点",
+        "term": "低波动加仓",
+        "role": "债券波动小，须配更多资金才平衡"
+      }
+    ],
+    "mnemonic": "分钱不算平，分险才算平"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "拖动看股票绑架多少风险",
+    "subtitle": "拖股债仓位，看股票风险占比如何变化",
+    "output_label": "股票风险占比",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "股票仓位",
+        "min": 10,
+        "max": 60,
+        "step": 5,
+        "default": 60,
+        "unit": "%",
+        "weight": 1.6
+      },
+      {
+        "id": "s2",
+        "label": "债券仓位",
+        "min": 20,
+        "max": 80,
+        "step": 5,
+        "default": 40,
+        "unit": "%",
+        "weight": -0.1
+      }
+    ],
+    "presets": [
+      {
+        "label": "经典六四组合",
+        "values": {
+          "s1": 60,
+          "s2": 40
+        },
+        "note": "资金六四开，股票却绑架约92%风险"
+      },
+      {
+        "label": "风险平价配法",
+        "values": {
+          "s1": 35,
+          "s2": 80
+        },
+        "note": "降股票加债券，股票风险占比约48%"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "60/40是假平衡，九成风险在股票。",
+    "plain_intuition": "股票波动是债券四倍，资金六四开等于风险九一开。风险平价按风险贡献配仓，股少债多，各资产贡献相等才真平衡。",
+    "metaphor": "两人抬水桶，一人力气小却分到大半桶，走两步就洒光。钱分得平均不算公平，要按谁容易洒来分：容易晃的少抬点，稳当的多抬点，两边洒水一样多，桶才走得远。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓按风险贡献配，单资产风险占比≤40%",
+        "股票资金15%-25%，债券商品补足风险预算",
+        "每季重算波动与相关性，偏离±5%再平衡"
+      ],
+      "metrics_threshold": "绿灯：单资产风险占比≤40%；红灯：>70%"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "波动率极低时买入跨式期权，赔率≥3:1",
+        "股债同跌后押注相关性回归，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
+      "invalidation": "利率趋势逆转致债券波动翻倍即降风险预算"
+    }
+  },
+  "war_story": {
+    "title": "六四组合两次熊市现形",
+    "year": "2008",
+    "signal_on_tape": "60/40组合回撤约30%，债券四成仓位几乎没起到防御作用。",
+    "turning_point": "桥水指出92%风险被股票绑架，风险平价按风险而非资金配仓，全天候组合成型。",
+    "a9_takeaway": "先算风险占比，再谈资金占比。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m06_l02_c1",
+      "item": "算各资产风险贡献占比",
+      "threshold": "单类≤40%"
+    },
+    {
+      "id": "m06_l02_c2",
+      "item": "股票资金仓位上限",
+      "threshold": "≤25%"
+    },
+    {
+      "id": "m06_l02_c3",
+      "item": "债券波动突增时降仓",
+      "threshold": "波动翻倍即减半"
+    },
+    {
+      "id": "m06_l02_c4",
+      "item": "杠杆放大低波动资产",
+      "threshold": "总杠杆≤1.5倍"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "以为资金对半就是风险对半",
+      "a9_lens": "换算风险贡献，股票常占九成"
+    },
+    {
+      "retail_trap": "债券配太少还指望它救命",
+      "a9_lens": "低波动资产须配多资金才平衡"
+    },
+    {
+      "retail_trap": "加杠杆放大债券不设上限",
+      "a9_lens": "利率反转时杠杆反噬，设硬顶"
+    }
+  ],
+  "playable_case": {
+    "title": "假平衡组合穿越熊市",
+    "codename": "六四假平衡",
+    "briefing": "你接手一笔养老资金，顾问推荐经典六四组合，宣传册写着攻守兼备，股市已连涨多年估值高企。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 宣传册陷阱",
+        "situation": "股票波动18%，债券5%，六四组合看似平衡。",
+        "signals": [
+          {
+            "label": "股票风险占比",
+            "value": "92%",
+            "tone": "warn"
+          },
+          {
+            "label": "股票估值",
+            "value": "高位",
+            "tone": "bear"
+          },
+          {
+            "label": "债券收益",
+            "value": "4%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "改风险平价股两成债六成",
+            "detail": "改风险平价股两成债六成",
+            "return_pct": 3.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先拆穿假平衡，风险真正对半。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "平价底仓加小仓尾部对冲",
+            "detail": "平价底仓加小仓尾部对冲",
+            "return_pct": 5.0,
+            "drawdown_pct": 3.0,
+            "feedback": "底仓平衡，投机仓保尾部。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "照宣传册六四满仓",
+            "detail": "照宣传册六四满仓",
+            "return_pct": -4.0,
+            "drawdown_pct": 10.0,
+            "feedback": "九成风险在股票，防御是假象。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 熊市来袭",
+        "situation": "股市暴跌四成，国债逆势上涨，恐慌蔓延。",
+        "signals": [
+          {
+            "label": "股票跌幅",
+            "value": "-40%",
+            "tone": "bear"
+          },
+          {
+            "label": "国债涨幅",
+            "value": "+10%",
+            "tone": "bull"
+          },
+          {
+            "label": "六四组合回撤",
+            "value": "-30%",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "守平价组合按纪律再平衡",
+            "detail": "守平价组合按纪律再平衡",
+            "return_pct": -3.0,
+            "drawdown_pct": 6.0,
+            "feedback": "回撤被钉住，还能低吸股票。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "尾部对冲兑现后加仓",
+            "detail": "尾部对冲兑现后加仓",
+            "return_pct": 7.0,
+            "drawdown_pct": 5.0,
+            "feedback": "对冲赚钱，逆势布局赔率。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "恐慌清仓股票债券",
+            "detail": "恐慌清仓股票债券",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "假平衡先亏大钱，恐慌再锁亏损。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 利率反转",
+        "situation": "多年后通胀抬头，债券波动翻倍，股债同跌。",
+        "signals": [
+          {
+            "label": "债券波动",
+            "value": "10%",
+            "tone": "warn"
+          },
+          {
+            "label": "股债相关性",
+            "value": "+0.7",
+            "tone": "bear"
+          },
+          {
+            "label": "现金收益",
+            "value": "5%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "重算风险贡献降债券杠杆",
+            "detail": "重算风险贡献降债券杠杆",
+            "return_pct": -1.0,
+            "drawdown_pct": 4.0,
+            "feedback": "风险预算随波动调整，不恋旧配比。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "加商品与通胀对冲小仓",
+            "detail": "加商品与通胀对冲小仓",
+            "return_pct": 6.0,
+            "drawdown_pct": 5.0,
+            "feedback": "新分散源补上债券失效的缺口。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "杠杆债券死扛等降息",
+            "detail": "杠杆债券死扛等降息",
+            "return_pct": -16.0,
+            "drawdown_pct": 22.0,
+            "feedback": "低波动假设破裂，杠杆放大亏损。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2008年次贷危机60/40回撤约30%，后2022年股债双杀",
+      "lesson_summary": "哑铃纪律按风险配仓并随波动调整，情绪重仓死在假平衡。",
+      "historical_event": "2008年次贷危机60/40回撤约30%，后2022年股债双杀",
+      "period": "2008",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律按风险配仓并随波动调整，情绪重仓死在假平衡。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m06_l02_q1",
+      "scenario": "60/40组合中股票风险占比约多少？",
+      "options": [
+        "60%",
+        "40%",
+        "约90%",
+        "20%"
+      ],
+      "correct_index": 2,
+      "explanation": "股票波动四倍于债券，风险被股票绑架。"
+    },
+    {
+      "id": "m06_l02_q2",
+      "scenario": "风险平价要求相等的是什么？",
+      "options": [
+        "资金占比",
+        "风险贡献",
+        "收益率",
+        "持仓数量"
+      ],
+      "correct_index": 1,
+      "explanation": "分配对象是风险，不是资金。"
+    },
+    {
+      "id": "m06_l02_q3",
+      "scenario": "债券波动突然翻倍应如何调整？",
+      "options": [
+        "加仓债券",
+        "不变",
+        "降债券风险预算",
+        "清仓股票"
+      ],
+      "correct_index": 2,
+      "explanation": "波动变了，风险贡献须重算配平。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m06_l02_fc1",
+      "front": "六四组合跌得像满仓股，为何？",
+      "back_answer": "九成风险被股票绑架。",
+      "back_mnemonic": "分险才算平",
+      "back_action": "降股票至两成，补债券商品"
+    },
+    {
+      "id": "m06_l02_fc2",
+      "front": "债券只配四成能防御吗？",
+      "back_answer": "波动太小，风险贡献不够。",
+      "back_mnemonic": "分钱不算平",
+      "back_action": "债券资金配到六成上下"
+    },
+    {
+      "id": "m06_l02_fc3",
+      "front": "债券波动翻倍还杠杆扛吗？",
+      "back_answer": "不能，低波动假设已破。",
+      "back_mnemonic": "分险才算平",
+      "back_action": "立刻降杠杆重算风险预算"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：抬水桶的假公平",
+    "caption": "资金六四，风险九一开。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "六四开，够平衡了！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "九成水会从你那边洒。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "桶翻了，平价的走远了。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of two people carrying a water bucket unevenly, one side splashing heavily, balance scale metaphor, warm paper texture, NO text in image",
+    "comic_en": "3-panel comic: investor proudly holding unbalanced bucket, calm pro measuring splashing risk, bucket tipped over while balanced carrier walks far, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m06/m06_l02_cover.webp",
+    "comic": "assets/visuals/m06/m06_l02_comic.webp"
+  }
+}

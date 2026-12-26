@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m04_l02",
+  "module_id": "m04",
+  "version": 2,
+  "title_zh": "机构订单块与假突破识别",
+  "feynman": {
+    "hook_question": "突破新高那天，为何最容易被套在山顶？",
+    "everyday_scene": "鱼塘边大鱼故意把水花溅过堤坝，岸上小鱼一窝蜂跳过去抢食，大鱼趁机把网里存货全倒给它们，自己悄悄游走。真想收货的大买家从不声张，只在安静角落留一张大订单慢慢收。",
+    "jargon_bridge": [
+      {
+        "plain": "溅过堤坝诱跳",
+        "term": "流动性扫荡 Sweep",
+        "role": "触发追涨与止损单后反手出货"
+      },
+      {
+        "plain": "安静角落大订单",
+        "term": "机构订单块 OB",
+        "role": "未成交限价单残留的回踩买点"
+      },
+      {
+        "plain": "堤坝上方小鱼群",
+        "term": "流动性池塘",
+        "role": "散户挂单密集的猎杀目标区"
+      }
+    ],
+    "mnemonic": "突破收不回是诱多，回踩订单块再上车"
+  },
+  "interactive_toy": {
+    "archetype": "orderbook_tape",
+    "title": "诱多猎杀探测仪",
+    "subtitle": "拖动突破回落与回踩确认，看假突破风险几分",
+    "output_label": "诱多风险（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "突破后回落幅度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "回踩订单块确认度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": -0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "经典假突破诱多",
+        "values": {
+          "s1": 90,
+          "s2": -70
+        },
+        "note": "冲高收长上影跌回阻力下，风险约90分"
+      },
+      {
+        "label": "真突破回踩订单块",
+        "values": {
+          "s1": -70,
+          "s2": 90
+        },
+        "note": "缩量回踩不破再起，风险约10分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "阻力上方是猎场，不是起跑线",
+    "plain_intuition": "机构出货需对手盘，故意推过阻力触发追涨与空头止损再倾泻筹码，收长上影跌回阻力下即假突破。真建仓留订单块，首次缩量回踩不破是高赔率买点。",
+    "metaphor": "突破是鱼饵，订单块是大鱼的餐桌。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "突破只认日线收盘站稳阻力上方",
+        "首次缩量回踩订单块不破再加仓",
+        "收盘跌回阻力下方底仓立即离场"
+      ],
+      "metrics_threshold": "绿灯：收盘站稳；红灯：长上影跌回阻力下"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "假突破收盘跌回阻力下反手做空",
+        "订单块首次回踩止损放其下沿低吸"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，现货或期权限定最大亏损",
+      "invalidation": "收盘重新站稳突破位上方，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "假突破扫荡的日常收割",
+    "year": "2021",
+    "signal_on_tape": "盘整三月阻力被放量大阳线突破，下午冲高回落收长上影",
+    "turning_point": "追涨者套在历史最高峰，识别扫荡者反手获高盈亏比",
+    "a9_takeaway": "收不回阻力上方，就不是突破"
+  },
+  "a9_checklist": [
+    {
+      "id": "m04_l02_c1",
+      "item": "突破后收盘是否站稳阻力上",
+      "threshold": "跌回即假突破"
+    },
+    {
+      "id": "m04_l02_c2",
+      "item": "是否留下长上影避雷针",
+      "threshold": "上影越长越危险"
+    },
+    {
+      "id": "m04_l02_c3",
+      "item": "标出启动前最后阴线订单块",
+      "threshold": "伴随大阳破前高"
+    },
+    {
+      "id": "m04_l02_c4",
+      "item": "首次回踩订单块是否缩量",
+      "threshold": "不破才低吸"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "突破阻力全仓追涨",
+      "a9_lens": "等收盘站稳或回踩订单块"
+    },
+    {
+      "retail_trap": "把长上影当洗盘扛单",
+      "a9_lens": "跌回阻力下立即离场"
+    },
+    {
+      "retail_trap": "订单块反复回踩还低吸",
+      "a9_lens": "只做首次回踩，残单会耗尽"
+    }
+  ],
+  "playable_case": {
+    "title": "堤坝上的鱼饵",
+    "codename": "扫荡之夜",
+    "briefing": "某股盘整三个月，早盘暴力推过重要阻力，散户追涨与空头止损同时涌入，下午价格冲高回落。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 暴力突破",
+        "situation": "早盘放量突破阻力，群情激奋",
+        "signals": [
+          {
+            "label": "突破",
+            "value": "冲过阻力",
+            "tone": "bull"
+          },
+          {
+            "label": "买单",
+            "value": "追涨涌入",
+            "tone": "warn"
+          },
+          {
+            "label": "收盘",
+            "value": "尚未确认",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "等日线收盘站稳再进",
+            "detail": "等日线收盘站稳再进",
+            "return_pct": 1.0,
+            "drawdown_pct": 1.0,
+            "feedback": "不确认不下注，避开猎杀区"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓试多，跌回即走",
+            "detail": "小仓试多，跌回即走",
+            "return_pct": 3.0,
+            "drawdown_pct": 3.0,
+            "feedback": "参与但把假突破风险锁死"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "全仓追涨怕踏空",
+            "detail": "全仓追涨怕踏空",
+            "return_pct": -10.0,
+            "drawdown_pct": 15.0,
+            "feedback": "正中流动性池塘，成为对手盘"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 长上影跌回",
+        "situation": "收盘跌回阻力下方，留长上影",
+        "signals": [
+          {
+            "label": "收盘",
+            "value": "跌回阻力下",
+            "tone": "bear"
+          },
+          {
+            "label": "上影",
+            "value": "避雷针",
+            "tone": "bear"
+          },
+          {
+            "label": "量能",
+            "value": "天量滞涨",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓离场保现金",
+            "detail": "底仓离场保现金",
+            "return_pct": 0.0,
+            "drawdown_pct": 1.0,
+            "feedback": "假突破确认，先保命"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "反手小仓做空",
+            "detail": "反手小仓做空",
+            "return_pct": 12.0,
+            "drawdown_pct": 3.0,
+            "feedback": "扫荡后下行空间大，赔率占优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "认定洗盘继续扛",
+            "detail": "认定洗盘继续扛",
+            "return_pct": -16.0,
+            "drawdown_pct": 22.0,
+            "feedback": "机构已出货，扛单接盘"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 订单块回踩",
+        "situation": "另一标的大阳破前高后缩量回踩启动前阴线区",
+        "signals": [
+          {
+            "label": "回踩",
+            "value": "首次缩量",
+            "tone": "bull"
+          },
+          {
+            "label": "订单块",
+            "value": "未破下沿",
+            "tone": "bull"
+          },
+          {
+            "label": "结构",
+            "value": "顺势突破",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分批低吸建底仓",
+            "detail": "分批低吸建底仓",
+            "return_pct": 9.0,
+            "drawdown_pct": 2.0,
+            "feedback": "机构残单支撑，盈亏比最佳"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "订单块低吸止损下沿",
+            "detail": "订单块低吸止损下沿",
+            "return_pct": 14.0,
+            "drawdown_pct": 3.0,
+            "feedback": "小止损博主升浪，赔率超3比1"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "怕回踩是崩盘追空",
+            "detail": "怕回踩是崩盘追空",
+            "return_pct": -11.0,
+            "drawdown_pct": 14.0,
+            "feedback": "在机构餐桌前逆势，必被碾"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "假突破扫荡与订单块回踩经典盘面",
+      "lesson_summary": "认清猎场与餐桌，赢过突破就追的情绪。",
+      "historical_event": "假突破扫荡与订单块回踩经典盘面",
+      "period": "2021",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "认清猎场与餐桌，赢过突破就追的情绪。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m04_l02_q1",
+      "scenario": "假突破扫荡的确认信号是？",
+      "options": [
+        "盘中创新高",
+        "收盘跌回阻力下留长上影",
+        "成交量放大",
+        "跳空高开"
+      ],
+      "correct_index": 1,
+      "explanation": "收不回阻力上方，突破即诱多。"
+    },
+    {
+      "id": "m04_l02_q2",
+      "scenario": "看涨订单块通常位于？",
+      "options": [
+        "最高点",
+        "启动大阳前最后阴线",
+        "跌停板",
+        "均线交叉处"
+      ],
+      "correct_index": 1,
+      "explanation": "机构未成交买单残留在该区域。"
+    },
+    {
+      "id": "m04_l02_q3",
+      "scenario": "订单块回踩几次最有效？",
+      "options": [
+        "反复多次",
+        "首次回踩",
+        "第十次",
+        "不回踩"
+      ],
+      "correct_index": 1,
+      "explanation": "残单首次吸收最强，之后耗尽。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m04_l02_fc1",
+      "front": "突破后收长上影跌回阻力下呢？",
+      "back_answer": "假突破诱多，立即离场",
+      "back_mnemonic": "突破收不回是诱多",
+      "back_action": "平多，激进者反手小仓空"
+    },
+    {
+      "id": "m04_l02_fc2",
+      "front": "大阳破前高后缩量回踩阴线区？",
+      "back_answer": "订单块支撑，低吸机会",
+      "back_mnemonic": "回踩订单块再上车",
+      "back_action": "分批买，止损放订单块下"
+    },
+    {
+      "id": "m04_l02_fc3",
+      "front": "阻力上方挂满追涨单意味着？",
+      "back_answer": "流动性池塘，猎杀目标",
+      "back_mnemonic": "阻力上方是猎场",
+      "back_action": "不追涨，等收盘站稳确认"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：鱼饵与餐桌",
+    "caption": "追突破者成鱼饵，守订单块者上桌",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "突破了，全仓冲！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "收不回，是诱多。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他套山顶，我吃回踩。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a large fish splashing bait over a dam while small fish leap, calm fisherman waiting at quiet corner, no text",
+    "comic_en": "Three-panel comic: crowd leaping over barrier chasing bait, calm trader watching long shadow fall back, crowd trapped on peak while trader buys at quiet table, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m04/m04_l02_cover.webp",
+    "comic": "assets/visuals/m04/m04_l02_comic.webp"
+  }
+}

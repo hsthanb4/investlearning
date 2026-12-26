@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m08_l04",
+  "module_id": "m08",
+  "version": 2,
+  "title_zh": "隐含波动率偏度与 VIX 恐慌指数",
+  "feynman": {
+    "hook_question": "人人最怕时，为什么反而是买点？",
+    "everyday_scene": "菜市场台风前夜，青菜被抢到天价，人人喊要断货；台风过后菜价崩回原样，早囤菜的亏、等风停再买的赚。怕得最凶那刻，价最离谱。",
+    "jargon_bridge": [
+      {
+        "plain": "台风前菜价天价",
+        "term": "VIX恐慌指数飙升",
+        "role": "全市场保险价格的温度计"
+      },
+      {
+        "plain": "怕断货抢菜",
+        "term": "波动率偏斜Skew",
+        "role": "虚值看跌常年溢价买保险"
+      },
+      {
+        "plain": "风停再买便宜",
+        "term": "恐慌黄金坑",
+        "role": "VIX破38分批抄底胜率极高"
+      }
+    ],
+    "mnemonic": "恐慌破四十，黄金坑里拾"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "恐慌温度计实验室",
+    "subtitle": "拖恐慌指数与股价涨跌，看抄底机会分",
+    "output_label": "抄底机会分(满分100)",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "恐慌指数",
+        "min": 10,
+        "max": 50,
+        "step": 1,
+        "default": 18,
+        "unit": "",
+        "weight": 1.5
+      },
+      {
+        "id": "s2",
+        "label": "股价涨跌",
+        "min": -50,
+        "max": 50,
+        "step": 5,
+        "default": 0,
+        "unit": "%",
+        "weight": -1
+      }
+    ],
+    "presets": [
+      {
+        "label": "歌舞升平低恐慌",
+        "values": {
+          "s1": 12,
+          "s2": 10
+        },
+        "note": "机会分仅8：恐慌极低人人贪婪，提前买保险"
+      },
+      {
+        "label": "黑天鹅恐慌爆表",
+        "values": {
+          "s1": 42,
+          "s2": -30
+        },
+        "note": "机会分93：恐慌破40黄金坑，分批抄底"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "VIX是别人恐惧的量化刻度尺。",
+    "plain_intuition": "虚值看跌常年溢价形成偏斜；VIX跌破13警惕贪婪买保险，飙破35-40分批抄底宽基。",
+    "metaphor": "VIX像台风警报，警报最响时菜价最离谱、机会最大。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "VIX跌破13提前买看跌保险护底仓",
+        "VIX破35分批加仓宽基底仓不梭哈",
+        "底仓单笔加仓≤净值5%分3批执行"
+      ],
+      "metrics_threshold": "绿灯VIX>35分批买；红灯VIX<13裸奔贪婪"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "VIX破38卖虚值认沽收恐慌租金",
+        "低VIX买跨式赌黑天鹅赔率≥3:1"
+      ],
+      "risk_cap": "单笔风险≤总净值1.5%，卖认沽备足接货现金",
+      "invalidation": "VIX回落至20以下或趋势证伪离场"
+    }
+  },
+  "war_story": {
+    "title": "1987黑色星期一偏斜诞生",
+    "year": "1987",
+    "signal_on_tape": "股灾前波动率曲线平坦，人人信正态分布",
+    "turning_point": "单日暴跌22.6%后虚值看跌永久溢价，偏斜刻进曲面",
+    "a9_takeaway": "崩盘恐惧百倍于慢牛，保险永远有人高价买"
+  },
+  "a9_checklist": [
+    {
+      "id": "m08_l04_c1",
+      "item": "查VIX所处极端区间",
+      "threshold": "<13或>35"
+    },
+    {
+      "id": "m08_l04_c2",
+      "item": "看期限结构是否倒挂",
+      "threshold": "倒挂抄底更佳"
+    },
+    {
+      "id": "m08_l04_c3",
+      "item": "核虚值看跌偏斜溢价",
+      "threshold": "溢价高卖方肥"
+    },
+    {
+      "id": "m08_l04_c4",
+      "item": "定分批抄底仓位计划",
+      "threshold": "分3批不梭哈"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "VIX极低时贪婪裸奔加杠杆",
+      "a9_lens": "低恐慌提前买便宜保险"
+    },
+    {
+      "retail_trap": "VIX爆表时恐慌割肉清仓",
+      "a9_lens": "破38分批抄底宽基指数"
+    },
+    {
+      "retail_trap": "把VIX当方向预测工具",
+      "a9_lens": "它是保险价格温度计非预言"
+    }
+  ],
+  "playable_case": {
+    "title": "恐慌温度计推演",
+    "codename": "黄金坑",
+    "briefing": "市场歌舞升平恐慌指数跌至极低，人人喊牛市永恒。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 极低恐慌",
+        "situation": "VIX跌破12，保险便宜无人问津，杠杆狂热",
+        "signals": [
+          {
+            "label": "VIX",
+            "value": "12",
+            "tone": "warn"
+          },
+          {
+            "label": "杠杆",
+            "value": "狂热",
+            "tone": "bear"
+          },
+          {
+            "label": "保险价",
+            "value": "极便宜",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "低价买看跌保险护底仓",
+            "detail": "低价买看跌保险护底仓",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "便宜保险防黑天鹅"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓买跨式赌跳空",
+            "detail": "小仓买跨式赌跳空",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "低IV买方赔率占优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "加杠杆裸奔追涨",
+            "detail": "加杠杆裸奔追涨",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "极低恐慌是暴风雨前夕"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 黑天鹅",
+        "situation": "突发利空股价暴跌，VIX脉冲飙破42，踩踏割肉",
+        "signals": [
+          {
+            "label": "VIX",
+            "value": "42",
+            "tone": "warn"
+          },
+          {
+            "label": "股价",
+            "value": "-30%",
+            "tone": "bear"
+          },
+          {
+            "label": "情绪",
+            "value": "踩踏",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分批抄底宽基底仓",
+            "detail": "分批抄底宽基底仓",
+            "return_pct": 4.0,
+            "drawdown_pct": 4.0,
+            "feedback": "恐慌黄金坑分批买"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓卖认沽收恐慌租金",
+            "detail": "小仓卖认沽收恐慌租金",
+            "return_pct": 11.0,
+            "drawdown_pct": 6.0,
+            "feedback": "高IV卖方租金最肥"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "恐慌清仓割肉离场",
+            "detail": "恐慌清仓割肉离场",
+            "return_pct": -10.0,
+            "drawdown_pct": 16.0,
+            "feedback": "卖在恐慌最顶点"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 恐慌消退",
+        "situation": "VIX回落至20，股价修复，抄底者浮盈丰厚",
+        "signals": [
+          {
+            "label": "VIX",
+            "value": "20",
+            "tone": "bull"
+          },
+          {
+            "label": "股价",
+            "value": "修复",
+            "tone": "bull"
+          },
+          {
+            "label": "情绪",
+            "value": "回暖",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "持有底仓享受修复",
+            "detail": "持有底仓享受修复",
+            "return_pct": 8.0,
+            "drawdown_pct": 5.0,
+            "feedback": "黄金坑买入兑现"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "止盈投机仓转底仓",
+            "detail": "止盈投机仓转底仓",
+            "return_pct": 16.0,
+            "drawdown_pct": 7.0,
+            "feedback": "恐慌租金落袋为安"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "踏空后追高买回",
+            "detail": "踏空后追高买回",
+            "return_pct": -9.0,
+            "drawdown_pct": 20.0,
+            "feedback": "低卖高买双输"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1987股灾偏斜诞生与历次VIX破38黄金坑",
+      "lesson_summary": "低恐慌买保险、高恐慌分批抄底，胜过贪婪裸奔与恐慌割肉。",
+      "historical_event": "1987股灾偏斜诞生与历次VIX破38黄金坑",
+      "period": "1987",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "低恐慌买保险、高恐慌分批抄底，胜过贪婪裸奔与恐慌割肉。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m08_l04_q1",
+      "scenario": "VIX跌破13应如何？",
+      "options": [
+        "加杠杆",
+        "提前买保险警惕贪婪",
+        "清仓",
+        "裸卖"
+      ],
+      "correct_index": 1,
+      "explanation": "极低恐慌是暴风雨前夕，保险便宜先买。"
+    },
+    {
+      "id": "m08_l04_q2",
+      "scenario": "VIX飙破40应如何？",
+      "options": [
+        "割肉",
+        "分批抄底宽基",
+        "追空",
+        "无视"
+      ],
+      "correct_index": 1,
+      "explanation": "恐慌极值黄金坑，历史胜率极高分批买。"
+    },
+    {
+      "id": "m08_l04_q3",
+      "scenario": "虚值看跌为何常年溢价？",
+      "options": [
+        "庄家操控",
+        "机构刚性买保险偏斜",
+        "流动性差",
+        "到期近"
+      ],
+      "correct_index": 1,
+      "explanation": "养老金等常年买崩盘保险刻下偏斜。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m08_l04_fc1",
+      "front": "VIX跌破13人人贪婪？",
+      "back_answer": "暴风雨前夕，保险最便宜",
+      "back_mnemonic": "恐慌破四十，黄金坑里拾",
+      "back_action": "提前买看跌保险护底仓"
+    },
+    {
+      "id": "m08_l04_fc2",
+      "front": "VIX飙破42全网踩踏？",
+      "back_answer": "恐慌黄金坑，别人恐惧我贪婪",
+      "back_mnemonic": "恐慌破四十，黄金坑里拾",
+      "back_action": "分3批抄底宽基不梭哈"
+    },
+    {
+      "id": "m08_l04_fc3",
+      "front": "虚值看跌为何总比看涨贵？",
+      "back_answer": "机构刚性买崩盘保险偏斜",
+      "back_mnemonic": "恐慌破四十，黄金坑里拾",
+      "back_action": "高溢价时卖方收租占便宜"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：台风与菜价",
+    "caption": "台风前抢菜亏，风停买菜赚",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "恐慌爆表，快割肉！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "破四十了，分批抄底。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他割在底，我黄金坑满仓。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a panic thermometer over a stormy market, vegetables priced sky-high before typhoon, warm ivory paper, NO text",
+    "comic_en": "3-panel comic: retail panic selling in storm, calm pro buying golden pit, sun returns and pro profits, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m08/m08_l04_cover.webp",
+    "comic": "assets/visuals/m08/m08_l04_comic.webp"
+  }
+}
