@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cointegration Testing & Statistical Arbitrage Pairs (协整检验与统计套利配对) — Module 05 Lesson 03", "description": "Cointegration Testing & Statistical Arbitrage Pairs (协整检验与统计套利配对) — Quantitative Multi-Factor & StatArb: Applies Engle-Granger cointegration, Augmented Dickey-Fulle…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Distinguish spurious price correlation from true long-run cointegration and estimate Ornstein-Uhlenbeck mean-reversion half-lives.", "Mastery Standard: Parameterize Z-score entry/exit bands and hard 3.5-sigma structural-break stop-losses to prevent ruin when pair relationships break.", "核心内容：深刻理解伪相关与长期协整（Cointegration）的本质区别。", "掌握标准：熟练设定 3.5 倍标准差结构断裂硬止损"]}</script>
 </head>
 <body>
@@ -107,6 +107,24 @@
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();

@@ -1,0 +1,1248 @@
+/* ===================================================================
+   InvestLearning — A9 Practical Dojo & Dual-Track Editorial Styles
+   Harmonized with warm ivory paper (#FBF8F3), terracotta (#CC5A36),
+   spruce green (#5F7355), slate blue (#486A7D), graphite (#1F1E1B)
+   Supports both light and [data-theme="dark"] modes + 390px mobile.
+   =================================================================== */
+
+:root {
+  --dojo-paper: #fbf8f3;
+  --dojo-paper-alt: #f5efe6;
+  --dojo-card: #ffffff;
+  --dojo-ink: #1f1e1b;
+  --dojo-ink-secondary: #4a4741;
+  --dojo-ink-muted: #767168;
+  --dojo-border: rgba(31, 30, 27, 0.11);
+  --dojo-border-strong: rgba(31, 30, 27, 0.2);
+
+  --dojo-terracotta: #cc5a36;
+  --dojo-terracotta-hover: #b34928;
+  --dojo-terracotta-soft: rgba(204, 90, 54, 0.09);
+  --dojo-terracotta-border: rgba(204, 90, 54, 0.28);
+
+  --dojo-spruce: #5f7355;
+  --dojo-spruce-soft: rgba(95, 115, 85, 0.1);
+  --dojo-spruce-border: rgba(95, 115, 85, 0.3);
+
+  --dojo-slate: #486a7d;
+  --dojo-slate-soft: rgba(72, 106, 125, 0.1);
+  --dojo-slate-border: rgba(72, 106, 125, 0.28);
+
+  --dojo-amber: #a86b1d;
+  --dojo-amber-soft: rgba(168, 107, 29, 0.11);
+  --dojo-crimson: #a8322d;
+  --dojo-crimson-soft: rgba(168, 50, 45, 0.1);
+
+  --dojo-serif: "Iowan Old Style", "Georgia", "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+}
+
+[data-theme="dark"] {
+  --dojo-paper: #141519;
+  --dojo-paper-alt: #1b1d23;
+  --dojo-card: #111216;
+  --dojo-ink: #f3f1ec;
+  --dojo-ink-secondary: #c4c0b7;
+  --dojo-ink-muted: #8f8b83;
+  --dojo-border: rgba(243, 241, 236, 0.11);
+  --dojo-border-strong: rgba(243, 241, 236, 0.22);
+
+  --dojo-terracotta: #e07a58;
+  --dojo-terracotta-hover: #ea9173;
+  --dojo-terracotta-soft: rgba(224, 122, 88, 0.14);
+  --dojo-terracotta-border: rgba(224, 122, 88, 0.36);
+
+  --dojo-spruce: #89a87a;
+  --dojo-spruce-soft: rgba(137, 168, 122, 0.14);
+  --dojo-spruce-border: rgba(137, 168, 122, 0.35);
+
+  --dojo-slate: #7ca7bf;
+  --dojo-slate-soft: rgba(124, 167, 191, 0.14);
+  --dojo-slate-border: rgba(124, 167, 191, 0.34);
+
+  --dojo-amber: #d9a04e;
+  --dojo-amber-soft: rgba(217, 160, 78, 0.14);
+  --dojo-crimson: #e06c65;
+  --dojo-crimson-soft: rgba(224, 108, 101, 0.14);
+}
+
+/* ===================================================================
+   1. Homepage A6 -> A9 Barbell Compounding Dojo Panel
+   =================================================================== */
+.dojo-overview-panel {
+  background: var(--dojo-paper);
+  border: 1px solid var(--dojo-border);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 36px;
+  color: var(--dojo-ink);
+  box-shadow: 0 2px 10px rgba(31, 30, 27, 0.04);
+}
+
+.dojo-overview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--dojo-border);
+}
+
+.dojo-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dojo-terracotta);
+  margin-bottom: 6px;
+}
+
+.dojo-overview-title {
+  font-family: var(--dojo-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--dojo-ink);
+  margin: 0 0 8px 0;
+}
+
+.dojo-overview-sub {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--dojo-ink-secondary);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.dojo-backup-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dojo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--dojo-border-strong);
+  background: var(--dojo-card);
+  color: var(--dojo-ink);
+  text-decoration: none;
+  transition: all 0.16s ease;
+  font-family: var(--font-sans);
+}
+
+.dojo-btn:hover {
+  border-color: var(--dojo-terracotta);
+  color: var(--dojo-terracotta);
+}
+
+.dojo-btn-primary {
+  background: var(--dojo-terracotta);
+  border-color: var(--dojo-terracotta);
+  color: #ffffff;
+}
+
+.dojo-btn-primary:hover {
+  background: var(--dojo-terracotta-hover);
+  border-color: var(--dojo-terracotta-hover);
+  color: #ffffff;
+}
+
+/* 4-Stage A6 -> A9 Ladder */
+.dojo-ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dojo-stage-card {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 14px 15px;
+  position: relative;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.dojo-stage-card.is-current {
+  border-color: var(--dojo-terracotta);
+  box-shadow: 0 0 0 1px var(--dojo-terracotta-soft), 0 4px 14px rgba(204, 90, 54, 0.08);
+}
+
+.dojo-stage-card.is-unlocked {
+  border-color: var(--dojo-spruce-border);
+}
+
+.dojo-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.dojo-stage-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--dojo-paper-alt);
+  color: var(--dojo-slate);
+}
+
+.dojo-stage-card.is-current .dojo-stage-code {
+  background: var(--dojo-terracotta);
+  color: #ffffff;
+}
+
+.dojo-stage-card.is-unlocked .dojo-stage-code {
+  background: var(--dojo-spruce);
+  color: #ffffff;
+}
+
+.dojo-stage-status {
+  font-size: 0.72rem;
+  color: var(--dojo-ink-muted);
+  font-family: var(--font-mono);
+}
+
+.dojo-stage-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--dojo-ink);
+  margin-bottom: 4px;
+}
+
+.dojo-stage-desc {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--dojo-ink-muted);
+}
+
+/* Telemetry Strip */
+.dojo-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.dojo-stat-box {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+.dojo-stat-label {
+  font-size: 0.75rem;
+  color: var(--dojo-ink-muted);
+  margin-bottom: 4px;
+}
+
+.dojo-stat-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--dojo-ink);
+}
+
+.dojo-stat-sub {
+  font-size: 0.74rem;
+  color: var(--dojo-ink-muted);
+  margin-top: 3px;
+}
+
+.dojo-progress-track {
+  height: 5px;
+  background: var(--dojo-paper-alt);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 7px;
+}
+
+.dojo-progress-fill {
+  height: 100%;
+  background: var(--dojo-spruce);
+  border-radius: 9999px;
+  transition: width 0.25s ease;
+}
+
+/* Module 01 Quick Launch Grid */
+.dojo-quick-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.dojo-quick-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dojo-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dojo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.dojo-pill-terracotta {
+  background: var(--dojo-terracotta-soft);
+  color: var(--dojo-terracotta);
+  border: 1px solid var(--dojo-terracotta-border);
+}
+
+.dojo-pill-spruce {
+  background: var(--dojo-spruce-soft);
+  color: var(--dojo-spruce);
+  border: 1px solid var(--dojo-spruce-border);
+}
+
+.dojo-pill-slate {
+  background: var(--dojo-slate-soft);
+  color: var(--dojo-slate);
+  border: 1px solid var(--dojo-slate-border);
+}
+
+.dojo-m01-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dojo-lesson-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 13px;
+  cursor: pointer;
+  color: var(--dojo-ink);
+  text-decoration: none;
+  transition: all 0.16s ease;
+  font-family: var(--font-sans);
+}
+
+.dojo-lesson-card:hover {
+  border-color: var(--dojo-terracotta);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(31, 30, 27, 0.06);
+}
+
+.dojo-lesson-card.is-cleared {
+  border-color: var(--dojo-spruce-border);
+  background: linear-gradient(180deg, var(--dojo-card) 0%, var(--dojo-spruce-soft) 100%);
+}
+
+.dojo-lesson-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.dojo-lesson-card-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--dojo-ink);
+  margin-bottom: 8px;
+}
+
+.dojo-lesson-card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--dojo-ink-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* ===================================================================
+   2. Lesson Dual-Track Mode Switcher
+   =================================================================== */
+.dojo-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--dojo-paper);
+  border: 1px solid var(--dojo-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 0 0 22px 0;
+}
+
+.dojo-mode-switch {
+  display: inline-flex;
+  background: var(--dojo-paper-alt);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.dojo-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--dojo-ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dojo-mode-btn:hover {
+  color: var(--dojo-ink);
+}
+
+.dojo-mode-btn.active {
+  background: var(--dojo-card);
+  color: var(--dojo-terracotta);
+  box-shadow: 0 1px 4px rgba(31, 30, 27, 0.08);
+}
+
+.dojo-mode-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--dojo-ink-muted);
+}
+
+/* ===================================================================
+   3. Practical Mode Editorial Sections
+   =================================================================== */
+.dojo-practical-root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--dojo-ink);
+  margin-bottom: 28px;
+}
+
+.dojo-card {
+  background: var(--dojo-paper);
+  border: 1px solid var(--dojo-border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.dojo-card-white {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.dojo-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.dojo-sec-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dojo-slate);
+}
+
+.dojo-sec-title {
+  font-family: var(--dojo-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--dojo-ink);
+  margin: 4px 0 0 0;
+  line-height: 1.35;
+}
+
+/* Visual Hero & Lazy Video Card */
+.dojo-media-card {
+  background: var(--dojo-paper);
+  border: 1px solid var(--dojo-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dojo-media-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--dojo-paper-alt);
+  overflow: hidden;
+}
+
+.dojo-media-stage img,
+.dojo-media-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dojo-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(31, 30, 27, 0.02) 45%, rgba(31, 30, 27, 0.68) 100%);
+}
+
+.dojo-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(251, 248, 243, 0.96);
+  color: #1f1e1b;
+  border: 1px solid rgba(31, 30, 27, 0.16);
+  border-radius: 9999px;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.dojo-play-btn:hover {
+  transform: scale(1.02);
+  background: #ffffff;
+  color: var(--dojo-terracotta);
+}
+
+.dojo-media-caption {
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--dojo-ink-secondary);
+  border-top: 1px solid var(--dojo-border);
+}
+
+/* TLDR Intuition Card */
+.dojo-hook-quote {
+  font-family: var(--dojo-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--dojo-terracotta);
+  padding-left: 16px;
+  border-left: 3px solid var(--dojo-terracotta);
+  margin: 0 0 14px 0;
+}
+
+.dojo-intuition-text {
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--dojo-ink);
+  margin: 0 0 14px 0;
+}
+
+.dojo-metaphor-box {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.89rem;
+  line-height: 1.68;
+  color: var(--dojo-ink-secondary);
+}
+
+.dojo-metaphor-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dojo-slate);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+}
+
+/* Barbell 80/20 Two-Column Playbook */
+.dojo-barbell-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dojo-barbell-col {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dojo-barbell-core {
+  border-top: 3px solid var(--dojo-spruce);
+}
+
+.dojo-barbell-spec {
+  border-top: 3px solid var(--dojo-terracotta);
+}
+
+.dojo-barbell-col h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--dojo-ink);
+}
+
+.dojo-bullet-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: var(--dojo-ink-secondary);
+}
+
+.dojo-threshold-box {
+  margin-top: auto;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background: var(--dojo-spruce-soft);
+  border: 1px solid var(--dojo-spruce-border);
+  color: var(--dojo-ink);
+}
+
+.dojo-redline-box {
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background: var(--dojo-terracotta-soft);
+  border: 1px solid var(--dojo-terracotta-border);
+  color: var(--dojo-ink);
+}
+
+.dojo-invalidation-box {
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  background: var(--dojo-paper-alt);
+  border: 1px solid var(--dojo-border);
+  color: var(--dojo-ink-secondary);
+}
+
+/* War Story + Comic Diptych */
+.dojo-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.dojo-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dojo-dossier-cell {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 14px 15px;
+}
+
+.dojo-dossier-cell-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dojo-slate);
+  margin-bottom: 6px;
+}
+
+.dojo-dossier-cell p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--dojo-ink-secondary);
+}
+
+.dojo-comic-frame {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dojo-comic-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--dojo-paper-alt);
+}
+
+.dojo-comic-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dojo-comic-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--dojo-border);
+}
+
+.dojo-comic-label-cell {
+  padding: 10px 14px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dojo-comic-label-cell.is-left {
+  background: var(--dojo-terracotta-soft);
+  color: var(--dojo-terracotta);
+  border-right: 1px solid var(--dojo-border);
+}
+
+.dojo-comic-label-cell.is-right {
+  background: var(--dojo-spruce-soft);
+  color: var(--dojo-spruce);
+}
+
+.dojo-comic-caption {
+  padding: 11px 16px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--dojo-ink-secondary);
+  border-top: 1px solid var(--dojo-border);
+  text-align: center;
+}
+
+/* Checklist & Pitfalls */
+.dojo-checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dojo-check-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dojo-check-item:hover {
+  border-color: var(--dojo-spruce-border);
+}
+
+.dojo-check-item.is-checked {
+  background: var(--dojo-spruce-soft);
+  border-color: var(--dojo-spruce-border);
+}
+
+.dojo-check-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dojo-check-left input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--dojo-spruce);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dojo-check-text {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--dojo-ink);
+}
+
+.dojo-check-item.is-checked .dojo-check-text {
+  text-decoration: line-through;
+  color: var(--dojo-ink-muted);
+}
+
+.dojo-threshold-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dojo-slate);
+  background: var(--dojo-slate-soft);
+  border: 1px solid var(--dojo-slate-border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dojo-pitfalls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.dojo-pitfall-card {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dojo-pitfall-trap {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--dojo-ink-secondary);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--dojo-border-strong);
+}
+
+.dojo-pitfall-lens {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--dojo-ink);
+}
+
+.dojo-tag-bad {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--dojo-crimson);
+  margin-bottom: 4px;
+}
+
+.dojo-tag-good {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--dojo-spruce);
+  margin-bottom: 4px;
+}
+
+/* ===================================================================
+   4. Playable 3-Round Historical Case Simulator
+   =================================================================== */
+.dojo-sim-card {
+  background: var(--dojo-paper);
+  border: 1px solid var(--dojo-border-strong);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.dojo-sim-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dojo-hud-cell {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+.dojo-hud-label {
+  font-size: 0.72rem;
+  color: var(--dojo-ink-muted);
+  margin-bottom: 3px;
+}
+
+.dojo-hud-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--dojo-ink);
+}
+
+.dojo-hud-val.is-pos {
+  color: var(--dojo-spruce);
+}
+
+.dojo-hud-val.is-neg {
+  color: var(--dojo-crimson);
+}
+
+.dojo-equity-chart-wrap {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.dojo-sim-briefing {
+  background: var(--dojo-card);
+  border-left: 3px solid var(--dojo-slate);
+  border-radius: 0 10px 10px 0;
+  padding: 13px 16px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--dojo-ink-secondary);
+  margin-bottom: 16px;
+}
+
+.dojo-signals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px 0;
+}
+
+.dojo-signal-card {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.dojo-signal-label {
+  font-size: 0.74rem;
+  color: var(--dojo-ink-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dojo-sig-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--dojo-slate);
+}
+
+.dojo-sig-dot.tone-bull { background: var(--dojo-spruce); }
+.dojo-sig-dot.tone-bear { background: var(--dojo-crimson); }
+.dojo-sig-dot.tone-warn { background: var(--dojo-amber); }
+
+.dojo-signal-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--dojo-ink);
+}
+
+.dojo-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dojo-choice-btn {
+  text-align: left;
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border-strong);
+  border-radius: 11px;
+  padding: 15px;
+  cursor: pointer;
+  color: var(--dojo-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.16s ease;
+  font-family: var(--font-sans);
+}
+
+.dojo-choice-btn:hover:not(:disabled) {
+  border-color: var(--dojo-terracotta);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(31, 30, 27, 0.06);
+}
+
+.dojo-choice-btn:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+.dojo-choice-btn.is-selected {
+  opacity: 1;
+  border-color: var(--dojo-terracotta);
+  background: var(--dojo-terracotta-soft);
+}
+
+.dojo-choice-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--dojo-ink);
+}
+
+.dojo-choice-detail {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--dojo-ink-secondary);
+}
+
+.dojo-round-feedback {
+  margin-top: 16px;
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border-strong);
+  border-radius: 11px;
+  padding: 16px;
+}
+
+.dojo-round-feedback-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.dojo-reveal-card {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-spruce-border);
+  border-top: 3px solid var(--dojo-terracotta);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dojo-reveal-badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.dojo-diagnosis-box {
+  background: var(--dojo-paper);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+/* ===================================================================
+   5. Situational Quick Quiz
+   =================================================================== */
+.dojo-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dojo-quiz-item {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.dojo-quiz-q {
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--dojo-ink);
+  margin: 0 0 12px 0;
+}
+
+.dojo-quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dojo-quiz-opt {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--dojo-border-strong);
+  background: var(--dojo-paper);
+  color: var(--dojo-ink);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: var(--font-sans);
+}
+
+.dojo-quiz-opt:hover:not(:disabled) {
+  border-color: var(--dojo-slate);
+  background: var(--dojo-card);
+}
+
+.dojo-quiz-opt.is-correct {
+  background: var(--dojo-spruce-soft);
+  border-color: var(--dojo-spruce);
+  color: var(--dojo-ink);
+  font-weight: 600;
+}
+
+.dojo-quiz-opt.is-wrong {
+  background: var(--dojo-crimson-soft);
+  border-color: var(--dojo-crimson);
+  color: var(--dojo-ink);
+}
+
+.dojo-quiz-explain {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--dojo-paper);
+  border-left: 3px solid var(--dojo-spruce);
+  font-size: 0.85rem;
+  line-height: 1.62;
+  color: var(--dojo-ink-secondary);
+}
+
+.dojo-bridge-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--dojo-paper-alt);
+  border: 1px solid var(--dojo-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.dojo-is-hidden {
+  display: none !important;
+}
+
+/* ===================================================================
+   6. Mobile Responsive (390px Viewport Polish)
+   =================================================================== */
+@media (max-width: 1080px) {
+  .dojo-m01-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dojo-ladder-grid,
+  .dojo-stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dojo-overview-panel,
+  .dojo-card,
+  .dojo-card-white,
+  .dojo-sim-card {
+    padding: 16px;
+  }
+  .dojo-barbell-grid,
+  .dojo-dossier-grid,
+  .dojo-pitfalls-grid,
+  .dojo-choices-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dojo-sim-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dojo-m01-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dojo-check-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dojo-mode-bar {
+    padding: 10px 12px;
+  }
+  .dojo-mode-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dojo-mode-btn {
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 0.8rem;
+  }
+  .dojo-comic-labels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dojo-comic-label-cell.is-left {
+    border-right: none;
+    border-bottom: 1px solid var(--dojo-border);
+  }
+}
+
+@media (max-width: 480px) {
+  .dojo-ladder-grid,
+  .dojo-stats-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dojo-overview-title {
+    font-size: 1.3rem;
+  }
+  .dojo-play-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
