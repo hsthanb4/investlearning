@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m07_l04",
+  "module_id": "m07",
+  "version": 2,
+  "title_zh": "概率思维与正期望决策系统",
+  "feynman": {
+    "hook_question": "赌场老板为何从不猜下一把红黑？",
+    "everyday_scene": "夜市套圈摊主不猜你下个圈套中啥，他只知道一百个圈卖出去，奖品成本占三成，剩下全是赚。客人盯着单个圈祈祷，摊主盯着一百个圈收钱。",
+    "jargon_bridge": [
+      {
+        "plain": "一百个圈的账",
+        "term": "大数定律",
+        "role": "重复足够多次期望必然兑现"
+      },
+      {
+        "plain": "奖品成本占三成",
+        "term": "数学期望E",
+        "role": "E≥0.20R才批准开仓"
+      },
+      {
+        "plain": "客人盯单个圈",
+        "term": "单次预测执念",
+        "role": "散户痛苦与推翻系统的根源"
+      }
+    ],
+    "mnemonic": "别猜单把红黑，要做开赌场的人"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "期望值准入计算器",
+    "subtitle": "E=赢贡献-亏贡献，过0.20才做",
+    "output_label": "期望E(门槛0.20)",
+    "output_unit": "R",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "赢贡献胜率×赔率",
+        "min": 0,
+        "max": 3,
+        "step": 0.1,
+        "default": 1.2,
+        "unit": "R",
+        "weight": 1
+      },
+      {
+        "id": "s2",
+        "label": "亏贡献1-胜率",
+        "min": 0,
+        "max": 1,
+        "step": 0.1,
+        "default": 0.6,
+        "unit": "R",
+        "weight": -1
+      }
+    ],
+    "presets": [
+      {
+        "label": "胜率40%赔率3倍",
+        "values": {
+          "s1": 1.2,
+          "s2": 0.6
+        },
+        "note": "E=1.2-0.6=0.6R，远过0.20门槛可做"
+      },
+      {
+        "label": "胜率90%赔率0.1倍",
+        "values": {
+          "s1": 0.09,
+          "s2": 0.1
+        },
+        "note": "E=0.09-0.1≈0R，低于门槛坚决不做"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "把自己重塑成行走的赌场",
+    "plain_intuition": "单笔涨跌不可预测，但期望E=p×b-(1-p)可计算。只做E≥0.20R的交易，锁死单笔风险，重复一百次大数定律替你收税。",
+    "metaphor": "夜市套圈摊主不猜你下个圈套中啥，他只知道一百个圈卖出去，奖品成本占三成，剩下全是赚。客人盯着单个圈祈祷，摊主盯着一百个圈收钱。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓定投不预测单日涨跌，按计划执行",
+        "底仓调仓只在期望为正时分批进行",
+        "单笔风险锁死≤净值1%，重复执行"
+      ],
+      "metrics_threshold": "绿灯E≥0.20R；红灯E<0.20坚决放弃"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "胜率40%赔率≥3:1的非对称机会",
+        "期望E≥0.20R才批准投机仓开仓"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，凯利仓位打折使用",
+      "invalidation": "期望跌破0.20R或样本证伪立即停做"
+    }
+  },
+  "war_story": {
+    "title": "赌场轮盘的概率税",
+    "year": "2000",
+    "signal_on_tape": "轮盘含0与00绿格，赌场优势约2.7%-5.26%，单次结果完全随机",
+    "turning_point": "道格拉斯指出赌场不猜红黑，靠大数定律在一万次重复中抽走筹码",
+    "a9_takeaway": "只做正期望，单笔输赢不重要"
+  },
+  "a9_checklist": [
+    {
+      "id": "m07_l04_c1",
+      "item": "开仓前计算期望得分E",
+      "threshold": "E≥0.20R才做"
+    },
+    {
+      "id": "m07_l04_c2",
+      "item": "评估胜率p与赔率b",
+      "threshold": "两项必填日志"
+    },
+    {
+      "id": "m07_l04_c3",
+      "item": "单笔风险锁死不放大",
+      "threshold": "≤净值1.5%"
+    },
+    {
+      "id": "m07_l04_c4",
+      "item": "样本不足不推翻系统",
+      "threshold": "≥30笔再评估"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "执念预测明天单只涨跌",
+      "a9_lens": "只算期望，单笔随机不纠结"
+    },
+    {
+      "retail_trap": "高胜率微赔率期望近零",
+      "a9_lens": "赔率≥3:1期望过门槛才做"
+    },
+    {
+      "retail_trap": "连亏几笔就推翻系统找玄学",
+      "a9_lens": "大样本评估，大数定律需重复"
+    }
+  ],
+  "playable_case": {
+    "title": "套圈摊主的账本",
+    "codename": "概率收税",
+    "briefing": "两个机会摆在面前：一个胜率90%赔率0.1倍，一个胜率40%赔率3倍，你只能选一个系统重复做。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 选系统",
+        "situation": "高胜率小赚很诱人，低胜率大赔率看着难受。",
+        "signals": [
+          {
+            "label": "机会A期望",
+            "value": "约0R",
+            "tone": "bear"
+          },
+          {
+            "label": "机会B期望",
+            "value": "0.6R",
+            "tone": "bull"
+          },
+          {
+            "label": "期望门槛",
+            "value": "0.20R",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "选B小仓重复，单笔风险1%",
+            "detail": "选B小仓重复，单笔风险1%",
+            "return_pct": 10.0,
+            "drawdown_pct": 4.0,
+            "feedback": "期望为正，大数定律替你收税"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "选B投机仓，风险封顶1.5%",
+            "detail": "选B投机仓，风险封顶1.5%",
+            "return_pct": 16.0,
+            "drawdown_pct": 6.0,
+            "feedback": "非对称赔率加风险封顶"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "选A重仓，觉得稳赚不赔",
+            "detail": "选A重仓，觉得稳赚不赔",
+            "return_pct": -14.0,
+            "drawdown_pct": 20.0,
+            "feedback": "期望近零，一次大亏全吐回"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 连亏考验",
+        "situation": "正期望系统连亏4笔，你开始怀疑想换玄学指标。",
+        "signals": [
+          {
+            "label": "连亏",
+            "value": "4笔",
+            "tone": "bear"
+          },
+          {
+            "label": "系统期望",
+            "value": "E=0.6R",
+            "tone": "bull"
+          },
+          {
+            "label": "样本量",
+            "value": "仅12笔",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "坚持系统，样本到30笔再评",
+            "detail": "坚持系统，样本到30笔再评",
+            "return_pct": 8.0,
+            "drawdown_pct": 5.0,
+            "feedback": "连亏是概率的正常呼吸"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "仓位不变，记录每笔过程",
+            "detail": "仓位不变，记录每笔过程",
+            "return_pct": 12.0,
+            "drawdown_pct": 6.0,
+            "feedback": "不放大不放弃，重复收税"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "推翻系统，追热点预测涨跌",
+            "detail": "推翻系统，追热点预测涨跌",
+            "return_pct": -16.0,
+            "drawdown_pct": 22.0,
+            "feedback": "回到赌徒心态猜红黑"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 大数兑现",
+        "situation": "执行100笔后，期望兑现，净值平稳上行。",
+        "signals": [
+          {
+            "label": "样本量",
+            "value": "100笔",
+            "tone": "bull"
+          },
+          {
+            "label": "实际胜率",
+            "value": "接近40%",
+            "tone": "bull"
+          },
+          {
+            "label": "净值曲线",
+            "value": "平稳上行",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "继续按期望准入重复执行",
+            "detail": "继续按期望准入重复执行",
+            "return_pct": 18.0,
+            "drawdown_pct": 5.0,
+            "feedback": "行走的赌场，概率税持续到账"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "验证后适度放大投机仓",
+            "detail": "验证后适度放大投机仓",
+            "return_pct": 24.0,
+            "drawdown_pct": 7.0,
+            "feedback": "大样本验证后放大真优势"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "嫌慢，单笔梭哈预测大涨",
+            "detail": "嫌慢，单笔梭哈预测大涨",
+            "return_pct": -22.0,
+            "drawdown_pct": 30.0,
+            "feedback": "抛弃概率税回到单次赌博"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "道格拉斯《交易心理学》赌场概率优势",
+      "lesson_summary": "正期望重复一百次，哑铃纪律像赌场收税胜过猜涨跌",
+      "historical_event": "道格拉斯《交易心理学》赌场概率优势",
+      "period": "2000",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "正期望重复一百次，哑铃纪律像赌场收税胜过猜涨跌",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m07_l04_q1",
+      "scenario": "胜率40%赔率3倍，期望E约多少？",
+      "options": [
+        "-0.6R",
+        "0.6R",
+        "1.2R",
+        "0R"
+      ],
+      "correct_index": 1,
+      "explanation": "E=0.4×3-0.6=0.6R，过0.20门槛"
+    },
+    {
+      "id": "m07_l04_q2",
+      "scenario": "赌场老板不猜红黑靠什么赚钱？",
+      "options": [
+        "内幕",
+        "大数定律概率优势",
+        "运气",
+        "预测"
+      ],
+      "correct_index": 1,
+      "explanation": "微弱优势重复一万次成概率税"
+    },
+    {
+      "id": "m07_l04_q3",
+      "scenario": "正期望系统连亏4笔该怎么做？",
+      "options": [
+        "推翻系统",
+        "加倍翻本",
+        "坚持到大样本评估",
+        "换玄学"
+      ],
+      "correct_index": 2,
+      "explanation": "连亏是正常方差，样本够再评"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m07_l04_fc1",
+      "front": "想预测明天大盘涨跌？",
+      "back_answer": "单次随机，只算期望值",
+      "back_mnemonic": "别猜单把红黑，要做开赌场的人",
+      "back_action": "E≥0.20R才开仓，否则放弃"
+    },
+    {
+      "id": "m07_l04_fc2",
+      "front": "高胜率微赔率机会诱人？",
+      "back_answer": "期望近零，一次大亏全吐",
+      "back_mnemonic": "别猜单把红黑，要做开赌场的人",
+      "back_action": "算E不过门槛坚决不做"
+    },
+    {
+      "id": "m07_l04_fc3",
+      "front": "正期望系统连亏想放弃？",
+      "back_answer": "连亏是概率正常呼吸",
+      "back_mnemonic": "别猜单把红黑，要做开赌场的人",
+      "back_action": "坚持30笔样本再评估系统"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：赌徒与赌场",
+    "caption": "赌徒猜红黑失眠，赌场喝咖啡收税",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "恐慌/盲目",
+        "bubble": "下一把必出红色！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我只做正期望，重复收税。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他全归赌场，我喝咖啡收税。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a calm carnival ring-toss stall owner counting coins while anxious customers pray over single rings, NO text in image",
+    "comic_en": "3-panel comic: panel1 gambler frantically predicting roulette red or black, panel2 calm casino owner sipping coffee watching probability edge, panel3 gambler empty pockets while casino owner collects tax-like chips, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m07/m07_l04_cover.webp",
+    "comic": "assets/visuals/m07/m07_l04_comic.webp"
+  }
+}

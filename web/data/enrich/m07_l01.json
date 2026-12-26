@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m07_l01",
+  "module_id": "m07",
+  "version": 2,
+  "title_zh": "前景理论与处置效应克服",
+  "feynman": {
+    "hook_question": "为什么赚5%想跑，亏20%却敢死扛？",
+    "everyday_scene": "摆摊卖西瓜，刚赚五块就怕烂在手里赶紧贱卖；亏了二十却舍不得扔，抱着烂瓜等涨价，最后整车发臭。不是瓜变了，是心被那点小赚和大亏牵着走。",
+    "jargon_bridge": [
+      {
+        "plain": "刚赚五块就贱卖",
+        "term": "处置效应",
+        "role": "浮盈急卖、浮亏死扛的本能"
+      },
+      {
+        "plain": "抱着烂瓜等涨价",
+        "term": "损失厌恶",
+        "role": "亏的痛约是赚的2.25倍"
+      },
+      {
+        "plain": "进价那条线",
+        "term": "参考点",
+        "role": "盈亏感知以成本为零点切换"
+      }
+    ],
+    "mnemonic": "小赚别慌跑，大亏别装睡"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "亏的痛有几倍？",
+    "subtitle": "同等幅度拖盈亏，看痛感锚在2.25倍",
+    "output_label": "亏痛相对赚乐倍数",
+    "output_unit": "倍",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "浮盈幅度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.05
+      },
+      {
+        "id": "s2",
+        "label": "浮亏幅度",
+        "min": -100,
+        "max": 0,
+        "step": 5,
+        "default": -20,
+        "unit": "%",
+        "weight": -0.0625
+      }
+    ],
+    "presets": [
+      {
+        "label": "同赚同亏20%",
+        "values": {
+          "s1": 20,
+          "s2": -20
+        },
+        "note": "同等幅度下，亏的痛约是赚的快感2.25倍"
+      },
+      {
+        "label": "赚5%跑亏20%扛",
+        "values": {
+          "s1": 5,
+          "s2": -20
+        },
+        "note": "小赚的乐压不住大亏的痛，于是卖盈扛亏"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "大脑天生卖盈扛亏，纪律必须反着来",
+    "plain_intuition": "盈利时怕回吐急着卖，亏损时怕认错死扛甚至加仓。把卖出决定提前写成条件单，交给规则执行，不交给当下情绪。",
+    "metaphor": "情绪是烂瓜贩子，条件单是冷库管理员"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "买入即设止损单，单笔风险≤总净值1%",
+        "浮盈达20%只上移止损，不手动清仓",
+        "每周复盘卖盈扛亏次数，目标降至0"
+      ],
+      "metrics_threshold": "绿灯：止损单覆盖100%；红灯：任一持仓无止损"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "趋势突破后回踩确认，赔率≥3:1才入场",
+        "浮盈翻倍后移动止损锁利，让利润奔跑"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，现货仓位反推，禁裸卖期权",
+      "invalidation": "跌破预设止损或逻辑证伪，当日无条件离场"
+    }
+  },
+  "war_story": {
+    "title": "奥丁一万账户交割单",
+    "year": "1998",
+    "signal_on_tape": "散户卖出盈利股概率比卖出亏损股高50%以上，牛股早卖、垃圾股死抱",
+    "turning_point": "处置效应被实证命名：小赚不断、一次重亏打回原形，问题不在选股在卖出纪律",
+    "a9_takeaway": "止损单下单时就挂好，永不撤销"
+  },
+  "a9_checklist": [
+    {
+      "id": "m07_l01_c1",
+      "item": "每笔买入同步挂止损单",
+      "threshold": "覆盖率100%"
+    },
+    {
+      "id": "m07_l01_c2",
+      "item": "浮盈不手动清仓只移止损",
+      "threshold": "上移幅度≥10%"
+    },
+    {
+      "id": "m07_l01_c3",
+      "item": "浮亏禁加仓摊平成本",
+      "threshold": "加仓次数=0"
+    },
+    {
+      "id": "m07_l01_c4",
+      "item": "周复盘处置效应次数",
+      "threshold": "卖盈扛亏=0次"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "赚5%提心吊胆立刻落袋",
+      "a9_lens": "上移止损锁利，让趋势跑完"
+    },
+    {
+      "retail_trap": "亏20%心安理得装死死扛",
+      "a9_lens": "条件单自动止损，不靠意志力"
+    },
+    {
+      "retail_trap": "浮亏加仓摊平幻想回本",
+      "a9_lens": "只在浮盈且逻辑强化时加仓"
+    }
+  ],
+  "playable_case": {
+    "title": "烂瓜摊主的抉择",
+    "codename": "处置陷阱",
+    "briefing": "你持有两只标的，一只浮盈6%趋势向上，一只浮亏18%基本面转弱，消息面平静。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 小赚诱惑",
+        "situation": "盈利标的涨6%，你怕回吐；亏损标的跌18%，你想等回本。",
+        "signals": [
+          {
+            "label": "盈利标的趋势",
+            "value": "向上",
+            "tone": "bull"
+          },
+          {
+            "label": "亏损标的基本面",
+            "value": "转弱",
+            "tone": "bear"
+          },
+          {
+            "label": "止损单状态",
+            "value": "已挂",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "移止损持有，亏仓触发离场",
+            "detail": "移止损持有，亏仓触发离场",
+            "return_pct": 6.5,
+            "drawdown_pct": 3.0,
+            "feedback": "反处置效应：让利润跑，砍掉烂仓"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "盈利仓小幅加仓并锁止损",
+            "detail": "盈利仓小幅加仓并锁止损",
+            "return_pct": 14.0,
+            "drawdown_pct": 5.5,
+            "feedback": "顺势加仓且风险封顶，赔率占优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "卖掉盈利仓，亏损仓加仓摊平",
+            "detail": "卖掉盈利仓，亏损仓加仓摊平",
+            "return_pct": -12.0,
+            "drawdown_pct": 18.0,
+            "feedback": "经典卖盈扛亏，烂瓜越抱越臭"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 回调考验",
+        "situation": "盈利标的回调4%，亏损标的反弹3%，情绪开始动摇。",
+        "signals": [
+          {
+            "label": "盈利标的回调",
+            "value": "-4%",
+            "tone": "warn"
+          },
+          {
+            "label": "亏损标的反弹",
+            "value": "+3%",
+            "tone": "bull"
+          },
+          {
+            "label": "趋势结构",
+            "value": "未破",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "守止损不动，不追反弹",
+            "detail": "守止损不动，不追反弹",
+            "return_pct": 5.0,
+            "drawdown_pct": 4.0,
+            "feedback": "回调不是卖出理由，规则说了算"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "回调处限价加仓小仓",
+            "detail": "回调处限价加仓小仓",
+            "return_pct": 11.0,
+            "drawdown_pct": 6.0,
+            "feedback": "赔率改善时加仓，止损同步上移"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "清仓盈利仓追亏损反弹",
+            "detail": "清仓盈利仓追亏损反弹",
+            "return_pct": -9.0,
+            "drawdown_pct": 15.0,
+            "feedback": "被参考点牵着换仓，两头挨打"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 趋势兑现",
+        "situation": "盈利标的再涨25%，亏损标的续跌30%创新低。",
+        "signals": [
+          {
+            "label": "盈利标的涨幅",
+            "value": "+25%",
+            "tone": "bull"
+          },
+          {
+            "label": "亏损标的跌幅",
+            "value": "-30%",
+            "tone": "bear"
+          },
+          {
+            "label": "移动止损",
+            "value": "已锁利",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "移动止损跟随，分批锁利",
+            "detail": "移动止损跟随，分批锁利",
+            "return_pct": 18.0,
+            "drawdown_pct": 5.0,
+            "feedback": "让利润奔跑的回报兑现"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "保留核心仓，止损再上移",
+            "detail": "保留核心仓，止损再上移",
+            "return_pct": 24.0,
+            "drawdown_pct": 7.0,
+            "feedback": "大赚不早跑，非对称收益拉满"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "早已卖盈，亏损仓深套",
+            "detail": "早已卖盈，亏损仓深套",
+            "return_pct": -22.0,
+            "drawdown_pct": 28.0,
+            "feedback": "处置效应的完整悲剧循环"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "奥丁1998年一万个散户账户处置效应实证",
+      "lesson_summary": "哑铃纪律让利润跑、自动砍亏，胜过卖盈扛亏的情绪本能",
+      "historical_event": "奥丁1998年一万个散户账户处置效应实证",
+      "period": "1998",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律让利润跑、自动砍亏，胜过卖盈扛亏的情绪本能",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m07_l01_q1",
+      "scenario": "浮盈6%趋势未破，你最想落袋，正确动作是？",
+      "options": [
+        "立即清仓",
+        "上移止损继续持有",
+        "卖盈加仓亏损仓",
+        "撤销止损单"
+      ],
+      "correct_index": 1,
+      "explanation": "盈利区风险规避是本能，移止损锁利让利润跑"
+    },
+    {
+      "id": "m07_l01_q2",
+      "scenario": "浮亏20%想加仓摊平，这属于什么偏差？",
+      "options": [
+        "损失厌恶驱动的风险偏好",
+        "理性抄底",
+        "再平衡",
+        "止盈纪律"
+      ],
+      "correct_index": 0,
+      "explanation": "亏损区大脑切换为风险偏好，幻想回本"
+    },
+    {
+      "id": "m07_l01_q3",
+      "scenario": "根除处置效应最可靠的工具是？",
+      "options": [
+        "意志力",
+        "看更多新闻",
+        "预设条件止损单",
+        "频繁盯盘"
+      ],
+      "correct_index": 2,
+      "explanation": "程序化条件单代替脆弱肉身扣扳机"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m07_l01_fc1",
+      "front": "赚5%手痒想卖，怎么办？",
+      "back_answer": "那是盈利区风险规避在作祟",
+      "back_mnemonic": "小赚别慌跑，大亏别装睡",
+      "back_action": "上移止损，趋势未破不手动清仓"
+    },
+    {
+      "id": "m07_l01_fc2",
+      "front": "亏20%反而心安想死扛？",
+      "back_answer": "损失厌恶让你逃避认错",
+      "back_mnemonic": "小赚别慌跑，大亏别装睡",
+      "back_action": "让预设止损单自动执行离场"
+    },
+    {
+      "id": "m07_l01_fc3",
+      "front": "想浮亏加仓摊平回本？",
+      "back_answer": "亏损区风险偏好是陷阱",
+      "back_mnemonic": "小赚别慌跑，大亏别装睡",
+      "back_action": "禁加仓，只在浮盈强化时加"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：卖盈扛亏的摊主",
+    "caption": "小赚贱卖好瓜，大亏抱紧烂瓜",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "恐慌/盲目",
+        "bubble": "赚五块了，快卖别回吐！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "移止损，好瓜让它涨。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "烂瓜发臭，好瓜翻倍了。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a street vendor eagerly selling fresh watermelons cheap while hugging a rotting one, asymmetric balance scale tilting toward loss, warm light, NO text in image",
+    "comic_en": "3-panel comic: panel1 panicked retail vendor selling good melons early, panel2 calm professional adjusting a stop-loss tag on the stall, panel3 rotten melon pile versus thriving melon stand reversal, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m07/m07_l01_cover.webp",
+    "comic": "assets/visuals/m07/m07_l01_comic.webp"
+  }
+}
