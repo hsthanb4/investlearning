@@ -972,6 +972,7 @@
 @media (max-width: 768px) {
   .lab-main {
     padding: 16px 14px 56px;
+    overflow-x: clip;
   }
   .lab-tabs {
     grid-template-columns: 1fr;

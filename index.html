@@ -34,8 +34,7 @@
       }catch(e){}
     })();
   </script>
-  <style>[data-locale="en"] #cnAiCallout,[data-locale="en"] .cn-only{display:none!important;}</style>
-  <link rel="stylesheet" href="css/style.css?v=20261225_v40">
+  <link rel="stylesheet" href="css/style.css?v=20261225_v43">
   <link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script src="vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script src="vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
@@ -59,27 +58,32 @@
       </div>
 
       <nav class="nav-center-menu" aria-label="主导航">
-        <a href="#overviewSection" class="nav-item-btn active" onclick="app.switchMainView('overview'); return false;">
+        <a href="#overviewSection" class="nav-item-btn active" data-nav-view="overview" onclick="app.switchMainView('overview'); return false;">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>总览</span>
+          <span data-i18n-zh="总览" data-i18n-en="Overview">总览</span>
         </a>
-        <a href="#curriculumSection" class="nav-item-btn" onclick="app.switchMainView('curriculum'); return false;">
+        <a href="#curriculumSection" class="nav-item-btn" data-nav-view="curriculum" onclick="app.switchMainView('curriculum'); return false;">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>课程研习</span>
+          <span data-i18n-zh="课程研习" data-i18n-en="Curriculum">课程研习</span>
         </a>
-        <a href="#librarySection" class="nav-item-btn" onclick="app.switchMainView('library'); return false;">
+        <a href="#librarySection" class="nav-item-btn" data-nav-view="library" onclick="app.switchMainView('library'); return false;">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-          <span>经典文库</span>
+          <span data-i18n-zh="经典文库" data-i18n-en="Classics">经典文库</span>
         </a>
-        <a href="lab/index.html?lang=zh" class="nav-item-btn">
+        <a href="lab/index.html?lang=zh" class="nav-item-btn" id="navLabLink">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-          <span>量化实盘实验室</span>
+          <span data-i18n-zh="量化实验室" data-i18n-en="Quant Lab">量化实验室</span>
+        </a>
+        <a href="en/index.html#deepdives" class="nav-item-btn">
+          <span data-i18n-zh="英文精讲" data-i18n-en="Deep Dives">英文精讲</span>
+        </a>
+        <a href="en/pricing.html" class="nav-item-btn">
+          <span data-i18n-zh="方案" data-i18n-en="Pricing">方案</span>
         </a>
       </nav>
 
       <div class="nav-right-actions">
-        <a href="en/index.html" class="nav-pill-btn" title="English Overview &amp; Quant MCP Docs">EN</a>
-        <button class="nav-pill-btn nav-hide-mobile" id="localeToggleBtn" onclick="app.toggleLocale()" title="切换界面语言模式">中文 / EN</button>
+        <button class="nav-pill-btn" id="localeToggleBtn" onclick="app.toggleLocale()" title="切换界面语言 / Switch Language">中文 / EN</button>
         <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="切换深色或浅色主题" title="切换深色/浅色模式">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -95,6 +99,29 @@
 
       <!-- Left Course Sidebar (280px) -->
       <aside class="course-sidebar" id="courseSidebar" aria-label="课程目录">
+        <nav class="sidebar-mobile-nav" aria-label="移动端主导航">
+          <a href="#overviewSection" class="sidebar-mobile-link active" data-nav-view="overview" onclick="app.switchMainView('overview'); app.closeMobileSidebar(); return false;">
+            <span data-i18n-zh="总览" data-i18n-en="Overview">总览</span>
+          </a>
+          <a href="#curriculumSection" class="sidebar-mobile-link" data-nav-view="curriculum" onclick="app.switchMainView('curriculum'); app.closeMobileSidebar(); return false;">
+            <span data-i18n-zh="课程研习" data-i18n-en="Curriculum">课程研习</span>
+          </a>
+          <a href="#librarySection" class="sidebar-mobile-link" data-nav-view="library" onclick="app.switchMainView('library'); app.closeMobileSidebar(); return false;">
+            <span data-i18n-zh="经典文库" data-i18n-en="Classics">经典文库</span>
+          </a>
+          <a href="lab/index.html?lang=zh" class="sidebar-mobile-link" id="mobileNavLabLink">
+            <span data-i18n-zh="量化实盘实验室" data-i18n-en="Quant Lab">量化实盘实验室</span>
+            <span>&rarr;</span>
+          </a>
+          <a href="en/index.html#deepdives" class="sidebar-mobile-link">
+            <span data-i18n-zh="英文精讲 (Deep Dives)" data-i18n-en="English Deep Dives">英文精讲 (Deep Dives)</span>
+            <span>&rarr;</span>
+          </a>
+          <a href="en/pricing.html" class="sidebar-mobile-link">
+            <span data-i18n-zh="方案与 API (Pricing)" data-i18n-en="Pricing &amp; MCP API">方案与 API (Pricing)</span>
+            <span>&rarr;</span>
+          </a>
+        </nav>
         <div class="sidebar-header">
           <div class="search-box">
             <span class="search-icon" aria-hidden="true">
@@ -113,37 +140,70 @@
              ========================================================= -->
         <section class="overview-section" id="overviewSection">
           <div class="overview-hero-header">
-            <div class="overview-eyebrow">OPEN-SOURCE QUANTITATIVE FINANCE</div>
-            <h1 class="display-title">InvestLearning 量化金融工程体系</h1>
-            <p class="overview-subtitle">
-              面向全球量化开发者、工程师与 AI Agent 的开源课程。10 大模块、46 门系统课，贯通宏观流动性、微观盘口、财务估值与实盘风控。
-            </p>
-            <div class="hero-cta-row">
-              <button class="btn-primary-solid" onclick="app.selectLesson(0, 0); app.switchMainView('curriculum');">
-                <span>进入课程研习</span>
-                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </button>
-              <button class="btn-secondary-hairline" onclick="app.switchMainView('library');">
-                <span>浏览经典文献库</span>
-              </button>
+            <div class="overview-hero-copy">
+              <div class="overview-eyebrow" data-i18n-zh="OPEN-SOURCE QUANTITATIVE FINANCE" data-i18n-en="OPEN-SOURCE QUANTITATIVE FINANCE">OPEN-SOURCE QUANTITATIVE FINANCE</div>
+              <h1 class="display-title" data-i18n-zh="InvestLearning 量化金融工程体系" data-i18n-en="InvestLearning Quantitative Finance Curriculum">InvestLearning 量化金融工程体系</h1>
+              <p class="overview-subtitle" data-i18n-zh="面向全球量化开发者、工程师与 AI Agent 的开源课程。10 大模块、46 门系统课，全课开放浏览器 Pyodide Python 沙盒，贯通宏观流动性、微观盘口、财务估值与实盘风控。" data-i18n-en="Open-source quantitative finance curriculum for engineers, researchers, and AI agents. 10 modules and 46 lessons with browser Pyodide Python execution, live FRED macro telemetry, and deterministic Quant MCP tools.">
+                面向全球量化开发者、工程师与 AI Agent 的开源课程。10 大模块、46 门系统课，全课开放浏览器 Pyodide Python 沙盒，贯通宏观流动性、微观盘口、财务估值与实盘风控。
+              </p>
+              <div class="hero-cta-row">
+                <button class="btn-primary-solid" onclick="app.selectLesson(0, 0); app.switchMainView('curriculum');">
+                  <span data-i18n-zh="开始课程研习" data-i18n-en="Start Curriculum">开始课程研习</span>
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <a class="btn-secondary-hairline" href="lab/index.html?lang=zh" id="heroLabCta">
+                  <span data-i18n-zh="打开量化实盘实验室" data-i18n-en="Open Quant &amp; Crisis Lab">打开量化实盘实验室</span>
+                </a>
+                <a class="btn-secondary-hairline" href="en/index.html#deepdives">
+                  <span data-i18n-zh="10 篇英文深度精讲" data-i18n-en="10 English Deep Dives">10 篇英文深度精讲</span>
+                </a>
+              </div>
             </div>
-          </div>
 
-          <!-- Regional AI Tooling Notice (Chinese Locale Only) -->
-          <div class="callout callout-note cn-only" id="cnAiCallout">
-            <div class="callout-title">量化研发工具参考：海外 AI 订阅与 API 充值渠道</div>
-            <div class="callout-body">
-              在量化策略研发、回测编写与算法调试中，如需订阅海外 AI 服务（Codex、Claude、Gemini、Grok 会员及 API 接口），可参考
-              <a href="https://payai.top" target="_blank" rel="noopener" class="text-accent">payai.top</a>（综合首选，稳定分钟到账）或
-              <a href="https://payai.win" target="_blank" rel="noopener" class="text-accent">payai.win</a>（高性价比 GPT 充值优选）。
-              <span class="callout-footnote">注：仅在总览页集中说明，46 门课程正文内无任何推广干扰。</span>
-            </div>
+            <aside class="overview-telemetry-card" aria-label="宏观流动性实时遥测">
+              <div class="overview-telemetry-head">
+                <span class="overview-telemetry-title">
+                  <span class="status-dot" id="ovTelemetryDot" aria-hidden="true"></span>
+                  <span data-i18n-zh="宏观流动性实时遥测" data-i18n-en="Macro Liquidity Telemetry">宏观流动性实时遥测</span>
+                </span>
+                <span class="overview-telemetry-ts" id="ovTelemetryUpdated">2026-12-25 19:25 UTC</span>
+              </div>
+              <div class="overview-telemetry-primary">
+                <div class="overview-telemetry-label" data-i18n-zh="美联储净流动性 (WALCL − TGA − ON RRP)" data-i18n-en="Federal Reserve Net Liquidity (WALCL − TGA − ON RRP)">美联储净流动性 (WALCL − TGA − ON RRP)</div>
+                <div class="overview-telemetry-val" id="ovTelemetryNetLiq">$5,890.1 B</div>
+                <div class="overview-telemetry-eq" id="ovTelemetryEq">WALCL $6749.7B − TGA $849.7B − RRP $9.9B</div>
+              </div>
+              <div class="overview-telemetry-subgrid">
+                <div>
+                  <div class="overview-telemetry-label" data-i18n-zh="4 周脉冲" data-i18n-en="4W Impulse">4 周脉冲</div>
+                  <div class="overview-telemetry-mini" id="ovTelemetryImpulse">+1.13%</div>
+                  <div class="overview-telemetry-sub" id="ovTelemetryBase">4W $5824.5B</div>
+                </div>
+                <div>
+                  <div class="overview-telemetry-label" data-i18n-zh="美债 10Y − 2Y" data-i18n-en="US 10Y − 2Y">美债 10Y − 2Y</div>
+                  <div class="overview-telemetry-mini" id="ovTelemetrySpread">+19 bps</div>
+                  <div class="overview-telemetry-sub" id="ovTelemetryYc">4.90% / 4.71%</div>
+                </div>
+                <div>
+                  <div class="overview-telemetry-label" data-i18n-zh="VIX / 广义美元" data-i18n-en="VIX / USD Broad">VIX / 广义美元</div>
+                  <div class="overview-telemetry-mini" id="ovTelemetryVixUsd">23.77 / 126.13</div>
+                  <div class="overview-telemetry-sub" data-i18n-zh="FRED DTWEXBGS" data-i18n-en="FRED DTWEXBGS">FRED DTWEXBGS</div>
+                </div>
+              </div>
+              <div class="overview-telemetry-foot">
+                <span data-i18n-zh="数据源：FRED H.4.1 / DGS · 仅供教学研究" data-i18n-en="Source: FRED H.4.1 / DGS · Educational only">数据源：FRED H.4.1 / DGS · 仅供教学研究</span>
+                <span class="overview-telemetry-links">
+                  <a href="lab/index.html?lang=zh" id="ovTelemetryLabLink" data-i18n-zh="体制雷达 →" data-i18n-en="Regime Radar →">体制雷达 &rarr;</a>
+                  <a href="widget/macro-liquidity.html" target="_blank" rel="noopener" data-i18n-zh="嵌入组件" data-i18n-en="Widget">嵌入组件</a>
+                </span>
+              </div>
+            </aside>
           </div>
 
           <!-- Section 1: First Principles -->
           <div class="overview-block">
-            <h2 class="overview-h2">一、投资与量化金融的第一性原理</h2>
-            <p class="overview-lead">在二级市场中，长期资产复利增长服从严格的统计期望与几何平均规律：</p>
+            <h2 class="overview-h2" data-i18n-zh="一、投资与量化金融的第一性原理" data-i18n-en="1. First Principles of Quantitative Finance">一、投资与量化金融的第一性原理</h2>
+            <p class="overview-lead" data-i18n-zh="在二级市场中，长期资产复利增长服从严格的统计期望与几何平均规律：" data-i18n-en="Long-term compounding in public markets obeys strict mathematical expectancy and geometric growth drag:">在二级市场中，长期资产复利增长服从严格的统计期望与几何平均规律：</p>
             <div class="math-block">
               <div class="math-formula">W_T = W_0 \prod_{t=1}^{T}(1 + r_t), \quad g = \mathbb{E}[\ln(1 + r_t)] \approx \mu - \frac{1}{2}\sigma^2</div>
               <div class="math-domain">$W_0 &gt; 0$（初始本金） · $\sigma^2 \ge 0$（波动率拖累） · $\mu$（单期算术期望收益率）</div>
@@ -166,8 +226,8 @@
 
           <!-- Section 2: 4-Layer Systemic Architecture -->
           <div class="overview-block">
-            <h2 class="overview-h2">二、四大战略层级与十大模块闭环</h2>
-            <p class="overview-lead">
+            <h2 class="overview-h2" data-i18n-zh="二、四大战略层级与十大模块闭环" data-i18n-en="2. Four-Layer Architecture &amp; Ten-Module Causal Chain">二、四大战略层级与十大模块闭环</h2>
+            <p class="overview-lead" data-i18n-zh="全课程将 10 大模块、46 门课组织为四大战略层级，构成从宏观水源判断、标的筛选择时到仓位风控与实盘工程的完整因果链。点击任意模块即可直接进入研习：" data-i18n-en="All 10 modules and 46 lessons map onto four systematic layers—from macro liquidity and order-book microstructure to selection, position sizing, derivatives, and production execution. Click any module to jump in:">
               全课程将 10 大模块、46 门课组织为四大战略层级，构成从宏观水源判断、标的筛选择时到仓位风控与实盘工程的完整因果链。点击任意模块即可直接进入研习：
             </p>
             <div class="arch-layers-grid">
@@ -255,8 +315,8 @@
 
           <!-- Section 3: 10-Module Curriculum Editorial Grid -->
           <div class="overview-block">
-            <h2 class="overview-h2">三、十大模块课程脉络与章节直达</h2>
-            <p class="overview-lead">以下展示 10 大模块的系统角色与模块内章节递进顺序，点击任意章节标签直接进入对应课程与交互工具：</p>
+            <h2 class="overview-h2" data-i18n-zh="三、十大模块课程脉络与章节直达" data-i18n-en="3. Ten-Module Syllabus &amp; Direct Lesson Access">三、十大模块课程脉络与章节直达</h2>
+            <p class="overview-lead" data-i18n-zh="以下展示 10 大模块的系统角色与模块内章节递进顺序，点击任意章节标签直接进入对应课程与交互工具：" data-i18n-en="Browse all 10 modules and jump directly into any of the 46 interactive lessons and Pyodide Python workbenches:">以下展示 10 大模块的系统角色与模块内章节递进顺序，点击任意章节标签直接进入对应课程与交互工具：</p>
 
             <div class="syllabus-grid">
               <article class="syllabus-card">
@@ -509,8 +569,8 @@
 
           <!-- Section 4: 4-Stage Reading Path -->
           <div class="overview-block">
-            <h2 class="overview-h2">四、传世经典四阶研读路径</h2>
-            <p class="overview-lead">结合 10 大模块与实盘认知演进，按以下四阶梯循序渐进研读，让经典方法论直接反哺模型构建与风控实践：</p>
+            <h2 class="overview-h2" data-i18n-zh="四、传世经典四阶研读路径" data-i18n-en="4. Four-Stage Quantitative Reading Path">四、传世经典四阶研读路径</h2>
+            <p class="overview-lead" data-i18n-zh="结合 10 大模块与实盘认知演进，按以下四阶梯循序渐进研读，让经典方法论直接反哺模型构建与风控实践：" data-i18n-en="A curated four-stage progression connecting classical quantitative finance literature to the 10-module curriculum:">结合 10 大模块与实盘认知演进，按以下四阶梯循序渐进研读，让经典方法论直接反哺模型构建与风控实践：</p>
             <div class="stages-grid">
               <div class="stage-card">
                 <div class="stage-kicker">STAGE 01 · 认知与常识</div>
@@ -557,8 +617,8 @@
 
           <!-- Section 5: 8 Execution Principles -->
           <div class="overview-block">
-            <h2 class="overview-h2">五、职业操盘手八大执行底线</h2>
-            <p class="overview-lead">将全课程的数理约束浓缩为八条可核验的日常执行纪律：</p>
+            <h2 class="overview-h2" data-i18n-zh="五、职业操盘手八大执行底线" data-i18n-en="5. Eight Quantitative Risk &amp; Execution Guardrails">五、职业操盘手八大执行底线</h2>
+            <p class="overview-lead" data-i18n-zh="将全课程的数理约束浓缩为八条可核验的日常执行纪律：" data-i18n-en="Eight auditable mathematical and risk-management guardrails distilled from the 46-lesson curriculum:">将全课程的数理约束浓缩为八条可核验的日常执行纪律：</p>
             <div class="rules-grid">
               <div class="rule-item">
                 <div class="rule-item-head"><span class="rule-num">01</span><span>约束与风偏相容</span></div>
@@ -602,7 +662,7 @@
         <div id="lessonViewContainer" class="is-hidden">
           <div class="lesson-card-header" id="curriculumSection">
             <div class="lesson-breadcrumbs">
-              <a href="#overviewSection" onclick="app.switchMainView('overview'); return false;">课程总览</a>
+              <a href="#overviewSection" onclick="app.switchMainView('overview'); return false;" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
               <span>/</span>
               <span id="lessonBreadcrumbMod">01 宏观经济与流动性传导</span>
               <span>/</span>
@@ -611,7 +671,7 @@
             <h1 class="lesson-title-main" id="lessonMainTitle">央行资产负债表与法币流动性净额传导模型</h1>
             <div class="lesson-tags">
               <span class="meta-chip">
-                <span>所属模块</span>
+                <span data-i18n-zh="所属模块" data-i18n-en="Module">所属模块</span>
                 <b id="lessonMetaModule">宏观经济与流动性传导</b>
               </span>
               <span class="meta-chip">
@@ -620,28 +680,30 @@
               </span>
             </div>
 
+            <div id="lessonLocaleBannerSlot"></div>
+
             <div class="callout callout-note" id="lessonSystemContextBox"></div>
 
             <div class="learning-objectives-box">
               <div class="learning-objectives-title">
                 <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-                <span>本课学习目标</span>
+                <span data-i18n-zh="本课学习目标" data-i18n-en="Learning Objectives">本课学习目标</span>
               </div>
               <ul class="objectives-list" id="lessonObjectivesList"></ul>
             </div>
           </div>
 
           <div class="content-tabs">
-            <button class="tab-btn active" data-tab="theory" onclick="app.switchTab('theory')" id="tabBtn_theory">01 核心理论与市场机制</button>
-            <button class="tab-btn" data-tab="guide" onclick="app.switchTab('guide')" id="tabBtn_guide">02 实测数据与实战清单</button>
-            <button class="tab-btn is-hidden" data-tab="code" onclick="app.switchTab('code')" id="tabBtn_code">02 量化算法与沙盒实现</button>
-            <button class="tab-btn" data-tab="qa" onclick="app.switchTab('qa')" id="tabBtn_qa">03 核心思考与问答</button>
+            <button class="tab-btn active" data-tab="theory" onclick="app.switchTab('theory')" id="tabBtn_theory" data-i18n-zh="01 核心理论与市场机制" data-i18n-en="01 Core Theory">01 核心理论与市场机制</button>
+            <button class="tab-btn" data-tab="guide" onclick="app.switchTab('guide')" id="tabBtn_guide" data-i18n-zh="02 实测数据与实战清单" data-i18n-en="02 Data &amp; Playbook">02 实测数据与实战清单</button>
+            <button class="tab-btn" data-tab="code" onclick="app.switchTab('code')" id="tabBtn_code" data-i18n-zh="03 Python 算法与沙盒" data-i18n-en="03 Python Pyodide Lab">03 Python 算法与沙盒</button>
+            <button class="tab-btn" data-tab="qa" onclick="app.switchTab('qa')" id="tabBtn_qa" data-i18n-zh="04 核心思考与问答" data-i18n-en="04 Q&amp;A Checkpoints">04 核心思考与问答</button>
           </div>
 
           <section class="lesson-unified-section" id="tabPanel_theory">
             <div class="lesson-section-banner">
               <span class="lesson-section-num">PART 01</span>
-              <h2 class="lesson-section-heading">核心理论与市场机制</h2>
+              <h2 class="lesson-section-heading" data-i18n-zh="核心理论与市场机制" data-i18n-en="Core Theory &amp; Market Mechanics">核心理论与市场机制</h2>
             </div>
             <article class="prose" id="lessonTheoryBody"></article>
           </section>
@@ -649,15 +711,15 @@
           <section class="lesson-unified-section" id="tabPanel_guide">
             <div class="lesson-section-banner">
               <span class="lesson-section-num">PART 02</span>
-              <h2 class="lesson-section-heading">实测成果数据与操盘手实战卡</h2>
+              <h2 class="lesson-section-heading" data-i18n-zh="实测成果数据与操盘手实战卡" data-i18n-en="Empirical Data &amp; Practitioner Playbook">实测成果数据与操盘手实战卡</h2>
             </div>
             <article class="prose" id="lessonGuideBody"></article>
           </section>
 
-          <section class="lesson-unified-section is-hidden" id="tabPanel_code">
+          <section class="lesson-unified-section" id="tabPanel_code">
             <div class="lesson-section-banner">
-              <span class="lesson-section-num">PART 02</span>
-              <h2 class="lesson-section-heading">实测成果数据与 Pyodide Python 沙盒</h2>
+              <span class="lesson-section-num">PART 03</span>
+              <h2 class="lesson-section-heading" data-i18n-zh="Python 算法实现与 Pyodide 交互沙盒" data-i18n-en="Python Implementation &amp; Pyodide WASM Sandbox">Python 算法实现与 Pyodide 交互沙盒</h2>
             </div>
             <div id="quantResultDashboardContainer"></div>
             <div class="code-container">
@@ -670,10 +732,10 @@
                 <div class="code-actions">
                   <button class="code-btn is-primary" id="runPyodideBtn" onclick="app.runCodeTest()">
                     <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                    <span>运行 Python</span>
+                    <span data-i18n-zh="运行 Python" data-i18n-en="Run Python">运行 Python</span>
                   </button>
-                  <button class="code-btn" onclick="app.resetLessonCode()">重置</button>
-                  <button class="code-btn" onclick="navigator.clipboard.writeText(document.getElementById('workbenchEditor')?.value || document.getElementById('lessonCodeContent')?.innerText || ''); app.showToast('代码已复制到剪贴板', 'info');">复制代码</button>
+                  <button class="code-btn" onclick="app.resetLessonCode()" data-i18n-zh="重置" data-i18n-en="Reset">重置</button>
+                  <button class="code-btn" onclick="navigator.clipboard.writeText(document.getElementById('workbenchEditor')?.value || document.getElementById('lessonCodeContent')?.innerText || ''); app.showToast(app.t('代码已复制到剪贴板', 'Code copied to clipboard'), 'info');" data-i18n-zh="复制代码" data-i18n-en="Copy">复制代码</button>
                 </div>
               </div>
               <textarea id="workbenchEditor" class="pyodide-editor" spellcheck="false" aria-label="Python Code Sandbox Editor"></textarea>
@@ -690,8 +752,8 @@
 
           <section class="lesson-unified-section" id="tabPanel_qa">
             <div class="lesson-section-banner">
-              <span class="lesson-section-num">PART 03</span>
-              <h2 class="lesson-section-heading">核心思考与问答</h2>
+              <span class="lesson-section-num">PART 04</span>
+              <h2 class="lesson-section-heading" data-i18n-zh="核心思考与问答" data-i18n-en="Core Review &amp; Q&amp;A">核心思考与问答</h2>
             </div>
             <div class="qa-accordion" id="lessonQAContainer"></div>
           </section>
@@ -705,8 +767,8 @@
         <section class="library-section is-hidden" id="librarySection">
           <div class="library-header-bar">
             <div>
-              <h2 class="library-title">经典金融与量化文献索引库</h2>
-              <p class="library-subtitle">
+              <h2 class="library-title" data-i18n-zh="经典金融与量化文献索引库" data-i18n-en="Classical Quantitative Finance Reference Library">经典金融与量化文献索引库</h2>
+              <p class="library-subtitle" data-i18n-zh="精选 51 本投资、金融工程与量化系统经典著作，提供官方开放获取直链及 Open Library / Amazon / Google Scholar 检索入口。" data-i18n-en="51 foundational books in quantitative finance, asset pricing, and risk engineering with open-reading links, Open Library, Amazon, and Google Scholar search.">
                 精选 51 本投资、金融工程与量化系统经典著作，提供官方开放获取直链及 Open Library / Amazon / Google Scholar 检索入口。
               </p>
             </div>
@@ -793,9 +855,9 @@
     </footer>
   </div>
 
-  <script defer src="js/funnel-telemetry.js?v=20261225_v42"></script>
+  <script defer src="js/funnel-telemetry.js?v=20261225_v43"></script>
   <script src="js/data-books.js?v=20261225_v41"></script>
-  <script src="js/charts.js?v=20261225_v40"></script>
-  <script src="js/app.js?v=20261225_v42"></script>
+  <script src="js/charts.js?v=20261225_v43"></script>
+  <script src="js/app.js?v=20261225_v43"></script>
 </body>
 </html>

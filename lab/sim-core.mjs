@@ -96,18 +96,54 @@ export function computeDrawdownSeries(equityCurve) {
 }
 
 /**
- * Compute annualized return, volatility, Sharpe, Sortino, Calmar, Max Drawdown, Win Rate.
+ * Detect annualization factor (periods per year) from chronologically ordered ISO date strings.
  */
-export function computePerformanceStats(equityCurve, periodsPerYear = 52, riskFreeRateAnnual = 0) {
+export function detectPeriodsPerYear(dates) {
+  if (!Array.isArray(dates) || dates.length < 3) return 52;
+  const diffs = [];
+  for (let i = 1; i < dates.length; i += 1) {
+    const t0 = Date.parse(dates[i - 1]);
+    const t1 = Date.parse(dates[i]);
+    if (Number.isFinite(t0) && Number.isFinite(t1) && t1 > t0) {
+      diffs.push((t1 - t0) / 86400000);
+    }
+  }
+  if (diffs.length === 0) return 52;
+  diffs.sort((a, b) => a - b);
+  const mid = Math.floor(diffs.length / 2);
+  const medDays = diffs.length % 2 === 0 ? 0.5 * (diffs[mid - 1] + diffs[mid]) : diffs[mid];
+  if (medDays <= 2.5) return 252;
+  if (medDays <= 10) return 52;
+  if (medDays <= 45) return 12;
+  if (medDays <= 120) return 4;
+  return 1;
+}
+
+/**
+ * Compute annualized return, volatility, Sharpe, Sortino, Calmar, Max Drawdown, Win Rate.
+ * Uses sample variance (n - 1) for volatility/Sharpe consistency with institutional conventions.
+ * Optionally accepts a per-period risk-free return series for exact excess-return Sharpe/Sortino.
+ */
+export function computePerformanceStats(
+  equityCurve,
+  periodsPerYear = 52,
+  riskFreeRateAnnual = 0,
+  rfPerPeriodSeries = null
+) {
   if (!Array.isArray(equityCurve) || equityCurve.length < 2) {
     throw new Error("computePerformanceStats: equityCurve requires at least 2 points");
   }
   const n = equityCurve.length - 1;
   const rets = new Array(n);
+  const excessRets = new Array(n);
+  const useRfSeries = Array.isArray(rfPerPeriodSeries) && rfPerPeriodSeries.length === n;
+  const rfPerPeriod = riskFreeRateAnnual / periodsPerYear;
   let wins = 0;
   for (let i = 0; i < n; i += 1) {
     const r = (equityCurve[i + 1] - equityCurve[i]) / equityCurve[i];
+    const rfI = useRfSeries && Number.isFinite(rfPerPeriodSeries[i]) ? rfPerPeriodSeries[i] : rfPerPeriod;
     rets[i] = r;
+    excessRets[i] = r - rfI;
     if (r > 0) wins += 1;
   }
 
@@ -115,20 +151,23 @@ export function computePerformanceStats(equityCurve, periodsPerYear = 52, riskFr
   const years = n / periodsPerYear;
   const cagr = years > 0 ? (1 + totalReturn) ** (1 / years) - 1 : 0;
 
-  const rfPerPeriod = riskFreeRateAnnual / periodsPerYear;
   const meanRet = rets.reduce((a, b) => a + b, 0) / n;
-  const excessMean = meanRet - rfPerPeriod;
-  const variance = rets.reduce((acc, r) => acc + (r - meanRet) ** 2, 0) / n;
+  const excessMean = excessRets.reduce((a, b) => a + b, 0) / n;
+  const denom = n > 1 ? n - 1 : 1;
+  const variance = rets.reduce((acc, r) => acc + (r - meanRet) ** 2, 0) / denom;
   const stdPeriod = Math.sqrt(variance);
   const annualizedVol = stdPeriod * Math.sqrt(periodsPerYear);
 
-  const downsideSq = rets.reduce((acc, r) => {
-    const d = Math.min(0, r - rfPerPeriod);
+  const excessVar = excessRets.reduce((acc, r) => acc + (r - excessMean) ** 2, 0) / denom;
+  const excessStd = Math.sqrt(excessVar);
+
+  const downsideSq = excessRets.reduce((acc, ex) => {
+    const d = Math.min(0, ex);
     return acc + d * d;
   }, 0);
   const downsideDev = Math.sqrt(downsideSq / n);
 
-  const sharpe = stdPeriod > 1e-12 ? (excessMean / stdPeriod) * Math.sqrt(periodsPerYear) : 0;
+  const sharpe = excessStd > 1e-12 ? (excessMean / excessStd) * Math.sqrt(periodsPerYear) : 0;
   const sortino = downsideDev > 1e-12 ? (excessMean / downsideDev) * Math.sqrt(periodsPerYear) : 0;
   const { maxDrawdown } = computeDrawdownSeries(equityCurve);
   const calmar = Math.abs(maxDrawdown) > 1e-9 ? cagr / Math.abs(maxDrawdown) : 0;
@@ -162,8 +201,9 @@ function computeForwardOutcomes(history, idx, hShort, hLong) {
 }
 
 /**
- * Find Top-K historically similar macro regimes using z-score RMS Euclidean distance
- * with strict non-overlapping temporal separation (minGapWeeks).
+ * Find Top-K strictly prior historically similar macro regimes using causal z-score RMS Euclidean distance.
+ * Uses ONLY observations 0..targetIndex for feature mean/sample-std and searches ONLY i <= targetIndex - minGapWeeks
+ * to completely eliminate lookahead bias.
  */
 export function findSimilarRegimes(history, targetIndex, options = {}) {
   const {
@@ -178,22 +218,23 @@ export function findSimilarRegimes(history, targetIndex, options = {}) {
   if (!Array.isArray(history) || targetIndex < 0 || targetIndex >= history.length) {
     throw new Error(`findSimilarRegimes: invalid targetIndex ${targetIndex}`);
   }
+  const causalSlice = history.slice(0, targetIndex + 1);
   const target = history[targetIndex];
   const featureStats = new Map();
   for (const feat of features) {
-    const vals = history.map((r) => r?.[feat]).filter((v) => typeof v === "number" && Number.isFinite(v));
+    const vals = causalSlice.map((r) => r?.[feat]).filter((v) => typeof v === "number" && Number.isFinite(v));
     if (vals.length < 2) {
       throw new Error(`findSimilarRegimes: insufficient finite data for feature '${feat}'`);
     }
     const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
-    const variance = vals.reduce((a, v) => a + (v - mean) ** 2, 0) / vals.length;
+    const variance = vals.reduce((a, v) => a + (v - mean) ** 2, 0) / (vals.length - 1);
     featureStats.set(feat, { mean, std: variance > 1e-24 ? Math.sqrt(variance) : 1 });
   }
 
+  const maxCandidateIndex = targetIndex - minGapWeeks;
   const candidates = [];
-  for (let i = 0; i < history.length; i += 1) {
-    if (Math.abs(i - targetIndex) < minGapWeeks) continue;
-    if (requireForwardOutcome && i + horizonLong >= history.length) continue;
+  for (let i = 0; i <= maxCandidateIndex; i += 1) {
+    if (requireForwardOutcome && i + horizonLong > targetIndex) continue;
 
     const row = history[i];
     let sqSum = 0;
@@ -220,7 +261,7 @@ export function findSimilarRegimes(history, targetIndex, options = {}) {
   for (const cand of candidates) {
     if (chosen.some((prev) => Math.abs(cand.index - prev.index) < minGapWeeks)) continue;
     const row = history[cand.index];
-    const hasForward = cand.index + horizonLong < history.length;
+    const hasForward = cand.index + horizonLong <= targetIndex;
     chosen.push({
       index: cand.index,
       date: row.d,
@@ -456,8 +497,8 @@ export class BlindReplayEngine {
       this._stepRfRets.length > 0
         ? (this._stepRfRets.reduce((a, b) => a + b, 0) / this._stepRfRets.length) * 52
         : 0;
-    const userStats = computePerformanceStats(this.equityCurve, 52, avgRfAnnual);
-    const benchmarkStats = computePerformanceStats(this.bhCurve, 52, avgRfAnnual);
+    const userStats = computePerformanceStats(this.equityCurve, 52, avgRfAnnual, this._stepRfRets);
+    const benchmarkStats = computePerformanceStats(this.bhCurve, 52, avgRfAnnual, this._stepRfRets);
 
     // Disposition Effect Index in [-1, +1]
     const totalReductions = this.gainReductions + this.lossReductions;
@@ -485,11 +526,11 @@ export class BlindReplayEngine {
           ? "loss_cutting_disciplined"
           : "neutral_balanced";
 
-    // Ex-post realized Kelly & Half-Kelly benchmark for sizing discipline audit
+    // Ex-post realized Kelly & Half-Kelly benchmark for sizing discipline audit (sample variance)
     const n = this._stepEqRets.length;
     const excessRets = this._stepEqRets.map((r, i) => r - this._stepRfRets[i]);
     const meanEx = excessRets.reduce((a, b) => a + b, 0) / n;
-    const varEx = excessRets.reduce((a, r) => a + (r - meanEx) ** 2, 0) / n;
+    const varEx = excessRets.reduce((a, r) => a + (r - meanEx) ** 2, 0) / (n > 1 ? n - 1 : 1);
     const fullKelly = varEx > 1e-12 ? clamp(meanEx / varEx, 0, 1) : 0;
     const halfKelly = round(0.5 * fullKelly, 4);
     const avgAllocation = round(
@@ -498,7 +539,8 @@ export class BlindReplayEngine {
     );
     const kellyDeviation = round(avgAllocation - halfKelly, 4);
 
-    // Composite Risk Discipline Score (0..100)
+    // Composite Risk Discipline Score (0..100) with minimum market-participation guard
+    // Prevents the 0%-equity idle-cash exploit from scoring an A (100/100).
     const ddSaved = Math.abs(benchmarkStats.maxDrawdown) - Math.abs(userStats.maxDrawdown);
     const ddScore = clamp(25 + ddSaved * 100, 0, 35);
     const sharpeDelta = userStats.sharpe - benchmarkStats.sharpe;
@@ -506,16 +548,31 @@ export class BlindReplayEngine {
     const kellyPenalty = Math.min(20, Math.abs(kellyDeviation) * 35);
     const dispPenalty = Math.max(0, dispositionIndex) * 15;
     const turnoverPenalty = Math.min(10, Math.max(0, this.totalTurnover - 4) * 1.2);
-    const disciplineScore = Math.round(
-      clamp(35 + ddScore + sharpeScore - kellyPenalty - dispPenalty - turnoverPenalty, 0, 100)
+    const participationGap = Math.max(0, 0.25 - avgAllocation) / 0.25;
+    const participationPenalty = participationGap * 30;
+    const excessTotalReturn = userStats.totalReturn - benchmarkStats.totalReturn;
+    const oppCostPenalty =
+      benchmarkStats.totalReturn > 0 && excessTotalReturn < 0
+        ? Math.min(15, Math.abs(excessTotalReturn) * 25)
+        : 0;
+
+    let rawScore = clamp(
+      35 + ddScore + sharpeScore - kellyPenalty - dispPenalty - turnoverPenalty - participationPenalty - oppCostPenalty,
+      0,
+      100
     );
+    const lowParticipationCapped = avgAllocation < 0.15;
+    if (lowParticipationCapped) {
+      rawScore = Math.min(rawScore, 55);
+    }
+    const disciplineScore = Math.round(rawScore);
     const disciplineGrade =
       disciplineScore >= 80 ? "A" : disciplineScore >= 65 ? "B" : disciplineScore >= 50 ? "C" : "D";
 
     return {
       userStats,
       benchmarkStats,
-      excessReturn: round(userStats.totalReturn - benchmarkStats.totalReturn, 6),
+      excessReturn: round(excessTotalReturn, 6),
       drawdownSaved: round(ddSaved, 6),
       totalTxCost: round(this.totalTxCost, 2),
       totalTurnover: round(this.totalTurnover, 3),
@@ -533,6 +590,8 @@ export class BlindReplayEngine {
       kellyOptimalHalf: halfKelly,
       avgAllocation,
       kellyDeviation,
+      participationPenalty: round(participationPenalty, 2),
+      lowParticipationCapped,
       disciplineScore,
       disciplineGrade,
     };
@@ -540,22 +599,69 @@ export class BlindReplayEngine {
 }
 
 /**
+ * Strip Python `#` comments while preserving string literals so comments cannot spoof static checks.
+ */
+export function stripPythonComments(code) {
+  const src = String(code || "");
+  let out = "";
+  let inSingle = false;
+  let inDouble = false;
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (ch === "\\" && (inSingle || inDouble)) {
+      out += ch + (src[i + 1] || "");
+      i += 2;
+      continue;
+    }
+    if (!inDouble && ch === "'") {
+      inSingle = !inSingle;
+      out += ch;
+      i += 1;
+      continue;
+    }
+    if (!inSingle && ch === '"') {
+      inDouble = !inDouble;
+      out += ch;
+      i += 1;
+      continue;
+    }
+    if (!inSingle && !inDouble && ch === "#") {
+      while (i < src.length && src[i] !== "\n") i += 1;
+      continue;
+    }
+    if (ch === "\n") {
+      inSingle = false;
+      inDouble = false;
+    }
+    out += ch;
+    i += 1;
+  }
+  return out;
+}
+
+/**
  * Automated Audit Traffic Lights for Tab 3 (Pyodide Real-Data Backtest Lab).
  */
 export function auditBacktestCode(code, metrics = {}) {
-  const src = String(code || "");
-  const hasFutureShift = /\.shift\(\s*-/.test(src) || /\biloc\[\s*[^]]*\+\s*1/.test(src);
-  const hasLagShift = /\.shift\(\s*1\s*\)/.test(src);
+  const stripped = stripPythonComments(code);
+  const hasFutureShift = /\.shift\(\s*-/.test(stripped) || /\biloc\[\s*[^]]*\+\s*1/.test(stripped);
+  const hasLagShift = /\.shift\(\s*[1-9]\d*\s*\)/.test(stripped);
+  const usesAutoLagSignal = /\bsignal\s*=/.test(stripped) && !/\bposition\s*=/.test(stripped);
+  const enforcedLagAtRuntime = Boolean(metrics.enforcedLag);
 
   const lookahead = hasFutureShift
-    ? { id: "lookahead", status: "fail", reason: "Detected negative shift or forward indexing (.shift(-k))." }
-    : hasLagShift
-      ? { id: "lookahead", status: "pass", reason: "Explicit .shift(1) execution lag detected." }
-      : { id: "lookahead", status: "warn", reason: "No explicit .shift(1) detected in strategy code; verify causal execution." };
+    ? { id: "lookahead", status: "fail", reason: "Detected negative shift or forward indexing (.shift(-k)) in executable code." }
+    : hasLagShift || usesAutoLagSignal
+      ? { id: "lookahead", status: "pass", reason: "Causal execution lag verified (.shift(1) or engine-lagged signal)." }
+      : enforcedLagAtRuntime
+        ? { id: "lookahead", status: "warn", reason: "No explicit .shift(1) in strategy code — engine enforced a 1-bar execution lag automatically." }
+        : { id: "lookahead", status: "warn", reason: "No explicit .shift(1) detected in executable code; verify causal execution." };
 
+  const periodsPerYear = Math.max(1, Number(metrics.periodsPerYear ?? 52));
   const annTurnover = Number(metrics.annualizedTurnover ?? 0);
   const costDragPct = Number(metrics.costDragPct ?? 0);
-  const years = Math.max(1, Number(metrics.periods ?? 52) / 52);
+  const years = Math.max(1, Number(metrics.periods ?? periodsPerYear) / periodsPerYear);
   const annCostDragPct = costDragPct / years;
   const turnover =
     annTurnover > 12 || annCostDragPct > 1.5
@@ -574,12 +680,13 @@ export function auditBacktestCode(code, metrics = {}) {
 
   const sharpe = Number(metrics.sharpe ?? 0);
   const periods = Number(metrics.periods ?? 0);
+  const minCycleBars = Math.round(periodsPerYear);
   const realism =
-    periods < 52
-      ? { id: "realism", status: "warn", reason: `Short sample (${periods} weeks); insufficient for full-cycle validation.` }
+    periods < minCycleBars
+      ? { id: "realism", status: "warn", reason: `Short sample (${periods} bars @ ${periodsPerYear}/yr); insufficient for full-cycle validation.` }
       : sharpe > 3.0
         ? { id: "realism", status: "fail", reason: `Suspiciously high Sharpe (${sharpe.toFixed(2)}); inspect for lookahead or overfitting.` }
-        : { id: "realism", status: "pass", reason: `Full-cycle sample (${periods} weeks) with realistic Sharpe (${sharpe.toFixed(2)}).` };
+        : { id: "realism", status: "pass", reason: `Full-cycle sample (${periods} bars @ ${periodsPerYear}/yr) with realistic Sharpe (${sharpe.toFixed(2)}).` };
 
   return [lookahead, turnover, drawdown, realism];
 }
