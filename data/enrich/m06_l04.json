@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m06/m06_l04_cover.webp",
     "comic": "assets/visuals/m06/m06_l04_comic.webp"
+  },
+  "en": {
+    "title": "Tail Risk (CVaR) & High-Water-Mark Circuit Breakers",
+    "feynman": {
+      "hook_question": "The model said once in ten thousand years. Why wiped out in months?",
+      "everyday_scene": "A reservoir manager watches normal water levels and calls the dam foolproof. A veteran asks: in a true hundred-year flood, how deep does water rise beyond the dam? Calm-day stability means little; compute average flooding depth on the worst days, and install spillway gates in advance.",
+      "jargon_bridge": [
+        {
+          "plain": "Normal waterline",
+          "term": "VaR",
+          "role": "Reports only the threshold, never losses beyond it"
+        },
+        {
+          "plain": "Average depth on worst days",
+          "term": "CVaR",
+          "role": "Expected average loss depth on extreme days"
+        },
+        {
+          "plain": "Spillway gates installed early",
+          "term": "Drawdown circuit breaker",
+          "role": "Mechanical de-risking at the line, blocking wipeout"
+        }
+      ],
+      "mnemonic": "Ask not how rare, ask how ruinous"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Drag to See Tail Loss Depth",
+      "subtitle": "Move leverage and breaker strength to watch extreme losses",
+      "output_label": "Average extreme-day loss",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Leveraged position",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 90,
+          "unit": "%",
+          "weight": 0.8
+        },
+        {
+          "id": "s2",
+          "label": "Circuit-breaker strength",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 0,
+          "unit": "%",
+          "weight": -0.6
+        }
+      ],
+      "presets": [
+        {
+          "label": "Long-Term Capital, no breaker",
+          "values": {
+            "s1": 90,
+            "s2": 0
+          },
+          "note": "High leverage, no breaker: extreme loss near 72%, wipeout"
+        },
+        {
+          "label": "Breaker-protected portfolio",
+          "values": {
+            "s1": 90,
+            "s2": 80
+          },
+          "note": "Same leverage plus breaker: extreme loss compressed near 24%"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "VaR reports the threshold. CVaR reports the abyss.",
+      "plain_intuition": "Real markets are fat-tailed; extreme crashes occur far more often than normal assumptions allow. A 99% threshold alone understates disaster depth. Compute average losses in the worst 1%, then install breakers.",
+      "metaphor": "Flood defense ignores calm waterlines and measures flood depth."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Size core by worst-5% average loss, capped at 15%",
+          "At 8% drawdown cut one-third; at 12% cut half again",
+          "Total leveraged exposure at most 1.5x net worth; tail hedges always on"
+        ],
+        "metrics_threshold": "Green: average extreme loss at or below 15%. Red: above 30%."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Buy tail puts when volatility is extremely low, payoff at least 3:1",
+          "Scale into wrongly-sold assets after breaker stampedes, payoff at least 3:1"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
+        "invalidation": "Drawdown hitting breaker lines means unconditional de-risking, no debate"
+      }
+    },
+    "war_story": {
+      "title": "Long-Term Capital's 4.6 billion dollar wipeout",
+      "year": "1998",
+      "signal_on_tape": "Models capped daily losses at 45 million dollars; Russian default ignited a liquidity run",
+      "turning_point": "Six-sigma events erased net assets within months; the Federal Reserve convened banks for rescue",
+      "a9_takeaway": "Compute average worst-case losses before discussing returns."
+    },
+    "a9_checklist": [
+      {
+        "id": "m06_l04_c1",
+        "item": "Compute worst-5% average loss",
+        "threshold": "At or below 15% of net worth"
+      },
+      {
+        "id": "m06_l04_c2",
+        "item": "Preset drawdown breaker lines",
+        "threshold": "8% drawdown cuts one-third"
+      },
+      {
+        "id": "m06_l04_c3",
+        "item": "Cap total leveraged exposure",
+        "threshold": "At most 1.5x net worth"
+      },
+      {
+        "id": "m06_l04_c4",
+        "item": "Tail hedges always on",
+        "threshold": "Premium at most 1% of net worth"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Trusting once-in-ten-thousand-years models to add leverage",
+        "a9_lens": "Fat tails make extremes far more frequent than models claim"
+      },
+      {
+        "retail_trap": "Watching drawdown thresholds, ignoring depth",
+        "a9_lens": "Average extreme-day loss reveals survival or death"
+      },
+      {
+        "retail_trap": "Hitting breaker lines and waiting for rebounds",
+        "a9_lens": "Breakers execute mechanically, no debate, no hesitation"
+      }
+    ],
+    "playable_case": {
+      "title": "Nobel Team Leverage Abyss",
+      "codename": "Ten-Thousand-Year Trap",
+      "briefing": "You join a star fund. Models show extreme stability, partners propose leverage to amplify returns, and backtests look near perfect.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Perfect backtest",
+          "situation": "Stunning Sharpe ratio; models call wipeout a ten-thousand-year event",
+          "signals": [
+            {
+              "label": "Model extreme probability",
+              "value": "Once in 10,000 years",
+              "tone": "bull"
+            },
+            {
+              "label": "Total leverage",
+              "value": "25x",
+              "tone": "warn"
+            },
+            {
+              "label": "Average worst-day loss",
+              "value": "Not computed",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Compute extreme average loss before sizing leverage",
+              "detail": "Compute extreme average loss before sizing leverage",
+              "return_pct": 3.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Measure the abyss before deciding how close to stand"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small participation plus tail hedge",
+              "detail": "Small participation plus tail hedge",
+              "return_pct": 5.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Participate with insurance; tail capped"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Trust model, maximum leverage",
+              "detail": "Trust model, maximum leverage",
+              "return_pct": 8.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Fast calm-day profits; abyss waiting"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Black swan lands",
+          "situation": "Sovereign default ignites a run, spreads explode, liquidity vanishes",
+          "signals": [
+            {
+              "label": "Spread widening",
+              "value": "Six sigma",
+              "tone": "bear"
+            },
+            {
+              "label": "Liquidity",
+              "value": "Exhausted",
+              "tone": "bear"
+            },
+            {
+              "label": "Drawdown",
+              "value": "-20%",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Breaker line hit: mechanical de-risking",
+              "detail": "Breaker line hit: mechanical de-risking",
+              "return_pct": -6.0,
+              "drawdown_pct": 10.0,
+              "feedback": "Painful but alive; wipeout chain broken"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in tail hedge for liquidity",
+              "detail": "Cash in tail hedge for liquidity",
+              "return_pct": 4.0,
+              "drawdown_pct": 8.0,
+              "feedback": "Insurance paid exactly when needed most"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Trust mean reversion, hold and add",
+              "detail": "Trust mean reversion, hold and add",
+              "return_pct": -35.0,
+              "drawdown_pct": 55.0,
+              "feedback": "Fat tails outlast reversion hopes; leverage kills first"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Rescue and liquidation",
+          "situation": "Fund near wipeout; regulators convene banks to discuss rescue",
+          "signals": [
+            {
+              "label": "Net assets",
+              "value": "Nearly erased",
+              "tone": "bear"
+            },
+            {
+              "label": "Margin calls",
+              "value": "Fully triggered",
+              "tone": "bear"
+            },
+            {
+              "label": "Rescue injection",
+              "value": "Negotiating",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Early de-riskers exit with principal intact",
+              "detail": "Early de-riskers exit with principal intact",
+              "return_pct": -4.0,
+              "drawdown_pct": 10.0,
+              "feedback": "Breaker saved you; principal still at the table"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Hedge profits buy wrongly-sold assets",
+              "detail": "Hedge profits buy wrongly-sold assets",
+              "return_pct": 10.0,
+              "drawdown_pct": 8.0,
+              "feedback": "In crisis, cash and hedges are strongest weapons"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Wipeout liquidation, total loss",
+              "detail": "Wipeout liquidation, total loss",
+              "return_pct": -60.0,
+              "drawdown_pct": 90.0,
+              "feedback": "Ten-thousand-year event arrived in months; leverage zeroed you"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1998 Long-Term Capital Management collapse, Federal Reserve coordinated rescue",
+        "lesson_summary": "Barbell discipline measured tails and set breakers; emotional heavy bets died in the fat-tail abyss.",
+        "historical_event": "1998 Long-Term Capital Management collapse, Federal Reserve coordinated rescue",
+        "period": "1998",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline measured tails and set breakers; emotional heavy bets died in the fat-tail abyss.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m06_l04_q1",
+        "scenario": "VaR's biggest blind spot is what?",
+        "options": [
+          "Slow computation",
+          "No depth beyond threshold",
+          "Too conservative",
+          "Uses no data"
+        ],
+        "correct_index": 1,
+        "explanation": "VaR reports thresholds; CVaR reports average extreme depth."
+      },
+      {
+        "id": "m06_l04_q2",
+        "scenario": "Real market return distribution is what?",
+        "options": [
+          "Normal thin tails",
+          "Fat-tailed power law",
+          "Uniform distribution",
+          "No tails"
+        ],
+        "correct_index": 1,
+        "explanation": "Extreme crashes occur far more often than normal assumptions allow."
+      },
+      {
+        "id": "m06_l04_q3",
+        "scenario": "Drawdown hits breaker line. Do what?",
+        "options": [
+          "Wait for rebound",
+          "Mechanical de-risking",
+          "Add to average down",
+          "Close the software"
+        ],
+        "correct_index": 1,
+        "explanation": "Breakers execute unconditionally, blocking wipeout."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m06_l04_fc1",
+        "front": "Model says ten-thousand-year event. Add leverage?",
+        "back_answer": "No. Compute average extreme loss first.",
+        "back_mnemonic": "Ask how ruinous",
+        "back_action": "Cut leverage if extreme loss exceeds 15%"
+      },
+      {
+        "id": "m06_l04_fc2",
+        "front": "Is a 99% threshold enough?",
+        "back_answer": "No. Depth beyond threshold decides survival.",
+        "back_mnemonic": "Ask not how rare",
+        "back_action": "Add worst-5% average loss computation"
+      },
+      {
+        "id": "m06_l04_fc3",
+        "front": "Drawdown hits breaker; wait for rebound?",
+        "back_answer": "Never wait. Mechanical de-risking saves you.",
+        "back_mnemonic": "Ask how ruinous",
+        "back_action": "Cut one-third at once"
+      }
+    ],
+    "comic_panel": {
+      "title": "Waterline vs. Flood",
+      "caption": "Calm waterlines look stable. How deep is the flood?",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Model says ten-thousand-year event!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "If it floods, how deep?"
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Dam broke. Gate-keepers survived."
+        }
+      ]
+    }
   }
 }

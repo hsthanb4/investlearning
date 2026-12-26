@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m01/m01_l03_cover.webp",
     "comic": "assets/visuals/m01/m01_l03_comic.webp"
+  },
+  "en": {
+    "title": "Kitchin Inventory Cycles & Cross-Asset Rotation",
+    "feynman": {
+      "hook_question": "Shelves are finally bare. Why is that the buy signal?",
+      "everyday_scene": "A clothing-shop owner over-orders in spring. By late summer the warehouse is stuffed with unsold stock, so he discounts everything to clear it. Once shelves are bare, autumn orders arrive and he restocks overnight. Business spins through stocking, clearing, and restocking, and smart buyers step in as the clearance ends.",
+      "jargon_bridge": [
+        {
+          "plain": "Clearance shelves hit bottom",
+          "term": "Passive destocking",
+          "role": "Demand recovers and inventories fall passively: a prime entry point"
+        },
+        {
+          "plain": "Restocking overnight",
+          "term": "Active restocking",
+          "role": "Firms expand output and stock up on inputs as demand rises"
+        },
+        {
+          "plain": "Picking goods by season",
+          "term": "Merrill Lynch Investment Clock",
+          "role": "Rotate assets by growth and inflation quadrants"
+        }
+      ],
+      "mnemonic": "Buy the destocking bottom; let the clock pick your assets"
+    },
+    "interactive_toy": {
+      "archetype": "quadrant_clock",
+      "title": "Investment Clock Compass",
+      "subtitle": "Move growth and inflation to see the winning asset quadrant",
+      "output_label": "Equity friendliness",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Economic growth",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 1
+        },
+        {
+          "id": "s2",
+          "label": "Inflation pressure",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": -10,
+          "unit": "%",
+          "weight": -0.8
+        }
+      ],
+      "presets": [
+        {
+          "label": "Recovery golden phase",
+          "values": {
+            "s1": 70,
+            "s2": -60
+          },
+          "note": "Growth up, inflation down: equities are optimal"
+        },
+        {
+          "label": "1970s stagflation trial",
+          "values": {
+            "s1": -70,
+            "s2": 90
+          },
+          "note": "Growth down, inflation up: cash and gold rule"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Passive destocking is the strongest prime entry point for equities",
+      "plain_intuition": "The inventory cycle rotates through four phases over roughly 40 months. When demand recovers and inventories bottom passively, earnings and valuations rise together. Then rotate stocks, bonds, commodities, and cash by growth-inflation quadrant.",
+      "metaphor": "The night before restocking, after clearance bottoms, is bargain-hunting time."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "On confirmed passive destocking, raise core equities to 80%",
+          "In stagflation, cut core equities to 40% and add cash and gold",
+          "In recession, raise long bonds in the core to 30%"
+        ],
+        "metrics_threshold": "Green: growth up, inflation down. Red: stagflation double-kill, cut exposure."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Small cyclical long late in destocking, betting on earnings reversal",
+          "Small commodity trend long during overheating"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
+        "invalidation": "Exit at once if inventories pile up again and demand weakens"
+      }
+    },
+    "war_story": {
+      "title": "Stagflation trial and recession long bonds",
+      "year": "1970",
+      "signal_on_tape": "Oil shocks pushed inflation up, growth stalled, and equity valuations halved",
+      "turning_point": "Stock loyalists took a double kill while gold and commodities surged; in 2008 recession, long bonds rallied hard",
+      "a9_takeaway": "Call the quadrant before picking assets. Fighting the clock gets punished."
+    },
+    "a9_checklist": [
+      {
+        "id": "m01_l03_c1",
+        "item": "Locate the inventory phase",
+        "threshold": "Passive destocking is the buy point"
+      },
+      {
+        "id": "m01_l03_c2",
+        "item": "Call the growth-inflation quadrant",
+        "threshold": "Recovery, overheat, stagflation, recession"
+      },
+      {
+        "id": "m01_l03_c3",
+        "item": "Verify corporate inventory growth",
+        "threshold": "Bottoming and turning up"
+      },
+      {
+        "id": "m01_l03_c4",
+        "item": "Rotate asset classes by quadrant",
+        "threshold": "Stocks, commodities, cash, long bonds"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Panic-selling because warehouses look full",
+        "a9_lens": "Destocking bottoms are prime entry points; scale in"
+      },
+      {
+        "retail_trap": "Clinging to stocks through stagflation",
+        "a9_lens": "Switch to cash and gold; dodge the stock-bond double kill"
+      },
+      {
+        "retail_trap": "Bottom-fishing oil and stocks in recession",
+        "a9_lens": "Long bonds win recessions; wait for recovery signals"
+      }
+    ],
+    "playable_case": {
+      "title": "The Clearance-Bottom Decision",
+      "codename": "Destocking Buy Point",
+      "briefing": "Companies are discounting piled-up inventory, headlines are bleak, yet orders are quietly recovering. Most investors wait for clarity. How do you position?",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Clearance tail",
+          "situation": "Inventories fall from highs, demand first recovers, share prices still low",
+          "signals": [
+            {
+              "label": "Inventory growth",
+              "value": "Bottoming",
+              "tone": "bull"
+            },
+            {
+              "label": "New orders",
+              "value": "Recovering",
+              "tone": "bull"
+            },
+            {
+              "label": "Sentiment",
+              "value": "Pessimistic",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Scale core equities up to 80%",
+              "detail": "Scale core equities up to 80%",
+              "return_pct": 9.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Passive-destocking prime entry point, entered with discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small cyclical reversal long",
+              "detail": "Small cyclical reversal long",
+              "return_pct": 16.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Earnings-reversal odds were in your favor"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Sell out and wait for lower",
+              "detail": "Sell out and wait for lower",
+              "return_pct": -7.0,
+              "drawdown_pct": 2.0,
+              "feedback": "You missed the recovery's main leg"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Active restocking",
+          "situation": "Firms expand and stock up on inputs; growth and inflation rise into overheating",
+          "signals": [
+            {
+              "label": "Growth",
+              "value": "Rising",
+              "tone": "bull"
+            },
+            {
+              "label": "Inflation",
+              "value": "Rising",
+              "tone": "warn"
+            },
+            {
+              "label": "Commodity prices",
+              "value": "Surging",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Add commodities, cut long bonds in core",
+              "detail": "Add commodities, cut long bonds in core",
+              "return_pct": 7.0,
+              "drawdown_pct": 4.0,
+              "feedback": "You rotated with the clock; overheating favors commodities"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small commodity trend long",
+              "detail": "Small commodity trend long",
+              "return_pct": 15.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Commodities are optimal in overheating"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "All-in long bonds for yield",
+              "detail": "All-in long bonds for yield",
+              "return_pct": -9.0,
+              "drawdown_pct": 12.0,
+              "feedback": "Rate hikes crushed bonds; fighting the clock hurt"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Stagflation hits",
+          "situation": "Growth weakens, inflation spikes, stocks and bonds fall together, cash rules",
+          "signals": [
+            {
+              "label": "Growth",
+              "value": "Falling",
+              "tone": "bear"
+            },
+            {
+              "label": "Inflation",
+              "value": "Spiking",
+              "tone": "bear"
+            },
+            {
+              "label": "Earnings",
+              "value": "Being eroded",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Switch core to cash and gold defense",
+              "detail": "Switch core to cash and gold defense",
+              "return_pct": 3.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Stagflation defense preserved capital for recession bonds"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small gold safe-haven long",
+              "detail": "Small gold safe-haven long",
+              "return_pct": 11.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Gold and cash win stagflation"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Cling to stocks awaiting rebound",
+              "detail": "Cling to stocks awaiting rebound",
+              "return_pct": -16.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Cost erosion halved valuations"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Inventory cycles and Merrill Lynch Investment Clock quadrant rotation",
+        "lesson_summary": "Barbell discipline calling phase and quadrant before rotating beat emotional sizing.",
+        "historical_event": "Inventory cycles and Merrill Lynch Investment Clock quadrant rotation",
+        "period": "1970",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline calling phase and quadrant before rotating beat emotional sizing.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m01_l03_q1",
+        "scenario": "What is the strongest prime entry point for equities?",
+        "options": [
+          "Late active restocking",
+          "Passive destocking bottom",
+          "Passive inventory pile-up",
+          "Stagflation phase"
+        ],
+        "correct_index": 1,
+        "explanation": "Demand recovers, inventories bottom, earnings and valuations rise together."
+      },
+      {
+        "id": "m01_l03_q2",
+        "scenario": "Best asset in the stagflation quadrant?",
+        "options": [
+          "Equities",
+          "Long bonds",
+          "Cash and gold",
+          "Oil stocks"
+        ],
+        "correct_index": 2,
+        "explanation": "Growth down plus inflation up double-kills stocks and bonds; cash rules."
+      },
+      {
+        "id": "m01_l03_q3",
+        "scenario": "Best asset in the recession quadrant?",
+        "options": [
+          "Commodities",
+          "Long-duration bonds",
+          "Equities",
+          "Cash"
+        ],
+        "correct_index": 1,
+        "explanation": "Rate cuts and easing send long bonds sharply higher."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m01_l03_fc1",
+        "front": "Inventories bottom, orders recover. Now what?",
+        "back_answer": "Passive-destocking prime entry point. Scale in.",
+        "back_mnemonic": "Buy the destocking bottom",
+        "back_action": "Raise core equities to 80%"
+      },
+      {
+        "id": "m01_l03_fc2",
+        "front": "Weak growth, high inflation. Hold what?",
+        "back_answer": "Stagflation: cash and gold rule. Dodge stocks and bonds.",
+        "back_mnemonic": "Let the clock pick your assets",
+        "back_action": "Switch core to cash and gold defense"
+      },
+      {
+        "id": "m01_l03_fc3",
+        "front": "Recession confirmed. Best asset?",
+        "back_answer": "Long-duration bonds; rate cuts lift bond prices.",
+        "back_mnemonic": "Let the clock pick your assets",
+        "back_action": "Raise long bonds in core to 30%"
+      }
+    ],
+    "comic_panel": {
+      "title": "Clearance vs. Restocking",
+      "caption": "Clearance panickers miss out; smart buyers step in",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Panicked",
+          "bubble": "Warehouse is stuffed. Sell everything, run!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Destocking bottomed. I am scaling in."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He missed recovery. I rode the main leg."
+        }
+      ]
+    }
   }
 }

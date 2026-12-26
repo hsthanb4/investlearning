@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m02/m02_l02_cover.webp",
     "comic": "assets/visuals/m02/m02_l02_comic.webp"
+  },
+  "en": {
+    "title": "Price Limits, T+1 Rules & Liquidity Droughts",
+    "feynman": {
+      "hook_question": "A limit-down is only 10%. How can it cut you in half in days?",
+      "everyday_scene": "A town market lets each stall cut prices by at most a tenth a day, hoping everyone stays calm. Then bad news hits. Before opening, everyone queues to return goods, but not one buyer shows up to take them. The gate stays jammed for three days, the goods lose value daily, and sellers can only watch, trapped.",
+      "jargon_bridge": [
+        {
+          "plain": "At most a tenth off per day",
+          "term": "Daily price limit",
+          "role": "A hard boundary on one day's price move"
+        },
+        {
+          "plain": "No takers, gate jammed shut",
+          "term": "Liquidity drought",
+          "role": "You cannot sell; convertibility disappears"
+        },
+        {
+          "plain": "Queuing before the open",
+          "term": "Magnet effect",
+          "role": "Near the limit, selling accelerates into a stampede"
+        }
+      ],
+      "mnemonic": "Limit-down locks the door; cap one stock at twenty percent"
+    },
+    "interactive_toy": {
+      "archetype": "reservoir_flow",
+      "title": "Limit-Down Lock-In Simulator",
+      "subtitle": "Drag position size and hedge cover to see locked-in erosion",
+      "output_label": "Portfolio drawdown",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Single-stock weight",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.45
+        },
+        {
+          "id": "s2",
+          "label": "Hedge insurance cover",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%",
+          "weight": -0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "2015 thousand-stock limit-down",
+          "values": {
+            "s1": 90,
+            "s2": 0
+          },
+          "note": "Bids hit zero; leveraged accounts dumped blue chips to survive"
+        },
+        {
+          "label": "1987 Black Monday",
+          "values": {
+            "s1": 50,
+            "s2": 10
+          },
+          "note": "A 22.61% one-day crash created market-wide circuit breakers"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "A limit-down is not a stop-loss. It is a locked iron door.",
+      "plain_intuition": "At a locked limit-down with zero bids, your sell order sits behind hundreds of thousands of lots. Compounding 10% daily losses erode an oversized position fast, with no way to rescue yourself.",
+      "metaphor": "Price limits are reservoir gates: flow control in calm weather, a locked dam in a flood."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "The 80% Steady Compounding Core",
+        "actions": [
+          "Never let one stock exceed 20% of net worth",
+          "Spread the core across at least 5 unrelated sectors",
+          "Keep index-futures or options hedge capacity in reserve"
+        ],
+        "metrics_threshold": "Green: single name under 20% and sellable today. Red: locked limit-down, hedge at once."
+      },
+      "spec_20": {
+        "title": "The 20% Asymmetric Speculative Sleeve",
+        "asymmetric_setups": [
+          "Small rebound trades after consecutive limit-downs open on heavy turnover, with clear stops",
+          "Buy put-option insurance in systemic panic to cover core tail risk"
+        ],
+        "risk_cap": "Risk at most 1.5% of net worth per trade; speculative single names capped at 5%, defined-loss options only",
+        "invalidation": "Exit if it seals limit-down again after opening, or the bad news is confirmed"
+      }
+    },
+    "war_story": {
+      "title": "A Thousand Stocks Frozen at Limit-Down",
+      "year": "2015",
+      "signal_on_tape": "A thousand stocks sealed limit-down; bid levels one through five all showed zero",
+      "turning_point": "Cash equities could not be sold, so leveraged accounts dumped bank blue chips and index futures for cash, spreading panic across instruments. Only hedges and position caps survived.",
+      "a9_takeaway": "Price the risk of being unable to sell before you buy. The cap is your life."
+    },
+    "a9_checklist": [
+      {
+        "id": "m02_l02_c1",
+        "item": "Check single-stock portfolio weight",
+        "threshold": "At most 20%"
+      },
+      {
+        "id": "m02_l02_c2",
+        "item": "No averaging down early in limit-downs",
+        "threshold": "Zero adds on sealed days"
+      },
+      {
+        "id": "m02_l02_c3",
+        "item": "Confirm available hedge capacity",
+        "threshold": "Covers over 50% of core"
+      },
+      {
+        "id": "m02_l02_c4",
+        "item": "Stress-test consecutive limit-down drawdown",
+        "threshold": "Survivable through 5 in a row"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "It is limit-down and cheap, average down fast",
+        "a9_lens": "Adding early in a lock-in just crowds more people behind the door"
+      },
+      {
+        "retail_trap": "It only fell 10%, I can escape tomorrow",
+        "a9_lens": "With zero bids, tomorrow most likely means queuing again"
+      },
+      {
+        "retail_trap": "Full-conviction oversizing in one beloved stock",
+        "a9_lens": "Over 20% in one name hands your life to a single iron door"
+      }
+    ],
+    "playable_case": {
+      "title": "Escape from a Thousand Limit-Downs",
+      "codename": "Frozen Black Hole",
+      "briefing": "Late in a leveraged bull market, you hold several hot stocks. A deleveraging order lands without warning, and the next open gaps toward limit-down across the board.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Panic Appears",
+          "situation": "Several holdings fall 8%. Sell orders flood in and bid depth thins fast.",
+          "signals": [
+            {
+              "label": "Limit-down count",
+              "value": "Rising fast",
+              "tone": "bear"
+            },
+            {
+              "label": "Bid depth",
+              "value": "Down 70%",
+              "tone": "warn"
+            },
+            {
+              "label": "Margin balances",
+              "value": "At highs",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Trim to 20% per name and hedge",
+              "detail": "Trim to 20% per name and hedge",
+              "return_pct": -2.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Liquidity first; the core never gets locked in."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Buy put insurance for the core",
+              "detail": "Buy put insurance for the core",
+              "return_pct": 3.0,
+              "drawdown_pct": 2.0,
+              "feedback": "A small premium buys tail protection at excellent odds."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Average down near limit-down",
+              "detail": "Average down near limit-down",
+              "return_pct": -10.0,
+              "drawdown_pct": 15.0,
+              "feedback": "Tomorrow, the new money gets locked in too."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Sealed Shut",
+          "situation": "Your holdings open locked limit-down with zero bids, and sell orders queue by the hundreds of thousands of lots.",
+          "signals": [
+            {
+              "label": "Best bid",
+              "value": "0 lots",
+              "tone": "bear"
+            },
+            {
+              "label": "Sell queue",
+              "value": "Hundreds of thousands",
+              "tone": "bear"
+            },
+            {
+              "label": "Index futures",
+              "value": "Still trading",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Short futures to hedge systemic risk",
+              "detail": "Short futures to hedge systemic risk",
+              "return_pct": 1.0,
+              "drawdown_pct": 4.0,
+              "feedback": "When cash is frozen, derivatives replace its liquidity."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small futures short on panic continuation",
+              "detail": "Small futures short on panic continuation",
+              "return_pct": 8.0,
+              "drawdown_pct": 3.0,
+              "feedback": "The hedge sleeve becomes an asymmetric return source."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Dump unlocked blue chips for margin",
+              "detail": "Dump unlocked blue chips for margin",
+              "return_pct": -14.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Forced sales of good assets spread your own panic."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - The Door Opens",
+          "situation": "After consecutive limit-downs, the stocks finally open. Turnover explodes and the bad news is becoming clear.",
+          "signals": [
+            {
+              "label": "Turnover",
+              "value": "8x normal",
+              "tone": "warn"
+            },
+            {
+              "label": "Bids",
+              "value": "Reappearing",
+              "tone": "bull"
+            },
+            {
+              "label": "Valuation",
+              "value": "After halving",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Rebuild core in clips, cap single names",
+              "detail": "Rebuild core in clips, cap single names",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Value only matters once liquidity returns; caps still rule."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small oversold-rebound trade with a stop",
+              "detail": "Small oversold-rebound trade with a stop",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Odds after an open are far better than averaging into a seal."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Full-size bottom-fish to win it all back",
+              "detail": "Full-size bottom-fish to win it all back",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "A second seal is still possible; full size gets locked again."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The 2015 A-share deleveraging crisis of a thousand locked limit-downs",
+        "lesson_summary": "Barbell discipline survived the lock-in with caps and hedges; emotional averaging turned drawdown into ruin.",
+        "historical_event": "The 2015 A-share deleveraging crisis of a thousand locked limit-downs",
+        "period": "2015",
+        "asset_focus": "Multi-asset portfolios and core risk names",
+        "what_actually_happened": "Barbell discipline survived the lock-in with caps and hedges; emotional averaging turned drawdown into ruin.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m02_l02_q1",
+        "scenario": "You post a sell order at a locked limit-down with zero bids. What most likely happens?",
+        "options": [
+          "It fills instantly",
+          "It queues at the back and almost never fills",
+          "It gets priority",
+          "It fills at yesterday's close"
+        ],
+        "correct_index": 1,
+        "explanation": "Time priority leaves retail behind hundreds of thousands of lots; fill odds are near zero."
+      },
+      {
+        "id": "m02_l02_q2",
+        "scenario": "What is the iron cap on a single stock's portfolio weight?",
+        "options": [
+          "50%",
+          "35%",
+          "20%",
+          "No cap"
+        ],
+        "correct_index": 2,
+        "explanation": "Never exceed 20% in one name, so consecutive limit-downs cannot destroy the portfolio."
+      },
+      {
+        "id": "m02_l02_q3",
+        "scenario": "Cash equities are sealed limit-down. What hedges systemic risk?",
+        "options": [
+          "Averaging down",
+          "Index futures or options",
+          "Closing the app",
+          "Borrowing to add"
+        ],
+        "correct_index": 1,
+        "explanation": "Derivatives trade both ways and substitute liquidity for frozen cash exposure."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m02_l02_fc1",
+        "front": "Your stock is in a locked limit-down with zero bids. Now what?",
+        "back_answer": "You cannot sell; hedge with futures or options at once.",
+        "back_mnemonic": "Limit-down locks the door",
+        "back_action": "Start the hedge; no averaging down"
+      },
+      {
+        "id": "m02_l02_fc2",
+        "front": "One stock is already 35% of your portfolio. Now what?",
+        "back_answer": "It breaks the 20% iron rule; trim back under 20% now.",
+        "back_mnemonic": "Cap one stock at twenty percent",
+        "back_action": "Trim in clips and diversify across sectors"
+      },
+      {
+        "id": "m02_l02_fc3",
+        "front": "Can you bottom-fish early in consecutive limit-downs?",
+        "back_answer": "No. Adding before liquidity returns is catching a falling knife.",
+        "back_mnemonic": "Limit-down locks the door",
+        "back_action": "Wait for an open on heavy turnover, then test with a small position"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Who the Iron Door Locks In",
+      "caption": "Oversized averagers get locked; capped hedgers escape",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind bargain-hunting",
+          "bubble": "Limit-down is cheap. Average down!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Twenty percent max. Hedge first."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He was locked five days. I kept my capital."
+        }
+      ]
+    }
   }
 }

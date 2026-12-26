@@ -425,5 +425,417 @@
       "duration_sec": 10,
       "caption": "10 秒音画机制动画：央行总水库、财政部 TGA 与逆回购 ON RRP 三池联动的真实净流动性传导路径"
     }
+  },
+  "en": {
+    "title": "Central Bank Balance Sheets & Net Liquidity Transmission",
+    "feynman": {
+      "hook_question": "The reservoir is releasing water. Why are the fields still dry?",
+      "everyday_scene": "A village opens its reservoir, yet the crops keep wilting. Half the water is diverted into the mayor's private pool, and wealthy households lock more away in their own ponds. Only a thin stream reaches the irrigation canal. What matters is not the reservoir's total, but the water that actually arrives.",
+      "jargon_bridge": [
+        {
+          "plain": "Total water in the reservoir",
+          "term": "Federal Reserve total assets",
+          "role": "Base money created through bond purchases"
+        },
+        {
+          "plain": "The mayor's private pool",
+          "term": "Treasury General Account (TGA)",
+          "role": "Government cash hoarding drains bank reserves"
+        },
+        {
+          "plain": "Wealthy households' ponds",
+          "term": "Overnight reverse repo (ON RRP)",
+          "role": "Money-fund cash parked at the Fed, outside markets"
+        }
+      ],
+      "mnemonic": "Total minus two dams, live cash lifts the land"
+    },
+    "interactive_toy": {
+      "archetype": "reservoir_flow",
+      "title": "Net Liquidity Water-Level Simulator",
+      "subtitle": "Move total assets and trapped cash to see live liquidity",
+      "output_label": "Live market liquidity",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Total asset release",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 1
+        },
+        {
+          "id": "s2",
+          "label": "Cash trapped in two dams",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": -10,
+          "unit": "%",
+          "weight": -0.8
+        }
+      ],
+      "presets": [
+        {
+          "label": "2020 liquidity flood",
+          "values": {
+            "s1": 95,
+            "s2": -60
+          },
+          "note": "Assets surged from $4.2T toward $9T, flooding valuations"
+        },
+        {
+          "label": "2023 reverse-repo release",
+          "values": {
+            "s1": -40,
+            "s2": -90
+          },
+          "note": "QT sounded tight, but parked cash flooded back into stocks"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Balance-sheet growth is not liquidity. Net live cash lifts assets.",
+      "plain_intuition": "Subtract the TGA and ON RRP from total assets. The remaining reserves are the money that can reach markets. Watch the four-week impulse: positive means add risk, negative means cut it.",
+      "metaphor": "A full reservoir means nothing if two dams trap the water."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Keep the core at 70%-80% when the four-week impulse is positive",
+          "Cut the core to 60% if reserves fall below $3 trillion",
+          "Update net liquidity every Friday; de-risk after two negative weeks"
+        ],
+        "metrics_threshold": "Green: impulse above zero and reserves above $3T. Red: both negative, stop adding."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Small growth-stock long when ON RRP drains fast and impulse turns positive",
+          "Pre-position in risk assets as the TGA peaks and starts falling"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot entries, buy only defined-loss options",
+        "invalidation": "Exit if impulse turns negative and reserves fall faster"
+      }
+    },
+    "war_story": {
+      "title": "QT headlines, soaring stocks",
+      "year": "2023",
+      "signal_on_tape": "The Fed hiked and shrank its balance sheet while the Nasdaq kept making highs",
+      "turning_point": "About $2T parked in reverse repo drained back, so net liquidity rose and lifted valuations",
+      "a9_takeaway": "Ignore balance-sheet slogans. Watch the four-week net-liquidity impulse."
+    },
+    "a9_checklist": [
+      {
+        "id": "m01_l01_c1",
+        "item": "Calculate net liquidity",
+        "threshold": "Assets minus TGA minus RRP"
+      },
+      {
+        "id": "m01_l01_c2",
+        "item": "Measure the four-week impulse",
+        "threshold": "Positive change is green"
+      },
+      {
+        "id": "m01_l01_c3",
+        "item": "Check bank reserve levels",
+        "threshold": "Above $3 trillion"
+      },
+      {
+        "id": "m01_l01_c4",
+        "item": "Watch ON RRP direction",
+        "threshold": "Fast decline means release"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Going all-in on balance-sheet expansion headlines",
+        "a9_lens": "Subtract both dams first; add only when net cash turns positive"
+      },
+      {
+        "retail_trap": "Selling everything when QT is announced",
+        "a9_lens": "Stocks can rally during QT if reverse repo is draining"
+      },
+      {
+        "retail_trap": "Watching rates but ignoring cash quantity",
+        "a9_lens": "Rates set price; liquidity sets valuation multiples"
+      }
+    ],
+    "playable_case": {
+      "title": "The QT Rally Trap",
+      "codename": "Dam Release Rally",
+      "briefing": "The central bank is tightening and total assets are falling, yet stocks have rallied for months. Most investors wait for a crash while live-cash data quietly turns positive. How do you position?",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Tightening, no decline",
+          "situation": "Hikes and QT continue, but the index refuses to fall and ON RRP starts loosening",
+          "signals": [
+            {
+              "label": "Net liquidity impulse",
+              "value": "Just turned positive",
+              "tone": "bull"
+            },
+            {
+              "label": "ON RRP balance",
+              "value": "Falling from highs",
+              "tone": "bull"
+            },
+            {
+              "label": "Market sentiment",
+              "value": "Broadly bearish",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold a 70% core position",
+              "detail": "Hold a 70% core position",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Discipline kept you invested for the rebound"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculative growth long",
+              "detail": "Small speculative growth long",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Positive live cash plus bearish sentiment meant favorable odds"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Sell everything and wait for a crash",
+              "detail": "Sell everything and wait for a crash",
+              "return_pct": -8.0,
+              "drawdown_pct": 2.0,
+              "feedback": "You missed the rally by trading the slogan"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Release accelerates",
+          "situation": "Reverse-repo cash rushes back, the TGA peaks, and the index breaks to new highs",
+          "signals": [
+            {
+              "label": "Four-week impulse",
+              "value": "Strongly positive",
+              "tone": "bull"
+            },
+            {
+              "label": "Reserves",
+              "value": "Stable at high levels",
+              "tone": "bull"
+            },
+            {
+              "label": "Valuations",
+              "value": "Elevated",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold core, take profits in tranches",
+              "detail": "Hold core, take profits in tranches",
+              "return_pct": 8.0,
+              "drawdown_pct": 4.0,
+              "feedback": "You rode live liquidity without getting greedy"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add speculation with a tight stop",
+              "detail": "Add speculation with a tight stop",
+              "return_pct": 16.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Trend and liquidity aligned with controlled risk"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Go all-in at the highs",
+              "detail": "Go all-in at the highs",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Heavy size at rich valuations left no buffer"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Impulse turns negative",
+          "situation": "Treasury issuance refills its cash account, impulse turns negative, and stocks churn at highs",
+          "signals": [
+            {
+              "label": "Four-week impulse",
+              "value": "Turned negative",
+              "tone": "bear"
+            },
+            {
+              "label": "Treasury cash",
+              "value": "Rising fast",
+              "tone": "bear"
+            },
+            {
+              "label": "Reserves",
+              "value": "Starting to fall",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cut core to 60% and defend",
+              "detail": "Cut core to 60% and defend",
+              "return_pct": 2.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Negative live cash means cut risk and protect gains"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Exit speculation and wait",
+              "detail": "Exit speculation and wait",
+              "return_pct": 4.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Thesis invalidated, so you left without arguing"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Average down against the tide",
+              "detail": "Average down against the tide",
+              "return_pct": -15.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Buying into draining liquidity trapped more capital"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The 2023 stock rally driven by reverse-repo drainage during Fed QT",
+        "lesson_summary": "Barbell discipline tracking net-cash impulse beat emotional sizing based on headlines.",
+        "historical_event": "The 2023 stock rally driven by reverse-repo drainage during Fed QT",
+        "period": "2023",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline tracking net-cash impulse beat emotional sizing based on headlines.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m01_l01_q1",
+        "scenario": "Assets rise but Treasury cash surges. What happens to live cash?",
+        "options": [
+          "It must surge",
+          "It may fall instead",
+          "It is unrelated to stocks",
+          "Reserves must rise"
+        ],
+        "correct_index": 1,
+        "explanation": "Treasury cash trapping drains reserves, so net live cash can decline."
+      },
+      {
+        "id": "m01_l01_q2",
+        "scenario": "Why can stocks surge during QT?",
+        "options": [
+          "Rates hit zero",
+          "Reverse-repo cash drains back",
+          "Earnings doubled",
+          "Retail went all-in"
+        ],
+        "correct_index": 1,
+        "explanation": "Parked cash returning to markets can lift net liquidity."
+      },
+      {
+        "id": "m01_l01_q3",
+        "scenario": "Which signal deserves the most sizing weight?",
+        "options": [
+          "Balance-sheet slogans",
+          "Four-week net-cash impulse",
+          "One-day price moves",
+          "News headlines"
+        ],
+        "correct_index": 1,
+        "explanation": "Impulse direction shows whether live cash is expanding or draining."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m01_l01_fc1",
+        "front": "Expansion headlines everywhere. Go all-in?",
+        "back_answer": "No. Subtract both dams and check net live cash.",
+        "back_mnemonic": "Total minus two dams",
+        "back_action": "Add core in tranches only after impulse turns positive"
+      },
+      {
+        "id": "m01_l01_fc2",
+        "front": "Stocks keep rising during QT. Run away?",
+        "back_answer": "First check whether reverse repo is draining.",
+        "back_mnemonic": "Live cash lifts the land",
+        "back_action": "Hold core if drainage and positive impulse align"
+      },
+      {
+        "id": "m01_l01_fc3",
+        "front": "Reserves fall below $3T. What does it mean?",
+        "back_answer": "Bank-system water is low. Cut risk.",
+        "back_mnemonic": "Total minus two dams",
+        "back_action": "Reduce core to 60% and stop adding"
+      }
+    ],
+    "comic_panel": {
+      "title": "Reservoir vs. Irrigation Canal",
+      "caption": "Total-water watchers miss out; live-cash watchers move first",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Panicked",
+          "bubble": "QT is here. Sell everything now!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Reverse repo is draining. Live cash is rising."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He missed the rally. I rode it."
+        }
+      ]
+    }
   }
 }

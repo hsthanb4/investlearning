@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m08/m08_l04_cover.webp",
     "comic": "assets/visuals/m08/m08_l04_comic.webp"
+  },
+  "en": {
+    "title": "Implied Volatility Skew & VIX Regime Diagnostics",
+    "feynman": {
+      "hook_question": "When everyone is terrified, why is that the buy signal?",
+      "everyday_scene": "The night before a typhoon, greens at the market are bid to absurd prices as everyone shouts about shortages. After the storm, prices collapse back to normal: early hoarders lose, those who wait for calm profit. Peak fear means peak absurdity.",
+      "jargon_bridge": [
+        {
+          "plain": "Greens sky-high before typhoon",
+          "term": "VIX panic index spike",
+          "role": "Thermometer for market-wide insurance prices"
+        },
+        {
+          "plain": "Hoarding greens fearing shortage",
+          "term": "Volatility skew",
+          "role": "Out-of-the-money puts carry permanent insurance premium"
+        },
+        {
+          "plain": "Buy cheap after wind stops",
+          "term": "Panic bottom",
+          "role": "VIX above 38, tranche buying wins at very high rates"
+        }
+      ],
+      "mnemonic": "Panic past forty, buy the bottom in tranches"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Panic Thermometer Lab",
+      "subtitle": "Drag panic index and stock move to see dip-buying score",
+      "output_label": "Dip-buying opportunity score (100 max)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Panic index",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "default": 18,
+          "unit": "",
+          "weight": 1.5
+        },
+        {
+          "id": "s2",
+          "label": "Stock move",
+          "min": -50,
+          "max": 50,
+          "step": 5,
+          "default": 0,
+          "unit": "%",
+          "weight": -1
+        }
+      ],
+      "presets": [
+        {
+          "label": "Party-time low panic",
+          "values": {
+            "s1": 12,
+            "s2": 10
+          },
+          "note": "Score only 8: panic ultra-low, everyone greedy, buy insurance early"
+        },
+        {
+          "label": "Black swan panic maxed",
+          "values": {
+            "s1": 42,
+            "s2": -30
+          },
+          "note": "Score 93: panic past 40, panic bottom, buy in tranches"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "VIX is the quantified ruler of other people fear.",
+      "plain_intuition": "Out-of-the-money puts carry permanent premium, forming skew; VIX below 13 warns of greed, buy insurance; VIX above 35-40, buy broad core in tranches.",
+      "metaphor": "VIX is a typhoon alarm: loudest alarm, most absurd prices, biggest opportunity."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "VIX below 13: buy put insurance early to guard core",
+          "VIX above 35: add broad core in tranches, never all-in",
+          "Single core add <=5% of net value, split into 3 tranches"
+        ],
+        "metrics_threshold": "Green: VIX >35 buy in tranches; Red: VIX <13 naked greed"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "VIX above 38: sell out-of-the-money puts, collect panic rent",
+          "Low VIX: buy straddles for black swans, payoff >=3:1"
+        ],
+        "risk_cap": "Single-trade risk <=1.5% of net value; selling puts requires full cash to buy",
+        "invalidation": "Exit if VIX falls below 20 or thesis is falsified"
+      }
+    },
+    "war_story": {
+      "title": "1987 Black Monday Births Skew",
+      "year": "1987",
+      "signal_on_tape": "Pre-crash vol curve flat; everyone believed normal distributions",
+      "turning_point": "After a 22.6% one-day crash, out-of-the-money puts kept permanent premium; skew carved into the surface",
+      "a9_takeaway": "Crash fear dwarfs slow bulls; someone always pays up for insurance"
+    },
+    "a9_checklist": [
+      {
+        "id": "m08_l04_c1",
+        "item": "Check VIX extreme zone",
+        "threshold": "<13 or >35"
+      },
+      {
+        "id": "m08_l04_c2",
+        "item": "Check term structure inversion",
+        "threshold": "Inverted dip-buying better"
+      },
+      {
+        "id": "m08_l04_c3",
+        "item": "Check out-of-the-money put skew premium",
+        "threshold": "High premium, rich sellers"
+      },
+      {
+        "id": "m08_l04_c4",
+        "item": "Set tranche dip-buying plan",
+        "threshold": "3 tranches, never all-in"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Naked leverage and greed at ultra-low VIX",
+        "a9_lens": "Buy cheap insurance when panic is low"
+      },
+      {
+        "retail_trap": "Panic-selling everything when VIX maxes",
+        "a9_lens": "Above 38, buy broad index in tranches"
+      },
+      {
+        "retail_trap": "Treating VIX as direction predictor",
+        "a9_lens": "It is an insurance price thermometer, not prophecy"
+      }
+    ],
+    "playable_case": {
+      "title": "Panic Thermometer Simulation",
+      "codename": "Panic Bottom",
+      "briefing": "Markets party, panic index sinks to extremes, everyone shouts eternal bull.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Ultra-Low Panic",
+          "situation": "VIX below 12, insurance cheap and ignored, leverage frenzied",
+          "signals": [
+            {
+              "label": "VIX",
+              "value": "12",
+              "tone": "warn"
+            },
+            {
+              "label": "Leverage",
+              "value": "Frenzied",
+              "tone": "bear"
+            },
+            {
+              "label": "Insurance price",
+              "value": "Ultra-cheap",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy cheap put insurance for core",
+              "detail": "Buy cheap put insurance for core",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Cheap insurance against black swans",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small straddle betting jump",
+              "detail": "Small straddle betting jump",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Low IV favors buyers on payoff",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Leverage up, chase naked",
+              "detail": "Leverage up, chase naked",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Ultra-low panic precedes storms",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Black Swan",
+          "situation": "Shock news, stocks crash, VIX spikes past 42, stampede selling",
+          "signals": [
+            {
+              "label": "VIX",
+              "value": "42",
+              "tone": "warn"
+            },
+            {
+              "label": "Stock",
+              "value": "-30%",
+              "tone": "bear"
+            },
+            {
+              "label": "Sentiment",
+              "value": "Stampede",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy broad core in tranches",
+              "detail": "Buy broad core in tranches",
+              "return_pct": 4.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Panic bottom, buy in tranches",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small put selling, panic rent",
+              "detail": "Small put selling, panic rent",
+              "return_pct": 11.0,
+              "drawdown_pct": 6.0,
+              "feedback": "High IV seller rent is fattest",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-liquidate and exit",
+              "detail": "Panic-liquidate and exit",
+              "return_pct": -10.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Sold at peak panic",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Panic Fades",
+          "situation": "VIX falls to 20, stocks repair, dip buyers sit on fat gains",
+          "signals": [
+            {
+              "label": "VIX",
+              "value": "20",
+              "tone": "bull"
+            },
+            {
+              "label": "Stock",
+              "value": "Repairing",
+              "tone": "bull"
+            },
+            {
+              "label": "Sentiment",
+              "value": "Warming",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold core through repair",
+              "detail": "Hold core through repair",
+              "return_pct": 8.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Panic bottom buys pay off",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Take speculation profit into core",
+              "detail": "Take speculation profit into core",
+              "return_pct": 16.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Panic rent banked safely",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Chase buying back after missing",
+              "detail": "Chase buying back after missing",
+              "return_pct": -9.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Sell low, buy high, lose twice",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1987 crash births skew; repeated VIX above 38 panic bottoms",
+        "lesson_summary": "Buy insurance at low panic, buy tranches at high panic; beats naked greed and panic selling.",
+        "historical_event": "1987 crash births skew; repeated VIX above 38 panic bottoms",
+        "period": "1987",
+        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "what_actually_happened": "Buy insurance at low panic, buy tranches at high panic; beats naked greed and panic selling.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m08_l04_q1",
+        "scenario": "VIX below 13. What now?",
+        "options": [
+          "Add leverage",
+          "Buy insurance early, beware greed",
+          "Liquidate",
+          "Naked sell"
+        ],
+        "correct_index": 1,
+        "explanation": "Ultra-low panic precedes storms; insurance is cheap, buy first."
+      },
+      {
+        "id": "m08_l04_q2",
+        "scenario": "VIX spikes past 40. What now?",
+        "options": [
+          "Cut losses",
+          "Buy broad index in tranches",
+          "Chase shorts",
+          "Ignore it"
+        ],
+        "correct_index": 1,
+        "explanation": "Panic extreme bottom; historically very high win rates buying tranches."
+      },
+      {
+        "id": "m08_l04_q3",
+        "scenario": "Why do out-of-the-money puts carry permanent premium?",
+        "options": [
+          "Dealer manipulation",
+          "Institutions must buy crash insurance, creating the skew",
+          "Poor liquidity",
+          "Near expiry"
+        ],
+        "correct_index": 1,
+        "explanation": "Pensions and others buy crash insurance year-round, carving skew."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m08_l04_fc1",
+        "front": "VIX below 13, everyone greedy?",
+        "back_answer": "Calm before storm; insurance cheapest",
+        "back_mnemonic": "Panic past forty, buy the bottom in tranches",
+        "back_action": "Buy put insurance early to guard core"
+      },
+      {
+        "id": "m08_l04_fc2",
+        "front": "VIX spikes past 42, stampede selling?",
+        "back_answer": "Panic bottom; be greedy when others fear",
+        "back_mnemonic": "Panic past forty, buy the bottom in tranches",
+        "back_action": "Buy broad index in 3 tranches, never all-in"
+      },
+      {
+        "id": "m08_l04_fc3",
+        "front": "Why are out-of-the-money puts pricier than calls?",
+        "back_answer": "Institutions must buy crash insurance, creating the skew",
+        "back_mnemonic": "Panic past forty, buy the bottom in tranches",
+        "back_action": "At high premium, sellers collect rent with edge"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Typhoon and Greens",
+      "caption": "Hoard before typhoon, lose; buy after calm, win",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind panic",
+          "bubble": "Panic maxed. Cut losses now!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Past forty. Buying in tranches."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He sold the bottom. I bought the panic bottom."
+        }
+      ]
+    }
   }
 }

@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m06/m06_l05_cover.webp",
     "comic": "assets/visuals/m06/m06_l05_comic.webp"
+  },
+  "en": {
+    "title": "Black Swan Defense & Antifragile Barbell Sizing",
+    "feynman": {
+      "hook_question": "Stocks fall 22% in one day. Why did someone become financially free?",
+      "everyday_scene": "Villagers call fire insurance wasted money and cancel it yearly. A veteran pays a little each year for full coverage, earning slightly less in calm times. When fire truly comes, cancellers lose everything while the insured collects payouts and rebuilds home.",
+      "jargon_bridge": [
+        {
+          "plain": "Small yearly insurance payments",
+          "term": "Deep out-of-the-money puts",
+          "role": "Cheap in calm times, up dozens of times in crashes"
+        },
+        {
+          "plain": "Canceling and losing everything",
+          "term": "Fragile negative skew",
+          "role": "Small calm profits, total loss in one extreme"
+        },
+        {
+          "plain": "Payouts rebuilding home",
+          "term": "Antifragile convexity",
+          "role": "Bigger shocks produce bigger payoff jumps"
+        }
+      ],
+      "mnemonic": "Buy insurance in sunshine; profit in the crash"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Drag to See Antifragility",
+      "subtitle": "Move insurance size and crash strength to see antifragility score",
+      "output_label": "Antifragility score (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Tail insurance position",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 80,
+          "unit": "%",
+          "weight": 0.6
+        },
+        {
+          "id": "s2",
+          "label": "Crash strength",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 90,
+          "unit": "%",
+          "weight": 0.4
+        }
+      ],
+      "presets": [
+        {
+          "label": "1987 Black Monday",
+          "values": {
+            "s1": 80,
+            "s2": 90
+          },
+          "note": "Ample insurance meets crash: score near 84, soaring against trend"
+        },
+        {
+          "label": "Naked premium selling, no insurance",
+          "values": {
+            "s1": 10,
+            "s2": 90
+          },
+          "note": "No insurance meets crash: score near 42, total ruin"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Abandon the middle. Bet both ends to become antifragile.",
+      "plain_intuition": "Ninety percent in absolutely safe short bonds, ten percent in cheap tail insurance. Small premium losses in calm times; when black swans arrive insurance explodes and total assets soar against trend.",
+      "metaphor": "Barbells lift steady with heavy ends and empty middle."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Hold 85%-90% core in ultra-short Treasuries and cash-like assets",
+          "Abandon medium-risk high-yield bonds; the middle is most fragile",
+          "Annual insurance budget at most 2% of net worth, paid from interest"
+        ],
+        "metrics_threshold": "Green: safe assets at least 85%. Red: middle assets over half."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Scale into deep out-of-the-money puts, payoff at least 10:1",
+          "Small positions in extreme-value high-elasticity assets, payoff at least 3:1"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; premium prepaid, never naked-sell",
+        "invalidation": "Pause buying when insurance turns expensive; wait for cheap again"
+      }
+    },
+    "war_story": {
+      "title": "Black Monday made Taleb rich",
+      "year": "1987",
+      "signal_on_tape": "Dow fell 22.61% in one day, program-selling stampede, veteran traders ruined",
+      "turning_point": "Taleb's cheap puts rose dozens of times, delivering financial freedom in one battle",
+      "a9_takeaway": "Buy insurance in sunshine so crashes can pay you."
+    },
+    "a9_checklist": [
+      {
+        "id": "m06_l05_c1",
+        "item": "Safe asset share",
+        "threshold": "At least 85%"
+      },
+      {
+        "id": "m06_l05_c2",
+        "item": "Annual insurance budget",
+        "threshold": "At most 2% of net worth"
+      },
+      {
+        "id": "m06_l05_c3",
+        "item": "Never naked-sell options for premium",
+        "threshold": "Zero tolerance"
+      },
+      {
+        "id": "m06_l05_c4",
+        "item": "Clean out fragile middle assets",
+        "threshold": "High-yield bonds at most 10%"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Calling premiums wasted and canceling yearly",
+        "a9_lens": "Premiums are survival cost; buy in sunshine"
+      },
+      {
+        "retail_trap": "Naked-selling options for premium as sure money",
+        "a9_lens": "Negative-skew strategy: one extreme erases everything"
+      },
+      {
+        "retail_trap": "Heavy medium-risk assets seeking stability",
+        "a9_lens": "The middle is most fragile; bet both ends"
+      }
+    ],
+    "playable_case": {
+      "title": "Cost of Sunshine Insurance",
+      "codename": "Black Monday",
+      "briefing": "Years of bull market, extremely low volatility, tail insurance cheap as waste paper. Peers naked-sell options for premium and mock insurance buyers.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Sunshine mockery",
+          "situation": "Markets keep rising, premiums wasted yearly, performance lags peers",
+          "signals": [
+            {
+              "label": "Volatility",
+              "value": "Extremely low",
+              "tone": "bull"
+            },
+            {
+              "label": "Insurance price",
+              "value": "Extremely cheap",
+              "tone": "bull"
+            },
+            {
+              "label": "Peer premium income",
+              "value": "Stable",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Ninety percent short bonds, ten percent insurance",
+              "detail": "Ninety percent short bonds, ten percent insurance",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Slightly less in calm times, survival secure"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Barbell plus small high-elasticity assets",
+              "detail": "Barbell plus small high-elasticity assets",
+              "return_pct": 5.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Both ends bet, middle untouched"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Naked-sell options to chase performance",
+              "detail": "Naked-sell options to chase performance",
+              "return_pct": 7.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Rent collected in sunshine; house paid in rain"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Black swan lands",
+          "situation": "Down 22% in one day, program stampede, liquidity instantly exhausted",
+          "signals": [
+            {
+              "label": "Daily decline",
+              "value": "-22%",
+              "tone": "bear"
+            },
+            {
+              "label": "Insurance gain",
+              "value": "Dozens of times",
+              "tone": "bull"
+            },
+            {
+              "label": "Naked-seller accounts",
+              "value": "Wiped out",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cash in insurance, preserve principal",
+              "detail": "Cash in insurance, preserve principal",
+              "return_pct": 15.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Payout arrived; home rebuildable"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in insurance, buy wrongly-sold assets",
+              "detail": "Cash in insurance, buy wrongly-sold assets",
+              "return_pct": 28.0,
+              "drawdown_pct": 5.0,
+              "feedback": "While others panic, you hold cash to buy bottoms"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Naked wipeout, forced liquidation",
+              "detail": "Naked wipeout, forced liquidation",
+              "return_pct": -55.0,
+              "drawdown_pct": 70.0,
+              "feedback": "Years of rent lost in one day, plus debts"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Rebuilding ruins",
+          "situation": "Markets gradually stabilize, quality assets halved, cash is king",
+          "signals": [
+            {
+              "label": "Quality asset discount",
+              "value": "-50%",
+              "tone": "bull"
+            },
+            {
+              "label": "Cash purchasing power",
+              "value": "Extremely strong",
+              "tone": "bull"
+            },
+            {
+              "label": "Insurance price",
+              "value": "Expensive",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Scale into quality assets",
+              "detail": "Scale into quality assets",
+              "return_pct": 12.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Bargains in ruins; compounding restarts"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Heavy high-elasticity wrongly-sold leaders",
+              "detail": "Heavy high-elasticity wrongly-sold leaders",
+              "return_pct": 22.0,
+              "drawdown_pct": 8.0,
+              "feedback": "Antifragile returns delivered in rebuilding"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Bankrupt exit, no rebound participation",
+              "detail": "Bankrupt exit, no rebound participation",
+              "return_pct": -40.0,
+              "drawdown_pct": 60.0,
+              "feedback": "Dead before dawn; rebound unrelated to you"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "October 19, 1987 Black Monday; Taleb gained financial freedom in one battle",
+        "lesson_summary": "Barbell discipline bought sunshine insurance; emotional naked-selling died in the black swan.",
+        "historical_event": "October 19, 1987 Black Monday; Taleb gained financial freedom in one battle",
+        "period": "1987",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline bought sunshine insurance; emotional naked-selling died in the black swan.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m06_l05_q1",
+        "scenario": "Barbell strategy capital allocation is what?",
+        "options": [
+          "All medium risk",
+          "Ninety percent safe, ten percent convex",
+          "All stocks",
+          "All bonds"
+        ],
+        "correct_index": 1,
+        "explanation": "Abandon the middle; both ends create antifragility."
+      },
+      {
+        "id": "m06_l05_q2",
+        "scenario": "Naked option premium selling truly is what?",
+        "options": [
+          "Sure-money strategy",
+          "Negative-skew fragile strategy",
+          "Antifragile",
+          "Risk-free arbitrage"
+        ],
+        "correct_index": 1,
+        "explanation": "Small calm profits, total loss in one extreme."
+      },
+      {
+        "id": "m06_l05_q3",
+        "scenario": "When is tail insurance best bought?",
+        "options": [
+          "After crashes",
+          "Cheap in sunshine",
+          "During panic",
+          "Never"
+        ],
+        "correct_index": 1,
+        "explanation": "Insurance is cheap only in sunshine. Verify with quantified thresholds before acting."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m06_l05_fc1",
+        "front": "Premiums wasted yearly; keep buying?",
+        "back_answer": "Yes. Premiums are survival cost.",
+        "back_mnemonic": "Buy insurance in sunshine",
+        "back_action": "Budget at most 2% of net worth, paid from interest"
+      },
+      {
+        "id": "m06_l05_fc2",
+        "front": "Is naked premium selling sure money?",
+        "back_answer": "No. One extreme erases everything.",
+        "back_mnemonic": "Profit in the crash",
+        "back_action": "Zero naked selling; buy insurance only"
+      },
+      {
+        "id": "m06_l05_fc3",
+        "front": "Medium-risk assets for stability: acceptable?",
+        "back_answer": "No. The middle is most fragile.",
+        "back_mnemonic": "Buy insurance in sunshine",
+        "back_action": "Ninety percent short bonds, ten percent convexity, both ends"
+      }
+    ],
+    "comic_panel": {
+      "title": "Cancelers vs. Insured",
+      "caption": "Sunshine resents premiums; fire reveals truth",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Insurance wasted money. Cancel it!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I buy full insurance yearly."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Cancelers ruined. Payouts rebuilt mine."
+        }
+      ]
+    }
   }
 }

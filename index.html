@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,8 +35,8 @@
     })();
   </script>
   <link rel="stylesheet" href="css/style.css?v=20261226_v44">
-  <link rel="stylesheet" href="css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="css/a9-dojo-v2.css?v=20261226_v49">
   <link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script src="vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script src="vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
@@ -143,7 +143,7 @@
         <section class="overview-section" id="overviewSection">
           <div class="overview-hero-header">
             <div class="overview-hero-copy">
-              <div class="overview-eyebrow" data-i18n-zh="OPEN-SOURCE QUANTITATIVE FINANCE" data-i18n-en="OPEN-SOURCE QUANTITATIVE FINANCE">OPEN-SOURCE QUANTITATIVE FINANCE</div>
+              <div class="overview-eyebrow" data-i18n-zh="开源量化金融工程" data-i18n-en="OPEN-SOURCE QUANTITATIVE FINANCE">开源量化金融工程</div>
               <h1 class="display-title" data-i18n-zh="InvestLearning 量化金融工程体系" data-i18n-en="InvestLearning Quantitative Finance Curriculum">InvestLearning 量化金融工程体系</h1>
               <p class="overview-subtitle" data-i18n-zh="面向全球量化开发者、工程师与 AI Agent 的开源课程。10 大模块、46 门系统课，全课开放浏览器 Pyodide Python 沙盒，贯通宏观流动性、微观盘口、财务估值与实盘风控。" data-i18n-en="Open-source quantitative finance curriculum for engineers, researchers, and AI agents. 10 modules and 46 lessons with browser Pyodide Python execution, live FRED macro telemetry, and deterministic Quant MCP tools.">
                 面向全球量化开发者、工程师与 AI Agent 的开源课程。10 大模块、46 门系统课，全课开放浏览器 Pyodide Python 沙盒，贯通宏观流动性、微观盘口、财务估值与实盘风控。
@@ -211,20 +211,21 @@
             <p class="overview-lead" data-i18n-zh="在二级市场中，长期资产复利增长服从严格的统计期望与几何平均规律：" data-i18n-en="Long-term compounding in public markets obeys strict mathematical expectancy and geometric growth drag:">在二级市场中，长期资产复利增长服从严格的统计期望与几何平均规律：</p>
             <div class="math-block">
               <div class="math-formula">W_T = W_0 \prod_{t=1}^{T}(1 + r_t), \quad g = \mathbb{E}[\ln(1 + r_t)] \approx \mu - \frac{1}{2}\sigma^2</div>
-              <div class="math-domain">$W_0 &gt; 0$（初始本金） · $\sigma^2 \ge 0$（波动率拖累） · $\mu$（单期算术期望收益率）</div>
+              <div class="math-domain i18n-zh-only">$W_0 &gt; 0$（初始本金） · $\sigma^2 \ge 0$（波动率拖累） · $\mu$（单期算术期望收益率）</div>
+              <div class="math-domain i18n-en-only">$W_0 &gt; 0$ (initial capital) · $\sigma^2 \ge 0$ (volatility drag) · $\mu$ (arithmetic expected return)</div>
             </div>
             <div class="principles-grid">
               <div class="principle-card">
-                <div class="principle-card-title">波动率拖累定理</div>
-                <div class="principle-card-body">资产方差持续惩罚长期几何复利。资产回撤 50% 需要上涨 100% 才能回本，控制最大回撤的重要性远超追逐短期暴利。</div>
+                <div class="principle-card-title" data-i18n-zh="波动率拖累定理" data-i18n-en="Volatility Drag Theorem">波动率拖累定理</div>
+                <div class="principle-card-body" data-i18n-zh="资产方差持续惩罚长期几何复利。资产回撤 50% 需要上涨 100% 才能回本，控制最大回撤的重要性远超追逐短期暴利。" data-i18n-en="Variance relentlessly taxes geometric compounding. A 50% drawdown requires a 100% gain just to break even—controlling tail drawdowns matters far more than chasing short-term spikes.">资产方差持续惩罚长期几何复利。资产回撤 50% 需要上涨 100% 才能回本，控制最大回撤的重要性远超追逐短期暴利。</div>
               </div>
               <div class="principle-card">
-                <div class="principle-card-title">正期望值约束</div>
-                <div class="principle-card-body">E[R] = p·W − (1−p)·L &gt; 摩擦成本。长期盈利取决于系统在大数定律下是否具备持续为正的数学期望。</div>
+                <div class="principle-card-title" data-i18n-zh="正期望值约束" data-i18n-en="Positive Expectancy Constraint">正期望值约束</div>
+                <div class="principle-card-body" data-i18n-zh="E[R] = p·W − (1−p)·L &gt; 摩擦成本。长期盈利取决于系统在大数定律下是否具备持续为正的数学期望。" data-i18n-en="E[R] = p·W − (1−p)·L &gt; friction costs. Long-run profitability depends strictly on whether your edge maintains positive mathematical expectancy across large sample sizes.">E[R] = p·W − (1−p)·L &gt; 摩擦成本。长期盈利取决于系统在大数定律下是否具备持续为正的数学期望。</div>
               </div>
               <div class="principle-card">
-                <div class="principle-card-title">三大不可替代护城河</div>
-                <div class="principle-card-body">超额收益（Alpha）必然来自信息优势、深度财报估值分析优势，或量化规则与凯利仓位风控的系统化执行优势。</div>
+                <div class="principle-card-title" data-i18n-zh="三大不可替代护城河" data-i18n-en="Three Structural Edges">三大不可替代护城河</div>
+                <div class="principle-card-body" data-i18n-zh="超额收益（Alpha）必然来自信息优势、深度财报估值分析优势，或量化规则与凯利仓位风控的系统化执行优势。" data-i18n-en="Durable alpha comes from informational edge, deep fundamental valuation edge, or systematic execution and Kelly-constrained risk engineering.">超额收益（Alpha）必然来自信息优势、深度财报估值分析优势，或量化规则与凯利仓位风控的系统化执行优势。</div>
               </div>
             </div>
           </div>
@@ -238,80 +239,80 @@
             <div class="arch-layers-grid">
               <div class="arch-layer-row">
                 <div class="arch-layer-meta">
-                  <span class="arch-layer-idx">LAYER 01</span>
-                  <span class="arch-layer-name">认知底盘层</span>
-                  <span class="arch-layer-sub">宏观水源与微观撮合</span>
+                  <span class="arch-layer-idx" data-i18n-zh="层级 01" data-i18n-en="LAYER 01">层级 01</span>
+                  <span class="arch-layer-name" data-i18n-zh="认知底盘层" data-i18n-en="Foundation Layer">认知底盘层</span>
+                  <span class="arch-layer-sub" data-i18n-zh="宏观水源与微观撮合" data-i18n-en="Macro Liquidity &amp; Microstructure">宏观水源与微观撮合</span>
                 </div>
                 <div class="arch-nodes-grid">
                   <a href="#m01_l01" class="arch-node" onclick="app.selectLesson(0, 0); return false;">
-                    <span class="arch-node-title">01 宏观经济与流动性周期</span>
-                    <span class="arch-node-desc">决定估值分母与总水位（5 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="01 宏观经济与流动性周期" data-i18n-en="01 Macroeconomics &amp; Liquidity">01 宏观经济与流动性周期</span>
+                    <span class="arch-node-desc" data-i18n-zh="决定估值分母与总水位（5 课）" data-i18n-en="Global discount rate &amp; liquidity tide (5 lessons)">决定估值分母与总水位（5 课）</span>
                   </a>
                   <a href="#m02_l01" class="arch-node" onclick="app.selectLesson(1, 0); return false;">
-                    <span class="arch-node-title">02 市场微观结构与订单流</span>
-                    <span class="arch-node-desc">LOB 盘口深度、滑点与席位博弈（5 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="02 市场微观结构与订单流" data-i18n-en="02 Microstructure &amp; Order Flow">02 市场微观结构与订单流</span>
+                    <span class="arch-node-desc" data-i18n-zh="LOB 盘口深度、滑点与席位博弈（5 课）" data-i18n-en="LOB depth, slippage &amp; impact execution (5 lessons)">LOB 盘口深度、滑点与席位博弈（5 课）</span>
                   </a>
                 </div>
               </div>
 
               <div class="arch-layer-row is-accent">
                 <div class="arch-layer-meta">
-                  <span class="arch-layer-idx">LAYER 02</span>
-                  <span class="arch-layer-name">选股与择时层</span>
-                  <span class="arch-layer-sub">基本面、技术与多因子</span>
+                  <span class="arch-layer-idx" data-i18n-zh="层级 02" data-i18n-en="LAYER 02">层级 02</span>
+                  <span class="arch-layer-name" data-i18n-zh="选股与择时层" data-i18n-en="Alpha &amp; Timing Layer">选股与择时层</span>
+                  <span class="arch-layer-sub" data-i18n-zh="基本面、技术与多因子" data-i18n-en="Fundamentals, Price Action &amp; Factors">基本面、技术与多因子</span>
                 </div>
                 <div class="arch-nodes-grid">
                   <a href="#m03_l01" class="arch-node" onclick="app.selectLesson(2, 0); return false;">
-                    <span class="arch-node-title">03 基本面财务建模</span>
-                    <span class="arch-node-desc">排雷、ROIC 与 DCF 安全边际（5 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="03 基本面财务建模" data-i18n-en="03 Fundamental Valuation">03 基本面财务建模</span>
+                    <span class="arch-node-desc" data-i18n-zh="排雷、ROIC 与 DCF 安全边际（5 课）" data-i18n-en="Forensics, ROIC moats &amp; DCF margin (5 lessons)">排雷、ROIC 与 DCF 安全边际（5 课）</span>
                   </a>
                   <a href="#m04_l01" class="arch-node" onclick="app.selectLesson(3, 0); return false;">
-                    <span class="arch-node-title">04 价格行为学择时</span>
-                    <span class="arch-node-desc">结构突破、订单块与筹码分布（5 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="04 价格行为学择时" data-i18n-en="04 Price Action Timing">04 价格行为学择时</span>
+                    <span class="arch-node-desc" data-i18n-zh="结构突破、订单块与筹码分布（5 课）" data-i18n-en="Structure shifts, order blocks &amp; VWAP (5 lessons)">结构突破、订单块与筹码分布（5 课）</span>
                   </a>
                   <a href="#m05_l01" class="arch-node" onclick="app.selectLesson(4, 0); return false;">
-                    <span class="arch-node-title">05 量化多因子套利</span>
-                    <span class="arch-node-desc">IC 检验、Barra 归因与统计套利（5 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="05 量化多因子套利" data-i18n-en="05 Multi-Factor &amp; StatArb">05 量化多因子套利</span>
+                    <span class="arch-node-desc" data-i18n-zh="IC 检验、Barra 归因与统计套利（5 课）" data-i18n-en="IC tests, Barra risk &amp; cointegration (5 lessons)">IC 检验、Barra 归因与统计套利（5 课）</span>
                   </a>
                 </div>
               </div>
 
               <div class="arch-layer-row">
                 <div class="arch-layer-meta">
-                  <span class="arch-layer-idx">LAYER 03</span>
-                  <span class="arch-layer-name">风控与执行层</span>
-                  <span class="arch-layer-sub">数学控仓与心理自律</span>
+                  <span class="arch-layer-idx" data-i18n-zh="层级 03" data-i18n-en="LAYER 03">层级 03</span>
+                  <span class="arch-layer-name" data-i18n-zh="风控与执行层" data-i18n-en="Risk &amp; Discipline Layer">风控与执行层</span>
+                  <span class="arch-layer-sub" data-i18n-zh="数学控仓与心理自律" data-i18n-en="Sizing Math &amp; Behavioral Control">数学控仓与心理自律</span>
                 </div>
                 <div class="arch-nodes-grid">
                   <a href="#m06_l01" class="arch-node" onclick="app.selectLesson(5, 0); return false;">
-                    <span class="arch-node-title">06 投资组合与仓位风控</span>
-                    <span class="arch-node-desc">有效前沿、风险平价、凯利与 CVaR（5 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="06 投资组合与仓位风控" data-i18n-en="06 Portfolio &amp; Risk Sizing">06 投资组合与仓位风控</span>
+                    <span class="arch-node-desc" data-i18n-zh="有效前沿、风险平价、凯利与 CVaR（5 课）" data-i18n-en="MVO, risk parity, Kelly &amp; CVaR (5 lessons)">有效前沿、风险平价、凯利与 CVaR（5 课）</span>
                   </a>
                   <a href="#m07_l01" class="arch-node" onclick="app.selectLesson(6, 0); return false;">
-                    <span class="arch-node-title">07 交易心理学与执行纪律</span>
-                    <span class="arch-node-desc">处置效应阻断、清单状态机与复盘（4 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="07 交易心理学与执行纪律" data-i18n-en="07 Psychology &amp; Execution">07 交易心理学与执行纪律</span>
+                    <span class="arch-node-desc" data-i18n-zh="处置效应阻断、清单状态机与复盘（4 课）" data-i18n-en="Prospect biases, checklists &amp; logs (4 lessons)">处置效应阻断、清单状态机与复盘（4 课）</span>
                   </a>
                 </div>
               </div>
 
               <div class="arch-layer-row is-accent">
                 <div class="arch-layer-meta">
-                  <span class="arch-layer-idx">LAYER 04</span>
-                  <span class="arch-layer-name">高维与终局层</span>
-                  <span class="arch-layer-sub">衍生品、套利与实盘工程</span>
+                  <span class="arch-layer-idx" data-i18n-zh="层级 04" data-i18n-en="LAYER 04">层级 04</span>
+                  <span class="arch-layer-name" data-i18n-zh="高维与终局层" data-i18n-en="Convexity &amp; Systems Layer">高维与终局层</span>
+                  <span class="arch-layer-sub" data-i18n-zh="衍生品、套利与实盘工程" data-i18n-en="Derivatives, Arb &amp; Production">衍生品、套利与实盘工程</span>
                 </div>
                 <div class="arch-nodes-grid">
                   <a href="#m08_l01" class="arch-node" onclick="app.selectLesson(7, 0); return false;">
-                    <span class="arch-node-title">08 衍生品与波动率对冲</span>
-                    <span class="arch-node-desc">BSM、希腊字母、备兑与 VIX（4 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="08 衍生品与波动率对冲" data-i18n-en="08 Derivatives &amp; Volatility">08 衍生品与波动率对冲</span>
+                    <span class="arch-node-desc" data-i18n-zh="BSM、希腊字母、备兑与 VIX（4 课）" data-i18n-en="BSM, Greeks, overlays &amp; VIX surface (4 lessons)">BSM、希腊字母、备兑与 VIX（4 课）</span>
                   </a>
                   <a href="#m09_l01" class="arch-node" onclick="app.selectLesson(8, 0); return false;">
-                    <span class="arch-node-title">09 特殊事件驱动套利</span>
-                    <span class="arch-node-desc">并购套利、可转债双低与分拆（4 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="09 特殊事件驱动套利" data-i18n-en="09 Special Situations Arb">09 特殊事件驱动套利</span>
+                    <span class="arch-node-desc" data-i18n-zh="并购套利、可转债双低与分拆（4 课）" data-i18n-en="Merger spreads, convertibles &amp; spin-offs (4 lessons)">并购套利、可转债双低与分拆（4 课）</span>
                   </a>
                   <a href="#m10_l01" class="arch-node" onclick="app.selectLesson(9, 0); return false;">
-                    <span class="arch-node-title">10 量化系统与实盘工程</span>
-                    <span class="arch-node-desc">防前视偏差、撮合仿真与熔断哨兵（4 课）</span>
+                    <span class="arch-node-title" data-i18n-zh="10 量化系统与实盘工程" data-i18n-en="10 Quant Systems Engineering">10 量化系统与实盘工程</span>
+                    <span class="arch-node-desc" data-i18n-zh="防前视偏差、撮合仿真与熔断哨兵（4 课）" data-i18n-en="Leakage audits, PIT feeds &amp; kill switches (4 lessons)">防前视偏差、撮合仿真与熔断哨兵（4 课）</span>
                   </a>
                 </div>
               </div>
@@ -330,21 +331,20 @@
                     <div>
                       <a href="#m01_l01" class="syllabus-card-title" onclick="app.selectLesson(0, 0); return false;">
                         <span class="syllabus-mod-num">01</span>
-                        <span>宏观经济与流动性传导</span>
+                        <span data-i18n-zh="宏观经济与流动性传导" data-i18n-en="Macroeconomics &amp; Liquidity Cycles">宏观经济与流动性传导</span>
                       </a>
-                      <div class="syllabus-card-en">Macroeconomics &amp; Liquidity Cycles</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 01 · 5 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 01 · 5 课" data-i18n-en="Layer 01 · 5 Lessons">层级 01 · 5 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>全局估值分母总阀门：</strong>从美联储资产负债表与净流动性传导出发，逐层解析美债期限利差、库存周期、汇率虹吸与全天候状态机。</p>
+                  <p class="syllabus-summary" data-i18n-zh="全局估值分母总阀门：从美联储资产负债表与净流动性传导出发，逐层解析美债期限利差、库存周期、汇率虹吸与全天候状态机。" data-i18n-en="Global discount-rate valve: trace Federal Reserve balance sheets, net liquidity, Treasury curve inversions, inventory cycles, FX flows, and all-weather regimes.">全局估值分母总阀门：从美联储资产负债表与净流动性传导出发，逐层解析美债期限利差、库存周期、汇率虹吸与全天候状态机。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m01_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>央行净流动性</span></a>
-                    <a href="#m01_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>利率期限结构</span></a>
-                    <a href="#m01_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>美林与库存周期</span></a>
-                    <a href="#m01_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>美元与资本流</span></a>
-                    <a href="#m01_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span>全天候状态机</span></a>
+                    <a href="#m01_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="央行净流动性" data-i18n-en="Net Liquidity">央行净流动性</span></a>
+                    <a href="#m01_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="利率期限结构" data-i18n-en="Yield Curve">利率期限结构</span></a>
+                    <a href="#m01_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="美林与库存周期" data-i18n-en="Inventory Cycle">美林与库存周期</span></a>
+                    <a href="#m01_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="美元与资本流" data-i18n-en="FX &amp; Capital Flows">美元与资本流</span></a>
+                    <a href="#m01_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(0, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span data-i18n-zh="全天候状态机" data-i18n-en="All-Weather">全天候状态机</span></a>
                   </div>
                 </div>
               </article>
@@ -355,21 +355,20 @@
                     <div>
                       <a href="#m02_l01" class="syllabus-card-title" onclick="app.selectLesson(1, 0); return false;">
                         <span class="syllabus-mod-num">02</span>
-                        <span>市场微观结构与订单流</span>
+                        <span data-i18n-zh="市场微观结构与订单流" data-i18n-en="Market Microstructure &amp; Order Flow">市场微观结构与订单流</span>
                       </a>
-                      <div class="syllabus-card-en">Market Microstructure &amp; Order Flow</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 01 · 5 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 01 · 5 课" data-i18n-en="Layer 01 · 5 Lessons">层级 01 · 5 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>物理摩擦底盘：</strong>穿透限价订单簿撮合、涨跌停制度边界、订单流不平衡（OFI）、Almgren-Chriss 最优拆单与资金席位博弈。</p>
+                  <p class="syllabus-summary" data-i18n-zh="物理摩擦底盘：穿透限价订单簿撮合、交易制度边界、订单流不平衡（OFI）、Almgren-Chriss 最优拆单与资金席位博弈。" data-i18n-en="Execution friction mechanics: limit order book matching, market structure boundaries, order flow imbalance (OFI), Almgren-Chriss optimal slicing, and smart-money flow.">物理摩擦底盘：穿透限价订单簿撮合、交易制度边界、订单流不平衡（OFI）、Almgren-Chriss 最优拆单与资金席位博弈。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m02_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>限价订单簿 LOB</span></a>
-                    <a href="#m02_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>交易制度边界</span></a>
-                    <a href="#m02_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>订单流 OFI</span></a>
-                    <a href="#m02_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>冲击成本拆单</span></a>
-                    <a href="#m02_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span>两融与龙虎榜</span></a>
+                    <a href="#m02_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="限价订单簿 LOB" data-i18n-en="Limit Order Book">限价订单簿 LOB</span></a>
+                    <a href="#m02_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="交易制度边界" data-i18n-en="Market Rules">交易制度边界</span></a>
+                    <a href="#m02_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="订单流 OFI" data-i18n-en="Order Flow OFI">订单流 OFI</span></a>
+                    <a href="#m02_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="冲击成本拆单" data-i18n-en="Impact Slicing">冲击成本拆单</span></a>
+                    <a href="#m02_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(1, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span data-i18n-zh="两融与龙虎榜" data-i18n-en="Institutional Flow">两融与龙虎榜</span></a>
                   </div>
                 </div>
               </article>
@@ -380,21 +379,20 @@
                     <div>
                       <a href="#m03_l01" class="syllabus-card-title" onclick="app.selectLesson(2, 0); return false;">
                         <span class="syllabus-mod-num">03</span>
-                        <span>现代基本面财务建模</span>
+                        <span data-i18n-zh="现代基本面财务建模" data-i18n-en="Fundamental Analysis &amp; Valuation">现代基本面财务建模</span>
                       </a>
-                      <div class="syllabus-card-en">Fundamental Analysis &amp; Valuation</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 02 · 5 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 02 · 5 课" data-i18n-en="Layer 02 · 5 Lessons">层级 02 · 5 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>资产价值锚点：</strong>掌握三表勾稽与杜邦拆解、Beneish M-Score 财务排雷、ROIC-WACC 护城河评估、两阶段 DCF 与相对估值矩阵。</p>
+                  <p class="syllabus-summary" data-i18n-zh="资产价值锚点：掌握三表勾稽与杜邦拆解、Beneish M-Score 财务排雷、ROIC-WACC 护城河评估、两阶段 DCF 与相对估值矩阵。" data-i18n-en="Intrinsic valuation anchor: three-statement linkage, Beneish M-Score forensics, ROIC-WACC moats, two-stage DCF modeling, and relative valuation multiples.">资产价值锚点：掌握三表勾稽与杜邦拆解、Beneish M-Score 财务排雷、ROIC-WACC 护城河评估、两阶段 DCF 与相对估值矩阵。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m03_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>三表与杜邦</span></a>
-                    <a href="#m03_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>M-Score 排雷</span></a>
-                    <a href="#m03_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>护城河与 ROIC</span></a>
-                    <a href="#m03_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>自由现金流 DCF</span></a>
-                    <a href="#m03_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span>相对估值矩阵</span></a>
+                    <a href="#m03_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="三表与杜邦" data-i18n-en="3-Statements">三表与杜邦</span></a>
+                    <a href="#m03_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="M-Score 排雷" data-i18n-en="M-Score Forensics">M-Score 排雷</span></a>
+                    <a href="#m03_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="护城河与 ROIC" data-i18n-en="Moat &amp; ROIC">护城河与 ROIC</span></a>
+                    <a href="#m03_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="自由现金流 DCF" data-i18n-en="FCF &amp; DCF">自由现金流 DCF</span></a>
+                    <a href="#m03_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(2, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span data-i18n-zh="相对估值矩阵" data-i18n-en="Valuation Multiples">相对估值矩阵</span></a>
                   </div>
                 </div>
               </article>
@@ -405,21 +403,20 @@
                     <div>
                       <a href="#m04_l01" class="syllabus-card-title" onclick="app.selectLesson(3, 0); return false;">
                         <span class="syllabus-mod-num">04</span>
-                        <span>价格行为学与技术分析</span>
+                        <span data-i18n-zh="价格行为学与技术分析" data-i18n-en="Price Action &amp; Quantitative Technicals">价格行为学与技术分析</span>
                       </a>
-                      <div class="syllabus-card-en">Price Action &amp; Quantitative Technicals</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 02 · 5 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 02 · 5 课" data-i18n-en="Layer 02 · 5 Lessons">层级 02 · 5 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>右侧择时准星：</strong>量化识别 BOS/CHoCH 趋势结构、机构订单块与流动性扫荡、反转形态拓扑、自适应动量滤波与筹码分布 VWAP。</p>
+                  <p class="syllabus-summary" data-i18n-zh="右侧择时准星：量化识别 BOS/CHoCH 趋势结构、机构订单块与流动性扫荡、反转形态拓扑、自适应动量滤波与筹码分布 VWAP。" data-i18n-en="Right-side timing precision: BOS/CHoCH market structure, liquidity sweeps and supply-demand zones, pattern geometry, adaptive momentum filtering, and volume profile VWAP.">右侧择时准星：量化识别 BOS/CHoCH 趋势结构、机构订单块与流动性扫荡、反转形态拓扑、自适应动量滤波与筹码分布 VWAP。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m04_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>市场结构状态机</span></a>
-                    <a href="#m04_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>供需区与扫荡</span></a>
-                    <a href="#m04_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>形态几何拓扑</span></a>
-                    <a href="#m04_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>自适应动量滤波</span></a>
-                    <a href="#m04_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span>成交量分布</span></a>
+                    <a href="#m04_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="市场结构状态机" data-i18n-en="Market Structure">市场结构状态机</span></a>
+                    <a href="#m04_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="供需区与扫荡" data-i18n-en="Liquidity Sweeps">供需区与扫荡</span></a>
+                    <a href="#m04_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="形态几何拓扑" data-i18n-en="Pattern Geometry">形态几何拓扑</span></a>
+                    <a href="#m04_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="自适应动量滤波" data-i18n-en="Adaptive Momentum">自适应动量滤波</span></a>
+                    <a href="#m04_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(3, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span data-i18n-zh="成交量分布" data-i18n-en="Volume Profile">成交量分布</span></a>
                   </div>
                 </div>
               </article>
@@ -430,21 +427,20 @@
                     <div>
                       <a href="#m05_l01" class="syllabus-card-title" onclick="app.selectLesson(4, 0); return false;">
                         <span class="syllabus-mod-num">05</span>
-                        <span>量化多因子与统计套利</span>
+                        <span data-i18n-zh="量化多因子与统计套利" data-i18n-en="Quantitative Multi-Factor &amp; StatArb">量化多因子与统计套利</span>
                       </a>
-                      <div class="syllabus-card-en">Quantitative Multi-Factor &amp; StatArb</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 02 · 5 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 02 · 5 课" data-i18n-en="Layer 02 · 5 Lessons">层级 02 · 5 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>统计广度放大器：</strong>覆盖单因子 IC/Rank IC 检验、Fama-French 与 Barra 风险分解、协整 OU 过程配对交易、机器学习合成与双动量。</p>
+                  <p class="syllabus-summary" data-i18n-zh="统计广度放大器：覆盖单因子 IC/Rank IC 检验、Fama-French 与 Barra 风险分解、协整 OU 过程配对交易、机器学习合成与双动量。" data-i18n-en="Statistical breadth engine: single-factor IC tests, Fama-French and Barra risk decomposition, cointegrated OU pairs trading, ML alpha synthesis, and dual momentum.">统计广度放大器：覆盖单因子 IC/Rank IC 检验、Fama-French 与 Barra 风险分解、协整 OU 过程配对交易、机器学习合成与双动量。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m05_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>单因子 IC 检验</span></a>
-                    <a href="#m05_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>FF5 与 Barra</span></a>
-                    <a href="#m05_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>协整统计套利</span></a>
-                    <a href="#m05_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>机器学习因子</span></a>
-                    <a href="#m05_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span>截面时序动量</span></a>
+                    <a href="#m05_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="单因子 IC 检验" data-i18n-en="Factor IC Test">单因子 IC 检验</span></a>
+                    <a href="#m05_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="FF5 与 Barra" data-i18n-en="FF5 &amp; Barra">FF5 与 Barra</span></a>
+                    <a href="#m05_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="协整统计套利" data-i18n-en="Cointegration Arb">协整统计套利</span></a>
+                    <a href="#m05_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="机器学习因子" data-i18n-en="ML Factors">机器学习因子</span></a>
+                    <a href="#m05_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(4, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span data-i18n-zh="截面时序动量" data-i18n-en="Dual Momentum">截面时序动量</span></a>
                   </div>
                 </div>
               </article>
@@ -455,21 +451,20 @@
                     <div>
                       <a href="#m06_l01" class="syllabus-card-title" onclick="app.selectLesson(5, 0); return false;">
                         <span class="syllabus-mod-num">06</span>
-                        <span>投资组合与仓位风控</span>
+                        <span data-i18n-zh="投资组合与仓位风控" data-i18n-en="Portfolio Theory &amp; Risk Sizing">投资组合与仓位风控</span>
                       </a>
-                      <div class="syllabus-card-en">Portfolio Theory &amp; Risk Sizing</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 03 · 5 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 03 · 5 课" data-i18n-en="Layer 03 · 5 Lessons">层级 03 · 5 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>复利生存护盾：</strong>系统推导马科维茨有效前沿、风险平价、凯利公式与破产边界、VaR/CVaR 肥尾度量以及反脆弱杠铃配置。</p>
+                  <p class="syllabus-summary" data-i18n-zh="复利生存护盾：系统推导马科维茨有效前沿、风险平价、凯利公式与破产边界、VaR/CVaR 肥尾度量以及反脆弱杠铃配置。" data-i18n-en="Compounding survival shield: Markowitz efficient frontier, risk parity, Kelly sizing and ruin limits, fat-tail VaR/CVaR, and antifragile barbell construction.">复利生存护盾：系统推导马科维茨有效前沿、风险平价、凯利公式与破产边界、VaR/CVaR 肥尾度量以及反脆弱杠铃配置。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m06_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>马科维茨 MVO</span></a>
-                    <a href="#m06_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>风险平价</span></a>
-                    <a href="#m06_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>凯利与杠杆</span></a>
+                    <a href="#m06_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="马科维茨 MVO" data-i18n-en="Markowitz MVO">马科维茨 MVO</span></a>
+                    <a href="#m06_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="风险平价" data-i18n-en="Risk Parity">风险平价</span></a>
+                    <a href="#m06_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="凯利与杠杆" data-i18n-en="Kelly Sizing">凯利与杠杆</span></a>
                     <a href="#m06_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>VaR / CVaR</span></a>
-                    <a href="#m06_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span>尾部反脆弱</span></a>
+                    <a href="#m06_l05" class="syllabus-lesson-chip" onclick="app.selectLesson(5, 4); return false;"><span class="syllabus-lesson-chip-num">L05</span><span data-i18n-zh="尾部反脆弱" data-i18n-en="Tail Antifragility">尾部反脆弱</span></a>
                   </div>
                 </div>
               </article>
@@ -480,20 +475,19 @@
                     <div>
                       <a href="#m07_l01" class="syllabus-card-title" onclick="app.selectLesson(6, 0); return false;">
                         <span class="syllabus-mod-num">07</span>
-                        <span>交易心理学与执行纪律</span>
+                        <span data-i18n-zh="交易心理学与执行纪律" data-i18n-en="Behavioral Finance &amp; Psychology">交易心理学与执行纪律</span>
                       </a>
-                      <div class="syllabus-card-en">Behavioral Finance &amp; Psychology</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 03 · 4 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 03 · 4 课" data-i18n-en="Layer 03 · 4 Lessons">层级 03 · 4 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>纪律阻断防线：</strong>量化前景理论与处置效应，用飞行员开仓清单、风控有限状态机、贝叶斯复盘日志与概率决策树弥合知行鸿沟。</p>
+                  <p class="syllabus-summary" data-i18n-zh="纪律阻断防线：量化前景理论与处置效应，用飞行员开仓清单、风控有限状态机、贝叶斯复盘日志与概率决策树弥合知行鸿沟。" data-i18n-en="Behavioral firewall: quantify prospect theory and disposition effect, then enforce pre-trade checklists, risk state machines, Bayesian journals, and probabilistic decision trees.">纪律阻断防线：量化前景理论与处置效应，用飞行员开仓清单、风控有限状态机、贝叶斯复盘日志与概率决策树弥合知行鸿沟。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m07_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>前景理论偏误</span></a>
-                    <a href="#m07_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>清单状态机</span></a>
-                    <a href="#m07_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>贝叶斯复盘</span></a>
-                    <a href="#m07_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>概率决策树</span></a>
+                    <a href="#m07_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="前景理论偏误" data-i18n-en="Prospect Biases">前景理论偏误</span></a>
+                    <a href="#m07_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="清单状态机" data-i18n-en="Checklist FSM">清单状态机</span></a>
+                    <a href="#m07_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="贝叶斯复盘" data-i18n-en="Bayesian Review">贝叶斯复盘</span></a>
+                    <a href="#m07_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(6, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="概率决策树" data-i18n-en="Decision Trees">概率决策树</span></a>
                   </div>
                 </div>
               </article>
@@ -504,20 +498,19 @@
                     <div>
                       <a href="#m08_l01" class="syllabus-card-title" onclick="app.selectLesson(7, 0); return false;">
                         <span class="syllabus-mod-num">08</span>
-                        <span>衍生品定价与波动率对冲</span>
+                        <span data-i18n-zh="衍生品定价与波动率对冲" data-i18n-en="Derivatives &amp; Volatility Hedging">衍生品定价与波动率对冲</span>
                       </a>
-                      <div class="syllabus-card-en">Derivatives &amp; Volatility Hedging</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 04 · 4 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 04 · 4 课" data-i18n-en="Layer 04 · 4 Lessons">层级 04 · 4 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>四维非线性武器库：</strong>掌握 BSM 定价与平价公式、Delta/Gamma/Vega/Theta 动态对冲、多腿期权组合矩阵与波动率曲面 VIX。</p>
+                  <p class="syllabus-summary" data-i18n-zh="四维非线性武器库：掌握 BSM 定价与平价公式、Delta/Gamma/Vega/Theta 动态对冲、多腿期权组合矩阵与波动率曲面 VIX。" data-i18n-en="Nonlinear convexity toolkit: Black-Scholes-Merton pricing, Delta/Gamma/Vega/Theta dynamic hedging, multi-leg option structures, and VIX volatility surfaces.">四维非线性武器库：掌握 BSM 定价与平价公式、Delta/Gamma/Vega/Theta 动态对冲、多腿期权组合矩阵与波动率曲面 VIX。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m08_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>BSM 期权定价</span></a>
-                    <a href="#m08_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>希腊字母对冲</span></a>
-                    <a href="#m08_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>多腿组合矩阵</span></a>
-                    <a href="#m08_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>波动率曲面 VIX</span></a>
+                    <a href="#m08_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="BSM 期权定价" data-i18n-en="BSM Pricing">BSM 期权定价</span></a>
+                    <a href="#m08_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="希腊字母对冲" data-i18n-en="Greeks Hedging">希腊字母对冲</span></a>
+                    <a href="#m08_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="多腿组合矩阵" data-i18n-en="Multi-Leg Matrix">多腿组合矩阵</span></a>
+                    <a href="#m08_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(7, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="波动率曲面 VIX" data-i18n-en="Vol Surface VIX">波动率曲面 VIX</span></a>
                   </div>
                 </div>
               </article>
@@ -528,20 +521,19 @@
                     <div>
                       <a href="#m09_l01" class="syllabus-card-title" onclick="app.selectLesson(8, 0); return false;">
                         <span class="syllabus-mod-num">09</span>
-                        <span>特殊事件驱动与套利</span>
+                        <span data-i18n-zh="特殊事件驱动与套利" data-i18n-en="Special Situations &amp; Arbitrage">特殊事件驱动与套利</span>
                       </a>
-                      <div class="syllabus-card-en">Special Situations &amp; Arbitrage</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 04 · 4 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 04 · 4 课" data-i18n-en="Layer 04 · 4 Lessons">层级 04 · 4 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>低相关性绝对收益源：</strong>拆解现金并购要约利差、可转债纯债底与双低轮动、指数调仓被动冲击以及企业分拆 Net-Net 价值。</p>
+                  <p class="syllabus-summary" data-i18n-zh="低相关性绝对收益源：拆解现金并购要约利差、可转债纯债底与双低轮动、指数调仓被动冲击以及企业分拆 Net-Net 价值。" data-i18n-en="Low-correlation return streams: cash merger arbitrage spreads, convertible bond floors, index rebalancing flows, and corporate spin-off value.">低相关性绝对收益源：拆解现金并购要约利差、可转债纯债底与双低轮动、指数调仓被动冲击以及企业分拆 Net-Net 价值。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m09_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>现金并购套利</span></a>
-                    <a href="#m09_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>可转债双低</span></a>
-                    <a href="#m09_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>指数调仓套利</span></a>
-                    <a href="#m09_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>困境与分拆</span></a>
+                    <a href="#m09_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="现金并购套利" data-i18n-en="Merger Arb">现金并购套利</span></a>
+                    <a href="#m09_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="可转债双低" data-i18n-en="Convertibles">可转债双低</span></a>
+                    <a href="#m09_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="指数调仓套利" data-i18n-en="Index Rebalance">指数调仓套利</span></a>
+                    <a href="#m09_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(8, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="困境与分拆" data-i18n-en="Spin-Offs">困境与分拆</span></a>
                   </div>
                 </div>
               </article>
@@ -552,20 +544,19 @@
                     <div>
                       <a href="#m10_l01" class="syllabus-card-title" onclick="app.selectLesson(9, 0); return false;">
                         <span class="syllabus-mod-num">10</span>
-                        <span>量化系统架构与实盘工程</span>
+                        <span data-i18n-zh="量化系统架构与实盘工程" data-i18n-en="System Architecture &amp; Execution Engineering">量化系统架构与实盘工程</span>
                       </a>
-                      <div class="syllabus-card-en">System Architecture &amp; Execution Engineering</div>
                     </div>
-                    <span class="syllabus-layer-pill">Layer 04 · 4 课</span>
+                    <span class="syllabus-layer-pill" data-i18n-zh="层级 04 · 4 课" data-i18n-en="Layer 04 · 4 Lessons">层级 04 · 4 课</span>
                   </div>
-                  <p class="syllabus-summary"><strong>工业级工程底座：</strong>审计前视与幸存者偏差、微观排队滑点仿真、Point-in-Time 复权数据管道，以及实盘订单状态机与熔断哨兵。</p>
+                  <p class="syllabus-summary" data-i18n-zh="工业级工程底座：审计前视与幸存者偏差、微观排队滑点仿真、Point-in-Time 复权数据管道，以及实盘订单状态机与熔断哨兵。" data-i18n-en="Production engineering backbone: lookahead and survivorship bias audits, queue-priority slippage simulation, point-in-time data pipelines, and order state machines with kill switches.">工业级工程底座：审计前视与幸存者偏差、微观排队滑点仿真、Point-in-Time 复权数据管道，以及实盘订单状态机与熔断哨兵。</p>
                 </div>
                 <div class="syllabus-lessons-wrap">
                   <div class="syllabus-lessons-list">
-                    <a href="#m10_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span>回测偏差审计</span></a>
-                    <a href="#m10_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span>微观撮合滑点</span></a>
-                    <a href="#m10_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span>PIT 数据管道</span></a>
-                    <a href="#m10_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span>实盘熔断哨兵</span></a>
+                    <a href="#m10_l01" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 0); return false;"><span class="syllabus-lesson-chip-num">L01</span><span data-i18n-zh="回测偏差审计" data-i18n-en="Backtest Audits">回测偏差审计</span></a>
+                    <a href="#m10_l02" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 1); return false;"><span class="syllabus-lesson-chip-num">L02</span><span data-i18n-zh="微观撮合滑点" data-i18n-en="Slippage Sim">微观撮合滑点</span></a>
+                    <a href="#m10_l03" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 2); return false;"><span class="syllabus-lesson-chip-num">L03</span><span data-i18n-zh="PIT 数据管道" data-i18n-en="PIT Data Pipe">PIT 数据管道</span></a>
+                    <a href="#m10_l04" class="syllabus-lesson-chip" onclick="app.selectLesson(9, 3); return false;"><span class="syllabus-lesson-chip-num">L04</span><span data-i18n-zh="实盘熔断哨兵" data-i18n-en="Circuit Breakers">实盘熔断哨兵</span></a>
                   </div>
                 </div>
               </article>
@@ -578,43 +569,63 @@
             <p class="overview-lead" data-i18n-zh="结合 10 大模块与实盘认知演进，按以下四阶梯循序渐进研读，让经典方法论直接反哺模型构建与风控实践：" data-i18n-en="A curated four-stage progression connecting classical quantitative finance literature to the 10-module curriculum:">结合 10 大模块与实盘认知演进，按以下四阶梯循序渐进研读，让经典方法论直接反哺模型构建与风控实践：</p>
             <div class="stages-grid">
               <div class="stage-card">
-                <div class="stage-kicker">STAGE 01 · 认知与常识</div>
-                <div class="stage-title">建立市场第一性原理</div>
-                <p class="stage-desc">建立对随机性、几何复利与债务周期的敬畏，认清长期超额收益来自概率优势与纪律。</p>
-                <ul class="label-list">
+                <div class="stage-kicker" data-i18n-zh="阶段 01 · 认知与常识" data-i18n-en="STAGE 01 · FOUNDATIONS">阶段 01 · 认知与常识</div>
+                <div class="stage-title" data-i18n-zh="建立市场第一性原理" data-i18n-en="First Principles of Markets">建立市场第一性原理</div>
+                <p class="stage-desc" data-i18n-zh="建立对随机性、几何复利与债务周期的敬畏，认清长期超额收益来自概率优势与纪律。" data-i18n-en="Respect randomness, geometric compounding, and credit cycles—long-run alpha comes from edge plus discipline.">建立对随机性、几何复利与债务周期的敬畏，认清长期超额收益来自概率优势与纪律。</p>
+                <ul class="label-list i18n-zh-only">
                   <li><strong>《债务危机》</strong> Ray Dalio（宏观流动性与周期）</li>
                   <li><strong>《漫步华尔街》</strong> Burton Malkiel（资产随机性）</li>
                   <li><strong>《股票作手回忆录》</strong> 杰西·利弗莫尔（市场人性）</li>
                 </ul>
+                <ul class="label-list i18n-en-only">
+                  <li><strong>Big Debt Crises</strong> — Ray Dalio (macro credit cycles)</li>
+                  <li><strong>A Random Walk Down Wall Street</strong> — Burton Malkiel (market efficiency)</li>
+                  <li><strong>Reminiscences of a Stock Operator</strong> — Edwin Lefevre (tape psychology)</li>
+                </ul>
               </div>
               <div class="stage-card">
-                <div class="stage-kicker">STAGE 02 · 战术与择时</div>
-                <div class="stage-title">价格行为与右侧入场</div>
-                <p class="stage-desc">剥离滞后指标，理解 K 线市场结构突破、机构订单块回踩与波动率收缩（VCP）买点。</p>
-                <ul class="label-list">
+                <div class="stage-kicker" data-i18n-zh="阶段 02 · 战术与择时" data-i18n-en="STAGE 02 · TIMING &amp; TACTICS">阶段 02 · 战术与择时</div>
+                <div class="stage-title" data-i18n-zh="价格行为与右侧入场" data-i18n-en="Price Action &amp; Right-Side Entry">价格行为与右侧入场</div>
+                <p class="stage-desc" data-i18n-zh="剥离滞后指标，理解 K 线市场结构突破、机构订单块回踩与波动率收缩（VCP）买点。" data-i18n-en="Strip away lagging indicators to read structure breaks, institutional order flow, and volatility contraction pivots.">剥离滞后指标，理解 K 线市场结构突破、机构订单块回踩与波动率收缩（VCP）买点。</p>
+                <ul class="label-list i18n-zh-only">
                   <li><strong>《读懂 K 线：趋势交易》</strong> Al Brooks（机构行为）</li>
                   <li><strong>《股票魔法师 SEPA》</strong> Mark Minervini（VCP 枢纽）</li>
                   <li><strong>《笑傲股市》</strong> 威廉·欧奈尔（CANSLIM 体系）</li>
                 </ul>
+                <ul class="label-list i18n-en-only">
+                  <li><strong>Trading Price Action Trends</strong> — Al Brooks (institutional bars)</li>
+                  <li><strong>Trade Like a Stock Market Wizard</strong> — Mark Minervini (VCP pivots)</li>
+                  <li><strong>How to Make Money in Stocks</strong> — William O'Neil (CANSLIM framework)</li>
+                </ul>
               </div>
               <div class="stage-card">
-                <div class="stage-kicker">STAGE 03 · 价值与护城河</div>
-                <div class="stage-title">财务穿透与安全边际</div>
-                <p class="stage-desc">识破财报造假与存贷双高，以 ROIC 识别真护城河企业，在充分安全边际处定价介入。</p>
-                <ul class="label-list">
+                <div class="stage-kicker" data-i18n-zh="阶段 03 · 价值与护城河" data-i18n-en="STAGE 03 · VALUATION &amp; MOATS">阶段 03 · 价值与护城河</div>
+                <div class="stage-title" data-i18n-zh="财务穿透与安全边际" data-i18n-en="Financial Forensics &amp; Margin of Safety">财务穿透与安全边际</div>
+                <p class="stage-desc" data-i18n-zh="识破财报造假与存贷双高，以 ROIC 识别真护城河企业，在充分安全边际处定价介入。" data-i18n-en="Spot accounting distortions early, measure durable ROIC moats, and buy only with a wide margin of safety.">识破财报造假与存贷双高，以 ROIC 识别真护城河企业，在充分安全边际处定价介入。</p>
+                <ul class="label-list i18n-zh-only">
                   <li><strong>《证券分析》</strong> 格雷厄姆（安全边际基石）</li>
                   <li><strong>《达摩达兰论估值》</strong> 达摩达兰（DCF 工业模板）</li>
                   <li><strong>《巴菲特的护城河》</strong> 帕特·多尔西（竞争优势量化）</li>
                 </ul>
+                <ul class="label-list i18n-en-only">
+                  <li><strong>Security Analysis</strong> — Benjamin Graham (margin of safety)</li>
+                  <li><strong>Damodaran on Valuation</strong> — Aswath Damodaran (DCF engineering)</li>
+                  <li><strong>The Little Book That Builds Wealth</strong> — Pat Dorsey (ROIC moats)</li>
+                </ul>
               </div>
               <div class="stage-card">
-                <div class="stage-kicker">STAGE 04 · 风控与终局</div>
-                <div class="stage-title">仓位工程与系统终局</div>
-                <p class="stage-desc">掌握以损定量、凯利防破产约束、期权尾部对冲与可转债双低轮动等系统化复利框架。</p>
-                <ul class="label-list">
+                <div class="stage-kicker" data-i18n-zh="阶段 04 · 风控与终局" data-i18n-en="STAGE 04 · RISK &amp; ENDGAME">阶段 04 · 风控与终局</div>
+                <div class="stage-title" data-i18n-zh="仓位工程与系统终局" data-i18n-en="Position Sizing &amp; Tail Resilience">仓位工程与系统终局</div>
+                <p class="stage-desc" data-i18n-zh="掌握以损定量、凯利防破产约束、期权尾部对冲与可转债双低轮动等系统化复利框架。" data-i18n-en="Master R-multiple sizing, Kelly ruin bounds, option tail hedges, and low-correlation event strategies.">掌握以损定量、凯利防破产约束、期权尾部对冲与可转债双低轮动等系统化复利框架。</p>
+                <ul class="label-list i18n-zh-only">
                   <li><strong>《交易心理学》</strong> 马克·道格拉斯（概率心智）</li>
                   <li><strong>《通向财务自由之路》</strong> 范·撒普（以损定量 R 乘数）</li>
                   <li><strong>《反脆弱》</strong> 纳西姆·塔勒布（杠铃与尾部对冲）</li>
+                </ul>
+                <ul class="label-list i18n-en-only">
+                  <li><strong>Trading in the Zone</strong> — Mark Douglas (probabilistic mindset)</li>
+                  <li><strong>Trade Your Way to Financial Freedom</strong> — Van Tharp (R-multiples)</li>
+                  <li><strong>Antifragile</strong> — Nassim Taleb (barbells &amp; convex tails)</li>
                 </ul>
               </div>
             </div>
@@ -626,36 +637,36 @@
             <p class="overview-lead" data-i18n-zh="将全课程的数理约束浓缩为八条可核验的日常执行纪律：" data-i18n-en="Eight auditable mathematical and risk-management guardrails distilled from the 46-lesson curriculum:">将全课程的数理约束浓缩为八条可核验的日常执行纪律：</p>
             <div class="rules-grid">
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">01</span><span>约束与风偏相容</span></div>
-                <div class="rule-body">厘清现金流与生活约束，只用承受完全回撤也不影响生活的资金承担高波动敞口。</div>
+                <div class="rule-item-head"><span class="rule-num">01</span><span data-i18n-zh="约束与风偏相容" data-i18n-en="Align Risk with Life Constraints">约束与风偏相容</span></div>
+                <div class="rule-body" data-i18n-zh="厘清现金流与生活约束，只用承受完全回撤也不影响生活的资金承担高波动敞口。" data-i18n-en="Separate living liquidity from risk capital—never expose essential cash flow to high-volatility drawdowns.">厘清现金流与生活约束，只用承受完全回撤也不影响生活的资金承担高波动敞口。</div>
               </div>
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">02</span><span>反嫉妒与反 FOMO</span></div>
-                <div class="rule-body">允许自己空仓等待。因踏空焦虑产生的盲目追高是破坏系统期望值的首要诱因。</div>
+                <div class="rule-item-head"><span class="rule-num">02</span><span data-i18n-zh="反嫉妒与反 FOMO" data-i18n-en="Resist Envy &amp; FOMO">反嫉妒与反 FOMO</span></div>
+                <div class="rule-body" data-i18n-zh="允许自己空仓等待。因踏空焦虑产生的盲目追高是破坏系统期望值的首要诱因。" data-i18n-en="Cash is a valid position. Chasing rallies out of fear of missing out is the #1 destroyer of system expectancy.">允许自己空仓等待。因踏空焦虑产生的盲目追高是破坏系统期望值的首要诱因。</div>
               </div>
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">03</span><span>宏观看流动性脉冲</span></div>
-                <div class="rule-body">美联储净流动性 4 周脉冲为正时保持积极敞口；显著抽水期主动压缩风险资产仓位。</div>
+                <div class="rule-item-head"><span class="rule-num">03</span><span data-i18n-zh="宏观看流动性脉冲" data-i18n-en="Track Macro Liquidity Impulse">宏观看流动性脉冲</span></div>
+                <div class="rule-body" data-i18n-zh="美联储净流动性 4 周脉冲为正时保持积极敞口；显著抽水期主动压缩风险资产仓位。" data-i18n-en="Lean into risk when 4-week Fed net liquidity impulse expands; compress gross exposure during liquidity drains.">美联储净流动性 4 周脉冲为正时保持积极敞口；显著抽水期主动压缩风险资产仓位。</div>
               </div>
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">04</span><span>定价看边际预期差</span></div>
-                <div class="rule-body">紧盯 DCF 中折现率与长期增速的边际变化，跟踪资本开支与信用利差而非静态历史财报。</div>
+                <div class="rule-item-head"><span class="rule-num">04</span><span data-i18n-zh="定价看边际预期差" data-i18n-en="Price Marginal Expectations">定价看边际预期差</span></div>
+                <div class="rule-body" data-i18n-zh="紧盯 DCF 中折现率与长期增速的边际变化，跟踪资本开支与信用利差而非静态历史财报。" data-i18n-en="Focus on marginal shifts in discount rates, capex, and credit spreads rather than backward-looking static reports.">紧盯 DCF 中折现率与长期增速的边际变化，跟踪资本开支与信用利差而非静态历史财报。</div>
               </div>
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">05</span><span>右侧结构确认</span></div>
-                <div class="rule-body">顺应长期趋势，在实体收盘突破结构位（BOS）介入，跌破关键抬高低点（CHoCH）坚决离场。</div>
+                <div class="rule-item-head"><span class="rule-num">05</span><span data-i18n-zh="右侧结构确认" data-i18n-en="Confirm Right-Side Structure">右侧结构确认</span></div>
+                <div class="rule-body" data-i18n-zh="顺应长期趋势，在实体收盘突破结构位（BOS）介入，跌破关键抬高低点（CHoCH）坚决离场。" data-i18n-en="Respect primary trends: enter on confirmed structure breaks (BOS) and exit cleanly when higher lows fail (CHoCH).">顺应长期趋势，在实体收盘突破结构位（BOS）介入，跌破关键抬高低点（CHoCH）坚决离场。</div>
               </div>
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">06</span><span>以损定量与刚性止损</span></div>
-                <div class="rule-body">单笔最大亏损锁定在总本金 1.5% 以内，触发止损条件单无条件执行，严禁摊平错误头寸。</div>
+                <div class="rule-item-head"><span class="rule-num">06</span><span data-i18n-zh="以损定量与刚性止损" data-i18n-en="Size by Risk &amp; Honor Stops">以损定量与刚性止损</span></div>
+                <div class="rule-body" data-i18n-zh="单笔最大亏损锁定在总本金 1.5% 以内，触发止损条件单无条件执行，严禁摊平错误头寸。" data-i18n-en="Cap single-trade risk at <= 1.5% of total equity, execute hard stops mechanically, and never average down on broken theses.">单笔最大亏损锁定在总本金 1.5% 以内，触发止损条件单无条件执行，严禁摊平错误头寸。</div>
               </div>
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">07</span><span>非线性期权对冲</span></div>
-                <div class="rule-body">震荡市通过备兑 Call 增厚收益，宏观事件窗口前以小额权利金买入保护性 Put 锁定尾部风险。</div>
+                <div class="rule-item-head"><span class="rule-num">07</span><span data-i18n-zh="非线性期权对冲" data-i18n-en="Use Nonlinear Option Hedges">非线性期权对冲</span></div>
+                <div class="rule-body" data-i18n-zh="震荡市通过备兑 Call 增厚收益，宏观事件窗口前以小额权利金买入保护性 Put 锁定尾部风险。" data-i18n-en="Harvest carry via covered calls in range-bound regimes and buy low-cost protective puts ahead of macro event risk.">震荡市通过备兑 Call 增厚收益，宏观事件窗口前以小额权利金买入保护性 Put 锁定尾部风险。</div>
               </div>
               <div class="rule-item">
-                <div class="rule-item-head"><span class="rule-num">08</span><span>低相关性事件套利</span></div>
-                <div class="rule-body">结合纯债底保护与双低轮动、并购利差等制度驱动策略，构建与大盘低相关的稳健收益垫。</div>
+                <div class="rule-item-head"><span class="rule-num">08</span><span data-i18n-zh="低相关性事件套利" data-i18n-en="Add Uncorrelated Event Carry">低相关性事件套利</span></div>
+                <div class="rule-body" data-i18n-zh="结合纯债底保护与双低轮动、并购利差等制度驱动策略，构建与大盘低相关的稳健收益垫。" data-i18n-en="Pair core equity exposure with convertible bond floors and merger-arb spreads to build an uncorrelated return cushion.">结合纯债底保护与双低轮动、并购利差等制度驱动策略，构建与大盘低相关的稳健收益垫。</div>
               </div>
             </div>
           </div>
@@ -792,17 +803,17 @@
           </div>
 
           <div class="filter-pills">
-            <button class="filter-pill book-cat-pill active" data-cat="all">全部书单</button>
-            <button class="filter-pill book-cat-pill" data-cat="01_macro">01 宏观周期</button>
-            <button class="filter-pill book-cat-pill" data-cat="02_micro">02 市场微观</button>
-            <button class="filter-pill book-cat-pill" data-cat="03_fundamental">03 基本面估值</button>
-            <button class="filter-pill book-cat-pill" data-cat="04_technical">04 价格行为</button>
-            <button class="filter-pill book-cat-pill" data-cat="05_quant">05 量化多因子</button>
-            <button class="filter-pill book-cat-pill" data-cat="06_risk">06 组合风控</button>
-            <button class="filter-pill book-cat-pill" data-cat="07_psychology">07 交易心理</button>
-            <button class="filter-pill book-cat-pill" data-cat="08_derivatives">08 衍生品期权</button>
-            <button class="filter-pill book-cat-pill" data-cat="09_special">09 事件套利</button>
-            <button class="filter-pill book-cat-pill" data-cat="10_infra">10 实盘工程</button>
+            <button class="filter-pill book-cat-pill active" data-cat="all" data-i18n-zh="全部书单" data-i18n-en="All Books">全部书单</button>
+            <button class="filter-pill book-cat-pill" data-cat="01_macro" data-i18n-zh="01 宏观周期" data-i18n-en="01 Macro">01 宏观周期</button>
+            <button class="filter-pill book-cat-pill" data-cat="02_micro" data-i18n-zh="02 市场微观" data-i18n-en="02 Microstructure">02 市场微观</button>
+            <button class="filter-pill book-cat-pill" data-cat="03_fundamental" data-i18n-zh="03 基本面估值" data-i18n-en="03 Valuation">03 基本面估值</button>
+            <button class="filter-pill book-cat-pill" data-cat="04_technical" data-i18n-zh="04 价格行为" data-i18n-en="04 Price Action">04 价格行为</button>
+            <button class="filter-pill book-cat-pill" data-cat="05_quant" data-i18n-zh="05 量化多因子" data-i18n-en="05 Multi-Factor">05 量化多因子</button>
+            <button class="filter-pill book-cat-pill" data-cat="06_risk" data-i18n-zh="06 组合风控" data-i18n-en="06 Risk Sizing">06 组合风控</button>
+            <button class="filter-pill book-cat-pill" data-cat="07_psychology" data-i18n-zh="07 交易心理" data-i18n-en="07 Psychology">07 交易心理</button>
+            <button class="filter-pill book-cat-pill" data-cat="08_derivatives" data-i18n-zh="08 衍生品期权" data-i18n-en="08 Derivatives">08 衍生品期权</button>
+            <button class="filter-pill book-cat-pill" data-cat="09_special" data-i18n-zh="09 事件套利" data-i18n-en="09 Special Arb">09 事件套利</button>
+            <button class="filter-pill book-cat-pill" data-cat="10_infra" data-i18n-zh="10 实盘工程" data-i18n-en="10 Execution Infra">10 实盘工程</button>
           </div>
 
           <div class="books-grid" id="booksGridContainer"></div>
@@ -846,17 +857,20 @@
     <!-- Persistent Minimal Legal Footer -->
     <footer class="site-footer">
       <div class="footer-legal-copy">
-        <div class="footer-brand-line">InvestLearning · Open-Source Quantitative Finance Curriculum (MIT License)</div>
-        <div class="footer-disclaimer-line">
+        <div class="footer-brand-line" data-i18n-zh="InvestLearning · 开源量化金融工程课程体系（MIT 协议）" data-i18n-en="InvestLearning · Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning · 开源量化金融工程课程体系（MIT 协议）</div>
+        <div class="footer-disclaimer-line i18n-zh-only">
+          <strong>仅供教学与研究 · 不构成投资建议：</strong>本平台所有课程讲义、代码、宏观快照及回测案例均严格用于教育与量化工程研究，不构成任何投资、财务、法律或税务建议，历史回测表现不代表未来收益。
+        </div>
+        <div class="footer-disclaimer-line i18n-en-only">
           <strong>Educational Purpose Only · Not Financial Advice:</strong> All curriculum materials, code, live macro snapshots, and backtest examples are strictly for educational and research purposes. Nothing herein constitutes investment, financial, legal, or tax advice, nor establishes any advisory relationship. Hypothetical or backtested performance has inherent limitations and does not guarantee future results.
         </div>
       </div>
       <div class="footer-links">
-        <a href="legal/disclaimer.html">Disclaimer / 免责声明</a>
-        <a href="legal/terms.html">Terms / 服务条款</a>
-        <a href="legal/privacy.html">Privacy / 隐私政策</a>
-        <a href="en/index.html">English</a>
-        <a href="en/pricing.html">Pricing</a>
+        <a href="legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="en/index.html" data-i18n-zh="英文主站" data-i18n-en="English Hub">英文主站</a>
+        <a href="en/pricing.html" data-i18n-zh="方案" data-i18n-en="Pricing">方案</a>
         <a href="llms.txt">llms.txt</a>
         <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -866,8 +880,8 @@
   <script defer src="js/funnel-telemetry.js?v=20261225_v43"></script>
   <script src="js/data-books.js?v=20261225_v41"></script>
   <script src="js/charts.js?v=20261226_v44"></script>
-  <script src="js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="js/a9-dojo-v2.js?v=20261226_v48"></script>
-  <script src="js/app.js?v=20261226_v45"></script>
+  <script src="js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="js/a9-dojo-v2.js?v=20261226_v49"></script>
+  <script src="js/app.js?v=20261226_v49"></script>
 </body>
 </html>

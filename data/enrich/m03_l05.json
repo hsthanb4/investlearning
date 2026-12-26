@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m03/m03_l05_cover.webp",
     "comic": "assets/visuals/m03/m03_l05_comic.webp"
+  },
+  "en": {
+    "title": "Relative Multiples & Cyclical Stock Inversion",
+    "feynman": {
+      "hook_question": "When it looks cheapest, why is that usually the peak?",
+      "everyday_scene": "A watermelon stall earns ten times normal income in summer. Bystanders value it on summer earnings, call it dirt cheap, and rush to buy. Winter arrives, nobody eats watermelon, income collapses, and buyers realize cheapness was a peak-season illusion.",
+      "jargon_bridge": [
+        {
+          "plain": "Cheap on peak-season earnings",
+          "term": "Low P/E trap at cycle peaks",
+          "role": "Multiples look lowest and most dangerous when profits peak"
+        },
+        {
+          "plain": "Different stalls, different rulers",
+          "term": "Valuation multiple decision tree",
+          "role": "Banks by net assets, tech by sales"
+        },
+        {
+          "plain": "Cheap must also grow fast",
+          "term": "PEG value-for-growth",
+          "role": "Multiple divided by growth below 1 is worthwhile"
+        }
+      ],
+      "mnemonic": "Buy the losses, sell the party"
+    },
+    "interactive_toy": {
+      "archetype": "quadrant_clock",
+      "title": "Cycle Trap Detector",
+      "subtitle": "Move cycle position and multiple cheapness to see trap risk",
+      "output_label": "Trap risk (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Cycle euphoria level",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Multiple cheapness level",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": 0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "2021 shipping cycle peak",
+          "values": {
+            "s1": 90,
+            "s2": 90
+          },
+          "note": "2.8x multiple, hundred-billion profits, risk near 95"
+        },
+        {
+          "label": "Industry huge-loss bottom",
+          "values": {
+            "s1": -80,
+            "s2": -70
+          },
+          "note": "Whole industry losing, negative multiples, risk near 13"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Buy cyclicals in huge losses. Sell them in euphoria.",
+      "plain_intuition": "Different business models need different valuation rulers: banks by net assets, unprofitable tech by sales, mature consumer names by earnings multiples. Strong cyclicals are bought at huge-loss bottoms and fled when multiples compress to 3-5x at euphoria peaks.",
+      "metaphor": "Peak-season cheapness traps; off-season bargains reward."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Mature consumer names enter core only at fair multiples matching growth",
+          "Banks judged only by net assets paired with return on assets",
+          "Cyclicals never enter core; speculation only"
+        ],
+        "metrics_threshold": "Green: PEG below 1. Red: low multiples at cycle peaks."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Scale into cyclicals at whole-industry huge-loss bottoms",
+          "Buy puts when cycle-peak multiples hit 3x"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; options cap maximum loss",
+        "invalidation": "Exit shorts if product prices make new highs with profits delivering"
+      }
+    },
+    "war_story": {
+      "title": "Shipping at 2.8x peaked, then halved",
+      "year": "2021",
+      "signal_on_tape": "Ocean freight exploded, single-year profits in hundreds of billions, trailing multiple compressed to 2.8x",
+      "turning_point": "Freight rates collapsed, profits fell off a cliff, shares halved within a year",
+      "a9_takeaway": "Low multiples at cycle peaks are meat grinders."
+    },
+    "a9_checklist": [
+      {
+        "id": "m03_l05_c1",
+        "item": "Judge business model, choose ruler first",
+        "threshold": "Wrong ruler, everything wrong"
+      },
+      {
+        "id": "m03_l05_c2",
+        "item": "Locate cyclical in its cycle phase",
+        "threshold": "Peak low multiples are dangerous"
+      },
+      {
+        "id": "m03_l05_c3",
+        "item": "Compute growth-stock PEG",
+        "threshold": "Worthwhile only below 1"
+      },
+      {
+        "id": "m03_l05_c4",
+        "item": "Banks: asset returns paired with net assets",
+        "threshold": "Below book is not automatically cheap"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Low multiple equals undervalued, buy it",
+        "a9_lens": "First check whether profits sit at cycle peaks"
+      },
+      {
+        "retail_trap": "One ruler for every company",
+        "a9_lens": "Choose multiples by business model"
+      },
+      {
+        "retail_trap": "Too scared to buy cyclicals at huge-loss bottoms",
+        "a9_lens": "Huge-loss bottoms are cyclical buy points"
+      }
+    ],
+    "playable_case": {
+      "title": "Peak-Season Watermelon Stall",
+      "codename": "Cycle Meat Grinder",
+      "briefing": "A shipping giant's freight rates explode, single-year profits in hundreds of billions, multiple compressed to 2.8x. Rookies think they found super-cheap stock and pile in with everything.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Cycle euphoria",
+          "situation": "Peak profits, extremely low multiple",
+          "signals": [
+            {
+              "label": "Profit",
+              "value": "Hundreds of billions",
+              "tone": "bull"
+            },
+            {
+              "label": "Multiple",
+              "value": "2.8x",
+              "tone": "warn"
+            },
+            {
+              "label": "Freight rates",
+              "value": "Historic peak",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cyclicals excluded from core",
+              "detail": "Cyclicals excluded from core",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Peak profits are unsustainable"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small put options",
+              "detail": "Small put options",
+              "return_pct": 8.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Defined loss betting on freight collapse"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Cheap: pile in with everything",
+              "detail": "Cheap: pile in with everything",
+              "return_pct": -16.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Peak-season cheapness sprang the trap"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Freight collapse",
+          "situation": "Product prices peaked, profits off a cliff",
+          "signals": [
+            {
+              "label": "Freight rates",
+              "value": "Collapsed",
+              "tone": "bear"
+            },
+            {
+              "label": "Profit",
+              "value": "Cliff decline",
+              "tone": "bear"
+            },
+            {
+              "label": "Share price",
+              "value": "Halving underway",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold cash, wait for major bottom",
+              "detail": "Hold cash, wait for major bottom",
+              "return_pct": 1.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Never catch falling knives in cycle downtrends"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in puts, wait to position",
+              "detail": "Cash in puts, wait to position",
+              "return_pct": 15.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Meat grinder profited in reverse"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Multiple even lower, add position",
+              "detail": "Multiple even lower, add position",
+              "return_pct": -22.0,
+              "drawdown_pct": 30.0,
+              "feedback": "Profits fell faster than share price"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Huge-loss bottom",
+          "situation": "Whole industry huge losses, negative multiples, nobody interested",
+          "signals": [
+            {
+              "label": "Industry",
+              "value": "Whole industry huge losses",
+              "tone": "bear"
+            },
+            {
+              "label": "Multiple",
+              "value": "Negative",
+              "tone": "warn"
+            },
+            {
+              "label": "Sentiment",
+              "value": "Nobody interested",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Watch, wait for cycle inflection",
+              "detail": "Watch, wait for cycle inflection",
+              "return_pct": 3.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Preparing in bottom territory"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Scale into cyclicals",
+              "detail": "Scale into cyclicals",
+              "return_pct": 18.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Huge-loss bottoms offer best odds"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Loss-making companies: never touch",
+              "detail": "Loss-making companies: never touch",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "You missed the best cyclical buy point"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "2021 shipping cycle peak, then halving",
+        "lesson_summary": "Buying huge losses and selling euphoria beat low-multiple value traps.",
+        "historical_event": "2021 shipping cycle peak, then halving",
+        "period": "2021",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Buying huge losses and selling euphoria beat low-multiple value traps.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m03_l05_q1",
+        "scenario": "Best cyclical buy point is what?",
+        "options": [
+          "3x multiple euphoria peak",
+          "Whole-industry huge-loss bottom",
+          "Record profits",
+          "Peak freight rates"
+        ],
+        "correct_index": 1,
+        "explanation": "Buy huge-loss bottoms, sell euphoria peaks. Verify with quantified thresholds before acting."
+      },
+      {
+        "id": "m03_l05_q2",
+        "scenario": "Bank valuation should examine what?",
+        "options": [
+          "Sales multiple",
+          "Net assets paired with asset returns",
+          "Profit growth",
+          "Cash flow"
+        ],
+        "correct_index": 1,
+        "explanation": "Asset-heavy banks are judged by net assets and returns."
+      },
+      {
+        "id": "m03_l05_q3",
+        "scenario": "Growth-stock PEG below 1 means what?",
+        "options": [
+          "Expensive",
+          "Cheap with matching growth",
+          "Loss-making",
+          "Cycle peak"
+        ],
+        "correct_index": 1,
+        "explanation": "Multiple divided by growth below 1 is worthwhile."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m03_l05_fc1",
+        "front": "Cyclical multiple down to 3x, huge profits?",
+        "back_answer": "Cycle-peak trap. Get out.",
+        "back_mnemonic": "Sell the party",
+        "back_action": "Exit fully or buy puts"
+      },
+      {
+        "id": "m03_l05_fc2",
+        "front": "Whole industry huge losses, negative multiples. Now what?",
+        "back_answer": "Cycle bottom. Start scaling in.",
+        "back_mnemonic": "Buy the losses",
+        "back_action": "Scale in through speculation sleeve"
+      },
+      {
+        "id": "m03_l05_fc3",
+        "front": "One valuation ruler for every company?",
+        "back_answer": "No. Choose by business model.",
+        "back_mnemonic": "Different stalls, different rulers",
+        "back_action": "Classify first, then choose multiple"
+      }
+    ],
+    "comic_panel": {
+      "title": "Peak-Season Watermelon Stall",
+      "caption": "Peak-season cheapness traps; off-season is opportunity",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Only 3 times earnings. Bargain!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "This is the cycle peak."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "His money halved. I dodged the crash."
+        }
+      ]
+    }
   }
 }

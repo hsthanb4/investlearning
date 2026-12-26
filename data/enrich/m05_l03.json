@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m05/m05_l03_cover.webp",
     "comic": "assets/visuals/m05/m05_l03_comic.webp"
+  },
+  "en": {
+    "title": "Cointegration Testing & Statistical Arbitrage Pairs",
+    "feynman": {
+      "hook_question": "They move together. Why will the pair trade kill you?",
+      "everyday_scene": "Two dogs share one spring leash. When one runs too far, the spring pulls it back. Two trees by the road also sway together, but nothing connects them; when the wind stops, each goes its own way. Pair trading means finding the leash, not the sway.",
+      "jargon_bridge": [
+        {
+          "plain": "The spring pulls them back",
+          "term": "Cointegration",
+          "role": "The spread is pulled back to its mean over time"
+        },
+        {
+          "plain": "Swaying together, no leash",
+          "term": "Spurious correlation",
+          "role": "However high the correlation, the spread can diverge forever"
+        },
+        {
+          "plain": "The leash stretched wide",
+          "term": "Spread deviation",
+          "role": "Wider stretch, more room to profit from the snap-back"
+        }
+      ],
+      "mnemonic": "No leash, no pair; find the spring"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Drag the spring that pulls spreads back",
+      "subtitle": "Drag spread stretch and spring strength to see reversion odds",
+      "output_label": "Reversion confidence score (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Spread stretch",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 60,
+          "unit": "%",
+          "weight": 0.5
+        },
+        {
+          "id": "s2",
+          "label": "Spring strength",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 80,
+          "unit": "%",
+          "weight": 0.5
+        }
+      ],
+      "presets": [
+        {
+          "label": "True cointegrated twins",
+          "values": {
+            "s1": 80,
+            "s2": 90
+          },
+          "note": "Wide stretch, strong spring: score near 85, wait for snap-back"
+        },
+        {
+          "label": "Spurious correlation trap",
+          "values": {
+            "s1": 80,
+            "s2": 5
+          },
+          "note": "Moving together with no leash: score near 43, dangerous"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Check for the leash before trading the pair.",
+      "plain_intuition": "High correlation proves nothing. The spread residual must pass a stationarity test confirming mean reversion; then short the rich leg and buy the cheap one when stretched.",
+      "metaphor": "Cointegration is a spring leash between two dogs."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Pairs enter the core watchlist only after passing stationarity tests",
+          "Enter small only at a 2 standard deviation spread stretch",
+          "Hard stop and exit at 3.5 standard deviations"
+        ],
+        "metrics_threshold": "Green: test passed and stretch at 2; red: 3.5"
+      },
+      "spec_20": {
+        "title": "20% sized high-payoff speculation",
+        "asymmetric_setups": [
+          "Same-industry twins torn to extremes: small pair at 3:1 payoff or better",
+          "Mean-reversion trades with structure intact at 3:1 payoff or better"
+        ],
+        "risk_cap": "Single-trade stop <= 1.5% of net worth; cut at 3.5 standard deviations, no debate",
+        "invalidation": "Exit if the spread breaks 3.5 or the test fails"
+      }
+    },
+    "war_story": {
+      "title": "The Morgan Stanley basement pairs legend",
+      "year": "1980s",
+      "signal_on_tape": "Twin spreads were torn apart by emotion, yet reversion ignored bull and bear markets alike.",
+      "turning_point": "Once cointegration theory laid the foundation, pairs equity curves ran ruler-straight, while spurious pairs diverged to death.",
+      "a9_takeaway": "No leash verified, no pair traded."
+    },
+    "a9_checklist": [
+      {
+        "id": "m05_l03_c1",
+        "item": "Spread residual passes stationarity?",
+        "threshold": "Must pass"
+      },
+      {
+        "id": "m05_l03_c2",
+        "item": "Entry stretch wide enough?",
+        "threshold": ">= 2 standard deviations"
+      },
+      {
+        "id": "m05_l03_c3",
+        "item": "Hard stop line set?",
+        "threshold": "3.5 standard deviations"
+      },
+      {
+        "id": "m05_l03_c4",
+        "item": "True same-industry twins?",
+        "threshold": "Same industry first"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Correlation 0.9, so pair-trade it",
+        "a9_lens": "Test spread stationarity; no leash, no pair"
+      },
+      {
+        "retail_trap": "Adding as the spread stretches",
+        "a9_lens": "Hard stop beyond 3.5 standard deviations"
+      },
+      {
+        "retail_trap": "Ice-cream-and-drowning fake correlation",
+        "a9_lens": "Find the common outside cause; reject fake twins"
+      }
+    ],
+    "playable_case": {
+      "title": "At the spring-leash crossroads",
+      "codename": "Twin Springs",
+      "briefing": "Two same-industry stocks have torn apart, while another pair moving in lockstep looks just as tempting.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Choose your twins",
+          "situation": "One pair passed the test; the other correlates at 0.95 with no leash verified.",
+          "signals": [
+            {
+              "label": "Twins A test",
+              "value": "Passed",
+              "tone": "bull"
+            },
+            {
+              "label": "Twins B correlation",
+              "value": "0.95",
+              "tone": "warn"
+            },
+            {
+              "label": "Spread stretch",
+              "value": "2x",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Pair the tested twins",
+              "detail": "Pair the tested twins",
+              "return_pct": 5.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Only a leash earns the right to wait.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculation bet on true twins",
+              "detail": "Small speculation bet on true twins",
+              "return_pct": 8.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Small size, controlled risk, real spring.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Go heavy on the 0.95 fake twins",
+              "detail": "Go heavy on the 0.95 fake twins",
+              "return_pct": -18.0,
+              "drawdown_pct": 22.0,
+              "feedback": "No leash, and the spread diverges forever.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Spread stretches",
+          "situation": "The true twins stretch to 3 standard deviations and panic spreads.",
+          "signals": [
+            {
+              "label": "Stretch",
+              "value": "3x",
+              "tone": "warn"
+            },
+            {
+              "label": "Test",
+              "value": "Still passing",
+              "tone": "bull"
+            },
+            {
+              "label": "Stop line",
+              "value": "3.5x",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold, wait for snap-back, no adding",
+              "detail": "Hold, wait for snap-back, no adding",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Leash intact; patience gets paid.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Speculation sleeve adds a little",
+              "detail": "Speculation sleeve adds a little",
+              "return_pct": 10.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Inside the stop line, bigger snap-back.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-sell the true twins",
+              "detail": "Panic-sell the true twins",
+              "return_pct": -8.0,
+              "drawdown_pct": 10.0,
+              "feedback": "Exiting at maximum spring tension costs most.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Structure breaks",
+          "situation": "Another pair breaks 3.5 standard deviations; the leash looks snapped.",
+          "signals": [
+            {
+              "label": "Stretch",
+              "value": "3.8x",
+              "tone": "bear"
+            },
+            {
+              "label": "Fundamentals",
+              "value": "Sudden shift",
+              "tone": "bear"
+            },
+            {
+              "label": "Reversion",
+              "value": "No sign",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hard stop, exit immediately",
+              "detail": "Hard stop, exit immediately",
+              "return_pct": -3.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Snapped leash; small loss, life preserved.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Stop out, watch small",
+              "detail": "Stop out, watch small",
+              "return_pct": 2.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Survive first, find new twins later.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold on and wait for the spread",
+              "detail": "Hold on and wait for the spread",
+              "return_pct": -30.0,
+              "drawdown_pct": 35.0,
+              "feedback": "Broken structure makes holding fatal.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1980s Morgan Stanley pairs trading and cointegration theory",
+        "lesson_summary": "Pair only with a leash, stop when it snaps: barbell discipline beats holding losers.",
+        "historical_event": "1980s Morgan Stanley pairs trading and cointegration theory",
+        "period": "1980s",
+        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "what_actually_happened": "Pair only with a leash, stop when it snaps: barbell discipline beats holding losers.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m05_l03_q1",
+        "scenario": "Correlation 0.95: pair-trade it?",
+        "options": [
+          "Yes",
+          "No, test spread stationarity first",
+          "Go all in",
+          "Add leverage"
+        ],
+        "correct_index": 1,
+        "explanation": "Spurious spreads diverge forever and kill the trade."
+      },
+      {
+        "id": "m05_l03_q2",
+        "scenario": "Spread breaks 3.5 standard deviations. Now what?",
+        "options": [
+          "Add more",
+          "Hard stop and exit",
+          "Hold on",
+          "Pretend not to see"
+        ],
+        "correct_index": 1,
+        "explanation": "The structure may be broken; cut it. In live trading, verify with quantitative thresholds before acting."
+      },
+      {
+        "id": "m05_l03_q3",
+        "scenario": "Rough entry stretch for a pair?",
+        "options": [
+          "0x",
+          "2 standard deviations",
+          "10x",
+          "Whenever"
+        ],
+        "correct_index": 1,
+        "explanation": "Enough stretch creates snap-back room. In live trading, verify with quantitative thresholds before acting."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m05_l03_fc1",
+        "front": "Twins correlating at 0.95: pair them?",
+        "back_answer": "No leash verified, no pair.",
+        "back_mnemonic": "No leash, no pair",
+        "back_action": "Run the stationarity test before entering"
+      },
+      {
+        "id": "m05_l03_fc2",
+        "front": "Stretch at 2x and test passed?",
+        "back_answer": "Small pair, wait for snap-back.",
+        "back_mnemonic": "Find the spring",
+        "back_action": "Short the rich, buy the cheap, set the stop"
+      },
+      {
+        "id": "m05_l03_fc3",
+        "front": "Spread beyond 3.5x: keep holding?",
+        "back_answer": "No. Hard stop and exit.",
+        "back_mnemonic": "No leash, no pair",
+        "back_action": "Cut immediately and preserve capital"
+      }
+    ],
+    "comic_panel": {
+      "title": "One picture: leashed dogs vs swaying trees",
+      "caption": "Leashes pull back; sway drifts apart.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Moving together! Pair trade, easy money!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Calm professional",
+          "mood": "Clear-eyed",
+          "bubble": "First, show me the spring leash."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Unleashed drifted away. Leashed snapped back."
+        }
+      ]
+    }
   }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fama-French & Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Module 05 Lesson 02", "description": "Fama-French & Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Quantitative Multi-Factor & StatArb: Decomposes portfolio returns into style betas and idiosyncr…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Fama-French five-factor time-series OLS regressions and Barra-style cross-sectional risk decomposition.", "Mastery Standard: Audit fund or strategy track records to separate true idiosyncratic stock-selection alpha from unhedged small-cap or style-beta exposure.", "核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。", "掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m05_l02" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m05_l02" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 02</div>
-      <h1>Fama-French &amp; Barra Multi-Factor Risk Attribution</h1>
-      <p class="ed-subtitle">Barra 多因子风险归因</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 05 · 量化多因子与统计套利 · 第 02 课" data-i18n-en="Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 02">模块 05 · 量化多因子与统计套利 · 第 02 课</div>
+      <h1 class="i18n-zh-only">Barra 多因子风险归因</h1>
+      <h1 class="i18n-en-only">Fama-French &amp; Barra Multi-Factor Risk Attribution</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m05_l02</span>
-        <span class="ed-pill">量化多因子与统计套利</span>
-        <span class="ed-pill">40 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="量化多因子与统计套利" data-i18n-en="Quantitative Multi-Factor &amp; StatArb">量化多因子与统计套利</span>
+        <span class="ed-pill" data-i18n-zh="40 分钟" data-i18n-en="40 min">40 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Decomposes portfolio returns into style betas and idiosyncratic alpha using Fama-French five-factor regressions and Barra structured risk matrices.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 上一课（L01）测试了单个因子的预测力，但很多所谓的超额收益其实只是赌对了小市值或行业风格。本课引入诺奖 Fama-French 模型与华尔街 Barra 结构化风险矩阵，将收益精准拆解为风格 Beta 与纯特质 Alpha；除了横截面选股，下一课（L03）将探索配对资产间的统计套利。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Decomposes portfolio returns into style betas and idiosyncratic alpha using Fama-French five-factor regressions and Barra structured risk matrices.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>上一课（L01）测试了单个因子的预测力，但很多所谓的超额收益其实只是赌对了小市值或行业风格。本课引入诺奖 Fama-French 模型与华尔街 Barra 结构化风险矩阵，将收益精准拆解为风格 Beta 与纯特质 Alpha；除了横截面选股，下一课（L03）将探索配对资产间的统计套利。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m05_l02">Open Interactive Lesson</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m05_l02" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Fama-French five-factor time-series OLS regressions and Barra-style cross-sectional risk decomposition.</li><li>Mastery Standard: Audit fund or strategy track records to separate true idiosyncratic stock-selection alpha from unhedged small-cap or style-beta exposure.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。</li><li>掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。</li></ul>
-      <h2>First-Principles Intuition</h2><p>很多基金经理吹嘘自己“选股能力天下第一，今年狂赚 40%”。但如果你用 Barra 风险X光机给他拍个片子，往往会发现：他买的全是微盘股或者全押了煤炭板块，而今年恰好微盘股指数涨了 42%！这说明他根本不是选股厉害（Alpha 其实为 -2%），他只是碰巧坐上了小盘股风格的电梯（Beta 暴露）。一旦明年电梯往下掉，他的基金就会暴跌 50%。多因子风险归因就是帮我们扒下“伪股神”的底裤。</p>
-      <h2>Core Review Questions</h2><ul><li>Fama-French 因子与无套利定价理论（APT）：在多因子模型中，为什么一个异象（Anomaly）被确认为“系统性风险因子”后，其超额收益本质是对持有该风险承担者的“风险补偿（Risk Premium）”而非纯免费午餐？为什么当套利资金大规模涌入后，传统价值因子（HML）与规模因子（SMB）往往会发生长期溢价衰减？</li><li>Barra 结构化风险模型的核心降维数学物理意义：全市场有 5000 只股票，直接估计样本协方差矩阵需要估计约 1250 万个参数，存在严重的奇异性与采样噪声（Curse of Dimensionality）。Barra 如何通过 $\Sigma = X F X^T + \Delta$ 的因子分解，将自由度压缩至 $K(K+1)/2 + N$？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Master Fama-French five-factor time-series OLS regressions and Barra-style cross-sectional risk decomposition.</li><li>Mastery Standard: Audit fund or strategy track records to separate true idiosyncratic stock-selection alpha from unhedged small-cap or style-beta exposure.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。</li><li>掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>很多基金经理吹嘘自己“选股能力天下第一，今年狂赚 40%”。但如果你用 Barra 风险X光机给他拍个片子，往往会发现：他买的全是微盘股或者全押了煤炭板块，而今年恰好微盘股指数涨了 42%！这说明他根本不是选股厉害（Alpha 其实为 -2%），他只是碰巧坐上了小盘股风格的电梯（Beta 暴露）。一旦明年电梯往下掉，他的基金就会暴跌 50%。多因子风险归因就是帮我们扒下“伪股神”的底裤。</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>Fama-French 因子与无套利定价理论（APT）：在多因子模型中，为什么一个异象（Anomaly）被确认为“系统性风险因子”后，其超额收益本质是对持有该风险承担者的“风险补偿（Risk Premium）”而非纯免费午餐？为什么当套利资金大规模涌入后，传统价值因子（HML）与规模因子（SMB）往往会发生长期溢价衰减？</li><li>Barra 结构化风险模型的核心降维数学物理意义：全市场有 5000 只股票，直接估计样本协方差矩阵需要估计约 1250 万个参数，存在严重的奇异性与采样噪声（Curse of Dimensionality）。Barra 如何通过 $\Sigma = X F X^T + \Delta$ 的因子分解，将自由度压缩至 $K(K+1)/2 + N$？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l01.html">Previous: Cross-Sectional Single-Factor Testing (Rank IC &amp; IR)</a><a class="ed-btn ed-btn-sm" href="m05_l03.html">Next: Cointegration Testing &amp; Statistical Arbitrage Pairs</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m05_l01.html" data-i18n-zh="上一课：单因子有效性检验 (Rank IC)" data-i18n-en="Previous: Cross-Sectional Single-Factor Testing (Rank IC &amp; IR)">上一课：单因子有效性检验 (Rank IC)</a><a class="ed-btn ed-btn-sm" href="m05_l03.html" data-i18n-zh="下一课：协整检验与统计套利配对" data-i18n-en="Next: Cointegration Testing &amp; Statistical Arbitrage Pairs">下一课：协整检验与统计套利配对</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m05_l02", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m05_l02";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m05_l02",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m05_l02'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

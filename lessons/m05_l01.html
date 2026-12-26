@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Module 05 Lesson 01", "description": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Quantitative Multi-Factor & StatArb: Implements MAD winsorization, cross-sectional Z-sco…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the institutional factor preprocessing pipeline: MAD outlier clipping, cross-sectional Z-scoring, and industry/market-cap OLS neutralization.", "Mastery Standard: Build an end-to-end factor evaluation harness enforcing production thresholds (Rank IC > 0.03, ICIR > 0.50, t-stat > 2.0, monotonic quintiles).", "核心内容：掌握单因子检验标准流程（MAD 去极值、截面 Z-Score 标准化、行业市值中性化 OLS 残差提取）。", "掌握标准：达到工业级量化研究员标准：能独立构建单因子回测管道，制定因子入库门槛（Rank IC > 0.03, ICIR > 0.50, t > 2.0 且分组单调）。"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m05_l01" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m05_l01" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 01</div>
-      <h1>Cross-Sectional Single-Factor Testing (Rank IC &amp; IR)</h1>
-      <p class="ed-subtitle">单因子有效性检验 (Rank IC)</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 05 · 量化多因子与统计套利 · 第 01 课" data-i18n-en="Module 05 · Quantitative Multi-Factor &amp; StatArb · Lesson 01">模块 05 · 量化多因子与统计套利 · 第 01 课</div>
+      <h1 class="i18n-zh-only">单因子有效性检验 (Rank IC)</h1>
+      <h1 class="i18n-en-only">Cross-Sectional Single-Factor Testing (Rank IC &amp; IR)</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m05_l01</span>
-        <span class="ed-pill">量化多因子与统计套利</span>
-        <span class="ed-pill">35 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="量化多因子与统计套利" data-i18n-en="Quantitative Multi-Factor &amp; StatArb">量化多因子与统计套利</span>
+        <span class="ed-pill" data-i18n-zh="35 分钟" data-i18n-en="35 min">35 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Implements MAD winsorization, cross-sectional Z-score standardization, industry/size OLS neutralization, Rank IC/ICIR significance tests, and quintile spread backtests.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 如何用科学方法验证一个选股指标（如低市盈率、高换手率）是真有效还是纯属巧合？本课建立工业级单因子检验全流程（去极值、中性化、Rank IC 与五分组回测）；检验出多个单因子后，下一课（L02）将解决如何剥离大盘与行业风格暴露。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Implements MAD winsorization, cross-sectional Z-score standardization, industry/size OLS neutralization, Rank IC/ICIR significance tests, and quintile spread backtests.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>如何用科学方法验证一个选股指标（如低市盈率、高换手率）是真有效还是纯属巧合？本课建立工业级单因子检验全流程（去极值、中性化、Rank IC 与五分组回测）；检验出多个单因子后，下一课（L02）将解决如何剥离大盘与行业风格暴露。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m05_l01">Open Interactive Lesson</a>
-        <a class="ed-btn" href="../en/lessons/m05_l01.html">Read Native English Deep Dive</a>
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m05_l01" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
+        <a class="ed-btn i18n-en-only" href="../en/lessons/m05_l01.html">Read Native English Deep Dive</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master the institutional factor preprocessing pipeline: MAD outlier clipping, cross-sectional Z-scoring, and industry/market-cap OLS neutralization.</li><li>Mastery Standard: Build an end-to-end factor evaluation harness enforcing production thresholds (Rank IC &gt; 0.03, ICIR &gt; 0.50, t-stat &gt; 2.0, monotonic quintiles).</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握单因子检验标准流程（MAD 去极值、截面 Z-Score 标准化、行业市值中性化 OLS 残差提取）。</li><li>掌握标准：达到工业级量化研究员标准：能独立构建单因子回测管道，制定因子入库门槛（Rank IC &gt; 0.03, ICIR &gt; 0.50, t &gt; 2.0 且分组单调）。</li></ul>
-      <h2>First-Principles Intuition</h2><p>普通人炒股像老中医看病，一次望闻问切只能看 3 只股票；而量化多因子就像给全市场 5000 只股票同时做标准化高考体检！每一个因子（比如市盈率低、ROE高、换手率适中）就是一门考试科目。怎么知道这门科目能不能挑出未来的牛股？我们就看“这次考试的排名”和“下个月股票涨跌幅排名”的重合度（这叫秩相关系数 Rank IC）。哪怕单次相关性只有 0.05（比抛硬币高一点点），只要每天在几千只股票上重复考，大数定律就能让你稳稳跑赢市场！</p>
-      <h2>Core Review Questions</h2><ul><li>普通 IC（Pearson）vs 秩 IC（Rank IC）：为什么在 A 股或美股量化多因子检验中，机构级投研体系几乎只考核 Rank IC 而非传统 Pearson IC？请从资产收益率的非正态分布、极端长尾异常值（Outliers）以及非线性单调映射的鲁棒性角度进行严格数学推导。</li><li>因子中性化（Neutralization）与纯 Alpha 提纯：如果一个账面市值比（BP）因子在未经行业和市值中性化时年化多空夏普高达 2.5，但在通过 OLS 残差回归剔除申万一级行业哑变量与对数市值（Log Market Cap）后夏普骤降至 0.3，从投资组合风控视角看，这说明该因子真实赚取的是什么钱？为什么未经中性化的因子在风格剧烈轮动时极易发生致命回撤？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Master the institutional factor preprocessing pipeline: MAD outlier clipping, cross-sectional Z-scoring, and industry/market-cap OLS neutralization.</li><li>Mastery Standard: Build an end-to-end factor evaluation harness enforcing production thresholds (Rank IC &gt; 0.03, ICIR &gt; 0.50, t-stat &gt; 2.0, monotonic quintiles).</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：掌握单因子检验标准流程（MAD 去极值、截面 Z-Score 标准化、行业市值中性化 OLS 残差提取）。</li><li>掌握标准：达到工业级量化研究员标准：能独立构建单因子回测管道，制定因子入库门槛（Rank IC &gt; 0.03, ICIR &gt; 0.50, t &gt; 2.0 且分组单调）。</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>普通人炒股像老中医看病，一次望闻问切只能看 3 只股票；而量化多因子就像给全市场 5000 只股票同时做标准化高考体检！每一个因子（比如市盈率低、ROE高、换手率适中）就是一门考试科目。怎么知道这门科目能不能挑出未来的牛股？我们就看“这次考试的排名”和“下个月股票涨跌幅排名”的重合度（这叫秩相关系数 Rank IC）。哪怕单次相关性只有 0.05（比抛硬币高一点点），只要每天在几千只股票上重复考，大数定律就能让你稳稳跑赢市场！</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>普通 IC（Pearson）vs 秩 IC（Rank IC）：为什么在 A 股或美股量化多因子检验中，机构级投研体系几乎只考核 Rank IC 而非传统 Pearson IC？请从资产收益率的非正态分布、极端长尾异常值（Outliers）以及非线性单调映射的鲁棒性角度进行严格数学推导。</li><li>因子中性化（Neutralization）与纯 Alpha 提纯：如果一个账面市值比（BP）因子在未经行业和市值中性化时年化多空夏普高达 2.5，但在通过 OLS 残差回归剔除申万一级行业哑变量与对数市值（Log Market Cap）后夏普骤降至 0.3，从投资组合风控视角看，这说明该因子真实赚取的是什么钱？为什么未经中性化的因子在风格剧烈轮动时极易发生致命回撤？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l05.html">Previous: Volume Profile, Value Area &amp; Anchored VWAP</a><a class="ed-btn ed-btn-sm" href="m05_l02.html">Next: Fama-French &amp; Barra Multi-Factor Risk Attribution</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m04_l05.html" data-i18n-zh="上一课：筹码分布与成交量加权均价 (VWAP)" data-i18n-en="Previous: Volume Profile, Value Area &amp; Anchored VWAP">上一课：筹码分布与成交量加权均价 (VWAP)</a><a class="ed-btn ed-btn-sm" href="m05_l02.html" data-i18n-zh="下一课：Barra 多因子风险归因" data-i18n-en="Next: Fama-French &amp; Barra Multi-Factor Risk Attribution">下一课：Barra 多因子风险归因</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m05_l01", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m05_l01";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m05_l01",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m05_l01'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

@@ -422,5 +422,420 @@
   "media": {
     "cover": "assets/visuals/m01/m01_l05_cover.webp",
     "comic": "assets/visuals/m01/m01_l05_comic.webp"
+  },
+  "en": {
+    "title": "All-Weather Macro Regime & Multi-Asset Allocation",
+    "feynman": {
+      "hook_question": "No weather forecast. Why does the boat never sink?",
+      "everyday_scene": "A fisherman never guesses sun or rain. His boat always carries sails, an anchor, a life jacket, and dry food. Sails make speed on sunny days, the anchor holds in storms, and the life jacket saves him overboard. Bet on one kind of weather, and one storm capsizes you.",
+      "jargon_bridge": [
+        {
+          "plain": "Sails, anchor, life jacket",
+          "term": "All-weather asset allocation",
+          "role": "Stocks, bonds, gold, and commodities cover four environments"
+        },
+        {
+          "plain": "Betting on one kind of weather",
+          "term": "Single-scenario bet",
+          "role": "One wrong forecast can devastate the portfolio"
+        },
+        {
+          "plain": "Yearly inspection and restocking",
+          "term": "Annual rebalancing",
+          "role": "Mechanically restore target weights, selling high and buying low"
+        }
+      ],
+      "mnemonic": "Pack for all weather; no storm sinks you"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "All-Weather Storm Simulator",
+      "subtitle": "Move market storm strength and allocation balance to see drawdown",
+      "output_label": "Maximum portfolio drawdown",
+      "output_unit": "%",
+      "base": 10,
+      "output_floor": 0,
+      "higher_is_worse": true,
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Market storm strength",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "%",
+          "weight": 0.26
+        },
+        {
+          "id": "s2",
+          "label": "Allocation balance",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%",
+          "weight": -0.26
+        }
+      ],
+      "presets": [
+        {
+          "label": "2008 collapse, all-weather",
+          "values": {
+            "s1": 95,
+            "s2": 90
+          },
+          "note": "Maximum intra-year drawdown near 11%, still positive for the year"
+        },
+        {
+          "label": "60/40 fake diversification",
+          "values": {
+            "s1": 95,
+            "s2": 20
+          },
+          "note": "Maximum intra-year drawdown near 30%, risk all bet on growth"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Do not forecast. Cross bull and bear markets with complementary assets.",
+      "plain_intuition": "Each growth-inflation quadrant has its own winner. Balance risk across stocks, bonds, gold, and commodities, then rebalance mechanically every year. Single-scenario bets capsize; arks float on complementarity.",
+      "metaphor": "Sails for sun, anchor for storms, life jacket for survival: pack for every weather."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Hold four core boxes, stocks bonds gold commodities, risk-balanced",
+          "Rebalance mechanically back to target weights every year",
+          "When panic is extreme in crisis, cut equities to 20% defense"
+        ],
+        "metrics_threshold": "Green: four boxes balanced. Red: any asset above 60%, rebalance at once."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Small equity add during expansion and liquidity easing",
+          "Scale into quality assets at crisis discounts in small size"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
+        "invalidation": "If panic turns extreme, cut speculation to cash and gold at once"
+      }
+    },
+    "war_story": {
+      "title": "The all-weather ark in the avalanche",
+      "year": "2008",
+      "signal_on_tape": "Subprime crisis stocks fell over 40%; 60/40 portfolios drew down over 25%",
+      "turning_point": "Four-box all-weather hedging finished the year positive, proving hedging is not wind forecasting",
+      "a9_takeaway": "True diversification is risk balance, not a stock-bond ratio."
+    },
+    "a9_checklist": [
+      {
+        "id": "m01_l05_c1",
+        "item": "Verify all four asset boxes are present",
+        "threshold": "Stocks, bonds, gold, commodities covered"
+      },
+      {
+        "id": "m01_l05_c2",
+        "item": "Check single-asset risk share",
+        "threshold": "No more than 60% red line"
+      },
+      {
+        "id": "m01_l05_c3",
+        "item": "Set the annual rebalancing date",
+        "threshold": "Execute mechanically every year"
+      },
+      {
+        "id": "m01_l05_c4",
+        "item": "Set crisis defense rules",
+        "threshold": "Extreme panic: equities to 20%"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Calling 60/40 stocks-bonds diversified",
+        "a9_lens": "Stocks swing four times bonds; risk is all bet on growth"
+      },
+      {
+        "retail_trap": "Heavy bet on one economic scenario",
+        "a9_lens": "Forecast accuracy is tiny; pack four complementary boxes"
+      },
+      {
+        "retail_trap": "Letting winners grow heavier without trimming",
+        "a9_lens": "Annual rebalancing sells high, buys low, keeps discipline"
+      }
+    ],
+    "playable_case": {
+      "title": "Storm Ark Decision",
+      "codename": "All-Weather Ark",
+      "briefing": "Markets have been calm for years and everyone is heavy in stocks making fast money. An old captain warns storms always come; most mock his caution. How do you allocate?",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Sunny-day party",
+          "situation": "Expansion, stocks rising in a row, heavy holders far ahead on returns",
+          "signals": [
+            {
+              "label": "Stocks",
+              "value": "Rising repeatedly",
+              "tone": "bull"
+            },
+            {
+              "label": "Panic level",
+              "value": "Extremely low",
+              "tone": "warn"
+            },
+            {
+              "label": "Valuations",
+              "value": "Elevated",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Balanced four-box allocation, keep discipline",
+              "detail": "Balanced four-box allocation, keep discipline",
+              "return_pct": 7.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Slower in sunshine, alive in the storm"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small equity add for elasticity",
+              "detail": "Small equity add for elasticity",
+              "return_pct": 12.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Measured offense during expansion"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "All-in equities betting on sunshine",
+              "detail": "All-in equities betting on sunshine",
+              "return_pct": 18.0,
+              "drawdown_pct": 8.0,
+              "feedback": "Single scenario: one storm capsizes you"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Storm arrives",
+          "situation": "Crisis erupts, stocks plunge, panic is extreme, cash is king",
+          "signals": [
+            {
+              "label": "Stocks",
+              "value": "Down 40%",
+              "tone": "bear"
+            },
+            {
+              "label": "Long bonds and gold",
+              "value": "Rising against trend",
+              "tone": "bull"
+            },
+            {
+              "label": "Panic index",
+              "value": "Extreme",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Four-box hedge, stay defensive",
+              "detail": "Four-box hedge, stay defensive",
+              "return_pct": 2.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Complementary assets held the portfolio up"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small buying of discounted assets",
+              "detail": "Small buying of discounted assets",
+              "return_pct": 9.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Crisis discounts offered favorable odds"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "All-in, hold on for breakeven",
+              "detail": "All-in, hold on for breakeven",
+              "return_pct": -28.0,
+              "drawdown_pct": 40.0,
+              "feedback": "Single-scenario bet, devastating loss"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Post-rain repair",
+          "situation": "Policy easing repairs markets; rebalancing time arrives",
+          "signals": [
+            {
+              "label": "Liquidity",
+              "value": "Easing",
+              "tone": "bull"
+            },
+            {
+              "label": "Equity weight",
+              "value": "Fallen low",
+              "tone": "warn"
+            },
+            {
+              "label": "Bond weight",
+              "value": "Risen high",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Mechanical rebalance, sell high buy low",
+              "detail": "Mechanical rebalance, sell high buy low",
+              "return_pct": 10.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Discipline automatically bought low and sold high"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small equity add betting on repair",
+              "detail": "Small equity add betting on repair",
+              "return_pct": 15.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Measured offense as expansion restarts"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-sell everything, never return",
+              "detail": "Panic-sell everything, never return",
+              "return_pct": -5.0,
+              "drawdown_pct": 2.0,
+              "feedback": "You missed the repair main leg"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "2008 subprime crisis: all-weather positive for the year versus deep 60/40 drawdown",
+        "lesson_summary": "Four-box complementarity plus rebalancing barbell discipline beat single-scenario heavy bets.",
+        "historical_event": "2008 subprime crisis: all-weather positive for the year versus deep 60/40 drawdown",
+        "period": "2008",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Four-box complementarity plus rebalancing barbell discipline beat single-scenario heavy bets.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m01_l05_q1",
+        "scenario": "Why is 60/40 fake diversification?",
+        "options": [
+          "Too many bonds",
+          "Stocks swing four times bonds",
+          "Too little gold",
+          "Too much cash"
+        ],
+        "correct_index": 1,
+        "explanation": "Ninety percent of risk is bet on growth. Verify with quantified thresholds before acting."
+      },
+      {
+        "id": "m01_l05_q2",
+        "scenario": "What are the all-weather four boxes?",
+        "options": [
+          "Stocks, bonds, gold, commodities",
+          "Stocks, stocks, stocks, stocks",
+          "Cash and cash",
+          "Futures and options"
+        ],
+        "correct_index": 0,
+        "explanation": "Each quadrant has a complementary winner. Verify with quantified thresholds before acting."
+      },
+      {
+        "id": "m01_l05_q3",
+        "scenario": "What is rebalancing discipline?",
+        "options": [
+          "Add to rising winners",
+          "Annual mechanical return to target weights",
+          "Panic-sell everything",
+          "Never adjust"
+        ],
+        "correct_index": 1,
+        "explanation": "Sell high, buy low, hold target weights. Verify with quantified thresholds before acting."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m01_l05_fc1",
+        "front": "Panic is extreme and crisis hits. Now what?",
+        "back_answer": "Cut equities to a 20% defensive weight.",
+        "back_mnemonic": "Pack for all weather; no storm sinks you",
+        "back_action": "Switch to cash and gold; stay defensive and ride it out"
+      },
+      {
+        "id": "m01_l05_fc2",
+        "front": "One asset rallied to 65% weight. Now what?",
+        "back_answer": "Above the red line; mechanically rebalance it back.",
+        "back_mnemonic": "Pack for all weather",
+        "back_action": "Sell high, buy low, restore target weights"
+      },
+      {
+        "id": "m01_l05_fc3",
+        "front": "Everyone heavy in stocks making fast money. Follow?",
+        "back_answer": "Single-scenario danger. Hold four-box balance.",
+        "back_mnemonic": "Pack for all weather",
+        "back_action": "Risk-balance core across stocks, bonds, gold, commodities"
+      }
+    ],
+    "comic_panel": {
+      "title": "Sunny-Day Boat vs. Ark",
+      "caption": "Sunshine bettors capsize; all-weather sailors reach shore.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Sunny and all-in. Fast money!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I pack for all weather. No guessing."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Storm capsized his boat. I reached shore."
+        }
+      ]
+    }
   }
 }

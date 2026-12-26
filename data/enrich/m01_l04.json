@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m01/m01_l04_cover.webp",
     "comic": "assets/visuals/m01/m01_l04_comic.webp"
+  },
+  "en": {
+    "title": "FX Mechanics, Interest Rate Differentials & Capital Flows",
+    "feynman": {
+      "hook_question": "Great companies did not get worse. Why are foreigners dumping them?",
+      "everyday_scene": "Two villages each run a money shop. The east village pays five percent on deposits; the west village pays only one. Naturally, villagers carry their money east, queues form to withdraw from the west shop, and even good stores there are forced to sell cheap to raise cash. Money flows toward higher interest, and the exchange rate is the price of crossing.",
+      "jargon_bridge": [
+        {
+          "plain": "East village pays more interest",
+          "term": "US-China rate differential inversion",
+          "role": "Risk-free dollar yields siphon global capital"
+        },
+        {
+          "plain": "Villagers carrying money across the bridge",
+          "term": "Cross-border capital flows",
+          "role": "Carry money borrows cheap and buys high-yield assets"
+        },
+        {
+          "plain": "Good stores forced to sell cheap",
+          "term": "Foreign selling as a cash machine (ATM effect)",
+          "role": "Foreigners sell core holdings to withdraw dollars, whatever the quality"
+        }
+      ],
+      "mnemonic": "When dollar rates win, foreign money leaves; do not catch its selling"
+    },
+    "interactive_toy": {
+      "archetype": "reservoir_flow",
+      "title": "Cross-Border Capital Water-Level Simulator",
+      "subtitle": "Move dollar yields and FX pressure to see foreign flows",
+      "output_label": "Foreign-capital friendliness",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Dollar interest rate",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": -1
+        },
+        {
+          "id": "s2",
+          "label": "Local currency stability",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": -10,
+          "unit": "%",
+          "weight": 0.8
+        }
+      ],
+      "presets": [
+        {
+          "label": "Dollar siphon phase",
+          "values": {
+            "s1": 90,
+            "s2": -70
+          },
+          "note": "Five percent risk-free dollars trigger indiscriminate foreign withdrawals"
+        },
+        {
+          "label": "1997 Thai baht storm",
+          "values": {
+            "s1": 80,
+            "s2": -95
+          },
+          "note": "A defended peg plus heavy foreign debt drained reserves into collapse"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Inverted differentials plus depreciation mean foreigners withdraw",
+      "plain_intuition": "High dollar yields siphon capital while local-currency depreciation creates translation losses, forcing foreigners to cut core assets. Hide in low-foreign-ownership, high-dividend defensives until the differential narrows.",
+      "metaphor": "Money is water, the rate gap is the slope, FX is the price of crossing."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "If inversion exceeds 150bp, switch core to high-dividend defensives",
+          "After five straight days of northbound outflows, cut foreign-heavy names",
+          "When FX stabilizes and the gap narrows, scale back into core assets"
+        ],
+        "metrics_threshold": "Green: gap narrowing, FX stable. Red: inversion plus depreciation pressure."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Small long in discounted core assets late in depreciation",
+          "Bet on foreign-return rebound when the gap peaks and dollars soften"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
+        "invalidation": "Exit at once if depreciation accelerates and outflows widen"
+      }
+    },
+    "war_story": {
+      "title": "Baht collapse and cash-machine selling",
+      "year": "1997",
+      "signal_on_tape": "Heavy foreign debt, a defended fixed exchange rate, and reserves drained by short sellers",
+      "turning_point": "Reserves ran out, the currency floated and crashed across East Asia, assets halved",
+      "a9_takeaway": "Under rate-gap and FX pressure, dodge cash-machine selling sectors first."
+    },
+    "a9_checklist": [
+      {
+        "id": "m01_l04_c1",
+        "item": "Check US-China inversion depth",
+        "threshold": "Alert above 150bp"
+      },
+      {
+        "id": "m01_l04_c2",
+        "item": "Watch offshore FX direction",
+        "threshold": "Cut on fast depreciation"
+      },
+      {
+        "id": "m01_l04_c3",
+        "item": "Track northbound flows",
+        "threshold": "Avoid after five outflow days"
+      },
+      {
+        "id": "m01_l04_c4",
+        "item": "Audit foreign ownership in holdings",
+        "threshold": "Trim high-ownership names first"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Buying more as great companies fall",
+        "a9_lens": "First check whether foreigners are selling for cash"
+      },
+      {
+        "retail_trap": "Watching valuation, ignoring FX and rate gaps",
+        "a9_lens": "Translation losses force indiscriminate foreign cuts"
+      },
+      {
+        "retail_trap": "Heavy foreign-crowded names during depreciation",
+        "a9_lens": "Switch to low-foreign-ownership high-dividend defensives"
+      }
+    ],
+    "playable_case": {
+      "title": "Cash-Machine Selloff Crossroads",
+      "codename": "Rate-Gap Siphon",
+      "briefing": "Overseas rates are high, the local currency is depreciating, and blue-chip core names are being sold indiscriminately. Fundamentals are unchanged, but funding is bleeding. How do you position?",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Siphon begins",
+          "situation": "Deep rate inversion, persistent northbound outflows, blue chips drifting down",
+          "signals": [
+            {
+              "label": "Rate inversion",
+              "value": "Above 150bp",
+              "tone": "bear"
+            },
+            {
+              "label": "Northbound flows",
+              "value": "Outflows for days",
+              "tone": "bear"
+            },
+            {
+              "label": "High-dividend sector",
+              "value": "Holding up",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Switch core to high-dividend defensives",
+              "detail": "Switch core to high-dividend defensives",
+              "return_pct": 4.0,
+              "drawdown_pct": 3.0,
+              "feedback": "You avoided foreign cash-raising sales and held cash-flow assets"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small long betting on defensive catch-up",
+              "detail": "Small long betting on defensive catch-up",
+              "return_pct": 10.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Safe-haven flows were clearly directed"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Heavy dip-buy in foreign blue chips",
+              "detail": "Heavy dip-buy in foreign blue chips",
+              "return_pct": -11.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Foreign selling had not stopped; dips kept trapping you"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Depreciation accelerates",
+          "situation": "FX depreciates fast, foreign cuts widen, index breaks support",
+          "signals": [
+            {
+              "label": "Exchange rate",
+              "value": "Depreciating fast",
+              "tone": "bear"
+            },
+            {
+              "label": "Foreign outflows",
+              "value": "Widening",
+              "tone": "bear"
+            },
+            {
+              "label": "Defensive sector",
+              "value": "Relatively strong",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Cut core exposure, hold cash",
+              "detail": "Cut core exposure, hold cash",
+              "return_pct": 2.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Under double pressure, capital preservation came first"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small high-dividend position awaiting discounts",
+              "detail": "Small high-dividend position awaiting discounts",
+              "return_pct": 8.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Low foreign ownership resisted indiscriminate selling"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Average down and hold on",
+              "detail": "Average down and hold on",
+              "return_pct": -14.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Translation-loss selling was not finished"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Rate gap peaks",
+          "situation": "Overseas cut expectations rise, gap narrows, FX stabilizes, foreigners return",
+          "signals": [
+            {
+              "label": "Rate gap",
+              "value": "Narrowing",
+              "tone": "bull"
+            },
+            {
+              "label": "Exchange rate",
+              "value": "Stabilizing",
+              "tone": "bull"
+            },
+            {
+              "label": "Northbound flows",
+              "value": "Turning to inflows",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Scale back into core assets",
+              "detail": "Scale back into core assets",
+              "return_pct": 9.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Siphon reversed; you rebuilt with discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small long on foreign-return rebound",
+              "detail": "Small long on foreign-return rebound",
+              "return_pct": 16.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Discount repair offered favorable odds"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Stay in cash waiting for lower",
+              "detail": "Stay in cash waiting for lower",
+              "return_pct": -6.0,
+              "drawdown_pct": 2.0,
+              "feedback": "You missed the return-flow main leg"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Foreign cash-raising selling during rate inversion and depreciation, then the return-flow rebound",
+        "lesson_summary": "Barbell discipline avoiding foreign selling, defending, then attacking at the gap peak beat emotional dip-buying.",
+        "historical_event": "Foreign cash-raising selling during rate inversion and depreciation, then the return-flow rebound",
+        "period": "1997",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell discipline avoiding foreign selling, defending, then attacking at the gap peak beat emotional dip-buying.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m01_l04_q1",
+        "scenario": "Rate inversion plus depreciation: foreigners will do what?",
+        "options": [
+          "Add to core assets",
+          "Cut holdings for dollars",
+          "Do nothing",
+          "Buy only small caps"
+        ],
+        "correct_index": 1,
+        "explanation": "High-yield siphon plus translation losses force withdrawals."
+      },
+      {
+        "id": "m01_l04_q2",
+        "scenario": "During depreciation, the core should switch toward what?",
+        "options": [
+          "Foreign-crowded blue chips",
+          "Low-foreign-ownership high-dividend defensives",
+          "High-leverage growth stocks",
+          "Loss-making exporters"
+        ],
+        "correct_index": 1,
+        "explanation": "Low foreign ownership resists indiscriminate cutting."
+      },
+      {
+        "id": "m01_l04_q3",
+        "scenario": "What does the carry trade earn?",
+        "options": [
+          "Stock price gaps",
+          "The rate gap between countries",
+          "Dividends",
+          "A fixed FX spread"
+        ],
+        "correct_index": 1,
+        "explanation": "Borrow in low-rate currency, buy high-yield assets, earn the gap."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m01_l04_fc1",
+        "front": "Northbound outflows for days, blue chips sliding. Now what?",
+        "back_answer": "Foreigners are selling for cash. Dodge high-foreign-ownership stocks.",
+        "back_mnemonic": "Do not catch foreign selling",
+        "back_action": "Switch core to high-dividend defensives"
+      },
+      {
+        "id": "m01_l04_fc2",
+        "front": "Gap narrows and FX stabilizes. Meaning?",
+        "back_answer": "Siphon reversing; foreigners may return.",
+        "back_mnemonic": "When dollar rates win, foreign money leaves",
+        "back_action": "Scale back into discounted core assets"
+      },
+      {
+        "id": "m01_l04_fc3",
+        "front": "Dollars pay 5% risk-free. Where does money go?",
+        "back_answer": "Global capital flows back into dollar assets.",
+        "back_mnemonic": "When dollar rates win, foreign money leaves",
+        "back_action": "Cut emerging-market exposure, stay defensive"
+      }
+    ],
+    "comic_panel": {
+      "title": "Carrying Money Across the Bridge",
+      "caption": "Dip-buyers catching foreign selling get trapped; defensive dodgers keep capital",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Great company down. Buy the dip!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Foreign money is leaving. I hide in defensives."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He kept averaging down. I kept my capital."
+        }
+      ]
+    }
   }
 }

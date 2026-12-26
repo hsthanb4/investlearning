@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m06/m06_l03_cover.webp",
     "comic": "assets/visuals/m06/m06_l03_comic.webp"
+  },
+  "en": {
+    "title": "Kelly Criterion, Volatility Drag & Risk of Ruin",
+    "feynman": {
+      "hook_question": "You clearly have the edge. Why does betting bigger bankrupt you?",
+      "everyday_scene": "At cards with luck in his favor, a veteran bets only a small stack each hand; losing a few hands barely hurts. A rookie who feels certain bets everything and is eliminated after three straight losses. With an edge, survival beats aggression.",
+      "jargon_bridge": [
+        {
+          "plain": "Only a small stack each hand",
+          "term": "Kelly position size",
+          "role": "Optimal bet fraction from win rate and payoff odds"
+        },
+        {
+          "plain": "All-in, straight losses, eliminated",
+          "term": "Ruin cliff",
+          "role": "Beyond twice optimal size, long-run growth turns negative"
+        },
+        {
+          "plain": "Betting only half the computed size",
+          "term": "Half-Kelly",
+          "role": "Keeps 75% of speed with ruin risk sharply lower"
+        }
+      ],
+      "mnemonic": "With an edge, bet half; live long, get paid"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Drag to Size Your Bet",
+      "subtitle": "Move win rate and payoff edge to see Kelly size",
+      "output_label": "Theoretical Kelly position",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "True win rate",
+          "min": 40,
+          "max": 70,
+          "step": 5,
+          "default": 55,
+          "unit": "%",
+          "weight": 0.2
+        },
+        {
+          "id": "s2",
+          "label": "Payoff edge",
+          "min": 0,
+          "max": 60,
+          "step": 5,
+          "default": 50,
+          "unit": "%",
+          "weight": 0.05
+        }
+      ],
+      "presets": [
+        {
+          "label": "Thorp card-counting edge",
+          "values": {
+            "s1": 55,
+            "s2": 50
+          },
+          "note": "Kelly size near 14%; live half-Kelly near 7%"
+        },
+        {
+          "label": "Greedy win-rate overestimate",
+          "values": {
+            "s1": 70,
+            "s2": 60
+          },
+          "note": "Overestimated win rate gives size near 17%; still halve it live"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Beyond twice optimal size, even an edge becomes ruin.",
+      "plain_intuition": "Kelly gives the fastest-growth size from win rate and payoff, but the curve's right side is steep: beyond twice optimal, long-run losses are certain. Trade half-Kelly or 2% risk per trade, trading speed for survival.",
+      "metaphor": "In a favorable game, losers die from betting too much."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Cap core single-trade risk at 2% of net worth; size before ordering",
+          "Haircut win-rate estimates by 20%, then take half-Kelly",
+          "After five straight losses, halve size and review win rate"
+        ],
+        "metrics_threshold": "Green: single-trade risk at or below 2%. Red: above 5%."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Small tries only at payoff at least 3:1 and win rate at least 40%, half-Kelly cap",
+          "Extreme-mispricing option premium at most 1% of net worth, payoff at least 3:1"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
+        "invalidation": "Stop if realized win rate runs ten points below estimate persistently"
+      }
+    },
+    "war_story": {
+      "title": "Thorp swept casinos and Wall Street with a formula",
+      "year": "1962",
+      "signal_on_tape": "Card counting gave blackjack a slight edge, but bet size decided survival",
+      "turning_point": "Thorp controlled bets with Kelly sizing, then ran a quant fund nearly thirty years without a losing year",
+      "a9_takeaway": "Edge decides whether you earn. Size decides whether you survive."
+    },
+    "a9_checklist": [
+      {
+        "id": "m06_l03_c1",
+        "item": "Compute Kelly size before ordering",
+        "threshold": "Live at or below half-Kelly"
+      },
+      {
+        "id": "m06_l03_c2",
+        "item": "Maximum single-trade risk",
+        "threshold": "At or below 2% of net worth"
+      },
+      {
+        "id": "m06_l03_c3",
+        "item": "Haircut win-rate estimates",
+        "threshold": "Compute at 80% of estimate"
+      },
+      {
+        "id": "m06_l03_c4",
+        "item": "Losing-streak size discipline",
+        "threshold": "Halve after five straight losses"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Feeling certain and going all-in",
+        "a9_lens": "Losing streaks always exist; cap at half-Kelly"
+      },
+      {
+        "retail_trap": "Overestimating win rate into oversized bets",
+        "a9_lens": "Haircut win rate 20%, then halve size again"
+      },
+      {
+        "retail_trap": "Doubling bets after losses to get even",
+        "a9_lens": "Cut size as losses mount; protect your right to keep betting"
+      }
+    ],
+    "playable_case": {
+      "title": "Life-or-Death Sizing in a Favorable Game",
+      "codename": "Half-Kelly Game",
+      "briefing": "You found a strategy with roughly 55% win rate and decent payoff. After several wins confidence surges, and peers urge bigger size to chase performance.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Winning-streak temptation",
+          "situation": "Strategy wins five straight, net worth at highs, chat groups flaunting statements",
+          "signals": [
+            {
+              "label": "True win rate",
+              "value": "55%",
+              "tone": "bull"
+            },
+            {
+              "label": "Winning streak",
+              "value": "5 trades",
+              "tone": "warn"
+            },
+            {
+              "label": "Single-trade risk",
+              "value": "2%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold half-Kelly, 2% single-trade risk",
+              "detail": "Hold half-Kelly, 2% single-trade risk",
+              "return_pct": 4.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Slightly slower, alive far longer"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Core unchanged, small speculation experiments",
+              "detail": "Core unchanged, small speculation experiments",
+              "return_pct": 7.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Speculation capped; core unharmed"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Triple size to chase performance",
+              "detail": "Triple size to chase performance",
+              "return_pct": -9.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Beyond twice optimal, edge turned to poison"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Losing-streak test",
+          "situation": "Market regime shifts, strategy loses four straight, doubts everywhere",
+          "signals": [
+            {
+              "label": "Losing streak",
+              "value": "4 trades",
+              "tone": "bear"
+            },
+            {
+              "label": "Win-rate review",
+              "value": "52%",
+              "tone": "warn"
+            },
+            {
+              "label": "Payoff",
+              "value": "1.5:1",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Halve size, review win rate",
+              "detail": "Halve size, review win rate",
+              "return_pct": -2.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Streaks are normal probability; cutting size saves you"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small reverse tail hedge",
+              "detail": "Small reverse tail hedge",
+              "return_pct": 3.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Hedge capped; no bet on reversal"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Double down to average cost",
+              "detail": "Double down to average cost",
+              "return_pct": -18.0,
+              "drawdown_pct": 32.0,
+              "feedback": "Martingale doubling; ruin cliff approaching"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Long-run compounding",
+          "situation": "A year passes, win rate stable, compounding emerging",
+          "signals": [
+            {
+              "label": "Annualized return",
+              "value": "18%",
+              "tone": "bull"
+            },
+            {
+              "label": "Maximum drawdown",
+              "value": "8%",
+              "tone": "bull"
+            },
+            {
+              "label": "Peers blown up",
+              "value": "Several",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Continue half-Kelly rolling compounding",
+              "detail": "Continue half-Kelly rolling compounding",
+              "return_pct": 9.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Live long; compounding grows itself"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Test new strategies with small profit slice",
+              "detail": "Test new strategies with small profit slice",
+              "return_pct": 12.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Experiment with profits; principal cushion untouched"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Raise capital, lever up for scale",
+              "detail": "Raise capital, lever up for scale",
+              "return_pct": -14.0,
+              "drawdown_pct": 28.0,
+              "feedback": "Scale plus leverage amplified; cliff underfoot"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Thorp 1962 card counting and later Princeton-Newport Partners",
+        "lesson_summary": "Barbell half-Kelly discipline lived long; emotional heavy bets died at the ruin cliff.",
+        "historical_event": "Thorp 1962 card counting and later Princeton-Newport Partners",
+        "period": "1962",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Barbell half-Kelly discipline lived long; emotional heavy bets died at the ruin cliff.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m06_l03_q1",
+        "scenario": "Size beyond twice optimal causes what?",
+        "options": [
+          "Faster earnings",
+          "Long-run growth turns negative",
+          "Risk unchanged",
+          "Win rate rises"
+        ],
+        "correct_index": 1,
+        "explanation": "Twice optimal is the ruin cliff; edge becomes negative growth."
+      },
+      {
+        "id": "m06_l03_q2",
+        "scenario": "Half-Kelly keeps how much theoretical speed?",
+        "options": [
+          "50%",
+          "75%",
+          "25%",
+          "100%"
+        ],
+        "correct_index": 1,
+        "explanation": "Half-Kelly keeps about 75% speed with risk sharply lower."
+      },
+      {
+        "id": "m06_l03_q3",
+        "scenario": "After four straight losses, correct action?",
+        "options": [
+          "Double to recover",
+          "Cut size and review",
+          "All-in bet",
+          "Borrow to add"
+        ],
+        "correct_index": 1,
+        "explanation": "Streaks are normal; cut size to protect your right to bet."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m06_l03_fc1",
+        "front": "Feeling certain, want all-in. Now what?",
+        "back_answer": "Losing streaks are always possible; cap at half-Kelly.",
+        "back_mnemonic": "Bet half, live long",
+        "back_action": "Cap single-trade risk within 2% of net worth"
+      },
+      {
+        "id": "m06_l03_fc2",
+        "front": "Optimistic win-rate estimate: trust it?",
+        "back_answer": "Haircut it 20% first, then take half size.",
+        "back_mnemonic": "Bet half, live long",
+        "back_action": "Recompute size on conservative win rate"
+      },
+      {
+        "id": "m06_l03_fc3",
+        "front": "Losing streak, double to get even?",
+        "back_answer": "No. That is the ruin cliff.",
+        "back_mnemonic": "Bet half, live long",
+        "back_action": "Halve size; review strategy win rate"
+      }
+    ],
+    "comic_panel": {
+      "title": "Small Stack vs. All-In",
+      "caption": "With an edge, survival beats aggression",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Certain win. All-in!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I bet half the computed size."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "All-in eliminated. Half-bets still winning."
+        }
+      ]
+    }
   }
 }
