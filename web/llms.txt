@@ -8,7 +8,7 @@
 - [Pricing: Open Core ($0), Quant Pro & HTTP 402 Agent API](https://hsthanb4.github.io/investlearning/en/pricing.html)
 - [Embeddable Live Macro Net Liquidity Widget](https://hsthanb4.github.io/investlearning/widget/macro-liquidity.html)
 - [Interactive Platform (ZH/EN)](https://hsthanb4.github.io/investlearning/)
-- [Live Macro Liquidity JSON](https://hsthanb4.github.io/investlearning/js/live-market-data.json) — Updated 2026-12-25 19:25 UTC; Net Liquidity $5890.1B, 10Y-2Y 19 bps
+- [Live Macro Liquidity JSON](https://hsthanb4.github.io/investlearning/js/live-market-data.json) — Updated 2026-12-26 07:40 UTC; Net Liquidity $5890.1B, 10Y-2Y 19 bps
 - [Historical Macro Regime JSON (FRED 2007-2026 Weekly)](https://hsthanb4.github.io/investlearning/data/macro-history.json)
 - [Anonymized Historical Crisis Episodes JSON (FRED)](https://hsthanb4.github.io/investlearning/data/crisis-episodes.json)
 - [A2A Agent Discovery Card](https://hsthanb4.github.io/investlearning/.well-known/agent-card.json)

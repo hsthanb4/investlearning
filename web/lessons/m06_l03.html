@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Module 06 Lesson 03", "description": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory & Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f > 2f*.", "Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.", "核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。", "掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。"]}</script>
 </head>
 <body>
@@ -107,6 +107,24 @@
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();

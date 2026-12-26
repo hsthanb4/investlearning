@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Module 07 Lesson 01", "description": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Behavioral Finance & Psychology: Models Kahneman-Tversky's asymmetric S-shaped value function to…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Kahneman-Tversky Prospect Theory's S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.", "Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.", "核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。", "掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。"]}</script>
 </head>
 <body>
@@ -107,6 +107,24 @@
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();

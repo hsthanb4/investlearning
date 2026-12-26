@@ -26,7 +26,7 @@ CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://hsthanb4.github.io/investlearning"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261225_v43"
+CSS_VERSION = "20261226_v44"
 
 FONTS_HEAD = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -206,6 +206,43 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         bridge_html = f"<p><strong>Curriculum Context (中文脉络):</strong> {esc(bridge)}</p>" if bridge else ""
 
         og_img = f"{BASE_URL}/assets/og/{lid}.png" if has_en_deepdive else f"{BASE_URL}/assets/og/home-en.png"
+        has_enrich = (WEB_DIR / "data" / "enrich" / f"{lid}.json").is_file()
+        dojo_css_tag = (
+            f'\n  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">\n  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">'
+            if has_enrich
+            else ""
+        )
+        dojo_mount_html = (
+            '\n    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>'
+            '\n    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>'
+            if has_enrich
+            else ""
+        )
+        academic_id_attr = ' id="staticAcademicSection"' if has_enrich else ""
+        dojo_boot_script = (
+            f"""
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {{
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich({json.dumps(lid)}, '../').then(function(enrichData) {{
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({{
+          lessonId: {json.dumps(lid)},
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#{esc(lid)}'
+        }});
+      }});
+    }})();
+  </script>"""
+            if has_enrich
+            else ""
+        )
         page_html = f"""<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -226,7 +263,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <meta name="twitter:image" content="{og_img}">
   {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
-  <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">
+  <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">{dojo_css_tag}
   <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -267,9 +304,9 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         {deepdive_cta}
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
-    </article>
+    </article>{dojo_mount_html}
 
-    <section class="ed-article-card">
+    <section class="ed-article-card"{academic_id_attr}>
       {obj_en_html}
       {obj_zh_html}
       {analogy_html}
@@ -294,7 +331,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
       </div>
     </div>
   </footer>
-{THEME_TOGGLE_SCRIPT}
+{THEME_TOGGLE_SCRIPT}{dojo_boot_script}
 </body>
 </html>
 """

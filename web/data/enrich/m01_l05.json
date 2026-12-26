@@ -1,0 +1,426 @@
+{
+  "lesson_id": "m01_l05",
+  "module_id": "m01",
+  "version": 2,
+  "title_zh": "全天候资产配置策略",
+  "feynman": {
+    "hook_question": "不预测天气，船为何不沉？",
+    "everyday_scene": "渔民出海不猜晴雨，船上常备风帆、船锚、救生衣和干粮。晴天靠帆跑快，风暴靠锚稳住，落水靠救生衣保命。押注单一天气的人，一次风暴就翻船。",
+    "jargon_bridge": [
+      {
+        "plain": "风帆船锚救生衣",
+        "term": "全天候资产配置",
+        "role": "股债金商互补覆盖四种环境"
+      },
+      {
+        "plain": "押注单一天气",
+        "term": "单一剧本押注",
+        "role": "预测错一次组合遭灭顶之灾"
+      },
+      {
+        "plain": "每年检修补齐",
+        "term": "年度再平衡",
+        "role": "机械调回目标比例卖高买低"
+      }
+    ],
+    "mnemonic": "不猜天气备四宝，风浪再大船不倒"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "全天候抗风浪模拟",
+    "subtitle": "拖动市场风浪与配置均衡度，看回撤",
+    "output_label": "组合最大回撤",
+    "output_unit": "%",
+    "base": 10,
+    "output_floor": 0,
+    "higher_is_worse": true,
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "市场风浪强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "%",
+        "weight": 0.26
+      },
+      {
+        "id": "s2",
+        "label": "配置均衡程度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50,
+        "unit": "%",
+        "weight": -0.26
+      }
+    ],
+    "presets": [
+      {
+        "label": "2008雪崩全天候",
+        "values": {
+          "s1": 95,
+          "s2": 90
+        },
+        "note": "年内最大回撤约11%，全年仍正收益"
+      },
+      {
+        "label": "六四组合假分散",
+        "values": {
+          "s1": 95,
+          "s2": 20
+        },
+        "note": "年内最大回撤近30%，风险全押增长"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "不预测，靠互补资产穿越牛熊",
+    "plain_intuition": "增长通胀四象限各有赢家，股债金商风险平衡配置，年度机械再平衡。单一剧本必翻船，方舟不沉靠互补。",
+    "metaphor": "渔民出海不猜晴雨，船上常备风帆、船锚、救生衣和干粮。晴天靠帆跑快，风暴靠锚稳住，落水靠救生衣保命。押注单一天气的人，一次风暴就翻船。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓股债金商四箱配置，风险平衡",
+        "每年机械再平衡回目标比例",
+        "危机恐慌爆表，股票压至20%防御"
+      ],
+      "metrics_threshold": "绿灯四箱均衡，红灯单资产超60%立即再平衡"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "景气扩张放水期小仓增股票弹性",
+        "危机砸出折价时小仓分批承接优质资产"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
+      "invalidation": "恐慌熔断触发，投机仓立即降至现金黄金"
+    }
+  },
+  "war_story": {
+    "title": "雪崩中的全天候方舟",
+    "year": "2008",
+    "signal_on_tape": "次贷危机股市暴跌超40%，六四组合回撤超25%",
+    "turning_point": "全天候四箱对冲全年正收益，证明对冲不是预测风向",
+    "a9_takeaway": "真分散是风险平衡，不是股债比例"
+  },
+  "a9_checklist": [
+    {
+      "id": "m01_l05_c1",
+      "item": "核四箱资产是否齐全",
+      "threshold": "股债金商全覆盖"
+    },
+    {
+      "id": "m01_l05_c2",
+      "item": "查单资产风险占比",
+      "threshold": "不超60%红线"
+    },
+    {
+      "id": "m01_l05_c3",
+      "item": "定年度再平衡日期",
+      "threshold": "每年机械执行"
+    },
+    {
+      "id": "m01_l05_c4",
+      "item": "设危机熔断规则",
+      "threshold": "恐慌爆表股压20%"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "股债六四就是分散了",
+      "a9_lens": "股票波动四倍于债，风险全押增长"
+    },
+    {
+      "retail_trap": "押注单一经济剧本重仓",
+      "a9_lens": "预测准确率极低，备四箱互补"
+    },
+    {
+      "retail_trap": "涨了不调仓越涨越重",
+      "a9_lens": "年度再平衡卖高买低守纪律"
+    }
+  ],
+  "playable_case": {
+    "title": "风暴方舟抉择",
+    "codename": "全天候舟",
+    "briefing": "市场平静多年，人人重仓股票赚快钱。老船长提醒风暴迟早来，多数人嘲笑他保守，你如何配置？",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 晴天狂欢",
+        "situation": "景气扩张股市连涨，重仓者收益遥遥领先",
+        "signals": [
+          {
+            "label": "股市",
+            "value": "连涨",
+            "tone": "bull"
+          },
+          {
+            "label": "恐慌程度",
+            "value": "极低",
+            "tone": "warn"
+          },
+          {
+            "label": "估值",
+            "value": "偏高",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "四箱均衡配置守纪律",
+            "detail": "四箱均衡配置守纪律",
+            "return_pct": 7.0,
+            "drawdown_pct": 3.0,
+            "feedback": "晴天慢一点，风暴活下来"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓增股票弹性",
+            "detail": "小仓增股票弹性",
+            "return_pct": 12.0,
+            "drawdown_pct": 5.0,
+            "feedback": "扩张期适度进攻"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓股票押注晴天",
+            "detail": "满仓股票押注晴天",
+            "return_pct": 18.0,
+            "drawdown_pct": 8.0,
+            "feedback": "单一剧本，风暴必翻船"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 风暴来袭",
+        "situation": "危机爆发股市暴跌，恐慌爆表，现金为王",
+        "signals": [
+          {
+            "label": "股市",
+            "value": "暴跌40%",
+            "tone": "bear"
+          },
+          {
+            "label": "长债黄金",
+            "value": "逆势上涨",
+            "tone": "bull"
+          },
+          {
+            "label": "恐慌指数",
+            "value": "爆表",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "四箱对冲守方舟",
+            "detail": "四箱对冲守方舟",
+            "return_pct": 2.0,
+            "drawdown_pct": 6.0,
+            "feedback": "互补资产托住组合"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓承接折价资产",
+            "detail": "小仓承接折价资产",
+            "return_pct": 9.0,
+            "drawdown_pct": 7.0,
+            "feedback": "危机折价赔率占优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓死扛等回本",
+            "detail": "满仓死扛等回本",
+            "return_pct": -28.0,
+            "drawdown_pct": 40.0,
+            "feedback": "单一押注灭顶之灾"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 雨后修复",
+        "situation": "政策放水市场修复，再平衡时点到来",
+        "signals": [
+          {
+            "label": "流动性",
+            "value": "放水",
+            "tone": "bull"
+          },
+          {
+            "label": "股票占比",
+            "value": "被跌低",
+            "tone": "warn"
+          },
+          {
+            "label": "债券占比",
+            "value": "被涨高",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "机械再平衡卖高买低",
+            "detail": "机械再平衡卖高买低",
+            "return_pct": 10.0,
+            "drawdown_pct": 4.0,
+            "feedback": "纪律自动低买高卖"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓增股票博修复",
+            "detail": "小仓增股票博修复",
+            "return_pct": 15.0,
+            "drawdown_pct": 6.0,
+            "feedback": "扩张重启适度进攻"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "恐慌清仓永不回场",
+            "detail": "恐慌清仓永不回场",
+            "return_pct": -5.0,
+            "drawdown_pct": 2.0,
+            "feedback": "踏空修复主升段"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2008次贷危机全天候全年正收益与六四组合大回撤",
+      "lesson_summary": "四箱互补加再平衡的哑铃纪律赢过单一剧本重仓。",
+      "historical_event": "2008次贷危机全天候全年正收益与六四组合大回撤",
+      "period": "2008",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "四箱互补加再平衡的哑铃纪律赢过单一剧本重仓。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m01_l05_q1",
+      "scenario": "六四组合假分散的原因是？",
+      "options": [
+        "债券太多",
+        "股票波动四倍于债",
+        "黄金太少",
+        "现金太多"
+      ],
+      "correct_index": 1,
+      "explanation": "风险九成押在增长上。 实战中优先用量化阈值验证再行动。"
+    },
+    {
+      "id": "m01_l05_q2",
+      "scenario": "全天候四箱指？",
+      "options": [
+        "股债金商",
+        "股股股股",
+        "现金现金",
+        "期货期权"
+      ],
+      "correct_index": 0,
+      "explanation": "四象限各有互补赢家。 实战中优先用量化阈值验证再行动。"
+    },
+    {
+      "id": "m01_l05_q3",
+      "scenario": "再平衡的纪律是？",
+      "options": [
+        "追涨加仓",
+        "年度机械调回比例",
+        "恐慌清仓",
+        "永不调仓"
+      ],
+      "correct_index": 1,
+      "explanation": "卖高买低守目标比例。 实战中优先用量化阈值验证再行动。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m01_l05_fc1",
+      "front": "恐慌爆表危机来袭，怎么办？",
+      "back_answer": "触发熔断，股票压至20%防御。",
+      "back_mnemonic": "风浪再大船不倒",
+      "back_action": "切现金黄金守方舟"
+    },
+    {
+      "id": "m01_l05_fc2",
+      "front": "单资产涨到占比65%，怎么办？",
+      "back_answer": "超红线，机械再平衡降回。",
+      "back_mnemonic": "不猜天气备四宝",
+      "back_action": "卖高买低回目标比例"
+    },
+    {
+      "id": "m01_l05_fc3",
+      "front": "人人重仓股票赚快钱，跟吗？",
+      "back_answer": "单一剧本危险，守四箱均衡。",
+      "back_mnemonic": "不猜天气备四宝",
+      "back_action": "底仓股债金商风险平衡"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：晴天船与方舟",
+    "caption": "押注晴天的人翻船，备四宝的人靠岸",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "晴天满仓，赚快钱！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我备四宝，不猜天气。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "风暴翻了他的船，我靠岸。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a sturdy ark boat with sail anchor life ring and supplies sailing through four weather quadrants sun rain wind snow, warm ivory paper, terracotta spruce slate, NO text",
+    "comic_en": "Three-panel editorial comic: sailor loading only sails on sunny dock, calm captain equipping ark with anchor and life ring, storm capsizing sail-only boat while ark reaches shore, warm ivory paper, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m01/m01_l05_cover.webp",
+    "comic": "assets/visuals/m01/m01_l05_comic.webp"
+  }
+}

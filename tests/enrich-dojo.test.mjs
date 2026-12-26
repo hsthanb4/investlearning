@@ -1,0 +1,157 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "..");
+const WEB_DIR = path.join(REPO_ROOT, "web");
+const ENRICH_DIR = path.join(WEB_DIR, "data", "enrich");
+const MAX_WEBP_BYTES = 180 * 1024;
+const VALID_ARCHETYPES = new Set([
+  "reservoir_flow",
+  "curve_bend",
+  "quadrant_clock",
+  "orderbook_tape",
+  "barbell_stress",
+]);
+
+const manifestPath = path.join(ENRICH_DIR, "index.json");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+const ENRICHED_IDS = Array.isArray(manifest.lessons) ? manifest.lessons : [];
+
+test("enrich manifest index.json lists at least Module 01 lessons", () => {
+  assert.ok(fs.existsSync(manifestPath), "web/data/enrich/index.json must exist");
+  assert.ok(ENRICHED_IDS.length >= 5, "manifest must list >= 5 lessons");
+  for (const lid of ["m01_l01", "m01_l02", "m01_l03", "m01_l04", "m01_l05"]) {
+    assert.ok(ENRICHED_IDS.includes(lid), `manifest missing ${lid}`);
+  }
+});
+
+test("all enriched lesson JSONs and WebP assets pass v1+v2 cognitive schema", () => {
+  for (const lid of ENRICHED_IDS) {
+    const filePath = path.join(ENRICH_DIR, `${lid}.json`);
+    assert.ok(fs.existsSync(filePath), `${filePath} must exist`);
+    const doc = JSON.parse(fs.readFileSync(filePath, "utf8"));
+
+    assert.equal(doc.lesson_id, lid);
+    assert.equal(doc.module_id, lid.split("_")[0]);
+    assert.ok(typeof doc.title_zh === "string" && doc.title_zh.length > 0);
+
+    // tldr_a9
+    assert.ok(doc.tldr_a9.hook.length >= 8);
+    assert.ok(doc.tldr_a9.plain_intuition.length >= 20);
+    assert.ok(doc.tldr_a9.metaphor.length >= 10);
+
+    // v2 cognitive layer (feynman + interactive_toy + comic_panel.panels + flashcards)
+    if (doc.version >= 2) {
+      assert.ok(doc.feynman.hook_question.length >= 8, `${lid} feynman.hook_question`);
+      assert.ok(doc.feynman.everyday_scene.length >= 20, `${lid} feynman.everyday_scene`);
+      assert.ok(Array.isArray(doc.feynman.jargon_bridge) && doc.feynman.jargon_bridge.length >= 3);
+      assert.ok(doc.feynman.mnemonic.length >= 6, `${lid} feynman.mnemonic`);
+
+      assert.ok(VALID_ARCHETYPES.has(doc.interactive_toy.archetype), `${lid} valid toy archetype`);
+      assert.ok(Array.isArray(doc.interactive_toy.sliders) && doc.interactive_toy.sliders.length >= 2);
+      assert.ok(Array.isArray(doc.interactive_toy.presets) && doc.interactive_toy.presets.length >= 2);
+
+      assert.ok(Array.isArray(doc.flashcards) && doc.flashcards.length >= 3, `${lid} flashcards`);
+      assert.ok(Array.isArray(doc.comic_panel.panels) && doc.comic_panel.panels.length === 3, `${lid} 3 comic panels`);
+    }
+
+    // barbell_playbook
+    assert.ok(Array.isArray(doc.barbell_playbook.core_80.actions) && doc.barbell_playbook.core_80.actions.length >= 2);
+    assert.ok(doc.barbell_playbook.core_80.metrics_threshold.length >= 4);
+    assert.ok(Array.isArray(doc.barbell_playbook.spec_20.asymmetric_setups) && doc.barbell_playbook.spec_20.asymmetric_setups.length >= 2);
+    assert.ok(doc.barbell_playbook.spec_20.risk_cap.length >= 8);
+    assert.ok(doc.barbell_playbook.spec_20.invalidation.length >= 6);
+
+    // war_story
+    for (const k of ["title", "year", "signal_on_tape", "turning_point", "a9_takeaway"]) {
+      assert.ok(typeof doc.war_story[k] === "string" && doc.war_story[k].trim().length > 0, `${lid} missing war_story.${k}`);
+    }
+
+    // a9_checklist & pitfalls
+    assert.ok(Array.isArray(doc.a9_checklist) && doc.a9_checklist.length >= 4 && doc.a9_checklist.length <= 6);
+    assert.equal(doc.pitfalls.length, 3);
+
+    // playable_case compatible with a9-dojo.js
+    const pc = doc.playable_case;
+    assert.equal(pc.initial_capital, 1000000);
+    assert.equal(pc.rounds.length, 3);
+    for (const rnd of pc.rounds) {
+      assert.ok(rnd.signals.length >= 3 && rnd.signals.length <= 4, `${lid} signals count`);
+      assert.equal(rnd.choices.length, 3, `${lid} choices count`);
+      const styles = new Set(rnd.choices.map((c) => c.style));
+      assert.deepEqual(styles, new Set(["core", "barbell", "degen"]), `${lid} choice styles`);
+      for (const ch of rnd.choices) {
+        assert.ok(typeof ch.return_pct === "number" && ch.return_pct >= -80 && ch.return_pct <= 150);
+        assert.ok(typeof ch.drawdown_pct === "number" && ch.drawdown_pct >= 0 && ch.drawdown_pct <= 100);
+      }
+    }
+    assert.ok(pc.reveal.historical_event && pc.reveal.period && pc.reveal.what_actually_happened);
+    for (const ak of ["core", "barbell", "degen", "mixed"]) {
+      assert.ok(pc.reveal.archetypes[ak]?.title && pc.reveal.archetypes[ak]?.diagnosis, `${lid} archetype ${ak}`);
+    }
+
+    // quiz compatible with a9-dojo.js
+    assert.equal(doc.quiz.length, 3);
+    for (const q of doc.quiz) {
+      assert.ok(q.scenario && q.scenario.length >= 6, `${lid} quiz scenario`);
+      assert.ok(Array.isArray(q.options) && q.options.length >= 3);
+      assert.ok(Number.isInteger(q.correct_index) && q.correct_index >= 0 && q.correct_index < q.options.length);
+      assert.ok(q.explanation.length >= 10);
+    }
+
+    // media WebP files exist and respect <= 180KB budget
+    for (const key of ["cover", "comic"]) {
+      const rel = doc.media[key];
+      const abs = path.join(WEB_DIR, rel);
+      assert.ok(fs.existsSync(abs), `Missing media.${key}: ${rel}`);
+      const stat = fs.statSync(abs);
+      assert.ok(stat.size > 4096 && stat.size <= MAX_WEBP_BYTES, `${rel} size ${stat.size} out of bounds`);
+    }
+    if (doc.media.video) {
+      assert.ok(doc.media.video.url.startsWith("https://"), "video url must be public HTTPS release link");
+      const posterAbs = path.join(WEB_DIR, doc.media.video.poster);
+      assert.ok(fs.existsSync(posterAbs), `Missing video poster: ${doc.media.video.poster}`);
+    }
+  }
+});
+
+test("static enriched lesson pages wire up A9 Dojo v1+v2 assets", () => {
+  for (const lid of ENRICHED_IDS) {
+    const htmlPath = path.join(WEB_DIR, "lessons", `${lid}.html`);
+    const html = fs.readFileSync(htmlPath, "utf8");
+    assert.ok(html.includes("../css/a9-dojo.css"), `${lid}.html missing a9-dojo.css`);
+    assert.ok(html.includes("../css/a9-dojo-v2.css"), `${lid}.html missing a9-dojo-v2.css`);
+    assert.ok(html.includes("../js/a9-dojo.js"), `${lid}.html missing a9-dojo.js`);
+    assert.ok(html.includes("../js/a9-dojo-v2.js"), `${lid}.html missing a9-dojo-v2.js`);
+    assert.ok(html.includes("a9DojoModeSwitcher"), `${lid}.html missing mode switcher mount`);
+  }
+});
+
+test("a9-dojo-v2.js pure SM-2 and interactive toy evaluators work in Node", () => {
+  const v2Path = path.join(WEB_DIR, "js", "a9-dojo-v2.js");
+  assert.ok(fs.existsSync(v2Path), "a9-dojo-v2.js must exist");
+  const require = createRequire(import.meta.url);
+  const v2 = require(v2Path);
+  assert.equal(typeof v2.computeNextSrs, "function");
+  assert.equal(typeof v2.evaluateToy, "function");
+  const now = 1798280000000;
+  const s1 = v2.computeNextSrs(null, "easy", now);
+  const s1Due = s1 && (s1.dueMs || s1.nextDue || s1.dueAt);
+  assert.ok(s1Due && s1Due > now, "easy rating schedules future review");
+  const s2 = v2.computeNextSrs(s1, "forgot", now);
+  assert.ok(s2 && s2.intervalDays <= s1.intervalDays, "forgot resets/shortens interval");
+  const toy = {
+    archetype: "reservoir_flow",
+    sliders: [
+      { id: "a", min: -100, max: 100, default: 50, weight: 1 },
+      { id: "b", min: -100, max: 100, default: -20, weight: -1 },
+    ],
+  };
+  const ev = v2.evaluateToy(toy, { a: 50, b: -20 });
+  assert.ok(ev && typeof ev === "object", "evaluateToy returns evaluation object");
+});

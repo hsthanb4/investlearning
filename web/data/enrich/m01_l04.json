@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m01_l04",
+  "module_id": "m01",
+  "version": 2,
+  "title_zh": "汇率机制与跨境资本流动",
+  "feynman": {
+    "hook_question": "好公司没变差，为何被外资砸？",
+    "everyday_scene": "两个村子各开一家钱庄，东村存钱利息五分，西村只有一分。村民自然把钱搬去东村，西村钱庄门口排起取钱长队，好铺子也被迫贱卖筹钱。钱往利息高的地方流，汇率就是搬钱的桥价。",
+    "jargon_bridge": [
+      {
+        "plain": "东村利息更高",
+        "term": "中美利差倒挂",
+        "role": "美元无风险收益虹吸全球资金"
+      },
+      {
+        "plain": "村民搬钱过桥",
+        "term": "跨境资本流动",
+        "role": "套息资金借低息投高息资产"
+      },
+      {
+        "plain": "好铺子被贱卖",
+        "term": "北向资金提款机",
+        "role": "外资砍核心资产换回美元"
+      }
+    ],
+    "mnemonic": "利差倒挂钱西流，贬值期躲提款机"
+  },
+  "interactive_toy": {
+    "archetype": "reservoir_flow",
+    "title": "跨境资金水位模拟",
+    "subtitle": "拖动美元利息与汇率压力，看外资流向",
+    "output_label": "外资友好度",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "美元利息",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": -1
+      },
+      {
+        "id": "s2",
+        "label": "本币汇率稳定",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": -10,
+        "unit": "%",
+        "weight": 0.8
+      }
+    ],
+    "presets": [
+      {
+        "label": "美元虹吸期",
+        "values": {
+          "s1": 90,
+          "s2": -70
+        },
+        "note": "美元5%无风险收益，外资无差别提款"
+      },
+      {
+        "label": "1997泰铢风暴",
+        "values": {
+          "s1": 80,
+          "s2": -95
+        },
+        "note": "死守固定汇率外债高企，储备耗尽崩盘"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "利差倒挂加贬值，外资必提款",
+    "plain_intuition": "美元高息虹吸加本币贬值折算亏损，外资被迫砍核心资产。此时躲低外资占比高股息防御板块，等利差收窄再进攻。",
+    "metaphor": "钱是水，利差是坡度，汇率是桥价。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "利差倒挂超150bp，底仓切高股息防御",
+        "北向连续5日净流出，降外资重仓股",
+        "汇率企稳利差收窄，再分批回核心资产"
+      ],
+      "metrics_threshold": "绿灯利差收窄汇率稳，红灯倒挂贬值双压"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "贬值末期外资砸出折价核心资产小仓承接",
+        "利差见顶美元转弱时博外资回流反弹"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
+      "invalidation": "贬值加速且外资流出扩大，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "泰铢崩盘与提款机",
+    "year": "1997",
+    "signal_on_tape": "外债高企死守固定汇率，储备被做空资金持续消耗",
+    "turning_point": "储备耗尽被迫浮动，货币崩盘席卷东亚，资产腰斩",
+    "a9_takeaway": "利差汇率双压时，先躲提款机板块"
+  },
+  "a9_checklist": [
+    {
+      "id": "m01_l04_c1",
+      "item": "查中美利差倒挂深度",
+      "threshold": "超150bp警戒"
+    },
+    {
+      "id": "m01_l04_c2",
+      "item": "看离岸汇率方向",
+      "threshold": "快速贬值降仓"
+    },
+    {
+      "id": "m01_l04_c3",
+      "item": "盯北向资金流向",
+      "threshold": "连5日流出回避"
+    },
+    {
+      "id": "m01_l04_c4",
+      "item": "核持仓外资占比",
+      "threshold": "高占比优先减"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "好公司跌了就越跌越买",
+      "a9_lens": "先看是不是外资提款机杀跌"
+    },
+    {
+      "retail_trap": "只看估值不看汇率利差",
+      "a9_lens": "折算亏损会逼外资无差别砍仓"
+    },
+    {
+      "retail_trap": "贬值期重仓外资抱团股",
+      "a9_lens": "切低外资高股息防御板块"
+    }
+  ],
+  "playable_case": {
+    "title": "提款机杀跌关头",
+    "codename": "利差虹吸",
+    "briefing": "海外利息高企，本币承压贬值，核心白马被无差别砸盘。基本面未变，资金面却在失血，你如何配置？",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 虹吸初起",
+        "situation": "利差深度倒挂，北向连续流出，白马股阴跌",
+        "signals": [
+          {
+            "label": "利差倒挂",
+            "value": "超150bp",
+            "tone": "bear"
+          },
+          {
+            "label": "北向资金",
+            "value": "连日流出",
+            "tone": "bear"
+          },
+          {
+            "label": "高股息板块",
+            "value": "抗跌",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓切高股息防御",
+            "detail": "底仓切高股息防御",
+            "return_pct": 4.0,
+            "drawdown_pct": 3.0,
+            "feedback": "躲提款机，守现金流资产"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓博防御板块补涨",
+            "detail": "小仓博防御板块补涨",
+            "return_pct": 10.0,
+            "drawdown_pct": 5.0,
+            "feedback": "资金避险流向明确"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "重仓抄底外资白马",
+            "detail": "重仓抄底外资白马",
+            "return_pct": -11.0,
+            "drawdown_pct": 16.0,
+            "feedback": "提款机未停，越抄越套"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 贬值加速",
+        "situation": "汇率快速贬值，外资砍仓扩大，指数破位",
+        "signals": [
+          {
+            "label": "汇率",
+            "value": "加速贬值",
+            "tone": "bear"
+          },
+          {
+            "label": "外资流出",
+            "value": "扩大",
+            "tone": "bear"
+          },
+          {
+            "label": "防御板块",
+            "value": "相对强势",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓降敞口留现金",
+            "detail": "底仓降敞口留现金",
+            "return_pct": 2.0,
+            "drawdown_pct": 3.0,
+            "feedback": "双压期保本金优先"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓高股息等折价",
+            "detail": "小仓高股息等折价",
+            "return_pct": 8.0,
+            "drawdown_pct": 5.0,
+            "feedback": "低外资占比抗杀跌"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "补仓摊成本死扛",
+            "detail": "补仓摊成本死扛",
+            "return_pct": -14.0,
+            "drawdown_pct": 22.0,
+            "feedback": "折算亏损逼砍仓未结束"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 利差见顶",
+        "situation": "海外降息预期升温，利差收窄，汇率企稳外资回流",
+        "signals": [
+          {
+            "label": "利差",
+            "value": "收窄",
+            "tone": "bull"
+          },
+          {
+            "label": "汇率",
+            "value": "企稳",
+            "tone": "bull"
+          },
+          {
+            "label": "北向资金",
+            "value": "转流入",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分批回核心资产",
+            "detail": "分批回核心资产",
+            "return_pct": 9.0,
+            "drawdown_pct": 4.0,
+            "feedback": "虹吸逆转，纪律回补"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓博外资回流反弹",
+            "detail": "小仓博外资回流反弹",
+            "return_pct": 16.0,
+            "drawdown_pct": 6.0,
+            "feedback": "折价修复赔率占优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "继续空仓等更低",
+            "detail": "继续空仓等更低",
+            "return_pct": -6.0,
+            "drawdown_pct": 2.0,
+            "feedback": "踏空回流主升段"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "利差倒挂与贬值期外资提款机杀跌及回流反弹",
+      "lesson_summary": "躲提款机守防御、利差见顶再进攻的哑铃纪律赢过情绪抄底。",
+      "historical_event": "利差倒挂与贬值期外资提款机杀跌及回流反弹",
+      "period": "1997",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "躲提款机守防御、利差见顶再进攻的哑铃纪律赢过情绪抄底。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m01_l04_q1",
+      "scenario": "利差倒挂加贬值，外资会？",
+      "options": [
+        "加仓核心资产",
+        "砍仓换回美元",
+        "无动于衷",
+        "只买小盘股"
+      ],
+      "correct_index": 1,
+      "explanation": "高息虹吸加折算亏损逼外资提款。"
+    },
+    {
+      "id": "m01_l04_q2",
+      "scenario": "贬值期底仓应切向？",
+      "options": [
+        "外资抱团白马",
+        "低外资高股息防御",
+        "高杠杆成长股",
+        "出口亏损股"
+      ],
+      "correct_index": 1,
+      "explanation": "低外资占比抗无差别砍仓。"
+    },
+    {
+      "id": "m01_l04_q3",
+      "scenario": "套息交易赚的是？",
+      "options": [
+        "股价差",
+        "两国利差",
+        "分红",
+        "汇率固定差"
+      ],
+      "correct_index": 1,
+      "explanation": "借低息货币投高息资产赚利差。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m01_l04_fc1",
+      "front": "北向连日流出白马阴跌，怎么办？",
+      "back_answer": "提款机杀跌，躲高外资占比股。",
+      "back_mnemonic": "贬值期躲提款机",
+      "back_action": "底仓切高股息防御板块"
+    },
+    {
+      "id": "m01_l04_fc2",
+      "front": "利差收窄汇率企稳意味着？",
+      "back_answer": "虹吸逆转，外资有望回流。",
+      "back_mnemonic": "利差倒挂钱西流",
+      "back_action": "分批回补折价核心资产"
+    },
+    {
+      "id": "m01_l04_fc3",
+      "front": "美元无风险收益5%时资金去向？",
+      "back_answer": "全球资金回流美元资产。",
+      "back_mnemonic": "利差倒挂钱西流",
+      "back_action": "降新兴市场敞口守防御"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：搬钱过桥",
+    "caption": "抄底提款机的人套牢，躲防御的人保本",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "好公司跌了，快抄底！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "外资提款，我躲防御股。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他越抄越套，我保住本金。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of villagers carrying money bags across a bridge toward a taller interest-rate tower, shops on the far side shuttered, warm ivory paper, terracotta and slate blue, NO text",
+    "comic_en": "Three-panel editorial comic: eager buyer rushing into a falling shop, calm professional moving to a sturdy dividend lighthouse, money flood receding while calm investor stands dry, warm ivory paper, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m01/m01_l04_cover.webp",
+    "comic": "assets/visuals/m01/m01_l04_comic.webp"
+  }
+}

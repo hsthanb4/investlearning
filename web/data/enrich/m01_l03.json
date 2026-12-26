@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m01_l03",
+  "module_id": "m01",
+  "version": 2,
+  "title_zh": "库存周期与大类资产轮动",
+  "feynman": {
+    "hook_question": "仓库堆满货，为何反而是买点？",
+    "everyday_scene": "服装店老板春天进货太猛，夏末仓库堆满卖不掉，只能打折清仓。清到货架见底，秋装订单一来，他又得连夜补货。生意就在囤货、清仓、再囤货里打转，摸准节奏的人总在清仓末尾进场。",
+    "jargon_bridge": [
+      {
+        "plain": "打折清仓见底",
+        "term": "被动去库存",
+        "role": "需求回暖库存被动下降，黄金买点"
+      },
+      {
+        "plain": "连夜补货囤货",
+        "term": "主动补库存",
+        "role": "企业扩产囤原料，景气上行期"
+      },
+      {
+        "plain": "四季轮换选货",
+        "term": "美林投资时钟",
+        "role": "按增长通胀四象限轮动资产"
+      }
+    ],
+    "mnemonic": "去库见底是买点，时钟轮动定攻防"
+  },
+  "interactive_toy": {
+    "archetype": "quadrant_clock",
+    "title": "投资时钟罗盘",
+    "subtitle": "拖动增长与通胀，看资产赢家象限",
+    "output_label": "股票友好度",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "经济增长",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 1
+      },
+      {
+        "id": "s2",
+        "label": "通胀压力",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": -10,
+        "unit": "%",
+        "weight": -0.8
+      }
+    ],
+    "presets": [
+      {
+        "label": "复苏黄金期",
+        "values": {
+          "s1": 70,
+          "s2": -60
+        },
+        "note": "增长上行通胀下行，股票权益最优"
+      },
+      {
+        "label": "1970滞胀洗礼",
+        "values": {
+          "s1": -70,
+          "s2": 90
+        },
+        "note": "增长下行通胀上行，现金黄金为王"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "被动去库存是股票最强黄金买点",
+    "plain_intuition": "库存周期约40个月四阶段轮转。需求回暖、库存被动见底时盈利与估值双升；再按增长通胀四象限轮动股债商品现金。",
+    "metaphor": "清仓见底补货前夜，是进场捡便宜的时点。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "被动去库存确认，底仓升至80%股票",
+        "滞胀象限底仓降股票至40%增现金黄金",
+        "衰退象限底仓增配长债至30%"
+      ],
+      "metrics_threshold": "绿灯增长↑通胀↓，红灯滞胀双杀降仓"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "去库存末期小仓博周期股盈利反转",
+        "过热期小仓跟随大宗商品趋势"
+      ],
+      "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
+      "invalidation": "库存再堆积且需求转弱，立即离场"
+    }
+  },
+  "war_story": {
+    "title": "滞胀洗礼与衰退长债",
+    "year": "1970",
+    "signal_on_tape": "石油危机推高通胀，增长停滞，股票估值腰斩",
+    "turning_point": "死守股票者双杀，黄金商品大赚；2008衰退长债逆势大涨",
+    "a9_takeaway": "先判象限再选资产，逆时钟必挨打"
+  },
+  "a9_checklist": [
+    {
+      "id": "m01_l03_c1",
+      "item": "判库存四阶段位置",
+      "threshold": "被动去库为买点"
+    },
+    {
+      "id": "m01_l03_c2",
+      "item": "判增长通胀象限",
+      "threshold": "复苏过热滞胀衰退"
+    },
+    {
+      "id": "m01_l03_c3",
+      "item": "核企业库存增速",
+      "threshold": "见底回升确认"
+    },
+    {
+      "id": "m01_l03_c4",
+      "item": "按象限调大类仓位",
+      "threshold": "股商现金长债轮动"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "仓库堆满就恐慌清仓",
+      "a9_lens": "去库见底恰是黄金买点，分批进"
+    },
+    {
+      "retail_trap": "滞胀期死守股票等反弹",
+      "a9_lens": "切现金黄金，躲股债双杀"
+    },
+    {
+      "retail_trap": "衰退期抄底原油股票",
+      "a9_lens": "衰退长债最优，等复苏信号"
+    }
+  ],
+  "playable_case": {
+    "title": "清仓见底的抉择",
+    "codename": "去库买点",
+    "briefing": "企业库存堆积打折清仓，新闻一片悲观，订单却悄悄回暖。多数人等明朗，你如何配置？",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 清仓末尾",
+        "situation": "库存高位回落，需求初现回暖，股价仍在低位",
+        "signals": [
+          {
+            "label": "库存增速",
+            "value": "见底",
+            "tone": "bull"
+          },
+          {
+            "label": "新订单",
+            "value": "回升",
+            "tone": "bull"
+          },
+          {
+            "label": "情绪",
+            "value": "悲观",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓分批升至80%",
+            "detail": "底仓分批升至80%",
+            "return_pct": 9.0,
+            "drawdown_pct": 4.0,
+            "feedback": "被动去库黄金买点，纪律进场"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓博周期股反转",
+            "detail": "小仓博周期股反转",
+            "return_pct": 16.0,
+            "drawdown_pct": 6.0,
+            "feedback": "盈利反转赔率占优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "清仓等更低再买",
+            "detail": "清仓等更低再买",
+            "return_pct": -7.0,
+            "drawdown_pct": 2.0,
+            "feedback": "踏空复苏主升段"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 主动补库",
+        "situation": "企业扩产囤原料，增长通胀双升进入过热",
+        "signals": [
+          {
+            "label": "增长",
+            "value": "上行",
+            "tone": "bull"
+          },
+          {
+            "label": "通胀",
+            "value": "上行",
+            "tone": "warn"
+          },
+          {
+            "label": "商品价",
+            "value": "大涨",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓增商品降长债",
+            "detail": "底仓增商品降长债",
+            "return_pct": 7.0,
+            "drawdown_pct": 4.0,
+            "feedback": "顺时钟轮动，过热配商品"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓跟随商品趋势",
+            "detail": "小仓跟随商品趋势",
+            "return_pct": 15.0,
+            "drawdown_pct": 7.0,
+            "feedback": "过热期商品最优"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓长债吃利息",
+            "detail": "满仓长债吃利息",
+            "return_pct": -9.0,
+            "drawdown_pct": 12.0,
+            "feedback": "加息压债，逆时钟挨打"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 滞胀来袭",
+        "situation": "增长转弱通胀冲高，股债双杀，现金为王",
+        "signals": [
+          {
+            "label": "增长",
+            "value": "下行",
+            "tone": "bear"
+          },
+          {
+            "label": "通胀",
+            "value": "冲高",
+            "tone": "bear"
+          },
+          {
+            "label": "盈利",
+            "value": "被侵蚀",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓切现金黄金防守",
+            "detail": "底仓切现金黄金防守",
+            "return_pct": 3.0,
+            "drawdown_pct": 3.0,
+            "feedback": "滞胀保本金等衰退长债"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓黄金博避险",
+            "detail": "小仓黄金博避险",
+            "return_pct": 11.0,
+            "drawdown_pct": 5.0,
+            "feedback": "滞胀赢家是黄金现金"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "死守股票等反弹",
+            "detail": "死守股票等反弹",
+            "return_pct": -16.0,
+            "drawdown_pct": 25.0,
+            "feedback": "成本侵蚀估值腰斩"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "库存周期与美林时钟四象限轮动规律",
+      "lesson_summary": "判阶段判象限再轮动的哑铃纪律赢过情绪重仓。",
+      "historical_event": "库存周期与美林时钟四象限轮动规律",
+      "period": "1970",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "判阶段判象限再轮动的哑铃纪律赢过情绪重仓。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m01_l03_q1",
+      "scenario": "股票最强黄金买点是？",
+      "options": [
+        "主动补库末期",
+        "被动去库存见底",
+        "被动补库堆积",
+        "滞胀期"
+      ],
+      "correct_index": 1,
+      "explanation": "需求回暖库存见底，盈利估值双升。"
+    },
+    {
+      "id": "m01_l03_q2",
+      "scenario": "滞胀象限最优资产是？",
+      "options": [
+        "股票",
+        "长债",
+        "现金黄金",
+        "原油股票"
+      ],
+      "correct_index": 2,
+      "explanation": "增长↓通胀↑股债双杀，现金为王。"
+    },
+    {
+      "id": "m01_l03_q3",
+      "scenario": "衰退象限最优是？",
+      "options": [
+        "大宗商品",
+        "长久期债券",
+        "股票",
+        "现金"
+      ],
+      "correct_index": 1,
+      "explanation": "降息放水，长债逆势大涨。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m01_l03_fc1",
+      "front": "库存见底订单回暖，怎么办？",
+      "back_answer": "被动去库黄金买点，分批进场。",
+      "back_mnemonic": "去库见底是买点",
+      "back_action": "底仓升至80%股票仓位"
+    },
+    {
+      "id": "m01_l03_fc2",
+      "front": "增长弱通胀高，持什么？",
+      "back_answer": "滞胀现金黄金为王，躲股债。",
+      "back_mnemonic": "时钟轮动定攻防",
+      "back_action": "底仓切现金黄金防守"
+    },
+    {
+      "id": "m01_l03_fc3",
+      "front": "衰退确认后最优资产？",
+      "back_answer": "长久期债券，降息推涨债价。",
+      "back_mnemonic": "时钟轮动定攻防",
+      "back_action": "底仓增配长债至30%"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：清仓与补货",
+    "caption": "清仓恐慌的人踏空，摸准节奏的人进场",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "恐慌",
+        "bubble": "仓库堆满，快清仓逃！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "去库见底，我分批进场。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他踏空复苏，我吃主升。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a clothing warehouse with stacked boxes being cleared, then empty shelves and fresh deliveries arriving, four-season clock motif, warm ivory paper, terracotta and spruce green, NO text",
+    "comic_en": "Three-panel editorial comic: panicked shop owner fleeing stacked inventory, calm professional checking order book as shelves empty, thriving reopened shop while panicked owner watches outside, warm ivory paper, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m01/m01_l03_cover.webp",
+    "comic": "assets/visuals/m01/m01_l03_comic.webp"
+  }
+}

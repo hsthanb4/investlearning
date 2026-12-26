@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bollinger Volatility Squeeze & Adaptive Momentum (布林带波动率挤压策略) — Module 04 Lesson 04", "description": "Bollinger Volatility Squeeze & Adaptive Momentum (布林带波动率挤压策略) — Price Action & Quantitative Technicals: Combines Bollinger Bandwidth compression squeezes with Wilde…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand Bollinger Bandwidth volatility compression mechanics and why Wilder RSI remains overbought during persistent trends.", "Mastery Standard: Eliminate naive counter-trend shorting on RSI > 70 and trade volatility-expansion breakouts with causal, non-lookahead filters.", "核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。", "掌握标准：彻底改掉在强趋势中单纯依据“RSI > 70 超买”就盲目做空的错误认知"]}</script>
 </head>
 <body>
@@ -107,6 +107,24 @@
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();

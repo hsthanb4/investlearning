@@ -35,6 +35,8 @@
     })();
   </script>
   <link rel="stylesheet" href="css/style.css?v=20261226_v44">
+  <link rel="stylesheet" href="css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="css/a9-dojo-v2.css?v=20261226_v46">
   <link rel="stylesheet" href="vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script src="vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script src="vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
@@ -199,6 +201,9 @@
               </div>
             </aside>
           </div>
+
+          <!-- A6 -> A9 Barbell Compounding Dojo Panel -->
+          <div id="a9DojoOverviewMount"></div>
 
           <!-- Section 1: First Principles -->
           <div class="overview-block">
@@ -693,7 +698,10 @@
             </div>
           </div>
 
-          <div class="content-tabs">
+          <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+          <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
+
+          <div class="content-tabs" id="lessonAcademicTabs">
             <button class="tab-btn active" data-tab="theory" onclick="app.switchTab('theory')" id="tabBtn_theory" data-i18n-zh="01 核心理论与市场机制" data-i18n-en="01 Core Theory">01 核心理论与市场机制</button>
             <button class="tab-btn" data-tab="guide" onclick="app.switchTab('guide')" id="tabBtn_guide" data-i18n-zh="02 实测数据与实战清单" data-i18n-en="02 Data &amp; Playbook">02 实测数据与实战清单</button>
             <button class="tab-btn" data-tab="code" onclick="app.switchTab('code')" id="tabBtn_code" data-i18n-zh="03 Python 算法与沙盒" data-i18n-en="03 Python Pyodide Lab">03 Python 算法与沙盒</button>
@@ -858,6 +866,8 @@
   <script defer src="js/funnel-telemetry.js?v=20261225_v43"></script>
   <script src="js/data-books.js?v=20261225_v41"></script>
   <script src="js/charts.js?v=20261226_v44"></script>
-  <script src="js/app.js?v=20261226_v44"></script>
+  <script src="js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script src="js/app.js?v=20261226_v45"></script>
 </body>
 </html>
