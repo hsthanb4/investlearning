@@ -123,7 +123,7 @@
     if (!comic || !Array.isArray(comic.panels) || comic.panels.length !== 3) return "";
     var imgSrc = media && media.comic ? resolveAsset(media.comic, assetBase) : "";
     var imgHtml = imgSrc
-      ? '<div class="a9v2-comic-art-wrap"><img class="a9v2-comic-art" loading="lazy" alt="' +
+      ? '<div class="a9v2-comic-art-wrap"><img class="a9v2-comic-art" alt="' +
         esc(comic.title || "一图秒懂三格漫画") +
         '" src="' +
         esc(imgSrc) +
@@ -598,15 +598,21 @@
     if (typeof document === "undefined" || !global.A9Dojo || global.A9Dojo.__v2) return;
     global.A9Dojo.__v2 = true;
 
-    var origOverview = global.A9Dojo.mountOverview;
+    var origRenderOverview = global.A9Dojo.renderOverviewDashboard || global.A9Dojo.mountOverview;
     var origLesson = global.A9Dojo.mountLessonDualMode;
 
-    if (typeof origOverview === "function") {
-      global.A9Dojo.mountOverview = function (container) {
-        var res = origOverview.apply(this, arguments);
+    if (typeof origRenderOverview === "function") {
+      var wrappedOverview = function (container) {
+        var res = origRenderOverview.apply(this, arguments);
         if (container) buildOverviewPanel(container);
         return res;
       };
+      if (typeof global.A9Dojo.renderOverviewDashboard === "function") {
+        global.A9Dojo.renderOverviewDashboard = wrappedOverview;
+      }
+      if (typeof global.A9Dojo.mountOverview === "function") {
+        global.A9Dojo.mountOverview = wrappedOverview;
+      }
     }
 
     if (typeof origLesson === "function") {
@@ -615,14 +621,21 @@
         var o = opts || {};
         var data = o.enrichData || global.A9Dojo.currentEnrich || null;
         var view = o.practicalMount || document.getElementById("a9DojoPracticalView");
-        var assetBase = o.assetBase || "";
+        var assetBase =
+          o.assetPrefix != null
+            ? o.assetPrefix
+            : o.assetBase != null
+            ? o.assetBase
+            : typeof location !== "undefined" && String(location.pathname || "").indexOf("/lessons/") >= 0
+            ? "../"
+            : "";
 
         if (view && data && data.feynman) {
           var prev = view.querySelector("[data-a9v2-lesson]");
           if (prev) prev.remove();
 
           // Hide redundant v1 dense tldr & static comic cards to keep layout crisp
-          view.querySelectorAll(".dojo-tldr-card, .dojo-comic-card").forEach(function (el) {
+          view.querySelectorAll(".dojo-tldr-card, .dojo-comic-card, .dojo-comic").forEach(function (el) {
             el.style.display = "none";
           });
 
