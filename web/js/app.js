@@ -241,6 +241,7 @@ class InvestLearningApp {
     this.initVisualizers();
     this.renderBooks();
     this.bindEvents();
+    this.renderA9DojoOverview();
     this._initialized = true;
     const routed = await this.handleHashRoute();
     if (!routed) {
@@ -405,6 +406,7 @@ class InvestLearningApp {
         this.renderMath(overviewSec);
         this.bindDiagramZoom(overviewSec);
       }
+      this.renderA9DojoOverview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (viewName === 'curriculum') {
       if (overviewSec) overviewSec.style.display = 'none';
@@ -1482,6 +1484,44 @@ class InvestLearningApp {
       this.renderMath(qaContainer);
       this.wrapResponsiveTables(qaContainer);
     }
+    this.syncA9DojoForLesson(lesson.id);
+  }
+
+  renderA9DojoOverview() {
+    const mount = document.getElementById("a9DojoOverviewMount");
+    if (!mount || typeof window.A9Dojo === "undefined") return;
+    window.A9Dojo.renderOverviewDashboard(mount, {
+      onOpenLesson: (modIdx, lIdx) => {
+        this.selectLesson(modIdx, lIdx);
+      },
+    });
+  }
+
+  async syncA9DojoForLesson(lessonId) {
+    const switcherMount = document.getElementById("a9DojoModeSwitcher");
+    const practicalMount = document.getElementById("a9DojoPracticalView");
+    if (!switcherMount || !practicalMount || typeof window.A9Dojo === "undefined") return;
+
+    const academicElements = [
+      document.getElementById("lessonAcademicTabs"),
+      document.getElementById("tabPanel_theory"),
+      document.getElementById("tabPanel_guide"),
+      document.getElementById("tabPanel_code"),
+      document.getElementById("tabPanel_qa"),
+    ];
+
+    const seq = this._lessonRenderSeq;
+    const enrichData = await window.A9Dojo.loadLessonEnrich(lessonId, "");
+    if (seq !== this._lessonRenderSeq) return;
+
+    window.A9Dojo.mountLessonDualMode({
+      lessonId,
+      enrichData,
+      switcherMount,
+      practicalMount,
+      academicElements,
+      assetPrefix: "",
+    });
   }
 
   wrapResponsiveTables(container) {

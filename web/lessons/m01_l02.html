@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v45">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Treasury Yield Curve & Inversion Recession Models (国债收益率曲线与利差倒挂) — Module 01 Lesson 02", "description": "Treasury Yield Curve & Inversion Recession Models (国债收益率曲线与利差倒挂) — Macroeconomics & Liquidity Cycles: Constructs zero-coupon term structures and forward rates, and…", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master cubic-spline yield-curve interpolation, implied forward rates, and the bank net-interest-margin channel of curve inversion.", "Mastery Standard: Calibrate a logistic recession-warning model on term spreads and distinguish deep inversion warnings from bull-steepening un-inversion risk windows.", "核心内容：掌握利率期限结构的三次样条插值与远期利率推导。", "掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型"]}</script>
 </head>
 <body>
@@ -63,8 +64,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master cubic-spline yield-curve interpolation, implied forward rates, and the bank net-interest-margin channel of curve inversion.</li><li>Mastery Standard: Calibrate a logistic recession-warning model on term spreads and distinguish deep inversion warnings from bull-steepening un-inversion risk windows.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握利率期限结构的三次样条插值与远期利率推导。</li><li>掌握标准：熟练运用利差倒挂 Logistic 衰退预警模型</li></ul>
       <h2>First-Principles Intuition</h2><p>正常情况下，你把钱存银行 10 年（长端利率）的利息，肯定比存 2 年（短端利率）高，因为锁定期长、风险大。如果哪天反过来了——存 2 年给 5% 利息，存 10 年反而只给 4%（利差倒挂），为什么？因为全市场的聪明资金都预见到明年经济要大衰退、央行要被迫大幅降息，所以大家疯抢 10 年期国债想提前锁住 4% 的长期收益，把 10 年期收益率买得比 2 年期还低！</p>
@@ -109,6 +112,42 @@
           syncIcon();
         });
       }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
+        });
+      }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v45"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m01_l02", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m01_l02",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m01_l02'
+        });
+      });
     })();
   </script>
 </body>

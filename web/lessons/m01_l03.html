@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v45">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Kitchin Inventory Cycles & Cross-Asset Rotation (库存周期与大类资产轮动) — Module 01 Lesson 03", "description": "Kitchin Inventory Cycles & Cross-Asset Rotation (库存周期与大类资产轮动) — Macroeconomics & Liquidity Cycles: Maps the 40-month Kitchin inventory cycle and Merrill Lynch Inves…", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Map the four Investment Clock quadrants (recovery, overheat, stagflation, recession) onto the four Kitchin inventory phases (active/passive destocking and restocking).", "Mastery Standard: Identify the passive-destocking inflection point where revenue rebounds ahead of inventory rebuild, creating high-convexity equity leadership.", "核心内容：掌握美林投资时钟四象限（复苏、过热、滞胀、衰退）与基钦 40 个月库存周期四阶段（主动/被动去库与补库）的微观企业行为映射。", "掌握标准：能够准确识别“被动去库存”这一股票权益投资的最强黄金买点"]}</script>
 </head>
 <body>
@@ -63,8 +64,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Map the four Investment Clock quadrants (recovery, overheat, stagflation, recession) onto the four Kitchin inventory phases (active/passive destocking and restocking).</li><li>Mastery Standard: Identify the passive-destocking inflection point where revenue rebounds ahead of inventory rebuild, creating high-convexity equity leadership.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握美林投资时钟四象限（复苏、过热、滞胀、衰退）与基钦 40 个月库存周期四阶段（主动/被动去库与补库）的微观企业行为映射。</li><li>掌握标准：能够准确识别“被动去库存”这一股票权益投资的最强黄金买点</li></ul>
       <h2>First-Principles Intuition</h2><p>经济周期就像四季穿衣，更是餐馆老板备菜（库存周期）的过程：① 客人突然变多，冰箱里的存菜迅速被吃光（被动去库存——复苏期，买股票最赚）；② 老板看生意太火爆，疯狂采购囤菜并扩建厨房（主动补库存——过热期，买煤炭有色大宗商品最赚）；③ 客人开始减少，但之前订的菜还源源不断送来塞爆冰箱（被动补库存——滞胀期，股债双杀，拿现金保命）；④ 老板挥泪甩卖存菜、关掉分店（主动去库存——衰退期，央行降息，买长期国债最赚）。</p>
@@ -109,6 +112,42 @@
           syncIcon();
         });
       }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
+        });
+      }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v45"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m01_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m01_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m01_l03'
+        });
+      });
     })();
   </script>
 </body>

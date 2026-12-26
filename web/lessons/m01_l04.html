@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v45">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "FX Mechanics, Interest Rate Differentials & Capital Flows (汇率机制与跨境资本流动) — Module 01 Lesson 04", "description": "FX Mechanics, Interest Rate Differentials & Capital Flows (汇率机制与跨境资本流动) — Macroeconomics & Liquidity Cycles: Derives Covered Interest Parity (CIP) via FX swaps and…", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the Covered Interest Parity (CIP) no-arbitrage condition and cross-currency basis transmission into offshore equity flows.", "Mastery Standard: Quantify foreign-outflow valuation compression during sharp FX depreciation regimes and rotate systematically toward domestic high-dividend defensive assets.", "核心内容：推导外汇掉期抛补利率平价（CIP）无套利均衡条件。", "掌握标准：能够定量测算汇率快速贬值期外资核心资产的折价幅度，并熟练切换至低外资占比的内循环高股息防御板块（如长江电力、煤炭等红利资产）。"]}</script>
 </head>
 <body>
@@ -63,8 +64,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the Covered Interest Parity (CIP) no-arbitrage condition and cross-currency basis transmission into offshore equity flows.</li><li>Mastery Standard: Quantify foreign-outflow valuation compression during sharp FX depreciation regimes and rotate systematically toward domestic high-dividend defensive assets.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：推导外汇掉期抛补利率平价（CIP）无套利均衡条件。</li><li>掌握标准：能够定量测算汇率快速贬值期外资核心资产的折价幅度，并熟练切换至低外资占比的内循环高股息防御板块（如长江电力、煤炭等红利资产）。</li></ul>
       <h2>First-Principles Intuition</h2><p>全球资金就像逐利的水流，哪国利息高、货币升值就流向哪国。如果美国存美元给 5.2% 无风险利息，而国内存人民币给 2.1% 利息，中间差了 3.1% 的利差；一旦美元指数走强、人民币出现贬值预期，外资基金拿着 A 股股票就算不跌，换算成美元汇报给客户也是亏的，于是外资就会无脑卖出茅台、宁德时代等流动性最好的大白马提现回流美国。</p>
@@ -109,6 +112,42 @@
           syncIcon();
         });
       }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
+        });
+      }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v45"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m01_l04", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m01_l04",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m01_l04'
+        });
+      });
     })();
   </script>
 </body>

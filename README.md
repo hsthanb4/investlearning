@@ -5,6 +5,7 @@
 ## 📖 平台架构与核心模块
 
 - **在线互动课程平台（中文主站）**：[https://hsthanb4.github.io/investlearning/](https://hsthanb4.github.io/investlearning/) 或本地静态服务打开 `web/index.html`（46 节硬核课程，按模块拆分懒加载 `web/data/m01.json`–`m10.json`，含交互图表、计算器与静态 SEO 镜像）。
+- **A6 → A9 哑铃复利实战道场（Phase 1 · Module 01 全升级）**：首页新增「持续主动现金流 / 主业储蓄 → 80% 稳健复利底仓 + 20% 适量高赔率投机（单笔硬止损 ≤ 总净值 1%–2%）」成长阶梯进度看板（支持 `localStorage` 持久化与 JSON 导入导出）；Module 01 全部 5 课（`m01_l01`–`m01_l05`）支持 **「⚡ A9 实战干货模式 / 🔬 学术硬核模式」双轨切换**，内置 30 秒人话直觉、80/20 哑铃实盘卡、真实金融史大案与编辑部对比插画、可交互 Checklist、3 轮防剧透匿名历史关头实盘模拟器、3 道情景快测，以及 `m01_l01` 15 秒机制动画短片（独立托管于 GitHub Release `media-v1`，零大文件污染 Git 历史）。
 - **English Portal & 10 Deep-Dive Flagship Lessons (`web/en/`)**：英文门户首页与 10 篇旗舰深度专题课（`web/en/lessons/m01_l01.html`–`m10_l01.html`），覆盖全部 10 个核心模块的首课深度解析与定价/MCP 接入页。
 - **零服务器量化研究与危机实验室 (`web/lab/`)**：100% 浏览器端运行（`$0/月` 静态托管 + 公开美联储 FRED 周度因果数据集 `web/data/macro-history.json` / `crisis-episodes.json`）：
   1. **Macro Regime Percentile & Similarity Radar**：基于近 20 年 FRED 数据（美联储净流动性、10Y-2Y、VIX、Moody's Baa-10Y / ICE HY OAS、NASDAQ Comp `IXIC`、USD Broad `DTWEXBGS`）的严格因果分位与历史相似体制雷达；
@@ -83,6 +84,33 @@ node --test mcp-server/test/server.test.mjs
 python3 scripts/build_historical_datasets.py
 python3 scripts/fetch_live_data.py --from-history
 
-# 4. 运行全部 46 节 Python 参考答案验证（需安装 numpy/pandas/scipy）
+# 4. 运行 A9 实战道场数据 Schema 与静态页同步校验
+node --test tests/enrich-dojo.test.mjs
+
+# 5. 运行全部 46 节 Python 参考答案验证（需安装 numpy/pandas/scipy）
 python3 test_all_answers.py
+```
+
+## 🛠️ 多模态实战内容批处理扩展流水线 (`scripts/enrich_pipeline.py`)
+
+支持任意 OpenAI 兼容多模态接口（通过环境变量注入 `MULTIMODAL_API_BASE`、`MULTIMODAL_API_KEY`、`CHAT_MODEL`、`IMAGE_MODEL`、`VIDEO_MODEL`，严禁将密钥写入仓库），内置断点续跑、严格 JSON Schema 校验、自动重试与 WebP/MP4 轻量压缩：
+
+```bash
+# Phase 2 扩产：一键为 Module 02..10 批量生成实战 JSON 与编辑部 WebP 配图
+MULTIMODAL_API_BASE="https://your-api-endpoint/v1" \
+MULTIMODAL_API_KEY="<YOUR_KEY>" \
+CHAT_MODEL="<CHAT_MODEL>" \
+IMAGE_MODEL="<IMAGE_MODEL>" \
+python3 scripts/enrich_pipeline.py --module m02 --text --images --workers 4
+
+# 一次批量扩产全部模块，或为未来新增的 Module 11（放入 web/data/m11.json）生成实战增补
+python3 scripts/enrich_pipeline.py --module all --text --images --workers 4
+python3 scripts/enrich_pipeline.py --module m11 --text --images --workers 4
+
+# 为指定重点课生成 15s 机制短片并上传至静态媒体 GitHub Release（不入 Git 仓库）
+python3 scripts/enrich_pipeline.py --module m01 --video-lessons m01_l01 --upload-release media-v1
+
+# 校验已生成的 enrich JSON 并重新同步静态课程页
+python3 scripts/enrich_pipeline.py --module m01 --validate-only
+python3 scripts/build_static_seo.py
 ```
