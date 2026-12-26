@@ -23,20 +23,34 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch Live FRED & Market Data
+      - name: Fetch Historical & Unified Live FRED Data
         run: |
-          python3 scripts/fetch_live_data.py
           python3 scripts/build_historical_datasets.py
+          python3 scripts/fetch_live_data.py --from-history
 
-      - name: Commit and Push Updated Live Data
+      - name: Commit, Push Main & Publish Filtered gh-pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -n $(git status --porcelain web/js/live-market-data.json web/data/macro-history.json web/data/crisis-episodes.json) ]]; then
-            git add web/js/live-market-data.json web/data/macro-history.json web/data/crisis-episodes.json
-            git commit -m "chore(data): auto-update live FRED & historical regime snapshots [skip ci]"
+          if [[ -n $(git status --porcelain web/js/live-market-data.json mcp-server/vendor/live-market-data.json web/data/macro-history.json web/data/crisis-episodes.json) ]]; then
+            git add web/js/live-market-data.json mcp-server/vendor/live-market-data.json web/data/macro-history.json web/data/crisis-episodes.json
+            git commit -m "chore(data): auto-update unified FRED macro & crisis snapshots [skip ci]"
             git push origin main
-            git subtree push --prefix web origin gh-pages
+
+            PAGES_DIR=$(mktemp -d)
+            git fetch origin gh-pages:gh-pages 2>/dev/null || git branch gh-pages
+            git worktree add "$PAGES_DIR" gh-pages
+            rsync -a --delete \
+              --exclude '.git' \
+              --exclude 'lab/test' \
+              --exclude 'lab/INTEGRATION.md' \
+              web/ "$PAGES_DIR/"
+            git -C "$PAGES_DIR" add -A
+            if [[ -n $(git -C "$PAGES_DIR" status --porcelain) ]]; then
+              git -C "$PAGES_DIR" commit -m "chore(pages): publish updated site (excluding lab/test and lab/INTEGRATION.md) [skip ci]"
+              git -C "$PAGES_DIR" push origin gh-pages
+            fi
+            git worktree remove --force "$PAGES_DIR"
           else
             echo "No changes in live market data."
           fi

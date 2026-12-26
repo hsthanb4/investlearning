@@ -15,7 +15,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "get_macro_liquidity",
     description:
-      "Read the latest InvestLearning Federal Reserve Net Liquidity snapshot (WALCL - TGA - RRP), US 10Y-2Y yield curve, VIX, and DXY with dates and source.",
+      "Read the latest InvestLearning Federal Reserve Net Liquidity snapshot (WALCL - TGA - RRP), US 10Y-2Y yield curve, VIX, and USD Broad Index (FRED DTWEXBGS) with dates and source.",
     inputSchema: {
       type: "object",
       properties: {},

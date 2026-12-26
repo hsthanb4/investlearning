@@ -74,22 +74,36 @@ export function walkForwardAudit(params = {}) {
       is_return: isStats.cumulative_return, oos_return: oosStats.cumulative_return,
       is_annualized_return: isStats.annualized_return_cagr, oos_annualized_return: oosStats.annualized_return_cagr,
       is_sharpe: isStats.sharpe_ratio, oos_sharpe: oosStats.sharpe_ratio,
+      fold_degradation: round(oosStats.sharpe_ratio - isStats.sharpe_ratio, 4),
       fold_retention: isStats.sharpe_ratio > 1e-6 ? round(oosStats.sharpe_ratio / isStats.sharpe_ratio, 4) : null,
     });
   }
 
-  const isSharpeMean = foldResults.reduce((s, f) => s + f.is_sharpe, 0) / foldResults.length;
+  // Deduplicated IS window [0, effectiveFolds * blockSize) avoids 4x overweighting fold 1 in expanding mode
+  const fullIsSpan = sim.netReturns.slice(0, effectiveFolds * blockSize);
+  const fullIsStats = summarizeReturns(fullIsSpan, periods_per_year);
+  const isSharpeFoldMean = foldResults.reduce((s, f) => s + f.is_sharpe, 0) / foldResults.length;
   const oosSharpeMean = foldResults.reduce((s, f) => s + f.oos_sharpe, 0) / foldResults.length;
+  const meanFoldDegradation = foldResults.reduce((s, f) => s + f.fold_degradation, 0) / foldResults.length;
   const stitchedOos = summarizeReturns(stitchedOosReturns, periods_per_year);
+  const isSharpe = fullIsStats.sharpe_ratio;
   const oosSharpe = stitchedOos.sharpe_ratio;
-  const retention = isSharpeMean > 1e-6 ? oosSharpe / isSharpeMean : oosSharpe <= 0 ? 0 : null;
+  const retention = isSharpe > 1e-6 ? oosSharpe / isSharpe : oosSharpe <= 0 ? 0 : null;
   const overfittingRisk =
     oosSharpe <= 0 || (retention !== null && retention < 0.4) ? "HIGH"
       : retention === null || retention < 0.7 ? "MODERATE" : "LOW";
 
   return {
-    available: true, mode, folds_requested: folds, folds_evaluated: effectiveFolds,
-    is_sharpe: round(isSharpeMean, 4), oos_sharpe: round(oosSharpe, 4), oos_sharpe_mean: round(oosSharpeMean, 4),
+    available: true,
+    methodology: "fixed_parameter_temporal_stability",
+    methodology_note:
+      "Evaluates fixed-signal/fixed-parameter temporal stability across sequential IS/OOS splits (not in-sample parameter re-optimization). Deduplicated IS span avoids overweighting early folds.",
+    mode, folds_requested: folds, folds_evaluated: effectiveFolds,
+    is_sharpe: round(isSharpe, 4),
+    is_sharpe_fold_mean: round(isSharpeFoldMean, 4),
+    oos_sharpe: round(oosSharpe, 4),
+    oos_sharpe_mean: round(oosSharpeMean, 4),
+    mean_fold_degradation: round(meanFoldDegradation, 4),
     oos_cumulative_return: stitchedOos.cumulative_return, oos_annualized_return: stitchedOos.annualized_return_cagr,
     oos_sharpe_retention: retention !== null ? round(retention, 4) : null,
     positive_oos_folds: foldResults.filter((f) => f.oos_sharpe > 0).length,
@@ -216,31 +230,86 @@ export function regimeAttribution(params = {}) {
   }
 
   const buckets = new Map();
+  const episodesByLabel = new Map();
+  let curLabel = null;
+  let curEpisode = null;
+
   for (let i = 0; i < n; i++) {
     const label = periodLabels[i];
-    if (!buckets.has(label)) buckets.set(label, []);
-    buckets.get(label).push(sim.netReturns[i]);
+    const r = sim.netReturns[i];
+    if (!buckets.has(label)) {
+      buckets.set(label, []);
+      episodesByLabel.set(label, []);
+    }
+    buckets.get(label).push(r);
+    if (label !== curLabel) {
+      curLabel = label;
+      curEpisode = [];
+      episodesByLabel.get(label).push(curEpisode);
+    }
+    curEpisode.push(r);
   }
 
   const regimes = {}, vulnerableRegimes = [], warnings = [];
   for (const [label, rets] of buckets.entries()) {
-    const stats = summarizeReturns(rets, periods_per_year);
+    const obs = rets.length;
+    const mean = rets.reduce((a, b) => a + b, 0) / obs;
+    let std = 0;
+    if (obs >= 2) {
+      let varSum = 0;
+      for (let i = 0; i < obs; i++) varSum += (rets[i] - mean) ** 2;
+      std = Math.sqrt(varSum / (obs - 1));
+    }
+    const annMean = mean * periods_per_year;
+    const annVol = std * Math.sqrt(periods_per_year);
+    const sharpe = std > 1e-12 ? (mean / std) * Math.sqrt(periods_per_year) : 0;
+    const hitRate = rets.filter((r) => r > 0).length / obs;
+    const worstPeriod = Math.min(...rets);
+
+    // Compute max drawdown strictly within contiguous episodes (never chaining non-contiguous dates)
+    const episodes = episodesByLabel.get(label);
+    let maxEpisodeDd = 0;
+    for (const ep of episodes) {
+      let eq = 1, peak = 1;
+      for (let i = 0; i < ep.length; i++) {
+        eq *= 1 + ep[i];
+        if (eq > peak) peak = eq;
+        const dd = peak > 0 ? eq / peak - 1 : -1;
+        if (dd < maxEpisodeDd) maxEpisodeDd = dd;
+      }
+    }
+
     regimes[label] = {
-      observations: stats.observations, share_of_periods: round(stats.observations / n, 4),
-      cumulative_return: stats.cumulative_return, annualized_return: stats.annualized_return_cagr,
-      sharpe_ratio: stats.sharpe_ratio, hit_rate: stats.hit_rate, max_drawdown: stats.max_drawdown,
+      observations: obs,
+      episodes_count: episodes.length,
+      share_of_periods: round(obs / n, 4),
+      annualized_mean_return: round(annMean),
+      annualized_return: round(annMean),
+      annualized_volatility: round(annVol),
+      sharpe_ratio: round(sharpe),
+      hit_rate: round(hitRate, 4),
+      worst_period_return: round(worstPeriod),
+      max_episode_drawdown: round(maxEpisodeDd),
+      max_drawdown: round(maxEpisodeDd),
     };
-    if (stats.observations >= 2 && (stats.sharpe_ratio < 0 || stats.annualized_return_cagr < -0.05 || stats.max_drawdown < -0.15)) {
-      const reason = `Regime '${label}' is vulnerable: Sharpe=${stats.sharpe_ratio}, AnnReturn=${(stats.annualized_return_cagr * 100).toFixed(1)}%, MaxDD=${(stats.max_drawdown * 100).toFixed(1)}%.`;
+    if (obs >= 2 && (sharpe < 0 || annMean < -0.05 || maxEpisodeDd < -0.15)) {
+      const reason = `Regime '${label}' is vulnerable: Sharpe=${round(sharpe, 4)}, AnnMean=${(annMean * 100).toFixed(1)}%, MaxEpisodeDD=${(maxEpisodeDd * 100).toFixed(1)}%.`;
       vulnerableRegimes.push({
-        regime: label, observations: stats.observations, sharpe_ratio: stats.sharpe_ratio,
-        annualized_return: stats.annualized_return_cagr, max_drawdown: stats.max_drawdown,
-        hit_rate: stats.hit_rate, reason,
+        regime: label, observations: obs, episodes_count: episodes.length,
+        sharpe_ratio: round(sharpe), annualized_return: round(annMean),
+        max_episode_drawdown: round(maxEpisodeDd), max_drawdown: round(maxEpisodeDd),
+        hit_rate: round(hitRate, 4), reason,
       });
       warnings.push(reason);
     }
   }
-  return { regime_source: regimeSource, regimes, vulnerable_regimes: vulnerableRegimes, warnings };
+  return {
+    regime_source: regimeSource,
+    drawdown_basis: "max_contiguous_episode_drawdown (non-contiguous periods are not chained into a synthetic equity curve)",
+    regimes,
+    vulnerable_regimes: vulnerableRegimes,
+    warnings,
+  };
 }
 
 function perturbInt(val, minVal) {
@@ -323,26 +392,55 @@ function runMonteCarloPermutation(sim, oneWayCostBps, periodsPerYear, nSims, see
   const n = assetReturns.length;
   const costRate = oneWayCostBps / 10000;
   const observedSharpe = computeSharpeFast(netReturns, periodsPerYear);
-  const shuffled = assetReturns.slice();
+
+  // Detect constant-exposure strategies where return-shuffling is mathematically degenerate
+  const posMean = positions.reduce((a, b) => a + b, 0) / n;
+  const posVar = n > 1 ? positions.reduce((acc, p) => acc + (p - posMean) ** 2, 0) / (n - 1) : 0;
+  const posStd = Math.sqrt(posVar);
+  const isConstantExposure = posStd < 1e-9;
+  const isLowDispersionAlwaysLong =
+    !isConstantExposure && positions.every((p) => p >= 0) && Math.abs(posMean) > 1e-9 && posStd / Math.abs(posMean) < 0.25;
+
   const permNet = new Array(n);
   const nullSharpes = new Array(nSims);
   let exceedCount = 0;
 
-  for (let s = 0; s < nSims; s++) {
-    for (let i = n - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      const tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+  if (isConstantExposure) {
+    // Rademacher sign-flip null tests mean-return significance when timing variance is zero
+    for (let s = 0; s < nSims; s++) {
+      for (let i = 0; i < n; i++) {
+        const sign = rng() < 0.5 ? 1 : -1;
+        permNet[i] = sign * netReturns[i];
+      }
+      const permSharpe = computeSharpeFast(permNet, periodsPerYear);
+      nullSharpes[s] = permSharpe;
+      if (permSharpe >= observedSharpe - 1e-12) exceedCount++;
     }
-    for (let i = 0; i < n; i++) permNet[i] = positions[i] * shuffled[i] - turnovers[i] * costRate;
-    const permSharpe = computeSharpeFast(permNet, periodsPerYear);
-    nullSharpes[s] = permSharpe;
-    if (permSharpe >= observedSharpe - 1e-12) exceedCount++;
+  } else {
+    const shuffled = assetReturns.slice();
+    for (let s = 0; s < nSims; s++) {
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+      }
+      for (let i = 0; i < n; i++) permNet[i] = positions[i] * shuffled[i] - turnovers[i] * costRate;
+      const permSharpe = computeSharpeFast(permNet, periodsPerYear);
+      nullSharpes[s] = permSharpe;
+      if (permSharpe >= observedSharpe - 1e-12) exceedCount++;
+    }
   }
 
   nullSharpes.sort((a, b) => a - b);
   const pValue = (exceedCount + 1) / (nSims + 1);
   return {
     prng: "mulberry32", seed, n_sims: nSims,
+    test_type: isConstantExposure ? "sign_flip_constant_exposure" : "return_shuffle_timing",
+    position_variance: round(posVar, 6),
+    warning: isConstantExposure
+      ? "Position series has zero variance (constant exposure); return-shuffling is degenerate so a deterministic Rademacher sign-flip null test was used."
+      : isLowDispersionAlwaysLong
+        ? "Always-long low-dispersion sizing (e.g., vol_target): return-shuffling tests dynamic weight timing relative to constant exposure, not passive market drift."
+        : null,
     observed_sharpe: round(observedSharpe, 4),
     null_mean_sharpe: round(nullSharpes.reduce((a, b) => a + b, 0) / nSims, 4),
     null_p95_sharpe: round(nullSharpes[Math.min(nSims - 1, Math.floor(0.95 * nSims))], 4),

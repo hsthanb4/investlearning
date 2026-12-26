@@ -81,19 +81,30 @@ class InvestLearningApp {
     localStorage.setItem("investlearning_locale", this.locale);
     document.documentElement.setAttribute("data-locale", this.locale);
     document.documentElement.setAttribute("lang", this.locale === "en" ? "en" : "zh-CN");
-    const cnCallout = document.getElementById("cnAiCallout");
-    if (cnCallout) {
-      cnCallout.hidden = this.locale === "en";
-      cnCallout.style.display = this.locale === "en" ? "none" : "";
-    }
     const btn = document.getElementById("localeToggleBtn");
     if (btn) btn.textContent = this.locale === "en" ? "EN / 中文" : "中文 / EN";
+
+    // Translate all declarative bilingual UI nodes
+    document.querySelectorAll("[data-i18n-zh][data-i18n-en]").forEach((el) => {
+      const nextText = this.locale === "en" ? el.getAttribute("data-i18n-en") : el.getAttribute("data-i18n-zh");
+      if (nextText !== null) el.textContent = nextText;
+    });
+
+    // Keep Quant Lab links synchronized with active locale
+    const labHref = `lab/index.html?lang=${this.locale}`;
+    ["navLabLink", "mobileNavLabLink", "heroLabCta", "ovTelemetryLabLink"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("href", labHref);
+    });
+
     const searchInput = document.getElementById("sidebarSearchInput");
     if (searchInput) {
       searchInput.placeholder = this.t("检索 10 大模块与 46 门课...", "Search 10 modules & 46 lessons...");
     }
-    const runBtnSpan = document.querySelector("#runPyodideBtn span");
-    if (runBtnSpan) runBtnSpan.textContent = this.t("运行 Python", "Run Python");
+    const bookSearch = document.getElementById("bookSearchInput");
+    if (bookSearch) {
+      bookSearch.placeholder = this.t("按书名、作者或标签搜索...", "Search by title, author, or tag...");
+    }
     const pyStatus = document.getElementById("pyodideStatusBadge");
     if (pyStatus && !this._pyodideRunning && !this._pyodide) {
       pyStatus.textContent = this.t("按需初始化", "Lazy-loaded");
@@ -247,9 +258,21 @@ class InvestLearningApp {
   // ==========================================
   sanitizeSvgHtml(html) {
     if (!html) return html;
-    return html.replace(/<svg[\s\S]*?<\/svg>/gi, (svgMatch) => {
+    let cleaned = html.replace(/<svg[\s\S]*?<\/svg>/gi, (svgMatch) => {
       return svgMatch.replace(/<\/?p>/gi, '').replace(/&le;/gi, '≤');
     });
+    // Normalize legacy terracotta CSS variables in static lesson payloads to unified accent tokens
+    cleaned = cleaned
+      .replace(/var\(--claude-terracotta-hover\)/g, 'var(--accent-hover)')
+      .replace(/var\(--claude-terracotta-light\)/g, 'var(--accent-soft)')
+      .replace(/var\(--claude-terracotta-border\)/g, 'var(--accent-border)')
+      .replace(/var\(--claude-terracotta\)/g, 'var(--accent)');
+    // Replace jarring emoji icons in simulator headers with crisp monochrome SVG
+    const simIconSvg = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>';
+    cleaned = cleaned
+      .replace(/<div class="sim-title"><span>[⚡💡🔥🚨🎯📊🏛️⚙️]+<\/span>/g, `<div class="sim-title">${simIconSvg}`)
+      .replace(/<span>⚡\s*/g, '<span>');
+    return cleaned;
   }
 
   sanitizeMath(str) {
@@ -355,17 +378,17 @@ class InvestLearningApp {
     
     const sidebar = document.getElementById('courseSidebar');
 
-    // Update nav buttons
-    const navBtns = document.querySelectorAll('.nav-center-menu a');
+    // Update nav buttons (desktop topbar + mobile sidebar drawer)
+    const navBtns = document.querySelectorAll('.nav-center-menu a, .sidebar-mobile-nav a');
     navBtns.forEach(btn => {
+      const targetView = btn.getAttribute('data-nav-view');
       const href = btn.getAttribute('href') || '';
-      if ((viewName === 'overview' && href.includes('overviewSection')) ||
-          (viewName === 'curriculum' && href.includes('curriculumSection')) ||
-          (viewName === 'library' && href.includes('librarySection'))) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+      const isMatch = targetView
+        ? targetView === viewName
+        : ((viewName === 'overview' && href.includes('overviewSection')) ||
+           (viewName === 'curriculum' && href.includes('curriculumSection')) ||
+           (viewName === 'library' && href.includes('librarySection')));
+      btn.classList.toggle('active', isMatch);
     });
 
     this.currentView = viewName;
@@ -534,15 +557,62 @@ class InvestLearningApp {
       const resp = await fetch(`js/live-market-data.json?t=${Date.now()}`);
       if (resp && resp.ok) {
         this.liveMarketData = await resp.json();
+        this.renderOverviewTelemetry();
         this.applyLiveDataToCurrentDashboard();
         if (showToastMsg) {
-          this.showToast(`已同步最新实时数据（更新于 ${this.liveMarketData.updated_at}）`, "info");
+          this.showToast(
+            this.t(
+              `已同步最新实时数据（更新于 ${this.liveMarketData.updated_at}）`,
+              `Synced live macro snapshot (${this.liveMarketData.updated_at})`
+            ),
+            "info"
+          );
         }
       }
     } catch (e) {
       if (showToastMsg) {
-        this.showToast("当前已加载最新基准快照数据", "info");
+        this.showToast(this.t("当前已加载最新基准快照数据", "Showing latest cached macro snapshot"), "info");
       }
+    }
+  }
+
+  renderOverviewTelemetry() {
+    const data = this.liveMarketData;
+    if (!data || !data.metrics) return;
+    const f = data.metrics.fed_liquidity || {};
+    const y = data.metrics.yield_curve || {};
+    const v = data.metrics.vix || {};
+    const d = data.metrics.usd_broad || data.metrics.dxy || {};
+    const set = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val !== undefined && val !== null) el.textContent = val;
+    };
+
+    if (data.updated_at) set("ovTelemetryUpdated", data.updated_at);
+    if (typeof f.net_liquidity_b === "number") {
+      set("ovTelemetryNetLiq", `$${f.net_liquidity_b.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} B`);
+    }
+    if (typeof f.walcl_b === "number" && typeof f.tga_b === "number" && typeof f.rrp_b === "number") {
+      set("ovTelemetryEq", `WALCL $${f.walcl_b.toFixed(1)}B − TGA $${f.tga_b.toFixed(1)}B − RRP $${f.rrp_b.toFixed(1)}B`);
+    }
+    if (typeof f.impulse_4w_pct === "number") {
+      set("ovTelemetryImpulse", `${f.impulse_4w_pct >= 0 ? "+" : ""}${f.impulse_4w_pct.toFixed(2)}%`);
+      const dot = document.getElementById("ovTelemetryDot");
+      if (dot) {
+        dot.className = "status-dot" + (f.impulse_4w_pct < -1 ? " status-dot-crimson" : (f.impulse_4w_pct < 1 ? " status-dot-amber" : ""));
+      }
+    }
+    if (typeof f.net_liq_4w_b === "number") {
+      set("ovTelemetryBase", `4W $${f.net_liq_4w_b.toFixed(1)}B`);
+    }
+    if (typeof y.spread_bps === "number") {
+      set("ovTelemetrySpread", `${y.spread_bps >= 0 ? "+" : ""}${y.spread_bps} bps`);
+    }
+    if (typeof y.us10y === "number" && typeof y.us02y === "number") {
+      set("ovTelemetryYc", `${y.us10y.toFixed(2)}% / ${y.us02y.toFixed(2)}%`);
+    }
+    if (typeof v.value === "number" && typeof d.value === "number") {
+      set("ovTelemetryVixUsd", `${v.value.toFixed(2)} / ${d.value.toFixed(2)}`);
     }
   }
 
@@ -946,17 +1016,24 @@ class InvestLearningApp {
 
   toggleTheme() {
     this.applyTheme(this.theme === "dark" ? "light" : "dark");
-    // Re-render Mermaid diagrams in the new theme
+    // Re-render Mermaid diagrams and active canvas simulators in the new theme
     const theoryBody = document.getElementById("lessonTheoryBody");
     if (theoryBody && this.currentView === 'curriculum') {
       const currentLesson = this.getLoadedLesson();
       if (currentLesson) {
-        theoryBody.innerHTML = this.sanitizeSvgHtml(currentLesson.theory);
-        this.renderMath(theoryBody);
-        this.renderMermaid(theoryBody);
-        this.bindDiagramZoom(theoryBody);
+        this.renderCurrentLesson();
       }
     }
+    this.rerenderActiveVisualizers();
+  }
+
+  rerenderActiveVisualizers() {
+    if (this.vKline && typeof this.vKline.render === "function") this.vKline.render();
+    if (this.vLob && typeof this.vLob.render === "function") this.vLob.render();
+    if (this.vMarkowitz && typeof this.vMarkowitz.render === "function") this.vMarkowitz.render();
+    if (this.vKelly && typeof this.vKelly.render === "function") this.vKelly.render();
+    if (this.vFriction && typeof this.vFriction.render === "function") this.vFriction.render();
+    if (this.vDcf && typeof this.vDcf.render === "function") this.vDcf.render();
   }
 
   // ==========================================
@@ -1143,15 +1220,35 @@ class InvestLearningApp {
         return `<a href="#" onclick="app.selectLesson(${this.currentModuleIndex}, ${idx}); return false;" class="step-node ${isCurr ? 'current' : ''}" title="${item.title}"><span class="step-node-num">L${item.num}</span><span>${shortName}</span>${isCurr ? '<span class="step-node-curr-dot"></span>' : ''}</a>`;
       }).join('<span class="step-track-sep">›</span>');
 
-      const deepDiveBanner = (this.locale === "en" && EN_DEEP_DIVE_IDS.has(lesson.id))
-        ? `<div style="margin-top:8px;"><a class="code-btn is-primary" href="en/lessons/${lesson.id}.html">Open Full Native English Deep-Dive Edition &rarr;</a></div>`
-        : "";
+      // Honest English locale banner above lesson body
+      const localeBannerSlot = document.getElementById("lessonLocaleBannerSlot");
+      if (localeBannerSlot) {
+        if (this.locale === "en") {
+          if (EN_DEEP_DIVE_IDS.has(lesson.id)) {
+            localeBannerSlot.innerHTML = `
+              <div class="bilingual-locale-banner">
+                <span><strong>Native English Deep-Dive Available:</strong> This module includes a publication-grade English deep-dive edition with KaTeX derivations, Pyodide assertions, and Quant MCP payload.</span>
+                <a class="code-btn is-primary" href="en/lessons/${lesson.id}.html">Read English Deep Dive &rarr;</a>
+              </div>
+            `;
+          } else {
+            localeBannerSlot.innerHTML = `
+              <div class="bilingual-locale-banner">
+                <span><strong>English summary &amp; Python lab available;</strong> full prose is currently in Chinese (10 flagship English deep-dives available).</span>
+                <a class="code-btn" href="en/index.html#deepdives">10 English Deep Dives &rarr;</a>
+              </div>
+            `;
+          }
+        } else {
+          localeBannerSlot.innerHTML = "";
+        }
+      }
+
       const bridgeText = this.locale === "en" ? (lesson.summary_en || lesson.chapter_bridge || "") : (lesson.chapter_bridge || "");
 
       ctxBox.innerHTML = `
         <div class="callout-body" style="font-size:0.86rem; line-height:1.65;">
-          <div style="margin-bottom:8px;"><strong style="color:var(--claude-terracotta);">${this.t("本课脉络：", "Lesson Scope: ")}</strong>${bridgeText}</div>
-          ${deepDiveBanner}
+          <div style="margin-bottom:8px;"><strong style="color:var(--accent);">${this.t("本课脉络：", "Lesson Scope: ")}</strong>${bridgeText}</div>
           <div class="chapter-stepper-bar">
             <span class="chapter-stepper-label">${this.t("章节路径", "Module Path")}</span>
             <div class="chapter-stepper-track">${chainSteps}</div>
@@ -1170,37 +1267,63 @@ class InvestLearningApp {
       objContainer.innerHTML = activeObjectives.map(o => {
         let formatted = o
           .replace(/^(核心内容|实战方法)：/, '<strong style="color:var(--text-primary); font-weight:700;">$1：</strong>')
-          .replace(/^(掌握标准)：/, '<strong style="color:var(--claude-terracotta); font-weight:700;">$1：</strong>')
+          .replace(/^(掌握标准)：/, '<strong style="color:var(--accent); font-weight:700;">$1：</strong>')
           .replace(/^(Core Concepts|Practical Method):/, '<strong style="color:var(--text-primary); font-weight:700;">$1:</strong>')
-          .replace(/^(Mastery Standard):/, '<strong style="color:var(--claude-terracotta); font-weight:700;">$1:</strong>');
+          .replace(/^(Mastery Standard):/, '<strong style="color:var(--accent); font-weight:700;">$1:</strong>');
         return `<li style="margin-bottom:6px; line-height:1.65;">${formatted}</li>`;
       }).join("");
       this.renderMath(objContainer);
     }
 
-    // 3. Theory Body (Prepend Feynman Intuition Bridge + Full Institutional Theory)
+    // 3. Theory Body (Prepend Feynman Intuition Bridge + Terminology Table + Full Institutional Theory)
     const theoryBody = document.getElementById("lessonTheoryBody");
     if (theoryBody) {
       let feynmanHtml = "";
-      if (lesson.feynman_analogy) {
-        const jargonRows = (lesson.feynman_jargon || []).map(([term, plain]) => `
-          <div class="feynman-jargon-item">
-            <span class="feynman-jargon-term">${term}：</span>
-            <span class="feynman-jargon-plain">${plain}</span>
-          </div>
+      if (lesson.feynman_analogy || (lesson.feynman_jargon && lesson.feynman_jargon.length) || lesson.feynman_calc) {
+        const jargonList = Array.isArray(lesson.feynman_jargon) ? lesson.feynman_jargon : [];
+        const jargonRows = jargonList.map(([term, plain]) => `
+          <tr>
+            <td class="feynman-jargon-term">${term}</td>
+            <td class="feynman-jargon-plain">${plain}</td>
+          </tr>
         `).join("");
+
+        const jargonSectionHtml = jargonRows ? `
+          <div class="feynman-section">
+            <div class="feynman-sub-label">${this.t("核心术语对照表", "Institutional Terminology Glossary")}</div>
+            <div class="feynman-jargon-wrap">
+              <table class="feynman-jargon-table">
+                <thead>
+                  <tr>
+                    <th>${this.t("专业术语", "Term")}</th>
+                    <th>${this.t("机制与通俗释义", "Plain-English / Mechanism")}</th>
+                  </tr>
+                </thead>
+                <tbody>${jargonRows}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : "";
+
+        const analogySectionHtml = lesson.feynman_analogy ? `
+          <div class="feynman-section">
+            <div class="feynman-sub-label">${this.t("直观类比", "First-Principles Analogy")}</div>
+            <p class="feynman-analogy-text">${lesson.feynman_analogy}</p>
+          </div>
+        ` : "";
+
+        const calcSectionHtml = lesson.feynman_calc ? `
+          <div class="feynman-section" style="margin-bottom:0;">
+            <div class="feynman-sub-label">${this.t("算例演示", "Worked Quantitative Example")}</div>
+            <div class="feynman-calc-box">${lesson.feynman_calc}</div>
+          </div>
+        ` : "";
 
         feynmanHtml = `
           <div class="feynman-bridge-card">
-            <div class="feynman-section">
-              <div class="feynman-sub-label">直观类比</div>
-              <p class="feynman-analogy-text">${lesson.feynman_analogy}</p>
-            </div>
-
-<div class="feynman-section" style="margin-bottom:0;">
-              <div class="feynman-sub-label">算例演示</div>
-              <div class="feynman-calc-box">${lesson.feynman_calc}</div>
-            </div>
+            ${analogySectionHtml}
+            ${jargonSectionHtml}
+            ${calcSectionHtml}
           </div>
         `;
       }
@@ -1281,9 +1404,8 @@ class InvestLearningApp {
     }
     this.initLessonSimulator();
 
-    // Unified Single-Page Display: Theory + (Guide for Non-Quant OR Code for Quant) + Q&A all expanded together!
-    const currentMod = mod;
-    const isQuant = ['m05', 'm06', 'm10'].includes(currentMod?.id);
+    // Unified Single-Page Display: Theory + Practical Guide/Dashboard + Interactive Pyodide Python Sandbox (unlocked for ALL 46 lessons with code!) + Q&A
+    const hasCode = Boolean((lesson.code || "").trim());
 
     const btnGuide = document.getElementById("tabBtn_guide");
     const btnCode = document.getElementById("tabBtn_code");
@@ -1292,34 +1414,30 @@ class InvestLearningApp {
     const panelCode = document.getElementById("tabPanel_code");
     const panelQA = document.getElementById("tabPanel_qa");
     const guideBody = document.getElementById("lessonGuideBody");
+    const quantDashEl = document.getElementById("quantResultDashboardContainer");
+    const dashHtml = this.sanitizeSvgHtml(lesson.result_dashboard || "");
 
     if (panelTheory) panelTheory.style.display = "block";
     if (panelQA) panelQA.style.display = "block";
 
-    const quantDashEl = document.getElementById("quantResultDashboardContainer");
-    const dashHtml = lesson.result_dashboard || "";
+    // Always render Empirical Data & Practical Guide in PART 02
+    if (btnGuide) btnGuide.style.display = "inline-flex";
+    if (panelGuide) panelGuide.style.display = "block";
+    if (quantDashEl) quantDashEl.innerHTML = "";
+    if (guideBody) {
+      guideBody.innerHTML = dashHtml + (this.sanitizeSvgHtml(lesson.practical_guide) || "<p>本课核心实战指南请参见理论推演与投决会问答。</p>");
+      this.renderMath(guideBody);
+      this.enhanceDashboardCard(guideBody, lesson.id);
+    }
 
-    if (isQuant) {
-      if (btnGuide) btnGuide.style.display = "none";
-      if (btnCode) btnCode.style.display = "inline-flex";
-      if (panelGuide) panelGuide.style.display = "none";
-      if (panelCode) panelCode.style.display = "block";
-      if (quantDashEl) {
-        const fullQuantGuide = dashHtml + (this.sanitizeSvgHtml(lesson.practical_guide) || "");
-        quantDashEl.innerHTML = fullQuantGuide;
-        this.renderMath(quantDashEl);
-        this.enhanceDashboardCard(quantDashEl, lesson.id);
-      }
-    } else {
-      if (btnGuide) btnGuide.style.display = "inline-flex";
-      if (btnCode) btnCode.style.display = "none";
-      if (panelGuide) panelGuide.style.display = "block";
-      if (panelCode) panelCode.style.display = "none";
-      if (guideBody) {
-        guideBody.innerHTML = dashHtml + (this.sanitizeSvgHtml(lesson.practical_guide) || "<p>本课核心实战指南请参见理论推演与投决会问答。</p>");
-        this.renderMath(guideBody);
-        this.enhanceDashboardCard(guideBody, lesson.id);
-      }
+    // Unlock Pyodide Python Sandbox in PART 03 whenever lesson.code is non-empty (all 46 lessons)
+    if (btnCode) {
+      btnCode.classList.toggle("is-hidden", !hasCode);
+      btnCode.style.display = hasCode ? "inline-flex" : "none";
+    }
+    if (panelCode) {
+      panelCode.classList.toggle("is-hidden", !hasCode);
+      panelCode.style.display = hasCode ? "block" : "none";
     }
 
     // Render Bottom Prev / Next Lesson Navigation
@@ -1762,9 +1880,19 @@ class InvestLearningApp {
     return { required: [...required], optional: [...optional] };
   }
 
+  withTimeout(promise, ms, timeoutMsg) {
+    let timerId = null;
+    const timeoutPromise = new Promise((_, reject) => {
+      timerId = setTimeout(() => reject(new Error(timeoutMsg)), ms);
+    });
+    return Promise.race([promise, timeoutPromise]).finally(() => {
+      if (timerId !== null) clearTimeout(timerId);
+    });
+  }
+
   loadPyodideScript() {
     if (typeof window.loadPyodide === "function") return Promise.resolve();
-    return new Promise((resolve, reject) => {
+    const loadPromise = new Promise((resolve, reject) => {
       const existing = document.querySelector('script[data-pyodide-loader="1"]');
       if (existing) {
         existing.addEventListener("load", () => resolve(), { once: true });
@@ -1776,9 +1904,17 @@ class InvestLearningApp {
       script.async = true;
       script.dataset.pyodideLoader = "1";
       script.onload = () => resolve();
-      script.onerror = () => reject(new Error(`Unable to fetch ${PYODIDE_CDN_BASE}pyodide.js (offline or CDN blocked).`));
+      script.onerror = () => {
+        script.remove();
+        reject(new Error(`Unable to fetch ${PYODIDE_CDN_BASE}pyodide.js (offline or CDN blocked).`));
+      };
       document.head.appendChild(script);
     });
+    return this.withTimeout(
+      loadPromise,
+      25000,
+      `Timed out after 25s loading ${PYODIDE_CDN_BASE}pyodide.js (CDN slow or unreachable).`
+    );
   }
 
   async ensurePyodide(onStatus) {
@@ -1788,7 +1924,11 @@ class InvestLearningApp {
         onStatus(this.t("正在下载 Pyodide WASM 运行时...", "Downloading Pyodide WASM runtime..."));
         await this.loadPyodideScript();
         onStatus(this.t("正在初始化 Python WebAssembly 虚拟机...", "Initializing Python WebAssembly VM..."));
-        const pyodide = await window.loadPyodide({ indexURL: PYODIDE_CDN_BASE });
+        const pyodide = await this.withTimeout(
+          window.loadPyodide({ indexURL: PYODIDE_CDN_BASE }),
+          45000,
+          "Timed out after 45s initializing Pyodide WebAssembly runtime."
+        );
         this._pyodide = pyodide;
         return pyodide;
       })().catch((err) => {
@@ -1805,7 +1945,11 @@ class InvestLearningApp {
     if (missingRequired.length > 0) {
       const pkgList = missingRequired.join(", ");
       onStatus(this.t(`正在加载科学计算包: ${pkgList}...`, `Loading Python packages: ${pkgList}...`));
-      await pyodide.loadPackage(missingRequired);
+      await this.withTimeout(
+        pyodide.loadPackage(missingRequired),
+        45000,
+        `Timed out after 45s downloading Python packages (${pkgList}).`
+      );
       missingRequired.forEach((pkg) => this._loadedPyodidePackages.add(pkg));
     }
 
@@ -1813,7 +1957,11 @@ class InvestLearningApp {
     for (const pkg of missingOptional) {
       try {
         onStatus(this.t(`正在加载可选包: ${pkg}...`, `Loading optional package: ${pkg}...`));
-        await pyodide.loadPackage(pkg);
+        await this.withTimeout(
+          pyodide.loadPackage(pkg),
+          20000,
+          `Timed out loading optional package ${pkg}`
+        );
         this._loadedPyodidePackages.add(pkg);
       } catch (optErr) {
         console.warn(`Optional Pyodide package ${pkg} unavailable; relying on fallback if present:`, optErr);
@@ -1822,7 +1970,11 @@ class InvestLearningApp {
 
     if (typeof pyodide.loadPackagesFromImports === "function") {
       try {
-        await pyodide.loadPackagesFromImports(code);
+        await this.withTimeout(
+          pyodide.loadPackagesFromImports(code),
+          20000,
+          "Timed out resolving extra imports"
+        );
       } catch (impErr) {
         console.warn("Pyodide loadPackagesFromImports warning:", impErr);
       }
@@ -1992,73 +2144,6 @@ with redirect_stdout(_out), redirect_stderr(_err):
         document.querySelectorAll(".book-cat-pill").forEach(p => p.classList.remove("active"));
         pill.classList.add("active");
         this.renderBooks(bookSearch ? bookSearch.value.trim() : "", pill.getAttribute("data-cat"));
-      });
-    });
-
-    // Visualizer tabs
-    document.querySelectorAll(".v-pill-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        this.switchVisualizer(btn.getAttribute("data-v"));
-      });
-    });
-
-    // Markowitz sliders
-    ["retA", "volA", "retB", "volB", "retC", "volC", "rhoAB"].forEach(id => {
-      const el = document.getElementById(id);
-      el?.addEventListener("input", (e) => {
-        const val = parseFloat(e.target.value);
-        document.getElementById(id + "Val").innerText = (val * 100).toFixed(0) + (id.startsWith("rho") ? "" : "%");
-        let update = {};
-        update[id] = val;
-        this.vMarkowitz.updateParams(update);
-      });
-    });
-
-    // Kelly simulator sliders
-    document.getElementById("kellyWinRate")?.addEventListener("input", (e) => {
-      let p = parseFloat(e.target.value);
-      document.getElementById("kellyWinRateVal").innerText = (p * 100).toFixed(0) + "%";
-      this.vKelly.winRate = p;
-      this.vKelly.runSimulation();
-      this.vKelly.render();
-      document.getElementById("kellyOptimalFVal").innerText = (this.vKelly.getOptimalKelly() * 100).toFixed(1) + "%";
-      document.getElementById("kellyRuinRateVal").innerText = this.vKelly.stats.ruinRate + "%";
-      document.getElementById("kellyMedianVal").innerText = "$" + (+this.vKelly.stats.medianWealth).toLocaleString();
-    });
-
-    document.getElementById("kellyPayoff")?.addEventListener("input", (e) => {
-      let b = parseFloat(e.target.value);
-      document.getElementById("kellyPayoffVal").innerText = b.toFixed(1) + ":1";
-      this.vKelly.payoffRatio = b;
-      this.vKelly.runSimulation();
-      this.vKelly.render();
-      document.getElementById("kellyOptimalFVal").innerText = (this.vKelly.getOptimalKelly() * 100).toFixed(1) + "%";
-      document.getElementById("kellyRuinRateVal").innerText = this.vKelly.stats.ruinRate + "%";
-      document.getElementById("kellyMedianVal").innerText = "$" + (+this.vKelly.stats.medianWealth).toLocaleString();
-    });
-
-    document.querySelectorAll(".strategy-radio-card").forEach(card => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".strategy-radio-card").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        this.vKelly.strategy = card.getAttribute("data-strat");
-        this.vKelly.runSimulation();
-        this.vKelly.render();
-        document.getElementById("kellyRuinRateVal").innerText = this.vKelly.stats.ruinRate + "%";
-        document.getElementById("kellyMedianVal").innerText = "$" + (+this.vKelly.stats.medianWealth).toLocaleString();
-      });
-    });
-
-    // DCF Sliders
-    ["dcfGrowth", "dcfWacc", "dcfTermG"].forEach(id => {
-      document.getElementById(id)?.addEventListener("input", (e) => {
-        let val = parseFloat(e.target.value);
-        document.getElementById(id + "Val").innerText = (val * 100).toFixed(1) + "%";
-        let update = {};
-        if (id === "dcfGrowth") update.growthRate = val;
-        if (id === "dcfWacc") update.wacc = val;
-        if (id === "dcfTermG") update.terminalG = val;
-        this.vDcf.updateParams(update);
       });
     });
 

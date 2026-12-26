@@ -50,16 +50,27 @@ PYODIDE_PLAYGROUND_SCRIPT = """
         return Array.from(pkgs);
       }
 
+      function withTimeout(promise, ms, msg) {
+        var timer = null;
+        var timeout = new Promise(function(_, reject) {
+          timer = setTimeout(function() { reject(new Error(msg)); }, ms);
+        });
+        return Promise.race([promise, timeout]).finally(function() {
+          if (timer !== null) clearTimeout(timer);
+        });
+      }
+
       function loadScript() {
         if (typeof window.loadPyodide === 'function') return Promise.resolve();
-        return new Promise(function(resolve, reject) {
+        var p = new Promise(function(resolve, reject) {
           var s = document.createElement('script');
           s.src = PY_CDN + 'pyodide.js';
           s.async = true;
           s.onload = resolve;
-          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          s.onerror = function() { s.remove(); reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
           document.head.appendChild(s);
         });
+        return withTimeout(p, 25000, 'Timed out after 25s loading Pyodide CDN script.');
       }
 
       async function ensurePyodide() {
@@ -69,7 +80,11 @@ PYODIDE_PLAYGROUND_SCRIPT = """
             setStatus('Downloading Pyodide WASM...');
             await loadScript();
             setStatus('Initializing Python runtime...');
-            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            pyodideInstance = await withTimeout(
+              window.loadPyodide({ indexURL: PY_CDN }),
+              45000,
+              'Timed out after 45s initializing Pyodide WASM runtime.'
+            );
             return pyodideInstance;
           })().catch(function(err) { pyodidePromise = null; throw err; });
         }
@@ -278,16 +293,32 @@ def build_english_deep_dive_pages(
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../index.html">English Hub</a>
+        <a href="../index.html#curriculum">Curriculum</a>
+        <a href="../../lab/index.html">Quant Lab</a>
         <a href="../index.html#deepdives" class="active">Deep Dives</a>
-        <a href="#playground">Python Lab</a>
         <a href="#mcp-snippet">Quant MCP</a>
+        <a href="../pricing.html">Pricing</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../../lessons/{_esc(lid)}.html" class="ed-pill-link">Bilingual Page</a>
+        <a href="../../index.html?lang=zh#{_esc(lid)}" class="ed-pill-link">中文 / EN</a>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#curriculum">Curriculum</a>
+        <a href="../../lab/index.html">Quant Lab</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Playground</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+        <a href="../pricing.html">Pricing</a>
+        <a href="../../index.html?lang=zh#{_esc(lid)}">中文主站 (Interactive Lesson)</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">

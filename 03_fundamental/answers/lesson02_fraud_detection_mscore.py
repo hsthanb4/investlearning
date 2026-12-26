@@ -76,7 +76,7 @@ def calculate_beneish_mscore(prior_data: Dict[str, float], curr_data: Dict[str, 
     # 8. TATA (Total Accruals to Total Assets)
     tata = (curr_data["net_income"] - curr_data["cfo"]) / curr_data["total_assets"]
 
-    # 线性加权 Beneish M-Score 公式
+    # 线性加权 Beneish M-Score 公式 (Beneish 1999 八变量标准系数)
     m_score = (
         -4.84
         + 0.920 * dsri
@@ -85,8 +85,8 @@ def calculate_beneish_mscore(prior_data: Dict[str, float], curr_data: Dict[str, 
         + 0.892 * sgi
         + 0.115 * depi
         - 0.172 * sgai
-        + 4.037 * tata
-        + 0.0327 * lvgi
+        + 4.679 * tata
+        - 0.327 * lvgi
     )
 
     is_suspect = m_score > -1.78

@@ -5,8 +5,10 @@ import {
   computeWindowPercentiles,
   computeDrawdownSeries,
   computePerformanceStats,
+  detectPeriodsPerYear,
   findSimilarRegimes,
   BlindReplayEngine,
+  stripPythonComments,
   auditBacktestCode,
 } from "../sim-core.mjs";
 
@@ -223,4 +225,96 @@ test("auditBacktestCode flags lookahead bias, high turnover, severe drawdown, an
     periods: 950,
   });
   assert.ok(good.every((a) => a.status === "pass"));
+
+  // Commented-out .shift(1) must NOT spoof the static lookahead audit
+  const spoofed = auditBacktestCode("# position = raw_signal.shift(1)\nposition = raw_signal", {
+    annualizedTurnover: 2.0,
+    costDragPct: 0.2,
+    maxDrawdown: -0.15,
+    sharpe: 1.0,
+    periods: 200,
+    enforcedLag: true,
+  });
+  assert.equal(spoofed.find((a) => a.id === "lookahead").status, "warn");
+  assert.equal(stripPythonComments("x = 1 # .shift(1)\ny = '#notacomment'"), "x = 1 \ny = '#notacomment'");
+});
+
+test("findSimilarRegimes is strictly causal (never returns future weeks or leaks future z-score stats)", () => {
+  const buildSeries = (futureShock) =>
+    Array.from({ length: 260 }, (_, i) => ({
+      d: `W${String(i).padStart(3, "0")}`,
+      nl: 4000 + i * 5,
+      nl4w: i > 130 ? futureShock : Math.sin(i / 6) * 2,
+      yc: i > 130 ? futureShock * 10 : Math.cos(i / 9) * 80,
+      vix: i > 130 ? 50 + futureShock : 18 + Math.sin(i / 5) * 5,
+      cs: i > 130 ? 6.0 : 2.0 + Math.cos(i / 8) * 0.4,
+      ndx: 1000 * (1 + 0.002 * i),
+    }));
+
+  const hA = buildSeries(1.0);
+  const hB = buildSeries(999.0);
+  // Plant an exact clone in the future (week 200) of week 120
+  Object.assign(hA[200], { nl4w: hA[120].nl4w, yc: hA[120].yc, vix: hA[120].vix, cs: hA[120].cs });
+
+  const matchesA = findSimilarRegimes(hA, 120, { topK: 3, minGapWeeks: 52, horizonShort: 13, horizonLong: 26 });
+  const matchesB = findSimilarRegimes(hB, 120, { topK: 3, minGapWeeks: 52, horizonShort: 13, horizonLong: 26 });
+
+  assert.ok(matchesA.length >= 1);
+  for (const m of matchesA) {
+    assert.ok(m.index <= 120 - 52, `Future/too-close match leaked: index=${m.index} for target=120`);
+  }
+  // Mutating observations strictly after targetIndex (i > 130) must not alter causal z-scores or match results
+  assert.deepEqual(matchesA, matchesB);
+});
+
+test("BlindReplayEngine caps 0%-equity idle-cash exploit below A/B grade", () => {
+  const crashEpisode = {
+    id: "crash_ep",
+    steps: Array.from({ length: 40 }, (_, w) => ({
+      w,
+      d: `2008-${String(Math.floor(w / 4) + 1).padStart(2, "0")}-${String((w % 4) * 7 + 1).padStart(2, "0")}`,
+      p: Number((100 * Math.pow(0.982, w)).toFixed(3)),
+      y2: 2.5,
+      vix: 35,
+      yc: 50,
+      nl4w: -1.5,
+      cs: 4.0,
+    })),
+  };
+
+  const idle = new BlindReplayEngine(crashEpisode, {
+    initialCapital: 100000,
+    initialAllocation: 0.0,
+    txCostBps: 10,
+    useRiskFreeCash: true,
+  });
+  idle.step(100);
+  const card = idle.getScorecard();
+  assert.equal(card.avgAllocation, 0);
+  assert.equal(card.lowParticipationCapped, true);
+  assert.ok(card.disciplineScore <= 55, `Expected 0%-cash score <= 55, got ${card.disciplineScore}`);
+  assert.ok(card.disciplineGrade === "C" || card.disciplineGrade === "D");
+  // Pure cash holding must have 0 excess Sharpe against its own realized rf series
+  assert.equal(card.userStats.sharpe, 0);
+});
+
+test("computePerformanceStats uses sample variance (n-1) and detectPeriodsPerYear identifies daily/weekly/monthly", () => {
+  // Returns: [+10%, -10%, +10%, -10%] -> mean=0, sample var = 4*(0.01)/3 = 0.0133333...
+  const curve = [100, 110, 99, 108.9, 98.01];
+  const stats = computePerformanceStats(curve, 1, 0);
+  const expectedSampleVol = Math.sqrt(0.04 / 3);
+  assert.ok(
+    Math.abs(stats.annualizedVol - expectedSampleVol) < 1e-5,
+    `Expected sample std ${expectedSampleVol}, got ${stats.annualizedVol}`
+  );
+
+  // Per-period risk-free series equal to realized return gives exact Sharpe 0
+  const rfCurve = [100, 100.1, 100.25015, 100.35040015];
+  const rfSeries = [0.001, 0.0015, 0.001];
+  const rfStats = computePerformanceStats(rfCurve, 52, 0.06, rfSeries);
+  assert.equal(rfStats.sharpe, 0);
+
+  assert.equal(detectPeriodsPerYear(["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05"]), 252);
+  assert.equal(detectPeriodsPerYear(["2024-01-03", "2024-01-10", "2024-01-17", "2024-01-24"]), 52);
+  assert.equal(detectPeriodsPerYear(["2024-01-31", "2024-02-29", "2024-03-31", "2024-04-30"]), 12);
 });

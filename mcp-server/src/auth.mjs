@@ -1,7 +1,19 @@
 /**
  * Optional API key & usage metering middleware for HTTP MCP transport.
  * Free and unauthenticated by default; enable with REQUIRE_API_KEY=true.
+ * Protocol handshake/discovery methods (initialize, ping, tools/list, notifications/*)
+ * are exempt from metered quota deduction.
  */
+
+export function isQuotaExemptMethod(method) {
+  if (typeof method !== "string") return false;
+  return (
+    method === "initialize" ||
+    method === "ping" ||
+    method === "tools/list" ||
+    method.startsWith("notifications/")
+  );
+}
 
 export function createApiKeyGate(env = process.env) {
   const requireKey = String(env.REQUIRE_API_KEY || "false").toLowerCase() === "true";
@@ -19,7 +31,7 @@ export function createApiKeyGate(env = process.env) {
 
   return {
     requireKey,
-    check(req) {
+    check(req, options = {}) {
       if (!requireKey) return { allowed: true, status: 200 };
 
       const apiKey = String(req.headers["x-api-key"] || "").trim();
@@ -37,6 +49,17 @@ export function createApiKeyGate(env = process.env) {
 
       const used = usage.get(apiKey) || 0;
       const limit = keyLimits.get(apiKey);
+      const deductQuota = options.deductQuota !== false;
+
+      if (!deductQuota) {
+        return {
+          allowed: true,
+          status: 200,
+          quotaExempt: true,
+          usage: { used, limit: Number.isFinite(limit) ? limit : null },
+        };
+      }
+
       if (used >= limit) {
         return {
           allowed: false,
@@ -53,6 +76,7 @@ export function createApiKeyGate(env = process.env) {
       return {
         allowed: true,
         status: 200,
+        quotaExempt: false,
         usage: { used: used + 1, limit: Number.isFinite(limit) ? limit : null },
       };
     },

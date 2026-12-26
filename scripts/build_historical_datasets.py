@@ -85,22 +85,16 @@ SERIES_META = {
         "min_rows": 250,
     },
     "NASDAQCOM": {
-        "name": "NASDAQ Composite Index",
+        "name": "NASDAQ Composite Index (IXIC)",
         "units": "Index",
         "required": True,
         "min_rows": 3500,
     },
     "DTWEXBGS": {
-        "name": "Nominal Broad U.S. Dollar Index",
+        "name": "USD Broad Index (DTWEXBGS)",
         "units": "Index (Jan 2006 = 100)",
         "required": True,
         "min_rows": 3500,
-    },
-    "SP500": {
-        "name": "S&P 500 Index",
-        "units": "Index (10-year public FRED window)",
-        "required": False,
-        "min_rows": 1500,
     },
 }
 
@@ -109,8 +103,8 @@ EPISODE_SPECS = [
         "id": "episode_a",
         "masked_title_en": "Episode A",
         "masked_title_zh": "匿名周期 A",
-        "masked_subtitle_en": "Scenario I · Macro Credit & Equity Stress",
-        "masked_subtitle_zh": "场景 I · 宏观信用与权益波动周期",
+        "masked_subtitle_en": "Scenario I · Blind Historical Window",
+        "masked_subtitle_zh": "场景 I · 匿名历史窗口",
         "start": "2007-06-06",
         "end": "2009-12-30",
         "reveal": {
@@ -142,8 +136,8 @@ EPISODE_SPECS = [
         "id": "episode_b",
         "masked_title_en": "Episode B",
         "masked_title_zh": "匿名周期 B",
-        "masked_subtitle_en": "Scenario II · Balance Sheet Runoff & Vol Shock",
-        "masked_subtitle_zh": "场景 II · 缩表与波动率冲击周期",
+        "masked_subtitle_en": "Scenario II · Blind Historical Window",
+        "masked_subtitle_zh": "场景 II · 匿名历史窗口",
         "start": "2017-10-04",
         "end": "2019-10-02",
         "reveal": {
@@ -175,8 +169,8 @@ EPISODE_SPECS = [
         "id": "episode_c",
         "masked_title_en": "Episode C",
         "masked_title_zh": "匿名周期 C",
-        "masked_subtitle_en": "Scenario III · Exogenous Shock & Policy Surge",
-        "masked_subtitle_zh": "场景 III · 外生冲击与流动性剧烈扩张",
+        "masked_subtitle_en": "Scenario III · Blind Historical Window",
+        "masked_subtitle_zh": "场景 III · 匿名历史窗口",
         "start": "2019-09-04",
         "end": "2021-09-01",
         "reveal": {
@@ -208,8 +202,8 @@ EPISODE_SPECS = [
         "id": "episode_d",
         "masked_title_en": "Episode D",
         "masked_title_zh": "匿名周期 D",
-        "masked_subtitle_en": "Scenario IV · Rate Shock & Curve Inversion",
-        "masked_subtitle_zh": "场景 IV · 激进加息与深度倒挂周期",
+        "masked_subtitle_en": "Scenario IV · Blind Historical Window",
+        "masked_subtitle_zh": "场景 IV · 匿名历史窗口",
         "start": "2021-10-06",
         "end": "2023-10-04",
         "reveal": {
@@ -349,7 +343,8 @@ def forward_stats(rows: Sequence[dict], idx: int, h_short: int = 13, h_long: int
         weekly_rets.append((window[k] - window[k - 1]) / window[k - 1])
 
     mean_r = sum(weekly_rets) / len(weekly_rets)
-    var_r = sum((r - mean_r) ** 2 for r in weekly_rets) / len(weekly_rets)
+    denom = max(1, len(weekly_rets) - 1)
+    var_r = sum((r - mean_r) ** 2 for r in weekly_rets) / denom
     ann_vol = math.sqrt(var_r * 52.0) * 100.0
 
     return {
@@ -368,20 +363,22 @@ def find_similar_regimes(
     horizon_long: int = 26,
     features: Tuple[str, ...] = ("nl4w", "yc", "vix", "cs"),
 ) -> List[dict]:
-    """Z-score RMS Euclidean similarity matching with temporal separation."""
+    """Strictly causal z-score RMS Euclidean similarity matching using only rows[0..target_idx]."""
+    causal_rows = rows[: target_idx + 1]
     stats = {}
     for feat in features:
-        vals = [r[feat] for r in rows if r.get(feat) is not None]
+        vals = [r[feat] for r in causal_rows if r.get(feat) is not None]
         mean = sum(vals) / len(vals)
-        std = math.sqrt(sum((v - mean) ** 2 for v in vals) / len(vals))
+        denom = max(1, len(vals) - 1)
+        std = math.sqrt(sum((v - mean) ** 2 for v in vals) / denom)
         stats[feat] = (mean, std if std > 1e-12 else 1.0)
 
     target = rows[target_idx]
     candidates = []
-    for i, row in enumerate(rows):
-        if abs(i - target_idx) < min_gap_weeks:
-            continue
-        if i + horizon_long >= len(rows):
+    max_candidate_idx = target_idx - min_gap_weeks
+    for i in range(0, max_candidate_idx + 1):
+        row = rows[i]
+        if i + horizon_long > target_idx:
             continue
         sq_sum = 0.0
         for feat in features:
@@ -452,7 +449,6 @@ def align_weekly_history(raw: Dict[str, List[Tuple[str, float]]]) -> List[dict]:
 
         hy = idx_map["BAMLH0A0HYM2"].asof(d, max_lag_days=10) if "BAMLH0A0HYM2" in idx_map else None
         dxy = idx_map["DTWEXBGS"].asof(d, max_lag_days=14) if "DTWEXBGS" in idx_map else None
-        sp500 = idx_map["SP500"].asof(d, max_lag_days=10) if "SP500" in idx_map else None
 
         aligned.append(
             {
@@ -470,7 +466,6 @@ def align_weekly_history(raw: Dict[str, List[Tuple[str, float]]]) -> List[dict]:
                 "hy": round(hy, 2) if hy is not None else None,
                 "dxy": round(dxy, 2) if dxy is not None else None,
                 "ndx": round(ndx, 2),
-                "sp500": round(sp500, 2) if sp500 is not None else None,
             }
         )
 
@@ -594,6 +589,10 @@ def main() -> None:
                 "net_liquidity_b": "WALCL/1000 - WTREGEN/1000 - RRPONTSYD",
                 "yield_spread_bps": "(DGS10 - DGS2) * 100",
                 "similarity_features": ["nl4w", "yc", "vix", "cs"],
+                "field_aliases": {
+                    "ndx": "NASDAQ Comp (IXIC, FRED NASDAQCOM)",
+                    "dxy": "USD Broad (FRED DTWEXBGS)",
+                },
             },
             "disclaimer": (
                 "Educational and historical reference only. Derived exclusively from public "

@@ -21,14 +21,35 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const VENDOR_LIVE_DATA_PATH = path.resolve(__dirname, "../vendor/live-market-data.json");
 const REPO_LIVE_DATA_PATH = path.resolve(__dirname, "../../web/js/live-market-data.json");
 
+function readUpdatedAtMs(filePath) {
+  try {
+    const snap = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    const parsed = snap.updated_at ? Date.parse(String(snap.updated_at).replace(" UTC", "Z").replace(" ", "T")) : NaN;
+    if (Number.isFinite(parsed)) return parsed;
+  } catch {
+    // ignore parse errors and fall back to mtime
+  }
+  try {
+    return fs.statSync(filePath).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
+
 export function resolveLiveDataPath() {
   if (process.env.INVESTLEARNING_LIVE_DATA_PATH && fs.existsSync(process.env.INVESTLEARNING_LIVE_DATA_PATH)) {
     return process.env.INVESTLEARNING_LIVE_DATA_PATH;
   }
-  if (fs.existsSync(VENDOR_LIVE_DATA_PATH)) {
-    return VENDOR_LIVE_DATA_PATH;
+  const hasRepo = fs.existsSync(REPO_LIVE_DATA_PATH);
+  const hasVendor = fs.existsSync(VENDOR_LIVE_DATA_PATH);
+  if (hasRepo && hasVendor) {
+    // Prefer fresher snapshot; on tie, prefer repo-local web/js/live-market-data.json
+    return readUpdatedAtMs(REPO_LIVE_DATA_PATH) >= readUpdatedAtMs(VENDOR_LIVE_DATA_PATH)
+      ? REPO_LIVE_DATA_PATH
+      : VENDOR_LIVE_DATA_PATH;
   }
-  return REPO_LIVE_DATA_PATH;
+  if (hasRepo) return REPO_LIVE_DATA_PATH;
+  return VENDOR_LIVE_DATA_PATH;
 }
 
 export const DEFAULT_LIVE_DATA_PATH = resolveLiveDataPath();
@@ -64,22 +85,30 @@ export function normCdf(x) {
 }
 
 /** Tool 1: Read live Federal Reserve Net Liquidity & market regime snapshot */
-export function getMacroLiquidity(dataPath = DEFAULT_LIVE_DATA_PATH) {
+export function getMacroLiquidity(dataPath = resolveLiveDataPath()) {
   const raw = fs.readFileSync(dataPath, "utf-8");
   const snap = JSON.parse(raw);
   const m = snap.metrics || {};
   const fed = m.fed_liquidity || {};
   const yc = m.yield_curve || {};
   const vix = m.vix || {};
-  const dxy = m.dxy || {};
+  const usd = m.usd_broad || m.dxy || {};
 
   const recomputedNet =
     typeof fed.walcl_b === "number" && typeof fed.tga_b === "number" && typeof fed.rrp_b === "number"
       ? round(fed.walcl_b - fed.tga_b - fed.rrp_b, 2)
       : null;
 
+  const usdBlock = {
+    date: usd.date || null,
+    value: usd.value ?? null,
+    series_id: usd.series_id || "DTWEXBGS",
+    label: usd.label || "USD Broad (DTWEXBGS)",
+  };
+
   return {
     updated_at: snap.updated_at || null,
+    fetch_status: snap.fetch_status || null,
     source: snap.source || null,
     fed_liquidity: {
       date: fed.date || null,
@@ -100,7 +129,9 @@ export function getMacroLiquidity(dataPath = DEFAULT_LIVE_DATA_PATH) {
       regime: yc.regime || null,
     },
     vix: { date: vix.date || null, value: vix.value ?? null, regime: vix.regime || null },
-    dxy: { date: dxy.date || null, value: dxy.value ?? null },
+    usd_broad: usdBlock,
+    // Legacy alias retained for backward compatibility; true FRED series is DTWEXBGS.
+    dxy: usdBlock,
     disclaimer: DISCLAIMER,
   };
 }
@@ -120,7 +151,7 @@ export function calcKellyPosition(params = {}) {
   }
 
   const isBinary = params.win_prob !== undefined || params.payoff_ratio !== undefined;
-  let mode, rawKelly, mean, vol, rf = 0, exactLogGrowthAtFrac = null;
+  let mode, rawKelly, mean, vol, rf = 0, exactLogGrowthAtFrac = null, ruinRisk = false, ruinWarning = null;
 
   if (isBinary) {
     mode = "binary_bet";
@@ -137,7 +168,11 @@ export function calcKellyPosition(params = {}) {
     const variance = p * q * (b + 1) ** 2;
     vol = Math.sqrt(variance);
     const fApplied = Math.max(0, rawKelly) * fraction;
-    if (fApplied < 1) {
+    if (fApplied >= 1) {
+      ruinRisk = true;
+      ruinWarning =
+        "Ruin zone: applied binary bet fraction >= 1.0 (100% of bankroll) implies -Infinity expected log growth and certainty of ruin on any losing trial.";
+    } else {
       exactLogGrowthAtFrac = p * Math.log(1 + fApplied * b) + q * Math.log(1 - fApplied);
     }
   } else {
@@ -164,7 +199,7 @@ export function calcKellyPosition(params = {}) {
   // Continuous-time Kelly drawdown bound: P(drawdown >= D) ≈ (1 - D)^(2/c - 1) for fraction c = f/f*
   const ddTarget = maxDd ?? 0.2;
   const probHitDrawdown =
-    fullKelly === 0 ? 0 : fraction >= 2 ? 1 : Math.pow(1 - ddTarget, 2 / fraction - 1);
+    ruinRisk ? 1 : fullKelly === 0 ? 0 : fraction >= 2 ? 1 : Math.pow(1 - ddTarget, 2 / fraction - 1);
 
   // Conservative drawdown-capped position: keep 2-sigma drawdown within max_drawdown_limit
   const ddCap = maxDd !== undefined && vol > 0 ? Math.min(fractionalKelly, maxDd / (2 * vol)) : fractionalKelly;
@@ -172,6 +207,8 @@ export function calcKellyPosition(params = {}) {
   return {
     mode,
     has_positive_edge: rawKelly > 0,
+    ruin_risk: ruinRisk,
+    ruin_warning: ruinWarning,
     raw_kelly: round(rawKelly),
     full_kelly: round(fullKelly),
     half_kelly: round(halfKelly),
@@ -182,7 +219,9 @@ export function calcKellyPosition(params = {}) {
     volatility: round(vol),
     volatility_drag: round(volatilityDrag),
     unlevered_geometric_growth: round(unleveredGeometricGrowth),
-    expected_geometric_growth_at_fraction: round(expectedGeometricGrowthAtFrac(exactLogGrowthAtFrac, expectedGeometricGrowthAtFraction)),
+    expected_geometric_growth_at_fraction: ruinRisk
+      ? null
+      : round(expectedGeometricGrowthAtFrac(exactLogGrowthAtFrac, expectedGeometricGrowthAtFraction)),
     drawdown_reference_level: ddTarget,
     approx_prob_drawdown_hit: round(probHitDrawdown),
     disclaimer: DISCLAIMER,
@@ -244,10 +283,10 @@ export function calcPortfolioRisk(params = {}) {
 
   const sorted = [...returns].sort((a, b) => a - b);
   const tailRisk = (conf) => {
-    const alpha = 1 - conf;
-    const idx = Math.max(0, Math.min(n - 1, Math.floor(alpha * n)));
+    const alpha = Math.round((1 - conf) * 1e10) / 1e10;
+    const idx = Math.max(0, Math.min(n - 1, Math.ceil(alpha * n) - 1));
     const cutoff = sorted[idx];
-    const tail = sorted.filter((r) => r <= cutoff);
+    const tail = sorted.slice(0, idx + 1);
     const cvarMean = tail.reduce((a, b) => a + b, 0) / tail.length;
     return { var: round(Math.max(0, -cutoff)), cvar: round(Math.max(0, -cvarMean)) };
   };

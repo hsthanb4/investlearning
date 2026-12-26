@@ -1,45 +1,42 @@
 # 投资与量化金融体系课程 (InvestLearning)
 
-## 💡 AI 充值渠道推荐
-给经常使用海外 AI 工具（如 Codex、Claude、Gemini、Grok 等 AI 会员与 API 接口）的同学推荐便捷稳定的充值渠道：
-- **[payai.top](https://payai.top)**（**主力首选推荐**）：功能全面、稳定性极高的综合型 AI 充值服务平台。
-  - **服务范围广泛**：一站式支持 Codex、Claude、Gemini、Grok 等主流海外 AI 会员订阅与开发 API 充值；
-  - **极速自动到账**：支持国内主流便捷支付方式，全流程自动化对接，充值操作简单、分钟级极速到账；
-  - **稳定售后保障**：纯正合规支付通道，有效规避风控封号风险，提供专属客服与完善质保，是个人学习、科研与团队生产力的首选稳定渠道。
-- **[payai.win](https://payai.win)**（**高性价比优选**）：主打极致性价比，**GPT 充值更便宜**，到账快捷，适合追求低成本长期订阅的同学。
+> **免责声明 / Disclaimer**：本项目所有课程、回测实验、历史统计与量化工具均仅用于金融工程教学与量化研究，不构成任何投资或交易建议。
 
-*注：支持范围、实时价格、到账方式和售后规则均建议在对应网站内详细核对后再按需选用。*
+## 📖 平台架构与核心模块
 
-## 📖 在线阅读与交互演练平台
-> 🌐 **官方在线阅读站点**：[https://hsthanb4.github.io/investlearning/](https://hsthanb4.github.io/investlearning/) 或直接浏览器打开本地 `web/index.html`  
-> 本课程全部 46 节硬核课程支持在线交互浏览，提供 Bloomberg 级金融终端界面、交互式 K 线与订单簿深度图、马科维茨有效前沿优化器、凯利公式破产模拟器、DCF 估值计算器、代码折叠与自适应排版，无需本地配置复杂环境即可直接查阅与演练。
+- **在线互动课程平台（中文主站）**：[https://hsthanb4.github.io/investlearning/](https://hsthanb4.github.io/investlearning/) 或本地静态服务打开 `web/index.html`（46 节硬核课程，按模块拆分懒加载 `web/data/m01.json`–`m10.json`，含交互图表、计算器与静态 SEO 镜像）。
+- **English Portal & 10 Deep-Dive Flagship Lessons (`web/en/`)**：英文门户首页与 10 篇旗舰深度专题课（`web/en/lessons/m01_l01.html`–`m10_l01.html`），覆盖全部 10 个核心模块的首课深度解析与定价/MCP 接入页。
+- **零服务器量化研究与危机实验室 (`web/lab/`)**：100% 浏览器端运行（`$0/月` 静态托管 + 公开美联储 FRED 周度因果数据集 `web/data/macro-history.json` / `crisis-episodes.json`）：
+  1. **Macro Regime Percentile & Similarity Radar**：基于近 20 年 FRED 数据（美联储净流动性、10Y-2Y、VIX、Moody's Baa-10Y / ICE HY OAS、NASDAQ Comp `IXIC`、USD Broad `DTWEXBGS`）的严格因果分位与历史相似体制雷达；
+  2. **Blind Historical Crisis Replay**：匿名真实历史危机周度推演模拟器，内置交易成本、移动止损、处置效应指数与半凯利仓位纪律审计；
+  3. **Zero-Server Pyodide Backtest Lab**：懒加载浏览器端 Pyodide WebAssembly（NumPy / Pandas），支持 FRED 数据或本地 CSV 自动识别频率、强制执行滞后防未来函数校验与扣费绩效归因。
+- **确定性量化金融 MCP Server (`mcp-server/`)**：零外部依赖的 Node.js (>= 18) ESM Model Context Protocol 服务，支持 `stdio` 与 Streamable HTTP JSON-RPC 2.0（可选 `X-API-Key` 计量鉴权，协议握手与发现方法免扣配额），提供 **6 个确定性量化工具**：
+  1. `get_macro_liquidity`：读取统一 FRED 快照（`WALCL - TGA - ON RRP`、10Y-2Y 利差、VIX、USD Broad `DTWEXBGS`）；
+  2. `calc_kelly_position`：二项博弈与连续高斯凯利仓位、波动率拖累与破产区预警；
+  3. `calc_portfolio_risk`：CAGR、年化波动率、Sharpe、Sortino、最大回撤与经验 VaR/CVaR (95%/99%)；
+  4. `calc_option_greeks`：Black-Scholes-Merton 欧式期权定价、全套希腊字母与安全 Newton-Raphson 隐含波动率求解；
+  5. `run_backtest_audit`：严格因果 `position[t] = signal[t-1]` 回测审计、样本外 Walk-Forward 留存、往返摩擦盈亏平衡矩阵与分体制归因；
+  6. `run_strategy_stress_test`：面向 `ma_cross` / `momentum` / `vol_target` 策略的机构级过拟合压测（`±20%` 参数悬崖检测、确定性 Mulberry32 蒙特卡洛置换检验与 `PASS` / `CAUTION` / `REJECT` 准入裁决）。
+- **AI Agent 量化风控审计技能 (`skills/quant-risk-auditor/`)**：配套 MCP Server 的强制 5 关上线前风控与过拟合审计工作流（`SKILL.md` + Claude plugin manifest），防止智能体凭直觉编造夏普比率或跳过未来函数校验。
+- **诚实透明的数据管道 (`scripts/`)**：通过 GitHub Actions（`.github/workflows/update-live-data.yml`）直接拉取圣路易斯联储 FRED 公开 CSV，先构建因果对齐的 `web/data/macro-history.json` 与 `crisis-episodes.json`，再由单一事实来源统一派生 `web/js/live-market-data.json` 并同步至 `mcp-server/vendor/live-market-data.json`。
 
 ---
 
-题目版：只包含讲解、一个代码填空题和三个待答深度思考题。
+## 课程学习与练习方式
 
-## 使用方式
+题目版：只包含讲解、一个代码填空题和三个待答深度思考题。
 
 1. 按模块内编号循序渐进学习，一次只做一课。
 2. 每课提交唯一代码填空题、运行输出和 Q1～Q3 思考题回答；环境不可用时明确写“静态审查，运行待验证”。
 3. 评分为代码 4 分、三个问答各 2 分；达到 8/10 且无关键误解才算通过。
-4. `main` 永远只保留题目练习版；`answers/` 目录或分支才包含标准参考答案。不要在第一次独立尝试前查看参考答案。
-
+4. 仓库根目录模块文件为题目练习版；各模块 `answers/` 目录包含标准参考答案。不要在第一次独立尝试前查看参考答案。
 
 ## 🎨 视觉与排版美学规范 (Anthropic-Style & Quarto Publication Standards)
 
-全套课程与在线交互平台严格遵循以下三项统一出版美学规范：
-1. **语言调性（冷静、第一性原理）**：
-   - 保持资深投资机构投决会（Investment Committee）的专业克制语气，严禁口号、鸡汤或虚无预测；
-   - 所有论述围绕商业本质、财务会计守恒、资本回报率（ROIC）与风险定价展开；
-   - 所有段落杜绝大块文本墙，必须采用“- **[核心标签]**：论述内容”的结构展开。
-2. **图文并茂与就近排版（视线即达）**：
-   - 每一课标配 2~3 张图（概念架构图、分析曲线图或 Mermaid 决策流）；
-   - 严禁在章节开头集中堆砌图片，图片必须遵循“引导句锚点 -> 紧随图片容器卡片 -> 紧随 1/2/3 要点拆解”的三位一体排版，确保指引与图像在同一视口内呈现。
-3. **视觉与排版美学（Anthropic 极简风）**：
-   - 图表使用低饱和度、温暖素雅的石墨黑（#1F1E1B）、陶土褐（#CC5A36）、冷杉绿（#5F7355）与灰钴蓝（#486A7D）调色板，严禁刺眼的高饱和对比色；
-   - 关键心智模型与常见认知陷阱统一使用 Quarto Callout 容器（`.callout-note` / `.callout-warning`）做视觉分割；
-   - 数学与估值模型严格使用 KaTeX 独立行排版并给出变量定义域。
+全套课程与在线交互平台遵循三项统一出版规范：
+1. **语言调性（冷静、第一性原理）**：围绕商业本质、财务会计守恒、资本回报率（ROIC）与风险定价展开，杜绝口号或无依据预测。
+2. **图文并茂与就近排版**：每课配置概念架构图、分析曲线图或 Mermaid 决策流，遵循“引导句锚点 -> 图像 -> 要点拆解”的就近结构。
+3. **极简低饱和配色与数学排版**：采用石墨黑（`#1F1E1B`）、陶土褐（`#CC5A36`）、冷杉绿（`#5F7355`）与灰钴蓝（`#486A7D`）调色板，公式使用 KaTeX 独立行排版并注明变量定义域。
 
 ## 十大核心主线
 
@@ -53,7 +50,7 @@
 | [`06_risk_portfolio/`](./06_risk_portfolio/) 现代投资组合与仓位风控 | 5 | 能求解马科维茨有效前沿、全天候风险平价、凯利公式推导与极值肥尾风控 | 二次规划、多元统计、微积分 |
 | [`07_psychology_execution/`](./07_psychology_execution/) 行为金融学与交易纪律 | 4 | 能度量处置效应 (PGR/PLR)、设计报复性交易锁定状态机与贝叶斯复盘日志 | 认知心理学基础、概率思维 |
 | [`08_derivatives_hedge/`](./08_derivatives_hedge/) 期权衍生品与波动率对冲 | 4 | 能求解 BSM 欧式期权解析解、动态 Delta 对冲仿真、组合 Payoff 矩阵与 IV 迭代 | 随机微积分基础、BSM 定价理论 |
-| [`09_special_situations/`](./09_special_situations/) 特殊事件驱动与低风险套利 | 4 | 能测算并购套利利差、可转债双低轮动算法、指数调整被动资金冲击 | 证券法规、事件研究法 |
+| [`09_special_situations/`](./09_special_situations/) 特殊事件驱动与低风险套利 | 4 | 能测算并购套利利差、可转债双低轮动算法、指数调整被动资金冲击与保守清算价值 | 证券法规、事件研究法 |
 | [`10_system_infra/`](./10_system_infra/) 量化回测避坑与实盘工程 | 4 | 能审计前视偏差/未来函数、构建真实滑点与排队撮合仿真、搭建硬风控网关 | 软件工程、事件驱动架构、高可用系统 |
 
 ## 推荐学习顺序
@@ -73,17 +70,19 @@
 - **量化与多因子**：Grinold & Kahn《Active Portfolio Management》、Prado《Advances in Financial Machine Learning》
 - **风险与心理**：Ralph Vince《The Mathematics of Money Management》、塔勒布《反脆弱》、卡尼曼《思考，快与慢》
 
-## 仓库级验证记录（2026-10-10）
+## 本地测试与校验命令
 
-- **全量 46 课标准参考答案验证**：在 Python 3.12 / Numpy 2.3.5 / Pandas 3.0.1 生产环境中逐课全量运行通过；
-- **纯 Python 数值与数学逻辑验证**：
-  * 宏观流动性：美联储资产负债表与净流动性方程已验证无误；
-  * 市场微观结构：限价订单簿（LOB）挂单撤单撮合引擎与 Cont-Kukanov-Stoikov OFI 算法已实现；
-  * 财务分析与估值：DuPont 五因子分解与两阶段 DCF 折现模型已通过高精度浮点检验；
-  * 价格行为与技术分析：无未来函数的摆动高低点识别与双底几何判定器已检验；
-  * 量化多因子：Rank IC 斯皮尔曼秩相关、Fama-French OLS 回归与 OU 均值回归半衰期已通过；
-  * 投资组合与风险：Markowitz 矩阵优化、反波动率风险平价、连续凯利公式与历史 VaR/CVaR 验证无误；
-  * 交易心理与行为学：处置效应 PGR/PLR 指标与连续亏损冷静期状态机已通过；
-  * 期权衍生品：BSM 欧式期权解析解与 Put-Call Parity 平价精度误差小于 1e-4，二分法反解 IV 迭代收敛正常；
-  * 特殊套利：并购套利年化收益与可转债双低策略选券算法计算一致；
-  * 系统工程：未来函数前视偏差审计器与风控网关硬拦截已通过单元测试。
+```bash
+# 1. 运行 Quant Lab 核心数学与盲测引擎单元测试
+node --test web/lab/test/sim-core.test.mjs
+
+# 2. 运行 Quant MCP Server 全量 6 工具、压测与 HTTP/stdio 协议测试
+node --test mcp-server/test/server.test.mjs
+
+# 3. 同步历史与实时 FRED 单一事实来源数据
+python3 scripts/build_historical_datasets.py
+python3 scripts/fetch_live_data.py --from-history
+
+# 4. 运行全部 46 节 Python 参考答案验证（需安装 numpy/pandas/scipy）
+python3 test_all_answers.py
+```

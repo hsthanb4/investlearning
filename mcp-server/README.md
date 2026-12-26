@@ -8,7 +8,7 @@ Zero-dependency, deterministic quantitative finance **Model Context Protocol (MC
 
 | Tool | Purpose |
 |---|---|
-| `get_macro_liquidity` | Reads `web/js/live-market-data.json` (or vendored snapshot) and returns structured Fed Net Liquidity (`WALCL - TGA - RRP`), 10Y-2Y yield curve, VIX, and DXY with dates & source. |
+| `get_macro_liquidity` | Reads `web/js/live-market-data.json` (or vendored snapshot) and returns structured Fed Net Liquidity (`WALCL - TGA - RRP`), 10Y-2Y yield curve, VIX, and USD Broad Index (`DTWEXBGS`) with dates & source. |
 | `calc_kelly_position` | Exact full/half/fractional Kelly fraction (binary or continuous Gaussian), geometric growth drag `g = mu - 0.5*sigma^2`, and drawdown-capped sizing. |
 | `calc_portfolio_risk` | Computes CAGR, arithmetic return, annualized volatility, Sharpe, Sortino, Max Drawdown, and historical VaR/CVaR (95% & 99%). |
 | `calc_option_greeks` | Exact Black-Scholes-Merton call/put price, Delta, Gamma, Vega, Theta, Rho, and safeguarded Newton-Raphson implied volatility solver. |

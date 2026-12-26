@@ -1,33 +1,42 @@
 {
-  "updated_at": "2026-12-24 19:37 UTC",
-  "source": "Federal Reserve (FRED H.4.1 / DGS) & Global Market Feeds",
+  "updated_at": "2026-12-25 19:25 UTC",
+  "fetch_status": "synced_from_macro_history",
+  "source": "Federal Reserve Economic Data (FRED: WALCL, WTREGEN, RRPONTSYD, DGS10, DGS2, VIXCLS, DTWEXBGS)",
   "metrics": {
     "fed_liquidity": {
-      "date": "2026-12-09",
-      "walcl_b": 6743.1,
-      "tga_b": 867.5,
-      "rrp_b": 2.6,
-      "net_liquidity_b": 5873.0,
-      "impulse_4w_pct": 0.49,
-      "net_liq_4w_b": 5844.2,
-      "signal": "🟡 存量震荡 (建议 50%~60% 仓位)",
-      "conclusion": "💡 实时动态结论（更新于 2026-12-11 06:44 UTC）：当前美联储净流动性为 $5,873.0 B，4周脉冲为 +0.49%（🟡 存量温和拉锯）。总水源处于平衡状态，结论：执行【均衡配置（建议权益仓位 50%~60%）】，精选高现金流蓝筹，不追高纯题材。"
+      "date": "2026-12-16",
+      "walcl_b": 6749.7,
+      "tga_b": 849.7,
+      "rrp_b": 9.9,
+      "net_liquidity_b": 5890.1,
+      "impulse_4w_pct": 1.13,
+      "net_liq_4w_b": 5824.5,
+      "signal": "🟢 净流动性扩张区间 (4W ≥ +1.0%)",
+      "conclusion": "📊 宏观流动性体制读数（数据截至 2026-12-16）：当前美联储净流动性为 $5,890.1 B，4周脉冲为 +1.13%（🟢 扩张区间）。历史流动性扩张区间的统计特征参考，不构成投资建议。"
     },
     "yield_curve": {
-      "date": "2026-12-09",
-      "us10y": 4.92,
-      "us02y": 4.78,
-      "spread_bps": 14,
+      "date": "2026-12-16",
+      "us10y": 4.9,
+      "us02y": 4.71,
+      "spread_bps": 19,
       "regime": "🟢 正利差常态陡峭"
     },
     "vix": {
-      "date": "2026-12-09",
-      "value": 20.73,
+      "date": "2026-12-16",
+      "value": 23.77,
       "regime": "🟢 常态平稳"
     },
     "dxy": {
-      "date": "2026-12-04",
-      "value": 124.59
+      "date": "2026-12-16",
+      "value": 126.13,
+      "series_id": "DTWEXBGS",
+      "label": "USD Broad (DTWEXBGS)"
+    },
+    "usd_broad": {
+      "date": "2026-12-16",
+      "value": 126.13,
+      "series_id": "DTWEXBGS",
+      "label": "USD Broad (DTWEXBGS)"
     }
   }
 }

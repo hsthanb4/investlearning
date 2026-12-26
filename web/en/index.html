@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
-  <meta property="og:description" content="10 modules, 46 lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 5 deterministic Quant MCP tools.">
+  <meta property="og:description" content="10 modules, 46 lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 6 deterministic Quant MCP tools.">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/">
   <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v42">
-  <script defer src="../js/funnel-telemetry.js?v=20261225_v42"></script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261225_v43">
+  <script defer src="../js/funnel-telemetry.js?v=20261225_v43"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum", "description": "Open-source 10-module, 46-lesson quantitative finance curriculum with Pyodide browser Python execution and deterministic Quant MCP server for humans and AI Agents.", "url": "https://hsthanb4.github.io/investlearning/en/", "inLanguage": ["en", "zh-CN"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}</script>
 </head>
 <body>
@@ -34,21 +34,34 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="#macro">Live Macro</a>
+        <a href="#curriculum">Curriculum</a>
         <a href="../lab/index.html">Quant Lab</a>
         <a href="#deepdives">Deep Dives</a>
-        <a href="#curriculum">Curriculum</a>
         <a href="#mcp">Quant MCP</a>
         <a href="pricing.html">Pricing</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../index.html?lang=zh" class="ed-pill-link">中文主站</a>
+        <a href="../index.html?lang=zh" class="ed-pill-link">中文 / EN</a>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
         <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener" class="ed-icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
         </a>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="#macro">Live Macro</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="../lab/index.html">Quant Lab</a>
+        <a href="#deepdives">Deep Dives</a>
+        <a href="#mcp">Quant MCP</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="../index.html?lang=zh">中文主站 (Interactive App)</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main">
@@ -71,28 +84,28 @@
             <span class="status-dot" id="heroStatusDot" aria-hidden="true"></span>
             <span>Macro Liquidity Telemetry</span>
           </span>
-          <span class="telemetry-ts" id="heroUpdatedAt">2026-12-24 19:37 UTC</span>
+          <span class="telemetry-ts" id="heroUpdatedAt">2026-12-25 19:25 UTC</span>
         </div>
         <div class="telemetry-primary-metric">
           <div class="telemetry-label">Federal Reserve Net Liquidity</div>
-          <div class="telemetry-value-lg" id="heroNetLiq">$5,873.0 B</div>
-          <div class="telemetry-equation" id="heroEquation">WALCL $6743.1B − TGA $867.5B − RRP $2.6B</div>
+          <div class="telemetry-value-lg" id="heroNetLiq">$5,890.1 B</div>
+          <div class="telemetry-equation" id="heroEquation">WALCL $6749.7B − TGA $849.7B − RRP $9.9B</div>
         </div>
         <div class="telemetry-subgrid">
           <div>
             <div class="telemetry-label">4W Impulse</div>
-            <div class="telemetry-mini-val" id="heroImpulse">+0.49%</div>
-            <div class="telemetry-mini-sub">vs $5844.2 B</div>
+            <div class="telemetry-mini-val" id="heroImpulse">+1.13%</div>
+            <div class="telemetry-mini-sub">vs $5824.5 B</div>
           </div>
           <div>
             <div class="telemetry-label">US 10Y − 2Y</div>
-            <div class="telemetry-mini-val" id="heroSpread">+14 bps</div>
-            <div class="telemetry-mini-sub" id="heroYc">4.92% / 4.78%</div>
+            <div class="telemetry-mini-val" id="heroSpread">+19 bps</div>
+            <div class="telemetry-mini-sub" id="heroYc">4.9% / 4.71%</div>
           </div>
           <div>
-            <div class="telemetry-label">VIX / DXY</div>
-            <div class="telemetry-mini-val" id="heroVixDxy">20.73 / 124.59</div>
-            <div class="telemetry-mini-sub">Spot regime</div>
+            <div class="telemetry-label">VIX / USD Broad</div>
+            <div class="telemetry-mini-val" id="heroVixDxy">23.77 / 126.13</div>
+            <div class="telemetry-mini-sub">FRED DTWEXBGS</div>
           </div>
         </div>
       </aside>
@@ -107,27 +120,27 @@
       <div class="macro-strip">
         <div class="macro-strip-cell">
           <div class="telemetry-label">Fed Net Liquidity</div>
-          <div class="macro-strip-val" id="enNetLiq">$5,873.0 B</div>
-          <div class="macro-strip-meta" id="enNetLiqSub">As of 2026-12-09</div>
+          <div class="macro-strip-val" id="enNetLiq">$5,890.1 B</div>
+          <div class="macro-strip-meta" id="enNetLiqSub">As of 2026-12-16</div>
         </div>
         <div class="macro-strip-cell">
           <div class="telemetry-label">4-Week Impulse</div>
-          <div class="macro-strip-val" id="enImpulse">+0.49%</div>
-          <div class="macro-strip-meta">4W baseline: $5844.2 B</div>
+          <div class="macro-strip-val" id="enImpulse">+1.13%</div>
+          <div class="macro-strip-meta">4W baseline: $5824.5 B</div>
         </div>
         <div class="macro-strip-cell">
           <div class="telemetry-label">US 10Y − 2Y Spread</div>
-          <div class="macro-strip-val" id="enSpread">+14 bps</div>
-          <div class="macro-strip-meta" id="enYcSub">10Y 4.92% / 2Y 4.78% (2026-12-09)</div>
+          <div class="macro-strip-val" id="enSpread">+19 bps</div>
+          <div class="macro-strip-meta" id="enYcSub">10Y 4.9% / 2Y 4.71% (2026-12-16)</div>
         </div>
         <div class="macro-strip-cell">
-          <div class="telemetry-label">CBOE VIX / DXY</div>
-          <div class="macro-strip-val" id="enVixDxy">20.73 / 124.59</div>
-          <div class="macro-strip-meta">VIX (2026-12-09) · DXY (2026-12-04)</div>
+          <div class="telemetry-label">CBOE VIX / USD Broad</div>
+          <div class="macro-strip-val" id="enVixDxy">23.77 / 126.13</div>
+          <div class="macro-strip-meta">VIX (2026-12-16) · USD Broad DTWEXBGS (2026-12-16)</div>
         </div>
       </div>
       <div class="macro-feed-foot">
-        <span>Updated: <span class="tabular" id="enUpdatedAt">2026-12-24 19:37 UTC</span> · Source: <span id="enSource">Federal Reserve (FRED H.4.1 / DGS) &amp; Global Market Feeds</span></span>
+        <span>Updated: <span class="tabular" id="enUpdatedAt">2026-12-25 19:25 UTC</span> · Source: <span id="enSource">Federal Reserve Economic Data (FRED: WALCL, WTREGEN, RRPONTSYD, DGS10, DGS2, VIXCLS, DTWEXBGS)</span></span>
         <div class="ed-cta-row">
           <button class="ed-btn ed-btn-sm" id="openEmbedModalBtn" type="button">Embed Live Widget</button>
           <a class="ed-btn ed-btn-sm" href="../widget/macro-liquidity.html" target="_blank" rel="noopener">Open Standalone Widget</a>
@@ -157,19 +170,19 @@
       <div class="bento-grid"><article class="bento-card bento-wide bento-slate"><div><div class="bento-head"><span class="bento-num">MODULE 01</span><span class="bento-count">5 lessons</span></div><h3>Macroeconomics &amp; Liquidity Cycles</h3><div class="bento-zh">Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m01_l01.html">Central Bank Balance Sheets &amp; Net Liquidity Transmission</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m01_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m01_l02.html">Treasury Yield Curve &amp; Inversion Recession Models</a></span><a class="bento-open-link" href="../index.html?lang=en#m01_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m01_l03.html">Kitchin Inventory Cycles &amp; Cross-Asset Rotation</a></span><a class="bento-open-link" href="../index.html?lang=en#m01_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m01_l04.html">FX Mechanics, Interest Rate Differentials &amp; Capital Flows</a></span><a class="bento-open-link" href="../index.html?lang=en#m01_l04">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L05</span><a href="../lessons/m01_l05.html">All-Weather Macro Regime &amp; Multi-Asset Allocation</a></span><a class="bento-open-link" href="../index.html?lang=en#m01_l05">Lab</a></li></ul></article><article class="bento-card bento-wide bento-tinted"><div><div class="bento-head"><span class="bento-num">MODULE 02</span><span class="bento-count">5 lessons</span></div><h3>Market Microstructure &amp; Order Flow</h3><div class="bento-zh">Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m02_l01.html">Limit Order Book Microstructure &amp; Matching Engine</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m02_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m02_l02.html">Price Limits, T+1 Rules &amp; Liquidity Droughts</a></span><a class="bento-open-link" href="../index.html?lang=en#m02_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m02_l03.html">Order Flow Imbalance (OFI) Short-Horizon Prediction</a></span><a class="bento-open-link" href="../index.html?lang=en#m02_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m02_l04.html">Market Impact Cost &amp; Almgren-Chriss Optimal Execution</a></span><a class="bento-open-link" href="../index.html?lang=en#m02_l04">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L05</span><a href="../lessons/m02_l05.html">Institutional Seat Flow &amp; Leverage Diagnostics</a></span><a class="bento-open-link" href="../index.html?lang=en#m02_l05">Lab</a></li></ul></article><article class="bento-card "><div><div class="bento-head"><span class="bento-num">MODULE 03</span><span class="bento-count">5 lessons</span></div><h3>Fundamental Analysis &amp; Valuation</h3><div class="bento-zh">Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m03_l01.html">Three-Statement Reconciliation &amp; Five-Factor DuPont</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m03_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m03_l02.html">Financial Fraud Detection &amp; Beneish M-Score</a></span><a class="bento-open-link" href="../index.html?lang=en#m03_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m03_l03.html">Economic Moats, ROIC &amp; Value Creation Spreads</a></span><a class="bento-open-link" href="../index.html?lang=en#m03_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m03_l04.html">Discounted Cash Flow (DCF) &amp; Reverse Valuation</a></span><a class="bento-open-link" href="../index.html?lang=en#m03_l04">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L05</span><a href="../lessons/m03_l05.html">Relative Multiples &amp; Cyclical Stock Inversion</a></span><a class="bento-open-link" href="../index.html?lang=en#m03_l05">Lab</a></li></ul></article><article class="bento-card "><div><div class="bento-head"><span class="bento-num">MODULE 04</span><span class="bento-count">5 lessons</span></div><h3>Price Action &amp; Quantitative Technicals</h3><div class="bento-zh">Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m04_l01.html">Market Structure, Stage Analysis &amp; Trend Breakouts</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m04_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m04_l02.html">Institutional Order Blocks &amp; Liquidity Sweeps</a></span><a class="bento-open-link" href="../index.html?lang=en#m04_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m04_l03.html">Quantitative Bottom Reversal Pattern Detection</a></span><a class="bento-open-link" href="../index.html?lang=en#m04_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m04_l04.html">Bollinger Volatility Squeeze &amp; Adaptive Momentum</a></span><a class="bento-open-link" href="../index.html?lang=en#m04_l04">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L05</span><a href="../lessons/m04_l05.html">Volume Profile, Value Area &amp; Anchored VWAP</a></span><a class="bento-open-link" href="../index.html?lang=en#m04_l05">Lab</a></li></ul></article><article class="bento-card bento-tinted"><div><div class="bento-head"><span class="bento-num">MODULE 05</span><span class="bento-count">5 lessons</span></div><h3>Quantitative Multi-Factor &amp; StatArb</h3><div class="bento-zh">Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m05_l01.html">Cross-Sectional Single-Factor Testing (Rank IC &amp; IR)</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m05_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m05_l02.html">Fama-French &amp; Barra Multi-Factor Risk Attribution</a></span><a class="bento-open-link" href="../index.html?lang=en#m05_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m05_l03.html">Cointegration Testing &amp; Statistical Arbitrage Pairs</a></span><a class="bento-open-link" href="../index.html?lang=en#m05_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m05_l04.html">Machine Learning Factor Synthesis &amp; Purged CV</a></span><a class="bento-open-link" href="../index.html?lang=en#m05_l04">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L05</span><a href="../lessons/m05_l05.html">Cross-Sectional &amp; Time-Series Dual Momentum</a></span><a class="bento-open-link" href="../index.html?lang=en#m05_l05">Lab</a></li></ul></article><article class="bento-card "><div><div class="bento-head"><span class="bento-num">MODULE 06</span><span class="bento-count">5 lessons</span></div><h3>Portfolio Theory &amp; Risk Sizing</h3><div class="bento-zh">Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m06_l01.html">Markowitz Mean-Variance Portfolio Optimization</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m06_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m06_l02.html">Risk Parity &amp; Equal Risk Contribution Models</a></span><a class="bento-open-link" href="../index.html?lang=en#m06_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m06_l03.html">Kelly Criterion, Volatility Drag &amp; Risk of Ruin</a></span><a class="bento-open-link" href="../index.html?lang=en#m06_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m06_l04.html">Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers</a></span><a class="bento-open-link" href="../index.html?lang=en#m06_l04">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L05</span><a href="../lessons/m06_l05.html">Black Swan Defense &amp; Antifragile Barbell Sizing</a></span><a class="bento-open-link" href="../index.html?lang=en#m06_l05">Lab</a></li></ul></article><article class="bento-card "><div><div class="bento-head"><span class="bento-num">MODULE 07</span><span class="bento-count">4 lessons</span></div><h3>Behavioral Finance &amp; Psychology</h3><div class="bento-zh">Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m07_l01.html">Prospect Theory &amp; Overcoming the Disposition Effect</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m07_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m07_l02.html">Pre-Trade Checklists &amp; Tilt Cooldown State Machines</a></span><a class="bento-open-link" href="../index.html?lang=en#m07_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m07_l03.html">Trade Journaling &amp; Bayesian Post-Mortem Attribution</a></span><a class="bento-open-link" href="../index.html?lang=en#m07_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m07_l04.html">Probabilistic Thinking &amp; Positive-Expectancy Systems</a></span><a class="bento-open-link" href="../index.html?lang=en#m07_l04">Lab</a></li></ul></article><article class="bento-card "><div><div class="bento-head"><span class="bento-num">MODULE 08</span><span class="bento-count">4 lessons</span></div><h3>Derivatives &amp; Volatility Hedging</h3><div class="bento-zh">Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m08_l01.html">Black-Scholes-Merton Pricing &amp; Protective Puts</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m08_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m08_l02.html">Option Greeks, Dynamic Delta Hedging &amp; Covered Calls</a></span><a class="bento-open-link" href="../index.html?lang=en#m08_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m08_l03.html">Multi-Leg Option Spreads &amp; Earnings IV Crush Traps</a></span><a class="bento-open-link" href="../index.html?lang=en#m08_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m08_l04.html">Implied Volatility Skew &amp; VIX Regime Diagnostics</a></span><a class="bento-open-link" href="../index.html?lang=en#m08_l04">Lab</a></li></ul></article><article class="bento-card bento-wide"><div><div class="bento-head"><span class="bento-num">MODULE 09</span><span class="bento-count">4 lessons</span></div><h3>Special Situations &amp; Arbitrage</h3><div class="bento-zh">Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m09_l01.html">Cash Merger Arbitrage &amp; Implied Deal-Break Probability</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m09_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m09_l02.html">Convertible Bond Pricing &amp; Double-Low Rotation</a></span><a class="bento-open-link" href="../index.html?lang=en#m09_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m09_l03.html">Index Reconstitution &amp; Passive-Flow Arbitrage</a></span><a class="bento-open-link" href="../index.html?lang=en#m09_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m09_l04.html">Corporate Spinoffs &amp; Net-Net Deep Value Arbitrage</a></span><a class="bento-open-link" href="../index.html?lang=en#m09_l04">Lab</a></li></ul></article><article class="bento-card bento-wide bento-slate"><div><div class="bento-head"><span class="bento-num">MODULE 10</span><span class="bento-count">4 lessons</span></div><h3>System Architecture &amp; Execution Engineering</h3><div class="bento-zh">Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.</div></div><ul class="bento-lessons"><li><span class="bento-lesson-main"><span class="bento-lesson-num">L01</span><a href="lessons/m10_l01.html">Backtest Lookahead &amp; Survivorship Bias Audits</a><span class="bento-badge-en">EN Deep Dive</span></span><a class="bento-open-link" href="../index.html?lang=en#m10_l01">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L02</span><a href="../lessons/m10_l02.html">Realistic Slippage, Fee &amp; Microstructure Matching Sim</a></span><a class="bento-open-link" href="../index.html?lang=en#m10_l02">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L03</span><a href="../lessons/m10_l03.html">Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines</a></span><a class="bento-open-link" href="../index.html?lang=en#m10_l03">Lab</a></li><li><span class="bento-lesson-main"><span class="bento-lesson-num">L04</span><a href="../lessons/m10_l04.html">Live Pre-Trade Risk Gateway &amp; Kill-Switch Architecture</a></span><a class="bento-open-link" href="../index.html?lang=en#m10_l04">Lab</a></li></ul></article></div>
     </section>
 
-    <!-- Section 4: Pyodide Sandbox & Deterministic Quant MCP Showcase -->
+    <!-- Section 5: Pyodide Sandbox & Deterministic Quant MCP Showcase -->
     <section class="ed-section" id="mcp">
       <div class="ed-section-head">
         <div class="ed-eyebrow">DETERMINISTIC AGENT INFRASTRUCTURE</div>
         <h2>Pyodide Sandbox &amp; Quant Finance MCP Server</h2>
-        <p>Run verified Python modules directly in browser WebAssembly, or wire Claude Desktop, Cursor, and custom agents to five zero-hallucination quantitative tools.</p>
+        <p>Run verified Python modules directly in browser WebAssembly across all 46 lessons, or wire Claude Desktop, Cursor, and custom agents to six zero-hallucination quantitative tools.</p>
       </div>
 
       <div class="mcp-split">
         <div class="tool-list">
           <div class="tool-item">
             <div class="tool-item-name">get_macro_liquidity</div>
-            <p class="tool-item-desc">Reads structured Fed Net Liquidity (WALCL − TGA − RRP), 10Y−2Y yield curve, VIX, and DXY snapshots with timestamps.</p>
+            <p class="tool-item-desc">Reads structured Fed Net Liquidity (WALCL − TGA − RRP), 10Y−2Y yield curve, VIX, and USD Broad (DTWEXBGS) snapshots with timestamps.</p>
           </div>
           <div class="tool-item">
             <div class="tool-item-name">calc_kelly_position</div>
@@ -239,10 +252,10 @@
           <p>All 46 lessons, browser Pyodide sandbox, live macro widget, and local <code>npx -y investlearning-mcp</code> server remain permanently free under MIT.</p>
         </div>
         <div class="roadmap-col">
-          <div class="roadmap-kicker">QUANT PRO · NOTEBOOK PACK</div>
+          <div class="roadmap-kicker">QUANT PRO · HOSTED WORKFLOW</div>
           <div class="roadmap-price">$19/mo · $149/yr</div>
-          <h3>92 Institutional Notebooks &amp; Sync</h3>
-          <p>Offline Jupyter pack (46 problems + 46 verified solutions), curated backtest audit templates, cloud progress sync, and monthly hosted MCP credits. <a href="pricing.html">View tiers &rarr;</a></p>
+          <h3>Cloud Sync, Audit Packs &amp; Support</h3>
+          <p>Cross-device progress sync, curated institutional backtest audit packs &amp; quarterly regime briefings, 5,000 monthly hosted MCP calls, and priority support. <a href="pricing.html">View tiers &rarr;</a></p>
         </div>
         <div class="roadmap-col">
           <div class="roadmap-kicker">QUANT AGENT API · HTTP 402</div>
@@ -336,6 +349,24 @@
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();
@@ -444,7 +475,7 @@
           var f = data.metrics.fed_liquidity || {};
           var y = data.metrics.yield_curve || {};
           var v = data.metrics.vix || {};
-          var d = data.metrics.dxy || {};
+          var d = data.metrics.usd_broad || data.metrics.dxy || {};
           var set = function(id, val) {
             var el = document.getElementById(id);
             if (el && val !== undefined) el.textContent = val;

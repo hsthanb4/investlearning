@@ -7,7 +7,7 @@ r"""
 【课程定位与投决会核心心智模型】
 ::: callout-note
 ### 📌 投决会核心心智模型：制度性错杀是超额 Alpha 的温床，清算价值是绝对安全边际底座
-二级市场存在大量的非基本面制度性摩擦。当大型企业集团剥离非核心子公司进行独立分拆上市（Spinoff）时，由于机构投资者受限于基金投资范围契约（如大盘基金无法持有分拆出的小微盘股票、指数基金无脑剔除非成分股等），引发非理性的机构无差别集中踩踏抛售，形成极端低估的‘孤儿股’。本杰明·格雷厄姆（Benjamin Graham）的 Net-Net 营运资本模型（Net Current Asset Value, NCAV）构成了困境资产定价的物理防线：完全剔除所有厂房设备与商誉，仅以现金 100%、应收账款 75%、存货 50% 扣除全部负债，即便公司明天立即清算，股东分得的净现金仍显著大于当前市值。
+二级市场存在大量的非基本面制度性摩擦。当大型企业集团剥离非核心子公司进行独立分拆上市（Spinoff）时，由于机构投资者受限于基金投资范围契约（如大盘基金无法持有分拆出的小微盘股票、指数基金无脑剔除非成分股等），引发非理性的机构无差别集中踩踏抛售，形成极端低估的‘孤儿股’。本杰明·格雷厄姆（Benjamin Graham）的 Net-Net 营运资本保守清算价值模型（NNWC / Graham Conservative Liquidation Value）在标准净流动资产价值（$\text{NCAV} = \text{Current Assets} - \text{Total Liabilities} - \text{Preferred Stock}$）基础上进一步施加资产变现折扣，构成了困境资产定价的物理防线：完全剔除所有厂房设备与商誉，仅以现金 100%、应收账款 75%、存货 50% 扣除全部负债，即便公司明天立即清算，股东分得的净现金仍显著大于当前市值。
 :::
 
 - **[企业分拆的戴维斯双击动能]**：分拆消除了母公司的多元化折价（Conglomerate Discount），子公司管理层通常获配极为丰厚且直接挂钩业绩的股权期权，在抛压消化后的 1~3 年内爆发强劲的 ROIC 扩张。
@@ -44,17 +44,20 @@ flowchart LR
 - **[要点 3：买入即锁定义务清算暴利]**：当市值低于净清算价值的三分之二时，相当于花 60 块钱买入 100 块钱现金，即便企业经营完全停滞，也是严格正期望投资。
 
 【数学与估值模型】
-本杰明·格雷厄姆净营运资产清算价值公式（NCAV / Net-Net）：
+本杰明·格雷厄姆标准净流动资产价值（NCAV）与保守清算价值（NNWC / Conservative Liquidation Value）对照公式：
 $$
-\text{NCAV} = 1.00 \times \text{Cash} + 0.75 \times \text{Receivables} + 0.50 \times \text{Inventory} - 1.00 \times \text{Total Liabilities}
+\text{NCAV}_{\text{standard}} = \text{Current Assets} - \text{Total Liabilities} - \text{Preferred Stock}
 $$
-投决会绝对安全边际买入准则：
 $$
-\text{Market Cap} \le \frac{2}{3} \times \text{NCAV} \iff \text{Margin of Safety} \ge 33.3\%
+\text{NNWC (Graham Conservative Liquidation Value)} = 1.00 \times \text{Cash} + 0.75 \times \text{Receivables} + 0.50 \times \text{Inventory} - 1.00 \times \text{Total Liabilities}
+$$
+投决会绝对安全边际买入准则（按标准 NCAV 或更严苛的保守清算价值 NNWC 检验）：
+$$
+\text{Market Cap} \le \frac{2}{3} \times \text{NCAV}_{\text{standard}} \quad (\text{或更保守地 } \le \text{NNWC}) \iff \text{Margin of Safety} \ge 33.3\%
 $$
 变量定义域与参数约束：
 - $\text{Cash}, \text{Receivables}, \text{Inventory}, \text{Total Liabilities} \ge 0$。
-- $\text{NCAV} \in (-\infty, +\infty)$：只有当 $\text{NCAV} > 0$ 且远大于市值时才构成合格安全边际。
+- 标准 $\text{NCAV}$ 按账面流动资产全额扣除总负债与优先股；格雷厄姆保守清算价值（$\text{NNWC}$）则进一步将应收账款打 75 折、存货打 5 折，且两者均将固定资产计为 0。只有当清算价值 $> 0$ 且显著大于市值时才构成合格安全边际。
 
 困境反转凯利仓位约束方程：
 $$

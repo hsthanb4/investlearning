@@ -1,12 +1,45 @@
 /**
- * StockLearning - Interactive Financial & Quantitative Visualization Engines
- * 5 Full Native Canvas/SVG/JS Interactive Visualizers:
+ * InvestLearning - Interactive Financial & Quantitative Visualization Engines
+ * Theme-aware Canvas/SVG/JS Visualizers (Light & Dark Mode Contrast Verified):
  * 1. Candlestick & Technical Indicators (OHLC, MA, Bollinger, MACD, RSI, Crosshair HUD)
  * 2. Limit Order Book (LOB) Depth Ladder & Interactive Trading Simulator
  * 3. Markowitz Efficient Frontier & Monte Carlo Portfolio Optimizer
  * 4. Kelly Criterion & Monte Carlo Wealth/Ruin Simulator
  * 5. DCF Cash Flow Discounting & Sensitivity Heatmap Engine
+ * 6. DuPont Three-Factor Diagnostic Engine
+ * 7. Trading Friction & High Turnover Decay Simulator
+ * 8. CBOE VIX Term-Structure Regime Simulator (Educational)
  */
+
+function getChartPalette() {
+  const root = document.documentElement;
+  const styles = typeof getComputedStyle === "function" ? getComputedStyle(root) : null;
+  const readVar = (name, fallback) => {
+    if (!styles) return fallback;
+    const v = styles.getPropertyValue(name).trim();
+    return v || fallback;
+  };
+  const isDark = root.getAttribute("data-theme") === "dark";
+  return {
+    isDark,
+    textPrimary: readVar("--text-primary", isDark ? "#fafafa" : "#09090b"),
+    textSecondary: readVar("--text-secondary", isDark ? "#a1a1aa" : "#3f3f46"),
+    textMuted: readVar("--text-muted", isDark ? "#8b8e9b" : "#71717a"),
+    bgCard: readVar("--bg-card", isDark ? "#111216" : "#ffffff"),
+    bgSubtle: readVar("--bg-tertiary", isDark ? "#18191f" : "#f4f4f5"),
+    borderSubtle: readVar("--border-subtle", isDark ? "rgba(255,255,255,0.08)" : "rgba(9,9,11,0.08)"),
+    borderStrong: readVar("--border-strong", isDark ? "rgba(255,255,255,0.22)" : "rgba(9,9,11,0.22)"),
+    accent: readVar("--accent", isDark ? "#60a5fa" : "#0f2942"),
+    emerald: readVar("--status-emerald", isDark ? "#2dd4bf" : "#0f766e"),
+    amber: readVar("--status-amber", isDark ? "#fbbf24" : "#b45309"),
+    crimson: readVar("--status-crimson", isDark ? "#f87171" : "#b91c1c"),
+    grid: isDark ? "rgba(255, 255, 255, 0.09)" : "rgba(9, 9, 11, 0.09)",
+    zeroLine: isDark ? "rgba(255, 255, 255, 0.28)" : "rgba(9, 9, 11, 0.28)",
+    crosshair: isDark ? "rgba(255, 255, 255, 0.42)" : "rgba(9, 9, 11, 0.36)",
+    badgeBg: isDark ? "#18191f" : "#0f2942",
+    badgeInk: "#fafafa",
+  };
+}
 
 // ===================================================================
 // 1. Candlestick & Technical Indicators Interactive Visualizer
@@ -241,8 +274,10 @@ class KLineVisualizer {
     const priceToY = (p) => pad.top + (1 - (p - minPrice) / (maxPrice - minPrice)) * mainH;
     const volToH = (v) => (v / (maxVol || 1)) * (mainH * 0.22);
 
+    const pal = getChartPalette();
+
     // 1. Grid Lines
-    ctx.strokeStyle = "#1e293b";
+    ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       let py = pad.top + (mainH / 4) * i;
@@ -253,7 +288,7 @@ class KLineVisualizer {
 
       // Right axis labels
       let val = maxPrice - ((maxPrice - minPrice) / 4) * i;
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = pal.textMuted;
       ctx.font = "10px JetBrains Mono, monospace";
       ctx.textAlign = "left";
       ctx.fillText(val.toFixed(2), w - pad.right + 6, py + 3);
@@ -357,7 +392,7 @@ class KLineVisualizer {
       const macdToY = (v) => subTop + (subH / 2) - (v / maxM) * (subH / 2);
 
       // Zero line
-      ctx.strokeStyle = "#334155";
+      ctx.strokeStyle = pal.zeroLine;
       ctx.beginPath();
       ctx.moveTo(pad.left, subTop + subH / 2);
       ctx.lineTo(w - pad.right, subTop + subH / 2);
@@ -390,7 +425,7 @@ class KLineVisualizer {
       drawSubLine("macdDea", "#f59e0b");
       
       // Label
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = pal.textMuted;
       ctx.font = "10px JetBrains Mono";
       ctx.fillText("MACD (12,26,9)", pad.left + 8, subTop + 14);
     } else {
@@ -422,7 +457,7 @@ class KLineVisualizer {
       }
       ctx.stroke();
 
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = pal.textMuted;
       ctx.font = "10px JetBrains Mono";
       ctx.fillText("RSI (14)", pad.left + 8, subTop + 14);
     }
@@ -433,7 +468,7 @@ class KLineVisualizer {
       let d = this.data[this.hoverIndex];
       let cy = priceToY(d.close);
 
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+      ctx.strokeStyle = pal.crosshair;
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
 
@@ -451,17 +486,17 @@ class KLineVisualizer {
       ctx.setLineDash([]);
 
       // Floating Price Badge on Right Axis
-      ctx.fillStyle = "#2563eb";
+      ctx.fillStyle = pal.accent;
       ctx.fillRect(w - pad.right, cy - 10, pad.right, 20);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = pal.isDark ? "#09090b" : "#ffffff";
       ctx.font = "10px JetBrains Mono";
       ctx.textAlign = "center";
       ctx.fillText(d.close.toFixed(2), w - pad.right / 2, cy + 3);
 
       // Date Badge on Bottom Axis
-      ctx.fillStyle = "#1e293b";
+      ctx.fillStyle = pal.badgeBg;
       ctx.fillRect(cx - 35, h - pad.bottom, 70, 18);
-      ctx.fillStyle = "#cbd5e1";
+      ctx.fillStyle = pal.badgeInk;
       ctx.fillText(d.date.slice(5), cx, h - pad.bottom + 13);
     }
   }
@@ -798,15 +833,17 @@ class MarkowitzOptimizer {
     const volToX = (v) => pad.left + (v / maxVol) * (w - pad.left - pad.right);
     const retToY = (r) => (h - pad.bottom) - ((r - minRet) / (maxRet - minRet)) * (h - pad.top - pad.bottom);
 
+    const pal = getChartPalette();
+
     // Grid & Axes
-    ctx.strokeStyle = "#1e293b";
+    ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 5; i++) {
       let v = (maxVol / 5) * i;
       let x = volToX(v);
       ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, h - pad.bottom); ctx.stroke();
-      ctx.fillStyle = "#64748b";
-      ctx.font = "10px JetBrains Mono";
+      ctx.fillStyle = pal.textMuted;
+      ctx.font = "10px JetBrains Mono, monospace";
       ctx.textAlign = "center";
       ctx.fillText((v * 100).toFixed(0) + "%", x, h - pad.bottom + 15);
     }
@@ -814,47 +851,53 @@ class MarkowitzOptimizer {
       let r = minRet + ((maxRet - minRet) / 4) * i;
       let y = retToY(r);
       ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-      ctx.fillStyle = "#64748b";
-      ctx.font = "10px JetBrains Mono";
+      ctx.fillStyle = pal.textMuted;
+      ctx.font = "10px JetBrains Mono, monospace";
       ctx.textAlign = "right";
       ctx.fillText((r * 100).toFixed(1) + "%", pad.left - 8, y + 4);
     }
 
     // Axis Titles
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "11px system-ui";
-    ctx.fillText("年化预期收益率 E(R)", pad.left + 50, pad.top - 12);
-    ctx.fillText("组合波动率 σ", w - pad.right - 20, h - pad.bottom + 30);
+    ctx.fillStyle = pal.textSecondary;
+    ctx.font = "600 11px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("年化预期收益率 E(R)", pad.left + 4, pad.top - 10);
+    ctx.textAlign = "right";
+    ctx.fillText("组合波动率 σ", w - pad.right, h - 8);
 
     // Draw Portfolios (Scatter Dots)
     for (let p of this.portfolios) {
       let x = volToX(p.vol);
       let y = retToY(p.ret);
       let s = p.sharpe;
-      // Color gradient by Sharpe
-      let r = Math.min(255, Math.floor(Math.max(0, s - 0.2) * 200));
-      let g = Math.min(255, Math.floor(Math.max(0, s) * 180));
-      let b = 255 - Math.min(200, Math.floor(s * 150));
-      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.4)`;
+      let norm = Math.max(0, Math.min(1, (s - 0.1) / 0.8));
+      ctx.fillStyle = pal.isDark
+        ? `rgba(${Math.round(96 + norm * 140)}, ${Math.round(165 + norm * 50)}, ${Math.round(250 - norm * 140)}, 0.45)`
+        : `rgba(${Math.round(15 + norm * 30)}, ${Math.round(41 + norm * 90)}, ${Math.round(95 + norm * 80)}, 0.34)`;
       ctx.beginPath();
       ctx.arc(x, y, 2.5, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Draw Individual Assets
+    ctx.textAlign = "left";
     const drawAssetDot = (ret, vol, label, color) => {
       let x = volToX(vol), y = retToY(ret);
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.arc(x, y, 5.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "bold 10px system-ui";
-      ctx.fillText(label, x + 8, y + 3);
+      ctx.strokeStyle = pal.bgCard;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = pal.textPrimary;
+      ctx.font = "600 10px system-ui, sans-serif";
+      const labelX = x + 8 > w - 85 ? x - 74 : x + 8;
+      ctx.fillText(label, labelX, y + 3);
     };
-    drawAssetDot(this.retA, this.volA, "资产A(股票)", "#f43f5e");
-    drawAssetDot(this.retB, this.volB, "资产B(国债)", "#38bdf8");
-    drawAssetDot(this.retC, this.volC, "资产C(黄金)", "#f59e0b");
+    drawAssetDot(this.retA, this.volA, "资产A(股票)", pal.crimson);
+    drawAssetDot(this.retB, this.volB, "资产B(国债)", pal.accent);
+    drawAssetDot(this.retC, this.volC, "资产C(黄金)", pal.amber);
 
     // Draw CAL (Capital Allocation Line)
     if (this.tangency) {
@@ -863,37 +906,43 @@ class MarkowitzOptimizer {
       let tanX = volToX(this.tangency.vol);
       let tanY = retToY(this.tangency.ret);
 
-      ctx.strokeStyle = "#fbbf24";
+      ctx.strokeStyle = pal.amber;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(rfX, rfY);
-      // extend CAL
-      let slope = (tanY - rfY) / (tanX - rfX);
+      let slope = (tanY - rfY) / Math.max(0.001, tanX - rfX);
       ctx.lineTo(volToX(0.24), rfY + slope * (volToX(0.24) - rfX));
       ctx.stroke();
 
       // Tangency Portfolio Dot (Max Sharpe)
-      ctx.fillStyle = "#fbbf24";
+      ctx.fillStyle = pal.amber;
       ctx.beginPath();
-      ctx.arc(tanX, tanY, 7, 0, Math.PI * 2);
+      ctx.arc(tanX, tanY, 6.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = pal.bgCard;
       ctx.lineWidth = 2;
       ctx.stroke();
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 11px system-ui";
-      ctx.fillText(`★ 切点组合(Max Sharpe=${this.tangency.sharpe.toFixed(2)})`, tanX + 10, tanY - 6);
+      ctx.fillStyle = pal.amber;
+      ctx.font = "700 11px system-ui, sans-serif";
+      const tanLabel = `切点组合 (Max Sharpe=${this.tangency.sharpe.toFixed(2)})`;
+      const tanLabelX = tanX + 10 > w - 185 ? Math.max(pad.left + 4, tanX - 180) : tanX + 10;
+      ctx.fillText(tanLabel, tanLabelX, Math.max(pad.top + 12, tanY - 8));
     }
 
     // Minimum Variance Portfolio (MVP)
     if (this.mvp) {
       let mx = volToX(this.mvp.vol);
       let my = retToY(this.mvp.ret);
-      ctx.fillStyle = "#10b981";
+      ctx.fillStyle = pal.emerald;
       ctx.beginPath();
-      ctx.arc(mx, my, 6, 0, Math.PI * 2);
+      ctx.arc(mx, my, 5.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillText(`● MVP 最小方差`, mx + 8, my + 14);
+      ctx.strokeStyle = pal.bgCard;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = pal.emerald;
+      ctx.font = "700 10px system-ui, sans-serif";
+      ctx.fillText("MVP 最小方差", mx + 8, my + 14);
     }
   }
 }
@@ -966,9 +1015,13 @@ class KellySimulator {
         let bet = capital * f;
         let win = Math.random() < p;
         if (win) {
-          capital += bet * b;
+          capital = Math.max(0, capital + bet * b);
         } else {
-          capital -= bet;
+          capital = Math.max(0, capital - bet);
+        }
+        if (capital <= 10) {
+          capital = 0;
+          isRuined = true;
         }
         series.push(capital);
         if (capital < this.initialCapital * 0.15) isRuined = true;
@@ -980,19 +1033,30 @@ class KellySimulator {
 
     terminalWealths.sort((a, b) => a - b);
     let median = terminalWealths[Math.floor(terminalWealths.length / 2)];
+    let growthVal = f >= 1.0
+      ? -Infinity
+      : (p * Math.log(1 + b * f) + (1 - p) * Math.log(Math.max(1e-9, 1 - f)));
 
     this.stats = {
       f: f,
       optF: this.getOptimalKelly(),
       ruinRate: ((ruinedCount / this.numPaths) * 100).toFixed(1),
-      medianWealth: median.toFixed(0),
-      growthRate: (p * Math.log(1 + b * f) + (1 - p) * Math.log(Math.max(0.0001, 1 - f))).toFixed(4)
+      medianWealth: Math.max(0, median).toFixed(0),
+      growthRate: Number.isFinite(growthVal) ? growthVal.toFixed(4) : "-∞ (Ruin)"
     };
   }
 
   render() {
     this.renderPaths();
     this.renderGrowthCurve();
+    if (this.stats) {
+      const optEl = document.getElementById("kellyOptimalFVal");
+      if (optEl) optEl.textContent = (this.getOptimalKelly() * 100).toFixed(1) + "%";
+      const ruinEl = document.getElementById("kellyRuinRateVal");
+      if (ruinEl) ruinEl.textContent = this.stats.ruinRate + "%";
+      const medEl = document.getElementById("kellyMedianVal");
+      if (medEl) medEl.textContent = "$" + (+this.stats.medianWealth).toLocaleString();
+    }
   }
 
   renderPaths() {
@@ -1002,6 +1066,7 @@ class KellySimulator {
     const h = this.canvas.height;
     ctx.clearRect(0, 0, w, h);
 
+    const pal = getChartPalette();
     const pad = { left: 60, right: 30, top: 25, bottom: 30 };
     // Log scale from $100 to $1,000,000
     const minY = 2; // 10^2 = 100
@@ -1015,20 +1080,20 @@ class KellySimulator {
     };
 
     // Log Grid
-    ctx.strokeStyle = "#1e293b";
+    ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
     for (let p = minY; p <= maxY; p++) {
       let y = wealthToY(Math.pow(10, p));
       ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-      ctx.fillStyle = "#64748b";
-      ctx.font = "10px JetBrains Mono";
+      ctx.fillStyle = pal.textMuted;
+      ctx.font = "10px JetBrains Mono, monospace";
       ctx.textAlign = "right";
       ctx.fillText("$" + Math.pow(10, p).toLocaleString(), pad.left - 8, y + 3);
     }
 
     // Initial Capital Line ($10,000)
     let initY = wealthToY(this.initialCapital);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+    ctx.strokeStyle = pal.zeroLine;
     ctx.setLineDash([3, 3]);
     ctx.beginPath(); ctx.moveTo(pad.left, initY); ctx.lineTo(w - pad.right, initY); ctx.stroke();
     ctx.setLineDash([]);
@@ -1037,10 +1102,14 @@ class KellySimulator {
     for (let path of this.paths) {
       ctx.beginPath();
       let terminal = path[path.length - 1];
-      let color = terminal > this.initialCapital ? "rgba(16, 185, 129, 0.35)" : "rgba(244, 63, 94, 0.4)";
-      if (this.strategy === "FULL_KELLY") color = "rgba(56, 189, 248, 0.4)";
+      let color = terminal > this.initialCapital
+        ? (pal.isDark ? "rgba(45, 212, 191, 0.38)" : "rgba(15, 118, 110, 0.42)")
+        : (pal.isDark ? "rgba(248, 113, 113, 0.42)" : "rgba(185, 28, 28, 0.38)");
+      if (this.strategy === "FULL_KELLY") {
+        color = pal.isDark ? "rgba(96, 165, 250, 0.42)" : "rgba(15, 41, 66, 0.38)";
+      }
       ctx.strokeStyle = color;
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.25;
 
       for (let t = 0; t <= this.numRounds; t++) {
         let x = tToX(t);
@@ -1059,39 +1128,53 @@ class KellySimulator {
     const h = this.curveCanvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    const pad = 25;
+    const pal = getChartPalette();
+    const pad = 26;
     const p = this.winRate;
     const b = this.payoffRatio;
     const optF = this.getOptimalKelly();
     const currentF = this.getBetFraction();
 
-    // Plot g(f) for f in [0, 0.9]
+    // Scale x-axis dynamically so currentF never draws outside the canvas even when currentF > 0.9
+    const maxF = Math.max(0.95, Math.min(2.2, Math.max(optF * 1.4, currentF * 1.15)));
+    const curveMaxF = Math.min(0.99, maxF);
+
     let maxG = -Infinity, minG = Infinity;
     let points = [];
-    for (let f = 0.01; f < 0.9; f += 0.01) {
+    for (let f = 0.01; f <= curveMaxF; f += 0.01) {
       let g = p * Math.log(1 + b * f) + (1 - p) * Math.log(Math.max(0.001, 1 - f));
       points.push({ f, g });
       if (g > maxG) maxG = g;
-      if (g < minG && g > -0.2) minG = g;
+      if (g < minG && g > -0.25) minG = g;
     }
-    minG = Math.min(-0.05, minG);
-    maxG = Math.max(0.05, maxG);
+    minG = Math.min(-0.06, minG);
+    maxG = Math.max(0.06, maxG);
 
-    const fToX = (f) => pad + (f / 0.9) * (w - pad * 2);
-    const gToY = (g) => (h - pad) - ((g - minG) / (maxG - minG)) * (h - pad * 2);
+    const fToX = (f) => pad + (Math.min(maxF, Math.max(0, f)) / maxF) * (w - pad * 2);
+    const gToY = (g) => (h - pad) - ((Math.max(minG, Math.min(maxG, g)) - minG) / (maxG - minG)) * (h - pad * 2);
 
     // Zero growth line
     let zy = gToY(0);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+    ctx.strokeStyle = pal.zeroLine;
+    ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(pad, zy); ctx.lineTo(w - pad, zy); ctx.stroke();
 
+    // Ruin boundary line at f = 100% when visible
+    if (maxF > 1.0) {
+      let rx = fToX(1.0);
+      ctx.strokeStyle = pal.crimson;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(rx, pad); ctx.lineTo(rx, h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
     // Growth Curve
-    ctx.strokeStyle = "#38bdf8";
+    ctx.strokeStyle = pal.accent;
     ctx.lineWidth = 2;
     ctx.beginPath();
     points.forEach((pt, i) => {
       let x = fToX(pt.f);
-      let y = gToY(Math.max(minG, pt.g));
+      let y = gToY(pt.g);
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
@@ -1099,21 +1182,34 @@ class KellySimulator {
 
     // Mark Peak (Optimal Kelly)
     let peakX = fToX(optF);
-    let peakG = p * Math.log(1 + b * optF) + (1 - p) * Math.log(1 - optF);
+    let peakG = optF < 1 ? p * Math.log(1 + b * optF) + (1 - p) * Math.log(Math.max(0.001, 1 - optF)) : minG;
     let peakY = gToY(peakG);
-    ctx.fillStyle = "#fbbf24";
+    ctx.fillStyle = pal.amber;
     ctx.beginPath(); ctx.arc(peakX, peakY, 5, 0, Math.PI * 2); ctx.fill();
 
-    // Current Bet Indicator
+    // Current Bet Indicator (always inside canvas bounds)
     let curX = fToX(currentF);
-    let curG = p * Math.log(1 + b * currentF) + (1 - p) * Math.log(Math.max(0.001, 1 - currentF));
-    let curY = gToY(Math.max(minG, curG));
-    ctx.fillStyle = "#f43f5e";
+    let curG = currentF >= 1.0
+      ? minG
+      : p * Math.log(1 + b * currentF) + (1 - p) * Math.log(Math.max(0.001, 1 - currentF));
+    let curY = gToY(curG);
+    ctx.fillStyle = pal.crimson;
     ctx.beginPath(); ctx.arc(curX, curY, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = pal.bgCard;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
 
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "10px JetBrains Mono";
-    ctx.fillText(`Optimal f*=${(optF * 100).toFixed(1)}%`, peakX - 25, peakY - 8);
+    ctx.fillStyle = pal.textPrimary;
+    ctx.font = "600 10px JetBrains Mono, monospace";
+    ctx.textAlign = "left";
+    const peakLabel = `f*=${(optF * 100).toFixed(1)}%`;
+    const peakLabelX = Math.max(pad, Math.min(w - pad - 68, peakX - 24));
+    ctx.fillText(peakLabel, peakLabelX, Math.max(pad + 8, peakY - 9));
+
+    const curLabel = `f=${(currentF * 100).toFixed(1)}%${currentF >= 1.0 ? " (Ruin)" : ""}`;
+    ctx.fillStyle = pal.crimson;
+    const curLabelX = Math.max(pad, Math.min(w - pad - 84, curX - 28));
+    ctx.fillText(curLabel, curLabelX, Math.min(h - 6, curY + 15));
   }
 }
 
@@ -1224,24 +1320,25 @@ class DCFValuationEngine {
           let diff = res.marginOfSafety;
           let isCurrentCell = isCurrentG && Math.abs(w - this.wacc) < 0.001;
 
-          // Color scale
+          // Theme-aware high-contrast color scale
+          const pal = getChartPalette();
           let bgCol = "transparent";
           let textCol = "var(--text-primary)";
           if (diff > 25) {
-            bgCol = "rgba(16, 185, 129, 0.35)";
-            textCol = "#34d399";
+            bgCol = pal.isDark ? "rgba(45, 212, 191, 0.24)" : "rgba(15, 118, 110, 0.16)";
+            textCol = pal.emerald;
           } else if (diff > 5) {
-            bgCol = "rgba(16, 185, 129, 0.18)";
-            textCol = "#10b981";
+            bgCol = pal.isDark ? "rgba(45, 212, 191, 0.14)" : "rgba(15, 118, 110, 0.09)";
+            textCol = pal.emerald;
           } else if (diff > -5) {
-            bgCol = "rgba(245, 158, 11, 0.2)";
-            textCol = "#fbbf24";
+            bgCol = pal.isDark ? "rgba(251, 191, 36, 0.16)" : "rgba(180, 83, 9, 0.1)";
+            textCol = pal.amber;
           } else if (diff > -25) {
-            bgCol = "rgba(244, 63, 94, 0.2)";
-            textCol = "#f87171";
+            bgCol = pal.isDark ? "rgba(248, 113, 113, 0.18)" : "rgba(185, 28, 28, 0.1)";
+            textCol = pal.crimson;
           } else {
-            bgCol = "rgba(244, 63, 94, 0.4)";
-            textCol = "#f43f5e";
+            bgCol = pal.isDark ? "rgba(248, 113, 113, 0.30)" : "rgba(185, 28, 28, 0.18)";
+            textCol = pal.crimson;
           }
 
           let borderStyle = isCurrentCell ? 'outline: 2px solid var(--accent-gold); box-shadow: 0 0 10px rgba(245,158,11,0.5);' : '';
@@ -1282,24 +1379,24 @@ class DupontDiagnosticEngine {
 
     let archetype = "高端品牌护城河型";
     let archeDesc = "高利润驱动，不依赖负债";
-    let diagnosis = "💡 <b>体检诊断</b>：该企业呈现典型高定价权护城河特征，ROE 扎实健康，属于优质非杠杆型造血资产。";
+    let diagnosis = `<span class="status-dot"></span> <b>体检诊断</b>：该企业呈现典型高定价权护城河特征，ROE 扎实健康，属于低杠杆内生造血模型。`;
 
     if (leverage >= 4.0) {
-      archetype = "🚨 高负债暴雷预警型";
-      archeDesc = "资产负债率超 75%，极度脆弱";
-      diagnosis = "🚨 <b>暴雷警报！</b>该企业 ROE 表面看似尚可，但几乎全靠 4 倍以上高杠杆硬撑！一旦外部利率上升或资金链稍有断裂，极易突发债务违约崩盘！";
+      archetype = "高负债脆弱警示型";
+      archeDesc = "资产负债率超 75%，抗冲击能力弱";
+      diagnosis = `<span class="status-dot status-dot-crimson"></span> <b>杠杆风险提示</b>：该企业 ROE 表面尚可，但主要依赖 4 倍以上财务杠杆拉升。若外部利率抬升或现金流收紧，偿债压力将显著放大。`;
     } else if (turnover >= 1.8 && margin <= 0.08) {
-      archetype = "Costco/薄利多销周转王";
-      archeDesc = "极高周转驱动，极致运营效率";
-      diagnosis = "💡 <b>体检诊断</b>：微利高周转商业模式。依靠闪电般的供应链周转创造丰厚 ROE，需警惕存货积压风险。";
+      archetype = "高周转效率驱动型";
+      archeDesc = "微利高周转驱动，依赖供应链效率";
+      diagnosis = `<span class="status-dot"></span> <b>体检诊断</b>：典型微利高周转商业模式（如会员制商超），依靠高效供应链周转创造 ROE，需持续跟踪存货与应收账款周转天数。`;
     } else if (margin >= 0.30 && turnover <= 0.5) {
-      archetype = "贵州茅台/奢侈暴利型";
-      archeDesc = "超高毛利，拥有自主提价权";
-      diagnosis = "💡 <b>体检诊断</b>：顶级印钞机模式！毛利率与净利率极高，即便周转较慢，无需借债加杠杆也能创造超过 25% 的卓越 ROE。";
+      archetype = "超高毛利定价权型";
+      archeDesc = "高净利率，具备显著定价权";
+      diagnosis = `<span class="status-dot"></span> <b>体检诊断</b>：高毛利与高净利率驱动模型。即便资产周转较慢，无需高杠杆亦可维持较高 ROE 水平。`;
     } else if (margin < 0.04 && turnover < 0.5) {
-      archetype = "⚠️ 僵尸企业/资本黑洞";
-      archeDesc = "低利润且低周转，毁灭价值";
-      diagnosis = "⚠️ <b>资本黑洞警报</b>：主业既赚不到钱又卖不动货，资本回报率跑不赢银行利息，属于典型的毁灭股东财富的平庸资产。";
+      archetype = "低效资本回报警示型";
+      archeDesc = "低利润且低周转，资本效率偏弱";
+      diagnosis = `<span class="status-dot status-dot-amber"></span> <b>资本效率提示</b>：主营盈利能力与资产周转率双低，资本回报水平弱于无风险收益率基准，需警惕长期资本侵蚀风险。`;
     }
 
     return { margin, turnover, leverage, roe, debtRatio, archetype, archeDesc, diagnosis };
@@ -1328,7 +1425,7 @@ class DupontDiagnosticEngine {
 
     const debtSub = document.getElementById("dupontDebtSub");
     if (debtSub) {
-      debtSub.textContent = res.debtRatio > 70 ? "🚨 负债率过高，风险极大" : (res.debtRatio < 30 ? "🟢 负债率极低，固若金汤" : "财务杠杆处于常态区间");
+      debtSub.textContent = res.debtRatio > 70 ? "负债率偏高（>70%），需警惕偿债压力" : (res.debtRatio < 30 ? "负债率偏低（<30%），资产负债表稳健" : "财务杠杆处于常态区间");
     }
 
     const archVal = document.getElementById("dupontArchetype");
@@ -1374,13 +1471,14 @@ class FrictionSimulator {
     else if (this.turnoverMode === "MONTHLY") tradesPerYear = 12;
     else if (this.turnoverMode === "QUARTERLY") tradesPerYear = 4;
 
-    const buyComm = Math.max(5, this.orderSize * this.commissionRate);
-    const sellComm = Math.max(5, this.orderSize * this.commissionRate);
-    const stamp = this.orderSize * this.stampDuty;
-    const slip = this.orderSize * this.slippage * 2; // 双边滑点
+    const effectiveInitialNotional = Math.min(this.orderSize, this.capital);
+    const initBuyComm = effectiveInitialNotional > 0 ? Math.max(5, effectiveInitialNotional * this.commissionRate) : 0;
+    const initSellComm = effectiveInitialNotional > 0 ? Math.max(5, effectiveInitialNotional * this.commissionRate) : 0;
+    const initStamp = effectiveInitialNotional * this.stampDuty;
+    const initSlip = effectiveInitialNotional * this.slippage * 2; // 双边滑点
 
-    const roundTripFriction = buyComm + sellComm + stamp + slip;
-    const frictionRatePerTrade = roundTripFriction / Math.max(1, this.orderSize);
+    const roundTripFriction = initBuyComm + initSellComm + initStamp + initSlip;
+    const frictionRatePerTrade = roundTripFriction / Math.max(1, effectiveInitialNotional);
 
     let equityActive = this.capital;
     let equityPassive = this.capital;
@@ -1390,9 +1488,22 @@ class FrictionSimulator {
     const tradesPerDay = tradesPerYear / 240;
     let totalFrictionPaid = 0;
 
+    // Accurately apply per-order minimum 5 RMB commission + proportional duty/slippage
+    // strictly against actual traded notional min(orderSize, equityActive)
     for (let d = 1; d <= 240; d++) {
-      let tradesToday = tradesPerDay;
-      let lossToday = equityActive * frictionRatePerTrade * tradesToday;
+      if (equityActive <= 0) {
+        curveActive.push(0);
+        curvePassive.push(equityPassive);
+        continue;
+      }
+      const tradedNotional = Math.min(this.orderSize, equityActive);
+      const buyComm = Math.max(5, tradedNotional * this.commissionRate);
+      const sellComm = Math.max(5, tradedNotional * this.commissionRate);
+      const stamp = tradedNotional * this.stampDuty;
+      const slip = tradedNotional * this.slippage * 2;
+      const roundTripCost = buyComm + sellComm + stamp + slip;
+
+      const lossToday = Math.min(equityActive, roundTripCost * tradesPerDay);
       equityActive = Math.max(0, equityActive - lossToday);
       totalFrictionPaid += lossToday;
 
@@ -1423,7 +1534,7 @@ class FrictionSimulator {
     if (elTotalLoss) elTotalLoss.textContent = `¥${res.totalFrictionPaid.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
 
     const elLossPct = document.getElementById("frictionLossPct");
-    if (elLossPct) elLossPct.textContent = `蒸发本金 ${res.lossRatio.toFixed(1)}%`;
+    if (elLossPct) elLossPct.textContent = `年化摩擦损耗 ${res.lossRatio.toFixed(1)}%`;
 
     const elRemain = document.getElementById("frictionRemaining");
     if (elRemain) elRemain.textContent = `¥${res.finalEquity.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
@@ -1432,7 +1543,7 @@ class FrictionSimulator {
     if (elRemainPct) elRemainPct.textContent = `剩余本金 ${res.remainingRatio.toFixed(1)}%`;
 
     const elRate = document.getElementById("frictionRatePerRound");
-    if (elRate) elRate.textContent = `${(res.frictionRatePerTrade * 100).toFixed(2)}% / 双边`;
+    if (elRate) elRate.textContent = `${(res.frictionRatePerTrade * 100).toFixed(2)}% / 单笔双边 (¥${res.roundTripFriction.toFixed(1)})`;
 
     if (!this.ctx || !this.canvas) return;
     const ctx = this.ctx;
@@ -1440,15 +1551,16 @@ class FrictionSimulator {
     const h = this.canvas.height;
     ctx.clearRect(0, 0, w, h);
 
+    const pal = getChartPalette();
     const pad = { left: 60, right: 25, top: 20, bottom: 25 };
-    const maxVal = this.capital * 1.05;
+    const maxVal = Math.max(1, this.capital * 1.05);
     const minVal = 0;
 
     const xPos = (t) => pad.left + (t / 240) * (w - pad.left - pad.right);
     const yPos = (v) => (h - pad.bottom) - ((v - minVal) / (maxVal - minVal)) * (h - pad.top - pad.bottom);
 
     // Grid lines
-    ctx.strokeStyle = "rgba(113, 115, 125, 0.15)";
+    ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       let y = pad.top + (i / 4) * (h - pad.top - pad.bottom);
@@ -1458,14 +1570,15 @@ class FrictionSimulator {
       ctx.stroke();
 
       let val = maxVal - (i / 4) * (maxVal - minVal);
-      ctx.fillStyle = "#71737D";
+      ctx.fillStyle = pal.textMuted;
       ctx.font = "10px JetBrains Mono, monospace";
-      ctx.fillText(`¥${(val/1000).toFixed(0)}k`, 10, y + 4);
+      ctx.textAlign = "left";
+      ctx.fillText(`¥${(val/1000).toFixed(0)}k`, 8, y + 4);
     }
 
-    // Passive benchmark line (dotted slate)
+    // Passive benchmark line
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = "#71737D";
+    ctx.strokeStyle = pal.zeroLine;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(xPos(0), yPos(this.capital));
@@ -1473,8 +1586,8 @@ class FrictionSimulator {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Active decay curve (Oxford red/brick if high loss, marine blue if low)
-    ctx.strokeStyle = res.lossRatio > 30 ? "#A83A32" : "#1E3A5F";
+    const curveColor = res.lossRatio > 15 ? pal.crimson : pal.accent;
+    ctx.strokeStyle = curveColor;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     res.curveActive.forEach((v, i) => {
@@ -1486,7 +1599,9 @@ class FrictionSimulator {
     ctx.stroke();
 
     // Fill area under active curve
-    ctx.fillStyle = res.lossRatio > 30 ? "rgba(168, 58, 50, 0.08)" : "rgba(30, 58, 95, 0.08)";
+    ctx.fillStyle = res.lossRatio > 15
+      ? (pal.isDark ? "rgba(248, 113, 113, 0.14)" : "rgba(185, 28, 28, 0.08)")
+      : (pal.isDark ? "rgba(96, 165, 250, 0.14)" : "rgba(15, 41, 66, 0.08)");
     ctx.beginPath();
     ctx.moveTo(xPos(0), yPos(minVal));
     res.curveActive.forEach((v, i) => ctx.lineTo(xPos(i), yPos(v)));
@@ -1497,7 +1612,7 @@ class FrictionSimulator {
     // End point marker
     let lastX = xPos(240);
     let lastY = yPos(res.finalEquity);
-    ctx.fillStyle = res.lossRatio > 30 ? "#A83A32" : "#1E3A5F";
+    ctx.fillStyle = curveColor;
     ctx.beginPath();
     ctx.arc(lastX, lastY, 4, 0, Math.PI * 2);
     ctx.fill();
@@ -1505,7 +1620,7 @@ class FrictionSimulator {
 }
 
 // ===================================================================
-// 8. CBOE VIX Volatility Regime & Forward Return Simulator
+// 8. CBOE VIX Term-Structure & Volatility Regime Analyzer (Educational)
 // ===================================================================
 class VixRegimeSimulator {
   constructor(levelInputId, termModeName) {
@@ -1517,37 +1632,65 @@ class VixRegimeSimulator {
   calculate() {
     const vix = parseFloat(this.levelInput?.value || 20.0);
     const isBackwardation = document.querySelector(`input[name="${this.termModeName}"]:checked`)?.value === "BACKWARDATION";
+    const disclaimer = "（教学声明：以上为历史波动率期限结构特征的定性机制演示，非实时预测，不构成任何投资或择时建议。）";
 
-    let regime = "常态平稳运行期";
-    let winRate = "62.4%";
-    let avgReturn = "+11.2%";
-    let advice = "🟢 <b>持仓建议</b>：市场波动率处于常态区间，无系统性去杠杆危机，按照个股基本面与价格行为正常持仓。";
+    let regime = "常态平稳 · 温和升水";
+    let regimeShort = "常态升水";
+    let termProfile = "Contango (远月 > 近月)";
+    let volRiskBand = "常态风险敞口";
+    let advice = `<span class="status-dot"></span> <b>体制机制分析</b>：VIX 处于 13–25 常态区间且期限结构保持升水（Contango），说明短期对冲需求温和、做市商隐含波动率定价平稳。${disclaimer}`;
 
     if (vix >= 38.0) {
       if (isBackwardation) {
-        regime = "🚨 极度恐慌·历史级黄金坑 ★";
-        winRate = "94.5%";
-        avgReturn = "+28.4%";
-        advice = "🔥 <b>决策建议：别人恐惧我贪婪！</b>VIX 突破 38 且近远月深度倒挂，意味着机构正在被动强制平仓割肉！历史大数定律证明：此时分三批抄底宽基 ETF（如沪深300 / 标普500），未来 1 年胜率高达 <b>94.5%</b>！";
+        regime = "极端压力 · 期限深度倒挂";
+        regimeShort = "极端压力倒挂";
+        termProfile = "Steep Backwardation (近月 >> 远月)";
+        volRiskBand = "高波动·流动性去杠杆区";
+        advice = `<span class="status-dot status-dot-crimson"></span> <b>体制机制分析</b>：VIX 高于 38 且近远月深度倒挂（Backwardation），历史上通常对应急性去杠杆与短期对冲买盘集中涌入阶段（如 2008 / 2020 危机窗口）。此类阶段隐含波动率均值回归特征显著，但短期二次下行尾部风险同样极高，风控建模须严格限制杠杆与仓位集中度。${disclaimer}`;
       } else {
-        regime = "🔴 恐慌踩踏期";
-        winRate = "81.2%";
-        avgReturn = "+19.8%";
-        advice = "🟡 <b>决策建议</b>：波动率处于极高位，但期限结构未完全倒挂，建议分批试探性建仓，留足后手资金。";
+        regime = "高波震荡 · 远月仍具溢价";
+        regimeShort = "高波升水";
+        termProfile = "Elevated Contango (远月 > 近月)";
+        volRiskBand = "高波动·持续不确定区";
+        advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析</b>：现货 VIX 处于 38 以上高位，但远月合约仍高于近月（Contango），说明市场预期高波动可能持续而非一次性脉冲出清。期权买方需关注高隐含波动率下的时间价值（Theta）与波动率回落（Vega）损耗。${disclaimer}`;
+      }
+    } else if (vix >= 25.0) {
+      if (isBackwardation) {
+        regime = "短期事件冲击 · 期限倒挂";
+        regimeShort = "事件冲击倒挂";
+        termProfile = "Event Backwardation (近月 > 远月)";
+        volRiskBand = "中高波动·短期对冲溢价";
+        advice = `<span class="status-dot status-dot-crimson"></span> <b>体制机制分析</b>：VIX 位于 25–38 区间且出现期限倒挂，通常反映近期存在明确的宏观事件或流动性扰动（如 FOMC、地缘冲击），近月期权隐含波动率被显著推高。研究框架中常将其与信用利差（Baa−10Y）交叉验证以区分短期扰动与系统性风险。${disclaimer}`;
+      } else {
+        regime = "偏高波动 · 升水缓冲";
+        regimeShort = "偏高波动升水";
+        termProfile = "Contango (远月 > 近月)";
+        volRiskBand = "中高波动·审慎风控区";
+        advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析</b>：VIX 处于 25–38 偏高区间，但期限结构维持升水，说明市场对中长期波动率预期高于现货，尚未演化为急性恐慌踩踏。组合风控上通常体现为波动率目标（Vol-Targeting）模型自动下调名义敞口。${disclaimer}`;
       }
     } else if (vix <= 13.0) {
-      regime = "🟡 极度自满狂热期";
-      winRate = "48.2%";
-      avgReturn = "+4.5%";
-      advice = "⚠️ <b>警报建议：暴风雨前的平静！</b>全市场人人狂热自满，防备极低，期权认沽保费极度便宜。建议兑现部分高估值浮盈，花 1% 极小成本买入虚值 Put 锁死暴跌保险！";
-    } else if (vix > 25.0 && vix < 38.0) {
-      regime = "🟡 震荡避险警惕期";
-      winRate = "54.0%";
-      avgReturn = "+7.8%";
-      advice = "🟡 <b>决策建议</b>：市场避险情绪升温，适度收缩弹性仓位，增配防御性红利与短期国债。";
+      if (isBackwardation) {
+        regime = "低波区间 · 近月结构倒挂";
+        regimeShort = "低波结构异动";
+        termProfile = "Flat / Mild Backwardation";
+        volRiskBand = "低基数·事件定价异动";
+        advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析</b>：整体 VIX 低于 13 处于历史低分位，却出现近月高于远月的反常结构，通常对应极端低波环境下的特定近月事件风险定价，需警惕波动率由低基数向上脉冲的非线性凸性风险。${disclaimer}`;
+      } else {
+        regime = "极低波动 · 陡峭升水";
+        regimeShort = "低波陡峭升水";
+        termProfile = "Steep Contango (远月 >> 近月)";
+        volRiskBand = "低波自满·廉价尾部对冲窗";
+        advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析</b>：VIX 低于 13 且期限结构呈陡峭升水，历史上对应低实际波动率与高自满度阶段。该环境下保护性期权的隐含波动率成本处于相对低位，而波动率卖方策略的盈亏比往往明显收窄。${disclaimer}`;
+      }
+    } else if (isBackwardation) {
+      regime = "常态区间 · 近月异动倒挂";
+      regimeShort = "常态近月倒挂";
+      termProfile = "Near-Term Backwardation";
+      volRiskBand = "常态基数·局部紧张信号";
+      advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析</b>：现货 VIX 虽仍在 13–25 常态区间，但期限结构已转为近月高于远月（Backwardation），属于典型的早期压力或关键事件窗口信号，需重点观察现货波动率是否进一步突破 25 阈值。${disclaimer}`;
     }
 
-    return { vix, isBackwardation, regime, winRate, avgReturn, advice };
+    return { vix, isBackwardation, regime, regimeShort, termProfile, volRiskBand, advice };
   }
 
   render() {
@@ -1557,18 +1700,32 @@ class VixRegimeSimulator {
     if (lvlVal) lvlVal.textContent = res.vix.toFixed(1);
 
     const elRegime = document.getElementById("vixRegimeTitle");
-    if (elRegime) elRegime.innerHTML = res.regime;
+    if (elRegime) elRegime.textContent = res.regime;
 
     const elWin = document.getElementById("vixWinRate");
-    if (elWin) elWin.textContent = res.winRate;
+    if (elWin) {
+      elWin.textContent = res.termProfile;
+      const box = elWin.closest(".result-kpi-box");
+      const lbl = box?.querySelector(".result-kpi-label");
+      const sub = box?.querySelector(".result-kpi-sub");
+      if (lbl) lbl.textContent = "波动率期限结构状态";
+      if (sub) sub.textContent = res.isBackwardation ? "近月隐含波动率高于远月" : "远月隐含波动率高于近月";
+    }
 
     const elRet = document.getElementById("vixAvgReturn");
-    if (elRet) elRet.textContent = res.avgReturn;
+    if (elRet) {
+      elRet.textContent = res.volRiskBand;
+      const box = elRet.closest(".result-kpi-box");
+      const lbl = box?.querySelector(".result-kpi-label");
+      const sub = box?.querySelector(".result-kpi-sub");
+      if (lbl) lbl.textContent = "历史波动率体制分类";
+      if (sub) sub.textContent = "定性教学机制参考 · 非收益预测";
+    }
 
     const elAdv = document.getElementById("vixAdviceBox");
     if (elAdv) elAdv.innerHTML = res.advice;
 
     const badge = document.getElementById("vixRegimeBadge");
-    if (badge) badge.textContent = `市场状态：${res.regime.split("·")[0].replace(/[🚨🟡🟢🔴🔥⚠️\s]/g, "")}`;
+    if (badge) badge.textContent = `波动率体制：${res.regimeShort}`;
   }
 }

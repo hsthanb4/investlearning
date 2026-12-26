@@ -11,22 +11,26 @@ r"""
 - **[变分优化平衡]**：Almgren-Chriss (2000) 框架通过在“期望执行滑点成本”与“未执行持仓波动方差”之间建立拉格朗日效用权衡，推导出最优前置执行轨迹。
 :::
 
-- **[理论模型：市场冲击的物理分解]**：
+- **[理论模型：市场冲击的物理分解（永久累积 vs 单片临时）]**：
 
 $$
-\text{Total Impact}(v_k) = g(v_k) + h(v_k) = \gamma \cdot v_k + \eta \cdot v_k
+S_k = S_{k-1} + \sigma \sqrt{\tau}\,\xi_k - \tau\, g(v_k), \quad g(v_k) = \gamma v_k
+$$
+$$
+\tilde{S}_k = S_{k-1} - h(v_k), \quad h(v_k) = \varepsilon \operatorname{sgn}(v_k) + \eta v_k
 $$
 
 - **[变量定义域与物理意义]**：
-  - $g(v_k) = \gamma v_k$：永久冲击项。透露了知情交易者的私人信息，做市商永久性上修公允价值，该冲击随时间不可逆。
-  - $h(v_k) = \eta v_k$（或平方根法则 $\eta \sqrt{v_k}$）：临时冲击项。单笔子单在微观瞬间消耗局部深度产生的瞬时溢价，随后随做市商回补挂单而迅速均值回归。
+  - $v_k = n_k / \tau$：第 $k$ 个时间片的交易速率。
+  - 永久冲击 $g(v_k) = \gamma v_k$：改变市场基准中间价 $S_k$，并**持续累积作用于全部剩余未执行仓位** $x_k$，透露了知情交易者的私人信息，随时间不可逆。
+  - 临时冲击 $h(v_k) = \varepsilon \operatorname{sgn}(v_k) + \eta v_k$（或非线性平方根法则 $\eta \sqrt{|v_k|}\operatorname{sgn}(v_k)$）：**仅作用于当前第 $k$ 个子单的成交均价 $\tilde{S}_k$**，由固定买卖半价差/手续费项 $\varepsilon \operatorname{sgn}(v_k)$ 与瞬时流动性消耗项 $\eta v_k$ 组成，不影响后续时间片的均衡价格。
 
 - **[Almgren-Chriss (2000) 最优拆单数学解析解]**：
   - 设总交易量为 $X$，拆分为 $N$ 个时间步，步长 $\tau$，总时长 $T = N\tau$。持仓轨迹满足 $x_0 = X, x_N = 0$。
-  - 目标是最小化拉格朗日效用函数：
+  - 目标是最小化拉格朗日效用函数（含永久累积项 $\frac{1}{2}\gamma X^2$、固定价差项 $\varepsilon X$ 与单片临时项，其中 $\tilde{\eta} = \eta - \frac{1}{2}\gamma\tau$）：
 
 $$
-\min_{\{x_k\}} U(x) = \mathbb{E}[x] + \lambda V[x] = \frac{1}{2} \gamma X^2 + \eta \sum_{k=1}^N \frac{(x_{k-1} - x_k)^2}{\tau} + \lambda \sigma^2 \tau \sum_{k=1}^N x_k^2
+\min_{\{x_k\}} U(x) = \mathbb{E}[x] + \lambda V[x] = \frac{1}{2} \gamma X^2 + \varepsilon X + \tilde{\eta} \sum_{k=1}^N \frac{(x_{k-1} - x_k)^2}{\tau} + \lambda \sigma^2 \tau \sum_{k=1}^N x_k^2
 $$
 
 - **[变量定义域与解析轨迹]**：

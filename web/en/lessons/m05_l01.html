@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v42">
-  <script defer src="../../js/funnel-telemetry.js?v=20261225_v42"></script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261225_v43">
+  <script defer src="../../js/funnel-telemetry.js?v=20261225_v43"></script>
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
@@ -37,16 +37,32 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../index.html">English Hub</a>
+        <a href="../index.html#curriculum">Curriculum</a>
+        <a href="../../lab/index.html">Quant Lab</a>
         <a href="../index.html#deepdives" class="active">Deep Dives</a>
-        <a href="#playground">Python Lab</a>
         <a href="#mcp-snippet">Quant MCP</a>
+        <a href="../pricing.html">Pricing</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../../lessons/m05_l01.html" class="ed-pill-link">Bilingual Page</a>
+        <a href="../../index.html?lang=zh#m05_l01" class="ed-pill-link">中文 / EN</a>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html">English Hub</a>
+        <a href="../index.html#curriculum">Curriculum</a>
+        <a href="../../lab/index.html">Quant Lab</a>
+        <a href="../index.html#deepdives" class="active">Deep Dives</a>
+        <a href="#playground">Python Playground</a>
+        <a href="#mcp-snippet">Quant MCP</a>
+        <a href="../pricing.html">Pricing</a>
+        <a href="../../index.html?lang=zh#m05_l01">中文主站 (Interactive Lesson)</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">
@@ -259,6 +275,24 @@ print(&quot;All cross-sectional multi-factor IC/IR and neutralization assertions
           syncIcon();
         });
       }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
+        });
+      }
     })();
   </script>
 
@@ -294,16 +328,27 @@ print(&quot;All cross-sectional multi-factor IC/IR and neutralization assertions
         return Array.from(pkgs);
       }
 
+      function withTimeout(promise, ms, msg) {
+        var timer = null;
+        var timeout = new Promise(function(_, reject) {
+          timer = setTimeout(function() { reject(new Error(msg)); }, ms);
+        });
+        return Promise.race([promise, timeout]).finally(function() {
+          if (timer !== null) clearTimeout(timer);
+        });
+      }
+
       function loadScript() {
         if (typeof window.loadPyodide === 'function') return Promise.resolve();
-        return new Promise(function(resolve, reject) {
+        var p = new Promise(function(resolve, reject) {
           var s = document.createElement('script');
           s.src = PY_CDN + 'pyodide.js';
           s.async = true;
           s.onload = resolve;
-          s.onerror = function() { reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
+          s.onerror = function() { s.remove(); reject(new Error('Failed to load Pyodide CDN script (offline or blocked).')); };
           document.head.appendChild(s);
         });
+        return withTimeout(p, 25000, 'Timed out after 25s loading Pyodide CDN script.');
       }
 
       async function ensurePyodide() {
@@ -313,7 +358,11 @@ print(&quot;All cross-sectional multi-factor IC/IR and neutralization assertions
             setStatus('Downloading Pyodide WASM...');
             await loadScript();
             setStatus('Initializing Python runtime...');
-            pyodideInstance = await window.loadPyodide({ indexURL: PY_CDN });
+            pyodideInstance = await withTimeout(
+              window.loadPyodide({ indexURL: PY_CDN }),
+              45000,
+              'Timed out after 45s initializing Pyodide WASM runtime.'
+            );
             return pyodideInstance;
           })().catch(function(err) { pyodidePromise = null; throw err; });
         }

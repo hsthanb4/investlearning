@@ -13,7 +13,7 @@ r"""
 - **[Beneish M-Score 八变量概率模型数学方程]**：
 
 $$
-M = -4.84 + 0.920 \cdot \text{DSRI} + 0.528 \cdot \text{GMI} + 0.404 \cdot \text{AQI} + 0.892 \cdot \text{SGI} + 0.115 \cdot \text{DEPI} - 0.172 \cdot \text{SGAI} + 4.037 \cdot \text{TATA} + 0.0327 \cdot \text{LVGI}
+M = -4.84 + 0.920 \cdot \text{DSRI} + 0.528 \cdot \text{GMI} + 0.404 \cdot \text{AQI} + 0.892 \cdot \text{SGI} + 0.115 \cdot \text{DEPI} - 0.172 \cdot \text{SGAI} + 4.679 \cdot \text{TATA} - 0.327 \cdot \text{LVGI}
 $$
 
 - **[八大分项指数定义与经济学逻辑]**：
@@ -24,7 +24,7 @@ $$
   - **[5. DEPI (折旧放缓指数)]**：$\text{DEPI} > 1$ 提示企业人为延长折旧年限以少提折旧虚增当期利润。
   - **[6. SGAI (期间费用指数)]**：监控销售及管理费用失调。
   - **[7. LVGI (杠杆跳升指数)]**：负债率攀升增加违约破产风险。
-  - **[8. TATA (总应计项比率)]**：$\text{TATA} = \frac{\text{Net Income}_t - \text{CFO}_t}{\text{Total Assets}_t}$。核心盈余质量指标，权重高达 +4.037。
+  - **[8. TATA (总应计项比率)]**：$\text{TATA} = \frac{\text{Net Income}_t - \text{CFO}_t}{\text{Total Assets}_t}$。核心盈余质量指标，权重高达 +4.679。
 
 - **[判别准则与阈值界限]**：
   - 基准阈值：$M_{\text{threshold}} = -1.78$。
@@ -39,7 +39,7 @@ flowchart TD
     EightPillars --> DSRI["DSRI: 应收账款异常超跑 (激进塞货) [+]"]
     EightPillars --> GMI["GMI: 毛利率真实恶化 (造假动机) [+]"]
     EightPillars --> AQI["AQI: 资产劣质化/无形资产暴增 [+]"]
-    EightPillars --> TATA["TATA: 核心应计项缺乏现金支撑 (+4.037 权重) [+]"]
+    EightPillars --> TATA["TATA: 核心应计项缺乏现金支撑 (+4.679 权重) [+]"]
     EightPillars --> Others["SGI + DEPI + SGAI + LVGI (成长放缓与杠杆)"]
     DSRI --> MScoreCalc["加权线性方程求解 M-Score"]
     GMI --> MScoreCalc
@@ -52,7 +52,7 @@ flowchart TD
 ```
 
 - **[架构要点拆解 1]**：
-  - **[1. 应计项权重绝对压倒]**：TATA 的回归系数（4.037）是所有变量中最高的，表明现金流与净利润的背离是财务操纵的决定性证据。
+  - **[1. 应计项权重绝对压倒]**：TATA 的回归系数（+4.679）是所有变量中最高的，表明现金流与净利润的背离是财务操纵的决定性证据。
   - **[2. 跨表自洽验证]**：资产负债表资产质量恶化（AQI）与利润表折旧放缓（DEPI）相互印证，彻底揭开资本化包装的面具。
   - **[3. 概率判别稳定性]**：经过 30 年全球股票市场实证检验，M-Score 在提前识别重大财务舞弊上保持极高命中率。
 

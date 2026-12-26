@@ -12,7 +12,9 @@ import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { TOOL_DEFINITIONS, callTool } from "./tools.mjs";
-import { createApiKeyGate } from "./auth.mjs";
+import { createApiKeyGate, isQuotaExemptMethod } from "./auth.mjs";
+
+const MAX_BODY_BYTES = 1_048_576;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OPENAPI_PATH = path.resolve(__dirname, "../openapi.json");
@@ -145,23 +147,53 @@ export function createHttpServer(env = process.env) {
     }
 
     if (req.method === "POST" && urlPath === "/mcp") {
-      const auth = gate.check(req);
-      if (!auth.allowed) {
-        return sendJson(res, auth.status, auth.body);
+      const contentLength = Number(req.headers["content-length"]);
+      if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+        req.resume();
+        return sendJson(res, 413, {
+          error: "Payload Too Large",
+          code: "PAYLOAD_TOO_LARGE",
+          max_bytes: MAX_BODY_BYTES,
+          message: `Request body exceeds maximum allowed size of ${MAX_BODY_BYTES} bytes.`,
+        });
       }
 
-      let raw = "";
+      const chunks = [];
+      let totalBytes = 0;
+      let tooLarge = false;
+
       req.on("data", (chunk) => {
-        raw += chunk;
-        if (raw.length > 1_048_576) req.destroy();
+        if (tooLarge) return;
+        totalBytes += chunk.length;
+        if (totalBytes > MAX_BODY_BYTES) {
+          tooLarge = true;
+          chunks.length = 0;
+          sendJson(res, 413, {
+            error: "Payload Too Large",
+            code: "PAYLOAD_TOO_LARGE",
+            max_bytes: MAX_BODY_BYTES,
+            message: `Request body exceeds maximum allowed size of ${MAX_BODY_BYTES} bytes.`,
+          });
+          return;
+        }
+        chunks.push(chunk);
       });
       req.on("end", () => {
+        if (tooLarge || res.writableEnded) return;
+        const raw = Buffer.concat(chunks).toString("utf-8");
         let parsed;
         try {
           parsed = JSON.parse(raw);
         } catch {
           return sendJson(res, 400, rpcError(null, -32700, "Parse error: invalid JSON."));
         }
+
+        const deductQuota = !isQuotaExemptMethod(parsed?.method);
+        const auth = gate.check(req, { deductQuota });
+        if (!auth.allowed) {
+          return sendJson(res, auth.status, auth.body);
+        }
+
         const headers = auth.usage ? { "X-Usage-Count": String(auth.usage.used) } : {};
         const response = handleJsonRpc(parsed);
         if (response === null) {

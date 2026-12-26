@@ -247,43 +247,43 @@
   <article class="widget-shell" aria-label="Federal Reserve Net Liquidity Live Widget">
     <header class="widget-head">
       <div class="widget-title-group">
-        <span class="regime-dot is-amber" id="wDot" aria-hidden="true"></span>
+        <span class="regime-dot is-emerald" id="wDot" aria-hidden="true"></span>
         <span class="widget-title" id="wTitle">Fed Net Liquidity</span>
-        <span class="regime-pill is-amber" id="wRegime">Neutral</span>
+        <span class="regime-pill is-emerald" id="wRegime">Expansion</span>
       </div>
-      <span class="widget-ts" id="wUpdated">2026-12-24 19:37 UTC</span>
+      <span class="widget-ts" id="wUpdated">2026-12-25 19:25 UTC</span>
     </header>
 
     <div class="widget-body">
       <div class="primary-row">
         <div>
           <div class="metric-label" id="wPrimaryLabel">Federal Reserve Net Liquidity (USD Billions)</div>
-          <div class="primary-val" id="wNetLiq">$5,873.0 B</div>
+          <div class="primary-val" id="wNetLiq">$5,890.1 B</div>
         </div>
-        <div class="equation" id="wEquation">WALCL 6743.1 − TGA 867.5 − RRP 2.6</div>
+        <div class="equation" id="wEquation">WALCL 6749.7 − TGA 849.7 − RRP 9.9</div>
       </div>
 
       <div class="sub-grid">
         <div class="sub-cell">
           <div class="metric-label" id="wImpulseLabel">4-Week Impulse</div>
-          <div class="sub-val" id="wImpulse">+0.49%</div>
-          <div class="sub-meta" id="wImpulseSub">4W base $5,844.2 B</div>
+          <div class="sub-val" id="wImpulse">+1.13%</div>
+          <div class="sub-meta" id="wImpulseSub">4W base $5,824.5 B</div>
         </div>
         <div class="sub-cell">
           <div class="metric-label" id="wSpreadLabel">US 10Y − 2Y Spread</div>
-          <div class="sub-val" id="wSpread">+14 bps</div>
-          <div class="sub-meta" id="wSpreadSub">10Y 4.92% / 2Y 4.78%</div>
+          <div class="sub-val" id="wSpread">+19 bps</div>
+          <div class="sub-meta" id="wSpreadSub">10Y 4.90% / 2Y 4.71%</div>
         </div>
         <div class="sub-cell">
-          <div class="metric-label" id="wVixLabel">CBOE VIX</div>
-          <div class="sub-val" id="wVix">20.73</div>
-          <div class="sub-meta" id="wVixSub">As of 2026-12-09</div>
+          <div class="metric-label" id="wVixLabel">CBOE VIX / USD Broad</div>
+          <div class="sub-val" id="wVix">23.77 / 126.13</div>
+          <div class="sub-meta" id="wVixSub">VIX 2026-12-16 · DTWEXBGS</div>
         </div>
       </div>
     </div>
 
     <footer class="widget-foot">
-      <span id="wSource">FRED H.4.1 / DGS · Educational only</span>
+      <span id="wSource">FRED H.4.1 / DGS / DTWEXBGS · Educational only</span>
       <a href="https://hsthanb4.github.io/investlearning/en/?utm_source=widget&amp;utm_medium=embed" target="_blank" rel="noopener">
         <span id="wPowered">Powered by InvestLearning</span>
       </a>
@@ -309,11 +309,11 @@
           primaryLabel: "Federal Reserve Net Liquidity (USD Billions)",
           impulseLabel: "4-Week Impulse",
           spreadLabel: "US 10Y − 2Y Spread",
-          vixLabel: "CBOE VIX",
-          source: "FRED H.4.1 / DGS · Educational only",
+          vixLabel: "CBOE VIX / USD Broad",
+          source: "FRED H.4.1 / DGS / DTWEXBGS · Educational only",
           powered: "Powered by InvestLearning",
           basePrefix: "4W base ",
-          asOfPrefix: "As of ",
+          asOfPrefix: "VIX ",
           regimes: { emerald: "Expansion", amber: "Neutral", crimson: "Contraction" }
         },
         zh: {
@@ -321,11 +321,11 @@
           primaryLabel: "美联储净流动性 (十亿美元)",
           impulseLabel: "4 周流动性脉冲",
           spreadLabel: "美债 10Y − 2Y 利差",
-          vixLabel: "CBOE VIX 恐慌指数",
-          source: "FRED H.4.1 / DGS · 仅供教学研究",
+          vixLabel: "VIX / 广义美元指数",
+          source: "FRED H.4.1 / DGS / DTWEXBGS · 仅供教学研究",
           powered: "Powered by InvestLearning",
           basePrefix: "4周基数 ",
-          asOfPrefix: "数据日期 ",
+          asOfPrefix: "VIX ",
           regimes: { emerald: "扩张偏多", amber: "存量震荡", crimson: "紧缩防守" }
         }
       };
@@ -360,6 +360,7 @@
         var f = data.metrics.fed_liquidity || {};
         var y = data.metrics.yield_curve || {};
         var v = data.metrics.vix || {};
+        var d = data.metrics.usd_broad || data.metrics.dxy || {};
 
         if (data.updated_at) setText("wUpdated", data.updated_at);
         if (typeof f.net_liquidity_b === "number") {
@@ -382,14 +383,14 @@
           setText("wSpreadSub", "10Y " + y.us10y.toFixed(2) + "% / 2Y " + y.us02y.toFixed(2) + "%");
         }
         if (typeof v.value === "number") {
-          setText("wVix", v.value.toFixed(2));
+          setText("wVix", v.value.toFixed(2) + (typeof d.value === "number" ? " / " + d.value.toFixed(2) : ""));
         }
         if (v.date) {
-          setText("wVixSub", c.asOfPrefix + v.date);
+          setText("wVixSub", c.asOfPrefix + v.date + " · DTWEXBGS");
         }
       }
 
-      applyRegime(0.49);
+      applyRegime(1.13);
       fetch("../js/live-market-data.json?t=" + Math.floor(Date.now() / 60000))
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(render)

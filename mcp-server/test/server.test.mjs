@@ -69,8 +69,34 @@ test("calcKellyPosition matches binary and continuous Kelly ground truths and ed
   assert.equal(neg.full_kelly, 0);
   assert.ok(neg.raw_kelly < 0);
 
+  // Binary-bet ruin zone (fApplied >= 1.0) must flag ruin_risk and NOT silently fall back to Gaussian approx
+  const ruin = calcKellyPosition({ win_prob: 0.8, payoff_ratio: 2.0, fraction: 1.5 });
+  assert.equal(ruin.ruin_risk, true);
+  assert.ok(typeof ruin.ruin_warning === "string" && ruin.ruin_warning.includes("Ruin"));
+  assert.equal(ruin.expected_geometric_growth_at_fraction, null);
+  assert.equal(ruin.approx_prob_drawdown_hit, 1);
+
   assert.throws(() => calcKellyPosition({ win_prob: 1.2, payoff_ratio: 1.0 }));
   assert.throws(() => calcKellyPosition({ mean_return: 0.1, volatility: 0 }));
+});
+
+test("calcPortfolioRisk empirical VaR/CVaR avoids off-by-one indexing at exact quantiles", () => {
+  // 20 observations: worst is -0.10, second worst is -0.05, rest +0.01
+  const rets20 = [-0.10, -0.05, ...Array(18).fill(0.01)];
+  const r20 = calcPortfolioRisk({ returns: rets20, periods_per_year: 252 });
+  // For n=20, 95% VaR (alpha=0.05) -> ceil(1) - 1 = index 0 -> 0.10 (NOT index 1 = 0.05!)
+  approx(r20.var_95, 0.10, 1e-6, "n=20 95% VaR must be index 0");
+  approx(r20.cvar_95, 0.10, 1e-6, "n=20 95% CVaR must average the single worst obs");
+
+  // 100 observations: worst 5 are -0.10, -0.09, -0.08, -0.07, -0.06; 6th worst is -0.02
+  const rets100 = [-0.10, -0.09, -0.08, -0.07, -0.06, -0.02, ...Array(94).fill(0.01)];
+  const r100 = calcPortfolioRisk({ returns: rets100, periods_per_year: 252 });
+  // alpha=0.05 -> ceil(5) - 1 = index 4 -> -0.06 -> VaR 0.06; CVaR = mean(0.10..0.06) = 0.08
+  approx(r100.var_95, 0.06, 1e-6, "n=100 95% VaR must be 5th worst observation (index 4)");
+  approx(r100.cvar_95, 0.08, 1e-6, "n=100 95% CVaR must average the 5 worst observations");
+  // alpha=0.01 -> ceil(1) - 1 = index 0 -> VaR 0.10, CVaR 0.10
+  approx(r100.var_99, 0.10, 1e-6, "n=100 99% VaR must be worst observation (index 0)");
+  approx(r100.cvar_99, 0.10, 1e-6, "n=100 99% CVaR must be worst observation");
 });
 
 test("calcPortfolioRisk computes exact Max Drawdown, Sharpe, Sortino, and historical VaR/CVaR", () => {
@@ -304,6 +330,23 @@ test("regimeAttribution supports both auto-derived volatility regimes and custom
   assert.ok(customReg.regimes.easing.sharpe_ratio > 0);
   assert.ok(customReg.regimes.tightening.sharpe_ratio < 0);
   assert.ok(customReg.vulnerable_regimes.some((v) => v.regime === "tightening"));
+
+  // Non-contiguous episodes must NOT be chained into a synthetic compound drawdown
+  // Two separate 1-bar -10% 'stress' periods separated by calm periods -> max_episode_drawdown = -0.10 (NOT -0.19)
+  const sepRets = [-0.10, 0.05, 0.05, -0.10, 0.05];
+  const sepPrices = buildPricesFromReturns(sepRets);
+  const sepSignals = new Array(sepPrices.length).fill(1);
+  const sepLabels = ["calm", "stress", "calm", "calm", "stress", "calm"];
+  const sepReg = regimeAttribution({
+    prices: sepPrices,
+    signals: sepSignals,
+    regime_labels: sepLabels,
+    commission_bps: 0,
+    slippage_bps: 0,
+  });
+  assert.equal(sepReg.regimes.stress.episodes_count, 2);
+  approx(sepReg.regimes.stress.max_episode_drawdown, -0.10, 1e-5, "Separated stress episodes must not chain drawdowns");
+  approx(sepReg.regimes.stress.worst_period_return, -0.10, 1e-5);
 });
 
 test("runStrategyStressTest detects fragile parameter cliffs, produces reproducible MC p-value, and emits verdicts", () => {
@@ -495,14 +538,17 @@ test("MCP stdio transport serves tools/list (6 tools) and run_strategy_stress_te
   }
 });
 
-test("HTTP Streamable MCP enforces X-API-Key with HTTP 402 and serves all 6 tools", async () => {
+test("HTTP Streamable MCP enforces X-API-Key, exempts discovery methods from quota, and returns HTTP 413 on >1MB bodies", async () => {
   const server = createHttpServer({ REQUIRE_API_KEY: "true", MCP_API_KEYS: "secret-key:2" });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {
+    const initPayload = JSON.stringify({ jsonrpc: "2.0", id: 0, method: "initialize", params: {} });
+    const pingPayload = JSON.stringify({ jsonrpc: "2.0", id: 10, method: "ping" });
     const listPayload = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+    const notifPayload = JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" });
     const prices = Array.from({ length: 50 }, (_, i) => Number((100 * Math.exp(0.002 * i + 0.07 * Math.sin(i / 5))).toFixed(4)));
     const stressPayload = JSON.stringify({
       jsonrpc: "2.0",
@@ -511,6 +557,7 @@ test("HTTP Streamable MCP enforces X-API-Key with HTTP 402 and serves all 6 tool
       params: { name: "run_strategy_stress_test", arguments: { prices, strategy: "ma_cross", params: { fast: 4, slow: 12 }, n_sims: 40 } },
     });
 
+    // Missing API key -> HTTP 402
     const r402 = await fetch(`${baseUrl}/mcp`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -518,31 +565,65 @@ test("HTTP Streamable MCP enforces X-API-Key with HTTP 402 and serves all 6 tool
     });
     assert.equal(r402.status, 402);
 
-    const r1 = await fetch(`${baseUrl}/mcp`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-API-Key": "secret-key" },
-      body: listPayload,
-    });
-    assert.equal(r1.status, 200);
-    const body1 = await r1.json();
-    assert.equal(body1.result.tools.length, 6);
+    // Protocol handshake/discovery methods (initialize, ping, tools/list, notifications/*) consume 0 quota
+    for (const payload of [initPayload, pingPayload, listPayload, listPayload, notifPayload]) {
+      const r = await fetch(`${baseUrl}/mcp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-API-Key": "secret-key" },
+        body: payload,
+      });
+      assert.ok(r.status === 200 || r.status === 202, `Expected 200/202 for exempt method, got ${r.status}`);
+      assert.equal(r.headers.get("x-usage-count"), "0");
+    }
 
-    const r2 = await fetch(`${baseUrl}/mcp`, {
+    // Metered tools/call #1 -> usage = 1
+    const rCall1 = await fetch(`${baseUrl}/mcp`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-API-Key": "secret-key" },
       body: stressPayload,
     });
-    assert.equal(r2.status, 200);
-    const body2 = await r2.json();
-    assert.equal(body2.result.isError, false);
-    assert.ok(["PASS", "CAUTION", "REJECT"].includes(body2.result.structuredContent.deployment_verdict));
+    assert.equal(rCall1.status, 200);
+    assert.equal(rCall1.headers.get("x-usage-count"), "1");
+    const body1 = await rCall1.json();
+    assert.equal(body1.result.isError, false);
+    assert.ok(["PASS", "CAUTION", "REJECT"].includes(body1.result.structuredContent.deployment_verdict));
 
-    const r3 = await fetch(`${baseUrl}/mcp`, {
+    // Metered tools/call #2 -> usage = 2 (reaches limit)
+    const rCall2 = await fetch(`${baseUrl}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-API-Key": "secret-key" },
+      body: stressPayload,
+    });
+    assert.equal(rCall2.status, 200);
+    assert.equal(rCall2.headers.get("x-usage-count"), "2");
+
+    // tools/list remains exempt even after metered quota is exhausted
+    const rListAfter = await fetch(`${baseUrl}/mcp`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-API-Key": "secret-key" },
       body: listPayload,
     });
-    assert.equal(r3.status, 402);
+    assert.equal(rListAfter.status, 200);
+    assert.equal((await rListAfter.json()).result.tools.length, 6);
+
+    // Metered tools/call #3 -> HTTP 402 QUOTA_EXCEEDED
+    const rCall3 = await fetch(`${baseUrl}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-API-Key": "secret-key" },
+      body: stressPayload,
+    });
+    assert.equal(rCall3.status, 402);
+
+    // Oversized body (> 1 MB) -> HTTP 413 Payload Too Large
+    const hugeBody = JSON.stringify({ jsonrpc: "2.0", id: 99, method: "tools/call", pad: "x".repeat(1_100_000) });
+    const r413 = await fetch(`${baseUrl}/mcp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-API-Key": "secret-key" },
+      body: hugeBody,
+    });
+    assert.equal(r413.status, 413);
+    const body413 = await r413.json();
+    assert.equal(body413.code, "PAYLOAD_TOO_LARGE");
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

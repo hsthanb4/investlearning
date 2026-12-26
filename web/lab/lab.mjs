@@ -7,13 +7,28 @@ import {
   computeWindowPercentiles,
   computeDrawdownSeries,
   computePerformanceStats,
+  detectPeriodsPerYear,
   findSimilarRegimes,
   BlindReplayEngine,
+  stripPythonComments,
   auditBacktestCode,
 } from "./sim-core.mjs";
 
 const PYODIDE_VERSION = "0.26.4";
 const PYODIDE_CDN_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+const PYODIDE_SCRIPT_TIMEOUT_MS = 25000;
+const PYODIDE_INIT_TIMEOUT_MS = 60000;
+const MACRO_COLUMNS = [
+  "net_liquidity",
+  "nl_4w_pct",
+  "yield_spread_bps",
+  "dgs10",
+  "dgs2",
+  "vix",
+  "credit_spread",
+  "hy_oas",
+  "dxy",
+];
 
 const SUN_ICON =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
@@ -178,9 +193,9 @@ const I18N = {
 };
 
 const STRATEGY_PRESETS = {
-  dual_ma: `# Preset 1: Dual Moving Average Trend Filter (Weekly FRED NASDAQCOM)
-# DataFrame \`df\` columns: date, close, net_liquidity, nl_4w_pct,
-# yield_spread_bps, dgs10, dgs2, vix, credit_spread, hy_oas, dxy
+  dual_ma: `# Preset 1: Dual Moving Average Trend Filter (Weekly FRED NASDAQ Comp / IXIC)
+# DataFrame \`df\` columns: date, close (NASDAQCOM / IXIC), net_liquidity, nl_4w_pct,
+# yield_spread_bps, dgs10, dgs2, vix, credit_spread, hy_oas, dxy (USD Broad DTWEXBGS)
 import numpy as np
 import pandas as pd
 
@@ -251,6 +266,7 @@ const state = {
   btPreset: "dual_ma",
   btCustomCsv: null,
   btCustomName: null,
+  btCustomHasMacro: true,
   pyodide: null,
   pyodidePromise: null,
   btRunning: false,
@@ -372,7 +388,7 @@ function renderRadar() {
     {
       name: state.lang === "zh" ? "CBOE VIX 隐含波动率" : "CBOE VIX Volatility",
       value: fmtNum(row.vix, 2),
-      sub: `NASDAQ: ${fmtNum(row.ndx, 0)}`,
+      sub: `NASDAQ Comp (IXIC): ${fmtNum(row.ndx, 0)}`,
       pct: pickPct(pVix),
       allPcts: pVix,
       badge:
@@ -382,24 +398,47 @@ function renderRadar() {
             ? { text: state.lang === "zh" ? "偏高警戒" : "Elevated", cls: "badge-amber" }
             : { text: state.lang === "zh" ? "平稳区间" : "Calm", cls: "badge-emerald" },
     },
-    {
-      name: state.lang === "zh" ? "信用利差 (Baa-10Y / HY OAS)" : "Credit Spread (Baa-10Y / HY)",
-      value: `${fmtNum(row.cs, 2)}%`,
-      sub:
-        row.hy !== null
-          ? `ICE HY OAS: ${fmtNum(row.hy, 2)}% (3Y FRED P${fmtNum(pHy.pAll, 0)})`
-          : state.lang === "zh"
-            ? "Moody's Baa-10Y 20年序列"
-            : "Moody's Baa-10Y (20Y FRED series)",
-      pct: pickPct(pCs),
-      allPcts: pCs,
-      badge:
-        row.cs >= 3.0
-          ? { text: state.lang === "zh" ? "信用紧张" : "Wide", cls: "badge-crimson" }
-          : row.cs >= 2.2
-            ? { text: state.lang === "zh" ? "中等溢价" : "Moderate", cls: "badge-amber" }
-            : { text: state.lang === "zh" ? "紧致低估" : "Tight", cls: "badge-emerald" },
-    },
+    (() => {
+      const baaPct = pickPct(pCs);
+      const hyPct3y = row.hy !== null && pHy.pAll !== null ? pHy.pAll : null;
+      const baaTier =
+        row.cs >= 3.0 ? "wide" : row.cs >= 2.2 ? "moderate" : "tight";
+      const hyDivergedWide = hyPct3y !== null && hyPct3y >= 75 && baaTier === "tight";
+      const badge = hyDivergedWide
+        ? { text: state.lang === "zh" ? "Baa 紧 / HY 宽" : "Baa Tight / HY Wide", cls: "badge-amber" }
+        : baaTier === "wide"
+          ? { text: state.lang === "zh" ? "Baa 信用紧张" : "Baa Wide", cls: "badge-crimson" }
+          : baaTier === "moderate"
+            ? { text: state.lang === "zh" ? "Baa 中等溢价" : "Baa Moderate", cls: "badge-amber" }
+            : { text: state.lang === "zh" ? "Baa 紧致区间" : "Baa Tight", cls: "badge-emerald" };
+      const hyTag =
+        hyPct3y !== null
+          ? hyPct3y >= 75
+            ? state.lang === "zh"
+              ? "3Y 偏宽"
+              : "3Y Wide"
+            : hyPct3y <= 25
+              ? state.lang === "zh"
+                ? "3Y 偏紧"
+                : "3Y Tight"
+              : state.lang === "zh"
+                ? "3Y 中性"
+                : "3Y Mid"
+          : "";
+      return {
+        name: state.lang === "zh" ? "信用利差 (Moody's Baa-10Y)" : "Credit Spread (Baa-10Y)",
+        value: `${fmtNum(row.cs, 2)}%`,
+        sub:
+          row.hy !== null
+            ? `Baa-10Y P${fmtNum(baaPct, 0)} · ICE HY OAS ${fmtNum(row.hy, 2)}% (3Y P${fmtNum(hyPct3y, 0)}, ${hyTag})`
+            : state.lang === "zh"
+              ? "Moody's Baa-10Y 20年序列"
+              : "Moody's Baa-10Y (20Y FRED series)",
+        pct: baaPct,
+        allPcts: pCs,
+        badge,
+      };
+    })(),
   ];
 
   const gaugeEl = document.getElementById("radarGauges");
@@ -535,7 +574,7 @@ function renderRadarChart() {
 
   const showRowReadout = (r) => {
     hoverDate.textContent = `${r.d}`;
-    hoverVals.textContent = `NL $${fmtNum(r.nl, 0)}B (${fmtSigned(r.nl4w, 2, "%")}) · 10Y-2Y ${fmtSigned(r.yc, 0, "bps")} · VIX ${fmtNum(r.vix, 1)} · Baa ${fmtNum(r.cs, 2)}% · NDX ${fmtNum(r.ndx, 0)}`;
+    hoverVals.textContent = `NL $${fmtNum(r.nl, 0)}B (${fmtSigned(r.nl4w, 2, "%")}) · 10Y-2Y ${fmtSigned(r.yc, 0, "bps")} · VIX ${fmtNum(r.vix, 1)} · Baa ${fmtNum(r.cs, 2)}% · NASDAQ Comp (IXIC) ${fmtNum(r.ndx, 0)}`;
   };
   showRowReadout(rows[state.radarIdx]);
 
@@ -567,6 +606,14 @@ function renderRadarChart() {
 function renderSimilarCards(targetRow, matches) {
   const grid = document.getElementById("similarRegimesGrid");
   const zh = state.lang === "zh";
+  if (!matches || matches.length === 0) {
+    grid.innerHTML = `<article class="similar-card"><p class="gauge-sub">${
+      zh
+        ? "当前所选日期之前的严格历史样本不足（需至少提前 52 周且不引入未来数据），请选择更晚的历史节点查看严格因果相似体制。"
+        : "Insufficient strictly prior history before this date to match non-overlapping past regimes (causal mode excludes future dates and enforces 52-week separation). Select a later date to inspect prior analogs."
+    }</p></article>`;
+    return;
+  }
   grid.innerHTML = matches
     .map((m, i) => {
       const s = m.snapshot;
@@ -715,10 +762,24 @@ function renderReplay() {
       : `Revealed: ${ep.reveal.period_label}`
     : t("hud_blind_mode");
 
-  const eqPct = Math.round(st.targetAlloc * 100);
-  document.getElementById("hudAlloc").textContent = `${eqPct}% / ${100 - eqPct}%`;
+  const targetPct = Math.round(st.targetAlloc * 100);
+  const actualPct = st.stepIndex === 0 ? targetPct : Math.round(st.currentAlloc * 100);
+  const allocDriftDiff = Math.abs(actualPct - targetPct);
+  document.getElementById("hudAlloc").textContent =
+    allocDriftDiff >= 1
+      ? `${actualPct}% / ${100 - actualPct}% (${zh ? "目标" : "Tgt"} ${targetPct}%)`
+      : `${actualPct}% / ${100 - actualPct}%`;
+
+  const rateRegimeLabel = (y2) => {
+    if (!Number.isFinite(y2)) return zh ? "利率区间: --" : "Rate Regime: --";
+    if (y2 < 1.5) return zh ? "利率体制: 低利率" : "Rate Regime: Low";
+    if (y2 <= 3.5) return zh ? "利率体制: 中性" : "Rate Regime: Mid";
+    return zh ? "利率体制: 高利率" : "Rate Regime: High";
+  };
   document.getElementById("hudCashRate").textContent = state.engine.useRiskFreeCash
-    ? `2Y: ${fmtNum(cur.y2, 2)}%`
+    ? st.finished
+      ? `2Y: ${fmtNum(cur.y2, 2)}%`
+      : rateRegimeLabel(cur.y2)
     : zh
       ? "现金收益: 0%"
       : "Cash: 0.00%";
@@ -727,8 +788,8 @@ function renderReplay() {
   document.getElementById("hudProgress").textContent = `W${st.stepIndex} / ${st.totalSteps}`;
   document.getElementById("hudProgressPct").textContent = `${Math.round((st.stepIndex / st.totalSteps) * 100)}%`;
 
-  document.getElementById("allocSlider").value = String(eqPct);
-  document.getElementById("allocValueLabel").textContent = `${eqPct}%`;
+  document.getElementById("allocSlider").value = String(targetPct);
+  document.getElementById("allocValueLabel").textContent = `${targetPct}%`;
 
   const stopAlert = document.getElementById("replayStopAlert");
   if (st.stopEvents.length > 0) {
@@ -903,7 +964,13 @@ function renderRevealScorecard(ep, st) {
         <span class="score-grade">${card.disciplineGrade}</span>
         <span class="tabular" style="font-size:0.9rem; color:var(--ink-secondary);">${card.disciplineScore} / 100</span>
       </div>
-      <div class="gauge-sub" style="margin-top:4px;">${zh ? "交易成本" : "Tx Cost"}: ${fmtMoney(card.totalTxCost)} · ${zh ? "换手" : "Turnover"} ${fmtNum(card.totalTurnover, 2)}x</div>
+      <div class="gauge-sub" style="margin-top:4px;">${zh ? "交易成本" : "Tx Cost"}: ${fmtMoney(card.totalTxCost)} · ${zh ? "换手" : "Turnover"} ${fmtNum(card.totalTurnover, 2)}x${
+        card.lowParticipationCapped
+          ? zh
+            ? " · 低参与度封顶 (≤55)"
+            : " · Low-participation cap (≤55)"
+          : ""
+      }</div>
     </div>
     <div class="score-card">
       <div class="lab-label">${zh ? "处置效应指数 (-1 到 +1)" : "Disposition Effect Index"}</div>
@@ -1017,9 +1084,19 @@ function renderDualEquitySvg(svgId, stratCurve, bhCurve, dates, W, H, includeDra
    TAB 3: ZERO-SERVER PYODIDE REAL-DATA BACKTEST LAB
    ============================================================================ */
 
+function withTimeout(promise, ms, label) {
+  let timer = null;
+  const timeoutPromise = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${Math.round(ms / 1000)}s.`)), ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
 function loadPyodideScript() {
   if (typeof window.loadPyodide === "function") return Promise.resolve();
-  return new Promise((resolve, reject) => {
+  const loadPromise = new Promise((resolve, reject) => {
     const existing = document.querySelector('script[data-pyodide-loader="1"]');
     if (existing) {
       existing.addEventListener("load", () => resolve(), { once: true });
@@ -1034,21 +1111,26 @@ function loadPyodideScript() {
     script.onerror = () => reject(new Error(`Unable to load ${PYODIDE_CDN_BASE}pyodide.js (offline or blocked).`));
     document.head.appendChild(script);
   });
+  return withTimeout(loadPromise, PYODIDE_SCRIPT_TIMEOUT_MS, "Pyodide CDN script load");
 }
 
 async function ensurePyodide(setStatus) {
   if (state.pyodide) return state.pyodide;
   if (!state.pyodidePromise) {
-    state.pyodidePromise = (async () => {
-      setStatus("Loading Pyodide WASM runtime (~12 MB cached by browser)...");
-      await loadPyodideScript();
-      setStatus("Initializing Python WebAssembly VM...");
-      const py = await window.loadPyodide({ indexURL: PYODIDE_CDN_BASE });
-      setStatus("Loading numpy & pandas scientific packages...");
-      await py.loadPackage(["numpy", "pandas"]);
-      state.pyodide = py;
-      return py;
-    })().catch((err) => {
+    state.pyodidePromise = withTimeout(
+      (async () => {
+        setStatus("Loading Pyodide WASM runtime (~12 MB cached by browser)...");
+        await loadPyodideScript();
+        setStatus("Initializing Python WebAssembly VM...");
+        const py = await window.loadPyodide({ indexURL: PYODIDE_CDN_BASE });
+        setStatus("Loading numpy & pandas scientific packages...");
+        await py.loadPackage(["numpy", "pandas"]);
+        state.pyodide = py;
+        return py;
+      })(),
+      PYODIDE_INIT_TIMEOUT_MS,
+      "Pyodide runtime initialization"
+    ).catch((err) => {
       state.pyodidePromise = null;
       throw err;
     });
@@ -1068,8 +1150,8 @@ function getBacktestRows() {
     dgs2: r.y2,
     vix: r.vix,
     credit_spread: r.cs,
-    hy_oas: r.hy ?? r.cs,
-    dxy: r.dxy ?? 100,
+    hy_oas: r.hy ?? null,
+    dxy: r.dxy ?? null,
   }));
 }
 
@@ -1082,52 +1164,58 @@ function parseUserCsv(text) {
   if (dateIdx < 0 || closeIdx < 0) {
     throw new Error("CSV must contain 'date' (or 'observation_date') and 'close' (or 'price'/'value') columns.");
   }
+  const macroIdx = Object.fromEntries(MACRO_COLUMNS.map((col) => [col, headers.indexOf(col)]));
+  const hasAnyMacro = MACRO_COLUMNS.some((col) => macroIdx[col] >= 0);
+
   const rows = [];
   for (let i = 1; i < lines.length; i += 1) {
     const cols = lines[i].split(",");
     const d = (cols[dateIdx] || "").trim();
     const c = Number((cols[closeIdx] || "").trim());
     if (!d || !Number.isFinite(c) || c <= 0) continue;
-    rows.push({
-      date: d,
-      close: c,
-      net_liquidity: 5000,
-      nl_4w_pct: 0,
-      yield_spread_bps: 50,
-      dgs10: 3.5,
-      dgs2: 3.0,
-      vix: 18,
-      credit_spread: 2.0,
-      hy_oas: 4.0,
-      dxy: 105,
-    });
+    const row = { date: d, close: c };
+    for (const col of MACRO_COLUMNS) {
+      const idx = macroIdx[col];
+      if (idx >= 0) {
+        const v = Number((cols[idx] || "").trim());
+        row[col] = Number.isFinite(v) ? v : null;
+      } else {
+        row[col] = null;
+      }
+    }
+    rows.push(row);
   }
   if (rows.length < 15) throw new Error("Fewer than 15 valid positive price rows parsed from CSV.");
-  return rows;
+  return { rows, hasAnyMacro };
 }
 
 function renderBacktestBaselinePreview() {
   const rows = getBacktestRows();
+  const dates = rows.map((r) => r.date);
+  const periodsPerYear = state.btCustomCsv ? detectPeriodsPerYear(dates) : 52;
   const base = rows[0].close;
   const bhCurve = rows.map((r) => (r.close / base) * 100000);
-  const bhStats = computePerformanceStats(bhCurve, 52, 0);
-  const code = document.getElementById("btCodeEditor").value;
+  const bhStats = computePerformanceStats(bhCurve, periodsPerYear, 0);
+  const zh = state.lang === "zh";
+  const pendingMsg = zh
+    ? "待运行 — 请点击「运行 Python 回测」后生成实测审计结论。"
+    : "Pending — click Run Python Backtest to compute live audit results.";
   renderBacktestOutput({
     previewOnly: true,
-    dates: rows.map((r) => r.date),
+    dates,
+    periodsPerYear,
     stratCurve: bhCurve,
     bhCurve,
     stratStats: null,
     bhStats,
     annualizedTurnover: 0,
     costDragPct: 0,
-    audits: auditBacktestCode(code, {
-      annualizedTurnover: 0,
-      costDragPct: 0,
-      maxDrawdown: bhStats.maxDrawdown,
-      sharpe: bhStats.sharpe,
-      periods: bhStats.periods,
-    }),
+    audits: [
+      { id: "lookahead", status: "pending", reason: pendingMsg },
+      { id: "turnover", status: "pending", reason: pendingMsg },
+      { id: "drawdown", status: "pending", reason: pendingMsg },
+      { id: "realism", status: "pending", reason: pendingMsg },
+    ],
   });
 }
 
@@ -1150,11 +1238,30 @@ async function runPyodideBacktest() {
   try {
     const py = await ensurePyodide(setStatus);
     const rows = getBacktestRows();
-    setStatus(`Executing Python backtest on ${rows.length} rows...`);
+    const dates = rows.map((r) => r.date);
+    const periodsPerYear = state.btCustomCsv ? detectPeriodsPerYear(dates) : 52;
+    const strippedCode = stripPythonComments(code);
+    const codeHasExplicitLag = /\.shift\(\s*[1-9]\d*\s*\)/.test(strippedCode);
+
+    // Warn clearly if custom CSV lacks macro columns referenced by the strategy code
+    const missingMacroWarnings = [];
+    if (state.btCustomCsv) {
+      for (const col of MACRO_COLUMNS) {
+        const colUsed = new RegExp(`["']${col}["']`).test(strippedCode);
+        const colMissing = rows.every((r) => r[col] === null || r[col] === undefined);
+        if (colUsed && colMissing) {
+          missingMacroWarnings.push(col);
+        }
+      }
+    }
+
+    setStatus(`Executing Python backtest on ${rows.length} rows (${periodsPerYear}/yr)...`);
 
     py.globals.set("__ROWS_JSON__", JSON.stringify(rows));
     py.globals.set("__USER_CODE__", code);
     py.globals.set("__COST_BPS__", costBps);
+    py.globals.set("__PERIODS_PER_YEAR__", periodsPerYear);
+    py.globals.set("__CODE_HAS_EXPLICIT_LAG__", codeHasExplicitLag);
 
     const jsonOut = await py.runPythonAsync(`
 import io, json, contextlib
@@ -1162,72 +1269,135 @@ import numpy as np
 import pandas as pd
 
 df = pd.DataFrame(json.loads(__ROWS_JSON__))
-df["close"] = df["close"].astype(float)
-COST_BPS = float(__COST_BPS__)
+df["close"] = pd.to_numeric(df["close"], errors="coerce")
+for _mc in ["net_liquidity", "nl_4w_pct", "yield_spread_bps", "dgs10", "dgs2", "vix", "credit_spread", "hy_oas", "dxy"]:
+    if _mc in df.columns:
+        df[_mc] = pd.to_numeric(df[_mc], errors="coerce")
+    else:
+        df[_mc] = np.nan
 
-ns = {"df": df, "np": np, "pd": pd, "COST_BPS": COST_BPS}
+COST_BPS = float(__COST_BPS__)
+PERIODS_PER_YEAR = float(__PERIODS_PER_YEAR__)
+CODE_HAS_EXPLICIT_LAG = bool(__CODE_HAS_EXPLICIT_LAG__)
+
+ns = {"df": df, "np": np, "pd": pd, "COST_BPS": COST_BPS, "PERIODS_PER_YEAR": PERIODS_PER_YEAR}
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf):
     exec(__USER_CODE__, ns)
 
+enforced_lag = False
 if "position" in ns:
-    pos = pd.Series(ns["position"], index=df.index).astype(float).clip(0.0, 1.0).fillna(0.0)
+    raw_pos = pd.Series(ns["position"], index=df.index).astype(float)
+    if not CODE_HAS_EXPLICIT_LAG:
+        raw_pos = raw_pos.shift(1)
+        enforced_lag = True
 elif "signal" in ns:
-    pos = pd.Series(ns["signal"], index=df.index).astype(float).clip(0.0, 1.0).shift(1).fillna(0.0)
+    raw_pos = pd.Series(ns["signal"], index=df.index).astype(float).shift(1)
 else:
-    raise ValueError("Strategy must assign a pandas Series named \`position\` (already shifted) or \`signal\`.")
+    raise ValueError("Strategy must assign a pandas Series named \`position\` (shifted) or \`signal\` (engine-shifted).")
+
+clipped_short = bool((raw_pos.dropna() < -1e-9).any())
+clipped_leverage = bool((raw_pos.dropna() > 1.0 + 1e-9).any())
+pos = raw_pos.clip(0.0, 1.0).fillna(0.0)
 
 ret = df["close"].pct_change().fillna(0.0)
-rf_weekly = (df["dgs2"].astype(float).clip(lower=0.0) / 100.0 / 52.0).shift(1).fillna(0.0)
+if df["dgs2"].notna().any():
+    rf_period = (df["dgs2"].astype(float).clip(lower=0.0) / 100.0 / PERIODS_PER_YEAR).shift(1).fillna(0.0)
+else:
+    rf_period = pd.Series(0.0, index=df.index)
+
 turnover = pos.diff().abs().fillna(pos.abs())
 tx_cost = turnover * (COST_BPS / 10000.0)
 
-strat_ret = pos * ret + (1.0 - pos) * rf_weekly - tx_cost
+strat_ret = pos * ret + (1.0 - pos) * rf_period - tx_cost
 strat_eq = 100000.0 * (1.0 + strat_ret).cumprod()
 bh_eq = 100000.0 * (1.0 + ret).cumprod()
 
-ann_turnover = float(turnover.mean() * 52.0)
+ann_turnover = float(turnover.mean() * PERIODS_PER_YEAR)
 cost_drag_pct = float(tx_cost.sum() * 100.0)
+rf_list = [float(x) for x in rf_period.iloc[1:].tolist()]
+avg_rf_annual = float(np.mean(rf_list) * PERIODS_PER_YEAR) if len(rf_list) > 0 else 0.0
 
 json.dumps({
     "dates": df["date"].astype(str).tolist(),
     "stratCurve": [round(float(x), 2) for x in strat_eq.tolist()],
     "bhCurve": [round(float(x), 2) for x in bh_eq.tolist()],
+    "rfSeries": rf_list,
+    "avgRfAnnual": round(avg_rf_annual, 6),
     "annualizedTurnover": round(ann_turnover, 3),
     "costDragPct": round(cost_drag_pct, 3),
+    "enforcedLag": enforced_lag,
+    "clippedShort": clipped_short,
+    "clippedLeverage": clipped_leverage,
     "stdout": buf.getvalue(),
 })
 `);
 
     const parsed = JSON.parse(jsonOut);
-    const stratStats = computePerformanceStats(parsed.stratCurve, 52, 0);
-    const bhStats = computePerformanceStats(parsed.bhCurve, 52, 0);
+    const stratStats = computePerformanceStats(
+      parsed.stratCurve,
+      periodsPerYear,
+      parsed.avgRfAnnual,
+      parsed.rfSeries
+    );
+    const bhStats = computePerformanceStats(
+      parsed.bhCurve,
+      periodsPerYear,
+      parsed.avgRfAnnual,
+      parsed.rfSeries
+    );
     const audits = auditBacktestCode(code, {
       annualizedTurnover: parsed.annualizedTurnover,
       costDragPct: parsed.costDragPct,
       maxDrawdown: stratStats.maxDrawdown,
       sharpe: stratStats.sharpe,
       periods: stratStats.periods,
+      periodsPerYear,
+      enforcedLag: parsed.enforcedLag,
     });
 
     const result = {
       previewOnly: false,
       dates: parsed.dates,
+      periodsPerYear,
       stratCurve: parsed.stratCurve,
       bhCurve: parsed.bhCurve,
       stratStats,
       bhStats,
       annualizedTurnover: parsed.annualizedTurnover,
       costDragPct: parsed.costDragPct,
+      avgRfAnnual: parsed.avgRfAnnual,
+      enforcedLag: parsed.enforcedLag,
+      clippedShort: parsed.clippedShort,
+      clippedLeverage: parsed.clippedLeverage,
       audits,
     };
     state.lastBacktestResult = result;
     renderBacktestOutput(result);
 
+    const notices = [];
+    if (missingMacroWarnings.length > 0) {
+      notices.push(
+        `[WARNING] Custom CSV has no macro column(s): ${missingMacroWarnings.join(", ")} (filled as NaN, rf=0). Macro presets require FRED data or matching CSV columns.`
+      );
+    }
+    if (parsed.enforcedLag) {
+      notices.push(
+        "[ANTI-LOOKAHEAD] Unshifted 'position' detected without .shift(1); engine enforced a 1-bar causal execution lag."
+      );
+    }
+    if (parsed.clippedShort || parsed.clippedLeverage) {
+      const bounds = [parsed.clippedShort ? "< 0 (short)" : "", parsed.clippedLeverage ? "> 1 (leverage)" : ""]
+        .filter(Boolean)
+        .join(" and ");
+      notices.push(`[NOTICE] Strategy output contained ${bounds}; long-only [0.0, 1.0] clipping was applied.`);
+    }
+
     const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
-    setStatus(`Pyodide complete in ${elapsed}s (${rows.length} rows, ${costBps} bps cost)`);
+    setStatus(`Pyodide complete in ${elapsed}s (${rows.length} rows @ ${periodsPerYear}/yr, ${costBps} bps, avg rf ${(parsed.avgRfAnnual * 100).toFixed(2)}%)`);
     consoleEl.textContent =
       (parsed.stdout ? `${parsed.stdout.trim()}\n` : "") +
+      (notices.length > 0 ? `${notices.join("\n")}\n` : "") +
       `[OK] Backtest executed in ${elapsed}s · Final Strategy Equity: ${fmtMoney(parsed.stratCurve[parsed.stratCurve.length - 1])} vs B&H ${fmtMoney(parsed.bhCurve[parsed.bhCurve.length - 1])}`;
   } catch (err) {
     setStatus("Pyodide execution error");
@@ -1246,14 +1416,19 @@ function renderBacktestOutput(res) {
     drawdown: zh ? "最大回撤风险" : "Max Drawdown Risk",
     realism: zh ? "统计显著与过拟合" : "Statistical Realism",
   };
-  const dotCls = { pass: "status-dot", warn: "status-dot status-dot-amber", fail: "status-dot status-dot-crimson" };
+  const dotCls = {
+    pass: "status-dot",
+    warn: "status-dot status-dot-amber",
+    fail: "status-dot status-dot-crimson",
+    pending: "status-dot status-dot-muted",
+  };
 
   document.getElementById("btAuditGrid").innerHTML = res.audits
     .map(
       (a) => `
       <div class="audit-card">
         <div class="audit-head">
-          <span class="${dotCls[a.status] || "status-dot"}" aria-hidden="true"></span>
+          <span class="${dotCls[a.status] || "status-dot"}" ${a.status === "pending" ? 'style="background:var(--ink-muted);opacity:0.55;"' : ""} aria-hidden="true"></span>
           <span>${escapeHtml(titles[a.id] || a.id)}</span>
         </div>
         <p class="audit-reason">${escapeHtml(a.reason)}</p>
@@ -1351,12 +1526,21 @@ function bindEvents() {
   });
 
   // Tab 2 controls
+  const updateAllocHudPreview = (pct) => {
+    const st = state.engine.getState();
+    const actualPct = st.stepIndex === 0 ? pct : Math.round(st.currentAlloc * 100);
+    const zh = state.lang === "zh";
+    document.getElementById("hudAlloc").textContent =
+      Math.abs(actualPct - pct) >= 1
+        ? `${actualPct}% / ${100 - actualPct}% (${zh ? "目标" : "Tgt"} ${pct}%)`
+        : `${actualPct}% / ${100 - actualPct}%`;
+  };
   const allocSlider = document.getElementById("allocSlider");
   allocSlider.addEventListener("input", () => {
     const pct = Number(allocSlider.value);
     document.getElementById("allocValueLabel").textContent = `${pct}%`;
     state.engine.setAllocation(pct / 100);
-    document.getElementById("hudAlloc").textContent = `${pct}% / ${100 - pct}%`;
+    updateAllocHudPreview(pct);
   });
   document.querySelectorAll("[data-quick-alloc]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1364,7 +1548,7 @@ function bindEvents() {
       allocSlider.value = String(pct);
       document.getElementById("allocValueLabel").textContent = `${pct}%`;
       state.engine.setAllocation(pct / 100);
-      document.getElementById("hudAlloc").textContent = `${pct}% / ${100 - pct}%`;
+      updateAllocHudPreview(pct);
     });
   });
   document.getElementById("trailingStopSelect").addEventListener("change", (e) => {
@@ -1422,12 +1606,17 @@ function bindEvents() {
     if (!file) return;
     try {
       const text = await file.text();
-      const rows = parseUserCsv(text);
+      const { rows, hasAnyMacro } = parseUserCsv(text);
+      const detectedPpy = detectPeriodsPerYear(rows.map((r) => r.date));
       state.btCustomCsv = rows;
       state.btCustomName = file.name;
-      document.getElementById("btDataSourceBadge").textContent = `Custom CSV: ${file.name} (${rows.length} rows)`;
+      state.btCustomHasMacro = hasAnyMacro;
+      document.getElementById("btDataSourceBadge").textContent = `Custom CSV: ${file.name} (${rows.length} rows @ ${detectedPpy}/yr)`;
       document.getElementById("btUseFredBtn").style.display = "inline-flex";
-      document.getElementById("btConsole").textContent = `Loaded local CSV "${file.name}" (${rows.length} rows: ${rows[0].date} -> ${rows[rows.length - 1].date}). Click "Run Python Backtest".`;
+      const macroNote = hasAnyMacro
+        ? ""
+        : " Note: CSV has no macro columns (filled as NaN, rf=0); macro presets require FRED data.";
+      document.getElementById("btConsole").textContent = `Loaded local CSV "${file.name}" (${rows.length} rows @ ${detectedPpy}/yr: ${rows[0].date} -> ${rows[rows.length - 1].date}).${macroNote} Click "Run Python Backtest".`;
       renderBacktestBaselinePreview();
     } catch (err) {
       document.getElementById("btConsole").textContent = `[CSV ERROR] ${err.message}`;
@@ -1436,11 +1625,25 @@ function bindEvents() {
   document.getElementById("btUseFredBtn").addEventListener("click", () => {
     state.btCustomCsv = null;
     state.btCustomName = null;
+    state.btCustomHasMacro = true;
     document.getElementById("btCsvInput").value = "";
     document.getElementById("btUseFredBtn").style.display = "none";
-    document.getElementById("btDataSourceBadge").textContent = `FRED Weekly (${state.macro.series.length}w NASDAQCOM + Macro)`;
+    document.getElementById("btDataSourceBadge").textContent = `FRED Weekly (${state.macro.series.length}w NASDAQ Comp / IXIC + Macro)`;
     renderBacktestBaselinePreview();
   });
+}
+
+function showBootErrorBanner(err) {
+  const existing = document.getElementById("labBootErrorBanner");
+  if (existing) existing.remove();
+  const banner = document.createElement("div");
+  banner.id = "labBootErrorBanner";
+  banner.setAttribute("role", "alert");
+  banner.style.cssText =
+    "max-width:1120px;margin:16px auto;padding:14px 18px;border-radius:8px;border:1px solid var(--status-crimson,#c0392b);background:rgba(192,57,43,0.1);color:var(--ink-primary,#1f1e1b);font-size:0.9rem;line-height:1.5;";
+  banner.innerHTML = `<strong>Quant Lab failed to initialize:</strong> ${escapeHtml(err.message || String(err))}`;
+  const anchor = document.querySelector("main") || document.body;
+  anchor.prepend(banner);
 }
 
 async function boot() {
@@ -1471,7 +1674,7 @@ async function boot() {
   state.radarIdx = state.macro.series.length - 1;
 
   document.getElementById("btCodeEditor").value = STRATEGY_PRESETS[state.btPreset];
-  document.getElementById("btDataSourceBadge").textContent = `FRED Weekly (${meta.weeks}w NASDAQCOM + Macro)`;
+  document.getElementById("btDataSourceBadge").textContent = `FRED Weekly (${meta.weeks}w NASDAQ Comp / IXIC + Macro)`;
 
   initReplayEpisode(state.crisis.episodes[0].id);
   renderBacktestBaselinePreview();
@@ -1485,6 +1688,7 @@ async function boot() {
 
 boot().catch((err) => {
   console.error("Quant Lab initialization error:", err);
+  showBootErrorBanner(err);
   const el = document.getElementById("btConsole");
   if (el) el.textContent = `[BOOT ERROR] ${err.message}`;
 });

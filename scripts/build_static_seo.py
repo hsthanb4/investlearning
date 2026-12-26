@@ -26,7 +26,7 @@ CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://hsthanb4.github.io/investlearning"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261225_v42"
+CSS_VERSION = "20261225_v43"
 
 FONTS_HEAD = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -68,6 +68,24 @@ THEME_TOGGLE_SCRIPT = """
           document.documentElement.setAttribute('data-theme', next);
           try { localStorage.setItem('investlearning_theme', next); } catch (e) {}
           syncIcon();
+        });
+      }
+      var menuBtn = document.getElementById('edMobileMenuBtn');
+      var drawer = document.getElementById('edMobileDrawer');
+      if (menuBtn && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function() {
+          var open = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        drawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') closeDrawer();
         });
       }
     })();
@@ -292,7 +310,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     fed = m.get("fed_liquidity", {})
     yc = m.get("yield_curve", {})
     vix = m.get("vix", {})
-    dxy = m.get("dxy", {})
+    dxy = m.get("usd_broad") or m.get("dxy", {})
     updated_at = live_data.get("updated_at", "Daily snapshot")
     source = live_data.get("source", "FRED & Global Market Feeds")
 
@@ -386,7 +404,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
-  <meta property="og:description" content="10 modules, {total_lessons} lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 5 deterministic Quant MCP tools.">
+  <meta property="og:description" content="10 modules, {total_lessons} lessons, real browser Pyodide Python execution, live FRED macro snapshot, and 6 deterministic Quant MCP tools.">
   <meta property="og:url" content="{BASE_URL}/en/">
   <meta property="og:image" content="{BASE_URL}/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
@@ -407,21 +425,34 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="#macro">Live Macro</a>
+        <a href="#curriculum">Curriculum</a>
         <a href="../lab/index.html">Quant Lab</a>
         <a href="#deepdives">Deep Dives</a>
-        <a href="#curriculum">Curriculum</a>
         <a href="#mcp">Quant MCP</a>
         <a href="pricing.html">Pricing</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../index.html?lang=zh" class="ed-pill-link">中文主站</a>
+        <a href="../index.html?lang=zh" class="ed-pill-link">中文 / EN</a>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
         <a href="{REPO_URL}" target="_blank" rel="noopener" class="ed-icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
         </a>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="#macro">Live Macro</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="../lab/index.html">Quant Lab</a>
+        <a href="#deepdives">Deep Dives</a>
+        <a href="#mcp">Quant MCP</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="../index.html?lang=zh">中文主站 (Interactive App)</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main">
@@ -463,9 +494,9 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
             <div class="telemetry-mini-sub" id="heroYc">{esc(yc.get("us10y", "-"))}% / {esc(yc.get("us02y", "-"))}%</div>
           </div>
           <div>
-            <div class="telemetry-label">VIX / DXY</div>
+            <div class="telemetry-label">VIX / USD Broad</div>
             <div class="telemetry-mini-val" id="heroVixDxy">{esc(vix.get("value", "-"))} / {esc(dxy.get("value", "-"))}</div>
-            <div class="telemetry-mini-sub">Spot regime</div>
+            <div class="telemetry-mini-sub">FRED DTWEXBGS</div>
           </div>
         </div>
       </aside>
@@ -494,9 +525,9 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
           <div class="macro-strip-meta" id="enYcSub">10Y {esc(yc.get("us10y", "-"))}% / 2Y {esc(yc.get("us02y", "-"))}% ({esc(yc.get("date", ""))})</div>
         </div>
         <div class="macro-strip-cell">
-          <div class="telemetry-label">CBOE VIX / DXY</div>
+          <div class="telemetry-label">CBOE VIX / USD Broad</div>
           <div class="macro-strip-val" id="enVixDxy">{esc(vix.get("value", "-"))} / {esc(dxy.get("value", "-"))}</div>
-          <div class="macro-strip-meta">VIX ({esc(vix.get("date", ""))}) · DXY ({esc(dxy.get("date", ""))})</div>
+          <div class="macro-strip-meta">VIX ({esc(vix.get("date", ""))}) · USD Broad DTWEXBGS ({esc(dxy.get("date", ""))})</div>
         </div>
       </div>
       <div class="macro-feed-foot">
@@ -530,19 +561,19 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       <div class="bento-grid">{''.join(mod_cards)}</div>
     </section>
 
-    <!-- Section 4: Pyodide Sandbox & Deterministic Quant MCP Showcase -->
+    <!-- Section 5: Pyodide Sandbox & Deterministic Quant MCP Showcase -->
     <section class="ed-section" id="mcp">
       <div class="ed-section-head">
         <div class="ed-eyebrow">DETERMINISTIC AGENT INFRASTRUCTURE</div>
         <h2>Pyodide Sandbox &amp; Quant Finance MCP Server</h2>
-        <p>Run verified Python modules directly in browser WebAssembly, or wire Claude Desktop, Cursor, and custom agents to five zero-hallucination quantitative tools.</p>
+        <p>Run verified Python modules directly in browser WebAssembly across all {total_lessons} lessons, or wire Claude Desktop, Cursor, and custom agents to six zero-hallucination quantitative tools.</p>
       </div>
 
       <div class="mcp-split">
         <div class="tool-list">
           <div class="tool-item">
             <div class="tool-item-name">get_macro_liquidity</div>
-            <p class="tool-item-desc">Reads structured Fed Net Liquidity (WALCL − TGA − RRP), 10Y−2Y yield curve, VIX, and DXY snapshots with timestamps.</p>
+            <p class="tool-item-desc">Reads structured Fed Net Liquidity (WALCL − TGA − RRP), 10Y−2Y yield curve, VIX, and USD Broad (DTWEXBGS) snapshots with timestamps.</p>
           </div>
           <div class="tool-item">
             <div class="tool-item-name">calc_kelly_position</div>
@@ -612,10 +643,10 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
           <p>All {total_lessons} lessons, browser Pyodide sandbox, live macro widget, and local <code>npx -y investlearning-mcp</code> server remain permanently free under MIT.</p>
         </div>
         <div class="roadmap-col">
-          <div class="roadmap-kicker">QUANT PRO · NOTEBOOK PACK</div>
+          <div class="roadmap-kicker">QUANT PRO · HOSTED WORKFLOW</div>
           <div class="roadmap-price">$19/mo · $149/yr</div>
-          <h3>92 Institutional Notebooks &amp; Sync</h3>
-          <p>Offline Jupyter pack (46 problems + 46 verified solutions), curated backtest audit templates, cloud progress sync, and monthly hosted MCP credits. <a href="pricing.html">View tiers &rarr;</a></p>
+          <h3>Cloud Sync, Audit Packs &amp; Support</h3>
+          <p>Cross-device progress sync, curated institutional backtest audit packs &amp; quarterly regime briefings, 5,000 monthly hosted MCP calls, and priority support. <a href="pricing.html">View tiers &rarr;</a></p>
         </div>
         <div class="roadmap-col">
           <div class="roadmap-kicker">QUANT AGENT API · HTTP 402</div>
@@ -796,7 +827,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
           var f = data.metrics.fed_liquidity || {{}};
           var y = data.metrics.yield_curve || {{}};
           var v = data.metrics.vix || {{}};
-          var d = data.metrics.dxy || {{}};
+          var d = data.metrics.usd_broad || data.metrics.dxy || {{}};
           var set = function(id, val) {{
             var el = document.getElementById(id);
             if (el && val !== undefined) el.textContent = val;
@@ -928,7 +959,7 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
         f"- [GitHub Repository & MCP Server (`npx -y investlearning-mcp`)]({REPO_URL})",
         "",
         "## Deterministic Quant Finance MCP Tools (`mcp-server/`)",
-        "- `get_macro_liquidity`: Read live Fed Net Liquidity (WALCL - TGA - RRP), 10Y-2Y yield curve, VIX, and DXY snapshot.",
+        "- `get_macro_liquidity`: Read live Fed Net Liquidity (WALCL - TGA - RRP), 10Y-2Y yield curve, VIX, and USD Broad (DTWEXBGS) snapshot.",
         "- `calc_kelly_position`: Compute exact full/half Kelly sizing, geometric growth drag (g = mu - 0.5*sigma^2), and drawdown cap.",
         "- `calc_portfolio_risk`: Compute annualized return, volatility, Sharpe, Sortino, Max Drawdown, and historical VaR/CVaR (95%/99%).",
         "- `calc_option_greeks`: Exact Black-Scholes-Merton price, Delta, Gamma, Vega, Theta, Rho, and Newton-Raphson implied volatility.",

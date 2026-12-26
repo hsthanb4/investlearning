@@ -1,0 +1,22 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node / JS
+node_modules/
+npm-debug.log*
+*.tgz
+
+# macOS / OS metadata
+.DS_Store
+._*
+
+# Local environment / temporary scratch
+.env
+.env.local
+.venv/
+venv/
