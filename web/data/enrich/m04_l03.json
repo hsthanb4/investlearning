@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m04_l03",
+  "module_id": "m04",
+  "version": 2,
+  "title_zh": "底部反转形态量化识别",
+  "feynman": {
+    "hook_question": "跌了这么多，为什么还不能抄底？",
+    "everyday_scene": "小店清仓时第一次降价人人抢着割肉离场，老板低价收货；涨回一点又跌回原价附近，这次没人再卖了，老板才敢把价格一步步抬过原来的门槛，顾客才重新排队。",
+    "jargon_bridge": [
+      {
+        "plain": "两次跌回原价附近",
+        "term": "双重底 W底",
+        "role": "两底容差≤2%才算有效形态"
+      },
+      {
+        "plain": "原来的门槛",
+        "term": "颈线",
+        "role": "放量突破颈线才确认反转"
+      },
+      {
+        "plain": "没人再卖了",
+        "term": "右底缩量沉淀",
+        "role": "浮动筹码出清的胜负手信号"
+      }
+    ],
+    "mnemonic": "两底齐平破颈线，左侧抄底是飞刀"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "双底成型探测仪",
+    "subtitle": "拖动两底对称与颈线突破，看反转可信度几分",
+    "output_label": "反转可信度（满分100）",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "两底对称程度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.25
+      },
+      {
+        "id": "s2",
+        "label": "颈线突破确认度",
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "weight": 0.25
+      }
+    ],
+    "presets": [
+      {
+        "label": "1932年大萧条见底",
+        "values": {
+          "s1": 80,
+          "s2": 70
+        },
+        "note": "双底成型突破颈线，可信度约88分"
+      },
+      {
+        "label": "左侧脑补抄底",
+        "values": {
+          "s1": -70,
+          "s2": -80
+        },
+        "note": "右底未成颈线未破，可信度约13分"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "底不是猜的，是突破颈线确认的",
+    "plain_intuition": "双底两底容差≤2%、颈线深度≥5%才过几何过滤网。左底恐慌割肉，右底缩量沉淀或弹簧收回，放量突破颈线右侧或回踩颈线确认支撑时才进场。",
+    "metaphor": "小店清仓时第一次降价人人抢着割肉离场，老板低价收货；涨回一点又跌回原价附近，这次没人再卖了，老板才敢把价格一步步抬过原来的门槛，顾客才重新排队。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "两底容差≤2%且颈线深度≥5%才观察",
+        "放量突破颈线后回踩确认再进底仓",
+        "跌破右底底仓立即离场"
+      ],
+      "metrics_threshold": "绿灯：突破颈线站稳；红灯：跌破右底"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "右底弹簧砸穿1%到2%后收回低吸",
+        "突破颈线量度目标至少颈线高度"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，止损放右底下方现货执行",
+      "invalidation": "收盘跌破右底或跌回颈线下，离场"
+    }
+  },
+  "war_story": {
+    "title": "1932年大萧条双底",
+    "year": "1932",
+    "signal_on_tape": "漫长熊市后左底恐慌割肉，右底缩量沉淀筹码出清",
+    "turning_point": "突破颈线确认反转，左侧抄底者早已出局",
+    "a9_takeaway": "等颈线突破，别在左侧画底"
+  },
+  "a9_checklist": [
+    {
+      "id": "m04_l03_c1",
+      "item": "量两底价格差是否对称",
+      "threshold": "容差≤2%"
+    },
+    {
+      "id": "m04_l03_c2",
+      "item": "量颈线到右底的深度",
+      "threshold": "深度≥5%"
+    },
+    {
+      "id": "m04_l03_c3",
+      "item": "右底是否缩量沉淀",
+      "threshold": "地量出清"
+    },
+    {
+      "id": "m04_l03_c4",
+      "item": "是否放量突破颈线",
+      "threshold": "右侧进场"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "左侧脑海提前画底抄底",
+      "a9_lens": "等右底成型突破颈线再进"
+    },
+    {
+      "retail_trap": "两底差很多也当双底",
+      "a9_lens": "容差超2%直接过滤掉"
+    },
+    {
+      "retail_trap": "突破颈线不敢追怕高",
+      "a9_lens": "右侧确认赔率仍占优"
+    }
+  ],
+  "playable_case": {
+    "title": "飞刀与电梯",
+    "codename": "双底之门",
+    "briefing": "某股漫长下跌后左底恐慌放量，反弹遇套牢盘回落，第二次探底时成交量极度萎缩。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 左底恐慌",
+        "situation": "巨幅阴跌，恐慌割肉涌出",
+        "signals": [
+          {
+            "label": "量能",
+            "value": "恐慌放量",
+            "tone": "bear"
+          },
+          {
+            "label": "形态",
+            "value": "仅左底",
+            "tone": "warn"
+          },
+          {
+            "label": "颈线",
+            "value": "未形成",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "空仓观察不接飞刀",
+            "detail": "空仓观察不接飞刀",
+            "return_pct": 0.0,
+            "drawdown_pct": 0.0,
+            "feedback": "底未确认，现金最安全"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "极小仓试探止损严格",
+            "detail": "极小仓试探止损严格",
+            "return_pct": -2.0,
+            "drawdown_pct": 3.0,
+            "feedback": "试错可，但别把猜测当确认"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跌多了重仓抄底",
+            "detail": "跌多了重仓抄底",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "左侧画底，接的是飞刀"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 右底沉淀",
+        "situation": "右底与左底齐平，成交量地量，盘中砸穿后收回",
+        "signals": [
+          {
+            "label": "两底差",
+            "value": "容差1%",
+            "tone": "bull"
+          },
+          {
+            "label": "量能",
+            "value": "极度萎缩",
+            "tone": "bull"
+          },
+          {
+            "label": "弹簧",
+            "value": "砸穿后收回",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "等突破颈线再进",
+            "detail": "等突破颈线再进",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "形态过关，但确认在颈线"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "弹簧收回小仓低吸",
+            "detail": "弹簧收回小仓低吸",
+            "return_pct": 10.0,
+            "drawdown_pct": 3.0,
+            "feedback": "止损放右底下，赔率极佳"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "砸穿左底恐慌割肉",
+            "detail": "砸穿左底恐慌割肉",
+            "return_pct": -12.0,
+            "drawdown_pct": 12.0,
+            "feedback": "正中弹簧诱杀最后一把止损"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 突破颈线",
+        "situation": "放量突破颈线，量度空间打开",
+        "signals": [
+          {
+            "label": "突破",
+            "value": "放量站上颈线",
+            "tone": "bull"
+          },
+          {
+            "label": "深度",
+            "value": "颈线深度8%",
+            "tone": "bull"
+          },
+          {
+            "label": "回踩",
+            "value": "缩量确认支撑",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "回踩颈线确认加底仓",
+            "detail": "回踩颈线确认加底仓",
+            "return_pct": 12.0,
+            "drawdown_pct": 2.0,
+            "feedback": "右侧进场，从容且确定"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "突破颈线追随加码",
+            "detail": "突破颈线追随加码",
+            "return_pct": 16.0,
+            "drawdown_pct": 4.0,
+            "feedback": "量度目标至少颈线高度"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "涨了怕高逆势做空",
+            "detail": "涨了怕高逆势做空",
+            "return_pct": -14.0,
+            "drawdown_pct": 18.0,
+            "feedback": "和确认的反转对着干"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1932年大萧条底部双底反转",
+      "lesson_summary": "等确认坐电梯，赢过左侧接飞刀。",
+      "historical_event": "1932年大萧条底部双底反转",
+      "period": "1932",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "等确认坐电梯，赢过左侧接飞刀。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m04_l03_q1",
+      "scenario": "有效双底两底容差应？",
+      "options": [
+        "≤2%",
+        "≤10%",
+        "任意",
+        "越远越好"
+      ],
+      "correct_index": 0,
+      "explanation": "容差≤2%才过几何过滤网。"
+    },
+    {
+      "id": "m04_l03_q2",
+      "scenario": "双底最佳进场时机是？",
+      "options": [
+        "左底抄底",
+        "突破颈线右侧或回踩确认",
+        "跌停时",
+        "反弹最高点"
+      ],
+      "correct_index": 1,
+      "explanation": "右侧确认才进，左侧是飞刀。"
+    },
+    {
+      "id": "m04_l03_q3",
+      "scenario": "右底弹簧效应指？",
+      "options": [
+        "涨停",
+        "砸穿左底1%到2%后收回",
+        "跳空",
+        "放量下跌"
+      ],
+      "correct_index": 1,
+      "explanation": "诱杀止损后迅速拉回支撑上方。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m04_l03_fc1",
+      "front": "两底齐平颈线深度够了吗？",
+      "back_answer": "容差≤2%深度≥5%才有效",
+      "back_mnemonic": "两底齐平破颈线",
+      "back_action": "过过滤网才列入观察"
+    },
+    {
+      "id": "m04_l03_fc2",
+      "front": "左底刚出现能抄底吗？",
+      "back_answer": "不能，左侧是接飞刀",
+      "back_mnemonic": "左侧抄底是飞刀",
+      "back_action": "空仓等右底与颈线突破"
+    },
+    {
+      "id": "m04_l03_fc3",
+      "front": "右底砸穿后迅速收回呢？",
+      "back_answer": "弹簧效应，低吸机会",
+      "back_mnemonic": "弹簧收回再上车",
+      "back_action": "小仓买，止损放右底下"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：飞刀与电梯",
+    "caption": "左侧猜底，右侧确认",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "跌够了，抄底！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "等突破颈线再说。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他接飞刀，我坐电梯。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of two equal valleys forming a W shape with a gate at neckline, calm traveler waiting to pass, no text",
+    "comic_en": "Three-panel comic: crowd catching falling knives in first valley, calm trader waiting at gate, trader riding elevator up while crowd bandaged, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m04/m04_l03_cover.webp",
+    "comic": "assets/visuals/m04/m04_l03_comic.webp"
+  }
+}

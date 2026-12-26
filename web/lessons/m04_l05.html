@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Volume Profile, Value Area & Anchored VWAP (筹码分布与成交量加权均价 (VWAP)) — Module 04 Lesson 05", "description": "Volume Profile, Value Area & Anchored VWAP (筹码分布与成交量加权均价 (VWAP)) — Price Action & Quantitative Technicals: Applies Auction Market Theory (VAH/VAL/POC) and event-anc…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Auction Market Theory 70% Value Area (VAH/VAL), Point of Control (POC), and event-anchored VWAP (AVWAP) benchmarks.", "Mastery Standard: Differentiate single-peak bottom accumulation from upward cost-basis migration during distribution, avoiding counter-trend entries outside value.", "核心内容：掌握拍卖市场理论（AMT）70% 价值区（VAH/VAL）与控制点 POC（筹码密集峰）。", "掌握标准：能够准确识别“底部单峰密集（吸筹完毕）”与“高位筹码下移（主力派发完毕）”的本质差异，不在脱离价值区破位时盲目逆势抄底。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Auction Market Theory 70% Value Area (VAH/VAL), Point of Control (POC), and event-anchored VWAP (AVWAP) benchmarks.</li><li>Mastery Standard: Differentiate single-peak bottom accumulation from upward cost-basis migration during distribution, avoiding counter-trend entries outside value.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握拍卖市场理论（AMT）70% 价值区（VAH/VAL）与控制点 POC（筹码密集峰）。</li><li>掌握标准：能够准确识别“底部单峰密集（吸筹完毕）”与“高位筹码下移（主力派发完毕）”的本质差异，不在脱离价值区破位时盲目逆势抄底。</li></ul>
       <h2>First-Principles Intuition</h2><p>普通的成交量柱子（立在屏幕最底下）只告诉你“哪一天成交多”，却没告诉你“大家到底在多少钱的位置换手最多”。筹码分布图（Volume Profile）把成交量横过来画在价格刻度上：哪一个价格横条最长（控制点 POC），就说明全市场最多的资金都把成本垫在了这个价格上！股价在密集峰上方，这群人就是死死护盘的铁杆支撑军；股价一旦跌破密集峰，这群人瞬间变成急于解套的套牢盘大山！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m04_l05", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m04_l05",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m04_l05'
+        });
+      });
     })();
   </script>
 </body>

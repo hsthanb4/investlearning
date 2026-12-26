@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bollinger Volatility Squeeze & Adaptive Momentum (布林带波动率挤压策略) — Module 04 Lesson 04", "description": "Bollinger Volatility Squeeze & Adaptive Momentum (布林带波动率挤压策略) — Price Action & Quantitative Technicals: Combines Bollinger Bandwidth compression squeezes with Wilde…", "url": "https://hsthanb4.github.io/investlearning/lessons/m04_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Price Action & Quantitative Technicals", "description": "Formalizes market structure (BOS/CHoCH), institutional order blocks and liquidity sweeps, reversal pattern geometry, volatility squeeze breakouts, and volume profile / VWAP execution.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand Bollinger Bandwidth volatility compression mechanics and why Wilder RSI remains overbought during persistent trends.", "Mastery Standard: Eliminate naive counter-trend shorting on RSI > 70 and trade volatility-expansion breakouts with causal, non-lookahead filters.", "核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。", "掌握标准：彻底改掉在强趋势中单纯依据“RSI > 70 超买”就盲目做空的错误认知"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand Bollinger Bandwidth volatility compression mechanics and why Wilder RSI remains overbought during persistent trends.</li><li>Mastery Standard: Eliminate naive counter-trend shorting on RSI &gt; 70 and trade volatility-expansion breakouts with causal, non-lookahead filters.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握怀尔德平滑 RSI 指标动量超买钝化机理。</li><li>掌握标准：彻底改掉在强趋势中单纯依据“RSI &gt; 70 超买”就盲目做空的错误认知</li></ul>
       <h2>First-Principles Intuition</h2><p>布林带（Bollinger Bands）就像给价格套上了一根橡皮筋通道：上下轨代表价格正常波动的边界。当市场横盘震荡好几个月、成交极度低迷时，布林带的上轨和下轨会收得像针眼一样细（波动率挤压 Squeeze）——这就像把一根弹簧死死压扁到极限！弹簧压得越扁、时间越久，一旦某天突然放量大阳线撑破上轨，弹射出去的单边主升浪就越猛烈！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m04_l04", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m04_l04",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m04_l04'
+        });
+      });
     })();
   </script>
 </body>
