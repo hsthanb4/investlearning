@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m06_l03",
+  "module_id": "m06",
+  "version": 2,
+  "title_zh": "凯利公式与破产风险控制",
+  "feynman": {
+    "hook_question": "明明占上风，为何押太重反而破产？",
+    "everyday_scene": "打牌时手气占优，老手每把只押一小摞筹码，输几把也不伤筋骨。新手觉得稳赢就全押，连输三把直接出局。占上风拼的是活得久，不是押得狠。",
+    "jargon_bridge": [
+      {
+        "plain": "每把只押一小摞",
+        "term": "凯利仓位",
+        "role": "按胜率赔率算出的最优下注比例"
+      },
+      {
+        "plain": "全押连输出局",
+        "term": "破产悬崖",
+        "role": "仓位超最优两倍，长期增长转负"
+      },
+      {
+        "plain": "只押算出的一半",
+        "term": "半凯利",
+        "role": "保留七成五速度，破产风险大降"
+      }
+    ],
+    "mnemonic": "占上风押一半，活久才赚钱"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "拖动算你该押多少",
+    "subtitle": "拖胜率与赔率，看凯利仓位量级",
+    "output_label": "理论凯利仓位",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "真实胜率",
+        "min": 40,
+        "max": 70,
+        "step": 5,
+        "default": 55,
+        "unit": "%",
+        "weight": 0.2
+      },
+      {
+        "id": "s2",
+        "label": "赔率优势",
+        "min": 0,
+        "max": 60,
+        "step": 5,
+        "default": 50,
+        "unit": "%",
+        "weight": 0.05
+      }
+    ],
+    "presets": [
+      {
+        "label": "索普算牌占优",
+        "values": {
+          "s1": 55,
+          "s2": 50
+        },
+        "note": "凯利仓位约14%，实盘半凯利约7%"
+      },
+      {
+        "label": "贪心高估胜率",
+        "values": {
+          "s1": 70,
+          "s2": 60
+        },
+        "note": "高估胜率仓位约17%，仍须减半执行"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "仓位超最优两倍，优势也变破产。",
+    "plain_intuition": "凯利公式按胜率赔率给出增长最快仓位，但曲线右侧陡峭，超两倍长期必亏。实盘用半凯利或单笔2%风险，速度换生存。",
+    "metaphor": "占上风的牌局，输家死于押太重。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓单笔风险≤总净值2%，先算仓位再下单",
+        "胜率估计打八折，仓位再取半凯利",
+        "连亏五笔强制降仓一半，复盘胜率"
+      ],
+      "metrics_threshold": "绿灯：单笔风险≤2%；红灯：>5%"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "赔率≥3:1且胜率≥40%才小仓试，半凯利封顶",
+        "极端错价期权权利金≤净值1%，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
+      "invalidation": "实际胜率连续低于估计十个百分点即停手"
+    }
+  },
+  "war_story": {
+    "title": "索普带公式横扫赌场华尔街",
+    "year": "1962",
+    "signal_on_tape": "算牌让21点胜率略占优，但押注大小决定生死。",
+    "turning_point": "索普用凯利仓位控制下注，后创量化基金近三十年无亏损年份。",
+    "a9_takeaway": "优势决定赚不赚，仓位决定活不活。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m06_l03_c1",
+      "item": "下单前算凯利仓位",
+      "threshold": "实盘≤半凯利"
+    },
+    {
+      "id": "m06_l03_c2",
+      "item": "单笔最大风险",
+      "threshold": "≤总净值2%"
+    },
+    {
+      "id": "m06_l03_c3",
+      "item": "胜率估计打折",
+      "threshold": "按八折计算"
+    },
+    {
+      "id": "m06_l03_c4",
+      "item": "连亏降仓纪律",
+      "threshold": "连亏五笔减半"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "觉得稳赢就全仓押上",
+      "a9_lens": "连输概率永远存在，半凯利封顶"
+    },
+    {
+      "retail_trap": "高估胜率算出大仓位",
+      "a9_lens": "胜率打八折，仓位再减半"
+    },
+    {
+      "retail_trap": "亏了加倍押注想回本",
+      "a9_lens": "越亏越降仓，保住下注资格"
+    }
+  ],
+  "playable_case": {
+    "title": "占上风牌局的生死仓位",
+    "codename": "半凯利牌局",
+    "briefing": "你发现一套胜率约55%、赔率不错的策略，连赢几笔后信心爆棚，同行劝你加大仓位冲业绩。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 连赢诱惑",
+        "situation": "策略连赢五笔，净值新高，群里都在晒单。",
+        "signals": [
+          {
+            "label": "真实胜率",
+            "value": "55%",
+            "tone": "bull"
+          },
+          {
+            "label": "连赢笔数",
+            "value": "5笔",
+            "tone": "warn"
+          },
+          {
+            "label": "单笔风险",
+            "value": "2%",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "守半凯利单笔风险2%",
+            "detail": "守半凯利单笔风险2%",
+            "return_pct": 4.0,
+            "drawdown_pct": 3.0,
+            "feedback": "速度慢一点，活得久得多。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "底仓不变投机仓小注试错",
+            "detail": "底仓不变投机仓小注试错",
+            "return_pct": 7.0,
+            "drawdown_pct": 4.0,
+            "feedback": "投机有上限，底仓不受伤。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "仓位翻三倍冲业绩",
+            "detail": "仓位翻三倍冲业绩",
+            "return_pct": -9.0,
+            "drawdown_pct": 20.0,
+            "feedback": "超两倍最优，优势开始变毒药。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 连亏考验",
+        "situation": "市场风格切换，策略连亏四笔，质疑声四起。",
+        "signals": [
+          {
+            "label": "连亏笔数",
+            "value": "4笔",
+            "tone": "bear"
+          },
+          {
+            "label": "胜率复核",
+            "value": "52%",
+            "tone": "warn"
+          },
+          {
+            "label": "赔率",
+            "value": "1.5:1",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "降仓一半复核胜率",
+            "detail": "降仓一半复核胜率",
+            "return_pct": -2.0,
+            "drawdown_pct": 5.0,
+            "feedback": "连亏是概率常态，降仓保命。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓反向对冲尾部",
+            "detail": "小仓反向对冲尾部",
+            "return_pct": 3.0,
+            "drawdown_pct": 4.0,
+            "feedback": "对冲有上限，不赌方向反转。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "加倍下注摊低成本",
+            "detail": "加倍下注摊低成本",
+            "return_pct": -18.0,
+            "drawdown_pct": 32.0,
+            "feedback": "马丁格尔式加倍，破产悬崖临近。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 长期复利",
+        "situation": "一年过去，策略胜率稳定，复利开始显现。",
+        "signals": [
+          {
+            "label": "年化收益",
+            "value": "18%",
+            "tone": "bull"
+          },
+          {
+            "label": "最大回撤",
+            "value": "8%",
+            "tone": "bull"
+          },
+          {
+            "label": "同行爆仓数",
+            "value": "多家",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "继续半凯利滚动复利",
+            "detail": "继续半凯利滚动复利",
+            "return_pct": 9.0,
+            "drawdown_pct": 4.0,
+            "feedback": "活得久，复利自己会长大。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "利润小部分试新策略",
+            "detail": "利润小部分试新策略",
+            "return_pct": 12.0,
+            "drawdown_pct": 6.0,
+            "feedback": "用利润试错，本金安全垫不动。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "募资放大杠杆冲规模",
+            "detail": "募资放大杠杆冲规模",
+            "return_pct": -14.0,
+            "drawdown_pct": 28.0,
+            "feedback": "规模与杠杆双放大，悬崖就在脚下。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "索普1962年算牌与后创办普林斯顿-纽波特基金",
+      "lesson_summary": "哑铃纪律半凯利活得久，情绪重仓死在破产悬崖。",
+      "historical_event": "索普1962年算牌与后创办普林斯顿-纽波特基金",
+      "period": "1962",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "哑铃纪律半凯利活得久，情绪重仓死在破产悬崖。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m06_l03_q1",
+      "scenario": "仓位超过最优值两倍会怎样？",
+      "options": [
+        "赚得更快",
+        "长期增长转负",
+        "风险不变",
+        "胜率提高"
+      ],
+      "correct_index": 1,
+      "explanation": "2倍最优是破产悬崖，优势变负增长。"
+    },
+    {
+      "id": "m06_l03_q2",
+      "scenario": "半凯利保留多少理论速度？",
+      "options": [
+        "50%",
+        "75%",
+        "25%",
+        "100%"
+      ],
+      "correct_index": 1,
+      "explanation": "半凯利保留约75%速度，风险大降。"
+    },
+    {
+      "id": "m06_l03_q3",
+      "scenario": "连亏四笔后正确动作是？",
+      "options": [
+        "加倍回本",
+        "降仓复核",
+        "全仓押注",
+        "借钱补仓"
+      ],
+      "correct_index": 1,
+      "explanation": "连亏常态，降仓保住下注资格。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m06_l03_fc1",
+      "front": "觉得稳赢想全仓，怎么办？",
+      "back_answer": "连输永远可能，半凯利封顶。",
+      "back_mnemonic": "押一半",
+      "back_action": "单笔风险压到净值2%以内"
+    },
+    {
+      "id": "m06_l03_fc2",
+      "front": "胜率估计很乐观可信吗？",
+      "back_answer": "先打八折，再取一半仓位。",
+      "back_mnemonic": "活久赚钱",
+      "back_action": "按保守胜率重算仓位"
+    },
+    {
+      "id": "m06_l03_fc3",
+      "front": "连亏想加倍回本行吗？",
+      "back_answer": "不行，那是破产悬崖。",
+      "back_mnemonic": "押一半",
+      "back_action": "降仓一半，复核策略胜率"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：小摞筹码与全押",
+    "caption": "占上风拼活久，不拼押狠。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "稳赢了，全押！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "我只押算出的一半。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "全押出局了，半押还在赢。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a card player betting a small stack of chips while another pushes all chips, cliff edge metaphor, warm paper texture, NO text in image",
+    "comic_en": "3-panel comic: gambler pushing all chips confidently, calm pro betting half stack, all-in player leaving empty while pro keeps playing, NO text or speech bubbles in image"
+  },
+  "media": {
+    "cover": "assets/visuals/m06/m06_l03_cover.webp",
+    "comic": "assets/visuals/m06/m06_l03_comic.webp"
+  }
+}

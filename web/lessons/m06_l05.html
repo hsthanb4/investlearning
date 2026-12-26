@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Black Swan Defense & Antifragile Barbell Sizing (黑天鹅防御与反脆弱杠铃策略) — Module 06 Lesson 05", "description": "Black Swan Defense & Antifragile Barbell Sizing (黑天鹅防御与反脆弱杠铃策略) — Portfolio Theory & Risk Sizing: Uses Extreme Value Theory (Peaks-Over-Threshold) and Taleb's barbe…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Extreme Value Theory (EVT) Peaks-Over-Threshold modeling to tail losses and design convex barbell allocations.", "Mastery Standard: Move beyond linear mean-variance assumptions by pairing capital-preserving T-bills with asymmetric convex payoffs for crisis resilience.", "核心内容：掌握极值理论（EVT）超阈值模型（POT）对极端尾部风险的量化建模。", "掌握标准：能够跳出线性均值方差框架，利用凸性（Convexity）在系统性危机中实现非对称暴利，让投资系统具备越受外力冲击越具弹性的反脆弱生命力。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Apply Extreme Value Theory (EVT) Peaks-Over-Threshold modeling to tail losses and design convex barbell allocations.</li><li>Mastery Standard: Move beyond linear mean-variance assumptions by pairing capital-preserving T-bills with asymmetric convex payoffs for crisis resilience.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握极值理论（EVT）超阈值模型（POT）对极端尾部风险的量化建模。</li><li>掌握标准：能够跳出线性均值方差框架，利用凸性（Convexity）在系统性危机中实现非对称暴利，让投资系统具备越受外力冲击越具弹性的反脆弱生命力。</li></ul>
       <h2>First-Principles Intuition</h2><p>什么是“脆弱”、“强韧”与“反脆弱（Antifragile）”？玻璃杯摔在地上就碎了，叫脆弱；塑料杯摔在地上不碎但也没变好，叫强韧；而神话里的九头蛇，你砍掉它一个头，它反而长出两个新头变得更强，这就叫“反脆弱”！塔勒布的“杠铃配置”就是把 90% 的钱放进绝对不会碎的保险箱（国债/存款），只拿 10% 的钱去买“一旦发生大股灾就会暴涨 50 倍”的虚值期权或极高弹性资产。平时最多损失一点利息，一旦爆发金融危机，别人倾家荡产，你的 10% 暴赚 5 倍让总资产直接起飞！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m06_l05", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m06_l05",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m06_l05'
+        });
+      });
     })();
   </script>
 </body>
