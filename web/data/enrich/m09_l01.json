@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m09_l01",
+  "module_id": "m09",
+  "version": 2,
+  "title_zh": "现金并购要约套利策略",
+  "feynman": {
+    "hook_question": "人家明码标价二十块，为何只卖十九？",
+    "everyday_scene": "菜市场里大老板贴告示，三个月后二十块一斤全收白菜，今天摊主只卖十九块一，因为怕老板反悔，也等不起。你有闲钱买下等交割，赚一块；老板真跑了，白菜跌回十四块。",
+    "jargon_bridge": [
+      {
+        "plain": "二十块全收告示",
+        "term": "现金要约价",
+        "role": "交割成功时每股收到的确定现金"
+      },
+      {
+        "plain": "只卖十九块一",
+        "term": "并购利差",
+        "role": "补偿等待时间和交易失败风险"
+      },
+      {
+        "plain": "老板跑了跌回十四",
+        "term": "未受干扰价",
+        "role": "交易破裂后股价可能跌回的位置"
+      }
+    ],
+    "mnemonic": "明码收菜等交割，利差虽小怕反悔"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "并购利差压力秤",
+    "subtitle": "拖动成功率与等待月数，看年化是否过12%",
+    "output_label": "折合年化收益",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "交割成功率",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 90,
+        "unit": "%",
+        "weight": 0.2
+      },
+      {
+        "id": "s2",
+        "label": "等待月数",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "default": 3,
+        "unit": "个月",
+        "weight": -2
+      }
+    ],
+    "presets": [
+      {
+        "label": "巴菲特合伙年代",
+        "values": {
+          "s1": 95,
+          "s2": 2
+        },
+        "note": "成功率高、交割快，年化约15%过绿灯"
+      },
+      {
+        "label": "反垄断卡关案",
+        "values": {
+          "s1": 50,
+          "s2": 9
+        },
+        "note": "成功率腰斩、等待九月，年化转负应放弃"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "赚的不是涨幅，是等待与确定性。",
+    "plain_intuition": "市价低于现金要约价的差额，就是市场付给你的等待费和风险费；成功小赚，破裂大跌。",
+    "metaphor": "像替人排队领固定奖金，队伍越确定，报酬越薄。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "只做现金要约且融资已落实的案子",
+        "单案仓位不超过底仓的5%",
+        "利差年化低于8%直接放弃"
+      ],
+      "metrics_threshold": "绿灯年化≥12%且成功率≥90%，红灯反垄断高风险"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "利差突然扩大但基本面未变时小仓试探",
+        "多案分散而非单案重仓赌交割"
+      ],
+      "risk_cap": "单案最大亏损预估不超过总净值1.5%，不用杠杆",
+      "invalidation": "监管否决、融资断裂或要约撤回立即离场"
+    }
+  },
+  "war_story": {
+    "title": "巴菲特的特殊情况投资",
+    "year": "1950-1960年代",
+    "signal_on_tape": "现金要约价明确，市价留有折价，走势与大盘脱钩",
+    "turning_point": "合伙企业长期配置三到四成做现金要约套利，靠确定性复利而非猜行情",
+    "a9_takeaway": "先算破裂跌多少，再看成功赚多少。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m09_l01_c1",
+      "item": "核对要约价与当前市价利差",
+      "threshold": "年化≥12%"
+    },
+    {
+      "id": "m09_l01_c2",
+      "item": "确认收购方融资是否落实",
+      "threshold": "全额现金有来源"
+    },
+    {
+      "id": "m09_l01_c3",
+      "item": "评估反垄断与监管阻力",
+      "threshold": "无重大否决风险"
+    },
+    {
+      "id": "m09_l01_c4",
+      "item": "计算破裂跌回原价的亏损",
+      "threshold": "单案≤净值1.5%"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "只看利差大就重仓买入",
+      "a9_lens": "先查为何利差大，危险常藏在里面"
+    },
+    {
+      "retail_trap": "以为公告了就一定交割",
+      "a9_lens": "监管、融资、股东表决任一可破裂"
+    },
+    {
+      "retail_trap": "忘记预受要约申报截止日",
+      "a9_lens": "提前设提醒并确认券商流程"
+    }
+  ],
+  "playable_case": {
+    "title": "二十块收菜局",
+    "codename": "现金收菜",
+    "briefing": "巨头宣布二十元现金收购，股价跳到十九元一，未公告前十四元，交割需三个月。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 公告跳涨",
+        "situation": "利差约4.7%，融资已落实，反垄断风险低。",
+        "signals": [
+          {
+            "label": "要约价",
+            "value": "20.00元",
+            "tone": "bull"
+          },
+          {
+            "label": "市价",
+            "value": "19.10元",
+            "tone": "bull"
+          },
+          {
+            "label": "破裂价",
+            "value": "14元",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "小仓买入并分散多案",
+            "detail": "小仓买入并分散多案",
+            "return_pct": 4.7,
+            "drawdown_pct": 2.0,
+            "feedback": "赚等待费，仓位与破裂风险匹配。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "适度加仓但设总风险上限",
+            "detail": "适度加仓但设总风险上限",
+            "return_pct": 7.0,
+            "drawdown_pct": 5.0,
+            "feedback": "赔率可控时才放大。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓杠杆赌必交割",
+            "detail": "满仓杠杆赌必交割",
+            "return_pct": -26.0,
+            "drawdown_pct": 30.0,
+            "feedback": "小赚大亏结构下重仓最危险。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 审查拖延",
+        "situation": "监管要求补充材料，交割推迟两个月，股价跌至十八元五。",
+        "signals": [
+          {
+            "label": "新市价",
+            "value": "18.50元",
+            "tone": "warn"
+          },
+          {
+            "label": "利差",
+            "value": "8.1%",
+            "tone": "bull"
+          },
+          {
+            "label": "审查",
+            "value": "延期",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "复核风险后持有不加仓",
+            "detail": "复核风险后持有不加仓",
+            "return_pct": 3.0,
+            "drawdown_pct": 4.0,
+            "feedback": "延期降低年化，先重算再决定。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "确认无否决信号后小幅加仓",
+            "detail": "确认无否决信号后小幅加仓",
+            "return_pct": 8.0,
+            "drawdown_pct": 6.0,
+            "feedback": "利差扩大来自时间而非破裂才可加。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "越跌越满仓摊低成本",
+            "detail": "越跌越满仓摊低成本",
+            "return_pct": -18.0,
+            "drawdown_pct": 25.0,
+            "feedback": "把风险信号误读成便宜。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 交割前夜",
+        "situation": "监管批准，股东大会通过，只剩预受申报与划转。",
+        "signals": [
+          {
+            "label": "监管",
+            "value": "已批准",
+            "tone": "bull"
+          },
+          {
+            "label": "市价",
+            "value": "19.80元",
+            "tone": "bull"
+          },
+          {
+            "label": "剩余利差",
+            "value": "1%",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "完成预受申报等待划转",
+            "detail": "完成预受申报等待划转",
+            "return_pct": 1.0,
+            "drawdown_pct": 0.5,
+            "feedback": "最后一步是流程纪律。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "卖出锁定利润转下一案",
+            "detail": "卖出锁定利润转下一案",
+            "return_pct": 0.8,
+            "drawdown_pct": 0.3,
+            "feedback": "剩余收益不值得占用资金。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "忘记申报错过要约价",
+            "detail": "忘记申报错过要约价",
+            "return_pct": -5.0,
+            "drawdown_pct": 8.0,
+            "feedback": "流程失误能吞掉全部利差。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "巴菲特合伙企业年代的现金要约套利实践",
+      "lesson_summary": "确定性小利差靠分散与纪律复利，重仓单案会被一次破裂抹掉多年收益。",
+      "historical_event": "巴菲特合伙企业年代的现金要约套利实践",
+      "period": "1950-1960年代",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "确定性小利差靠分散与纪律复利，重仓单案会被一次破裂抹掉多年收益。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m09_l01_q1",
+      "scenario": "要约20元、市价19.1元、3个月交割，年化约多少？",
+      "options": [
+        "4.7%",
+        "约19%",
+        "47%",
+        "1%"
+      ],
+      "correct_index": 1,
+      "explanation": "利差4.7%除以四分之一年，折合年化约19%，未扣失败风险。"
+    },
+    {
+      "id": "m09_l01_q2",
+      "scenario": "利差突然扩大最先该做什么？",
+      "options": [
+        "立刻满仓",
+        "查监管与融资变化",
+        "看大盘涨跌",
+        "追问小道消息"
+      ],
+      "correct_index": 1,
+      "explanation": "利差扩大常是破裂概率上升的信号，先查原因。"
+    },
+    {
+      "id": "m09_l01_q3",
+      "scenario": "并购套利最危险的收益结构是？",
+      "options": [
+        "小赚大亏",
+        "大赚小亏",
+        "固定利息",
+        "无风险"
+      ],
+      "correct_index": 0,
+      "explanation": "成功只赚利差，破裂可能跌回未受干扰价。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m09_l01_fc1",
+      "front": "市价比要约价低一块，第一反应做什么？",
+      "back_answer": "先算年化与破裂亏损，再决定下单。",
+      "back_mnemonic": "明码收菜等交割",
+      "back_action": "年化低于8%或破裂亏超限直接放弃"
+    },
+    {
+      "id": "m09_l01_fc2",
+      "front": "利差突然扩大，先查什么？",
+      "back_answer": "查监管、融资、表决是否恶化。",
+      "back_mnemonic": "利差虽小怕反悔",
+      "back_action": "出现否决或融资断裂立即离场"
+    },
+    {
+      "id": "m09_l01_fc3",
+      "front": "交割前最后一步是什么？",
+      "back_answer": "按时预受要约申报并确认流程。",
+      "back_mnemonic": "等交割别忘申报",
+      "back_action": "提前设截止日提醒"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：十九块的白菜",
+    "caption": "小利差背后是大破裂风险",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "二十收十九卖，稳赚！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "先看老板会不会反悔。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "成了赚一块，跑了亏五块。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration, giant brass price tag over a small company building, a calm investor measuring the gap with a ruler, warm ivory paper, NO text",
+    "comic_en": "Three-panel editorial comic, retail investor rushing to buy, calm professional checking documents and calendar, final panel cash settlement versus falling price chart shape, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m09/m09_l01_cover.webp",
+    "comic": "assets/visuals/m09/m09_l01_comic.webp"
+  }
+}

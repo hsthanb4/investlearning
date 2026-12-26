@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m09_l04",
+  "module_id": "m09",
+  "version": 2,
+  "title_zh": "企业分拆上市与破净烟蒂股投资",
+  "feynman": {
+    "hook_question": "钱包比整家店还贵，谁在贱卖？",
+    "everyday_scene": "大商场把小店分给股东，大机构嫌小店太小不合规矩，开门第一周就无脑抛售。店里现金比售价还多，你低价接下，等抛售结束，价格慢慢回到真实身价。",
+    "jargon_bridge": [
+      {
+        "plain": "大商场分小店",
+        "term": "企业分拆上市",
+        "role": "子公司独立上市并派发给股东"
+      },
+      {
+        "plain": "嫌太小无脑抛售",
+        "term": "机构契约性抛售",
+        "role": "市值太小不在白名单被迫卖出"
+      },
+      {
+        "plain": "现金比售价多",
+        "term": "净现金高于市值",
+        "role": "清算价值提供极高安全边际"
+      }
+    ],
+    "mnemonic": "分拆小店被嫌弃，现金多过价就捡"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "烟蒂安全边际秤",
+    "subtitle": "拖动净现金占比与机构抛售，看错杀深度",
+    "output_label": "安全边际评分",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "净现金占市值",
+        "min": 0,
+        "max": 200,
+        "step": 5,
+        "default": 120,
+        "unit": "%",
+        "weight": 0.5
+      },
+      {
+        "id": "s2",
+        "label": "机构抛售强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 70,
+        "unit": "分",
+        "weight": 0.3
+      }
+    ],
+    "presets": [
+      {
+        "label": "分拆首周错杀坑",
+        "values": {
+          "s1": 130,
+          "s2": 90
+        },
+        "note": "净现金超市值且机构无脑抛，错杀最深"
+      },
+      {
+        "label": "普通破净陷阱股",
+        "values": {
+          "s1": 20,
+          "s2": 10
+        },
+        "note": "没现金垫底的便宜，可能是价值陷阱"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "捡机构被迫扔掉的好公司。",
+    "plain_intuition": "分拆子公司太小被机构契约抛售，若净现金高于市值，安全边际极高，分散买入等回归。",
+    "metaphor": "像在垃圾桶旁捡到没开封的钱包。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "只买净现金接近或高于市值的标的",
+        "至少分散十只烟蒂股等权持有",
+        "用清算价值打折后仍便宜才入选"
+      ],
+      "metrics_threshold": "绿灯净现金≥市值，红灯持续烧钱无催化"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "分拆首周机构抛售最猛时分批接",
+        "管理层大额持股且有回购催化时加仓"
+      ],
+      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆",
+      "invalidation": "现金被烧光、造假或退市风险立即离场"
+    }
+  },
+  "war_story": {
+    "title": "格林布拉特分拆秘籍",
+    "year": "1997年",
+    "signal_on_tape": "大集团分拆小子公司，机构因市值限制无脑抛售",
+    "turning_point": "子公司管理层获股权激励，抛售结束后价格向真实价值回归",
+    "a9_takeaway": "被迫卖家制造的便宜，才是真便宜。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m09_l04_c1",
+      "item": "计算净现金与市值比例",
+      "threshold": "净现金≥市值优先"
+    },
+    {
+      "id": "m09_l04_c2",
+      "item": "用清算价值公式打折估值",
+      "threshold": "市价低于清算价"
+    },
+    {
+      "id": "m09_l04_c3",
+      "item": "确认抛售来自机构契约限制",
+      "threshold": "非基本面暴雷"
+    },
+    {
+      "id": "m09_l04_c4",
+      "item": "分散持有等待催化剂",
+      "threshold": "至少10只等权"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "所有破净股都当烟蒂捡",
+      "a9_lens": "没净现金垫底的破净常是陷阱"
+    },
+    {
+      "retail_trap": "单只烟蒂重仓赌翻倍",
+      "a9_lens": "烟蒂靠分散组合而非单只奇迹"
+    },
+    {
+      "retail_trap": "不查现金真假与烧钱速度",
+      "a9_lens": "现金会被亏损烧光，边际会消失"
+    }
+  ],
+  "playable_case": {
+    "title": "分拆小店局",
+    "codename": "烟蒂钱包",
+    "briefing": "五百亿集团分拆五亿子公司，机构嫌太小首周抛售，子公司净现金高于市值。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 分拆首周",
+        "situation": "机构无脑市价抛售，股价一周跌三成。",
+        "signals": [
+          {
+            "label": "净现金",
+            "value": "高于市值",
+            "tone": "bull"
+          },
+          {
+            "label": "机构抛售",
+            "value": "契约限制",
+            "tone": "warn"
+          },
+          {
+            "label": "周跌幅",
+            "value": "30%",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分散买入多只错杀烟蒂",
+            "detail": "分散买入多只错杀烟蒂",
+            "return_pct": 8.0,
+            "drawdown_pct": 5.0,
+            "feedback": "安全边际加分散，等待回归。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "分批接抛售最猛一只",
+            "detail": "分批接抛售最猛一只",
+            "return_pct": 15.0,
+            "drawdown_pct": 10.0,
+            "feedback": "错杀最深处赔率最高，仓位受控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "跟机构一起恐慌抛售",
+            "detail": "跟机构一起恐慌抛售",
+            "return_pct": -20.0,
+            "drawdown_pct": 25.0,
+            "feedback": "把被迫卖家的价格当真实价值。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 抛售尾声",
+        "situation": "抛售量萎缩，管理层增持并宣布回购。",
+        "signals": [
+          {
+            "label": "抛售量",
+            "value": "明显萎缩",
+            "tone": "bull"
+          },
+          {
+            "label": "管理层",
+            "value": "增持回购",
+            "tone": "bull"
+          },
+          {
+            "label": "估值",
+            "value": "仍破净",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "按计划持有等待催化",
+            "detail": "按计划持有等待催化",
+            "return_pct": 10.0,
+            "drawdown_pct": 4.0,
+            "feedback": "催化出现，安全边际开始兑现。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "适度加仓回购标的",
+            "detail": "适度加仓回购标的",
+            "return_pct": 18.0,
+            "drawdown_pct": 7.0,
+            "feedback": "管理层利益绑定强化赔率。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "涨一点就全部卖光",
+            "detail": "涨一点就全部卖光",
+            "return_pct": 3.0,
+            "drawdown_pct": 2.0,
+            "feedback": "在回归起点放弃大部分空间。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 价值回归",
+        "situation": "股价回到净资产上方，净现金优势消失。",
+        "signals": [
+          {
+            "label": "股价",
+            "value": "站上净资产",
+            "tone": "bull"
+          },
+          {
+            "label": "安全边际",
+            "value": "基本消失",
+            "tone": "warn"
+          },
+          {
+            "label": "涨幅",
+            "value": "已翻倍",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "分批卖出轮换新烟蒂",
+            "detail": "分批卖出轮换新烟蒂",
+            "return_pct": 12.0,
+            "drawdown_pct": 3.0,
+            "feedback": "便宜消失就换下一只便宜货。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "留小仓博业绩爆发",
+            "detail": "留小仓博业绩爆发",
+            "return_pct": 8.0,
+            "drawdown_pct": 8.0,
+            "feedback": "小仓博成长，大仓已落袋。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "翻倍后加满仓追高",
+            "detail": "翻倍后加满仓追高",
+            "return_pct": -18.0,
+            "drawdown_pct": 22.0,
+            "feedback": "烟蒂变热门后安全边际为负。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "格林布拉特1997年揭示的分拆上市错杀机会",
+      "lesson_summary": "分散捡被迫抛售的净现金烟蒂赢，单只重仓与翻倍追高最亏。",
+      "historical_event": "格林布拉特1997年揭示的分拆上市错杀机会",
+      "period": "1997年",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "分散捡被迫抛售的净现金烟蒂赢，单只重仓与翻倍追高最亏。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m09_l04_q1",
+      "scenario": "分拆子公司首周大跌主因常是？",
+      "options": [
+        "业绩暴雷",
+        "机构契约限制被迫抛售",
+        "散户不喜欢",
+        "行业衰退"
+      ],
+      "correct_index": 1,
+      "explanation": "市值太小不在机构白名单，契约迫使无脑卖出。"
+    },
+    {
+      "id": "m09_l04_q2",
+      "scenario": "哪种烟蒂安全边际最高？",
+      "options": [
+        "破净但烧钱",
+        "净现金高于市值",
+        "热门高估值",
+        "刚涨停的股票"
+      ],
+      "correct_index": 1,
+      "explanation": "净现金超市值，清算价值都高于买入价。"
+    },
+    {
+      "id": "m09_l04_q3",
+      "scenario": "烟蒂组合正确做法是？",
+      "options": [
+        "单只满仓",
+        "分散十只以上等权",
+        "加杠杆",
+        "只买一只最便宜"
+      ],
+      "correct_index": 1,
+      "explanation": "单只可能陷阱，分散靠组合均值回归。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m09_l04_fc1",
+      "front": "分拆首周机构无脑抛售，先查什么？",
+      "back_answer": "查净现金是否高于市值。",
+      "back_mnemonic": "现金多过价就捡",
+      "back_action": "边际足够才分散分批接"
+    },
+    {
+      "id": "m09_l04_fc2",
+      "front": "破净股很便宜，能直接买吗？",
+      "back_answer": "不能，先查现金与烧钱速度。",
+      "back_mnemonic": "没现金的便宜是坑",
+      "back_action": "清算打折仍便宜才入选"
+    },
+    {
+      "id": "m09_l04_fc3",
+      "front": "烟蒂翻倍站上净资产，怎么办？",
+      "back_answer": "安全边际消失，分批卖出。",
+      "back_mnemonic": "便宜消失就轮换",
+      "back_action": "换下一只净现金烟蒂"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：被嫌弃的小店",
+    "caption": "机构扔掉的，可能是钱包",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "太小了，快扔掉！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "现金比售价还多啊。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "他扔钱包，我捡翻倍。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration, large institutions discarding a small shop whose cash register overflows, calm investor picking it up, warm ivory paper, NO text",
+    "comic_en": "Three-panel editorial comic, crowd discarding a tiny company, calm professional checking its cash, final panel value rebounding, NO text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m09/m09_l04_cover.webp",
+    "comic": "assets/visuals/m09/m09_l04_comic.webp"
+  }
+}

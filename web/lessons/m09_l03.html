@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Index Reconstitution & Passive-Flow Arbitrage (指数成分股定期调整套利) — Module 09 Lesson 03", "description": "Index Reconstitution & Passive-Flow Arbitrage (指数成分股定期调整套利) — Special Situations & Arbitrage: Quantifies predictable passive-ETF demand spikes around CSI 300 / S&P…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand mechanical index addition/deletion schedules and price-insensitive closing-auction demand from passive index funds.", "Mastery Standard: Measure days-to-cover passive inflow impact and execute disciplined exits into peak pre-effective-date demand rather than holding past inclusion.", "核心内容：掌握沪深 300 与中证 500 定期调仓机制。", "掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Understand mechanical index addition/deletion schedules and price-insensitive closing-auction demand from passive index funds.</li><li>Mastery Standard: Measure days-to-cover passive inflow impact and execute disciplined exits into peak pre-effective-date demand rather than holding past inclusion.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握沪深 300 与中证 500 定期调仓机制。</li><li>掌握标准：严格执行“在生效日前 1~2 天趁冲高全部卖出”的纪律，坚决不在生效日尾盘留恋，将筹码高位倒给被动指数基金，锁定确定性超额收益。</li></ul>
       <h2>First-Principles Intuition</h2><p>沪深 300 指数基金（ETF）就像一个有着死板家规的超级富豪管家，管理着上万亿资金。家规写死：“每年 6 月和 12 月的第二个星期五收盘前，必须把新入选沪深 300 名单的股票如数买齐，把被踢出名单的股票全部卖光，哪怕价格再贵也必须买！”更关键的是，谁能入选名单的打分公式（过去一年的日均总市值与成交额排名）是完全公开的！聪明人提前一个月按公式算出名单悄悄买好，等管家在最后一天不计成本来抢货时，高价卖给管家获利走人！</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m09_l03", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m09_l03",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m09_l03'
+        });
+      });
     })();
   </script>
 </body>
