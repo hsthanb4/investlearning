@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cross-Sectional & Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Module 05 Lesson 05", "description": "Cross-Sectional & Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Quantitative Multi-Factor & StatArb: Constructs 12-1 cross-sectional momentum portfolios protected by…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l05.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Implement 12-1 cross-sectional momentum (CSMOM) excluding short-term reversal and diagnose momentum crash convexity in bear rebounds.", "Mastery Standard: Validate via backtest how pairing cross-sectional selection with an absolute time-series trend filter cuts maximum drawdown substantially.", "核心内容：掌握 12-1 剔除近期微观反转的横截面动量（CSMOM）算法。", "掌握标准：能够回测验证双动量复合轮动策略在大熊市中将最大回撤收窄 50% 以上、在牛市中充分享受领涨龙头复利溢价的平滑净值曲线。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Implement 12-1 cross-sectional momentum (CSMOM) excluding short-term reversal and diagnose momentum crash convexity in bear rebounds.</li><li>Mastery Standard: Validate via backtest how pairing cross-sectional selection with an absolute time-series trend filter cuts maximum drawdown substantially.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握 12-1 剔除近期微观反转的横截面动量（CSMOM）算法。</li><li>掌握标准：能够回测验证双动量复合轮动策略在大熊市中将最大回撤收窄 50% 以上、在牛市中充分享受领涨龙头复利溢价的平滑净值曲线。</li></ul>
       <h2>First-Principles Intuition</h2><p>股市里有一条持续了上百年的铁律：“强者恒强（动量效应）”——过去一年涨得最好的前 10% 领头羊股票，未来几个月大概率继续领涨。但为什么只做“买赢家、空输家”的人每隔几年会遭遇一次倾家荡产的“动量崩盘”？因为当大熊市暴跌到底部突然迎来政策惊天大反弹时，之前跌得最惨的垃圾股会像压扁的弹簧一样几天暴涨 100%，把动量策略打得措手不及！解决办法很简单：给动量跑车装上“大盘 200 日均线红绿灯（时序趋势过滤）”和“波动率自动刹车”。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m05_l05", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m05_l05",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m05_l05'
+        });
+      });
     })();
   </script>
 </body>

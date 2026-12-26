@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m05_l02",
+  "module_id": "m05",
+  "version": 2,
+  "title_zh": "Barra 多因子风险归因",
+  "feynman": {
+    "hook_question": "年赚三成，为何一夜腰斩？",
+    "everyday_scene": "小贩说自己手艺好，天天爆单。其实他摊位正赶上庙会人潮，庙会一散立刻没人。真本事要扣掉人潮、天气和地段，剩下还卖得好，才算手艺。",
+    "jargon_bridge": [
+      {
+        "plain": "庙会人潮",
+        "term": "风格暴露",
+        "role": "坐电梯赚的风格红利，非选股本事"
+      },
+      {
+        "plain": "扣掉人潮地段",
+        "term": "风险归因",
+        "role": "把收益拆成市场风格行业与残差"
+      },
+      {
+        "plain": "剩下真手艺",
+        "term": "纯Alpha",
+        "role": "剥离一切暴露后的特质超额收益"
+      }
+    ],
+    "mnemonic": "先拆运气，再认本事"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "拖动看假神仙现形",
+    "subtitle": "回撤约等于暴露乘逆转，双高才雪崩",
+    "output_label": "组合回撤(暴露×逆转)",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "微盘暴露",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "%",
+        "weight": 0.0045
+      },
+      {
+        "id": "s2",
+        "label": "风格逆转强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 20,
+        "unit": "%",
+        "weight": 0.0045
+      }
+    ],
+    "presets": [
+      {
+        "label": "2023微盘神话",
+        "values": {
+          "s1": 85,
+          "s2": 10
+        },
+        "note": "暴露高但逆转未至，回撤约4%"
+      },
+      {
+        "label": "2024微盘雪崩",
+        "values": {
+          "s1": 85,
+          "s2": 90
+        },
+        "note": "暴露乘逆转双高，回撤约35%腰斩"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "先拆收益来源，再信经理本事。",
+    "plain_intuition": "收益拆成大盘、大小盘等风格、行业三层，剥光后剩下的残差才是真选股本事。",
+    "metaphor": "Barra是照妖镜，专照假神仙。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "底仓单风格暴露绝对值控制在0.3以内",
+        "每月做归因，纯Alpha为负的经理淘汰",
+        "微盘暴露超0.5的基金不进底仓"
+      ],
+      "metrics_threshold": "绿灯：暴露≤0.3且Alpha为正；红灯反之"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "风格踩踏后错杀真Alpha，分批买入赔率≥3:1",
+        "拥挤暴露极端时买看跌期权，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，权利金先付清不加杠杆",
+      "invalidation": "归因显示Alpha转负且暴露继续放大即离场"
+    }
+  },
+  "war_story": {
+    "title": "微盘假神仙雪崩记",
+    "year": "2024",
+    "signal_on_tape": "一批基金年赚20%到30%，归因显示八成来自微盘暴露。",
+    "turning_point": "微盘流动性踩踏两周净值跌超35%，未中性化的神话破灭。",
+    "a9_takeaway": "暴露不拆，神仙不信。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m05_l02_c1",
+      "item": "单风格暴露是否过高",
+      "threshold": "绝对值≤0.3"
+    },
+    {
+      "id": "m05_l02_c2",
+      "item": "剥离后纯Alpha是否为正",
+      "threshold": ">0"
+    },
+    {
+      "id": "m05_l02_c3",
+      "item": "收益八成是否靠单一风格",
+      "threshold": "占比<50%"
+    },
+    {
+      "id": "m05_l02_c4",
+      "item": "是否做风格中性化控制",
+      "threshold": "每月归因"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "年赚三成就封神追买",
+      "a9_lens": "先归因拆暴露，再看纯Alpha"
+    },
+    {
+      "retail_trap": "把庙会人潮当手艺",
+      "a9_lens": "扣掉风格行业剩下的才算本事"
+    },
+    {
+      "retail_trap": "雪崩后才问为何腰斩",
+      "a9_lens": "暴露超0.5提前降仓避踩踏"
+    }
+  ],
+  "playable_case": {
+    "title": "假神仙照妖关头",
+    "codename": "照妖镜前",
+    "briefing": "某经理年赚三成被封神，你正要大额申购，归因报告刚送到桌上。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 封神时刻",
+        "situation": "收益亮眼，归因未看，销售催你申购。",
+        "signals": [
+          {
+            "label": "年收益",
+            "value": "30%",
+            "tone": "bull"
+          },
+          {
+            "label": "归因报告",
+            "value": "未拆",
+            "tone": "warn"
+          },
+          {
+            "label": "微盘热度",
+            "value": "极高",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "先拆归因再决定",
+            "detail": "先拆归因再决定",
+            "return_pct": 3.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先照妖，再给钱。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小额试水",
+            "detail": "投机仓小额试水",
+            "return_pct": 6.0,
+            "drawdown_pct": 4.0,
+            "feedback": "小钱买信息，不押神话。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "满仓申购封神经理",
+            "detail": "满仓申购封神经理",
+            "return_pct": -20.0,
+            "drawdown_pct": 25.0,
+            "feedback": "买的是暴露，不是本事。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 照妖结果",
+        "situation": "八成收益来自微盘暴露，纯Alpha为负。",
+        "signals": [
+          {
+            "label": "微盘暴露",
+            "value": "0.8",
+            "tone": "bear"
+          },
+          {
+            "label": "纯Alpha",
+            "value": "为负",
+            "tone": "bear"
+          },
+          {
+            "label": "风格占比",
+            "value": "80%",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "拒绝进底仓",
+            "detail": "拒绝进底仓",
+            "return_pct": 2.0,
+            "drawdown_pct": 1.0,
+            "feedback": "假神仙不进底仓。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓博风格延续",
+            "detail": "小仓博风格延续",
+            "return_pct": 5.0,
+            "drawdown_pct": 5.0,
+            "feedback": "只用投机仓赌人潮。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "不信归因继续加仓",
+            "detail": "不信归因继续加仓",
+            "return_pct": -25.0,
+            "drawdown_pct": 30.0,
+            "feedback": "庙会一散，摊位空空。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 雪崩踩踏",
+        "situation": "微盘流动性踩踏，未中性化基金两周腰斩。",
+        "signals": [
+          {
+            "label": "微盘跌幅",
+            "value": "暴跌",
+            "tone": "bear"
+          },
+          {
+            "label": "基金净值",
+            "value": "-35%",
+            "tone": "bear"
+          },
+          {
+            "label": "赎回",
+            "value": "踩踏",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓安然无恙",
+            "detail": "底仓安然无恙",
+            "return_pct": 1.0,
+            "drawdown_pct": 2.0,
+            "feedback": "提前拆暴露，避开雪崩。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓抄错杀真Alpha",
+            "detail": "投机仓抄错杀真Alpha",
+            "return_pct": 10.0,
+            "drawdown_pct": 5.0,
+            "feedback": "雪崩后买真本事，赔率划算。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "死扛等神仙回本",
+            "detail": "死扛等神仙回本",
+            "return_pct": -35.0,
+            "drawdown_pct": 38.0,
+            "feedback": "假神仙不会复活。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2024年初微盘股流动性雪崩",
+      "lesson_summary": "先拆运气再认本事，哑铃纪律避开假神仙雪崩。",
+      "historical_event": "2024年初微盘股流动性雪崩",
+      "period": "2024",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "先拆运气再认本事，哑铃纪律避开假神仙雪崩。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m05_l02_q1",
+      "scenario": "经理年赚三成，第一步查什么？",
+      "options": [
+        "立刻申购",
+        "归因拆风格暴露",
+        "看排名",
+        "加杠杆"
+      ],
+      "correct_index": 1,
+      "explanation": "剥离风格行业后剩下的才是真本事。"
+    },
+    {
+      "id": "m05_l02_q2",
+      "scenario": "八成收益来自微盘暴露说明？",
+      "options": [
+        "选股神",
+        "坐电梯赚风格钱",
+        "运气差",
+        "必涨"
+      ],
+      "correct_index": 1,
+      "explanation": "纯Alpha可能为负，逆转即雪崩。"
+    },
+    {
+      "id": "m05_l02_q3",
+      "scenario": "微盘暴露0.8的基金能进底仓吗？",
+      "options": [
+        "能",
+        "不能，超0.5红线",
+        "满仓",
+        "加杠杆"
+      ],
+      "correct_index": 1,
+      "explanation": "底仓暴露控制在0.3以内。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m05_l02_fc1",
+      "front": "经理年赚三成，能追吗？",
+      "back_answer": "先拆暴露，再看纯本事。",
+      "back_mnemonic": "先拆运气",
+      "back_action": "归因不过关不进底仓"
+    },
+    {
+      "id": "m05_l02_fc2",
+      "front": "暴露0.8、纯Alpha为负，怎么办？",
+      "back_answer": "假神仙，拒绝申购。",
+      "back_mnemonic": "再认本事",
+      "back_action": "最多投机仓小注，不重仓"
+    },
+    {
+      "id": "m05_l02_fc3",
+      "front": "风格踩踏雪崩后买什么？",
+      "back_answer": "错杀的真Alpha。",
+      "back_mnemonic": "先拆运气",
+      "back_action": "投机仓分批低吸真本事"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：庙会摊与真手艺",
+    "caption": "人潮散了，才知谁有手艺。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "年赚三成，股神啊！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "先扣庙会人潮再说。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "神仙腰斩了，拆过的没事。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a market stall in a festival crowd versus empty street after festival, magnifying mirror revealing truth, warm ivory paper, no text",
+    "comic_en": "Three panel comic: crowd worshipping star manager, calm pro holding mirror showing tiny stocks, manager falling while careful investor stands, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m05/m05_l02_cover.webp",
+    "comic": "assets/visuals/m05/m05_l02_comic.webp"
+  }
+}

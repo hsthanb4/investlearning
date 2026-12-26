@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fama-French & Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Module 05 Lesson 02", "description": "Fama-French & Barra Multi-Factor Risk Attribution (Barra 多因子风险归因) — Quantitative Multi-Factor & StatArb: Decomposes portfolio returns into style betas and idiosyncr…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Fama-French five-factor time-series OLS regressions and Barra-style cross-sectional risk decomposition.", "Mastery Standard: Audit fund or strategy track records to separate true idiosyncratic stock-selection alpha from unhedged small-cap or style-beta exposure.", "核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。", "掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Fama-French five-factor time-series OLS regressions and Barra-style cross-sectional risk decomposition.</li><li>Mastery Standard: Audit fund or strategy track records to separate true idiosyncratic stock-selection alpha from unhedged small-cap or style-beta exposure.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握 Fama-French 五因子时序多元 OLS 回归与特异残差剥离。</li><li>掌握标准：能够通过回归分析穿透基金经理的真实超额收益，甄别出依靠微盘股流动性挤兑承担极端风险的“伪 Alpha”与真正的择股 Alpha。</li></ul>
       <h2>First-Principles Intuition</h2><p>很多基金经理吹嘘自己“选股能力天下第一，今年狂赚 40%”。但如果你用 Barra 风险X光机给他拍个片子，往往会发现：他买的全是微盘股或者全押了煤炭板块，而今年恰好微盘股指数涨了 42%！这说明他根本不是选股厉害（Alpha 其实为 -2%），他只是碰巧坐上了小盘股风格的电梯（Beta 暴露）。一旦明年电梯往下掉，他的基金就会暴跌 50%。多因子风险归因就是帮我们扒下“伪股神”的底裤。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m05_l02", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m05_l02",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m05_l02'
+        });
+      });
     })();
   </script>
 </body>

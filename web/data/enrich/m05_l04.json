@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m05_l04",
+  "module_id": "m05",
+  "version": 2,
+  "title_zh": "机器学习因子合成与防过拟合",
+  "feynman": {
+    "hook_question": "回测年化100%，实盘为何雪崩？",
+    "everyday_scene": "学生考试前偷看了答案，模拟考满分，真考场换新题立刻现形。更隐蔽的是题目互相重叠，背过周一题，周五题答案也露了。防偷看，要把重叠题全撕掉再隔离。",
+    "jargon_bridge": [
+      {
+        "plain": "偷看答案",
+        "term": "未来信息泄露",
+        "role": "训练时偷看测试答案，回测虚高"
+      },
+      {
+        "plain": "题目互相重叠",
+        "term": "标签重叠",
+        "role": "相邻样本标签时间重叠互相泄露"
+      },
+      {
+        "plain": "撕掉再隔离",
+        "term": "净化封锁切分",
+        "role": "切除重叠样本并设冷却隔离期"
+      }
+    ],
+    "mnemonic": "回测太完美，先查偷答案"
+  },
+  "interactive_toy": {
+    "archetype": "barbell_stress",
+    "title": "拖动看回测如何注水",
+    "subtitle": "拖偷看程度与隔离强度，看虚高如何消失",
+    "output_label": "回测虚高程度(下限0)",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "偷看答案程度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 80,
+        "unit": "%",
+        "weight": 0.9
+      },
+      {
+        "id": "s2",
+        "label": "净化隔离强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 0,
+        "unit": "%",
+        "weight": -0.2
+      }
+    ],
+    "presets": [
+      {
+        "label": "随机切分神回测",
+        "values": {
+          "s1": 90,
+          "s2": 0
+        },
+        "note": "偷看拉满无隔离，虚高约81%实盘雪崩"
+      },
+      {
+        "label": "净化封锁真回测",
+        "values": {
+          "s1": 20,
+          "s2": 90
+        },
+        "note": "切除重叠加冷却，虚高约0%才可信"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "回测完美先怀疑偷答案。",
+    "plain_intuition": "金融标签时间重叠，随机切分等于偷看。须净化重叠样本、设冷却期，滚动向前验证。",
+    "metaphor": "学生考试前偷看了答案，模拟考满分，真考场换新题立刻现形。更隐蔽的是题目互相重叠，背过周一题，周五题答案也露了。防偷看，要把重叠题全撕掉再隔离。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "模型须净化封锁滚动验证才进底仓",
+        "特征逐个查未来函数，零容忍泄露",
+        "样本外夏普低于样本内一半即淘汰"
+      ],
+      "metrics_threshold": "绿灯：样本外不腰斩；红灯：虚高雪崩"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "新模型小仓实盘试跑三月，赔率≥3:1再放大",
+        "净化后仍有效的因子错杀低吸，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，试跑仓严格封顶",
+      "invalidation": "实盘与回测差距腰斩即停机排查"
+    }
+  },
+  "war_story": {
+    "title": "神级黑盒实盘绞肉机",
+    "year": "2010年代",
+    "signal_on_tape": "回测年化100%、夏普4.5、回撤不到3%，完美得窒息。",
+    "turning_point": "实盘部署净值断崖雪崩，根源是标签重叠偷看未来答案。",
+    "a9_takeaway": "太完美的回测，先查泄露。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m05_l04_c1",
+      "item": "是否净化重叠标签样本",
+      "threshold": "必须切除"
+    },
+    {
+      "id": "m05_l04_c2",
+      "item": "是否设冷却隔离期",
+      "threshold": "约两周"
+    },
+    {
+      "id": "m05_l04_c3",
+      "item": "特征有无未来函数",
+      "threshold": "零容忍"
+    },
+    {
+      "id": "m05_l04_c4",
+      "item": "样本外是否腰斩",
+      "threshold": "腰斩淘汰"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "回测夏普4.5就重仓",
+      "a9_lens": "先查标签重叠与泄露"
+    },
+    {
+      "retail_trap": "随机打乱切分训练",
+      "a9_lens": "改净化封锁滚动切分"
+    },
+    {
+      "retail_trap": "几千特征一股脑倒",
+      "a9_lens": "逐个排查未来函数"
+    }
+  ],
+  "playable_case": {
+    "title": "神回测照妖关头",
+    "codename": "偷答案者",
+    "briefing": "某模型回测年化100%，团队催你立刻实盘重仓，验证方式还没查。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 神回测",
+        "situation": "曲线完美，夏普4.5，回撤不到3%。",
+        "signals": [
+          {
+            "label": "回测年化",
+            "value": "100%",
+            "tone": "bull"
+          },
+          {
+            "label": "切分方式",
+            "value": "随机打乱",
+            "tone": "warn"
+          },
+          {
+            "label": "标签重叠",
+            "value": "4天",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "先净化重验再决定",
+            "detail": "先净化重验再决定",
+            "return_pct": 3.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先查偷答案，再给钱。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小额试跑",
+            "detail": "投机仓小额试跑",
+            "return_pct": 5.0,
+            "drawdown_pct": 4.0,
+            "feedback": "小钱买实盘真相。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "立刻重仓实盘",
+            "detail": "立刻重仓实盘",
+            "return_pct": -25.0,
+            "drawdown_pct": 30.0,
+            "feedback": "背答案的学生进真考场。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 净化重验",
+        "situation": "切除重叠加两周冷却后，夏普腰斩但仍为正。",
+        "signals": [
+          {
+            "label": "样本外夏普",
+            "value": "腰斩",
+            "tone": "warn"
+          },
+          {
+            "label": "泄露",
+            "value": "已清除",
+            "tone": "bull"
+          },
+          {
+            "label": "冷却期",
+            "value": "两周",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "小仓纳入观察",
+            "detail": "小仓纳入观察",
+            "return_pct": 6.0,
+            "drawdown_pct": 3.0,
+            "feedback": "真本事打折后仍可用。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "试跑三月再放大",
+            "detail": "试跑三月再放大",
+            "return_pct": 9.0,
+            "drawdown_pct": 5.0,
+            "feedback": "实盘验证后再加码。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "嫌夏普低改回随机切分",
+            "detail": "嫌夏普低改回随机切分",
+            "return_pct": -20.0,
+            "drawdown_pct": 25.0,
+            "feedback": "自欺欺人，雪崩重演。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 实盘检验",
+        "situation": "实盘三月与净化回测接近，未雪崩。",
+        "signals": [
+          {
+            "label": "实盘表现",
+            "value": "接近回测",
+            "tone": "bull"
+          },
+          {
+            "label": "回撤",
+            "value": "可控",
+            "tone": "bull"
+          },
+          {
+            "label": "泄露排查",
+            "value": "通过",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "逐步纳入底仓",
+            "detail": "逐步纳入底仓",
+            "return_pct": 8.0,
+            "drawdown_pct": 3.0,
+            "feedback": "验明真身才配底仓。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓适度加码",
+            "detail": "投机仓适度加码",
+            "return_pct": 12.0,
+            "drawdown_pct": 5.0,
+            "feedback": "验证后加码，风险受控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "一把梭满仓加杠杆",
+            "detail": "一把梭满仓加杠杆",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "真模型也扛不住满仓。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2010年代机器学习回测神话破灭",
+      "lesson_summary": "先净化偷答案再实盘，哑铃纪律赢过神回测重仓。",
+      "historical_event": "2010年代机器学习回测神话破灭",
+      "period": "2010年代",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "先净化偷答案再实盘，哑铃纪律赢过神回测重仓。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m05_l04_q1",
+      "scenario": "回测夏普4.5第一步查什么？",
+      "options": [
+        "重仓",
+        "标签重叠与泄露",
+        "加杠杆",
+        "看排名"
+      ],
+      "correct_index": 1,
+      "explanation": "太完美先怀疑偷看未来答案。"
+    },
+    {
+      "id": "m05_l04_q2",
+      "scenario": "金融数据为何不能随机切分？",
+      "options": [
+        "太慢",
+        "标签时间重叠泄露",
+        "不好看",
+        "没区别"
+      ],
+      "correct_index": 1,
+      "explanation": "相邻样本重叠，训练偷看测试。"
+    },
+    {
+      "id": "m05_l04_q3",
+      "scenario": "净化封锁要做什么？",
+      "options": [
+        "打乱",
+        "切重叠加冷却期",
+        "加特征",
+        "调参"
+      ],
+      "correct_index": 1,
+      "explanation": "物理切除重叠并隔离两周。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m05_l04_fc1",
+      "front": "回测年化100%能重仓吗？",
+      "back_answer": "不能，先查偷答案。",
+      "back_mnemonic": "回测太完美",
+      "back_action": "净化重验后再决定"
+    },
+    {
+      "id": "m05_l04_fc2",
+      "front": "随机切分训练行吗？",
+      "back_answer": "不行，标签重叠泄露。",
+      "back_mnemonic": "先查偷答案",
+      "back_action": "改净化封锁滚动切分"
+    },
+    {
+      "id": "m05_l04_fc3",
+      "front": "样本外夏普腰斩怎么办？",
+      "back_answer": "虚高严重，降仓排查。",
+      "back_mnemonic": "回测太完美",
+      "back_action": "查未来函数，试跑封顶"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：背答案与真考试",
+    "caption": "模拟满分，真考现形。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "回测年化100%，神模型！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "先查有没有偷答案。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "神模型雪崩了，净化的活着。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a student peeking at exam answers versus honest exam hall, torn overlapping papers, warm ivory paper, no text",
+    "comic_en": "Three panel comic: excited trader with perfect chart, calm pro checking for leaked answers, perfect model collapsing while clean model survives, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m05/m05_l04_cover.webp",
+    "comic": "assets/visuals/m05/m05_l04_comic.webp"
+  }
+}

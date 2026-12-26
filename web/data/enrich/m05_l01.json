@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m05_l01",
+  "module_id": "m05",
+  "version": 2,
+  "title_zh": "单因子有效性检验 (Rank IC)",
+  "feynman": {
+    "hook_question": "胜率只高2%，为何能稳赚？",
+    "everyday_scene": "菜市场选西瓜，老手不猜哪颗最甜，只按敲声排队，月月看排前面的是否真更甜。排得准一点点，天天卖几千颗，薄利也堆成山。只盯一颗爆甜瓜，运气没了就翻车。",
+    "jargon_bridge": [
+      {
+        "plain": "按敲声排队",
+        "term": "因子排名",
+        "role": "把股票按指标从高到低排序"
+      },
+      {
+        "plain": "排前是否真甜",
+        "term": "Rank IC",
+        "role": "检验排名与下月涨幅是否一致"
+      },
+      {
+        "plain": "天天卖几千颗",
+        "term": "广度",
+        "role": "独立下注越多，优势越稳定"
+      }
+    ],
+    "mnemonic": "排名对涨幅，月月验真假"
+  },
+  "interactive_toy": {
+    "archetype": "curve_bend",
+    "title": "拖动看小优势滚大钱",
+    "subtitle": "拖预测准度与下注广度，看稳定性如何放大",
+    "output_label": "信息比率评分(满分100)",
+    "output_unit": "分",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "排名预测准度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "%",
+        "weight": 0.5
+      },
+      {
+        "id": "s2",
+        "label": "独立下注广度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50,
+        "unit": "%",
+        "weight": 0.5
+      }
+    ],
+    "presets": [
+      {
+        "label": "高准度窄广度失效",
+        "values": {
+          "s1": 10,
+          "s2": 5
+        },
+        "note": "只押少数股票，评分约8分，实盘接近失效"
+      },
+      {
+        "label": "工业级真因子",
+        "values": {
+          "s1": 60,
+          "s2": 100
+        },
+        "note": "准度中等广度拉满，评分约80分月月稳定"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "因子先过排名考试，再谈赚钱。",
+    "plain_intuition": "每月按因子排名，再看下月涨幅排名是否跟上。均值过0.03、稳定性过0.5、分组单调，才算真本事。",
+    "metaphor": "Rank IC是因子的月考成绩单。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "因子入库须Rank IC>0.03且ICIR>0.50",
+        "先去极值标准化，再行业市值中性化",
+        "分组收益不单调的因子直接淘汰"
+      ],
+      "metrics_threshold": "绿灯：IC>0.03且t>2；红灯反之"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "新因子小仓试跑三月，达标再放大赔率≥3:1",
+        "因子拥挤回撤后分批低吸，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，先付清权利金不加杠杆",
+      "invalidation": "连续三月IC转负或分组单调消失即离场"
+    }
+  },
+  "war_story": {
+    "title": "研报神因子实盘翻车",
+    "year": "1980年代",
+    "signal_on_tape": "研报称年化50%，却靠两三只暴涨妖股撑起相关性。",
+    "turning_point": "改用排名相关并中性化后，假因子现形，真因子胜率只高2%却靠广度稳赚。",
+    "a9_takeaway": "不看排名月考，不给因子发钱。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m05_l01_c1",
+      "item": "Rank IC均值是否达标",
+      "threshold": ">0.03"
+    },
+    {
+      "id": "m05_l01_c2",
+      "item": "ICIR稳定性是否达标",
+      "threshold": ">0.50"
+    },
+    {
+      "id": "m05_l01_c3",
+      "item": "t统计量是否显著",
+      "threshold": "t>2.0"
+    },
+    {
+      "id": "m05_l01_c4",
+      "item": "分组收益是否单调",
+      "threshold": "五组递增"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "看回测年化就重仓",
+      "a9_lens": "先查排名月考与中性化后表现"
+    },
+    {
+      "retail_trap": "被妖股拉高相关骗了",
+      "a9_lens": "去极值后用排名相关复核"
+    },
+    {
+      "retail_trap": "因子赚钱全靠大市值",
+      "a9_lens": "行业市值中性化剥离再判"
+    }
+  ],
+  "playable_case": {
+    "title": "神因子月考关头",
+    "codename": "排名月考",
+    "briefing": "某选股指标回测年化惊人，团队催你立刻重仓，但月考成绩还没公布。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 回测诱惑",
+        "situation": "回测曲线陡峭，妖股贡献大半收益。",
+        "signals": [
+          {
+            "label": "回测年化",
+            "value": "50%",
+            "tone": "bull"
+          },
+          {
+            "label": "妖股贡献",
+            "value": "过半",
+            "tone": "warn"
+          },
+          {
+            "label": "排名月考",
+            "value": "未公布",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "先小仓等月考达标",
+            "detail": "先小仓等月考达标",
+            "return_pct": 3.0,
+            "drawdown_pct": 2.0,
+            "feedback": "先验真假，再放大仓位。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓小注试跑",
+            "detail": "投机仓小注试跑",
+            "return_pct": 6.0,
+            "drawdown_pct": 4.0,
+            "feedback": "用小钱买信息，赔率划算。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "立刻满仓押神因子",
+            "detail": "立刻满仓押神因子",
+            "return_pct": -15.0,
+            "drawdown_pct": 20.0,
+            "feedback": "妖股退潮，假优势瞬间消失。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 月考公布",
+        "situation": "排名月考0.04，稳定性0.6，分组单调。",
+        "signals": [
+          {
+            "label": "Rank IC",
+            "value": "0.04",
+            "tone": "bull"
+          },
+          {
+            "label": "ICIR",
+            "value": "0.6",
+            "tone": "bull"
+          },
+          {
+            "label": "分组",
+            "value": "单调",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "纳入底仓分散下注",
+            "detail": "纳入底仓分散下注",
+            "return_pct": 8.0,
+            "drawdown_pct": 3.0,
+            "feedback": "广度放大真优势，稳步复利。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓适度加码",
+            "detail": "投机仓适度加码",
+            "return_pct": 12.0,
+            "drawdown_pct": 5.0,
+            "feedback": "达标后加码，风险仍受控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "只押排名第一只",
+            "detail": "只押排名第一只",
+            "return_pct": -10.0,
+            "drawdown_pct": 16.0,
+            "feedback": "放弃广度，优势变赌博。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 因子拥挤",
+        "situation": "连续三月月考转负，分组不再单调。",
+        "signals": [
+          {
+            "label": "Rank IC",
+            "value": "转负",
+            "tone": "bear"
+          },
+          {
+            "label": "分组",
+            "value": "乱序",
+            "tone": "bear"
+          },
+          {
+            "label": "拥挤度",
+            "value": "高",
+            "tone": "warn"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "降权淘汰换新因子",
+            "detail": "降权淘汰换新因子",
+            "return_pct": 2.0,
+            "drawdown_pct": 2.0,
+            "feedback": "月考不及格就停发工资。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "小仓押拥挤修复",
+            "detail": "小仓押拥挤修复",
+            "return_pct": 5.0,
+            "drawdown_pct": 4.0,
+            "feedback": "只用投机仓博修复。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "死扛等回本",
+            "detail": "死扛等回本",
+            "return_pct": -18.0,
+            "drawdown_pct": 22.0,
+            "feedback": "因子失效还扛单，越亏越多。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "1980年代量化工业革命与排名检验确立",
+      "lesson_summary": "先月考验真、再靠广度放大，哑铃纪律赢过重仓神话。",
+      "historical_event": "1980年代量化工业革命与排名检验确立",
+      "period": "1980年代",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "先月考验真、再靠广度放大，哑铃纪律赢过重仓神话。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m05_l01_q1",
+      "scenario": "因子回测年化50%但靠妖股，第一步查什么？",
+      "options": [
+        "立刻重仓",
+        "排名月考与中性化",
+        "看研报标题",
+        "加杠杆"
+      ],
+      "correct_index": 1,
+      "explanation": "先去极值中性化，看排名与涨幅是否一致。"
+    },
+    {
+      "id": "m05_l01_q2",
+      "scenario": "因子入库的硬门槛组合是？",
+      "options": [
+        "IC>0.03且ICIR>0.5",
+        "年化>50%",
+        "胜率>90%",
+        "回撤为零"
+      ],
+      "correct_index": 0,
+      "explanation": "还要t>2且分组单调才算工业级。"
+    },
+    {
+      "id": "m05_l01_q3",
+      "scenario": "胜率只高2%为何能稳赚？",
+      "options": [
+        "运气好",
+        "广度大重复下注",
+        "杠杆高",
+        "消息灵"
+      ],
+      "correct_index": 1,
+      "explanation": "信息比率约等于准度乘广度平方根。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m05_l01_fc1",
+      "front": "回测年化惊人，能重仓吗？",
+      "back_answer": "不能，先看排名月考。",
+      "back_mnemonic": "排名对涨幅",
+      "back_action": "查IC与中性化后表现"
+    },
+    {
+      "id": "m05_l01_fc2",
+      "front": "新因子IC0.02、ICIR0.4，能进底仓吗？",
+      "back_answer": "不达标，先放观察池。",
+      "back_mnemonic": "月月验真假",
+      "back_action": "小仓试跑，达标再放大"
+    },
+    {
+      "id": "m05_l01_fc3",
+      "front": "连续三月月考转负怎么办？",
+      "back_answer": "因子失效，立即降权。",
+      "back_mnemonic": "排名对涨幅",
+      "back_action": "淘汰换新，不死扛"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：爆甜瓜与排队瓜",
+    "caption": "真本事是月月排得准。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "这瓜爆甜，满仓押它！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "先看月月排名准不准。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "满仓的翻了，排队的成山了。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of a melon seller ranking melons in a long queue at a market, calm professional checking a scorecard, warm ivory paper, no text",
+    "comic_en": "Three panel comic: excited buyer betting on one giant melon, calm seller ranking many melons, queue of customers and steady earnings, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m05/m05_l01_cover.webp",
+    "comic": "assets/visuals/m05/m05_l01_comic.webp"
+  }
+}

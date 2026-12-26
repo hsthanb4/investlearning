@@ -1,0 +1,423 @@
+{
+  "lesson_id": "m05_l05",
+  "module_id": "m05",
+  "version": 2,
+  "title_zh": "截面动量与时序趋势双动量策略",
+  "feynman": {
+    "hook_question": "强者恒强，为何熊市崩一半？",
+    "everyday_scene": "赛马时押跑在最前面的马，通常还能领先。但先看天气：暴雨洪水来了，领跑的马也会摔。老手先看天，天晴押领跑，天变立刻离场去棚里避雨。",
+    "jargon_bridge": [
+      {
+        "plain": "押领跑的马",
+        "term": "截面动量",
+        "role": "选过去一年涨幅最强的资产"
+      },
+      {
+        "plain": "先看天气",
+        "term": "时序动量",
+        "role": "大盘趋势转弱就清仓避险"
+      },
+      {
+        "plain": "去棚里避雨",
+        "term": "切换国债",
+        "role": "熊市切短期国债吃利息保命"
+      }
+    ],
+    "mnemonic": "天晴押领跑，暴雨先离场"
+  },
+  "interactive_toy": {
+    "archetype": "quadrant_clock",
+    "title": "拖动看熊市回撤多深",
+    "subtitle": "拖暴雨强度与离场过滤，看回撤变化",
+    "output_label": "组合回撤(下限0)",
+    "output_unit": "%",
+    "sliders": [
+      {
+        "id": "s1",
+        "label": "暴雨强度",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50,
+        "unit": "%",
+        "weight": 0.6
+      },
+      {
+        "id": "s2",
+        "label": "离场过滤",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 50,
+        "unit": "%",
+        "weight": -0.5
+      }
+    ],
+    "presets": [
+      {
+        "label": "2008无过滤死扛",
+        "values": {
+          "s1": 90,
+          "s2": 0
+        },
+        "note": "只押领跑不看天，回撤约54%崩盘"
+      },
+      {
+        "label": "2008双动量离场",
+        "values": {
+          "s1": 90,
+          "s2": 90
+        },
+        "note": "跌破均线切国债，回撤压到约9%"
+      }
+    ]
+  },
+  "tldr_a9": {
+    "hook": "先看天，再押领跑。",
+    "plain_intuition": "剔除近1月选12月领跑者，同时大盘跌破200日线就清仓切国债，双过滤防崩。",
+    "metaphor": "赛马时押跑在最前面的马，通常还能领先。但先看天气：暴雨洪水来了，领跑的马也会摔。老手先看天，天晴押领跑，天变立刻离场去棚里避雨。"
+  },
+  "barbell_playbook": {
+    "core_80": {
+      "title": "80% 稳健复利底仓用法",
+      "actions": [
+        "12-1动量选领跑资产，月度轮动底仓",
+        "大盘跌破200日线清仓切短期国债",
+        "年收益转负同样离场，不抄底死扛"
+      ],
+      "metrics_threshold": "绿灯：站上200日线；红灯：跌破离场"
+    },
+    "spec_20": {
+      "title": "20% 适量高赔率投机仓用法",
+      "asymmetric_setups": [
+        "趋势确认后领跑龙头回踩低吸，赔率≥3:1",
+        "熊市末期趋势翻多首仓试探，赔率≥3:1"
+      ],
+      "risk_cap": "单笔止损≤总净值1.5%，趋势破位必离场",
+      "invalidation": "跌破200日线或年收益转负即清仓"
+    }
+  },
+  "war_story": {
+    "title": "2008动量崩溃与双动量",
+    "year": "2008",
+    "signal_on_tape": "领跑龙头领跌补跌，纯动量单月回撤超50%。",
+    "turning_point": "双动量全程空仓持国债避开股灾，牛市再自动捕获主升。",
+    "a9_takeaway": "不看天的动量，熊市必崩。"
+  },
+  "a9_checklist": [
+    {
+      "id": "m05_l05_c1",
+      "item": "是否剔除近1月噪音",
+      "threshold": "12-1口径"
+    },
+    {
+      "id": "m05_l05_c2",
+      "item": "大盘是否站上200日线",
+      "threshold": "跌破离场"
+    },
+    {
+      "id": "m05_l05_c3",
+      "item": "年收益是否为正",
+      "threshold": "转负清仓"
+    },
+    {
+      "id": "m05_l05_c4",
+      "item": "离场资金去向",
+      "threshold": "短期国债"
+    }
+  ],
+  "pitfalls": [
+    {
+      "retail_trap": "只追领跑不看大盘",
+      "a9_lens": "先过时序过滤再选股"
+    },
+    {
+      "retail_trap": "熊市抄底领跌龙头",
+      "a9_lens": "跌破200日线切国债"
+    },
+    {
+      "retail_trap": "用近1月涨幅选股",
+      "a9_lens": "剔除近1月反转噪音"
+    }
+  ],
+  "playable_case": {
+    "title": "看天押马关头",
+    "codename": "暴雨赛马",
+    "briefing": "领跑资产涨势凌厉，但大盘悄悄跌破长期均线，暴雨将至。",
+    "initial_capital": 1000000,
+    "rounds": [
+      {
+        "round": 1,
+        "phase_label": "第一轮 · 天晴领跑",
+        "situation": "大盘站上均线，领跑者持续强势。",
+        "signals": [
+          {
+            "label": "领跑涨幅",
+            "value": "前10%",
+            "tone": "bull"
+          },
+          {
+            "label": "大盘均线",
+            "value": "站上",
+            "tone": "bull"
+          },
+          {
+            "label": "年收益",
+            "value": "为正",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "底仓持有领跑资产",
+            "detail": "底仓持有领跑资产",
+            "return_pct": 10.0,
+            "drawdown_pct": 4.0,
+            "feedback": "天晴押领跑，顺势复利。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓加注龙头",
+            "detail": "投机仓加注龙头",
+            "return_pct": 15.0,
+            "drawdown_pct": 6.0,
+            "feedback": "趋势内加码，风险受控。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "逆势抄底最弱资产",
+            "detail": "逆势抄底最弱资产",
+            "return_pct": -10.0,
+            "drawdown_pct": 15.0,
+            "feedback": "弱者恒弱，逆势接刀。"
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "phase_label": "第二轮 · 暴雨将至",
+        "situation": "大盘跌破200日线，领跑股开始补跌。",
+        "signals": [
+          {
+            "label": "大盘均线",
+            "value": "跌破",
+            "tone": "bear"
+          },
+          {
+            "label": "领跑股",
+            "value": "补跌",
+            "tone": "bear"
+          },
+          {
+            "label": "年收益",
+            "value": "转负",
+            "tone": "bear"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "清仓切短期国债",
+            "detail": "清仓切短期国债",
+            "return_pct": 2.0,
+            "drawdown_pct": 3.0,
+            "feedback": "暴雨先离场，保命吃息。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "离场保留小仓观察",
+            "detail": "离场保留小仓观察",
+            "return_pct": 3.0,
+            "drawdown_pct": 4.0,
+            "feedback": "先避雨，等天晴再战。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "死扛领跑股等反弹",
+            "detail": "死扛领跑股等反弹",
+            "return_pct": -35.0,
+            "drawdown_pct": 45.0,
+            "feedback": "动量崩溃，领跌最惨。"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "phase_label": "第三轮 · 天晴回归",
+        "situation": "大盘重回均线上方，新领跑者出现。",
+        "signals": [
+          {
+            "label": "大盘均线",
+            "value": "站上",
+            "tone": "bull"
+          },
+          {
+            "label": "新领跑",
+            "value": "科技龙头",
+            "tone": "bull"
+          },
+          {
+            "label": "年收益",
+            "value": "转正",
+            "tone": "bull"
+          }
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "style": "core",
+            "label": "轮动回新领跑资产",
+            "detail": "轮动回新领跑资产",
+            "return_pct": 12.0,
+            "drawdown_pct": 4.0,
+            "feedback": "天晴再押新领跑。"
+          },
+          {
+            "id": "B",
+            "style": "barbell",
+            "label": "投机仓跟随主升",
+            "detail": "投机仓跟随主升",
+            "return_pct": 18.0,
+            "drawdown_pct": 6.0,
+            "feedback": "捕获主升，止损明确。"
+          },
+          {
+            "id": "C",
+            "style": "degen",
+            "label": "继续躲国债不敢回",
+            "detail": "继续躲国债不敢回",
+            "return_pct": 1.0,
+            "drawdown_pct": 1.0,
+            "feedback": "避雨太久，错过牛市。"
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "real_event": "2008年大熊市双动量避险",
+      "lesson_summary": "先看天再押领跑，双过滤让回撤收窄一半以上。",
+      "historical_event": "2008年大熊市双动量避险",
+      "period": "2008",
+      "asset_focus": "多资产组合与核心风控标的",
+      "what_actually_happened": "先看天再押领跑，双过滤让回撤收窄一半以上。",
+      "archetypes": {
+        "core": {
+          "title": "稳健复利守门人",
+          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+        },
+        "barbell": {
+          "title": "A9 哑铃猎手",
+          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+        },
+        "degen": {
+          "title": "高波动情绪赌徒",
+          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+        },
+        "mixed": {
+          "title": "进阶平衡交易员",
+          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+        }
+      }
+    }
+  },
+  "quiz": [
+    {
+      "id": "m05_l05_q1",
+      "scenario": "大盘跌破200日线怎么办？",
+      "options": [
+        "加仓",
+        "清仓切国债",
+        "抄底",
+        "死扛"
+      ],
+      "correct_index": 1,
+      "explanation": "时序过滤亮红灯无条件离场。"
+    },
+    {
+      "id": "m05_l05_q2",
+      "scenario": "截面动量为何剔除近1月？",
+      "options": [
+        "偷懒",
+        "避短期反转噪音",
+        "好看",
+        "没区别"
+      ],
+      "correct_index": 1,
+      "explanation": "12-1口径剔除微观反转。"
+    },
+    {
+      "id": "m05_l05_q3",
+      "scenario": "纯动量熊市为何崩？",
+      "options": [
+        "运气差",
+        "领跑领跌补跌",
+        "太分散",
+        "太集中"
+      ],
+      "correct_index": 1,
+      "explanation": "动量崩溃单月可超50%。"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "m05_l05_fc1",
+      "front": "领跑股很强但大盘破线？",
+      "back_answer": "暴雨来了，先离场。",
+      "back_mnemonic": "暴雨先离场",
+      "back_action": "清仓切短期国债"
+    },
+    {
+      "id": "m05_l05_fc2",
+      "front": "天晴时选哪只资产？",
+      "back_answer": "选12-1动量领跑者。",
+      "back_mnemonic": "天晴押领跑",
+      "back_action": "月度轮动持有龙头"
+    },
+    {
+      "id": "m05_l05_fc3",
+      "front": "年收益转负还持有吗？",
+      "back_answer": "不持有，离场避险。",
+      "back_mnemonic": "暴雨先离场",
+      "back_action": "切国债等趋势翻多"
+    }
+  ],
+  "comic_panel": {
+    "title": "一图秒懂：看天押马",
+    "caption": "天晴押领跑，暴雨先离场。",
+    "panels": [
+      {
+        "panel": 1,
+        "speaker": "大众散户",
+        "mood": "盲目",
+        "bubble": "领跑的马，押满它！"
+      },
+      {
+        "panel": 2,
+        "speaker": "职业老手",
+        "mood": "冷静洞察",
+        "bubble": "先看天，暴雨要来了。"
+      },
+      {
+        "panel": 3,
+        "speaker": "数月后结果",
+        "mood": "真相反转",
+        "bubble": "领跑摔了，避雨的活着。"
+      }
+    ]
+  },
+  "visual_prompts": {
+    "cover_en": "Editorial illustration of horse race leader under sunny sky versus storm clouds approaching, warm ivory paper, no text",
+    "comic_en": "Three panel comic: excited bettor backing leading horse, calm pro checking storm sky, leader falling in rain while pro shelters safely, no text or speech bubbles"
+  },
+  "media": {
+    "cover": "assets/visuals/m05/m05_l05_cover.webp",
+    "comic": "assets/visuals/m05/m05_l05_comic.webp"
+  }
+}

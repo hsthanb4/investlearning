@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v46">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v46">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Module 05 Lesson 04", "description": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor & StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Triple-Barrier labeling and Purged Walk-Forward Cross-Validation to combine nonlinear alpha signals without temporal leakage.", "Mastery Standard: Detect and eliminate overlapping-horizon leakage and lookahead feature contamination in financial machine learning pipelines.", "核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。", "掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。"]}</script>
 </head>
 <body>
@@ -63,8 +65,10 @@
         <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
       </div>
     </article>
+    <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
+    <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
-    <section class="ed-article-card">
+    <section class="ed-article-card" id="staticAcademicSection">
       <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Apply Triple-Barrier labeling and Purged Walk-Forward Cross-Validation to combine nonlinear alpha signals without temporal leakage.</li><li>Mastery Standard: Detect and eliminate overlapping-horizon leakage and lookahead feature contamination in financial machine learning pipelines.</li></ul>
       <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。</li><li>掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。</li></ul>
       <h2>First-Principles Intuition</h2><p>传统线性选股就像死板的相亲条件：“身高加分 + 存款加分”。但如果遇到一个“市盈率很低（看似便宜），但同时负债率极高（快破产了）”的股票，线性加法还是会给它打高分！机器学习决策树（GBDT）则像聪明的老媒人，懂条件转折：“如果负债率低，那么市盈率越低越好；但如果负债率极高，市盈率再低也是价值陷阱，直接负分！”不过，训练机器学习最怕“偷看考卷答案（时序数据泄露）”，必须在训练和测试之间留出严格的隔离带（Purge &amp; Embargo）。</p>
@@ -127,6 +131,25 @@
           if (e.key === 'Escape') closeDrawer();
         });
       }
+    })();
+  </script>
+  <script src="../js/a9-dojo.js?v=20261226_v46"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v46"></script>
+  <script>
+    (function() {
+      if (typeof window.A9Dojo === 'undefined') return;
+      window.A9Dojo.loadLessonEnrich("m05_l04", '../').then(function(enrichData) {
+        if (!enrichData) return;
+        window.A9Dojo.mountLessonDualMode({
+          lessonId: "m05_l04",
+          enrichData: enrichData,
+          switcherMount: document.getElementById('a9DojoModeSwitcher'),
+          practicalMount: document.getElementById('a9DojoPracticalView'),
+          academicElements: [document.getElementById('staticAcademicSection')],
+          assetPrefix: '../',
+          interactiveSpaHref: '../index.html#m05_l04'
+        });
+      });
     })();
   </script>
 </body>
