@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Module 06 Lesson 03", "description": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory & Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f > 2f*.", "Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.", "核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。", "掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m06_l03" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m06_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 03</div>
-      <h1>Kelly Criterion, Volatility Drag &amp; Risk of Ruin</h1>
-      <p class="ed-subtitle">凯利公式与破产风险控制</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 06 · 投资组合与仓位风控 · 第 03 课" data-i18n-en="Module 06 · Portfolio Theory &amp; Risk Sizing · Lesson 03">模块 06 · 投资组合与仓位风控 · 第 03 课</div>
+      <h1 class="i18n-zh-only">凯利公式与破产风险控制</h1>
+      <h1 class="i18n-en-only">Kelly Criterion, Volatility Drag &amp; Risk of Ruin</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m06_l03</span>
-        <span class="ed-pill">投资组合与仓位风控</span>
-        <span class="ed-pill">45 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="投资组合与仓位风控" data-i18n-en="Portfolio Theory &amp; Risk Sizing">投资组合与仓位风控</span>
+        <span class="ed-pill" data-i18n-zh="45 分钟" data-i18n-en="45 min">45 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Derives discrete and continuous-time Kelly sizing, quantifies volatility drag (g = mu - 0.5*sigma^2), and proves why fractional half-Kelly preserves 75% growth with 75% lower variance.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 前两课解决了资金在多个资产间的分散配置，本课则回答交易员最核心的生死之问：面对一个有正期望的机会，究竟该押上百分之几的本金？通过凯利公式推导与蒙特卡洛仿真，揭示超越 $2f^*$ 必死无疑的数学铁律，确立“半凯利”黄金准则；有了仓位法则，下一课（L04）将建立组合级尾部风险监控。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Derives discrete and continuous-time Kelly sizing, quantifies volatility drag (g = mu - 0.5*sigma^2), and proves why fractional half-Kelly preserves 75% growth with 75% lower variance.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>前两课解决了资金在多个资产间的分散配置，本课则回答交易员最核心的生死之问：面对一个有正期望的机会，究竟该押上百分之几的本金？通过凯利公式推导与蒙特卡洛仿真，揭示超越 $2f^*$ 必死无疑的数学铁律，确立“半凯利”黄金准则；有了仓位法则，下一课（L04）将建立组合级尾部风险监控。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m06_l03">Open Interactive Lesson</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m06_l03" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f &gt; 2f*.</li><li>Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。</li><li>掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。</li></ul>
-      <h2>First-Principles Intuition</h2><p>假设有一个硬币游戏：正面你赢 2 块钱，反面你输 1 块钱，且正反面概率各 50%。这么划算的正期望游戏，如果你每次都把 100% 全部身家押上去（满仓梭哈），只要遇到一次反面，你直接输光出局，后面赢一万次都跟你没关系了！凯利公式就是从数学上算出“每次到底该押百分之几的本金，长期复利长得最快且绝不破产”。更可怕的是：如果算出来最优该押 25%，你贪心押了超过 50%（两倍凯利 2f*），哪怕游戏本身稳赚，你的账户长期也一定会亏光破产！</p>
-      <h2>Core Review Questions</h2><ul><li>算术平均收益（Arithmetic Return） vs 几何平均收益（Geometric Return）：为什么一个胜率 50%、盈利 60%、亏损 40% 的高期望抛硬币博弈（单次算术期望收益率高达 $+10\%$），若交易者每次满仓下注全部本金，其长期财富必然 100% 破产归零？请推导伯努利对数效用下的复合几何增长率公式。</li><li>全凯利（Full Kelly）的心理折磨与半凯利（Half Kelly）的工程黄金法则：全凯利仓位虽然在数学上渐近最大化长期财富增长率，但其回撤幅度往往超过 80%（有 1/3 的概率发生本金缩水 50% 以上）。为什么系统化量化机构在实盘风控标准中普遍将仓位硬性压缩至“半凯利（$0.5 f^*$）甚至 0.3 凯利”？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f &gt; 2f*.</li><li>Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。</li><li>掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>假设有一个硬币游戏：正面你赢 2 块钱，反面你输 1 块钱，且正反面概率各 50%。这么划算的正期望游戏，如果你每次都把 100% 全部身家押上去（满仓梭哈），只要遇到一次反面，你直接输光出局，后面赢一万次都跟你没关系了！凯利公式就是从数学上算出“每次到底该押百分之几的本金，长期复利长得最快且绝不破产”。更可怕的是：如果算出来最优该押 25%，你贪心押了超过 50%（两倍凯利 2f*），哪怕游戏本身稳赚，你的账户长期也一定会亏光破产！</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>算术平均收益（Arithmetic Return） vs 几何平均收益（Geometric Return）：为什么一个胜率 50%、盈利 60%、亏损 40% 的高期望抛硬币博弈（单次算术期望收益率高达 $+10\%$），若交易者每次满仓下注全部本金，其长期财富必然 100% 破产归零？请推导伯努利对数效用下的复合几何增长率公式。</li><li>全凯利（Full Kelly）的心理折磨与半凯利（Half Kelly）的工程黄金法则：全凯利仓位虽然在数学上渐近最大化长期财富增长率，但其回撤幅度往往超过 80%（有 1/3 的概率发生本金缩水 50% 以上）。为什么系统化量化机构在实盘风控标准中普遍将仓位硬性压缩至“半凯利（$0.5 f^*$）甚至 0.3 凯利”？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l02.html">Previous: Risk Parity &amp; Equal Risk Contribution Models</a><a class="ed-btn ed-btn-sm" href="m06_l04.html">Next: Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l02.html" data-i18n-zh="上一课：风险平价 (Risk Parity) 模型" data-i18n-en="Previous: Risk Parity &amp; Equal Risk Contribution Models">上一课：风险平价 (Risk Parity) 模型</a><a class="ed-btn ed-btn-sm" href="m06_l04.html" data-i18n-zh="下一课：尾部风险度量 (CVaR) 与回撤熔断" data-i18n-en="Next: Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers">下一课：尾部风险度量 (CVaR) 与回撤熔断</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m06_l03", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m06_l03";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m06_l03",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m06_l03'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

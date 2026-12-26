@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cash Merger Arbitrage & Implied Deal-Break Probability (现金并购要约套利策略) — Module 09 Lesson 01", "description": "Cash Merger Arbitrage & Implied Deal-Break Probability (现金并购要约套利策略) — Special Situations & Arbitrage: Models cash tender-offer arbitrage spreads, extracts market-im…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive cash merger-arbitrage annualized spread yields and the market-implied deal-break probability equation.", "Mastery Standard: Quantify asymmetric downside in failed deals, compute exact net spread after borrow/funding costs, and cap single-deal sizing.", "核心内容：掌握现金要约收购并购套利模型。", "掌握标准：能够准确核算并购套利的净利差与折合年化收益率"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m09_l01" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m09_l01" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 09 · Special Situations &amp; Arbitrage · Lesson 01</div>
-      <h1>Cash Merger Arbitrage &amp; Implied Deal-Break Probability</h1>
-      <p class="ed-subtitle">现金并购要约套利策略</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 09 · 特殊事件驱动与套利 · 第 01 课" data-i18n-en="Module 09 · Special Situations &amp; Arbitrage · Lesson 01">模块 09 · 特殊事件驱动与套利 · 第 01 课</div>
+      <h1 class="i18n-zh-only">现金并购要约套利策略</h1>
+      <h1 class="i18n-en-only">Cash Merger Arbitrage &amp; Implied Deal-Break Probability</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m09_l01</span>
-        <span class="ed-pill">特殊事件驱动与套利</span>
-        <span class="ed-pill">35 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="特殊事件驱动与套利" data-i18n-en="Special Situations &amp; Arbitrage">特殊事件驱动与套利</span>
+        <span class="ed-pill" data-i18n-zh="35 分钟" data-i18n-en="35 min">35 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Models cash tender-offer arbitrage spreads, extracts market-implied deal-completion probabilities, and sizes asymmetric event-driven positions safely.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 开辟独立于大盘涨跌的特殊事件驱动赛道。本课首先剖析华尔街最经典的现金要约收购套利（Merger Arbitrage），推导市场隐含交易破裂概率公式，教散户如何申报预受要约锁定确定性利差；从单次并购事件出发，下一课（L02）将进入 A 股可重复性最强的品种——可转债。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Models cash tender-offer arbitrage spreads, extracts market-implied deal-completion probabilities, and sizes asymmetric event-driven positions safely.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>开辟独立于大盘涨跌的特殊事件驱动赛道。本课首先剖析华尔街最经典的现金要约收购套利（Merger Arbitrage），推导市场隐含交易破裂概率公式，教散户如何申报预受要约锁定确定性利差；从单次并购事件出发，下一课（L02）将进入 A 股可重复性最强的品种——可转债。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m09_l01">Open Interactive Lesson</a>
-        <a class="ed-btn" href="../en/lessons/m09_l01.html">Read Native English Deep Dive</a>
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m09_l01" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
+        <a class="ed-btn i18n-en-only" href="../en/lessons/m09_l01.html">Read Native English Deep Dive</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Derive cash merger-arbitrage annualized spread yields and the market-implied deal-break probability equation.</li><li>Mastery Standard: Quantify asymmetric downside in failed deals, compute exact net spread after borrow/funding costs, and cap single-deal sizing.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握现金要约收购并购套利模型。</li><li>掌握标准：能够准确核算并购套利的净利差与折合年化收益率</li></ul>
-      <h2>First-Principles Intuition</h2><p>假设甲巨头宣布：“我要以每股 100 元现金全资收购乙公司，三个月后交割打钱！”消息一出，乙公司的股价立刻从 75 元跳涨到 96 元——为什么不是直接涨到 100 元，中间还留着 4 元（4.1%）的差价？因为市场担心万一监管局反垄断不批准、或者甲公司毁约，收购黄了，乙公司股价就会重新跌回 75 元！并购套利就是算清楚“交易成功的概率有多大”，在 96 元买进，等三个月后按 100 元拿钱走人，赚这笔与大盘涨跌毫无关系的制度确定性差价。</p>
-      <h2>Core Review Questions</h2><ul><li>为什么华尔街将并购套利（Merger Arbitrage）形象地比喻为“在压路机前捡硬币（Picking up nickels in front of a steamroller）”？从其收益分布的偏度（Skewness）与峰度（Kurtosis）角度进行推导。</li><li>对于“换股收购（Stock-for-Stock Merger，即 1 股目标公司股票换兑收 0.8 股收购方股票）”，对冲基金如何通过配对交易（Pairs Trading）彻底消除收购方股票的系统性市场风险？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Derive cash merger-arbitrage annualized spread yields and the market-implied deal-break probability equation.</li><li>Mastery Standard: Quantify asymmetric downside in failed deals, compute exact net spread after borrow/funding costs, and cap single-deal sizing.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：掌握现金要约收购并购套利模型。</li><li>掌握标准：能够准确核算并购套利的净利差与折合年化收益率</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>假设甲巨头宣布：“我要以每股 100 元现金全资收购乙公司，三个月后交割打钱！”消息一出，乙公司的股价立刻从 75 元跳涨到 96 元——为什么不是直接涨到 100 元，中间还留着 4 元（4.1%）的差价？因为市场担心万一监管局反垄断不批准、或者甲公司毁约，收购黄了，乙公司股价就会重新跌回 75 元！并购套利就是算清楚“交易成功的概率有多大”，在 96 元买进，等三个月后按 100 元拿钱走人，赚这笔与大盘涨跌毫无关系的制度确定性差价。</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>为什么华尔街将并购套利（Merger Arbitrage）形象地比喻为“在压路机前捡硬币（Picking up nickels in front of a steamroller）”？从其收益分布的偏度（Skewness）与峰度（Kurtosis）角度进行推导。</li><li>对于“换股收购（Stock-for-Stock Merger，即 1 股目标公司股票换兑收 0.8 股收购方股票）”，对冲基金如何通过配对交易（Pairs Trading）彻底消除收购方股票的系统性市场风险？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m08_l04.html">Previous: Implied Volatility Skew &amp; VIX Regime Diagnostics</a><a class="ed-btn ed-btn-sm" href="m09_l02.html">Next: Convertible Bond Pricing &amp; Double-Low Rotation</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m08_l04.html" data-i18n-zh="上一课：隐含波动率偏度与 VIX 恐慌指数" data-i18n-en="Previous: Implied Volatility Skew &amp; VIX Regime Diagnostics">上一课：隐含波动率偏度与 VIX 恐慌指数</a><a class="ed-btn ed-btn-sm" href="m09_l02.html" data-i18n-zh="下一课：可转债定价与双低轮动策略" data-i18n-en="Next: Convertible Bond Pricing &amp; Double-Low Rotation">下一课：可转债定价与双低轮动策略</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m09_l01", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m09_l01";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m09_l01",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m09_l01'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

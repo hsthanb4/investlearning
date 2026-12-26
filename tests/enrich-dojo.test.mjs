@@ -30,7 +30,8 @@ test("enrich manifest index.json lists at least Module 01 lessons", () => {
   }
 });
 
-test("all enriched lesson JSONs and WebP assets pass v1+v2 cognitive schema", () => {
+test("all enriched lesson JSONs and WebP assets pass v1+v2 cognitive & bilingual EN schema", () => {
+  const CJK_RE = /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/;
   for (const lid of ENRICHED_IDS) {
     const filePath = path.join(ENRICH_DIR, `${lid}.json`);
     assert.ok(fs.existsSync(filePath), `${filePath} must exist`);
@@ -39,6 +40,20 @@ test("all enriched lesson JSONs and WebP assets pass v1+v2 cognitive schema", ()
     assert.equal(doc.lesson_id, lid);
     assert.equal(doc.module_id, lid.split("_")[0]);
     assert.ok(typeof doc.title_zh === "string" && doc.title_zh.length > 0);
+
+    // Bilingual EN pack parity & zero CJK leakage
+    assert.ok(doc.en && typeof doc.en === "object", `${lid} missing bilingual en pack`);
+    const enJson = JSON.stringify(doc.en);
+    assert.ok(!CJK_RE.test(enJson), `${lid} doc.en contains CJK characters`);
+    assert.ok(typeof doc.en.title === "string" && doc.en.title.length >= 4, `${lid} en.title`);
+    assert.ok(doc.en.feynman?.hook_question?.length >= 8, `${lid} en.feynman.hook_question`);
+    assert.ok(doc.en.feynman?.everyday_scene?.length >= 20, `${lid} en.feynman.everyday_scene`);
+    assert.ok(Array.isArray(doc.en.feynman?.jargon_bridge) && doc.en.feynman.jargon_bridge.length >= 3, `${lid} en.jargon_bridge`);
+    assert.ok(Array.isArray(doc.en.interactive_toy?.sliders) && doc.en.interactive_toy.sliders.length === doc.interactive_toy.sliders.length, `${lid} en.toy.sliders`);
+    assert.ok(Array.isArray(doc.en.flashcards) && doc.en.flashcards.length === doc.flashcards.length, `${lid} en.flashcards`);
+    assert.ok(Array.isArray(doc.en.comic_panel?.panels) && doc.en.comic_panel.panels.length === 3, `${lid} en.comic_panel`);
+    assert.ok(Array.isArray(doc.en.playable_case?.rounds) && doc.en.playable_case.rounds.length === 3, `${lid} en.playable_case`);
+    assert.ok(Array.isArray(doc.en.quiz) && doc.en.quiz.length === doc.quiz.length, `${lid} en.quiz`);
 
     // tldr_a9
     assert.ok(doc.tldr_a9.hook.length >= 8);
@@ -154,4 +169,6 @@ test("a9-dojo-v2.js pure SM-2 and interactive toy evaluators work in Node", () =
   };
   const ev = v2.evaluateToy(toy, { a: 50, b: -20 });
   assert.ok(ev && typeof ev === "object", "evaluateToy returns evaluation object");
+  const evEn = v2.evaluateToy(toy, { a: 50, b: -20 }, "en");
+  assert.ok(evEn && !/[\u4e00-\u9fff]/.test(evEn.state), "evaluateToy en state has no CJK");
 });

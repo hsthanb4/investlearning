@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m05/m05_l05_cover.webp",
     "comic": "assets/visuals/m05/m05_l05_comic.webp"
+  },
+  "en": {
+    "title": "Cross-Sectional & Time-Series Dual Momentum",
+    "feynman": {
+      "hook_question": "Winners keep winning. Why cut exposure in bear markets?",
+      "everyday_scene": "At the races, backing the horse in front usually keeps you in front. But check the sky first: when storm floods arrive, even the leader falls. Veterans read the weather, back the leader in sunshine, and head for the shelter the moment it turns.",
+      "jargon_bridge": [
+        {
+          "plain": "Back the leading horse",
+          "term": "Cross-sectional momentum",
+          "role": "Pick the strongest asset of the past year"
+        },
+        {
+          "plain": "Check the weather first",
+          "term": "Time-series momentum",
+          "role": "When the broad trend weakens, exit to safety"
+        },
+        {
+          "plain": "Shelter from the rain",
+          "term": "Rotate to Treasuries",
+          "role": "In bear markets, hold short Treasuries and collect interest"
+        }
+      ],
+      "mnemonic": "Sunshine, back leaders; storms, leave first"
+    },
+    "interactive_toy": {
+      "archetype": "quadrant_clock",
+      "title": "Drag to see bear-market drawdowns",
+      "subtitle": "Drag storm force and exit filter to watch drawdown change",
+      "output_label": "Portfolio drawdown (floor 0)",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Storm force",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%",
+          "weight": 0.6
+        },
+        {
+          "id": "s2",
+          "label": "Exit filter",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50,
+          "unit": "%",
+          "weight": -0.5
+        }
+      ],
+      "presets": [
+        {
+          "label": "2008, no filter, holding on",
+          "values": {
+            "s1": 90,
+            "s2": 0
+          },
+          "note": "Backing leaders without checking weather: drawdown near 54%"
+        },
+        {
+          "label": "2008 dual-momentum exit",
+          "values": {
+            "s1": 90,
+            "s2": 90
+          },
+          "note": "Below the moving average into Treasuries: drawdown near 9%"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Read the weather, then back the leader.",
+      "plain_intuition": "Pick 12-month leaders skipping the latest month, and exit into Treasuries whenever the market breaks its 200-day average. Two filters prevent the crash.",
+      "metaphor": "Dual momentum is checking the sky before betting the race."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Use 12-1 momentum leaders; rotate the core monthly",
+          "Below the 200-day average, exit into short Treasuries",
+          "Negative yearly return also means exit; never catch falling knives"
+        ],
+        "metrics_threshold": "Green: above the 200-day average; red: below, exit"
+      },
+      "spec_20": {
+        "title": "20% sized high-payoff speculation",
+        "asymmetric_setups": [
+          "After trend confirmation, buy leader pullbacks at 3:1 payoff or better",
+          "Probe first positions when bear trends flip bullish at 3:1 or better"
+        ],
+        "risk_cap": "Single-trade stop <= 1.5% of net worth; broken trend means exit",
+        "invalidation": "Exit below the 200-day average or on negative yearly return"
+      }
+    },
+    "war_story": {
+      "title": "2008 momentum crash and dual momentum",
+      "year": "2008",
+      "signal_on_tape": "Former leaders led the decline and caught down hardest; pure momentum drew down over 50% in a month.",
+      "turning_point": "Dual momentum sat in Treasuries through the crash, then automatically captured the next bull market's main advance.",
+      "a9_takeaway": "Momentum that ignores weather crashes in bear markets."
+    },
+    "a9_checklist": [
+      {
+        "id": "m05_l05_c1",
+        "item": "Latest month noise excluded?",
+        "threshold": "12-1 basis"
+      },
+      {
+        "id": "m05_l05_c2",
+        "item": "Market above 200-day average?",
+        "threshold": "Below means exit"
+      },
+      {
+        "id": "m05_l05_c3",
+        "item": "Yearly return positive?",
+        "threshold": "Negative means exit"
+      },
+      {
+        "id": "m05_l05_c4",
+        "item": "Where does exit cash go?",
+        "threshold": "Short Treasuries"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Chasing leaders, ignoring the market",
+        "a9_lens": "Pass the time-series filter before picking stocks"
+      },
+      {
+        "retail_trap": "Bottom-fishing fallen leaders in bear markets",
+        "a9_lens": "Below the 200-day average, rotate to Treasuries"
+      },
+      {
+        "retail_trap": "Picking by the latest month alone",
+        "a9_lens": "Exclude the latest month's reversal noise"
+      }
+    ],
+    "playable_case": {
+      "title": "Reading the sky at the races",
+      "codename": "Storm Race",
+      "briefing": "Leading assets are surging, but the broad market has quietly slipped below its long-term average. A storm is coming.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Sunshine leader",
+          "situation": "The market sits above its average and leaders stay strong.",
+          "signals": [
+            {
+              "label": "Leader gains",
+              "value": "Top 10%",
+              "tone": "bull"
+            },
+            {
+              "label": "Market average",
+              "value": "Above",
+              "tone": "bull"
+            },
+            {
+              "label": "Yearly return",
+              "value": "Positive",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Core holds the leading assets",
+              "detail": "Core holds the leading assets",
+              "return_pct": 10.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Sunshine plus leader equals compounding.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Speculation sleeve adds to leaders",
+              "detail": "Speculation sleeve adds to leaders",
+              "return_pct": 15.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Adding inside the trend, risk controlled.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Bottom-fish the weakest assets",
+              "detail": "Bottom-fish the weakest assets",
+              "return_pct": -10.0,
+              "drawdown_pct": 15.0,
+              "feedback": "Weak stays weak; catching knives hurts.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Storm approaching",
+          "situation": "The market breaks its 200-day average and leaders start catching down.",
+          "signals": [
+            {
+              "label": "Market average",
+              "value": "Broken",
+              "tone": "bear"
+            },
+            {
+              "label": "Leading stocks",
+              "value": "Catching down",
+              "tone": "bear"
+            },
+            {
+              "label": "Yearly return",
+              "value": "Negative",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Exit into short Treasuries",
+              "detail": "Exit into short Treasuries",
+              "return_pct": 2.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Leave before the storm, earn interest alive.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Exit, keep a small watch position",
+              "detail": "Exit, keep a small watch position",
+              "return_pct": 3.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Shelter first, race again in sunshine.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold leaders and wait for rebound",
+              "detail": "Hold leaders and wait for rebound",
+              "return_pct": -35.0,
+              "drawdown_pct": 45.0,
+              "feedback": "Momentum crashes hit leaders hardest.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Sunshine returns",
+          "situation": "The market reclaims its average and new leaders emerge.",
+          "signals": [
+            {
+              "label": "Market average",
+              "value": "Above",
+              "tone": "bull"
+            },
+            {
+              "label": "New leaders",
+              "value": "Tech leaders",
+              "tone": "bull"
+            },
+            {
+              "label": "Yearly return",
+              "value": "Positive again",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Rotate back into new leaders",
+              "detail": "Rotate back into new leaders",
+              "return_pct": 12.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Sunshine again; back the new leader.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Speculation sleeve rides the advance",
+              "detail": "Speculation sleeve rides the advance",
+              "return_pct": 18.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Capture the advance with a clear stop.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Stay hiding in Treasuries",
+              "detail": "Stay hiding in Treasuries",
+              "return_pct": 1.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Sheltering too long misses the bull market.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "2008 bear market dual-momentum defense",
+        "lesson_summary": "Read the weather before backing leaders; two filters cut drawdowns by more than half.",
+        "historical_event": "2008 bear market dual-momentum defense",
+        "period": "2008",
+        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "what_actually_happened": "Read the weather before backing leaders; two filters cut drawdowns by more than half.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m05_l05_q1",
+        "scenario": "Market breaks its 200-day average. Now what?",
+        "options": [
+          "Add more",
+          "Exit into Treasuries",
+          "Bottom-fish",
+          "Hold on"
+        ],
+        "correct_index": 1,
+        "explanation": "The time-series filter flashes red; exit unconditionally."
+      },
+      {
+        "id": "m05_l05_q2",
+        "scenario": "Why skip the latest month in cross-sectional momentum?",
+        "options": [
+          "Laziness",
+          "Avoid short-term reversal noise",
+          "Looks better",
+          "No difference"
+        ],
+        "correct_index": 1,
+        "explanation": "The 12-1 basis strips micro reversal noise."
+      },
+      {
+        "id": "m05_l05_q3",
+        "scenario": "Why does pure momentum crash in bear markets?",
+        "options": [
+          "Bad luck",
+          "Leaders lead the decline",
+          "Too diversified",
+          "Too concentrated"
+        ],
+        "correct_index": 1,
+        "explanation": "Momentum crashes can exceed 50% in a month."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m05_l05_fc1",
+        "front": "Leaders strong but market below its trend average?",
+        "back_answer": "Storm is here. Leave first.",
+        "back_mnemonic": "Storms, leave first",
+        "back_action": "Exit into short Treasuries"
+      },
+      {
+        "id": "m05_l05_fc2",
+        "front": "In sunshine, which asset do you pick?",
+        "back_answer": "The past-year leader, skipping the latest month.",
+        "back_mnemonic": "Sunshine, back leaders",
+        "back_action": "Rotate monthly into the leader"
+      },
+      {
+        "id": "m05_l05_fc3",
+        "front": "Yearly return turns negative. Still hold?",
+        "back_answer": "No. Exit to safety.",
+        "back_mnemonic": "Storms, leave first",
+        "back_action": "Hold Treasuries until the trend turns up again"
+      }
+    ],
+    "comic_panel": {
+      "title": "One picture: reading the sky at the races",
+      "caption": "Sunshine, back leaders; storms, leave first.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Leading horse! Bet everything on it!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Calm professional",
+          "mood": "Clear-eyed",
+          "bubble": "Check the sky. Storm is coming."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Leader fell. The sheltered bettor survived."
+        }
+      ]
+    }
   }
 }

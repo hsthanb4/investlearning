@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m07/m07_l03_cover.webp",
     "comic": "assets/visuals/m07/m07_l03_comic.webp"
+  },
+  "en": {
+    "title": "Trade Journaling & Bayesian Post-Mortem Attribution",
+    "feynman": {
+      "hook_question": "You ran a red light blindfolded and survived. Are you a good driver now?",
+      "everyday_scene": "At cards, a rookie plays randomly yet wins three hands in a row and slaps the table claiming mastery. A veteran plays correctly, loses one hand, and quietly records every hand. One win is luck; a hundred recorded hands reveal who can actually play.",
+      "jargon_bridge": [
+        {
+          "plain": "Random play, three straight wins",
+          "term": "Bad process, good outcome",
+          "role": "The most toxic quadrant: luck reinforces bad habits"
+        },
+        {
+          "plain": "Correct play, one loss",
+          "term": "Good process, bad outcome",
+          "role": "A reasonable cost, normal business expense"
+        },
+        {
+          "plain": "Recording a hundred hands",
+          "term": "Bayesian posterior updating",
+          "role": "Large samples strip away luck to reveal true skill"
+        }
+      ],
+      "mnemonic": "When you win, question process; when you lose, do not blame luck"
+    },
+    "interactive_toy": {
+      "archetype": "quadrant_clock",
+      "title": "Was That Money Skill?",
+      "subtitle": "Move process quality and outcome to see long-run skill score",
+      "output_label": "Long-run skill score (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Process quality",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 80,
+          "unit": "pts",
+          "weight": 0.6
+        },
+        {
+          "id": "s2",
+          "label": "Outcome profit/loss",
+          "min": -50,
+          "max": 50,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": 0.4
+        }
+      ],
+      "presets": [
+        {
+          "label": "Bad process, big win",
+          "values": {
+            "s1": 10,
+            "s2": 50
+          },
+          "note": "Skill score only 26: toxic luck, the most dangerous quadrant"
+        },
+        {
+          "label": "Good process, normal stop-loss",
+          "values": {
+            "s1": 90,
+            "s2": -20
+          },
+          "note": "Skill score 46, higher: reasonable cost, keep good process"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Making money is not being right. Losing money is not being wrong.",
+      "plain_intuition": "Journal every trade in four quadrants: process good or bad, outcome good or bad. The most toxic is bad process with a big win; it teaches you rule-breaking is a shortcut, until leverage wipes you out next time.",
+      "metaphor": "One lucky hand proves nothing. A hundred recorded hands reveal the player."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Journal every core adjustment with a process-quality score",
+          "Monthly quadrant review: good-process share at least 80%",
+          "Core stop-losses are reasonable costs; never rewrite the system over one trade"
+        ],
+        "metrics_threshold": "Green: good process at least 80%. Red: bad-process good-outcome appears."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Judge true win rate and payoff only after at least 30 speculation samples",
+          "Scale only strategies with good process and good outcomes"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; never add after bad-process wins",
+        "invalidation": "Stop speculation and review if bad-process share exceeds 20%"
+      }
+    },
+    "war_story": {
+      "title": "Mauboussin four-quadrant review matrix",
+      "year": "2012",
+      "signal_on_tape": "A rookie blindly buys a concept stock and doubles in three weeks; a veteran fund manager follows discipline yet gets stopped out by a black swan",
+      "turning_point": "Mauboussin showed outcomes do not equal decision quality; bad process with good outcome is the most toxic quadrant",
+      "a9_takeaway": "Review process first, profit and loss second."
+    },
+    "a9_checklist": [
+      {
+        "id": "m07_l03_c1",
+        "item": "Journal every trade the same day",
+        "threshold": "100% recording rate"
+      },
+      {
+        "id": "m07_l03_c2",
+        "item": "Label process-outcome quadrant",
+        "threshold": "Every trade labeled"
+      },
+      {
+        "id": "m07_l03_c3",
+        "item": "Monthly good-process share statistics",
+        "threshold": "Good process at least 80%"
+      },
+      {
+        "id": "m07_l03_c4",
+        "item": "Never scale bad-process wins",
+        "threshold": "Zero add-ons"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Rule-breaking all-in wins, so you found a shortcut",
+        "a9_lens": "Label it toxic luck; never amplify with leverage"
+      },
+      {
+        "retail_trap": "Disciplined stop-loss makes you doubt the system",
+        "a9_lens": "Label it reasonable cost; judge on large samples"
+      },
+      {
+        "retail_trap": "Watching account profit, never recording process",
+        "a9_lens": "Journal decision reasons before outcomes"
+      }
+    ],
+    "playable_case": {
+      "title": "The Lucky Red-Light Runner",
+      "codename": "Toxic Luck",
+      "briefing": "On a tip, you go all-in on one concept stock with no stop-loss. It limit-ups repeatedly and you make 50%. Friends urge borrowing to add leverage.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Poison moment",
+          "situation": "Rule-breaking all-in made 50%; you think you found a get-rich shortcut",
+          "signals": [
+            {
+              "label": "Process quality",
+              "value": "Rule-breaking all-in",
+              "tone": "bear"
+            },
+            {
+              "label": "Outcome",
+              "value": "+50%",
+              "tone": "bull"
+            },
+            {
+              "label": "Quadrant",
+              "value": "Bad process, good outcome",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Take profit, journal it as toxic luck",
+              "detail": "Take profit, journal it as toxic luck",
+              "return_pct": 20.0,
+              "drawdown_pct": 3.0,
+              "feedback": "You recognized luck and refused to reinforce bad habits"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Move profit to core, restore small speculation",
+              "detail": "Move profit to core, restore small speculation",
+              "return_pct": 25.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Luck money banked, never amplified"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Borrow, lever up, all-in again",
+              "detail": "Borrow, lever up, all-in again",
+              "return_pct": -30.0,
+              "drawdown_pct": 45.0,
+              "feedback": "Poison struck; principal and interest wiped out"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Reasonable cost",
+          "situation": "You enter with discipline; a sudden black swan triggers stop-loss, down 2%",
+          "signals": [
+            {
+              "label": "Process quality",
+              "value": "Within plan",
+              "tone": "bull"
+            },
+            {
+              "label": "Outcome",
+              "value": "-2%",
+              "tone": "bear"
+            },
+            {
+              "label": "Quadrant",
+              "value": "Good process, bad outcome",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Journal as reasonable cost, keep system",
+              "detail": "Journal as reasonable cost, keep system",
+              "return_pct": 5.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Normal business cost; no system rewrite"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Review sample, tweak size not logic",
+              "detail": "Review sample, tweak size not logic",
+              "return_pct": 8.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Bayesian updating, not emotional demolition"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Doubt system, switch to tip-chasing all-in",
+              "detail": "Doubt system, switch to tip-chasing all-in",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Abandoning good process over bad outcome is deadliest"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Large-sample truth",
+          "situation": "Journal reaches 50 trades, good-process share 85%, true win rate and payoff clear",
+          "signals": [
+            {
+              "label": "Sample size",
+              "value": "50 trades",
+              "tone": "bull"
+            },
+            {
+              "label": "Good-process share",
+              "value": "85%",
+              "tone": "bull"
+            },
+            {
+              "label": "Expectancy",
+              "value": "Positive",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Execute core plan steadily by expectancy",
+              "detail": "Execute core plan steadily by expectancy",
+              "return_pct": 12.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Large-sample-validated compounding base"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Scale only validated strategies",
+              "detail": "Scale only validated strategies",
+              "return_pct": 18.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Amplify true skill, not luck"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Too slow; single bet to double",
+              "detail": "Too slow; single bet to double",
+              "return_pct": -20.0,
+              "drawdown_pct": 30.0,
+              "feedback": "You abandoned large samples and returned to gambling"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Mauboussin, The Success Equation, four-quadrant matrix",
+        "lesson_summary": "Journaling separated luck from skill; barbell discipline amplified true skill over gambling on luck.",
+        "historical_event": "Mauboussin, The Success Equation, four-quadrant matrix",
+        "period": "2012",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Journaling separated luck from skill; barbell discipline amplified true skill over gambling on luck.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m07_l03_q1",
+        "scenario": "Rule-breaking all-in makes 50%. Which quadrant?",
+        "options": [
+          "Deserved success",
+          "Reasonable cost",
+          "Bad process, good outcome: poison",
+          "Normal punishment"
+        ],
+        "correct_index": 2,
+        "explanation": "Toxic luck reinforces bad habits; most dangerous."
+      },
+      {
+        "id": "m07_l03_q2",
+        "scenario": "Disciplined stop-loss loses 2%. Correct review?",
+        "options": [
+          "Demolish the system",
+          "Label reasonable cost, keep going",
+          "Double down to recover",
+          "Switch to tips"
+        ],
+        "correct_index": 1,
+        "explanation": "Good process, bad outcome is normal business cost."
+      },
+      {
+        "id": "m07_l03_q3",
+        "scenario": "How do you separate skill from luck?",
+        "options": [
+          "Single-trade profit",
+          "Large-sample journal statistics",
+          "Feelings",
+          "Forum opinions"
+        ],
+        "correct_index": 1,
+        "explanation": "Bayesian posteriors use large samples to strip away luck."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m07_l03_fc1",
+        "front": "Rule-breaking all-in wins big; add leverage?",
+        "back_answer": "Bad process, good outcome is toxic luck.",
+        "back_mnemonic": "Win: question process. Lose: do not blame luck",
+        "back_action": "Take profit, journal it, never scale up"
+      },
+      {
+        "id": "m07_l03_fc2",
+        "front": "Disciplined stop-loss makes you doubt the system?",
+        "back_answer": "Good process, bad outcome is reasonable cost.",
+        "back_mnemonic": "Win: question process. Lose: do not blame luck",
+        "back_action": "Journal the quadrant; judge on large samples"
+      },
+      {
+        "id": "m07_l03_fc3",
+        "front": "Want to know if a strategy is true skill?",
+        "back_answer": "Check good-process share across 50 journal trades.",
+        "back_mnemonic": "Win: question process. Lose: do not blame luck",
+        "back_action": "Consider scaling only above 80% good process"
+      }
+    ],
+    "comic_panel": {
+      "title": "Red-Light Runner vs. Veteran Driver",
+      "caption": "Surviving a red light does not make you a driver",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "All-in and rich. I am a genius!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Bad process, good outcome. Poison."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "After leverage, he lost everything."
+        }
+      ]
+    }
   }
 }

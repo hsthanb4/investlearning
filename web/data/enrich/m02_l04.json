@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m02/m02_l04_cover.webp",
     "comic": "assets/visuals/m02/m02_l04_comic.webp"
+  },
+  "en": {
+    "title": "Market Impact Cost & Almgren-Chriss Optimal Execution",
+    "feynman": {
+      "hook_question": "Why does a big buyer drive up his own price?",
+      "everyday_scene": "A restaurant owner planning a hundred-table banquet storms the morning market shouting that he will buy every green vegetable. Stallholders hear a big customer coming and flip every price tag upward. A smart buyer spreads purchases over three days, sending different people to different stalls, and prices never move. Making a scene is itself expensive.",
+      "jargon_bridge": [
+        {
+          "plain": "Price tags flip after the shout",
+          "term": "Permanent impact",
+          "role": "Leaked intent lets the market raise prices early"
+        },
+        {
+          "plain": "Buying a stall empty in one bite",
+          "term": "Temporary impact",
+          "role": "Instant slippage from eating through liquidity"
+        },
+        {
+          "plain": "Buying slowly over several days",
+          "term": "TWAP order splitting",
+          "role": "Even slices that keep impact cost minimal"
+        }
+      ],
+      "mnemonic": "Split it small and buy it slow; shout for all, and prices grow"
+    },
+    "interactive_toy": {
+      "archetype": "orderbook_tape",
+      "title": "Order-Splitting Impact Simulator",
+      "subtitle": "Drag order speed and order size to see slippage cost",
+      "output_label": "Estimated impact slippage",
+      "output_unit": "bp",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Order urgency",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "%",
+          "weight": 0.7
+        },
+        {
+          "id": "s2",
+          "label": "Single-order share",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.5
+        }
+      ],
+      "presets": [
+        {
+          "label": "Half-billion market sweep to limit-up",
+          "values": {
+            "s1": 100,
+            "s2": 100
+          },
+          "note": "One market order empties the asks to limit-up, wasting tens of millions"
+        },
+        {
+          "label": "Even splitting, slow build",
+          "values": {
+            "s1": 10,
+            "s2": 10
+          },
+          "note": "Slippage falls to single digits, but a long campaign risks missing the move"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "A big order's enemy is itself: the faster it splits, the dearer it buys.",
+      "plain_intuition": "Impact comes in two kinds: permanent repricing from leaked intent, and temporary slippage from eating the book. Splitting balances fear of overpaying against fear of missing out, trading more when volume is active.",
+      "metaphor": "Big money entering is an elephant in a china shop; splitting is walking softly."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "The 80% Steady Compounding Core",
+        "actions": [
+          "Keep core orders under 5% of daily volume",
+          "Execute split limits in active open and close sessions",
+          "Never average into a losing position; stop and review first"
+        ],
+        "metrics_threshold": "Green: slippage under 10bp. Red: an order over 5% of volume, split it now."
+      },
+      "spec_20": {
+        "title": "The 20% Asymmetric Speculative Sleeve",
+        "asymmetric_setups": [
+          "Follow small when big-money splitting footprints appear; their steady buying carries you",
+          "Catch irrational impact-driven lows with limits for mean reversion"
+        ],
+        "risk_cap": "Risk at most 1.5% of net worth per trade; split speculative limits, defined-loss options only",
+        "invalidation": "Exit without adding if follow-through buying vanishes or the stop triggers"
+      }
+    },
+    "war_story": {
+      "title": "The Optimal Execution Model Is Born",
+      "year": "2000",
+      "signal_on_tape": "One huge order emptied the book and produced a grotesque average price",
+      "turning_point": "Almgren and Chriss derived the optimal splitting path under risk aversion, giving fear of overpaying and fear of missing out their first mathematical balance point.",
+      "a9_takeaway": "Execution is alpha. Saved slippage is profit."
+    },
+    "a9_checklist": [
+      {
+        "id": "m02_l04_c1",
+        "item": "Compare order size with daily volume",
+        "threshold": "At most 5%"
+      },
+      {
+        "id": "m02_l04_c2",
+        "item": "Match trading sessions to volume activity",
+        "threshold": "More at open and close, less midday"
+      },
+      {
+        "id": "m02_l04_c3",
+        "item": "When losing, check the urge to add",
+        "threshold": "Zero adds while underwater"
+      },
+      {
+        "id": "m02_l04_c4",
+        "item": "Review average fill versus benchmark price",
+        "threshold": "Slippage under 10bp"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Loving a stock and market-buying the full position",
+        "a9_lens": "Price the impact first; split limits protect the average"
+      },
+      {
+        "retail_trap": "Averaging down to lower cost while underwater",
+        "a9_lens": "Never add to losers; stop and re-examine the thesis"
+      },
+      {
+        "retail_trap": "Placing huge orders in the quiet midday session",
+        "a9_lens": "Wait for thick open or close liquidity to execute size"
+      }
+    ],
+    "playable_case": {
+      "title": "The Half-Billion Build Campaign",
+      "codename": "Elephant in the Shop",
+      "briefing": "You must build a sizable position in a mid-cap tech stock. Book depth is ordinary, and the investment committee wants it done this week.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - The Opening Choice",
+          "situation": "Opening liquidity pours in, but five ask levels cover only 30% of your planned position.",
+          "signals": [
+            {
+              "label": "Book depth",
+              "value": "30% of plan",
+              "tone": "warn"
+            },
+            {
+              "label": "Spread",
+              "value": "35bp",
+              "tone": "warn"
+            },
+            {
+              "label": "Volume activity",
+              "value": "Opening peak",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Split by volume, buy in limit slices",
+              "detail": "Split by volume, buy in limit slices",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Impact pressed to a minimum; average hugs the benchmark."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Front-load 30% of the position",
+              "detail": "Front-load 30% of the position",
+              "return_pct": 5.0,
+              "drawdown_pct": 2.5,
+              "feedback": "Moderate front-loading balances both fears when missing out hurts."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Market-buy the entire position now",
+              "detail": "Market-buy the entire position now",
+              "return_pct": -6.0,
+              "drawdown_pct": 9.0,
+              "feedback": "You emptied the asks, lifted the average, and overpaid yourself."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - The Quiet Midday",
+          "situation": "Midday volume withers, spreads widen, and the market has noticed your buying footprint.",
+          "signals": [
+            {
+              "label": "Volume",
+              "value": "Down 60%",
+              "tone": "bear"
+            },
+            {
+              "label": "Spread",
+              "value": "70bp",
+              "tone": "warn"
+            },
+            {
+              "label": "Front-runners",
+              "value": "Starting to appear",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Pause midday, wait for closing liquidity",
+              "detail": "Pause midday, wait for closing liquidity",
+              "return_pct": 1.5,
+              "drawdown_pct": 0.5,
+              "feedback": "Avoiding thin sessions cuts impact cost sharply."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Probe front-runner strength with small orders",
+              "detail": "Probe front-runner strength with small orders",
+              "return_pct": 4.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Small orders measure how much intent has leaked before deciding."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Keep forcing big midday orders",
+              "detail": "Keep forcing big midday orders",
+              "return_pct": -8.0,
+              "drawdown_pct": 12.0,
+              "feedback": "Thin book plus leaked intent: permanent impact reprices everything."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - The Underwater Test",
+          "situation": "The market pulls back and your built position is down 3%. A colleague suggests doubling down to average cost.",
+          "signals": [
+            {
+              "label": "Unrealized loss",
+              "value": "-3%",
+              "tone": "bear"
+            },
+            {
+              "label": "Market",
+              "value": "Pulling back",
+              "tone": "bear"
+            },
+            {
+              "label": "Planned position",
+              "value": "80% built",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold the plan, add nothing, review thesis",
+              "detail": "Hold the plan, add nothing, review thesis",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "No adding while underwater; discipline saves the portfolio."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculative oversold-rebound trade",
+              "detail": "Small speculative oversold-rebound trade",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Defined-risk sleeve hunts payoff without breaking core rules."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Double down to average the cost",
+              "detail": "Double down to average the cost",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Adding to losers turns a small mistake into a disaster."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The 2000 Almgren-Chriss optimal execution model founded splitting science",
+        "lesson_summary": "Barbell discipline saved slippage by splitting and held the line by never adding to losers; emotional forcing amplified cost and risk together.",
+        "historical_event": "The 2000 Almgren-Chriss optimal execution model founded splitting science",
+        "period": "2000",
+        "asset_focus": "Multi-asset portfolios and core risk names",
+        "what_actually_happened": "Barbell discipline saved slippage by splitting and held the line by never adding to losers; emotional forcing amplified cost and risk together.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m02_l04_q1",
+        "scenario": "A huge market order empties the asks and inflates the average price. Which impact is that?",
+        "options": [
+          "Permanent impact",
+          "Temporary impact",
+          "No impact",
+          "Dividend impact"
+        ],
+        "correct_index": 1,
+        "explanation": "Instant slippage from eating liquidity is temporary impact; splitting relieves it."
+      },
+      {
+        "id": "m02_l04_q2",
+        "scenario": "What is the main cost of splitting too slowly?",
+        "options": [
+          "Fees get too high",
+          "Missing out and price-variance risk",
+          "Software lag",
+          "Regulatory investigation"
+        ],
+        "correct_index": 1,
+        "explanation": "A long campaign bears full price variance; fear of missing out is the other pole."
+      },
+      {
+        "id": "m02_l04_q3",
+        "scenario": "What is the correct risk contract when a position is underwater?",
+        "options": [
+          "Double down to average cost",
+          "Never add to a losing position",
+          "Borrow to add more",
+          "Close the account"
+        ],
+        "correct_index": 1,
+        "explanation": "Adding to losers amplifies the mistake; stop and review the thesis first."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m02_l04_fc1",
+        "front": "One order is 15% of daily volume. How do you trade it?",
+        "back_answer": "It breaks the 5% red line; split it into limit slices.",
+        "back_mnemonic": "Split it small and buy it slow",
+        "back_action": "Execute in slices matched to open and close activity"
+      },
+      {
+        "id": "m02_l04_fc2",
+        "front": "Down 3% and tempted to average down. Allowed?",
+        "back_answer": "No. Never adding to losers is an iron rule.",
+        "back_mnemonic": "Split it small and buy it slow",
+        "back_action": "Stop, review the thesis, hold planned size"
+      },
+      {
+        "id": "m02_l04_fc3",
+        "front": "Quiet midday, spreads wide. Place the big order?",
+        "back_answer": "No. Wait for closing liquidity to thicken.",
+        "back_mnemonic": "Shout for all, and prices grow",
+        "back_action": "Pause execution; split into limit slices at the close"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Shouting vs Slow Buying",
+      "caption": "Shouters reprice themselves; slow buyers stay invisible",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind urgency",
+          "bubble": "Market-buy it all before it is gone!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Split small, buy slow, wake nobody."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He overpaid badly. I banked the savings."
+        }
+      ]
+    }
   }
 }

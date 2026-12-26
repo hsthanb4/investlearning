@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m04/m04_l04_cover.webp",
     "comic": "assets/visuals/m04/m04_l04_comic.webp"
+  },
+  "en": {
+    "title": "Bollinger Volatility Squeeze & Adaptive Momentum",
+    "feynman": {
+      "hook_question": "Why is the quietest moment both the most dangerous and the most profitable?",
+      "everyday_scene": "The longer a reservoir gate stays shut, the greater the pressure behind it. The dam looks calm, but once the gate opens, the flood hits ten times harder than usual. An old farmer ignores how flat the water looks; he watches how long the gate has been shut and which way the water rushes when it opens.",
+      "jargon_bridge": [
+        {
+          "plain": "Pressure building behind the gate",
+          "term": "Bollinger Band Squeeze",
+          "role": "Bands contract to historic lows, storing energy"
+        },
+        {
+          "plain": "Which way the water rushes",
+          "term": "Breakout Above the Upper Band",
+          "role": "A volume-backed thrust through the upper band confirms the main advance"
+        },
+        {
+          "plain": "How much pressure has built",
+          "term": "BandWidth",
+          "role": "Below the 10th percentile, an explosion is near"
+        }
+      ],
+      "mnemonic": "The narrower the bands, the bigger the blast; break up, ride it fast"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Volatility Spring Machine",
+      "subtitle": "Drag band contraction and breakout volume to score the stored energy",
+      "output_label": "Breakout Energy (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Band contraction",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Breakout volume strength",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": 0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "Squeeze ignites the main advance",
+          "values": {
+            "s1": 90,
+            "s2": 80
+          },
+          "note": "BandWidth at historic lows, volume breaks the upper band: energy near 93"
+        },
+        {
+          "label": "Wide, directionless chop",
+          "values": {
+            "s1": -70,
+            "s2": -60
+          },
+          "note": "Wide bands, scattered volume: energy near 18"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Extreme quiet is not safety; it is stored energy",
+      "plain_intuition": "Bollinger Bands adapt around a 20-day average at plus and minus two standard deviations. When BandWidth contracts into the lowest 10% of its past year, that is the squeeze trigger point. A big-bodied volume candle punching through the upper band as the bands flare open marks the main advance. In a strong trend, overbought readings that stay pinned are never a short signal.",
+      "metaphor": "The longer the reservoir gate stays shut, the harder the flood hits when it finally opens."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Watchlist any name with BandWidth below the 10th percentile",
+          "Enter the core only on a big-bodied volume break above the upper band",
+          "Exit the core if price falls back below the middle band"
+        ],
+        "metrics_threshold": "Green: squeeze, then upper-band break; Red: back below the middle band"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "Follow the upper-band breakout at the end of a squeeze",
+          "When overbought stays pinned in a strong trend, stay long, never short"
+        ],
+        "risk_cap": "Single-trade stop at most 1.5% of net worth; stop below the breakout candle's low",
+        "invalidation": "A close back inside the upper band as BandWidth narrows again: exit"
+      }
+    },
+    "war_story": {
+      "title": "Catching the Main Advance with the Squeeze",
+      "year": "1983",
+      "signal_on_tape": "The bands pinched together to their narrowest ever, then a huge volume candle punched through the upper band",
+      "turning_point": "The bands flared open and the main advance launched; countertrend shorts were wiped out one after another",
+      "a9_takeaway": "After a squeeze, trade with the breakout, never against it"
+    },
+    "a9_checklist": [
+      {
+        "id": "m04_l04_c1",
+        "item": "Where does BandWidth sit in its own history?",
+        "threshold": "Below the 10th percentile: stay alert"
+      },
+      {
+        "id": "m04_l04_c2",
+        "item": "Is the breakout a big-bodied candle on volume?",
+        "threshold": "Through the upper band confirms it"
+      },
+      {
+        "id": "m04_l04_c3",
+        "item": "Are both bands flaring open like a trumpet?",
+        "threshold": "Expanding together is valid"
+      },
+      {
+        "id": "m04_l04_c4",
+        "item": "Is overbought staying pinned in a strong trend?",
+        "threshold": "Pinned overbought: never short"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Blindly shorting a strong trend because it looks overbought",
+        "a9_lens": "Pinned overbought means strong momentum; ride it, do not fight it"
+      },
+      {
+        "retail_trap": "Walking away bored when the bands are narrowest",
+        "a9_lens": "A squeeze is the eve of ignition; prepare and wait"
+      },
+      {
+        "retail_trap": "Chasing a thin-volume poke above the upper band",
+        "a9_lens": "Wait for a big-bodied volume candle to confirm"
+      }
+    ],
+    "playable_case": {
+      "title": "The Night the Spring Ignites",
+      "codename": "Squeeze Spring",
+      "briefing": "A stock chops in a narrow range for months. The bands pinch together and BandWidth contracts to its lowest in a year, while retail traders leave out of boredom.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1: Maximum Squeeze",
+          "situation": "BandWidth below the 10th percentile; price goes sideways",
+          "signals": [
+            {
+              "label": "BandWidth",
+              "value": "Historic low",
+              "tone": "warn"
+            },
+            {
+              "label": "Volume",
+              "value": "Drying up",
+              "tone": "warn"
+            },
+            {
+              "label": "Direction",
+              "value": "Unknown",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Watchlist it; wait for breakout confirmation",
+              "detail": "Watchlist it; wait for breakout confirmation",
+              "return_pct": 1.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Prepare during the coiling phase; do not guess direction"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small position, strict stop",
+              "detail": "Small position, strict stop",
+              "return_pct": 3.0,
+              "drawdown_pct": 3.0,
+              "feedback": "The payoff favors you, but direction is still unknown"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Bored, so bet the farm on a direction",
+              "detail": "Bored, so bet the farm on a direction",
+              "return_pct": -9.0,
+              "drawdown_pct": 14.0,
+              "feedback": "Guess the squeeze direction wrong and the blast hits you"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2: Volume Breaks the Upper Band",
+          "situation": "A big-bodied candle punches through the upper band; the bands flare open",
+          "signals": [
+            {
+              "label": "Breakout",
+              "value": "Upper band broken on volume",
+              "tone": "bull"
+            },
+            {
+              "label": "BandWidth",
+              "value": "Flaring open",
+              "tone": "bull"
+            },
+            {
+              "label": "Momentum",
+              "value": "Overbought, pinned",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Scale into the core after confirmation",
+              "detail": "Scale into the core after confirmation",
+              "return_pct": 12.0,
+              "drawdown_pct": 3.0,
+              "feedback": "The main advance has launched; hold with the trend"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Follow the breakout with added size",
+              "detail": "Follow the breakout with added size",
+              "return_pct": 18.0,
+              "drawdown_pct": 4.0,
+              "feedback": "The spring releases; the payoff is at its best"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "It is overbought; short against the trend",
+              "detail": "It is overbought; short against the trend",
+              "return_pct": -16.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Shorting pinned overbought gets accounts wiped out in sequence"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3: Riding Outside the Upper Band",
+          "situation": "Price runs higher along the outside of the upper band, candle after candle",
+          "signals": [
+            {
+              "label": "Trend",
+              "value": "One-way surge",
+              "tone": "bull"
+            },
+            {
+              "label": "Overbought",
+              "value": "Pinned, persistently",
+              "tone": "warn"
+            },
+            {
+              "label": "Middle band",
+              "value": "Rising steadily",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold; exit below the middle band",
+              "detail": "Hold; exit below the middle band",
+              "return_pct": 10.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Let profits run, with discipline guarding the base"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add on a pullback to the middle band",
+              "detail": "Add on a pullback to the middle band",
+              "return_pct": 14.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Pullbacks in a strong trend are opportunities"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "It has risen too much; short big",
+              "detail": "It has risen too much; short big",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Fighting the direction of the spring's release"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The classic post-squeeze main advance",
+        "lesson_summary": "Trade with the squeeze breakout and you beat countertrend overbought shorts.",
+        "historical_event": "The classic post-squeeze main advance",
+        "period": "1983",
+        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "what_actually_happened": "Trade with the squeeze breakout and you beat countertrend overbought shorts.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m04_l04_q1",
+        "scenario": "What is the quantitative squeeze signal?",
+        "options": [
+          "BandWidth at its highest",
+          "BandWidth below the 10th historical percentile",
+          "Price at a new high",
+          "Volume at its maximum"
+        ],
+        "correct_index": 1,
+        "explanation": "BandWidth contracted to historic lows means ignition is near."
+      },
+      {
+        "id": "m04_l04_q2",
+        "scenario": "What confirms the main advance after a squeeze?",
+        "options": [
+          "A thin-volume poke",
+          "A big-bodied volume candle through the upper band",
+          "An overbought indicator reading",
+          "A gap down at the open"
+        ],
+        "correct_index": 1,
+        "explanation": "A volume thrust plus flaring bands confirms it."
+      },
+      {
+        "id": "m04_l04_q3",
+        "scenario": "Overbought stays pinned in a strong trend. What now?",
+        "options": [
+          "Short blindly",
+          "Hold with the trend, never against it",
+          "Sell everything and leave",
+          "Add leverage to the short"
+        ],
+        "correct_index": 1,
+        "explanation": "Pinned overbought is strong momentum, not a top signal."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m04_l04_fc1",
+        "front": "BandWidth contracts to its historic low. What does that mean?",
+        "back_answer": "A squeeze is coiling; ignition is near",
+        "back_mnemonic": "The narrower the bands, the bigger the blast",
+        "back_action": "Watchlist it; wait for breakout confirmation"
+      },
+      {
+        "id": "m04_l04_fc2",
+        "front": "A big volume candle punches through the upper band. What now?",
+        "back_answer": "The main advance has launched; follow it",
+        "back_mnemonic": "Break up, ride it fast",
+        "back_action": "Scale in; stop below the breakout candle's low"
+      },
+      {
+        "id": "m04_l04_fc3",
+        "front": "Overbought stays pinned in a strong trend. Short it?",
+        "back_answer": "Never. Pinned overbought means strong momentum",
+        "back_mnemonic": "Pinned overbought, never short",
+        "back_action": "Hold, or add on a middle-band pullback"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Spring and Flood",
+      "caption": "Quiet coiling, then ride the blast",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail Crowd",
+          "mood": "Blind euphoria",
+          "bubble": "Overbought! Short it!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned Pro",
+          "mood": "Calm insight",
+          "bubble": "Squeeze breakout. Ride it."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months Later",
+          "mood": "Truth revealed",
+          "bubble": "He got wiped out; I rode the advance."
+        }
+      ]
+    }
   }
 }

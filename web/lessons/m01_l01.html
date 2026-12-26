@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Central Bank Balance Sheets & Net Liquidity Transmission (央行资产负债表与净流动性) — Module 01 Lesson 01", "description": "Central Bank Balance Sheets & Net Liquidity Transmission (央行资产负债表与净流动性) — Macroeconomics & Liquidity Cycles: Decomposes Federal Reserve SOMA liabilities (WALCL - TG…", "url": "https://hsthanb4.github.io/investlearning/lessons/m01_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the Federal Reserve balance-sheet liability split across bank reserves, Treasury General Account (TGA), and Overnight Reverse Repo (ON RRP), alongside PBoC OMO/MLF/RRR operations.", "Mastery Standard: Compute the 4-week Net Liquidity impulse independently and map expansion versus drainage regimes to systematic equity exposure rules.", "核心内容：深刻理解美联储资产负债表（SOMA）负债端三方分流机制（商业银行准备金、财政部 TGA 存款、隔夜逆回购 ON RRP）以及中国央行 OMO/MLF/降准数量型调控机制。", "掌握标准：能够独立计算 4 周流动性脉冲（Impulse），并根据流动性扩张/紧缩状态制定量化仓位策略"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m01_l01" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m01_l01" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 01 · Macroeconomics &amp; Liquidity Cycles · Lesson 01</div>
-      <h1>Central Bank Balance Sheets &amp; Net Liquidity Transmission</h1>
-      <p class="ed-subtitle">央行资产负债表与净流动性</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 01 · 宏观经济与流动性传导 · 第 01 课" data-i18n-en="Module 01 · Macroeconomics &amp; Liquidity Cycles · Lesson 01">模块 01 · 宏观经济与流动性传导 · 第 01 课</div>
+      <h1 class="i18n-zh-only">央行资产负债表与净流动性</h1>
+      <h1 class="i18n-en-only">Central Bank Balance Sheets &amp; Net Liquidity Transmission</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m01_l01</span>
-        <span class="ed-pill">宏观经济与流动性传导</span>
-        <span class="ed-pill">35 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="宏观经济与流动性传导" data-i18n-en="Macroeconomics &amp; Liquidity Cycles">宏观经济与流动性传导</span>
+        <span class="ed-pill" data-i18n-zh="35 分钟" data-i18n-en="35 min">35 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Decomposes Federal Reserve SOMA liabilities (WALCL - TGA - ON RRP) and PBoC liquidity tools to measure real bank-reserve impulses driving equity discount rates.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 投资首先要看懂钱从哪里来。本课从美联储与中国央行资产负债表出发，拆解真实净流动性公式；掌握了货币总水源后，下一课（L02）将进一步探究资金的时间价格——国债利率期限结构。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Decomposes Federal Reserve SOMA liabilities (WALCL - TGA - ON RRP) and PBoC liquidity tools to measure real bank-reserve impulses driving equity discount rates.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>投资首先要看懂钱从哪里来。本课从美联储与中国央行资产负债表出发，拆解真实净流动性公式；掌握了货币总水源后，下一课（L02）将进一步探究资金的时间价格——国债利率期限结构。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m01_l01">Open Interactive Lesson</a>
-        <a class="ed-btn" href="../en/lessons/m01_l01.html">Read Native English Deep Dive</a>
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m01_l01" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
+        <a class="ed-btn i18n-en-only" href="../en/lessons/m01_l01.html">Read Native English Deep Dive</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master the Federal Reserve balance-sheet liability split across bank reserves, Treasury General Account (TGA), and Overnight Reverse Repo (ON RRP), alongside PBoC OMO/MLF/RRR operations.</li><li>Mastery Standard: Compute the 4-week Net Liquidity impulse independently and map expansion versus drainage regimes to systematic equity exposure rules.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：深刻理解美联储资产负债表（SOMA）负债端三方分流机制（商业银行准备金、财政部 TGA 存款、隔夜逆回购 ON RRP）以及中国央行 OMO/MLF/降准数量型调控机制。</li><li>掌握标准：能够独立计算 4 周流动性脉冲（Impulse），并根据流动性扩张/紧缩状态制定量化仓位策略</li></ul>
-      <h2>First-Principles Intuition</h2><p>把整个金融市场想象成一片庄稼地（股市），美联储是上游的总水库。很多人以为“水库蓄水量变大（美联储扩表）”庄稼就一定有水喝，其实错了！水库流出的水会先经过两个大坑：一个是政府的私人泳池（财政部 TGA 账户），另一个是货币基金的备用蓄水塘（隔夜逆回购 ON RRP）。只有扣掉这两个大坑截留的水，真正流进商业银行灌溉渠里的水，才是能滋润股市庄稼的“真实净活水（Net Liquidity）”。</p>
-      <h2>Core Review Questions</h2><ul><li>为什么当财政部（Treasury）大幅提高国债发债规模补充 TGA 账户时，如果在逆回购（RRP）池子几乎见底枯竭的情况下，标普500往往承受极其剧烈的下行压制？请从商业银行资产负债表与准备金借贷记账因果链推导。</li><li>2023年美联储虽然持续进行量化紧缩（QT, 缩减资产负债表约 1 万亿美元），但美股（尤其是纳斯达克100）却走出单边大牛市。请利用“Net Liquidity = Assets - TGA - RRP”模型，量化拆解该时期美联储净流动性为何不降反升？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Master the Federal Reserve balance-sheet liability split across bank reserves, Treasury General Account (TGA), and Overnight Reverse Repo (ON RRP), alongside PBoC OMO/MLF/RRR operations.</li><li>Mastery Standard: Compute the 4-week Net Liquidity impulse independently and map expansion versus drainage regimes to systematic equity exposure rules.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：深刻理解美联储资产负债表（SOMA）负债端三方分流机制（商业银行准备金、财政部 TGA 存款、隔夜逆回购 ON RRP）以及中国央行 OMO/MLF/降准数量型调控机制。</li><li>掌握标准：能够独立计算 4 周流动性脉冲（Impulse），并根据流动性扩张/紧缩状态制定量化仓位策略</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>把整个金融市场想象成一片庄稼地（股市），美联储是上游的总水库。很多人以为“水库蓄水量变大（美联储扩表）”庄稼就一定有水喝，其实错了！水库流出的水会先经过两个大坑：一个是政府的私人泳池（财政部 TGA 账户），另一个是货币基金的备用蓄水塘（隔夜逆回购 ON RRP）。只有扣掉这两个大坑截留的水，真正流进商业银行灌溉渠里的水，才是能滋润股市庄稼的“真实净活水（Net Liquidity）”。</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>为什么当财政部（Treasury）大幅提高国债发债规模补充 TGA 账户时，如果在逆回购（RRP）池子几乎见底枯竭的情况下，标普500往往承受极其剧烈的下行压制？请从商业银行资产负债表与准备金借贷记账因果链推导。</li><li>2023年美联储虽然持续进行量化紧缩（QT, 缩减资产负债表约 1 万亿美元），但美股（尤其是纳斯达克100）却走出单边大牛市。请利用“Net Liquidity = Assets - TGA - RRP”模型，量化拆解该时期美联储净流动性为何不降反升？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><span></span><a class="ed-btn ed-btn-sm" href="m01_l02.html">Next: Treasury Yield Curve &amp; Inversion Recession Models</a></div>
+    <div class="ed-pager"><span></span><a class="ed-btn ed-btn-sm" href="m01_l02.html" data-i18n-zh="下一课：国债收益率曲线与利差倒挂" data-i18n-en="Next: Treasury Yield Curve &amp; Inversion Recession Models">下一课：国债收益率曲线与利差倒挂</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m01_l01", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m01_l01";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m01_l01",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m01_l01'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

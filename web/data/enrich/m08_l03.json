@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m08/m08_l03_cover.webp",
     "comic": "assets/visuals/m08/m08_l03_comic.webp"
+  },
+  "en": {
+    "title": "Multi-Leg Option Spreads & Earnings IV Crush Traps",
+    "feynman": {
+      "hook_question": "Stock rises, so why did your call get halved?",
+      "everyday_scene": "The night before the fair, everyone scrambles for pricey umbrellas and sellers jack prices sky-high. Next day rain stops, skies clear, and hoarders weep over piles nobody wants. The price was never the umbrella; it was that night's fear.",
+      "jargon_bridge": [
+        {
+          "plain": "Umbrella scramble before fair",
+          "term": "Implied volatility IV bubble",
+          "role": "Pre-earnings panic inflates premium above 100%"
+        },
+        {
+          "plain": "Rain stops, umbrella prices collapse",
+          "term": "IV crush",
+          "role": "Event passes, IV cliffs back to 30%"
+        },
+        {
+          "plain": "Buy umbrella, sell umbrella",
+          "term": "Vertical spread",
+          "role": "Short leg recovers premium, offsets IV crush"
+        }
+      ],
+      "mnemonic": "Umbrellas peak before the storm, then crush when skies clear"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "IV Crush Meat Grinder",
+      "subtitle": "Drag stock move and panic change to see option P&L",
+      "output_label": "Single-leg option P&L",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Stock move",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "default": 0,
+          "unit": "%",
+          "weight": 2
+        },
+        {
+          "id": "s2",
+          "label": "Panic change",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 0,
+          "unit": "%",
+          "weight": 0.7
+        }
+      ],
+      "presets": [
+        {
+          "label": "Earnings rally, option halved",
+          "values": {
+            "s1": 4,
+            "s2": -70
+          },
+          "note": "Stock up 4%, panic collapses, option loses about 41%"
+        },
+        {
+          "label": "Low panic straddle buy",
+          "values": {
+            "s1": 10,
+            "s2": 20
+          },
+          "note": "Stock jumps, panic rises, option gains about 34%"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Before earnings you buy panic, not direction.",
+      "plain_intuition": "IV inflates to a bubble before earnings, then crushes and devours direction profits; multi-leg spreads recover premium via the short leg and lock max loss.",
+      "metaphor": "Single-leg buying is hoarding dear umbrellas; spreads buy and sell umbrellas to hedge."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Hedge core pre-earnings with protective puts or covered calls",
+          "Never naked-buy single legs in earnings week",
+          "Lock multi-leg max loss in advance at <=1% of net value"
+        ],
+        "metrics_threshold": "Green: spread loss locked; Red: naked single-leg before earnings"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "Bull call spreads for earnings, payoff >=3:1",
+          "Iron condors collecting high IV rent on sideways ranges"
+        ],
+        "risk_cap": "Single-trade max loss <=1.5% of net value; spread width caps risk",
+        "invalidation": "Exit if stock breaks spread range or IV fails to crush"
+      }
+    },
+    "war_story": {
+      "title": "Earnings Rally, Option Halved",
+      "year": "2024",
+      "signal_on_tape": "Tech giant IV surged above 100% pre-earnings; retail piled into calls",
+      "turning_point": "Blowout results, stock up 3.5%, IV crushed to 30%, options crashed 45%",
+      "a9_takeaway": "Right direction can still lose; never naked-buy high-IV single legs pre-earnings"
+    },
+    "a9_checklist": [
+      {
+        "id": "m08_l03_c1",
+        "item": "Check pre-earnings IV percentile",
+        "threshold": "No naked buys at highs"
+      },
+      {
+        "id": "m08_l03_c2",
+        "item": "Verify spread max loss locked",
+        "threshold": "<=1.5% of net value"
+      },
+      {
+        "id": "m08_l03_c3",
+        "item": "Check short leg premium recovery",
+        "threshold": "Cost cut 50%+"
+      },
+      {
+        "id": "m08_l03_c4",
+        "item": "Set spread range and stop",
+        "threshold": "Exit on breakout"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Heavy out-of-the-money calls betting on earnings moonshot",
+        "a9_lens": "IV crush devours profits; use spreads or iron condors"
+      },
+      {
+        "retail_trap": "Watching direction only, ignoring IV percentile",
+        "a9_lens": "Check IV first; sellers win at highs"
+      },
+      {
+        "retail_trap": "Naked single-leg with no loss cap",
+        "a9_lens": "Lock max loss with multi-leg spreads before entry"
+      }
+    ],
+    "playable_case": {
+      "title": "Earnings Night Meat Grinder",
+      "codename": "IV Crush",
+      "briefing": "Tech giant reports tonight, panic premium is sky-high, and everyone shouts buy calls.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Earnings Eve",
+          "situation": "IV surges to 150%, at-the-money calls absurdly dear, stock sideways",
+          "signals": [
+            {
+              "label": "IV",
+              "value": "150%",
+              "tone": "warn"
+            },
+            {
+              "label": "Stock",
+              "value": "Sideways",
+              "tone": "warn"
+            },
+            {
+              "label": "Sentiment",
+              "value": "Frenzied",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Covered calls on core, no bet",
+              "detail": "Covered calls on core, no bet",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Collect high IV rent, skip direction bet",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small bull call spread",
+              "detail": "Small bull call spread",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Short leg recovers premium, locks loss",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Heavy naked calls betting moonshot",
+              "detail": "Heavy naked calls betting moonshot",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "You bought the panic bubble",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Event Passes",
+          "situation": "Blowout results, stock up 3.5%, IV crushes to 30% instantly",
+          "signals": [
+            {
+              "label": "Stock",
+              "value": "+3.5%",
+              "tone": "bull"
+            },
+            {
+              "label": "IV",
+              "value": "30%",
+              "tone": "bear"
+            },
+            {
+              "label": "Single-leg option",
+              "value": "-45%",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold core, bank the rent",
+              "detail": "Hold core, bank the rent",
+              "return_pct": 4.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Core gains plus rent, both collected",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Take profit on spread, exit",
+              "detail": "Take profit on spread, exit",
+              "return_pct": 11.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Short leg offset the IV crush",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Average down halved options",
+              "detail": "Average down halved options",
+              "return_pct": -10.0,
+              "drawdown_pct": 16.0,
+              "feedback": "IV already crushed; averaging loses more",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Dust Settles",
+          "situation": "IV back to normal, options cheap, trend clear",
+          "signals": [
+            {
+              "label": "IV",
+              "value": "Normal",
+              "tone": "bull"
+            },
+            {
+              "label": "Trend",
+              "value": "Upward",
+              "tone": "bull"
+            },
+            {
+              "label": "Premium",
+              "value": "Cheap",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy cheap protective puts",
+              "detail": "Buy cheap protective puts",
+              "return_pct": 8.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Cheap insurance guards the core",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small straddle for breakout",
+              "detail": "Small straddle for breakout",
+              "return_pct": 16.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Low IV favors buyers",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Revenge heavy bet next earnings",
+              "detail": "Revenge heavy bet next earnings",
+              "return_pct": -9.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Repeat the IV crush mistake",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Repeated tech earnings IV crushes: stock up, options halved",
+        "lesson_summary": "Multi-leg spreads lock loss and recover premium, beating naked high-IV single legs pre-earnings.",
+        "historical_event": "Repeated tech earnings IV crushes: stock up, options halved",
+        "period": "2024",
+        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "what_actually_happened": "Multi-leg spreads lock loss and recover premium, beating naked high-IV single legs pre-earnings.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m08_l03_q1",
+        "scenario": "Earnings stock up 3.5%, why options down 45%?",
+        "options": [
+          "Wrong direction",
+          "IV crush devoured profits",
+          "Trading halt",
+          "Fees"
+        ],
+        "correct_index": 1,
+        "explanation": "IV fell from bubble to normal; Vega loss dwarfed direction profit."
+      },
+      {
+        "id": "m08_l03_q2",
+        "scenario": "Want upside before earnings. Pick what?",
+        "options": [
+          "Naked out-of-the-money buy",
+          "Bull call spread",
+          "Naked selling",
+          "Full-size stock"
+        ],
+        "correct_index": 1,
+        "explanation": "Spread short leg recovers premium; max loss locked."
+      },
+      {
+        "id": "m08_l03_q3",
+        "scenario": "IV extremely high. Who has the edge?",
+        "options": [
+          "Buyers",
+          "Sellers collecting rich rent",
+          "Both lose",
+          "The house"
+        ],
+        "correct_index": 1,
+        "explanation": "High IV means dear premium; iron condor sellers collect rent with edge."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m08_l03_fc1",
+        "front": "Pre-earnings IV at 150%, want calls?",
+        "back_answer": "You are buying the panic bubble; it crushes after the event",
+        "back_mnemonic": "Umbrellas peak before the storm, then crush when skies clear",
+        "back_action": "Switch to bull spread or avoid naked long calls"
+      },
+      {
+        "id": "m08_l03_fc2",
+        "front": "Stock rose but option halved?",
+        "back_answer": "IV crush devoured direction profit",
+        "back_mnemonic": "Umbrellas peak before the storm, then crush when skies clear",
+        "back_action": "Journal it; use multi-leg spreads next time"
+      },
+      {
+        "id": "m08_l03_fc3",
+        "front": "Want high IV rent betting sideways?",
+        "back_answer": "Iron condor locks range and collects rent",
+        "back_mnemonic": "Umbrellas peak before the storm, then crush when skies clear",
+        "back_action": "Small iron condor; exit on range breakout"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Hoard vs Hedge",
+      "caption": "Dear umbrella hoarders weep at clear skies; hedgers collect rent",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Earnings must moon. Full-size calls!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I sold the upside to fund it."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Stock rose. His options halved."
+        }
+      ]
+    }
   }
 }

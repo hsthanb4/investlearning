@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Module 07 Lesson 01", "description": "Prospect Theory & Overcoming the Disposition Effect (前景理论与处置效应克服) — Behavioral Finance & Psychology: Models Kahneman-Tversky's asymmetric S-shaped value function to…", "url": "https://hsthanb4.github.io/investlearning/lessons/m07_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master Kahneman-Tversky Prospect Theory's S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.", "Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.", "核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。", "掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m07_l01" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m07_l01" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 07 · Behavioral Finance &amp; Psychology · Lesson 01</div>
-      <h1>Prospect Theory &amp; Overcoming the Disposition Effect</h1>
-      <p class="ed-subtitle">前景理论与处置效应克服</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 07 · 交易心理学与执行纪律 · 第 01 课" data-i18n-en="Module 07 · Behavioral Finance &amp; Psychology · Lesson 01">模块 07 · 交易心理学与执行纪律 · 第 01 课</div>
+      <h1 class="i18n-zh-only">前景理论与处置效应克服</h1>
+      <h1 class="i18n-en-only">Prospect Theory &amp; Overcoming the Disposition Effect</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m07_l01</span>
-        <span class="ed-pill">交易心理学与执行纪律</span>
-        <span class="ed-pill">35 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="交易心理学与执行纪律" data-i18n-en="Behavioral Finance &amp; Psychology">交易心理学与执行纪律</span>
+        <span class="ed-pill" data-i18n-zh="35 分钟" data-i18n-en="35 min">35 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Models Kahneman-Tversky&#x27;s asymmetric S-shaped value function to explain premature profit-taking and refusal to cut losses, mitigated by automated OCO stop orders.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 为什么明明设好了止损线（模块06），真跌到位置时手却像被胶水粘住一样砍不下去？本课从诺奖“前景理论”的非对称价值函数出发，揭示盈利区风险厌恶、亏损区风险偏好的生理本能，并给出“买入即挂自动条件单”的物理破解法；解决了平仓心魔后，下一课（L02）将规范开仓与连亏后的行为纪律。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Models Kahneman-Tversky&#x27;s asymmetric S-shaped value function to explain premature profit-taking and refusal to cut losses, mitigated by automated OCO stop orders.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>为什么明明设好了止损线（模块06），真跌到位置时手却像被胶水粘住一样砍不下去？本课从诺奖“前景理论”的非对称价值函数出发，揭示盈利区风险厌恶、亏损区风险偏好的生理本能，并给出“买入即挂自动条件单”的物理破解法；解决了平仓心魔后，下一课（L02）将规范开仓与连亏后的行为纪律。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m07_l01">Open Interactive Lesson</a>
-        <a class="ed-btn" href="../en/lessons/m07_l01.html">Read Native English Deep Dive</a>
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m07_l01" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
+        <a class="ed-btn i18n-en-only" href="../en/lessons/m07_l01.html">Read Native English Deep Dive</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Master Kahneman-Tversky Prospect Theory&#x27;s S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.</li><li>Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。</li><li>掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。</li></ul>
-      <h2>First-Principles Intuition</h2><p>做个灵魂测试：按钮 A 直接给你 900 元现金；按钮 B 有 90% 概率给你 1000 元、10% 概率一分没有，你会选哪个？绝大多数人秒选 A 锁定 900 元（落袋为安）。但如果换成：方案 A 让你直接亏 900 元；方案 B 有 90% 概率亏 1000 元、10% 概率不亏，绝大多数人却毫不犹豫去赌方案 B 企图侥幸回本（死扛亏损）！更致命的是，当看到身边朋友买某个热门题材三个月翻了几倍时，强烈的嫉妒与踏空焦虑（FOMO）会彻底击垮理智，驱使散户在顶部违背一切原则满仓追高！</p>
-      <h2>Core Review Questions</h2><ul><li>为什么散户在买入股票被套 10% 时不愿止损，而在被套 50% 时反而彻底“躺平”不再看盘？请从心理账户与前景理论 S 型价值函数的边际效用一阶导数推导。</li><li>在 Odean (1998) 的实证研究中，为何只统计“买卖胜率”无法识别出处置效应，必须引入“账面未实现收益 (PG) 与账面未实现亏损 (PL)”作为分母？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Master Kahneman-Tversky Prospect Theory&#x27;s S-shaped value function (concave in gains, convex in losses) and loss aversion coefficient lambda.</li><li>Mastery Standard: Eliminate the disposition effect by pairing every entry with pre-committed stop-loss and take-profit conditional orders that cannot be widened.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：掌握卡尼曼前景理论 S 型非对称价值函数 v(x)（盈利区凹、亏损区凸）。</li><li>掌握标准：彻底根除“赚 5% 提心吊胆想跑，亏 20% 反而心安理得死扛装死”的散户宿命，立下永不撤销已设定止损单的终极自律誓言。</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>做个灵魂测试：按钮 A 直接给你 900 元现金；按钮 B 有 90% 概率给你 1000 元、10% 概率一分没有，你会选哪个？绝大多数人秒选 A 锁定 900 元（落袋为安）。但如果换成：方案 A 让你直接亏 900 元；方案 B 有 90% 概率亏 1000 元、10% 概率不亏，绝大多数人却毫不犹豫去赌方案 B 企图侥幸回本（死扛亏损）！更致命的是，当看到身边朋友买某个热门题材三个月翻了几倍时，强烈的嫉妒与踏空焦虑（FOMO）会彻底击垮理智，驱使散户在顶部违背一切原则满仓追高！</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>为什么散户在买入股票被套 10% 时不愿止损，而在被套 50% 时反而彻底“躺平”不再看盘？请从心理账户与前景理论 S 型价值函数的边际效用一阶导数推导。</li><li>在 Odean (1998) 的实证研究中，为何只统计“买卖胜率”无法识别出处置效应，必须引入“账面未实现收益 (PG) 与账面未实现亏损 (PL)”作为分母？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l05.html">Previous: Black Swan Defense &amp; Antifragile Barbell Sizing</a><a class="ed-btn ed-btn-sm" href="m07_l02.html">Next: Pre-Trade Checklists &amp; Tilt Cooldown State Machines</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m06_l05.html" data-i18n-zh="上一课：黑天鹅防御与反脆弱杠铃策略" data-i18n-en="Previous: Black Swan Defense &amp; Antifragile Barbell Sizing">上一课：黑天鹅防御与反脆弱杠铃策略</a><a class="ed-btn ed-btn-sm" href="m07_l02.html" data-i18n-zh="下一课：开仓检查清单与自律状态机" data-i18n-en="Next: Pre-Trade Checklists &amp; Tilt Cooldown State Machines">下一课：开仓检查清单与自律状态机</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m07_l01", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m07_l01";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m07_l01",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m07_l01'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

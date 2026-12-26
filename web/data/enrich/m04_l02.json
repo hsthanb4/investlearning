@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m04/m04_l02_cover.webp",
     "comic": "assets/visuals/m04/m04_l02_comic.webp"
+  },
+  "en": {
+    "title": "Institutional Order Blocks & Liquidity Sweeps",
+    "feynman": {
+      "hook_question": "Why does the breakout day trap buyers at the top?",
+      "everyday_scene": "A fish seller wants to unload old stock. He splashes water over the dam so small fish leap across chasing food, then sells them everything and slips away. Across the pond, a patient buyer who truly wants fish makes no splash at all; he waits in a quiet corner with one big standing order, buying slowly.",
+      "jargon_bridge": [
+        {
+          "plain": "Splashing over the dam to lure jumpers",
+          "term": "Liquidity Sweep",
+          "role": "Pushes price through a level to trigger chasing and stop orders, then sells into that rush"
+        },
+        {
+          "plain": "A big standing order in a quiet corner",
+          "term": "Institutional Order Block",
+          "role": "Big buy orders that were never filled, so price often bounces there on its first return"
+        },
+        {
+          "plain": "Small fish crowded above the dam",
+          "term": "Liquidity Pool",
+          "role": "A dense cluster of retail orders, the prime hunting target"
+        }
+      ],
+      "mnemonic": "No close above, it was bait; buy the block, do not chase"
+    },
+    "interactive_toy": {
+      "archetype": "orderbook_tape",
+      "title": "Bull Trap Detector",
+      "subtitle": "Drag the post-breakout fade and pullback confirmation to score trap risk",
+      "output_label": "Bull Trap Risk (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Fade after breakout",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Order block pullback confirmation",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": -0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "Classic fake breakout trap",
+          "values": {
+            "s1": 90,
+            "s2": -70
+          },
+          "note": "Spikes, leaves a long upper wick, falls back below resistance: risk near 90"
+        },
+        {
+          "label": "Real breakout, block retest",
+          "values": {
+            "s1": -70,
+            "s2": 90
+          },
+          "note": "Quiet pullback holds and rises again: risk near 10"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Above resistance is a hunting ground, not a starting line",
+      "plain_intuition": "Institutions need counterparties to exit, so they push price through resistance to trigger breakout buyers and short stops, then unload. A long upper wick closing back below resistance confirms the trap. Real accumulation leaves an order block; its first quiet retest that holds is the high-payoff entry.",
+      "metaphor": "The breakout is the bait; the order block is where the big buyer waits."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Trust only a daily close that holds above resistance",
+          "Add only on the first quiet order block retest that holds",
+          "Exit the core at once on a close back below resistance"
+        ],
+        "metrics_threshold": "Green: close holds above; Red: long wick falls back below resistance"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "Short the fake breakout after it closes back below resistance",
+          "Buy the first order block retest with a stop below its low"
+        ],
+        "risk_cap": "Single-trade stop at most 1.5% of net worth; spot or options with capped loss",
+        "invalidation": "A close that reclaims and holds above the breakout level: exit at once"
+      }
+    },
+    "war_story": {
+      "title": "The Everyday Fake-Breakout Harvest",
+      "year": "2021",
+      "signal_on_tape": "After three months of basing, resistance broke on a huge volume candle, then price faded into a long upper wick by the close",
+      "turning_point": "Breakout chasers were trapped at the all-time high; traders who recognized the sweep shorted it for a superior payoff ratio",
+      "a9_takeaway": "If it cannot close above resistance, it was never a breakout"
+    },
+    "a9_checklist": [
+      {
+        "id": "m04_l02_c1",
+        "item": "Did the breakout close and hold above resistance?",
+        "threshold": "Falling back means fake"
+      },
+      {
+        "id": "m04_l02_c2",
+        "item": "Is there a long upper wick, a lightning rod?",
+        "threshold": "Longer wick, greater danger"
+      },
+      {
+        "id": "m04_l02_c3",
+        "item": "Mark the last down candle before the launch as the order block",
+        "threshold": "Followed by a thrust breaking the prior high"
+      },
+      {
+        "id": "m04_l02_c4",
+        "item": "Is the first order block retest on shrinking volume?",
+        "threshold": "Buy only if it holds"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Going all in the moment resistance breaks",
+        "a9_lens": "Wait for a holding close or an order block retest"
+      },
+      {
+        "retail_trap": "Calling a long upper wick a shakeout and holding on",
+        "a9_lens": "Exit immediately once price falls back below resistance"
+      },
+      {
+        "retail_trap": "Buying every repeated order block retest",
+        "a9_lens": "Take only the first retest; leftover orders get consumed"
+      }
+    ],
+    "playable_case": {
+      "title": "Bait on the Dam",
+      "codename": "Sweep Night",
+      "briefing": "A stock bases for three months, then violently pushes through key resistance in the morning. Retail breakout buying and short covering surge together, and by afternoon price is fading from the highs.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1: The Violent Breakout",
+          "situation": "Morning volume explodes through resistance; the crowd is euphoric",
+          "signals": [
+            {
+              "label": "Breakout",
+              "value": "Through resistance",
+              "tone": "bull"
+            },
+            {
+              "label": "Buy orders",
+              "value": "Chasing floods in",
+              "tone": "warn"
+            },
+            {
+              "label": "Close",
+              "value": "Not yet confirmed",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Wait for a daily close that holds",
+              "detail": "Wait for a daily close that holds",
+              "return_pct": 1.0,
+              "drawdown_pct": 1.0,
+              "feedback": "No confirmation, no bet; you avoid the hunting ground"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small long, out if it falls back",
+              "detail": "Small long, out if it falls back",
+              "return_pct": 3.0,
+              "drawdown_pct": 3.0,
+              "feedback": "You participate but cap the fake-breakout risk"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "All in, afraid of missing out",
+              "detail": "All in, afraid of missing out",
+              "return_pct": -10.0,
+              "drawdown_pct": 15.0,
+              "feedback": "You swim straight into the liquidity pool and become the counterparty"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2: Long Wick, Back Below",
+          "situation": "The close falls back below resistance, leaving a long upper wick",
+          "signals": [
+            {
+              "label": "Close",
+              "value": "Back below resistance",
+              "tone": "bear"
+            },
+            {
+              "label": "Upper wick",
+              "value": "Lightning rod",
+              "tone": "bear"
+            },
+            {
+              "label": "Volume",
+              "value": "Climax volume, no progress",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Exit the core, keep cash",
+              "detail": "Exit the core, keep cash",
+              "return_pct": 0.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Fake breakout confirmed; survival first"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Flip short with a small position",
+              "detail": "Flip short with a small position",
+              "return_pct": 12.0,
+              "drawdown_pct": 3.0,
+              "feedback": "After a sweep the downside is wide; the payoff favors you"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Call it a shakeout and hold",
+              "detail": "Call it a shakeout and hold",
+              "return_pct": -16.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Institutions have already distributed; you are catching their exit"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3: The Order Block Retest",
+          "situation": "Another name thrusts through its prior high, then quietly retests the down-candle zone before the launch",
+          "signals": [
+            {
+              "label": "Retest",
+              "value": "First, on shrinking volume",
+              "tone": "bull"
+            },
+            {
+              "label": "Order block",
+              "value": "Low still intact",
+              "tone": "bull"
+            },
+            {
+              "label": "Structure",
+              "value": "Trend breakout",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Scale in and build the core",
+              "detail": "Scale in and build the core",
+              "return_pct": 9.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Leftover institutional bids support you; best reward to risk"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Buy the block, stop below it",
+              "detail": "Buy the block, stop below it",
+              "return_pct": 14.0,
+              "drawdown_pct": 3.0,
+              "feedback": "A small stop for the main advance; payoff above 3 to 1"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Short it, fearing a collapse",
+              "detail": "Short it, fearing a collapse",
+              "return_pct": -11.0,
+              "drawdown_pct": 14.0,
+              "feedback": "Fighting the trend where the big buyer waits gets you run over"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The classic fake-breakout sweep and order block retest tape",
+        "lesson_summary": "Tell the hunting ground from the quiet corner, and you beat the urge to chase every breakout.",
+        "historical_event": "The classic fake-breakout sweep and order block retest tape",
+        "period": "2021",
+        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "what_actually_happened": "Tell the hunting ground from the quiet corner, and you beat the urge to chase every breakout.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m04_l02_q1",
+        "scenario": "What confirms a fake-breakout sweep?",
+        "options": [
+          "An intraday new high",
+          "A close back below resistance with a long upper wick",
+          "Expanding volume",
+          "A gap up at the open"
+        ],
+        "correct_index": 1,
+        "explanation": "If it cannot close above resistance, the breakout was bait."
+      },
+      {
+        "id": "m04_l02_q2",
+        "scenario": "Where does a bullish order block usually sit?",
+        "options": [
+          "At the highest point",
+          "The last down candle before the launch thrust",
+          "At a limit-down board",
+          "Where moving averages cross"
+        ],
+        "correct_index": 1,
+        "explanation": "Unfilled institutional buy orders remain in that zone."
+      },
+      {
+        "id": "m04_l02_q3",
+        "scenario": "Which order block retest works best?",
+        "options": [
+          "Repeated retests",
+          "The first retest",
+          "The tenth retest",
+          "No retest at all"
+        ],
+        "correct_index": 1,
+        "explanation": "Leftover orders absorb most strongly the first time, then are consumed."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m04_l02_fc1",
+        "front": "Breakout leaves a long wick and closes back below resistance?",
+        "back_answer": "Fake breakout trap; exit at once",
+        "back_mnemonic": "No close above, it was bait",
+        "back_action": "Close longs; aggressive traders flip small short"
+      },
+      {
+        "id": "m04_l02_fc2",
+        "front": "A thrust breaks the prior high, then quietly retests the down-candle zone?",
+        "back_answer": "Order block support; a buy-the-dip chance",
+        "back_mnemonic": "Buy the block, do not chase",
+        "back_action": "Scale in with a stop below the order block"
+      },
+      {
+        "id": "m04_l02_fc3",
+        "front": "Breakout buy orders are stacked above resistance. What does that mean?",
+        "back_answer": "A liquidity pool and a hunting target",
+        "back_mnemonic": "Above resistance is a hunting ground",
+        "back_action": "Do not chase; wait for a close that holds"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Bait and the Quiet Corner",
+      "caption": "Chasers take the bait; patient buyers wait at the block",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail Crowd",
+          "mood": "Blind euphoria",
+          "bubble": "Breakout! All in, go!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned Pro",
+          "mood": "Calm insight",
+          "bubble": "No close above. It is bait."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months Later",
+          "mood": "Truth revealed",
+          "bubble": "He is trapped on top; I bought the retest."
+        }
+      ]
+    }
   }
 }

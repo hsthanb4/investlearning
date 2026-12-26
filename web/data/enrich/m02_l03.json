@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m02/m02_l03_cover.webp",
     "comic": "assets/visuals/m02/m02_l03_comic.webp"
+  },
+  "en": {
+    "title": "Order Flow Imbalance (OFI) Short-Horizon Prediction",
+    "feynman": {
+      "hook_question": "No golden cross yet. Why did price jump first?",
+      "everyday_scene": "At a morning fish stall, buyers keep crowding in on the left, eager to pay, while the seller quietly pulls crates back on the right. Insiders ignore yesterday's price tag on the wall. They watch which side is pushing harder, and they know the next shouted price will rise. Flow moves price, not the tag.",
+      "jargon_bridge": [
+        {
+          "plain": "Buyers crowding in to pay",
+          "term": "Buy-side order flow",
+          "role": "Net push from new bids and aggressive buying"
+        },
+        {
+          "plain": "Seller quietly pulling crates back",
+          "term": "Ask-side cancellations",
+          "role": "Vanishing offers also push the next price up"
+        },
+        {
+          "plain": "The gap between the two flows",
+          "term": "Order flow imbalance (OFI)",
+          "role": "The buy-sell flow gap that predicts near-term jumps"
+        }
+      ],
+      "mnemonic": "Skip the tag, watch the flow; net buying makes prices go"
+    },
+    "interactive_toy": {
+      "archetype": "orderbook_tape",
+      "title": "Order-Flow Thrust Simulator",
+      "subtitle": "Drag net bid inflow and new asks to see upward-jump odds",
+      "output_label": "Upward-jump tendency",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Net bid inflow strength",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.6
+        },
+        {
+          "id": "s2",
+          "label": "New ask strength",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": -10,
+          "unit": "%",
+          "weight": -0.4
+        }
+      ],
+      "presets": [
+        {
+          "label": "Real sweep-driven rally",
+          "values": {
+            "s1": 80,
+            "s2": -20
+          },
+          "note": "Persistent net bid inflow plus ask cancellations; jump odds surge"
+        },
+        {
+          "label": "Fake support-wall illusion",
+          "values": {
+            "s1": 10,
+            "s2": 70
+          },
+          "note": "A pretty static wall, while asks quietly build overhead"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Net order flux moves the next tick, not moving averages.",
+      "plain_intuition": "Classic indicators use finished closing prices, so they must lag. OFI watches adds, aggressive trades, and cancellations at the best bid and ask. Persistently positive net buying means the next jump is likely up.",
+      "metaphor": "Moving averages are the rear-view mirror; order flow is traffic through the windshield."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "The 80% Steady Compounding Core",
+        "actions": [
+          "Avoid core rebalancing during 5 minutes of extreme negative OFI",
+          "When splitting limit orders, wait for net buying to turn positive",
+          "Keep daily core turnover under 10% of the total position"
+        ],
+        "metrics_threshold": "Green: OFI positive for 3 straight minutes. Red: net selling dominates, pause buying."
+      },
+      "spec_20": {
+        "title": "The 20% Asymmetric Speculative Sleeve",
+        "asymmetric_setups": [
+          "Follow sweep breakouts small when OFI stays positive and cancellations stay low",
+          "Fade the trap when a big static wall hides negative OFI"
+        ],
+        "risk_cap": "Risk at most 1.5% of net worth per trade; split speculative limits, defined-loss options only",
+        "invalidation": "Exit if OFI stays negative for 2 minutes or cancellation rates spike"
+      }
+    },
+    "war_story": {
+      "title": "Cont's Order-Flow Equation Is Born",
+      "year": "2014",
+      "signal_on_tape": "In Nasdaq tick data, net flux at best bid and ask led price jumps",
+      "turning_point": "Cont and Kukanov showed price change is roughly an impact coefficient times net order size. High-frequency firms have watched flow, not static books or lagging indicators, ever since.",
+      "a9_takeaway": "Static displayed size can lie. Net flux does not."
+    },
+    "a9_checklist": [
+      {
+        "id": "m02_l03_c1",
+        "item": "Track new bids minus new asks at the top",
+        "threshold": "Positive for 3 straight minutes"
+      },
+      {
+        "id": "m02_l03_c2",
+        "item": "Check the cancellation rate on big support walls",
+        "threshold": "Cancellation rate under 30%"
+      },
+      {
+        "id": "m02_l03_c3",
+        "item": "Confirm thrust across multiple depth levels",
+        "threshold": "Net buying wins over five levels"
+      },
+      {
+        "id": "m02_l03_c4",
+        "item": "Require flow and microprice to agree",
+        "threshold": "Act only on double confirmation"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Waiting for a moving-average golden cross to chase",
+        "a9_lens": "By the cross, big money has moved; watch net flux first"
+      },
+      {
+        "retail_trap": "Buying calmly because a giant support wall exists",
+        "a9_lens": "Static walls can cancel; net adds minus cancellations is truth"
+      },
+      {
+        "retail_trap": "Calling one big buy print institutional entry",
+        "a9_lens": "Demand persistent net inflow; single pulses are mostly noise"
+      }
+    ],
+    "playable_case": {
+      "title": "The Book-Thrust Hunter",
+      "codename": "Net Flux War",
+      "briefing": "An active stock chops sideways all morning. Moving averages show nothing, but tick-by-tick book data starts to shift. You have one million to allocate.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Undercurrents",
+          "situation": "Price is flat, small bids keep arriving at the top, and ask orders quietly cancel.",
+          "signals": [
+            {
+              "label": "Net order flow",
+              "value": "Persistently positive",
+              "tone": "bull"
+            },
+            {
+              "label": "Ask cancellations",
+              "value": "Clearly rising",
+              "tone": "bull"
+            },
+            {
+              "label": "Moving averages",
+              "value": "No signal",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Position early with small limit clips",
+              "detail": "Position early with small limit clips",
+              "return_pct": 3.0,
+              "drawdown_pct": 1.0,
+              "feedback": "You got a good seat before price jumped."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculative follow of net buying",
+              "detail": "Small speculative follow of net buying",
+              "return_pct": 7.0,
+              "drawdown_pct": 2.5,
+              "feedback": "Flow leads price; odds favor early arrivals."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Wait for the cross, then chase big",
+              "detail": "Wait for the cross, then chase big",
+              "return_pct": -4.0,
+              "drawdown_pct": 7.0,
+              "feedback": "By the cross, the jump is done and you buy the high."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - The Bait Wall",
+          "situation": "A giant bid wall draws every eye, but new ask size keeps growing.",
+          "signals": [
+            {
+              "label": "Static support wall",
+              "value": "Enormous",
+              "tone": "bull"
+            },
+            {
+              "label": "Net order flow",
+              "value": "Turned negative",
+              "tone": "bear"
+            },
+            {
+              "label": "Wall cancellation rate",
+              "value": "Rising fast",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Pause buying until net flow turns positive",
+              "detail": "Pause buying until net flow turns positive",
+              "return_pct": 1.0,
+              "drawdown_pct": 0.5,
+              "feedback": "You saw through the fake wall and kept core rhythm."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small fade of the bait-wall trap",
+              "detail": "Small fade of the bait-wall trap",
+              "return_pct": 6.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Flow diverging from the wall is a high-payoff fade."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Buy big behind the giant wall",
+              "detail": "Buy big behind the giant wall",
+              "return_pct": -9.0,
+              "drawdown_pct": 13.0,
+              "feedback": "The wall cancels and new asks hammer price down."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - The Sweep Breakout",
+          "situation": "Net buying keeps expanding, aggressive orders sweep the asks, and cancellation rates stay low.",
+          "signals": [
+            {
+              "label": "Net order flow",
+              "value": "Strongly positive",
+              "tone": "bull"
+            },
+            {
+              "label": "Aggressive buying",
+              "value": "Repeated sweeps",
+              "tone": "bull"
+            },
+            {
+              "label": "Cancellation rate",
+              "value": "Low",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Follow with split core limit orders",
+              "detail": "Follow with split core limit orders",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Real thrust confirmed; follow steadily without chasing."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add speculative breakout size with a stop",
+              "detail": "Add speculative breakout size with a stop",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Flow and price agree; asymmetric payoff cashes in."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Market-buy everything at the high",
+              "detail": "Market-buy everything at the high",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Full size takes the baton as thrust fades; drawdown is brutal."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "The book physics revealed by Cont's 2014 order-flow imbalance research",
+        "lesson_summary": "Barbell discipline read net flux to position early and dodge fake walls; indicator-chasers arrived half a beat late and bought the top.",
+        "historical_event": "The book physics revealed by Cont's 2014 order-flow imbalance research",
+        "period": "2014",
+        "asset_focus": "Multi-asset portfolios and core risk names",
+        "what_actually_happened": "Barbell discipline read net flux to position early and dodge fake walls; indicator-chasers arrived half a beat late and bought the top.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m02_l03_q1",
+        "scenario": "OFI stays positive and cancellation rates stay low. The next jump is most likely?",
+        "options": [
+          "Down",
+          "Up",
+          "No move at all",
+          "Straight to limit-down"
+        ],
+        "correct_index": 1,
+        "explanation": "Net buying flux pushes price up; real sweeps sharply raise jump odds."
+      },
+      {
+        "id": "m02_l03_q2",
+        "scenario": "A giant static support wall, but net order flow is negative. How do you read it?",
+        "options": [
+          "Institutions are defending; buy safely",
+          "Suspected bait; stay cautious",
+          "A guaranteed rally signal",
+          "Excellent liquidity"
+        ],
+        "correct_index": 1,
+        "explanation": "Static size can cancel; negative net flux means sell pressure dominates."
+      },
+      {
+        "id": "m02_l03_q3",
+        "scenario": "What is the fatal flaw of classic moving-average indicators?",
+        "options": [
+          "Too complicated",
+          "Built on closes, so they must lag",
+          "Ugly colors",
+          "They cost money"
+        ],
+        "correct_index": 1,
+        "explanation": "By the time the indicator computes, price has moved; followers buy the top."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m02_l03_fc1",
+        "front": "Net buying stays positive, cancellations stay low. Meaning?",
+        "back_answer": "Real money is sweeping; price tends to jump up.",
+        "back_mnemonic": "Net buying makes prices go",
+        "back_action": "Follow small with limits, stop at the breakout"
+      },
+      {
+        "id": "m02_l03_fc2",
+        "front": "A pretty support wall, but net flow is negative. Now what?",
+        "back_answer": "Suspected bait. Do not chase; wait for a flip.",
+        "back_mnemonic": "Skip the tag, watch the flow",
+        "back_action": "Pause adding, or fade small for the pullback"
+      },
+      {
+        "id": "m02_l03_fc3",
+        "front": "The golden cross arrives after the jump. Lesson?",
+        "back_answer": "Indicators lag; watch net order flux instead.",
+        "back_mnemonic": "Skip the tag, watch the flow",
+        "back_action": "Position in clips early on flow signals"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Mirror vs Traffic",
+      "caption": "Indicator watchers buy the top; flow watchers move first",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind patience",
+          "bubble": "I buy when the cross confirms!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Net buying pushes price. I positioned early."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He chased the high. I rode the move."
+        }
+      ]
+    }
   }
 }

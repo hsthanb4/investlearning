@@ -421,5 +421,428 @@
   "media": {
     "cover": "assets/visuals/m08/m08_l01_cover.webp",
     "comic": "assets/visuals/m08/m08_l01_comic.webp"
+  },
+  "en": {
+    "title": "Black-Scholes-Merton Pricing & Protective Puts",
+    "feynman": {
+      "hook_question": "Why can stock insurance be priced to the penny?",
+      "everyday_scene": "You run a corner shop and fear your storeroom will flood. A neighbor says: I watch the water level daily, move a crate up when it rises, move it back when it falls. I will cover you, and charge only my moving cost.",
+      "jargon_bridge": [
+        {
+          "plain": "Watching water, moving crates",
+          "term": "Delta dynamic replication",
+          "role": "Stock plus cash synthesizes option payoff"
+        },
+        {
+          "plain": "The fee for covering you",
+          "term": "Put option premium",
+          "role": "Cost of capping your downside loss"
+        },
+        {
+          "plain": "Two policies priced apart",
+          "term": "Put-call parity",
+          "role": "Deviation signals conversion or reversal arbitrage"
+        }
+      ],
+      "mnemonic": "Buy umbrellas in sunshine, never run naked in storms"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Premium Curve Lab",
+      "subtitle": "Drag stock move and panic (0% = normal vol) to see premium rise",
+      "output_label": "Put premium as % of core",
+      "output_unit": "%",
+      "base": 2.9,
+      "output_min": 0,
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Stock move",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": -10,
+          "unit": "%",
+          "weight": -0.02
+        },
+        {
+          "id": "s2",
+          "label": "Panic volatility",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": -20,
+          "unit": "%",
+          "weight": 0.03
+        }
+      ],
+      "presets": [
+        {
+          "label": "Sunny low-vol buying",
+          "values": {
+            "s1": 5,
+            "s2": -60
+          },
+          "note": "With 2.9% base, premium is about 1.0%, cheapest"
+        },
+        {
+          "label": "Crash down 50%",
+          "values": {
+            "s1": -50,
+            "s2": 80
+          },
+          "note": "With 2.9% base, premium is about 6.3%, absurdly dear"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Option prices are not guessed; they are replication costs.",
+      "plain_intuition": "Dynamically adjusting stock and cash replicates an option payoff, so no-arbitrage forces premium to equal replication cost; parity deviation is a free-lunch signal.",
+      "metaphor": "Options are stock car insurance, BSM is the actuarial table, parity is the reconciliation."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Buy 1%-2% out-of-the-money put insurance in risky periods",
+          "Keep annualized premium within 2% of core net value",
+          "Buy in tranches at low vol; never chase at panic highs"
+        ],
+        "metrics_threshold": "Green: premium <=2% and strike 5%-10% away; Red: premium >4%"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "Parity deviation >0.5% after fees: conversion or reversal arbitrage",
+          "Buy straddles at low vol for event jumps, payoff >=3:1"
+        ],
+        "risk_cap": "Single premium <=1.5% of net value; exit if no move two weeks before expiry",
+        "invalidation": "Exit when parity converges within fees or volatility collapses"
+      }
+    },
+    "war_story": {
+      "title": "CBOE Opens, Formula Revolution",
+      "year": "1973",
+      "signal_on_tape": "Over-the-counter options priced by gut feel, absurd spreads, no liquidity",
+      "turning_point": "One month after the BSM paper, CBOE opened with the formula in its quotes; options became standardized insurance",
+      "a9_takeaway": "Compute replication cost before judging price; parity deviation is the arbitrage signal"
+    },
+    "a9_checklist": [
+      {
+        "id": "m08_l01_c1",
+        "item": "Check parity deviation after fees",
+        "threshold": ">0.5% to arbitrage"
+      },
+      {
+        "id": "m08_l01_c2",
+        "item": "Check put premium as % of core",
+        "threshold": "<=2% green"
+      },
+      {
+        "id": "m08_l01_c3",
+        "item": "Check implied volatility percentile",
+        "threshold": "Buy insurance low"
+      },
+      {
+        "id": "m08_l01_c4",
+        "item": "Set strike and expiry",
+        "threshold": "5%-10% out-of-the-money"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Treating options as lottery tickets, heavy in expiry-week contracts",
+        "a9_lens": "Risk only 1.5% of net value on >=3:1 asymmetric bets"
+      },
+      {
+        "retail_trap": "Chasing expensive insurance after a panic crash",
+        "a9_lens": "Pre-buy in tranches at low vol; never chase above 4%"
+      },
+      {
+        "retail_trap": "Watching direction only, ignoring replication and parity",
+        "a9_lens": "Compute BSM and parity deviation before ordering"
+      }
+    ],
+    "playable_case": {
+      "title": "Insurance Pricing Revolution",
+      "codename": "Car Insurance Revolution",
+      "briefing": "A standardized exchange just opened; quotes switched from haggling to formula pricing, and you hold a large stock core.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Formula Arrives",
+          "situation": "New exchange quotes are transparent, out-of-the-money puts cost just 1%, markets calm, nobody buys insurance",
+          "signals": [
+            {
+              "label": "Premium",
+              "value": "1%",
+              "tone": "bull"
+            },
+            {
+              "label": "Volatility",
+              "value": "Low",
+              "tone": "bull"
+            },
+            {
+              "label": "Parity deviation",
+              "value": "0.8%",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy 1% put insurance for core",
+              "detail": "Buy 1% put insurance for core",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Cheap downside cap; hold core in peace",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small parity conversion arbitrage",
+              "detail": "Small parity conversion arbitrage",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Deviation survives fees; asymmetric edge",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Naked sell puts heavy for premium",
+              "detail": "Naked sell puts heavy for premium",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Small gains, tail risk; one crash kills",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Storm Approaches",
+          "situation": "Bearish rumors spread, volatility rises, premium hits 3%, core gains give back",
+          "signals": [
+            {
+              "label": "Premium",
+              "value": "3%",
+              "tone": "warn"
+            },
+            {
+              "label": "Volatility",
+              "value": "Rising",
+              "tone": "bear"
+            },
+            {
+              "label": "Stock",
+              "value": "-8%",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold insurance, do not chase",
+              "detail": "Hold insurance, do not chase",
+              "return_pct": 4.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Insurance is working; no panic selling",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small straddle for a jump",
+              "detail": "Small straddle for a jump",
+              "return_pct": 11.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Payoff justifies it; size controlled",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-sell core and chase insurance",
+              "detail": "Panic-sell core and chase insurance",
+              "return_pct": -10.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Dear insurance plus capitulation: lose twice",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Crash Pays Out",
+          "situation": "Crash down 50%; uninsured forced to liquidate, your puts deep in the money",
+          "signals": [
+            {
+              "label": "Stock",
+              "value": "-50%",
+              "tone": "bear"
+            },
+            {
+              "label": "Put value",
+              "value": "Soaring",
+              "tone": "bull"
+            },
+            {
+              "label": "Liquidity",
+              "value": "Dry",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Exercise hedge, buy dip in tranches",
+              "detail": "Exercise hedge, buy dip in tranches",
+              "return_pct": 8.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Loss capped; cash buys quality assets",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Take option profit, buy cheap stocks",
+              "detail": "Take option profit, buy cheap stocks",
+              "return_pct": 16.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Insurance becomes ammunition; asymmetric loop",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Greedily hold to expiry for rebound",
+              "detail": "Greedily hold to expiry for rebound",
+              "return_pct": -9.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Time value bleeds; profits round-trip",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1973 BSM paper and CBOE opening: standardized option pricing revolution",
+        "lesson_summary": "Barbell discipline buys cheap insurance for the core and small parity trades, beating naked selling and panic chasing.",
+        "historical_event": "1973 BSM paper and CBOE opening: standardized option pricing revolution",
+        "period": "1973",
+        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "what_actually_happened": "Barbell discipline buys cheap insurance for the core and small parity trades, beating naked selling and panic chasing.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m08_l01_q1",
+        "scenario": "Parity deviation is 0.8% after fees. What do you do?",
+        "options": [
+          "Ignore it",
+          "Run conversion or reversal arbitrage",
+          "Buy stocks heavy",
+          "Naked sell options"
+        ],
+        "correct_index": 1,
+        "explanation": "Deviation beyond fees is risk-free arbitrage space; lock the conversion or reversal."
+      },
+      {
+        "id": "m08_l01_q2",
+        "scenario": "When is the best time to buy put insurance?",
+        "options": [
+          "After a crash",
+          "At low vol when premium is cheap",
+          "When premium exceeds 4%",
+          "The day before expiry"
+        ],
+        "correct_index": 1,
+        "explanation": "Low vol means cheap premium; 1%-2% caps tail risk."
+      },
+      {
+        "id": "m08_l01_q3",
+        "scenario": "Quoted price is far above replication cost. What do you do?",
+        "options": [
+          "Chase the buy",
+          "Sell or run reversal arbitrage",
+          "Add to core",
+          "Ignore it"
+        ],
+        "correct_index": 1,
+        "explanation": "Quotes above replication cost favor sellers and arbitrage combinations."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m08_l01_fc1",
+        "front": "Parity deviation >0.5% after fees?",
+        "back_answer": "Run conversion or reversal arbitrage, lock the spread",
+        "back_mnemonic": "Buy umbrellas in sunshine, never run naked in storms",
+        "back_action": "Small locked combination; exit on convergence"
+      },
+      {
+        "id": "m08_l01_fc2",
+        "front": "Fear a crash but hate capitulating?",
+        "back_answer": "Buy 1%-2% out-of-the-money puts at low vol",
+        "back_mnemonic": "Buy umbrellas in sunshine, never run naked in storms",
+        "back_action": "Buy in tranches at <=2%; never chase above 4%"
+      },
+      {
+        "id": "m08_l01_fc3",
+        "front": "Quote far above replication cost?",
+        "back_answer": "Do not chase; sell or run reversal arbitrage",
+        "back_mnemonic": "Buy umbrellas in sunshine, never run naked in storms",
+        "back_action": "Small locked spread; exit on convergence"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Insurance vs Naked",
+      "caption": "Cheap insurance sleeps well; naked premium sellers blow up in crashes",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Selling insurance premium feels amazing!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I pay 1% for puts guarding my core."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Down 50%: he blew up, I bought the dip."
+        }
+      ]
+    }
   }
 }

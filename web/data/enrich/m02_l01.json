@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m02/m02_l01_cover.webp",
     "comic": "assets/visuals/m02/m02_l01_comic.webp"
+  },
+  "en": {
+    "title": "Limit Order Book Microstructure & Matching Engine",
+    "feynman": {
+      "hook_question": "The screen shows one price. Why did you pay three ticks more?",
+      "everyday_scene": "At dawn, a market stall board says cabbages cost two dollars, but the three cheapest crates are already reserved by people in line. You are rushing for a train and shout that you will take everything. The clerk hands you the three-dollar and four-dollar crates behind them. The more urgently you buy up the whole stall, the higher your average price. Wait in line for fresh crates, and the bargain comes to you.",
+      "jargon_bridge": [
+        {
+          "plain": "Crates queued on the board",
+          "term": "Limit order book",
+          "role": "Orders waiting in line by price, then time"
+        },
+        {
+          "plain": "Extra paid for grabbing everything",
+          "term": "Slippage",
+          "role": "Average-price damage from eating through levels"
+        },
+        {
+          "plain": "Gap between the best offer to buy and sell",
+          "term": "Bid-ask spread",
+          "role": "Best ask minus best bid; the toll for trading now"
+        }
+      ],
+      "mnemonic": "Best price first, first in line; rush and pay, queue and save"
+    },
+    "interactive_toy": {
+      "archetype": "orderbook_tape",
+      "title": "Book-Eating Slippage Simulator",
+      "subtitle": "Drag order urgency and book thinness to see slippage",
+      "output_label": "Estimated slippage",
+      "output_unit": "bp",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Order urgency",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "%",
+          "weight": 0.8
+        },
+        {
+          "id": "s2",
+          "label": "Book thinness",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "%",
+          "weight": 1.2
+        }
+      ],
+      "presets": [
+        {
+          "label": "Thin-stock market-order massacre",
+          "values": {
+            "s1": 90,
+            "s2": 90
+          },
+          "note": "A big market order eats ten levels; slippage devours 1% to 3%"
+        },
+        {
+          "label": "Blue-chip limit-order queue",
+          "values": {
+            "s1": 5,
+            "s2": 10
+          },
+          "note": "Post a limit order in a deep book and the spread pays you"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "The last price is not your price. Depth is the real price.",
+      "plain_intuition": "Best bid and ask are only the front of the queue. A market order eats level after level. The thinner the book and the bigger your order, the further your average price drifts from the screen. Queue with a limit order and you earn the spread back.",
+      "metaphor": "The book is a staircase: a market order jumps blindfolded, a limit order holds the rail."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "The 80% Steady Compounding Core",
+        "actions": [
+          "Core uses limit orders only, each under 20% of best-bid size",
+          "No market orders in names with spreads wider than 20bp",
+          "Split large rebalances into 5 clips, at least 15 minutes apart"
+        ],
+        "metrics_threshold": "Green: spread under 10bp and five-level depth over 5x your clip. Red: stop."
+      },
+      "spec_20": {
+        "title": "The 20% Asymmetric Speculative Sleeve",
+        "asymmetric_setups": [
+          "Follow the breakout after an iceberg wall is eaten, stop tight to the wall",
+          "Fade a vanishing support wall, targeting the air pocket below it"
+        ],
+        "risk_cap": "Risk at most 1.5% of net worth per trade; split limit orders, defined-loss options only",
+        "invalidation": "Exit at once if the wall refills or support truly absorbs selling"
+      }
+    },
+    "war_story": {
+      "title": "Electronic Matching Ends the Floor Monopoly",
+      "year": "1998",
+      "signal_on_tape": "Electronic networks published queued orders and competition crushed spreads",
+      "turning_point": "Shouting on a trading floor gave way to a continuous double auction. The information wall collapsed, and retail traders could finally see the real queue and join it with limit orders.",
+      "a9_takeaway": "If you can see the queue, stop paying the market-order tax. Queuing is income."
+    },
+    "a9_checklist": [
+      {
+        "id": "m02_l01_c1",
+        "item": "Check five-level depth and spread before ordering",
+        "threshold": "Spread under 20bp"
+      },
+      {
+        "id": "m02_l01_c2",
+        "item": "Compare clip size with best-bid size",
+        "threshold": "At most 20%"
+      },
+      {
+        "id": "m02_l01_c3",
+        "item": "Watch whether a big support wall trades or vanishes",
+        "threshold": "Cancel rate over 50%: beware"
+      },
+      {
+        "id": "m02_l01_c4",
+        "item": "Spot icebergs by repeated refills at the ask",
+        "threshold": "3 or more refills"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Seeing a huge buy wall and charging in",
+        "a9_lens": "Check whether it actually trades; frequent cancels mean bait"
+      },
+      {
+        "retail_trap": "Using market orders for instant convenience",
+        "a9_lens": "In thin books, split with limits and price the slippage first"
+      },
+      {
+        "retail_trap": "Assuming a heavy ask wall means it cannot rise",
+        "a9_lens": "Watch the refills; an eaten iceberg often precedes a breakout"
+      }
+    ],
+    "playable_case": {
+      "title": "The Thin-Book Market-Order Trap",
+      "codename": "Eating Ten Levels",
+      "briefing": "A sleepy small-cap jumps premarket. The screen price is rising, five ask levels are paper-thin, forums are screaming to get in now, and you have one million to allocate.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - The First Twitch",
+          "situation": "The stock jumps 4%. Best-bid size is tiny and total five-level ask depth is under half your planned position.",
+          "signals": [
+            {
+              "label": "Bid-ask spread",
+              "value": "85bp",
+              "tone": "warn"
+            },
+            {
+              "label": "Five-level asks",
+              "value": "40% of plan",
+              "tone": "bear"
+            },
+            {
+              "label": "Price move",
+              "value": "+4%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Probe with split limit orders",
+              "detail": "Probe with split limit orders",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "You queued into a good price with almost no slippage."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small limit-order breakout sleeve",
+              "detail": "Small limit-order breakout sleeve",
+              "return_pct": 5.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Small size buys the payoff; limits guard both entry and exit."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Market-buy the full position now",
+              "detail": "Market-buy the full position now",
+              "return_pct": -3.0,
+              "drawdown_pct": 6.0,
+              "feedback": "You ate ten levels and paid nearly 3% over the screen price."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - The Support Wall Appears",
+          "situation": "A giant buy wall appears at the bid. Price goes sideways. Three times the wall vanishes just before it would trade.",
+          "signals": [
+            {
+              "label": "Wall cancels",
+              "value": "3 times",
+              "tone": "warn"
+            },
+            {
+              "label": "Real fills",
+              "value": "Almost zero",
+              "tone": "bear"
+            },
+            {
+              "label": "Spread",
+              "value": "60bp",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Pause and watch for real absorption",
+              "detail": "Pause and watch for real absorption",
+              "return_pct": 1.0,
+              "drawdown_pct": 0.5,
+              "feedback": "You refused to be led by a fake wall and kept your core rhythm."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small fade of the vanishing wall",
+              "detail": "Small fade of the vanishing wall",
+              "return_pct": 6.0,
+              "drawdown_pct": 2.5,
+              "feedback": "Once the bait was exposed, the odds moved to your side."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Chase hard behind the support",
+              "detail": "Chase hard behind the support",
+              "return_pct": -8.0,
+              "drawdown_pct": 12.0,
+              "feedback": "The wall vanished instantly and price fell through air."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - The Iceberg Gets Eaten",
+          "situation": "The ask wall refills four times, then a large buyer eats it whole. Book depth thickens fast.",
+          "signals": [
+            {
+              "label": "Wall refills",
+              "value": "Gone after 4",
+              "tone": "bull"
+            },
+            {
+              "label": "Spread",
+              "value": "12bp",
+              "tone": "bull"
+            },
+            {
+              "label": "Volume",
+              "value": "5x normal",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Build in split limit clips",
+              "detail": "Build in split limit clips",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "A real breakout plus a deep book lets limits board calmly."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add speculative sleeve with limits",
+              "detail": "Add speculative sleeve with limits",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "The iceberg seller is done; payoff and liquidity improve together."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Market-buy everything at the high",
+              "detail": "Market-buy everything at the high",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "The pullback plus slippage traps a full-size chase instantly."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "A classic thin-book duel from the electronic matching era",
+        "lesson_summary": "Barbell discipline used limits and sizing to dodge slippage and fake walls; emotional size paid the spread tax in full.",
+        "historical_event": "A classic thin-book duel from the electronic matching era",
+        "period": "1998",
+        "asset_focus": "Multi-asset portfolios and core risk names",
+        "what_actually_happened": "Barbell discipline used limits and sizing to dodge slippage and fake walls; emotional size paid the spread tax in full.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+          },
+          "mixed": {
+            "title": "Advancing Balanced Trader",
+            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m02_l01_q1",
+        "scenario": "In a thin small-cap, your planned buy is twice total five-level ask depth. What do you do?",
+        "options": [
+          "Market-buy it all at once",
+          "Split it and queue with limit orders",
+          "Chase higher with a market order",
+          "Borrow and double the size"
+        ],
+        "correct_index": 1,
+        "explanation": "A market order eats through levels and creates heavy slippage; split limits protect your average price."
+      },
+      {
+        "id": "m02_l01_q2",
+        "scenario": "A giant bid wall keeps cancelling and almost never trades. What is it most likely?",
+        "options": [
+          "A true institutional floor",
+          "A bait wall designed to lure buyers",
+          "Excellent liquidity",
+          "A guaranteed limit-up"
+        ],
+        "correct_index": 1,
+        "explanation": "Displayed size that never trades and frequently cancels manufactures false safety for chasers."
+      },
+      {
+        "id": "m02_l01_q3",
+        "scenario": "Two buy orders sit at the same price. Which fills first?",
+        "options": [
+          "The larger one",
+          "The one that reached the exchange first",
+          "The retail one",
+          "Whichever is drawn at random"
+        ],
+        "correct_index": 1,
+        "explanation": "After price priority comes time priority: first arrival owns the front of the queue."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m02_l01_fc1",
+        "front": "Screen price looks cheap but five ask levels are paper-thin. Buy?",
+        "back_answer": "No market order; eating levels will lift your average price.",
+        "back_mnemonic": "Rush and pay, queue and save",
+        "back_action": "Switch to split limits, each under 20% of best-bid size"
+      },
+      {
+        "id": "m02_l01_fc2",
+        "front": "A huge support wall keeps cancelling without trading. Meaning?",
+        "back_answer": "Probably bait; the floor is theatre for chasers.",
+        "back_mnemonic": "Rush and pay, queue and save",
+        "back_action": "Pause adding and wait for real absorption"
+      },
+      {
+        "id": "m02_l01_fc3",
+        "front": "An ask wall refills repeatedly, then gets eaten. Meaning?",
+        "back_answer": "The iceberg seller is finished; breakout odds rise.",
+        "back_mnemonic": "Best price first, first in line",
+        "back_action": "Follow with speculative limits, stop at the wall price"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Eating Ten Levels",
+      "caption": "Same buy: the hurried pay tax, the patient earn the spread",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind urgency",
+          "bubble": "Market buy now, before it is gone!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Book is too thin. I queue with limits."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He paid three ticks up. I earned the spread."
+        }
+      ]
+    }
   }
 }

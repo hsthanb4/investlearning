@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m03/m03_l04_cover.webp",
     "comic": "assets/visuals/m03/m03_l04_comic.webp"
+  },
+  "en": {
+    "title": "Discounted Cash Flow (DCF) & Reverse Valuation",
+    "feynman": {
+      "hook_question": "A website with no profit. Why is it worth over a thousand dollars?",
+      "everyday_scene": "Buying a small shop, the owner claims business will grow fiftyfold in ten years and wants that price today. A smart buyer reverses the math: at his price, how much must this shop earn yearly to break even? The answer proves impossible, so the buyer walks away.",
+      "jargon_bridge": [
+        {
+          "plain": "Cash it will earn in future",
+          "term": "Free cash flow",
+          "role": "Asset value equals discounted sum of future cash"
+        },
+        {
+          "plain": "Reversing required earnings",
+          "term": "Reverse-engineered implied growth",
+          "role": "Use market price to test whether expectations are absurd"
+        },
+        {
+          "plain": "Buy only at thirty percent off",
+          "term": "Margin of safety",
+          "role": "Discount conservative value to leave room for error"
+        }
+      ],
+      "mnemonic": "Reverse the price, spot absurd growth; buy at thirty off, sleep sound"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Bubble Expectation Detector",
+      "subtitle": "Move implied growth and discount-rate compression to see bubble risk",
+      "output_label": "Bubble risk (out of 100)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Implied growth level",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "%",
+          "weight": 0.25
+        },
+        {
+          "id": "s2",
+          "label": "Discount-rate compression",
+          "min": -100,
+          "max": 100,
+          "step": 5,
+          "default": 10,
+          "unit": "%",
+          "weight": 0.25
+        }
+      ],
+      "presets": [
+        {
+          "label": "2000 internet bubble",
+          "values": {
+            "s1": 90,
+            "s2": 80
+          },
+          "note": "Implied ten-year 50% growth, risk near 93"
+        },
+        {
+          "label": "Thirty-percent-off safety buying",
+          "values": {
+            "s1": -70,
+            "s2": -80
+          },
+          "note": "Conservative expectations, discounted price, risk near 13"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Valuation is not forecasting the future. It is reverse-engineering expectations.",
+      "plain_intuition": "Asset value equals all future free cash flow discounted to today. The real use plugs market price in to reverse-engineer implied growth. Ten years of implied 50% compounding with zero error room means bubble; buy only thirty percent below conservative value.",
+      "metaphor": "Forward valuation is a crystal ball; reverse expectations are an X-ray."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Exclude from core if price-implied growth exceeds 15%",
+          "Scale in only thirty percent below conservative intrinsic value",
+          "Reject outright if perpetual growth assumptions exceed 3%"
+        ],
+        "metrics_threshold": "Green: buying within thirty-percent discount. Red: absurd implied growth."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Position when implied expectations are tiny but cash flow is solid",
+          "Buy puts when bubble-implied growth turns extreme"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; options cap maximum loss",
+        "invalidation": "Exit shorts if cash flow delivers beyond expectations"
+      }
+    },
+    "war_story": {
+      "title": "Internet bubble crystal ball shatters",
+      "year": "2000",
+      "signal_on_tape": "Profitless websites priced over a thousand dollars; growth assumption tweaked 2.5% to 5% tripled value",
+      "turning_point": "Implied expectations proved impossible; bubble burst, total losses",
+      "a9_takeaway": "Absurd reverse-engineered expectations: firmly refuse to pay."
+    },
+    "a9_checklist": [
+      {
+        "id": "m03_l04_c1",
+        "item": "Reverse-engineer implied growth from price",
+        "threshold": "Reject absurd high growth"
+      },
+      {
+        "id": "m03_l04_c2",
+        "item": "Check perpetual growth assumptions",
+        "threshold": "Beware above 3%"
+      },
+      {
+        "id": "m03_l04_c3",
+        "item": "Compute conservative intrinsic value",
+        "threshold": "Buy only thirty percent off"
+      },
+      {
+        "id": "m03_l04_c4",
+        "item": "Verify cash flow truly exists",
+        "threshold": "No cash, no valuation"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Chasing high analyst target prices",
+        "a9_lens": "Reverse-engineer what growth targets imply"
+      },
+      {
+        "retail_trap": "Tweaking parameters to manufacture cheap valuation",
+        "a9_lens": "Tiny growth or discount tweaks doubling value is a con"
+      },
+      {
+        "retail_trap": "Buying profitless story stocks",
+        "a9_lens": "No free cash flow, no intrinsic value"
+      }
+    ],
+    "playable_case": {
+      "title": "Crystal Ball Lies",
+      "codename": "Reverse Mirror",
+      "briefing": "A website has no profit, even no revenue. Analysts target over a thousand dollars; price implies ten years of 50% compound growth.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Thousand-dollar target",
+          "situation": "Moving story, zero cash",
+          "signals": [
+            {
+              "label": "Profit",
+              "value": "None",
+              "tone": "bear"
+            },
+            {
+              "label": "Implied growth",
+              "value": "50% for ten years",
+              "tone": "bear"
+            },
+            {
+              "label": "Target price",
+              "value": "Over a thousand dollars",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Reverse math absurd: exclude from core",
+              "detail": "Reverse math absurd: exclude from core",
+              "return_pct": 0.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Refusing to pay for bubbles preserves life"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small put options",
+              "detail": "Small put options",
+              "return_pct": 7.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Defined loss betting on bubble burst"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Heavy chase following target price",
+              "detail": "Heavy chase following target price",
+              "return_pct": -15.0,
+              "drawdown_pct": 22.0,
+              "feedback": "You bought a crystal ball, not cash"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Parameter games",
+          "situation": "Growth assumption raised, value triples",
+          "signals": [
+            {
+              "label": "Growth assumption",
+              "value": "2.5% to 5%",
+              "tone": "bear"
+            },
+            {
+              "label": "Valuation",
+              "value": "Instantly tripled",
+              "tone": "bear"
+            },
+            {
+              "label": "Cash flow",
+              "value": "Still zero",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold cash, wait for thirty-percent-off chances",
+              "detail": "Hold cash, wait for thirty-percent-off chances",
+              "return_pct": 1.0,
+              "drawdown_pct": 0.0,
+              "feedback": "Margin of safety never lives inside bubbles"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add puts with defined risk",
+              "detail": "Add puts with defined risk",
+              "return_pct": 14.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Parameter cons eventually expose themselves"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Valuation cheaper now, add position",
+              "detail": "Valuation cheaper now, add position",
+              "return_pct": -20.0,
+              "drawdown_pct": 28.0,
+              "feedback": "Manufactured cheapness is a trap"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Bubble bursts",
+          "situation": "Growth impossible, share price collapses",
+          "signals": [
+            {
+              "label": "Growth",
+              "value": "Far below implied",
+              "tone": "bear"
+            },
+            {
+              "label": "Share price",
+              "value": "Collapsed",
+              "tone": "bear"
+            },
+            {
+              "label": "Cash",
+              "value": "Exhausted",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Buy real-cash companies thirty percent off",
+              "detail": "Buy real-cash companies thirty percent off",
+              "return_pct": 10.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Post-bubble margin of safety appeared"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Cash in puts, reverse into positioning",
+              "detail": "Cash in puts, reverse into positioning",
+              "return_pct": 18.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Reverse expectations profit both directions"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Down so much, fantasize rebound",
+              "detail": "Down so much, fantasize rebound",
+              "return_pct": -25.0,
+              "drawdown_pct": 35.0,
+              "feedback": "Cashless companies have no floor"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "2000 internet bubble burst",
+        "lesson_summary": "Reverse expectations plus margin of safety beat crystal-ball target prices.",
+        "historical_event": "2000 internet bubble burst",
+        "period": "2000",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Reverse expectations plus margin of safety beat crystal-ball target prices.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m03_l04_q1",
+        "scenario": "Intrinsic asset value equals what?",
+        "options": [
+          "Market price",
+          "Discounted sum of future free cash flow",
+          "Book net assets",
+          "Analyst target price"
+        ],
+        "correct_index": 1,
+        "explanation": "All future cash discounted to today."
+      },
+      {
+        "id": "m03_l04_q2",
+        "scenario": "Real use of valuation models is what?",
+        "options": [
+          "Forecasting ten-year cash",
+          "Reverse-engineering implied expectations from price",
+          "Tweaking parameters to fit price",
+          "Following target prices"
+        ],
+        "correct_index": 1,
+        "explanation": "Reverse engineering tests whether expectations are absurd."
+      },
+      {
+        "id": "m03_l04_q3",
+        "scenario": "Margin-of-safety buying standard is what?",
+        "options": [
+          "Buy at market price",
+          "Thirty percent below conservative value",
+          "Buy at target price",
+          "Buy at highest price"
+        ],
+        "correct_index": 1,
+        "explanation": "Thirty percent off leaves error room. Verify with quantified thresholds before acting."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m03_l04_fc1",
+        "front": "Price implies ten years of 50% growth?",
+        "back_answer": "Obvious bubble. Firmly refuse to buy.",
+        "back_mnemonic": "Reverse the price, spot absurd growth",
+        "back_action": "Exclude from core; speculation may buy puts"
+      },
+      {
+        "id": "m03_l04_fc2",
+        "front": "How far below conservative value to buy?",
+        "back_answer": "Thirty percent off for margin of safety.",
+        "back_mnemonic": "Buy at thirty off, sleep sound",
+        "back_action": "Scale into core within thirty-percent discount"
+      },
+      {
+        "id": "m03_l04_fc3",
+        "front": "Tweaked growth assumption tripled valuation?",
+        "back_answer": "Parameter game, crystal-ball con.",
+        "back_mnemonic": "Manufactured cheapness is a trap",
+        "back_action": "Reject valuation; reverse-engineer true expectations"
+      }
+    ],
+    "comic_panel": {
+      "title": "Crystal Ball vs. X-Ray",
+      "caption": "Forward math deceives; reverse math exposes",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind enthusiasm",
+          "bubble": "Thousand-dollar target. Charge!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Implied growth is absurd."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Bubble burst. I dodged disaster."
+        }
+      ]
+    }
   }
 }

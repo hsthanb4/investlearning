@@ -111,6 +111,7 @@ class InvestLearningApp {
     }
     if (this._initialized) {
       this.renderSidebar(searchInput ? searchInput.value.trim() : "");
+      this.renderA9DojoOverview();
       this.renderCurrentLesson();
     }
   }
@@ -1216,10 +1217,26 @@ class InvestLearningApp {
         "m10_l01": "回测偏差审计", "m10_l02": "撮合仿真与滑点", "m10_l03": "量化数据管道", "m10_l04": "实盘架构熔断哨兵"
       };
 
+      const SHORT_TITLES_EN = {
+        "m01_l01": "Net Liquidity", "m01_l02": "Yield Curve", "m01_l03": "Inventory Cycle", "m01_l04": "FX & Capital", "m01_l05": "All-Weather",
+        "m02_l01": "Order Book", "m02_l02": "Market Rules", "m02_l03": "Order Flow OFI", "m02_l04": "Market Impact", "m02_l05": "Smart Money",
+        "m03_l01": "3-Statements", "m03_l02": "M-Score Audit", "m03_l03": "Moat & ROIC", "m03_l04": "DCF Valuation", "m03_l05": "Multiples",
+        "m04_l01": "Market Structure", "m04_l02": "Supply/Demand", "m04_l03": "Chart Patterns", "m04_l04": "Adaptive Momentum", "m04_l05": "Volume Profile",
+        "m05_l01": "Factor IC Test", "m05_l02": "FF5 & Barra", "m05_l03": "StatArb Pairs", "m05_l04": "ML Factors", "m05_l05": "Dual Momentum",
+        "m06_l01": "Markowitz MVO", "m06_l02": "Risk Parity", "m06_l03": "Kelly Sizing", "m06_l04": "VaR / CVaR", "m06_l05": "Tail Barbell",
+        "m07_l01": "Prospect Theory", "m07_l02": "Checklist FSM", "m07_l03": "Bayesian Log", "m07_l04": "Decision Trees",
+        "m08_l01": "BSM Pricing", "m08_l02": "Greeks Hedging", "m08_l03": "Multi-Leg", "m08_l04": "Vol Surface VIX",
+        "m09_l01": "Merger Arb", "m09_l02": "Convertibles", "m09_l03": "Index Rebal", "m09_l04": "Distressed Spin",
+        "m10_l01": "Backtest Audit", "m10_l02": "Slippage Sim", "m10_l03": "PIT Data Pipe", "m10_l04": "Circuit Breaker"
+      };
+
       const chainSteps = mod.lessons.map((item, idx) => {
-        const shortName = SHORT_TITLES[item.id] || (item.title.replace(/\s*\([^)]*\)/g, "").split(/[：与、\s]/)[0] || item.title);
+        const shortName = this.locale === "en"
+          ? (SHORT_TITLES_EN[item.id] || item.title_en || item.title)
+          : (SHORT_TITLES[item.id] || (item.title.replace(/\s*\([^)]*\)/g, "").split(/[：与、\s]/)[0] || item.title));
+        const hoverTitle = this.locale === "en" ? (item.title_en || item.title) : item.title;
         const isCurr = idx === this.currentLessonIndex;
-        return `<a href="#" onclick="app.selectLesson(${this.currentModuleIndex}, ${idx}); return false;" class="step-node ${isCurr ? 'current' : ''}" title="${item.title}"><span class="step-node-num">L${item.num}</span><span>${shortName}</span>${isCurr ? '<span class="step-node-curr-dot"></span>' : ''}</a>`;
+        return `<a href="#" onclick="app.selectLesson(${this.currentModuleIndex}, ${idx}); return false;" class="step-node ${isCurr ? 'current' : ''}" title="${hoverTitle}"><span class="step-node-num">L${item.num}</span><span>${shortName}</span>${isCurr ? '<span class="step-node-curr-dot"></span>' : ''}</a>`;
       }).join('<span class="step-track-sep">›</span>');
 
       // Honest English locale banner above lesson body
@@ -1229,14 +1246,14 @@ class InvestLearningApp {
           if (EN_DEEP_DIVE_IDS.has(lesson.id)) {
             localeBannerSlot.innerHTML = `
               <div class="bilingual-locale-banner">
-                <span><strong>Native English Deep-Dive Available:</strong> This module includes a publication-grade English deep-dive edition with KaTeX derivations, Pyodide assertions, and Quant MCP payload.</span>
+                <span><strong>Full English Practical Dojo &amp; Native Deep-Dive Available:</strong> Explore Practical Mode below or open the publication-grade English deep dive.</span>
                 <a class="code-btn is-primary" href="en/lessons/${lesson.id}.html">Read English Deep Dive &rarr;</a>
               </div>
             `;
           } else {
             localeBannerSlot.innerHTML = `
               <div class="bilingual-locale-banner">
-                <span><strong>English summary &amp; Python lab available;</strong> full prose is currently in Chinese (10 flagship English deep-dives available).</span>
+                <span><strong>Full English Practical Dojo &amp; Python Lab active below;</strong> Academic Mode displays original Chinese derivations (10 English deep dives also available).</span>
                 <a class="code-btn" href="en/index.html#deepdives">10 English Deep Dives &rarr;</a>
               </div>
             `;
@@ -1491,6 +1508,7 @@ class InvestLearningApp {
     const mount = document.getElementById("a9DojoOverviewMount");
     if (!mount || typeof window.A9Dojo === "undefined") return;
     window.A9Dojo.renderOverviewDashboard(mount, {
+      locale: this.locale,
       onOpenLesson: (modIdx, lIdx) => {
         this.selectLesson(modIdx, lIdx);
       },
@@ -1521,6 +1539,7 @@ class InvestLearningApp {
       practicalMount,
       academicElements,
       assetPrefix: "",
+      locale: this.locale,
     });
   }
 

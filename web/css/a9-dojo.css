@@ -1,68 +1,85 @@
 /* ===================================================================
    InvestLearning — A9 Practical Dojo & Dual-Track Editorial Styles
-   Harmonized with warm ivory paper (#FBF8F3), terracotta (#CC5A36),
-   spruce green (#5F7355), slate blue (#486A7D), graphite (#1F1E1B)
-   Supports both light and [data-theme="dark"] modes + 390px mobile.
+   100% Aligned with Master Stripe Press / Linear Design Tokens:
+   Light (#fafafa / #ffffff / #0f2942) | Dark (#09090b / #111216 / #60a5fa)
+   Radius: Cards 12px | Controls 8px | Pills 9999px
    =================================================================== */
 
 :root {
-  --dojo-paper: #fbf8f3;
-  --dojo-paper-alt: #f5efe6;
-  --dojo-card: #ffffff;
-  --dojo-ink: #1f1e1b;
-  --dojo-ink-secondary: #4a4741;
-  --dojo-ink-muted: #767168;
-  --dojo-border: rgba(31, 30, 27, 0.11);
-  --dojo-border-strong: rgba(31, 30, 27, 0.2);
+  --dojo-paper: var(--bg-card, var(--bg-surface, #ffffff));
+  --dojo-paper-alt: var(--bg-tertiary, var(--bg-subtle, #f4f4f5));
+  --dojo-card: var(--bg-card, var(--bg-surface, #ffffff));
+  --dojo-ink: var(--text-primary, var(--ink-primary, #09090b));
+  --dojo-ink-secondary: var(--text-secondary, var(--ink-secondary, #3f3f46));
+  --dojo-ink-muted: var(--text-muted, var(--ink-muted, #71717a));
+  --dojo-border: var(--border-primary, var(--border-hairline, rgba(9, 9, 11, 0.08)));
+  --dojo-border-strong: var(--border-strong, rgba(9, 9, 11, 0.16));
 
-  --dojo-terracotta: #cc5a36;
-  --dojo-terracotta-hover: #b34928;
-  --dojo-terracotta-soft: rgba(204, 90, 54, 0.09);
-  --dojo-terracotta-border: rgba(204, 90, 54, 0.28);
+  /* Brand Accent: Deep Oxford Slate (matches style.css & editorial.css) */
+  --dojo-terracotta: var(--accent, #0f2942);
+  --dojo-terracotta-hover: var(--accent-hover, #163a5c);
+  --dojo-terracotta-soft: var(--accent-soft, rgba(15, 41, 66, 0.06));
+  --dojo-terracotta-border: var(--accent-border, rgba(15, 41, 66, 0.18));
+  --dojo-accent-fg: var(--btn-primary-text, #ffffff);
 
-  --dojo-spruce: #5f7355;
-  --dojo-spruce-soft: rgba(95, 115, 85, 0.1);
-  --dojo-spruce-border: rgba(95, 115, 85, 0.3);
+  /* Semantic Emerald */
+  --dojo-spruce: var(--status-emerald, #0f766e);
+  --dojo-spruce-soft: var(--status-emerald-soft, rgba(15, 118, 110, 0.09));
+  --dojo-spruce-border: rgba(15, 118, 110, 0.26);
+  --dojo-spruce-fg: #ffffff;
 
-  --dojo-slate: #486a7d;
-  --dojo-slate-soft: rgba(72, 106, 125, 0.1);
-  --dojo-slate-border: rgba(72, 106, 125, 0.28);
+  /* Secondary Accent (Oxford Slate) */
+  --dojo-slate: var(--accent, #0f2942);
+  --dojo-slate-soft: var(--accent-soft, rgba(15, 41, 66, 0.06));
+  --dojo-slate-border: var(--accent-border, rgba(15, 41, 66, 0.18));
 
-  --dojo-amber: #a86b1d;
-  --dojo-amber-soft: rgba(168, 107, 29, 0.11);
-  --dojo-crimson: #a8322d;
-  --dojo-crimson-soft: rgba(168, 50, 45, 0.1);
+  /* Semantic Amber & Crimson */
+  --dojo-amber: var(--status-amber, #b45309);
+  --dojo-amber-soft: var(--status-amber-soft, rgba(180, 83, 9, 0.1));
+  --dojo-crimson: var(--status-crimson, #b91c1c);
+  --dojo-crimson-soft: var(--status-crimson-soft, rgba(185, 28, 28, 0.09));
 
-  --dojo-serif: "Iowan Old Style", "Georgia", "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  --dojo-serif: var(--font-sans, "Geist", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
 }
 
 [data-theme="dark"] {
-  --dojo-paper: #141519;
-  --dojo-paper-alt: #1b1d23;
-  --dojo-card: #111216;
-  --dojo-ink: #f3f1ec;
-  --dojo-ink-secondary: #c4c0b7;
-  --dojo-ink-muted: #8f8b83;
-  --dojo-border: rgba(243, 241, 236, 0.11);
-  --dojo-border-strong: rgba(243, 241, 236, 0.22);
+  --dojo-paper: var(--bg-card, var(--bg-surface, #111216));
+  --dojo-paper-alt: var(--bg-tertiary, var(--bg-subtle, #18191f));
+  --dojo-card: var(--bg-card, var(--bg-surface, #111216));
+  --dojo-ink: var(--text-primary, var(--ink-primary, #fafafa));
+  --dojo-ink-secondary: var(--text-secondary, var(--ink-secondary, #a1a1aa));
+  --dojo-ink-muted: var(--text-muted, var(--ink-muted, #8b8e9b));
+  --dojo-border: var(--border-primary, var(--border-hairline, rgba(255, 255, 255, 0.09)));
+  --dojo-border-strong: var(--border-strong, rgba(255, 255, 255, 0.18));
 
-  --dojo-terracotta: #e07a58;
-  --dojo-terracotta-hover: #ea9173;
-  --dojo-terracotta-soft: rgba(224, 122, 88, 0.14);
-  --dojo-terracotta-border: rgba(224, 122, 88, 0.36);
+  --dojo-terracotta: var(--accent, #60a5fa);
+  --dojo-terracotta-hover: var(--accent-hover, #93c5fd);
+  --dojo-terracotta-soft: var(--accent-soft, rgba(96, 165, 250, 0.12));
+  --dojo-terracotta-border: var(--accent-border, rgba(96, 165, 250, 0.28));
+  --dojo-accent-fg: var(--btn-primary-text, #09090b);
 
-  --dojo-spruce: #89a87a;
-  --dojo-spruce-soft: rgba(137, 168, 122, 0.14);
-  --dojo-spruce-border: rgba(137, 168, 122, 0.35);
+  --dojo-spruce: var(--status-emerald, #2dd4bf);
+  --dojo-spruce-soft: var(--status-emerald-soft, rgba(45, 212, 191, 0.12));
+  --dojo-spruce-border: rgba(45, 212, 191, 0.30);
+  --dojo-spruce-fg: #09090b;
 
-  --dojo-slate: #7ca7bf;
-  --dojo-slate-soft: rgba(124, 167, 191, 0.14);
-  --dojo-slate-border: rgba(124, 167, 191, 0.34);
+  --dojo-slate: var(--accent, #60a5fa);
+  --dojo-slate-soft: var(--accent-soft, rgba(96, 165, 250, 0.12));
+  --dojo-slate-border: var(--accent-border, rgba(96, 165, 250, 0.28));
 
-  --dojo-amber: #d9a04e;
-  --dojo-amber-soft: rgba(217, 160, 78, 0.14);
-  --dojo-crimson: #e06c65;
-  --dojo-crimson-soft: rgba(224, 108, 101, 0.14);
+  --dojo-amber: var(--status-amber, #fbbf24);
+  --dojo-amber-soft: var(--status-amber-soft, rgba(251, 191, 36, 0.12));
+  --dojo-crimson: var(--status-crimson, #f87171);
+  --dojo-crimson-soft: var(--status-crimson-soft, rgba(248, 113, 113, 0.12));
+}
+
+/* Bilingual Isolation Rules (Synced across SPA & Static Lesson Pages) */
+html[data-locale="en"] .i18n-zh-only {
+  display: none !important;
+}
+
+html[data-locale="zh"] .i18n-en-only {
+  display: none !important;
 }
 
 /* ===================================================================
@@ -71,11 +88,11 @@
 .dojo-overview-panel {
   background: var(--dojo-paper);
   border: 1px solid var(--dojo-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 28px;
   margin-bottom: 36px;
   color: var(--dojo-ink);
-  box-shadow: 0 2px 10px rgba(31, 30, 27, 0.04);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(9, 9, 11, 0.04));
 }
 
 .dojo-overview-head {
@@ -149,13 +166,13 @@
 .dojo-btn-primary {
   background: var(--dojo-terracotta);
   border-color: var(--dojo-terracotta);
-  color: #ffffff;
+  color: var(--dojo-accent-fg);
 }
 
 .dojo-btn-primary:hover {
   background: var(--dojo-terracotta-hover);
   border-color: var(--dojo-terracotta-hover);
-  color: #ffffff;
+  color: var(--dojo-accent-fg);
 }
 
 /* 4-Stage A6 -> A9 Ladder */
@@ -177,7 +194,7 @@
 
 .dojo-stage-card.is-current {
   border-color: var(--dojo-terracotta);
-  box-shadow: 0 0 0 1px var(--dojo-terracotta-soft), 0 4px 14px rgba(204, 90, 54, 0.08);
+  box-shadow: 0 0 0 1px var(--dojo-terracotta-soft), var(--shadow-sm, 0 2px 8px rgba(9, 9, 11, 0.06));
 }
 
 .dojo-stage-card.is-unlocked {
@@ -203,12 +220,12 @@
 
 .dojo-stage-card.is-current .dojo-stage-code {
   background: var(--dojo-terracotta);
-  color: #ffffff;
+  color: var(--dojo-accent-fg);
 }
 
 .dojo-stage-card.is-unlocked .dojo-stage-code {
   background: var(--dojo-spruce);
-  color: #ffffff;
+  color: var(--dojo-spruce-fg);
 }
 
 .dojo-stage-status {
@@ -460,14 +477,14 @@
 .dojo-card {
   background: var(--dojo-paper);
   border: 1px solid var(--dojo-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 24px;
 }
 
 .dojo-card-white {
   background: var(--dojo-card);
   border: 1px solid var(--dojo-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 24px;
 }
 
@@ -537,9 +554,9 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  background: rgba(251, 248, 243, 0.96);
-  color: #1f1e1b;
-  border: 1px solid rgba(31, 30, 27, 0.16);
+  background: rgba(250, 250, 250, 0.96);
+  color: #09090b;
+  border: 1px solid rgba(9, 9, 11, 0.16);
   border-radius: 9999px;
   padding: 10px 18px;
   font-size: 0.86rem;
@@ -891,7 +908,7 @@
 .dojo-sim-card {
   background: var(--dojo-paper);
   border: 1px solid var(--dojo-border-strong);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 24px;
 }
 

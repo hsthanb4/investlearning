@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m08/m08_l02_cover.webp",
     "comic": "assets/visuals/m08/m08_l02_comic.webp"
+  },
+  "en": {
+    "title": "Option Greeks, Dynamic Delta Hedging & Covered Calls",
+    "feynman": {
+      "hook_question": "Stock goes nowhere, so why do you bleed daily?",
+      "everyday_scene": "You rent your idle shopfront to an umbrella seller, agreeing he can buy it cheap next month if prices rise, and collect rent upfront. Day by day the lease loses value, and the rent settles safely in your pocket.",
+      "jargon_bridge": [
+        {
+          "plain": "Shop rises, he can buy it",
+          "term": "Covered call",
+          "role": "Hold stock, sell calls, collect premium rent"
+        },
+        {
+          "plain": "Lease decays daily",
+          "term": "Theta time decay",
+          "role": "Buyers bleed daily; sellers collect rent daily"
+        },
+        {
+          "plain": "Darker skies, pricier umbrellas",
+          "term": "Vega volatility sensitivity",
+          "role": "Panic up 1% pushes premium higher"
+        }
+      ],
+      "mnemonic": "Own the house, collect the rent; naked selling ends in ruin"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Rent and Decay Lab",
+      "subtitle": "Drag stock move and days left to watch rent land",
+      "output_label": "Monthly covered rent as % of core",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Stock move",
+          "min": -50,
+          "max": 50,
+          "step": 5,
+          "default": 0,
+          "unit": "%",
+          "weight": -0.005
+        },
+        {
+          "id": "s2",
+          "label": "Days remaining",
+          "min": 0,
+          "max": 60,
+          "step": 5,
+          "default": 30,
+          "unit": "days",
+          "weight": 0.03
+        }
+      ],
+      "presets": [
+        {
+          "label": "Slight dip, sideways rent",
+          "values": {
+            "s1": -5,
+            "s2": 45
+          },
+          "note": "Stock dips, time ample, rent about 1.4% lands safely"
+        },
+        {
+          "label": "Rally smashes strike",
+          "values": {
+            "s1": 30,
+            "s2": 5
+          },
+          "note": "Rent capped to zero; gains locked at strike, no blowup"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Sellers earn time money; buyers bet direction money.",
+      "plain_intuition": "Greeks are a multi-dimensional compass: Delta price, Gamma acceleration, Theta time, Vega panic; covered calls sell calls against stock you own.",
+      "metaphor": "Covered calls are renting out your house; naked selling is promising a house you do not own."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Sell 5%-10% out-of-the-money covered calls monthly on core",
+          "Target monthly rent 0.5%-1.5% of core",
+          "If stock smashes strike, accept assignment, never chase"
+        ],
+        "metrics_threshold": "Green: stock fully covers; Red: naked selling with no stock"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Speculation",
+        "asymmetric_setups": [
+          "Panic high vol: sell out-of-the-money puts, collect rich rent to buy",
+          "Low vol: buy straddles for jumps, payoff >=3:1"
+        ],
+        "risk_cap": "Single-trade risk <=1.5% of net value; selling puts requires full cash to buy",
+        "invalidation": "Exit if stock breaks buy price and thesis is falsified"
+      }
+    },
+    "war_story": {
+      "title": "Buffett Sells Puts, Collects $7.5M",
+      "year": "1993",
+      "signal_on_tape": "Bullish Coca-Cola, wanted to add cheaply, refused to chase",
+      "turning_point": "Sold puts on 5 million shares at $35 strike, collected $7.5 million premium upfront",
+      "a9_takeaway": "Sell puts at your buy price: no dip, collect rent; dip, buy cheap"
+    },
+    "a9_checklist": [
+      {
+        "id": "m08_l02_c1",
+        "item": "Check stock fully covers the call",
+        "threshold": "Sell only at 100% cover"
+      },
+      {
+        "id": "m08_l02_c2",
+        "item": "Check strike distance out-of-the-money",
+        "threshold": "5%-10%"
+      },
+      {
+        "id": "m08_l02_c3",
+        "item": "Check days left and Theta",
+        "threshold": "20-40 days to collect"
+      },
+      {
+        "id": "m08_l02_c4",
+        "item": "Check volatility panic percentile",
+        "threshold": "High vol, rich rent"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Naked selling calls for rent with no stock",
+        "a9_lens": "Never naked sell; a rally blows you up"
+      },
+      {
+        "retail_trap": "Watching Delta only, ignoring Theta decay",
+        "a9_lens": "Buyers bleed daily; sideways still loses"
+      },
+      {
+        "retail_trap": "Chasing to buy back calls after a rally",
+        "a9_lens": "Accept capped assignment; no emotional chasing"
+      }
+    ],
+    "playable_case": {
+      "title": "Rent Master Simulation",
+      "codename": "Covered Rent",
+      "briefing": "You hold a steady blue-chip core; markets chop sideways and institutions sell calls for monthly rent.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Sideways Rent",
+          "situation": "Stock sideways, out-of-the-money call rent 1% monthly, volatility calm",
+          "signals": [
+            {
+              "label": "Rent",
+              "value": "1%/mo",
+              "tone": "bull"
+            },
+            {
+              "label": "Stock",
+              "value": "Sideways",
+              "tone": "warn"
+            },
+            {
+              "label": "Volatility",
+              "value": "Calm",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Sell out-of-the-money covered calls",
+              "detail": "Sell out-of-the-money covered calls",
+              "return_pct": 6.5,
+              "drawdown_pct": 3.0,
+              "feedback": "Stock-backed time rent collected",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small put selling to buy dip",
+              "detail": "Small put selling to buy dip",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.5,
+              "feedback": "Full cash ready before collecting rent",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Naked sell calls, double rent",
+              "detail": "Naked sell calls, double rent",
+              "return_pct": -12.0,
+              "drawdown_pct": 18.0,
+              "feedback": "No stock; a rally blows you up",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Panic Rises",
+          "situation": "Panic volatility jumps, option rent doubles, stock dips slightly",
+          "signals": [
+            {
+              "label": "Rent",
+              "value": "2%/mo",
+              "tone": "bull"
+            },
+            {
+              "label": "Volatility",
+              "value": "Jumping",
+              "tone": "warn"
+            },
+            {
+              "label": "Stock",
+              "value": "-5%",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Keep covered calls, no panic close",
+              "detail": "Keep covered calls, no panic close",
+              "return_pct": 4.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Rich rent offsets the small dip",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small out-of-the-money put selling",
+              "detail": "Small out-of-the-money put selling",
+              "return_pct": 11.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Panic rent is fattest",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Heavy put buying chasing panic",
+              "detail": "Heavy put buying chasing panic",
+              "return_pct": -10.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Dear insurance; Theta bleeds daily",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Rally Caps Gains",
+          "situation": "Stock rallies 30% through strike; covered gains capped, naked sellers blow up",
+          "signals": [
+            {
+              "label": "Stock",
+              "value": "+30%",
+              "tone": "bull"
+            },
+            {
+              "label": "Strike",
+              "value": "Breached",
+              "tone": "warn"
+            },
+            {
+              "label": "Naked sellers",
+              "value": "Blown up",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Accept assignment, bank the rent",
+              "detail": "Accept assignment, bank the rent",
+              "return_pct": 8.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Capped, but rent plus gains banked",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Take profit, rotate to cheap names",
+              "detail": "Take profit, rotate to cheap names",
+              "return_pct": 16.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Rent rotation never stops",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Chase buying back calls for more",
+              "detail": "Chase buying back calls for more",
+              "return_pct": -9.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Emotional chasing returns the rent",
+              "bias_tag": "Chasing / holding bias"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1993 Buffett sold Coca-Cola puts, collected $7.5 million premium",
+        "lesson_summary": "Stock-backed covered rent earns time money; naked selling and chasing get swallowed by tails.",
+        "historical_event": "1993 Buffett sold Coca-Cola puts, collected $7.5 million premium",
+        "period": "1993",
+        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "what_actually_happened": "Stock-backed covered rent earns time money; naked selling and chasing get swallowed by tails.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m08_l02_q1",
+        "scenario": "Sideways for a month, why do buyers lose?",
+        "options": [
+          "Wrong direction",
+          "Theta time decay",
+          "Fees",
+          "Trading halt"
+        ],
+        "correct_index": 1,
+        "explanation": "Time value drains daily; buyers bleed even sideways."
+      },
+      {
+        "id": "m08_l02_q2",
+        "scenario": "What is the prerequisite for covered rent?",
+        "options": [
+          "Naked selling",
+          "Hold stock, fully covered",
+          "Borrow money",
+          "Chase rallies"
+        ],
+        "correct_index": 1,
+        "explanation": "Stock-backed call selling caps gains in rallies, never blows up."
+      },
+      {
+        "id": "m08_l02_q3",
+        "scenario": "Panic volatility jumps; what happens to rent?",
+        "options": [
+          "Gets cheaper",
+          "Gets dearer as Vega lifts premium",
+          "Unchanged",
+          "Goes to zero"
+        ],
+        "correct_index": 1,
+        "explanation": "Vega lifts premium with panic; seller rent gets fatter."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m08_l02_fc1",
+        "front": "Sideways, option buyers bleed daily?",
+        "back_answer": "Theta decay is docking you daily",
+        "back_mnemonic": "Own the house, collect the rent; naked selling ends in ruin",
+        "back_action": "Buyers set time limits; sellers collect covered rent"
+      },
+      {
+        "id": "m08_l02_fc2",
+        "front": "Core sideways, want extra yield?",
+        "back_answer": "Sell out-of-the-money covered calls for monthly rent",
+        "back_mnemonic": "Own the house, collect the rent; naked selling ends in ruin",
+        "back_action": "Roll monthly at 5%-10% out-of-the-money"
+      },
+      {
+        "id": "m08_l02_fc3",
+        "front": "No stock, want naked call rent?",
+        "back_answer": "Rally blowup risk is unlimited; never naked sell",
+        "back_mnemonic": "Own the house, collect the rent; naked selling ends in ruin",
+        "back_action": "No stock means abandon the trade at once"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: House vs Naked",
+      "caption": "House owners sleep on rent; naked sellers blow up in rallies",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Naked rent, money printer every month!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I own the stock before renting it out."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Up 30%: he blew up, I collected rent."
+        }
+      ]
+    }
   }
 }

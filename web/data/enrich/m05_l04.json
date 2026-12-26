@@ -419,5 +419,426 @@
   "media": {
     "cover": "assets/visuals/m05/m05_l04_cover.webp",
     "comic": "assets/visuals/m05/m05_l04_comic.webp"
+  },
+  "en": {
+    "title": "Machine Learning Factor Synthesis & Purged CV",
+    "feynman": {
+      "hook_question": "Backtest doubles yearly. Why does live trading collapse?",
+      "everyday_scene": "A student peeks at the answer key, aces the mock exam, then falls apart when the real exam asks new questions. Sneakier still, the questions overlap: memorize Monday's question and Friday's answer leaks too. Stopping the cheating means tearing out overlapping questions and sealing off the rest.",
+      "jargon_bridge": [
+        {
+          "plain": "Peeking at the answer key",
+          "term": "Lookahead leakage",
+          "role": "Training peeks at test answers, inflating backtests"
+        },
+        {
+          "plain": "Questions overlapping each other",
+          "term": "Label overlap",
+          "role": "Neighboring labels overlap in time and leak into each other"
+        },
+        {
+          "plain": "Tear out and seal off",
+          "term": "Purged and embargoed CV",
+          "role": "Remove overlapping samples, add a cooling-off gap"
+        }
+      ],
+      "mnemonic": "Too perfect? Check for cheating"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Drag to see backtests get watered down",
+      "subtitle": "Drag peeking and quarantine strength to watch inflation vanish",
+      "output_label": "Backtest inflation (floor 0)",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Answer peeking",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 80,
+          "unit": "%",
+          "weight": 0.9
+        },
+        {
+          "id": "s2",
+          "label": "Purge and embargo strength",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 0,
+          "unit": "%",
+          "weight": -0.2
+        }
+      ],
+      "presets": [
+        {
+          "label": "Random-split miracle backtest",
+          "values": {
+            "s1": 90,
+            "s2": 0
+          },
+          "note": "Maximum peeking, zero quarantine: inflation near 81%, live collapse"
+        },
+        {
+          "label": "Purged honest backtest",
+          "values": {
+            "s1": 20,
+            "s2": 90
+          },
+          "note": "Overlap removed plus cooling gap: inflation near 0%, finally credible"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "A perfect backtest means suspect cheating first.",
+      "plain_intuition": "Financial labels overlap in time, so random splitting is peeking. Purge overlapping samples, add a cooling gap, and validate walking forward.",
+      "metaphor": "Overfitting is a student who memorized the answer key."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Models enter the core only after purged walk-forward validation",
+          "Audit every feature for future information; zero leakage tolerated",
+          "Reject if out-of-sample Sharpe falls below half of in-sample"
+        ],
+        "metrics_threshold": "Green: out-of-sample holds up; red: inflated collapse"
+      },
+      "spec_20": {
+        "title": "20% sized high-payoff speculation",
+        "asymmetric_setups": [
+          "Trial new models live and small for three months; scale at 3:1 or better",
+          "Buy wrongly crushed factors that survive purging at 3:1 or better"
+        ],
+        "risk_cap": "Single-trade stop <= 1.5% of net worth; keep test size small",
+        "invalidation": "Halt and investigate if live results halve versus backtest"
+      }
+    },
+    "war_story": {
+      "title": "The miracle black box becomes a meat grinder",
+      "year": "2010s",
+      "signal_on_tape": "Backtest returns of 100% a year, Sharpe 4.5, drawdown under 3%: perfection that suffocates.",
+      "turning_point": "Deployed live, net asset value fell off a cliff, because overlapping labels had peeked at future answers.",
+      "a9_takeaway": "Too perfect a backtest? Check for leakage."
+    },
+    "a9_checklist": [
+      {
+        "id": "m05_l04_c1",
+        "item": "Overlapping label samples purged?",
+        "threshold": "Must remove"
+      },
+      {
+        "id": "m05_l04_c2",
+        "item": "Cooling-off embargo gap set?",
+        "threshold": "About two weeks"
+      },
+      {
+        "id": "m05_l04_c3",
+        "item": "Any future information in features?",
+        "threshold": "Zero tolerance"
+      },
+      {
+        "id": "m05_l04_c4",
+        "item": "Out-of-sample results halved?",
+        "threshold": "Halved means rejected"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Backtest Sharpe 4.5, so go heavy",
+        "a9_lens": "Check label overlap and leakage first"
+      },
+      {
+        "retail_trap": "Randomly shuffling training data",
+        "a9_lens": "Switch to purged embargoed walk-forward splits"
+      },
+      {
+        "retail_trap": "Dumping thousands of features in",
+        "a9_lens": "Audit each one for future information"
+      }
+    ],
+    "playable_case": {
+      "title": "The miracle backtest X-ray",
+      "codename": "Answer Thief",
+      "briefing": "A model backtests at 100% a year and the team wants heavy live deployment now, before anyone checks how it was validated.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Miracle backtest",
+          "situation": "The curve is perfect: Sharpe 4.5, drawdown under 3%.",
+          "signals": [
+            {
+              "label": "Backtest return",
+              "value": "100%",
+              "tone": "bull"
+            },
+            {
+              "label": "Split method",
+              "value": "Random shuffle",
+              "tone": "warn"
+            },
+            {
+              "label": "Label overlap",
+              "value": "4 days",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Purge and revalidate before deciding",
+              "detail": "Purge and revalidate before deciding",
+              "return_pct": 3.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Check for cheating before funding it.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Small speculation-sleeve live trial",
+              "detail": "Small speculation-sleeve live trial",
+              "return_pct": 5.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Small money buys live truth.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Deploy heavy, live, right now",
+              "detail": "Deploy heavy, live, right now",
+              "return_pct": -25.0,
+              "drawdown_pct": 30.0,
+              "feedback": "The answer-memorizer meets the real exam.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Purged revalidation",
+          "situation": "After removing overlap and adding a two-week gap, Sharpe halves but stays positive.",
+          "signals": [
+            {
+              "label": "Out-of-sample Sharpe",
+              "value": "Halved",
+              "tone": "warn"
+            },
+            {
+              "label": "Leakage",
+              "value": "Removed",
+              "tone": "bull"
+            },
+            {
+              "label": "Embargo gap",
+              "value": "Two weeks",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Small position, under observation",
+              "detail": "Small position, under observation",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Real skill, discounted, still usable.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Trial three months, then scale",
+              "detail": "Trial three months, then scale",
+              "return_pct": 9.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Live proof before bigger size.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Sharpe too low; restore random splits",
+              "detail": "Sharpe too low; restore random splits",
+              "return_pct": -20.0,
+              "drawdown_pct": 25.0,
+              "feedback": "Self-deception reruns the collapse.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Live examination",
+          "situation": "Three live months track the purged backtest closely, with no collapse.",
+          "signals": [
+            {
+              "label": "Live performance",
+              "value": "Near backtest",
+              "tone": "bull"
+            },
+            {
+              "label": "Drawdown",
+              "value": "Controlled",
+              "tone": "bull"
+            },
+            {
+              "label": "Leakage audit",
+              "value": "Passed",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Gradually admit to the core",
+              "detail": "Gradually admit to the core",
+              "return_pct": 8.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Verified identity earns a core slot.",
+              "bias_tag": "Discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Speculation sleeve sizes up moderately",
+              "detail": "Speculation sleeve sizes up moderately",
+              "return_pct": 12.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Proof first, size second, risk controlled.",
+              "bias_tag": "Asymmetric payoff"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "All in with leverage",
+              "detail": "All in with leverage",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Even real models cannot survive all-in.",
+              "bias_tag": "Chasing and holding losers"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "2010s machine-learning backtest myth collapses",
+        "lesson_summary": "Purge the cheating before going live: barbell discipline beats miracle-backtest bets.",
+        "historical_event": "2010s machine-learning backtest myth collapses",
+        "period": "2010s",
+        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "what_actually_happened": "Purge the cheating before going live: barbell discipline beats miracle-backtest bets.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m05_l04_q1",
+        "scenario": "Backtest Sharpe 4.5. First check?",
+        "options": [
+          "Go heavy",
+          "Label overlap and leakage",
+          "Add leverage",
+          "League rankings"
+        ],
+        "correct_index": 1,
+        "explanation": "Too perfect means suspect peeking at future answers."
+      },
+      {
+        "id": "m05_l04_q2",
+        "scenario": "Why can financial data not be split randomly?",
+        "options": [
+          "Too slow",
+          "Labels overlap in time and leak",
+          "Looks ugly",
+          "No difference"
+        ],
+        "correct_index": 1,
+        "explanation": "Neighboring samples overlap, so training peeks at the test."
+      },
+      {
+        "id": "m05_l04_q3",
+        "scenario": "What does purging and embargoing do?",
+        "options": [
+          "Shuffle harder",
+          "Remove overlap, add cooling gap",
+          "Add features",
+          "Tune parameters"
+        ],
+        "correct_index": 1,
+        "explanation": "Physically remove overlap and quarantine for two weeks."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m05_l04_fc1",
+        "front": "Backtest doubles yearly. Go heavy?",
+        "back_answer": "No. Check for cheating first.",
+        "back_mnemonic": "Too perfect?",
+        "back_action": "Purge and revalidate before deciding"
+      },
+      {
+        "id": "m05_l04_fc2",
+        "front": "Random-split training: acceptable?",
+        "back_answer": "No. Overlapping labels leak.",
+        "back_mnemonic": "Check for cheating",
+        "back_action": "Switch to purged walk-forward splits"
+      },
+      {
+        "id": "m05_l04_fc3",
+        "front": "Out-of-sample Sharpe halved. Now what?",
+        "back_answer": "Severe inflation; cut size, investigate.",
+        "back_mnemonic": "Too perfect?",
+        "back_action": "Audit future information; keep test size small"
+      }
+    ],
+    "comic_panel": {
+      "title": "One picture: memorized answers vs real exam",
+      "caption": "Perfect mock exam, exposed live.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Backtest doubles yearly! Miracle model!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Calm professional",
+          "mood": "Clear-eyed",
+          "bubble": "First, did it peek at answers?"
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "Miracle model collapsed. The honest one survived."
+        }
+      ]
+    }
   }
 }

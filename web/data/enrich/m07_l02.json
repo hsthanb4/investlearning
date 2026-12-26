@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m07/m07_l02_cover.webp",
     "comic": "assets/visuals/m07/m07_l02_comic.webp"
+  },
+  "en": {
+    "title": "Pre-Trade Checklists & Tilt Cooldown State Machines",
+    "feynman": {
+      "hook_question": "Why did the most advanced plane crash over one missed switch?",
+      "everyday_scene": "Before a highway drive, a veteran driver walks around the car: tires, fuel, brakes, each item checked before departure. A rookie skips the hassle and floors it, remembering the skipped check only after a blowout halfway there. Skill cannot beat one missed item.",
+      "jargon_bridge": [
+        {
+          "plain": "Walking around, ticking each item",
+          "term": "Pre-trade checklist",
+          "role": "Any single no forbids opening the trade"
+        },
+        {
+          "plain": "Two blowouts, pull over first",
+          "term": "Losing-streak cooldown",
+          "role": "Two losses in a row: stop three cycles to prevent tilt"
+        },
+        {
+          "plain": "Fuel gauge empty, engine forced off",
+          "term": "Daily hard circuit breaker",
+          "role": "Down 5% on the day: stop trading all day"
+        }
+      ],
+      "mnemonic": "Checklist fails, hands off keys"
+    },
+    "interactive_toy": {
+      "archetype": "quadrant_clock",
+      "title": "Can You Trade Right Now?",
+      "subtitle": "Move losing streak and daily loss; 100 means locked out",
+      "output_label": "Blowup risk (100 means locked)",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Consecutive losses",
+          "min": 0,
+          "max": 2,
+          "step": 1,
+          "default": 0,
+          "unit": "trades",
+          "weight": 20
+        },
+        {
+          "id": "s2",
+          "label": "Daily loss",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 0,
+          "unit": "%",
+          "weight": 12
+        }
+      ],
+      "presets": [
+        {
+          "label": "Calm and cleared to trade",
+          "values": {
+            "s1": 0,
+            "s2": 0
+          },
+          "note": "Zero: checklist passed and risk within limits, orders allowed"
+        },
+        {
+          "label": "Streak breaker locked out",
+          "values": {
+            "s1": 2,
+            "s2": 5
+          },
+          "note": "100 and locked: two losses stop three cycles, 5% daily loss stops the day"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "It is not trading skill. Tilt hijacks the brain.",
+      "plain_intuition": "After consecutive losses, emotion surges and people revenge-trade at high frequency to get even. Checklist and state machine lock you out in advance: two losses stop three cycles, 5% daily loss stops the whole day.",
+      "metaphor": "The checklist is the pilot card; the state machine is automatic brakes."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Fund the core from steady savings; do not change plans on intraday spikes",
+          "Pass the checklist before core adjustments; single-trade risk at most 1% of net worth",
+          "At 5% daily loss, do not add even to the core; stop all day"
+        ],
+        "metrics_threshold": "Green: all six checklist items pass. Red: any single no forbids trading."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Open speculation only when checklist passes and payoff is at least 3:1",
+          "Reassess new opportunities only after cooldown ends"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; two losses force a three-cycle stop",
+        "invalidation": "Stop and exit at once on any checklist no or 5% daily loss"
+      }
+    },
+    "war_story": {
+      "title": "B-17 crash from one missed unlock switch",
+      "year": "1935",
+      "signal_on_tape": "The most advanced bomber crashed in testing with no mechanical failure, only a missed elevator unlock switch",
+      "turning_point": "The military kept the program and invented paper pre-flight checklists ticked item by item, enabling long safe service",
+      "a9_takeaway": "Complex decisions rely on checklists, not memory or mood."
+    },
+    "a9_checklist": [
+      {
+        "id": "m07_l02_c1",
+        "item": "Tick six pre-trade questions one by one",
+        "threshold": "All six pass before trading"
+      },
+      {
+        "id": "m07_l02_c2",
+        "item": "Force cooldown after losing streak",
+        "threshold": "Two losses: stop three cycles"
+      },
+      {
+        "id": "m07_l02_c3",
+        "item": "Daily loss triggers hard breaker",
+        "threshold": "Down 5%: stop all day"
+      },
+      {
+        "id": "m07_l02_c4",
+        "item": "Outside cash flow stable",
+        "threshold": "Steady savings never interrupted"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Impulse market-buying a big intraday spike candle",
+        "a9_lens": "Pass checklist first; any no means hands off keys"
+      },
+      {
+        "retail_trap": "Revenge high-frequency trading to get even",
+        "a9_lens": "State machine locks you out; stop three cycles, then return"
+      },
+      {
+        "retail_trap": "Remembering risk by feel, no checklist",
+        "a9_lens": "Tick a paper checklist item by item, not memory"
+      }
+    ],
+    "playable_case": {
+      "title": "The Pilot Who Missed a Switch",
+      "codename": "Checklist Lockout",
+      "briefing": "You just lost two trades in a row. Price suddenly spikes intraday, forums shout buy calls, your heart races to get even at once.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Tilt moment",
+          "situation": "After two losses, the asset spikes 8% intraday; you want heavy market buying to get even",
+          "signals": [
+            {
+              "label": "Consecutive losses",
+              "value": "2 trades",
+              "tone": "bear"
+            },
+            {
+              "label": "Intraday spike",
+              "value": "+8%",
+              "tone": "bull"
+            },
+            {
+              "label": "Checklist status",
+              "value": "Not passed",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Enter cooldown, stop three cycles, no screens",
+              "detail": "Enter cooldown, stop three cycles, no screens",
+              "return_pct": 0.0,
+              "drawdown_pct": 2.0,
+              "feedback": "State machine locked out revenge trading"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Wait out cooldown, then small size if checklist passes",
+              "detail": "Wait out cooldown, then small size if checklist passes",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Act only after calm payoff confirmation"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Heavy market chase the spike to get even",
+              "detail": "Heavy market chase the spike to get even",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Tilt and revenge trading destroyed capital"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Breaker edge",
+          "situation": "Down 4.5% today; one more loss hits the 5% hard breaker, and an opportunity looks tempting",
+          "signals": [
+            {
+              "label": "Daily loss",
+              "value": "4.5%",
+              "tone": "bear"
+            },
+            {
+              "label": "Breaker line",
+              "value": "5%",
+              "tone": "warn"
+            },
+            {
+              "label": "Emotional state",
+              "value": "Tilted",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Stop early, fight again tomorrow",
+              "detail": "Stop early, fight again tomorrow",
+              "return_pct": -4.5,
+              "drawdown_pct": 4.5,
+              "feedback": "Capital preserved; state resets tomorrow"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Observe and log only, no new orders",
+              "detail": "Observe and log only, no new orders",
+              "return_pct": -4.5,
+              "drawdown_pct": 4.5,
+              "feedback": "Write the opportunity into tomorrow's checklist review"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "One last all-in to get even",
+              "detail": "One last all-in to get even",
+              "return_pct": -18.0,
+              "drawdown_pct": 25.0,
+              "feedback": "All-in before the breaker is a capital-destruction path"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Calm returns",
+          "situation": "Cooldown over, all six checklist items pass, clear 3:1 payoff opportunity appears",
+          "signals": [
+            {
+              "label": "Checklist",
+              "value": "All six pass",
+              "tone": "bull"
+            },
+            {
+              "label": "Payoff",
+              "value": "3:1",
+              "tone": "bull"
+            },
+            {
+              "label": "Single-trade risk",
+              "value": "1%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Planned small entry with stop-loss",
+              "detail": "Planned small entry with stop-loss",
+              "return_pct": 8.0,
+              "drawdown_pct": 3.0,
+              "feedback": "State machine ready; act inside discipline"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Speculation at 1.5% risk cap",
+              "detail": "Speculation at 1.5% risk cap",
+              "return_pct": 14.0,
+              "drawdown_pct": 5.0,
+              "feedback": "High payoff plus capped risk equals asymmetry"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Feels certain, go all-in",
+              "detail": "Feels certain, go all-in",
+              "return_pct": -10.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Passing checklist never justifies all-in; risk uncontrolled"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "1935 B-17 test crash and the birth of flight checklists",
+        "lesson_summary": "Checklist plus state machine locked the tilt moment; barbell discipline beat revenge heavy bets.",
+        "historical_event": "1935 B-17 test crash and the birth of flight checklists",
+        "period": "1935",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Checklist plus state machine locked the tilt moment; barbell discipline beat revenge heavy bets.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m07_l02_q1",
+        "scenario": "Two losses, then a spike. What do you do?",
+        "options": [
+          "Chase at once to get even",
+          "Stop three cycles, enter cooldown",
+          "Double position size",
+          "Switch assets and continue"
+        ],
+        "correct_index": 1,
+        "explanation": "Two losses force cooldown and block tilt."
+      },
+      {
+        "id": "m07_l02_q2",
+        "scenario": "Daily loss triggering all-day breaker is what?",
+        "options": [
+          "2%",
+          "3%",
+          "5%",
+          "10%"
+        ],
+        "correct_index": 2,
+        "explanation": "Down 5% is the hard breaker; stop trading all day."
+      },
+      {
+        "id": "m07_l02_q3",
+        "scenario": "One checklist item is a no. Correct action?",
+        "options": [
+          "Try a small position",
+          "Hands off the keyboard",
+          "Trade first, fix later",
+          "Check forum opinion"
+        ],
+        "correct_index": 1,
+        "explanation": "Any single no forbids trading, like a flight checklist."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m07_l02_fc1",
+        "front": "Two losses, heart racing to get even?",
+        "back_answer": "You are tilted; cooldown has triggered.",
+        "back_mnemonic": "Checklist fails, hands off keys",
+        "back_action": "Stop three cycles, leave screens, no orders"
+      },
+      {
+        "id": "m07_l02_fc2",
+        "front": "Daily loss near 5%, tempting opportunity appears?",
+        "back_answer": "No all-in before the breaker; preserve capital.",
+        "back_mnemonic": "Checklist fails, hands off keys",
+        "back_action": "Stop early; state resets tomorrow"
+      },
+      {
+        "id": "m07_l02_fc3",
+        "front": "Spike rising, forums shouting buy calls?",
+        "back_answer": "Pass the checklist before discussing entry.",
+        "back_mnemonic": "Checklist fails, hands off keys",
+        "back_action": "Small size only if all six pass; any no, walk away"
+      }
+    ],
+    "comic_panel": {
+      "title": "Checklist vs. All-In",
+      "caption": "Miss one item and crash; pass the checklist and keep flying",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Panicked",
+          "bubble": "Two losses. All-in to get even!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Checklist failed. Locked out, hands off."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He blew up. I am still flying."
+        }
+      ]
+    }
   }
 }

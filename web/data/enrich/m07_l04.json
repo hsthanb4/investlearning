@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m07/m07_l04_cover.webp",
     "comic": "assets/visuals/m07/m07_l04_comic.webp"
+  },
+  "en": {
+    "title": "Probabilistic Thinking & Positive-Expectancy Systems",
+    "feynman": {
+      "hook_question": "Why does the casino owner never guess the next red or black?",
+      "everyday_scene": "A night-market ring-toss vendor never guesses what your next ring lands on. He only knows that across a hundred rings sold, prizes cost thirty percent and the rest is profit. Customers pray over one ring; the vendor collects over a hundred.",
+      "jargon_bridge": [
+        {
+          "plain": "The hundred-ring ledger",
+          "term": "Law of large numbers",
+          "role": "Repeat enough times and expectancy must pay out"
+        },
+        {
+          "plain": "Prizes cost thirty percent",
+          "term": "Mathematical expectancy E",
+          "role": "Approve trades only at E at least 0.20R"
+        },
+        {
+          "plain": "Customers fixate on one ring",
+          "term": "Single-outcome prediction obsession",
+          "role": "Root of retail pain and system abandonment"
+        }
+      ],
+      "mnemonic": "Do not guess one spin; be the casino"
+    },
+    "interactive_toy": {
+      "archetype": "curve_bend",
+      "title": "Expectancy Admission Calculator",
+      "subtitle": "E equals win contribution minus loss contribution; trade above 0.20",
+      "output_label": "Expectancy E (threshold 0.20)",
+      "output_unit": "R",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Win contribution: win rate x payoff",
+          "min": 0,
+          "max": 3,
+          "step": 0.1,
+          "default": 1.2,
+          "unit": "R",
+          "weight": 1
+        },
+        {
+          "id": "s2",
+          "label": "Loss contribution: 1 minus win rate",
+          "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "default": 0.6,
+          "unit": "R",
+          "weight": -1
+        }
+      ],
+      "presets": [
+        {
+          "label": "40% win rate, 3x payoff",
+          "values": {
+            "s1": 1.2,
+            "s2": 0.6
+          },
+          "note": "E = 1.2 - 0.6 = 0.6R, far above the 0.20 threshold: trade it"
+        },
+        {
+          "label": "90% win rate, 0.1x payoff",
+          "values": {
+            "s1": 0.09,
+            "s2": 0.1
+          },
+          "note": "E = 0.09 - 0.1, about 0R, below threshold: firmly skip"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Rebuild yourself into a walking casino.",
+      "plain_intuition": "Single moves are unpredictable, but expectancy E = p x b - (1-p) is computable. Trade only E at least 0.20R, lock single-trade risk, repeat a hundred times, and the law of large numbers collects your tax.",
+      "metaphor": "Customers pray over one ring; the vendor collects over a hundred."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Core scheduled investing without daily predictions; execute the plan",
+          "Adjust core in slices only when expectancy is positive",
+          "Lock single-trade risk at most 1% of net worth; repeat"
+        ],
+        "metrics_threshold": "Green: E at least 0.20R. Red: E below 0.20, firmly walk away."
+      },
+      "spec_20": {
+        "title": "20% controlled high-payoff speculation",
+        "asymmetric_setups": [
+          "Asymmetric chances: 40% win rate, payoff at least 3:1",
+          "Approve speculation only at expectancy E at least 0.20R"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth per trade; use discounted Kelly sizing",
+        "invalidation": "Stop at once if expectancy falls below 0.20R or samples falsify it"
+      }
+    },
+    "war_story": {
+      "title": "Roulette probability tax",
+      "year": "2000",
+      "signal_on_tape": "Roulette green 0 and 00 pockets give the house about 2.7%-5.26% edge; single outcomes are fully random",
+      "turning_point": "Douglas noted casinos never guess red or black; the law of large numbers extracts chips across ten thousand repetitions",
+      "a9_takeaway": "Trade only positive expectancy. Single wins and losses do not matter."
+    },
+    "a9_checklist": [
+      {
+        "id": "m07_l04_c1",
+        "item": "Compute expectancy score E before entry",
+        "threshold": "Trade only at E at least 0.20R"
+      },
+      {
+        "id": "m07_l04_c2",
+        "item": "Estimate win rate p and payoff b",
+        "threshold": "Both required in journal"
+      },
+      {
+        "id": "m07_l04_c3",
+        "item": "Lock single-trade risk, never amplify",
+        "threshold": "At most 1.5% of net worth"
+      },
+      {
+        "id": "m07_l04_c4",
+        "item": "Never demolish system on small samples",
+        "threshold": "Judge after at least 30 trades"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Obsessing over predicting tomorrow's single stock move",
+        "a9_lens": "Compute expectancy only; single randomness deserves no angst"
+      },
+      {
+        "retail_trap": "High win rate, tiny payoff, expectancy near zero",
+        "a9_lens": "Trade only payoff at least 3:1 clearing expectancy threshold"
+      },
+      {
+        "retail_trap": "Demolishing the system after a few losses, chasing mysticism",
+        "a9_lens": "Judge on large samples; large numbers need repetition"
+      }
+    ],
+    "playable_case": {
+      "title": "The Ring-Toss Vendor's Ledger",
+      "codename": "Probability Tax",
+      "briefing": "Two opportunities: one wins 90% with 0.1x payoff, another wins 40% with 3x payoff. You may repeat only one system.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Choose the system",
+          "situation": "High win rate small gains tempt; low win rate big payoff feels awful",
+          "signals": [
+            {
+              "label": "Opportunity A expectancy",
+              "value": "About 0R",
+              "tone": "bear"
+            },
+            {
+              "label": "Opportunity B expectancy",
+              "value": "0.6R",
+              "tone": "bull"
+            },
+            {
+              "label": "Expectancy threshold",
+              "value": "0.20R",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Choose B, repeat small, 1% risk each",
+              "detail": "Choose B, repeat small, 1% risk each",
+              "return_pct": 10.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Positive expectancy; large numbers collect your tax"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Choose B in speculation, risk capped 1.5%",
+              "detail": "Choose B in speculation, risk capped 1.5%",
+              "return_pct": 16.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Asymmetric payoff plus capped risk"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Choose A heavy, feels like sure money",
+              "detail": "Choose A heavy, feels like sure money",
+              "return_pct": -14.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Expectancy near zero; one big loss gave it all back"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Losing-streak test",
+          "situation": "Positive-expectancy system loses four straight; you doubt it and crave mystical indicators",
+          "signals": [
+            {
+              "label": "Losing streak",
+              "value": "4 trades",
+              "tone": "bear"
+            },
+            {
+              "label": "System expectancy",
+              "value": "E=0.6R",
+              "tone": "bull"
+            },
+            {
+              "label": "Sample size",
+              "value": "Only 12 trades",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Keep system; judge at 30-trade sample",
+              "detail": "Keep system; judge at 30-trade sample",
+              "return_pct": 8.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Losing streaks are probability breathing normally"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Size unchanged, journal every process",
+              "detail": "Size unchanged, journal every process",
+              "return_pct": 12.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Neither amplify nor abandon; keep collecting tax"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Demolish system, chase hot predictions",
+              "detail": "Demolish system, chase hot predictions",
+              "return_pct": -16.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Back to gambler mindset guessing red or black"
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Large numbers pay",
+          "situation": "After 100 trades, expectancy delivered, net worth rising smoothly",
+          "signals": [
+            {
+              "label": "Sample size",
+              "value": "100 trades",
+              "tone": "bull"
+            },
+            {
+              "label": "Realized win rate",
+              "value": "Near 40%",
+              "tone": "bull"
+            },
+            {
+              "label": "Net-worth curve",
+              "value": "Rising smoothly",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Keep repeating expectancy admission",
+              "detail": "Keep repeating expectancy admission",
+              "return_pct": 18.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Walking casino; probability tax keeps arriving"
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Scale speculation modestly after validation",
+              "detail": "Scale speculation modestly after validation",
+              "return_pct": 24.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Amplify true edge after large-sample validation"
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Too slow; all-in predicting a surge",
+              "detail": "Too slow; all-in predicting a surge",
+              "return_pct": -22.0,
+              "drawdown_pct": 30.0,
+              "feedback": "You abandoned probability tax for single-outcome gambling"
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Douglas, Trading in the Zone, casino probability edge",
+        "lesson_summary": "Positive expectancy repeated a hundred times: barbell discipline collecting like a casino beat guessing moves.",
+        "historical_event": "Douglas, Trading in the Zone, casino probability edge",
+        "period": "2000",
+        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "what_actually_happened": "Positive expectancy repeated a hundred times: barbell discipline collecting like a casino beat guessing moves.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m07_l04_q1",
+        "scenario": "40% win rate, 3x payoff: expectancy E about what?",
+        "options": [
+          "-0.6R",
+          "0.6R",
+          "1.2R",
+          "0R"
+        ],
+        "correct_index": 1,
+        "explanation": "E = 0.4 x 3 - 0.6 = 0.6R, clearing the 0.20 threshold."
+      },
+      {
+        "id": "m07_l04_q2",
+        "scenario": "Casino owners never guess red or black. They earn from what?",
+        "options": [
+          "Insider information",
+          "Law of large numbers probability edge",
+          "Luck",
+          "Prediction"
+        ],
+        "correct_index": 1,
+        "explanation": "A small edge repeated ten thousand times becomes probability tax."
+      },
+      {
+        "id": "m07_l04_q3",
+        "scenario": "Positive-expectancy system loses four straight. Do what?",
+        "options": [
+          "Demolish the system",
+          "Double down to recover",
+          "Persist to large-sample judgment",
+          "Switch to mysticism"
+        ],
+        "correct_index": 2,
+        "explanation": "Streaks are normal variance; judge with enough samples."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m07_l04_fc1",
+        "front": "Want to predict tomorrow's market move?",
+        "back_answer": "Single outcomes are random; compute expectancy only.",
+        "back_mnemonic": "Do not guess one spin; be the casino",
+        "back_action": "Trade only at E at least 0.20R, else walk away"
+      },
+      {
+        "id": "m07_l04_fc2",
+        "front": "High win rate, tiny payoff opportunity tempts?",
+        "back_answer": "Expectancy near zero; one big loss returns everything.",
+        "back_mnemonic": "Do not guess one spin; be the casino",
+        "back_action": "Compute E; below threshold, firmly skip"
+      },
+      {
+        "id": "m07_l04_fc3",
+        "front": "Positive-expectancy system losing; quit?",
+        "back_answer": "Losing streaks are probability breathing normally.",
+        "back_mnemonic": "Do not guess one spin; be the casino",
+        "back_action": "Persist to a 30-trade sample before judging"
+      }
+    ],
+    "comic_panel": {
+      "title": "Gambler vs. Casino",
+      "caption": "Gamblers lose sleep guessing colors; casinos sip coffee collecting tax",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Panicked",
+          "bubble": "Next spin is definitely red!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I trade positive expectancy, collecting repeatedly."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He lost to the house. I collect."
+        }
+      ]
+    }
   }
 }

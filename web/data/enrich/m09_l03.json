@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m09/m09_l03_cover.webp",
     "comic": "assets/visuals/m09/m09_l03_comic.webp"
+  },
+  "en": {
+    "title": "Index Reconstitution & Passive-Flow Arbitrage",
+    "feynman": {
+      "hook_question": "Who must buy a stock on a set day, price be damned?",
+      "everyday_scene": "The school cafeteria publishes next month's menu; hundreds of classes must buy the same dish that day. You guess the dish from the menu rules, stock up cheap, and sell to the queue the day before. One day late, demand vanishes.",
+      "jargon_bridge": [
+        {
+          "plain": "Publishing next month's menu",
+          "term": "Index reconstitution announcement",
+          "role": "Additions and deletions disclosed in advance"
+        },
+        {
+          "plain": "Classes must buy the dish",
+          "term": "Passive index funds",
+          "role": "Forced buyers of constituents at the effective-date close"
+        },
+        {
+          "plain": "Sell to them the day before",
+          "term": "Pre-effective exit",
+          "role": "Hand shares to forced buyers and lock in gains"
+        }
+      ],
+      "mnemonic": "Menu is public, stock up early; sell before the date"
+    },
+    "interactive_toy": {
+      "archetype": "orderbook_tape",
+      "title": "Forced-Buyer Lift Scale",
+      "subtitle": "Drag passive buying and prior run-up; see remaining room",
+      "output_label": "Remaining lift",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Passive buying strength",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 60,
+          "unit": "pts",
+          "weight": 0.1
+        },
+        {
+          "id": "s2",
+          "label": "Prior run-up",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 5,
+          "unit": "%",
+          "weight": -0.5
+        }
+      ],
+      "presets": [
+        {
+          "label": "CSI 300 reconstitution eve",
+          "values": {
+            "s1": 90,
+            "s2": 4
+          },
+          "note": "Huge forced buying, small prior run-up; plenty of room remains"
+        },
+        {
+          "label": "Chasing after announcement",
+          "values": {
+            "s1": 40,
+            "s2": 25
+          },
+          "note": "Run-up already spent; after effectiveness, buying vanishes and price fades"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Earn from money that must buy.",
+      "plain_intuition": "Reconstitution lists and dates are public; passive funds must buy on the effective date. Position early, sell one or two days before.",
+      "metaphor": "Like setting up a stall on a road you know a parade must march down."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Only CSI 300 and CSI 500 scheduled reconstitutions",
+          "Project candidates from rules one to two months ahead",
+          "Sell everything one to two days before effectiveness"
+        ],
+        "metrics_threshold": "Green: front-ranked by rules; Red: already surged after announcement"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Sleeve",
+        "asymmetric_setups": [
+          "Probe small in borderline candidates with improving liquidity",
+          "Trade mean reversion after deletions are oversold"
+        ],
+        "risk_cap": "Worst loss per stock capped at 1.5% of net worth, no leverage",
+        "invalidation": "Exit at once if not added, or if still holding on the effective date"
+      }
+    },
+    "war_story": {
+      "title": "Passive Money Overtakes Active Funds",
+      "year": "Past two decades",
+      "signal_on_tape": "Index funds ballooned; reconstitution buying concentrated into the effective-date close",
+      "turning_point": "Transparent rules let traders project lists early, position quietly, and exit before effectiveness",
+      "a9_takeaway": "Forced buying in plain sight: enter early, exit before the date."
+    },
+    "a9_checklist": [
+      {
+        "id": "m09_l03_c1",
+        "item": "Project candidates by market cap and liquidity",
+        "threshold": "Front ranks first"
+      },
+      {
+        "id": "m09_l03_c2",
+        "item": "Confirm announcement and effective dates",
+        "threshold": "Mark the calendar early"
+      },
+      {
+        "id": "m09_l03_c3",
+        "item": "Check for excessive post-announcement run-up",
+        "threshold": "Pass if run-up is large"
+      },
+      {
+        "id": "m09_l03_c4",
+        "item": "Sell one to two days before effectiveness",
+        "threshold": "No lingering at the close"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Chasing only after the announcement",
+        "a9_lens": "Early positioners already took most of the profit"
+      },
+      {
+        "retail_trap": "Holding into the effective close for a bit more",
+        "a9_lens": "Forced buying vanishes, then mean reversion bites"
+      },
+      {
+        "retail_trap": "Concentrating on one guessed candidate",
+        "a9_lens": "Diversify candidates to cut non-inclusion risk"
+      }
+    ],
+    "playable_case": {
+      "title": "The Public Menu Game",
+      "codename": "Reconstitution Lift",
+      "briefing": "A broad index reconstitutes in two months. A growth stock's market-cap and liquidity ranks are climbing fast, and huge passive money tracks this index.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Rule Projection",
+          "situation": "Candidate ranks near the front; price has barely moved.",
+          "signals": [
+            {
+              "label": "Market-cap rank",
+              "value": "Rising fast",
+              "tone": "bull"
+            },
+            {
+              "label": "Liquidity",
+              "value": "Clearly improving",
+              "tone": "bull"
+            },
+            {
+              "label": "Price gain",
+              "value": "Only 3%",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Position across several candidates",
+              "detail": "Position across several candidates",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Rule projection plus diversification cuts guessing risk."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Concentrate moderately in the strongest candidate",
+              "detail": "Concentrate moderately in the strongest candidate",
+              "return_pct": 10.0,
+              "drawdown_pct": 6.0,
+              "feedback": "Payoff comes from the head start; size stays controlled."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Full size in one name, bet on inclusion",
+              "detail": "Full size in one name, bet on inclusion",
+              "return_pct": -14.0,
+              "drawdown_pct": 18.0,
+              "feedback": "If it misses the list, the fall gets amplified."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Official Announcement",
+          "situation": "Inclusion confirmed; the stock jumps 12% in two days.",
+          "signals": [
+            {
+              "label": "Announcement",
+              "value": "Inclusion confirmed",
+              "tone": "bull"
+            },
+            {
+              "label": "Two-day gain",
+              "value": "12%",
+              "tone": "warn"
+            },
+            {
+              "label": "Days to effectiveness",
+              "value": "14 days",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Hold for the pre-effective exit",
+              "detail": "Hold for the pre-effective exit",
+              "return_pct": 5.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Follow the timetable; ignore short-term noise."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Sell half in tranches, lock profit",
+              "detail": "Sell half in tranches, lock profit",
+              "return_pct": 7.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Bank part early; keep some for forced buying."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Chase after announcement, go full size",
+              "detail": "Chase after announcement, go full size",
+              "return_pct": -10.0,
+              "drawdown_pct": 15.0,
+              "feedback": "Buying at the lift's climax leaves little room."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Eve of Effectiveness",
+          "situation": "Effective tomorrow; passive funds must buy at the close and price surges.",
+          "signals": [
+            {
+              "label": "Effective date",
+              "value": "Tomorrow",
+              "tone": "warn"
+            },
+            {
+              "label": "Passive buying",
+              "value": "Concentrated at close",
+              "tone": "bull"
+            },
+            {
+              "label": "Cumulative gain",
+              "value": "18%",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Sell everything today, lock gains",
+              "detail": "Sell everything today, lock gains",
+              "return_pct": 4.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Hand shares to forced buyers; discipline cashes out."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Keep a small position into the close",
+              "detail": "Keep a small position into the close",
+              "return_pct": 5.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Small size plays the final surge at controlled risk."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold after effectiveness for new highs",
+              "detail": "Hold after effectiveness for new highs",
+              "return_pct": -12.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Buying vanishes; mean reversion eats the profit."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "CSI 300 and CSI 500 reconstitute every June and December",
+        "lesson_summary": "Public reconstitutions reward early positioning and pre-effective exits; chasing announcements and lingering after effectiveness lose most.",
+        "historical_event": "CSI 300 and CSI 500 reconstitute every June and December",
+        "period": "Past two decades",
+        "asset_focus": "Multi-asset portfolio with core risk controls",
+        "what_actually_happened": "Public reconstitutions reward early positioning and pre-effective exits; chasing announcements and lingering after effectiveness lose most.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m09_l03_q1",
+        "scenario": "Best exit timing in reconstitution arbitrage?",
+        "options": [
+          "A week after effectiveness",
+          "One to two days before effectiveness",
+          "Sell all before announcement",
+          "Hold forever"
+        ],
+        "correct_index": 1,
+        "explanation": "Sell into forced buying before effectiveness; afterward demand vanishes and price fades."
+      },
+      {
+        "id": "m09_l03_q2",
+        "scenario": "Why can candidate lists be projected early?",
+        "options": [
+          "Inside information",
+          "Index rules are public and transparent",
+          "Watching limit-up boards",
+          "Guessing big-player intent"
+        ],
+        "correct_index": 1,
+        "explanation": "Market-cap and liquidity rules are public, projectable one to two months ahead."
+      },
+      {
+        "id": "m09_l03_q3",
+        "scenario": "Already up 25% after announcement. What now?",
+        "options": [
+          "Chase full size",
+          "Pass or take profit",
+          "Add leverage",
+          "Buy after effectiveness"
+        ],
+        "correct_index": 1,
+        "explanation": "The lift is already spent; remaining payoff is poor."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m09_l03_fc1",
+        "front": "Candidate ranks high, barely moved. First move?",
+        "back_answer": "Position diversified and mark the effective date.",
+        "back_mnemonic": "Menu public, stock up early",
+        "back_action": "Cap single-name size and set the sell date"
+      },
+      {
+        "id": "m09_l03_fc2",
+        "front": "Price already surged after announcement. Chase?",
+        "back_answer": "No. Early positioners took the profit.",
+        "back_mnemonic": "Chasing announcements is the last train",
+        "back_action": "Take profit in tranches on existing positions"
+      },
+      {
+        "id": "m09_l03_fc3",
+        "front": "Effective date is tomorrow. Do what today?",
+        "back_answer": "Sell everything into forced buying.",
+        "back_mnemonic": "Sell before the date",
+        "back_action": "No lingering at the close; lock gains"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: The Public Menu",
+      "caption": "Early stockpilers sell to the queue",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Announced! Chase it now!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I stocked up two months ago."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He bought the top. I already sold."
+        }
+      ]
+    }
   }
 }

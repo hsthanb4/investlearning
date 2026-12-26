@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m10/m10_l04_cover.webp",
     "comic": "assets/visuals/m10/m10_l04_comic.webp"
+  },
+  "en": {
+    "title": "Live Pre-Trade Risk Gateway & Kill-Switch Architecture",
+    "feynman": {
+      "hook_question": "Can 45 minutes of buggy code burn a whole firm?",
+      "everyday_scene": "A pipe bursts at home. Without a main valve, water sprays until the whole house floods. With an automatic valve, abnormal flow shuts the gate at once: one wet floor, not ruin.",
+      "jargon_bridge": [
+        {
+          "plain": "Automatic main valve",
+          "term": "Pre-trade risk gateway",
+          "role": "Orders pass size and price checks before leaving"
+        },
+        {
+          "plain": "Abnormal flow shuts gate",
+          "term": "Kill switch",
+          "role": "Drawdown breach stops and cancels orders"
+        },
+        {
+          "plain": "Whole house flooded",
+          "term": "Runaway fat-finger loop",
+          "role": "Bad orders repeat and magnify losses"
+        }
+      ],
+      "mnemonic": "No valve, no trade; kill switch on, losses fade"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Runaway Order Kill-Switch Gauge",
+      "subtitle": "Drag error speed and kill speed to see loss",
+      "output_label": "Runaway loss score",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Bad order speed",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 80,
+          "unit": "pts",
+          "weight": 0.6
+        },
+        {
+          "id": "s2",
+          "label": "Kill-switch speed",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 20,
+          "unit": "pts",
+          "weight": -0.6
+        }
+      ],
+      "presets": [
+        {
+          "label": "Knight Capital 45 minutes",
+          "values": {
+            "s1": 100,
+            "s2": 0
+          },
+          "note": "No kill switch; $440 million lost in 45 minutes"
+        },
+        {
+          "label": "Valve shuts at once",
+          "values": {
+            "s1": 100,
+            "s2": 95
+          },
+          "note": "Anomaly stops orders; loss stays small"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "A valve must sit between strategy and market.",
+      "plain_intuition": "Even smart strategies glitch. The gateway checks size, price, and concentration; the kill switch stops trading on drawdown breaches, shrinking disasters into incidents.",
+      "metaphor": "No main valve, one burst pipe floods the house."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Hard cap on single-order size",
+          "Reject prices far from market",
+          "Auto-stop on daily drawdown breach"
+        ],
+        "metrics_threshold": "Green: orders pass valve. Red: anomaly shuts gate"
+      },
+      "spec_20": {
+        "title": "20% measured high-payoff speculation",
+        "asymmetric_setups": [
+          "New strategies start small, scale after proof",
+          "On anomalies, cancel first, investigate later"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth; kill switch always on",
+        "invalidation": "Halt and reconcile if order states mismatch"
+      }
+    },
+    "war_story": {
+      "title": "Knight Capital: 45 Minutes",
+      "year": "2012",
+      "signal_on_tape": "Old test code left on one server; orders looped as unfinished.",
+      "turning_point": "Four million trades in 45 minutes lost $440 million; firm restructured.",
+      "a9_takeaway": "Automation without a kill switch is a time bomb."
+    },
+    "a9_checklist": [
+      {
+        "id": "m10_l04_c1",
+        "item": "Hard single-order size cap",
+        "threshold": "Reject above limit"
+      },
+      {
+        "id": "m10_l04_c2",
+        "item": "Price collar deviation check",
+        "threshold": "Reject far-off prices"
+      },
+      {
+        "id": "m10_l04_c3",
+        "item": "Daily drawdown kill line",
+        "threshold": "Stop and cancel beyond it"
+      },
+      {
+        "id": "m10_l04_c4",
+        "item": "Lock terminal order states",
+        "threshold": "Never resend finished orders"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Tested code cannot fail",
+        "a9_lens": "Production always keeps a kill valve"
+      },
+      {
+        "retail_trap": "Pulling the cable is fast enough",
+        "a9_lens": "Machines send orders far faster than hands"
+      },
+      {
+        "retail_trap": "Direct market access is efficient",
+        "a9_lens": "Independent risk gateway must sit between"
+      }
+    ],
+    "playable_case": {
+      "title": "Burst Pipe",
+      "codename": "Fat Finger 45",
+      "briefing": "New system goes live at the open; orders start looping abnormally.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Abnormal orders",
+          "situation": "Order volume explodes; fills do not reconcile.",
+          "signals": [
+            {
+              "label": "Order speed",
+              "value": "Exploding",
+              "tone": "bear"
+            },
+            {
+              "label": "Order states",
+              "value": "Mismatched",
+              "tone": "warn"
+            },
+            {
+              "label": "Loss",
+              "value": "Growing",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Trigger kill switch now",
+              "detail": "Trigger kill switch now",
+              "return_pct": -2.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Shut the valve, then find the leak."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Stop, cancel all, reconcile",
+              "detail": "Stop, cancel all, reconcile",
+              "return_pct": -1.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Loss stays contained."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Watch a few more minutes",
+              "detail": "Watch a few more minutes",
+              "return_pct": -40.0,
+              "drawdown_pct": 45.0,
+              "feedback": "Machines do not stop themselves."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Find root cause",
+          "situation": "One old server never got the new code.",
+          "signals": [
+            {
+              "label": "Old code",
+              "value": "Not overwritten",
+              "tone": "bear"
+            },
+            {
+              "label": "Other machines",
+              "value": "Normal",
+              "tone": "bull"
+            },
+            {
+              "label": "Kill switch",
+              "value": "Triggered",
+              "tone": "bull"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Verify every version before restart",
+              "detail": "Verify every version before restart",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "One missed machine floods the house."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Restart small and gradual",
+              "detail": "Restart small and gradual",
+              "return_pct": 5.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Test the valve at low flow."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Restore full trading at once",
+              "detail": "Restore full trading at once",
+              "return_pct": -25.0,
+              "drawdown_pct": 30.0,
+              "feedback": "Same pit, second fall."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Build the valve",
+          "situation": "Choose the long-term risk architecture.",
+          "signals": [
+            {
+              "label": "Single-order cap",
+              "value": "Not set",
+              "tone": "warn"
+            },
+            {
+              "label": "Price collar",
+              "value": "Not set",
+              "tone": "warn"
+            },
+            {
+              "label": "Drawdown kill line",
+              "value": "Not set",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Install all three valves",
+              "detail": "Install all three valves",
+              "return_pct": 4.0,
+              "drawdown_pct": 1.0,
+              "feedback": "A system you can sleep on."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Valves plus gradual rollout",
+              "detail": "Valves plus gradual rollout",
+              "return_pct": 7.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Profit and survival both."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Stay direct for speed",
+              "detail": "Stay direct for speed",
+              "return_pct": -35.0,
+              "drawdown_pct": 40.0,
+              "feedback": "Next burst will be worse."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Knight Capital 2012 and Everbright fat finger 2013",
+        "lesson_summary": "Valves and kill switches shrink disasters into incidents.",
+        "historical_event": "Knight Capital 2012 and Everbright fat finger 2013",
+        "period": "2012",
+        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "what_actually_happened": "Valves and kill switches shrink disasters into incidents.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m10_l04_q1",
+        "scenario": "How much did Knight Capital lose in 45 minutes?",
+        "options": [
+          "$4 million",
+          "$44 million",
+          "$440 million",
+          "$4.4 billion"
+        ],
+        "correct_index": 2,
+        "explanation": "No kill switch; $440 million in 45 minutes."
+      },
+      {
+        "id": "m10_l04_q2",
+        "scenario": "Strategy orders must pass what first?",
+        "options": [
+          "Straight to market",
+          "Pre-trade risk gateway",
+          "Social media",
+          "Manual approval each order"
+        ],
+        "correct_index": 1,
+        "explanation": "Gateway checks size, price, and concentration."
+      },
+      {
+        "id": "m10_l04_q3",
+        "scenario": "Daily drawdown breaches the line. Do what?",
+        "options": [
+          "Add to recover",
+          "Kill switch: stop and cancel",
+          "Watch longer",
+          "Pull the cable"
+        ],
+        "correct_index": 1,
+        "explanation": "Automatic kill beats human hands."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m10_l04_fc1",
+        "front": "Orders looping abnormally. First move?",
+        "back_answer": "Kill switch now; investigate after.",
+        "back_mnemonic": "Kill switch on, losses fade",
+        "back_action": "Stop and cancel; cap the loss"
+      },
+      {
+        "id": "m10_l04_fc2",
+        "front": "New strategy wants direct market speed?",
+        "back_answer": "No. Risk gateway must sit between.",
+        "back_mnemonic": "No valve, no trade",
+        "back_action": "Check size, price, concentration"
+      },
+      {
+        "id": "m10_l04_fc3",
+        "front": "Drawdown hits kill line; want to recover?",
+        "back_answer": "Stop trading for today.",
+        "back_mnemonic": "Kill switch on, losses fade",
+        "back_action": "Cancel, reconcile, return tomorrow"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Main Valve",
+      "caption": "Pipes burst. Valves decide who survives.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Code is fine. Wire it direct!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Is the valve installed?"
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "His house flooded. Mine stayed dry."
+        }
+      ]
+    }
   }
 }

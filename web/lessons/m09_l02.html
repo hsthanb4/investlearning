@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-locale="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v48">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v49">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v49">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Module 09 Lesson 02", "description": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Special Situations & Arbitrage: Values convertible bonds as a bond floor plus embedded call option w…", "url": "https://hsthanb4.github.io/investlearning/lessons/m09_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.", "Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.", "核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。", "掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。"]}</script>
 </head>
 <body>
@@ -34,13 +35,13 @@
         <span>InvestLearning</span>
       </a>
       <nav class="ed-nav" aria-label="Primary navigation">
-        <a href="../en/index.html">English Hub</a>
-        <a href="../index.html#m09_l02" class="active">Interactive Lesson</a>
-        <a href="../llms.txt">llms.txt</a>
-        <a href="../legal/disclaimer.html">Disclaimer</a>
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m09_l02" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../en/index.html" class="ed-pill-link">All Modules</a>
+        <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
       </div>
     </div>
@@ -48,48 +49,49 @@
 
   <main class="ed-main-narrow">
     <article class="ed-article-card">
-      <div class="ed-eyebrow">Module 09 · Special Situations &amp; Arbitrage · Lesson 02</div>
-      <h1>Convertible Bond Pricing &amp; Double-Low Rotation</h1>
-      <p class="ed-subtitle">可转债定价与双低轮动策略</p>
+      <div class="ed-eyebrow" data-i18n-zh="模块 09 · 特殊事件驱动与套利 · 第 02 课" data-i18n-en="Module 09 · Special Situations &amp; Arbitrage · Lesson 02">模块 09 · 特殊事件驱动与套利 · 第 02 课</div>
+      <h1 class="i18n-zh-only">可转债定价与双低轮动策略</h1>
+      <h1 class="i18n-en-only">Convertible Bond Pricing &amp; Double-Low Rotation</h1>
       <div class="ed-meta-row">
         <span class="ed-pill">ID: m09_l02</span>
-        <span class="ed-pill">特殊事件驱动与套利</span>
-        <span class="ed-pill">40 分钟</span>
-        <span class="ed-pill">MIT Open-Source</span>
+        <span class="ed-pill" data-i18n-zh="特殊事件驱动与套利" data-i18n-en="Special Situations &amp; Arbitrage">特殊事件驱动与套利</span>
+        <span class="ed-pill" data-i18n-zh="40 分钟" data-i18n-en="40 min">40 分钟</span>
+        <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
-      <p><strong>English Overview:</strong> Values convertible bonds as a bond floor plus embedded call option with downward reset clauses, and tests systematic Double-Low (price + conversion premium) rotation.</p>
-      <p><strong>Curriculum Context (中文脉络):</strong> 可转债完美融合了模块03的债券现金流保底与模块08的看涨期权，更有中国特色的“转股价向下修正条款”。本课完整呈现过去十年年化 15%+、最大回撤低于 8% 的“可转债双低轮动策略”实操全流程；除了公司条款驱动，下一课（L03）将挖掘指数规则驱动的套利机会。</p>
+      <p class="i18n-en-only"><strong>Overview:</strong> Values convertible bonds as a bond floor plus embedded call option with downward reset clauses, and tests systematic Double-Low (price + conversion premium) rotation.</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>可转债完美融合了模块03的债券现金流保底与模块08的看涨期权，更有中国特色的“转股价向下修正条款”。本课完整呈现过去十年年化 15%+、最大回撤低于 8% 的“可转债双低轮动策略”实操全流程；除了公司条款驱动，下一课（L03）将挖掘指数规则驱动的套利机会。</p>
       <div class="ed-cta-row">
-        <a class="ed-btn ed-btn-primary" href="../index.html#m09_l02">Open Interactive Lesson</a>
+        <a class="ed-btn ed-btn-primary" href="../index.html#m09_l02" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
-        <a class="ed-btn" href="../en/index.html">Explore 10 Modules</a>
+        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
     <div id="a9DojoPracticalView" class="dojo-is-hidden"></div>
 
     <section class="ed-article-card" id="staticAcademicSection">
-      <h2>Learning Objectives (English)</h2><ul><li>Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.</li><li>Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.</li></ul>
-      <h2>学习目标 (中文)</h2><ul><li>核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。</li><li>掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。</li></ul>
-      <h2>First-Principles Intuition</h2><p>可转债是中国股市里最神奇的“保本彩票”：上市公司向你借 100 块钱（面值100元），承诺到期连本带利还你 110 块（这就是纯债底——哪怕股市跌成渣，只要公司不破产，你最惨也能拿回 110 块保底！）；同时它白送你一个特权：如果公司股票大涨，你可以随时把这张债券换成股票跟着翻倍赚大钱！更妙的是，上市公司老板比你更不想还那笔现金，所以哪怕股票跌了，老板也会主动把换股门槛调低（下修转股价），千方百计送你过河促成转股！</p>
-      <h2>Core Review Questions</h2><ul><li>为什么中国可转债市场特有的“向下修正转股价（下修条款）”被视为熊市中绝佳的看跌期权保护？上市公司在何种动力下会主动提议下修？</li><li>什么是可转债的“强制赎回条款（强赎）”？为什么当上市公司正式发布“提前赎回公告”后，拥有高转股溢价率的转债会遭遇踩踏式断崖暴跌？</li></ul>
+      <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.</li><li>Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.</li></ul></div>
+      <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。</li><li>掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。</li></ul></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>可转债是中国股市里最神奇的“保本彩票”：上市公司向你借 100 块钱（面值100元），承诺到期连本带利还你 110 块（这就是纯债底——哪怕股市跌成渣，只要公司不破产，你最惨也能拿回 110 块保底！）；同时它白送你一个特权：如果公司股票大涨，你可以随时把这张债券换成股票跟着翻倍赚大钱！更妙的是，上市公司老板比你更不想还那笔现金，所以哪怕股票跌了，老板也会主动把换股门槛调低（下修转股价），千方百计送你过河促成转股！</p></div>
+      <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>为什么中国可转债市场特有的“向下修正转股价（下修条款）”被视为熊市中绝佳的看跌期权保护？上市公司在何种动力下会主动提议下修？</li><li>什么是可转债的“强制赎回条款（强赎）”？为什么当上市公司正式发布“提前赎回公告”后，拥有高转股溢价率的转债会遭遇踩踏式断崖暴跌？</li></ul></div>
     </section>
 
     <div class="ed-disclaimer">
-      <strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code/models are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.
+      <div class="i18n-zh-only"><strong>仅供教学与量化工程研究，不构成投资建议：</strong>本课程及配套代码、模拟与历史案例均严格用于教育研究目的，历史回测表现不代表未来收益。详情请阅读 <a href="../legal/disclaimer.html">免责声明</a>。</div>
+      <div class="i18n-en-only"><strong>Educational Purpose Only — Not Financial Advice:</strong> This lesson and its accompanying code and simulations are provided strictly for educational and quantitative engineering study. Hypothetical or backtested results are not indicative of future performance. Read the full <a href="../legal/disclaimer.html">Financial &amp; Educational Disclaimer</a>.</div>
     </div>
 
-    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m09_l01.html">Previous: Cash Merger Arbitrage &amp; Implied Deal-Break Probability</a><a class="ed-btn ed-btn-sm" href="m09_l03.html">Next: Index Reconstitution &amp; Passive-Flow Arbitrage</a></div>
+    <div class="ed-pager"><a class="ed-btn ed-btn-sm" href="m09_l01.html" data-i18n-zh="上一课：现金并购要约套利策略" data-i18n-en="Previous: Cash Merger Arbitrage &amp; Implied Deal-Break Probability">上一课：现金并购要约套利策略</a><a class="ed-btn ed-btn-sm" href="m09_l03.html" data-i18n-zh="下一课：指数成分股定期调整套利" data-i18n-en="Next: Index Reconstitution &amp; Passive-Flow Arbitrage">下一课：指数成分股定期调整套利</a></div>
   </main>
 
   <footer class="ed-footer">
     <div class="ed-footer-inner narrow">
-      <span>InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)</span>
+      <span data-i18n-zh="InvestLearning 开源量化金融课程体系（MIT 协议）" data-i18n-en="InvestLearning Open-Source Quantitative Finance Curriculum (MIT License)">InvestLearning 开源量化金融课程体系（MIT 协议）</span>
       <div class="ed-footer-links">
-        <a href="../legal/disclaimer.html">Disclaimer</a>
-        <a href="../legal/terms.html">Terms</a>
-        <a href="../legal/privacy.html">Privacy</a>
-        <a href="../index.html">Home</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+        <a href="../legal/terms.html" data-i18n-zh="服务条款" data-i18n-en="Terms">服务条款</a>
+        <a href="../legal/privacy.html" data-i18n-zh="隐私政策" data-i18n-en="Privacy">隐私政策</a>
+        <a href="../index.html" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
       </div>
     </div>
   </footer>
@@ -133,23 +135,61 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v48"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v48"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v49"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v49"></script>
   <script>
     (function() {
-      if (typeof window.A9Dojo === 'undefined') return;
-      window.A9Dojo.loadLessonEnrich("m09_l02", '../').then(function(enrichData) {
-        if (!enrichData) return;
+      var cachedEnrich = null;
+      var lessonId = "m09_l02";
+      function activeLocale() {
+        return document.documentElement.getAttribute('data-locale') === 'en' ? 'en' : 'zh';
+      }
+      function syncStaticI18n() {
+        var loc = activeLocale();
+        var btn = document.getElementById('edLocaleToggle');
+        if (btn) btn.textContent = loc === 'en' ? 'EN / 中文' : '中文 / EN';
+        document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(function(el) {
+          var txt = loc === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-zh');
+          if (txt !== null) el.textContent = txt;
+        });
+        var spaHref = '../index.html?lang=' + loc + '#' + lessonId;
+        document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
+          a.setAttribute('href', spaHref);
+        });
+      }
+      function mountDojo() {
+        if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
+        var loc = activeLocale();
         window.A9Dojo.mountLessonDualMode({
-          lessonId: "m09_l02",
-          enrichData: enrichData,
+          lessonId: lessonId,
+          enrichData: cachedEnrich,
           switcherMount: document.getElementById('a9DojoModeSwitcher'),
           practicalMount: document.getElementById('a9DojoPracticalView'),
           academicElements: [document.getElementById('staticAcademicSection')],
           assetPrefix: '../',
-          interactiveSpaHref: '../index.html#m09_l02'
+          interactiveSpaHref: '../index.html?lang=' + loc + '#' + lessonId,
+          locale: loc
         });
-      });
+      }
+      syncStaticI18n();
+      var locBtn = document.getElementById('edLocaleToggle');
+      if (locBtn) {
+        locBtn.addEventListener('click', function() {
+          var next = activeLocale() === 'en' ? 'zh' : 'en';
+          document.documentElement.setAttribute('data-locale', next);
+          document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+          try { localStorage.setItem('investlearning_locale', next); } catch (e) {}
+          syncStaticI18n();
+          mountDojo();
+        });
+      }
+      if (typeof window.A9Dojo !== 'undefined') {
+        window.A9Dojo.loadLessonEnrich(lessonId, '../').then(function(enrichData) {
+          if (!enrichData) return;
+          cachedEnrich = enrichData;
+          mountDojo();
+        });
+      }
     })();
   </script>
 </body>

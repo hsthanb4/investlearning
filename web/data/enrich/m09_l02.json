@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m09/m09_l02_cover.webp",
     "comic": "assets/visuals/m09/m09_l02_comic.webp"
+  },
+  "en": {
+    "title": "Convertible Bond Pricing & Double-Low Rotation",
+    "feynman": {
+      "hook_question": "Lend a company money, yet share its big rally?",
+      "everyday_scene": "You lend a neighbor $100 to open a shop, repaid with interest at maturity. If the shop booms, you can swap the IOU for shares and profit together. Quiet shop: the IOU has a floor. Runaway hit: shares have no cap. The key is not overpaying for the IOU.",
+      "jargon_bridge": [
+        {
+          "plain": "Repaid with interest",
+          "term": "Bond floor",
+          "role": "Defensive lower bound when the stock falls"
+        },
+        {
+          "plain": "IOU swapped for shares",
+          "term": "Conversion option",
+          "role": "Upside elasticity when the stock rallies"
+        },
+        {
+          "plain": "Do not overpay for the IOU",
+          "term": "Double-low score",
+          "role": "Price plus premium rate; lower is cheaper"
+        }
+      ],
+      "mnemonic": "Floor below, shares above; rotate the double-lows"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Double-Low Cheapness Scale",
+      "subtitle": "Drag bond price and premium; see if double-low is low enough",
+      "output_label": "Double-low score",
+      "output_unit": "pts",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Bond price",
+          "min": 80,
+          "max": 160,
+          "step": 1,
+          "default": 110,
+          "unit": "yuan",
+          "weight": 1
+        },
+        {
+          "id": "s2",
+          "label": "Conversion premium",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "default": 20,
+          "unit": "%",
+          "weight": 1
+        }
+      ],
+      "presets": [
+        {
+          "label": "Double-low selection zone",
+          "values": {
+            "s1": 105,
+            "s2": 10
+          },
+          "note": "Low price, low premium; score 115 ranks near the front"
+        },
+        {
+          "label": "High-price high-premium trap",
+          "values": {
+            "s1": 150,
+            "s2": 60
+          },
+          "note": "Score 210; far from the floor, weak upside capture"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Buy cheap convertibles: floored downside, shared upside.",
+      "plain_intuition": "Double-low means low price and low premium. Rotate weekly into the fifteen cheapest; the bond floor defends, conversion attacks.",
+      "metaphor": "Like a lottery ticket with a safety cushion; thicker cushion, better sleep."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% Steady Compounding Core",
+        "actions": [
+          "Every Friday hold the 15 lowest double-low bonds, equal weight",
+          "Only bonds under 120 yuan rated AA- or above",
+          "No single bond above 7% of the core"
+        ],
+        "metrics_threshold": "Green: low double-low rank and price under 120; Red: high price, high premium"
+      },
+      "spec_20": {
+        "title": "20% Sized High-Payoff Sleeve",
+        "asymmetric_setups": [
+          "Probe small when the stock is low and the issuer wants a conversion-price cut",
+          "Trade conversion value when forced redemption nears and premium is low"
+        ],
+        "risk_cap": "Worst loss per bond capped at 1.5% of net worth, no leverage",
+        "invalidation": "Act at once on downgrade, default risk, or forced-redemption notice"
+      }
+    },
+    "war_story": {
+      "title": "A Decade of Double-Low Rotation",
+      "year": "2014-2024",
+      "signal_on_tape": "Cheap low-premium convertibles appeared in batches, floored near par value of 100",
+      "turning_point": "Weekly rotation into the double-low top fifteen harvested price cuts and stock rebounds across bull and bear markets",
+      "a9_takeaway": "Cheapness is the first risk control; only front-ranked double-lows qualify."
+    },
+    "a9_checklist": [
+      {
+        "id": "m09_l02_c1",
+        "item": "Compute double-low score, rank the market",
+        "threshold": "Top 15 qualify"
+      },
+      {
+        "id": "m09_l02_c2",
+        "item": "Check whether bond price is too high",
+        "threshold": "Under 120 yuan"
+      },
+      {
+        "id": "m09_l02_c3",
+        "item": "Check rating and time to maturity",
+        "threshold": "AA- or above preferred"
+      },
+      {
+        "id": "m09_l02_c4",
+        "item": "Rotate equal weight before Friday close",
+        "threshold": "Single bond at most 7%"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Chasing only the hottest rising convertible",
+        "a9_lens": "At high price and premium, floor protection is gone"
+      },
+      {
+        "retail_trap": "Assuming near-par means guaranteed principal",
+        "a9_lens": "Default and downgrades can pierce the bond floor"
+      },
+      {
+        "retail_trap": "Holding through forced redemption without converting",
+        "a9_lens": "Redemption price is often far below market; act promptly"
+      }
+    ],
+    "playable_case": {
+      "title": "The Par-Value IOU Game",
+      "codename": "Double-Low Rotation",
+      "briefing": "A batch of convertibles has fallen near 105 yuan with only 10% premium. Stocks are depressed, but issuers dread repaying cash at maturity.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Bear-Market Lows",
+          "situation": "Front-ranked double-low, price 105 yuan, rating acceptable.",
+          "signals": [
+            {
+              "label": "Bond price",
+              "value": "105 yuan",
+              "tone": "bull"
+            },
+            {
+              "label": "Premium",
+              "value": "10%",
+              "tone": "bull"
+            },
+            {
+              "label": "Underlying stock",
+              "value": "Depressed",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Equal-weight the double-low top fifteen",
+              "detail": "Equal-weight the double-low top fifteen",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Diversification plus bond floor; wait for repair from defense."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Concentrate in one bond, bet on a price cut",
+              "detail": "Concentrate in one bond, bet on a price cut",
+              "return_pct": 12.0,
+              "drawdown_pct": 8.0,
+              "feedback": "A cut is uncertain; single-name risk runs high."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Chase the hot 150-yuan convertible",
+              "detail": "Chase the hot 150-yuan convertible",
+              "return_pct": -15.0,
+              "drawdown_pct": 20.0,
+              "feedback": "High price, high premium; no floor when it falls."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Conversion-Price Cut Game",
+          "situation": "The stock keeps sliding; the issuer proposes cutting the conversion price.",
+          "signals": [
+            {
+              "label": "Conversion price",
+              "value": "Cut proposed",
+              "tone": "bull"
+            },
+            {
+              "label": "Conversion value",
+              "value": "Set to rise",
+              "tone": "bull"
+            },
+            {
+              "label": "Maturity pressure",
+              "value": "Issuer fears repaying",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Keep rotating by rank and hold",
+              "detail": "Keep rotating by rank and hold",
+              "return_pct": 8.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Let the rule harvest the repair from the cut."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Add a little to cut candidates",
+              "detail": "Add a little to cut candidates",
+              "return_pct": 14.0,
+              "drawdown_pct": 7.0,
+              "feedback": "Payoff comes from term changes; size stays controlled."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Panic-sell all cheap convertibles",
+              "detail": "Panic-sell all cheap convertibles",
+              "return_pct": -2.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Selling near the floor surrenders option value."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Forced Redemption Nears",
+          "situation": "The stock surges, triggers forced redemption, and the issuer announces a call.",
+          "signals": [
+            {
+              "label": "Bond price",
+              "value": "145 yuan",
+              "tone": "bull"
+            },
+            {
+              "label": "Redemption price",
+              "value": "About 103 yuan",
+              "tone": "bear"
+            },
+            {
+              "label": "Premium",
+              "value": "3%",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Sell or convert promptly to lock in",
+              "detail": "Sell or convert promptly to lock in",
+              "return_pct": 10.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Act before redemption; avoid being called away cheap."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Convert, then sell stock by plan",
+              "detail": "Convert, then sell stock by plan",
+              "return_pct": 12.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Capture full conversion value while controlling volatility."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Hold stubbornly for more, get redeemed",
+              "detail": "Hold stubbornly for more, get redeemed",
+              "return_pct": -28.0,
+              "drawdown_pct": 30.0,
+              "feedback": "Redemption far below market vaporizes profit instantly."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "Long-run practice of double-low rotation, 2014-2024",
+        "lesson_summary": "Double-low rotation wins through cheapness and diversification; forced-redemption discipline protects the final profit.",
+        "historical_event": "Long-run practice of double-low rotation, 2014-2024",
+        "period": "2014-2024",
+        "asset_focus": "Multi-asset portfolio with core risk controls",
+        "what_actually_happened": "Double-low rotation wins through cheapness and diversification; forced-redemption discipline protects the final profit.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m09_l02_q1",
+        "scenario": "Bond at 110 yuan, premium 20%. Double-low score?",
+        "options": [
+          "90",
+          "110",
+          "130",
+          "220"
+        ],
+        "correct_index": 2,
+        "explanation": "Score equals price plus premium times 100: 110 plus 20 equals 130."
+      },
+      {
+        "id": "m09_l02_q2",
+        "scenario": "Which convertible best fits double-low selection?",
+        "options": [
+          "150 yuan, 60% premium",
+          "105 yuan, 10% premium",
+          "130 yuan, 50% premium",
+          "160 yuan, 5% premium"
+        ],
+        "correct_index": 1,
+        "explanation": "Low price and low premium give the lowest score and nearest floor."
+      },
+      {
+        "id": "m09_l02_q3",
+        "scenario": "After a forced-redemption notice, the most dangerous move is?",
+        "options": [
+          "Sell promptly",
+          "Convert",
+          "Hold and do nothing",
+          "Check the redemption price"
+        ],
+        "correct_index": 2,
+        "explanation": "Redemption price is often far below market; inaction gets called away cheap."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m09_l02_fc1",
+        "front": "Bond at 105 yuan, 10% premium. First move?",
+        "back_answer": "Compute its double-low rank; only front ranks qualify.",
+        "back_mnemonic": "Rotate the cheap double-lows",
+        "back_action": "Check rating and maturity, then add equal weight"
+      },
+      {
+        "id": "m09_l02_fc2",
+        "front": "Bond rallied to 150 yuan, 60% premium. Buy?",
+        "back_answer": "No. Bond-floor protection is far away.",
+        "back_mnemonic": "Floor below, shares above",
+        "back_action": "Rotate out into front-ranked double-lows"
+      },
+      {
+        "id": "m09_l02_fc3",
+        "front": "Forced-redemption notice lands. First reaction?",
+        "back_answer": "Sell or convert at once; never hold stubbornly.",
+        "back_mnemonic": "Redemption near, lock it in",
+        "back_action": "Verify redemption price and final trading day"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: The Par-Value IOU",
+      "caption": "Cheap IOUs have a floor; hot ones have no cushion",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Hottest convertible. Charge in!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "I only pick cheap double-lows."
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He fell floorless. I rose with shares."
+        }
+      ]
+    }
   }
 }

@@ -419,5 +419,417 @@
   "media": {
     "cover": "assets/visuals/m10/m10_l02_cover.webp",
     "comic": "assets/visuals/m10/m10_l02_comic.webp"
+  },
+  "en": {
+    "title": "Realistic Slippage, Fee & Microstructure Matching Simulator",
+    "feynman": {
+      "hook_question": "Right stocks, yet poorer every day. Why?",
+      "everyday_scene": "You run a small shop and cross a toll bridge every day to restock. Each crossing costs a fee, and the queue nudges your price a little worse each time. The goods were fine; the tolls ate the year.",
+      "jargon_bridge": [
+        {
+          "plain": "Bridge toll",
+          "term": "Stamp tax and commission",
+          "role": "Fixed friction on every buy and sell"
+        },
+        {
+          "plain": "Nudged a little worse",
+          "term": "Slippage",
+          "role": "Actual fill is worse than the screen price"
+        },
+        {
+          "plain": "Crossing daily",
+          "term": "High turnover",
+          "role": "More trades, more friction eating profit"
+        }
+      ],
+      "mnemonic": "Trade every day, tolls take their pay"
+    },
+    "interactive_toy": {
+      "archetype": "barbell_stress",
+      "title": "Friction Eats Profit Gauge",
+      "subtitle": "Remaining capital = (1 - cost) ^ turnover",
+      "output_label": "One-year friction loss",
+      "output_unit": "%",
+      "sliders": [
+        {
+          "id": "s1",
+          "label": "Turnover per year",
+          "min": 0,
+          "max": 240,
+          "step": 10,
+          "default": 50,
+          "unit": "times",
+          "weight": 0.003
+        },
+        {
+          "id": "s2",
+          "label": "Round-trip cost",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 30,
+          "unit": "bp",
+          "weight": 0.001
+        }
+      ],
+      "presets": [
+        {
+          "label": "Full turnover daily",
+          "values": {
+            "s1": 240,
+            "s2": 30
+          },
+          "note": "0.3% per trip; friction eats about 51.4%"
+        },
+        {
+          "label": "Low-turnover core",
+          "values": {
+            "s1": 10,
+            "s2": 30
+          },
+          "note": "Fewer crossings; friction eats about 3%"
+        }
+      ]
+    },
+    "tldr_a9": {
+      "hook": "Subtract friction before quoting returns.",
+      "plain_intuition": "Backtests assuming screen-price fills at zero cost invent profit. Real fills pay taxes, slippage, queues, and limit-lock no-fills.",
+      "metaphor": "Profit is cargo; friction is the toll."
+    },
+    "barbell_playbook": {
+      "core_80": {
+        "title": "80% steady compounding core",
+        "actions": [
+          "Keep yearly turnover under twenty",
+          "Charge at least 0.3% per round trip",
+          "Assume limit-lock days do not fill"
+        ],
+        "metrics_threshold": "Green: profitable after costs. Red: needs zero cost"
+      },
+      "spec_20": {
+        "title": "20% measured high-payoff speculation",
+        "asymmetric_setups": [
+          "Act only if expected move dwarfs friction",
+          "Trade only liquid, tight-spread names"
+        ],
+        "risk_cap": "Max loss 1.5% of net worth, no leverage",
+        "invalidation": "Stop if returns turn negative after real costs"
+      }
+    },
+    "war_story": {
+      "title": "Daily Turnover Halves Capital",
+      "year": "2024",
+      "signal_on_tape": "Round-trip cost about 0.3%, full turnover daily.",
+      "turning_point": "After 240 trading days only about 48.6% remains.",
+      "a9_takeaway": "Count the toll before crossing; skip bad trips."
+    },
+    "a9_checklist": [
+      {
+        "id": "m10_l02_c1",
+        "item": "Charge taxes and slippage",
+        "threshold": "At least 0.3% per trip"
+      },
+      {
+        "id": "m10_l02_c2",
+        "item": "Limit-lock and halt: no fill",
+        "threshold": "Assume unfilled"
+      },
+      {
+        "id": "m10_l02_c3",
+        "item": "Cap volume per bar",
+        "threshold": "Under 10% of volume"
+      },
+      {
+        "id": "m10_l02_c4",
+        "item": "Small orders: minimum fee",
+        "threshold": "Recompute true rate"
+      }
+    ],
+    "pitfalls": [
+      {
+        "retail_trap": "Screen price equals fill price",
+        "a9_lens": "Retest with worse, partial fills"
+      },
+      {
+        "retail_trap": "Commission looks tiny",
+        "a9_lens": "Minimum fee magnifies small orders"
+      },
+      {
+        "retail_trap": "Backtest buys limit-up stocks",
+        "a9_lens": "Queue tail: assume no fill"
+      }
+    ],
+    "playable_case": {
+      "title": "Tolls Eat Profit",
+      "codename": "Daily Bridge",
+      "briefing": "Your backtest return is spectacular, but never charged taxes or slippage.",
+      "initial_capital": 1000000,
+      "rounds": [
+        {
+          "round": 1,
+          "phase_label": "Round 1 - Zero-cost illusion",
+          "situation": "Backtest assumes full fills at close, zero cost.",
+          "signals": [
+            {
+              "label": "Backtest return",
+              "value": "80%",
+              "tone": "bull"
+            },
+            {
+              "label": "Trading cost",
+              "value": "0",
+              "tone": "warn"
+            },
+            {
+              "label": "Turnover",
+              "value": "Daily",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Retest charging 0.3% cost",
+              "detail": "Retest charging 0.3% cost",
+              "return_pct": 3.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Real returns appear."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Validate fills small live",
+              "detail": "Validate fills small live",
+              "return_pct": 5.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Trust real fill prices."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Launch full daily turnover",
+              "detail": "Launch full daily turnover",
+              "return_pct": -18.0,
+              "drawdown_pct": 22.0,
+              "feedback": "Tolls collected daily."
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "phase_label": "Round 2 - Limit-lock no fill",
+          "situation": "Strong stock locks limit-up; backtest assumes bought.",
+          "signals": [
+            {
+              "label": "Limit-up queue",
+              "value": "Huge",
+              "tone": "warn"
+            },
+            {
+              "label": "Backtest fill",
+              "value": "Full",
+              "tone": "bear"
+            },
+            {
+              "label": "Real queue",
+              "value": "Tail",
+              "tone": "bear"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Assume no fill on lock days",
+              "detail": "Assume no fill on lock days",
+              "return_pct": 2.0,
+              "drawdown_pct": 1.0,
+              "feedback": "Unfilled is not profit."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Trade only liquid names",
+              "detail": "Trade only liquid names",
+              "return_pct": 6.0,
+              "drawdown_pct": 3.0,
+              "feedback": "Avoid queue traps."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Keep assuming full fills",
+              "detail": "Keep assuming full fills",
+              "return_pct": -14.0,
+              "drawdown_pct": 18.0,
+              "feedback": "Paper fills deceive most."
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "phase_label": "Round 3 - Cut turnover",
+          "situation": "After costs, high frequency loses; low frequency wins.",
+          "signals": [
+            {
+              "label": "High-frequency net",
+              "value": "Negative",
+              "tone": "bear"
+            },
+            {
+              "label": "Low-frequency net",
+              "value": "Positive",
+              "tone": "bull"
+            },
+            {
+              "label": "Cost per trip",
+              "value": "0.3%",
+              "tone": "warn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "A",
+              "style": "core",
+              "label": "Run low-turnover core",
+              "detail": "Run low-turnover core",
+              "return_pct": 5.0,
+              "drawdown_pct": 2.0,
+              "feedback": "Fewer crossings keep profit."
+            },
+            {
+              "id": "B",
+              "style": "barbell",
+              "label": "Take only large moves",
+              "detail": "Take only large moves",
+              "return_pct": 9.0,
+              "drawdown_pct": 4.0,
+              "feedback": "Moves must beat friction."
+            },
+            {
+              "id": "C",
+              "style": "degen",
+              "label": "Trade harder to recover",
+              "detail": "Trade harder to recover",
+              "return_pct": -20.0,
+              "drawdown_pct": 25.0,
+              "feedback": "More trades, more tolls."
+            }
+          ]
+        }
+      ],
+      "reveal": {
+        "real_event": "A-share stamp tax and minimum commission turnover math",
+        "lesson_summary": "Only strategies profitable after friction deserve compounding.",
+        "historical_event": "A-share stamp tax and minimum commission turnover math",
+        "period": "2024",
+        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "what_actually_happened": "Only strategies profitable after friction deserve compounding.",
+        "archetypes": {
+          "core": {
+            "title": "Steady Compounding Gatekeeper",
+            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+          },
+          "barbell": {
+            "title": "A9 Barbell Hunter",
+            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+          },
+          "degen": {
+            "title": "High-Volatility Emotional Gambler",
+            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+          },
+          "mixed": {
+            "title": "Advanced Balanced Trader",
+            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+          }
+        }
+      }
+    },
+    "quiz": [
+      {
+        "id": "m10_l02_q1",
+        "scenario": "Daily full turnover at 0.3% cost: one year leaves about?",
+        "options": [
+          "90%",
+          "70%",
+          "About 49%",
+          "Almost unchanged"
+        ],
+        "correct_index": 2,
+        "explanation": "0.997 to the 240th power is about 48.6%."
+      },
+      {
+        "id": "m10_l02_q2",
+        "scenario": "Limit-lock day: backtest should assume what?",
+        "options": [
+          "Full fill",
+          "No fill or queue tail",
+          "Half-price fill",
+          "Bought yesterday"
+        ],
+        "correct_index": 1,
+        "explanation": "Limit-lock queues rarely fill in full."
+      },
+      {
+        "id": "m10_l02_q3",
+        "scenario": "Why do small orders cost more than headline commission?",
+        "options": [
+          "Stamp tax",
+          "Minimum fee",
+          "Slippage",
+          "Transfer fee"
+        ],
+        "correct_index": 1,
+        "explanation": "The minimum fee magnifies small-order rates."
+      }
+    ],
+    "flashcards": [
+      {
+        "id": "m10_l02_fc1",
+        "front": "Zero-cost backtest return is huge. First move?",
+        "back_answer": "Charge taxes and slippage, then look again.",
+        "back_mnemonic": "Tolls take their pay",
+        "back_action": "Retest at 0.3% per round trip"
+      },
+      {
+        "id": "m10_l02_fc2",
+        "front": "Backtest bought a limit-lock stock?",
+        "back_answer": "Probably fake fill; real queue is tail.",
+        "back_mnemonic": "Trade every day, tolls take pay",
+        "back_action": "Assume no fill and retest"
+      },
+      {
+        "id": "m10_l02_fc3",
+        "front": "Want daily turnover to recover losses?",
+        "back_answer": "More turnover means more friction eaten.",
+        "back_mnemonic": "Trade every day, tolls take pay",
+        "back_action": "Cut turnover; take large moves only"
+      }
+    ],
+    "comic_panel": {
+      "title": "One Picture: Bridge Tolls",
+      "caption": "Right stocks, ruined by tolls.",
+      "panels": [
+        {
+          "panel": 1,
+          "speaker": "Retail crowd",
+          "mood": "Blind greed",
+          "bubble": "Trade daily, chase limit-ups!"
+        },
+        {
+          "panel": 2,
+          "speaker": "Seasoned pro",
+          "mood": "Calm insight",
+          "bubble": "Did you count the tolls?"
+        },
+        {
+          "panel": 3,
+          "speaker": "Months later",
+          "mood": "Reversal",
+          "bubble": "He fed the bridge; I kept ninety."
+        }
+      ]
+    }
   }
 }
