@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "龙虎榜席位与主力资金追踪",
   "feynman": {
-    "hook_question": "涨停股人人抢，为何次日就核按钮？",
-    "everyday_scene": "夜市网红摊前排起长队，看似生意火爆。懂行的人掀帘一看：白天炒热气氛的托儿早已收钱走人，队里全是看了热搜赶来的路人。接手的人越杂、跑掉的人越精，第二天摊子准凉。看谁在排队，更要看谁已离场。",
+    "hook_question": "涨停股人人抢，为何次日容易低开？",
+    "everyday_scene": "夜市网红摊前排起长队，看似生意火爆。懂行的人掀帘一看：白天炒热气氛的人可能已经收钱离场，队里多了看了热搜赶来的路人。接手的人越杂、离场的人越集中，第二天摊子越容易凉，但这只是概率上升，不是必然。看谁在排队，更要看谁已离场、谁还会回来。",
     "jargon_bridge": [
       {
-        "plain": "掀帘看谁在买谁在走",
+        "plain": "掀帘看买卖双方名单",
         "term": "龙虎榜席位",
-        "role": "盘后披露买卖前五席位身份"
+        "role": "达到披露条件的证券在盘后公布买入、卖出金额前五席位；席位是交易通道，不等于最终受益人，同一席位可汇总许多客户"
       },
       {
-        "plain": "炒热气氛的托儿跑了",
-        "term": "游资出逃",
-        "role": "知名营业部卖出预示次日杀跌"
+        "plain": "炒热气氛的人可能离场",
+        "term": "游资席位卖出",
+        "role": "知名营业部卖出只是短线资金行为的概率线索，不能证明某个交易者身份或次日必然下跌，须看同一席位买卖净额与后续是否重复出现"
       },
       {
         "plain": "路人排队接手",
-        "term": "拉萨散户席位",
-        "role": "散户霸榜买入常是接盘信号"
+        "term": "散户主导席位",
+        "role": "历史上散户交易占比较高的席位集中买入，提示追涨拥挤与接盘风险上升，但仍是分类代理而非逐户身份识别"
       }
     ],
-    "mnemonic": "机构买是背书，散户买是接盘"
+    "mnemonic": "机构合力看持续，散户霸榜防接盘"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓只跟机构净买超1亿的标的",
-        "散户席位霸榜个股底仓零参与",
-        "结合北向净流入确认长线资金"
+        "席位信号必须归一化：逐席位计算买入减卖出的净额，机构席位合计净买入至少达到当日成交额3%且达到流通市值0.3%，至少3家机构席位净买入，最大单一买席不超过买入前五席位总额50%，且最近3次披露中至少2次保持机构净买入；股价5日涨幅超过15%或高于20日均线20%时不追",
+        "北向数据只用可观察代理：日度净买入已不再按旧口径披露，禁止把沪深港通成交额写成净流入；改看成交额20日均值变化、定期披露的北向持仓占流通股本变化和个股持仓集中度。融资杠杆同步检查：融资余额占流通市值低于5%为绿灯，5%-8%为黄灯，高于8%或5日融资余额增长超过10%为红灯，红灯时底仓不新增追涨仓位",
+        "执行只在次日集合竞价后确认：竞价涨幅超过3%不追，限价不超过信号日收盘价上方3%，单只试探仓不超过总净值3%；当日买入受T+1限制不能卖出，止损按隔夜跳空压力测算，下一交易日跌破入场价下方5%或机构席位转为合计净卖出时退出"
       ],
-      "metrics_threshold": "绿灯机构三家以上合力，红灯拉萨霸榜立即回避"
+      "metrics_threshold": "绿灯：机构净买入≥成交额3%且≥流通市值0.3%、至少3家机构、最大买席集中度≤50%、融资余额占流通市值<5%；黄灯：任一归一化指标未达标或融资占比5%-8%，只观察；红灯：散户主导席位占买入前五席位60%以上、机构合计净卖出或融资占比>8%，底仓回避。教学合成盲测案例（非真实个股）：信号日收盘20.00元，机构净买入占成交额4.2%和流通市值0.4%，次日竞价以20.40元成交，上涨2.0%，仓位为总净值3%；因T+1当日不能卖出，下一交易日以21.20元退出，毛收益3.92%，扣除佣金、税费与滑点合计0.15%后单笔净收益3.77%，对组合贡献约0.11个百分点。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "机构共振首日小仓跟随，赔率靠次日溢价与趋势延续",
-        "游资出逃散户接盘时小仓博次日低开回落"
+        "机构持续性跟随：满足机构净买入占成交额3%以上、占流通市值0.3%以上、至少3家机构且最近3次披露至少2次净买入时，次日竞价涨幅不超过3%才以不超过总净值3%试仓；竞价超过3%、开盘30分钟跌破竞价价或机构席位当日转卖时放弃或在可卖时退出",
+        "散户拥挤回避或对冲：散户主导席位占买入前五席位60%以上、游资或机构席位合计净卖出且融资余额5日增长超过10%时，优先减仓和回避；只有借券、成本、保证金与卖空规则全部确认后才可小仓做空，否则只买权利金不超过总净值0.75%的限定亏损看跌期权"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，投机仓分批限价，期权只买限定亏损",
-      "invalidation": "机构次日转卖出或席位结构逆转，立即离场"
+      "risk_cap": "单笔最大损失不超过总净值1.5%，单个席位信号仓位不超过总净值3%，仓位按至少8%的隔夜跳空压力损失反推；期权只买限定亏损合约且权利金计入同一风险上限",
+      "invalidation": "次日竞价涨幅超过3%仍追入、机构席位转为合计净卖出、散户主导席位占比升至60%以上、融资余额占流通市值超过8%、价格跌破入场价下方5%或借券被召回时立即退出或停止加仓，不得把席位标签当作确定身份或收益保证"
     }
   },
   "war_story": {
@@ -389,8 +389,10 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：托儿跑路与路人排队",
-    "caption": "看热闹的人接盘，看席位的人躲开",
+    "title": "一图秒懂：托儿离场与路人排队",
+    "caption": "看热闹的人次日接盘，看席位持续性的人先回避",
+    "left_label": "只看涨停热度",
+    "right_label": "看席位与持续性",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "游资卖了，散户在接盘。"
+        "bubble": "散户霸榜，我先回避。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "次日开盘结果",
         "mood": "真相反转",
-        "bubble": "他核按钮套牢，我躲开了。"
+        "bubble": "他次日低开套牢，我躲开了。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Institutional Seat Flow & Leverage Diagnostics",
     "feynman": {
-      "hook_question": "Everyone fights for the limit-up stock. Why does it gap down tomorrow?",
-      "everyday_scene": "A viral night-market stall has a long queue and looks like booming business. An insider lifts the curtain: the hired hype crew that whipped up the buzz has already taken its money and left, and the queue is all passersby who saw it trending. The more random the buyers and the savvier the sellers who left, the colder the stall tomorrow. Watch who is queuing, and even more, who has left.",
+      "hook_question": "Everyone fights for the limit-up stock. Why does it often gap down tomorrow?",
+      "everyday_scene": "A viral night-market stall has a long queue and looks like booming business. An insider lifts the curtain: the people who whipped up the buzz may already have taken their money and left, while passersby who saw it trending now fill the queue. The more crowded the late buyers and the more concentrated the sellers who left, the more likely the stall cools tomorrow, but that is a higher probability, not a certainty. Watch who is queuing, who has left, and who returns.",
       "jargon_bridge": [
         {
-          "plain": "Lifting the curtain on buyers and leavers",
+          "plain": "Lifting the curtain on both sides",
           "term": "Top-trader disclosure list (Dragon-Tiger List)",
-          "role": "After-close disclosure of the top five buy and sell seats"
+          "role": "Securities meeting disclosure triggers publish the top five buy and sell seats after the close; a seat is a trading channel, not the ultimate beneficial owner, and one seat can aggregate many clients"
         },
         {
-          "plain": "The hype crew slips away",
-          "term": "Hot-money exit",
-          "role": "Famous speculative seats selling warns of tomorrow's dump"
+          "plain": "The hype crew may have left",
+          "term": "Hot-money seat selling",
+          "role": "Selling through well-known speculative branches is only a probabilistic clue about short-term flow, not proof of a trader identity or a certain next-day fall; check each seat net of buys minus sells and whether it repeats"
         },
         {
           "plain": "Passersby queuing to take over",
           "term": "Retail-dominated brokerage seats",
-          "role": "Branches known for retail crowds dominating buying mark bag-holding"
+          "role": "Concentrated buying through branches historically associated with retail trading signals crowded chasing and bag-holding risk, but remains a classification proxy rather than account-level identification"
         }
       ],
-      "mnemonic": "Institutions endorse, retail gets left holding"
+      "mnemonic": "Institutions persist, retail crowds take the risk"
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Core follows only names with institutional net buying over 100 million",
-          "Zero core participation when retail seats dominate buying",
-          "Confirm long-term money with northbound net inflows"
+          "Normalize every seat signal: compute buys minus sells seat by seat and require aggregate institutional net buying of at least 3% of turnover and 0.3% of free-float market value, at least three institutional seats net buying, the largest buy seat at most 50% of top-five buy value, and institutional net buying in at least two of the latest three disclosures. Do not chase if the stock is up more than 15% in five sessions or more than 20% above its 20-day average",
+          "Use only observable northbound proxies: daily net buying is no longer disclosed in the old form, so never present Stock Connect turnover as net inflow. Track turnover versus its 20-day average, periodic northbound holdings as a share of free float, and holding concentration instead. Check leverage at the same time: margin balance below 5% of free-float market value is green, 5% to 8% is yellow, and above 8% or five-day margin growth above 10% is red, blocking new core chasing",
+          "Execute only after next-day auction confirmation: do not chase an auction gain above 3%, cap the limit price at 3% above the signal-day close, and cap one trial position at 3% of net worth. Shares bought that day cannot be sold until the next trading day under T+1, so size for overnight gap risk and exit on the next tradable session if price falls 5% below entry or institutional seats flip to aggregate net selling"
         ],
-        "metrics_threshold": "Green: three or more institutions buying together. Red: retail seats dominate, avoid at once."
+        "metrics_threshold": "Green: institutional net buying at least 3% of turnover and 0.3% of free-float value, at least three institutional seats, largest buy-seat concentration at most 50%, and margin balance below 5% of free-float value. Yellow: any normalized test fails or margin ratio is 5% to 8%, so observe only. Red: retail-dominated seats exceed 60% of top-five buying, institutions are aggregate net sellers, or margin ratio exceeds 8%, so the core avoids the name. Synthetic teaching blind case, not a real stock: signal-day close is 20.00, institutional net buying equals 4.2% of turnover and 0.4% of free-float value, next-day auction fills at 20.40 for a 2.0% gap, and position size is 3% of net worth. T+1 prevents a same-day sale; exit next session at 21.20 gives a 3.92% gross gain and 3.77% net gain after 0.15% commissions, taxes, and slippage, contributing about 0.11 percentage points to the portfolio."
       },
       "spec_20": {
-        "title": "The 20% Asymmetric Speculative Sleeve",
+        "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Follow institutional resonance small on day one; payoff rides next-day premium and trend",
-          "Fade small when hot money exits into retail bag-holding and a gap-down looms"
+          "Follow institutional persistence only when institutional net buying exceeds 3% of turnover and 0.3% of free-float value, at least three institutional seats participate, and at least two of the latest three disclosures show institutional net buying. Trial at most 3% of net worth only if the next-day auction gain is at most 3%; abandon or exit when tradable if the auction exceeds 3%, price breaks the auction price within 30 minutes, or institutional seats turn to selling",
+          "Avoid or hedge retail crowding when retail-dominated seats exceed 60% of top-five buying, hot-money or institutional seats are aggregate net sellers, and margin balance has grown more than 10% in five sessions. Short in small size only after borrow, cost, margin, and short-sale rules are confirmed; otherwise buy defined-loss puts with premium at most 0.75% of net worth"
         ],
-        "risk_cap": "Risk at most 1.5% of net worth per trade; split speculative limits, defined-loss options only",
-        "invalidation": "Exit if institutions flip to selling next day or seat structure reverses"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, one seat-signal position is capped at 3% of net worth, and size is derived from at least an 8% overnight gap stress loss; defined-loss option premium counts inside the same risk cap",
+        "invalidation": "Exit or stop adding immediately if entry would require chasing an auction gain above 3%, institutional seats flip to aggregate net selling, retail-dominated seats rise above 60% of top-five buying, margin balance exceeds 8% of free-float value, price falls 5% below entry, or borrow is recalled; never treat a seat label as certain identity or a return guarantee"
       }
     },
     "war_story": {
@@ -809,7 +811,9 @@
     ],
     "comic_panel": {
       "title": "One Picture: Hype Crew Gone, Crowd Queuing",
-      "caption": "Spectators take the bag; seat-watchers step aside",
+      "caption": "Spectators take the next-day bag; seat-persistence watchers step aside",
+      "left_label": "Chases limit-up heat",
+      "right_label": "Checks seats and persistence",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Hot money sold. Retail is bag-holding."
+          "bubble": "Retail seats dominate. I step aside."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Next-day open",
           "mood": "Reversal",
-          "bubble": "He got dumped on. I stepped aside."
+          "bubble": "He gapped down trapped. I avoided it."
         }
       ]
     }
