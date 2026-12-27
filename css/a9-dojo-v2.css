@@ -52,7 +52,8 @@
   --a9v2-accent-hover: var(--accent-hover, #93c5fd);
   --a9v2-accent-soft: var(--accent-soft, rgba(96, 165, 250, 0.12));
   --a9v2-accent-border: var(--accent-border, rgba(96, 165, 250, 0.3));
-  --a9v2-accent-fg: var(--btn-primary-text, #09090b);
+  --btn-primary-text: #09090b;
+ --a9v2-accent-fg: #09090b;
 
   --a9v2-green: var(--status-emerald, #2dd4bf);
   --a9v2-green-soft: var(--status-emerald-soft, rgba(45, 212, 191, 0.12));
