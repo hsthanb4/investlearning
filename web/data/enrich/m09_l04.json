@@ -5,25 +5,25 @@
   "title_zh": "企业分拆上市与破净烟蒂股投资",
   "feynman": {
     "hook_question": "钱包比整家店还贵，谁在贱卖？",
-    "everyday_scene": "大商场把小店分给股东，大机构嫌小店太小不合规矩，开门第一周就无脑抛售。店里现金比售价还多，你低价接下，等抛售结束，价格慢慢回到真实身价。",
+    "everyday_scene": "大商场把小店分给股东，有些大机构因规模或规则限制卖出。店里现金看似比售价还多，但还要扣欠款、租约、税费和未来烧钱。先把账算清，再决定是不是便宜。",
     "jargon_bridge": [
       {
         "plain": "大商场分小店",
         "term": "企业分拆上市",
-        "role": "子公司独立上市并派发给股东"
+        "role": "子公司独立上市并派发给股东；须核对派发比例、承接债务、税务状态和管理层激励"
       },
       {
-        "plain": "嫌太小无脑抛售",
+        "plain": "嫌太小被迫卖",
         "term": "机构契约性抛售",
-        "role": "市值太小不在白名单被迫卖出"
+        "role": "只有指数剔除、投资授权限制和异常成交量得到验证时，才可称为被迫抛售；小市值本身不证明低估"
       },
       {
-        "plain": "现金比售价多",
-        "term": "净现金高于市值",
-        "role": "清算价值提供极高安全边际"
+        "plain": "现金多还要扣欠账",
+        "term": "格雷厄姆净流动资产价值NCAV",
+        "role": "NCAV等于流动资产减全部负债；经典纪律是股价不高于每股NCAV的三分之二。净现金高于市值不等于清算安全"
       }
     ],
-    "mnemonic": "分拆小店被嫌弃，现金多过价就捡"
+    "mnemonic": "分拆先查抛售，净值打折再捡"
   },
   "interactive_toy": {
     "archetype": "barbell_stress",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "只买净现金接近或高于市值的标的",
-        "至少分散十只烟蒂股等权持有",
-        "用清算价值打折后仍便宜才入选"
+        "净现金与NCAV分开算：NCAV等于流动资产减全部负债，入选价不高于每股NCAV的三分之二。清算折价只调整资产端与增量成本：应收账款按可回收性折价、存货按可变现性折价，剔除受限或存疑现金，并另扣未计入负债的表外承诺、关停成本、增量税费和预计烧钱；已计入全部负债的债务、租赁、养老金缺口和少数股东权益不得重复扣除",
+        "只选现金可核验、烧钱受控、治理可接受且有催化的标的，催化包括回购、资产出售、收购或清算。至少分散10只等权持有，单只仓位与压力损失同时受限",
+        "分拆标的逐项核验指数剔除、投资授权限制、派发比例、预发行交易、承接债务、税务状态、内部人持股与激励，并比较抛售量与正常流动性；证据不足时只称低估候选，不称机构被迫抛售"
       ],
-      "metrics_threshold": "绿灯净现金≥市值，红灯持续烧钱无催化"
+      "metrics_threshold": "绿灯：股价≤每股NCAV的三分之二、资产打折后清算价值仍高于市值、现金可核验、烧钱受控且有催化。红灯：持续烧钱、无催化、治理存疑、现金受限或退市风险上升。合成教学篮子而非真实市场回测：假设2024年1月2日至2026年1月2日，从满足股价≤NCAV三分之二的模拟样本中取20只等权标的，每只占净值1.5%，平均入场价为NCAV的58%。预设单只收益依次为-100%、-100%、-80%、-45%、-30%、-15%、-5%、0%、8%、15%、21%、30%、42%、55%、70%、90%、110%、140%、180%、240%，其中2只退市归零、1只造假跌80%；中位收益18%，平均收益31.3%，最差-100%。假设中途组合最大回撤6.2%净值，扣每只0.5%交易成本后，组合净贡献约9.2%净值。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "分拆首周机构抛售最猛时分批接",
-        "管理层大额持股且有回购催化时加仓"
+        "分拆首周只有在指数剔除、授权限制和异常成交量均获验证，且资产打折后清算价值仍高于市值时，才分批接货；不得仅凭首周下跌判断抛售见顶",
+        "管理层大额持股并出现回购、资产出售、收购或清算催化时才考虑加仓；加仓后仍须满足单只压力损失上限"
       ],
-      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆",
-      "invalidation": "现金被烧光、造假或退市风险立即离场"
+      "risk_cap": "单只最大压力亏损≤总净值1.5%，全部烟蒂与分拆组合压力亏损≤总净值6%，不用杠杆，不用未确认借券对冲。",
+      "invalidation": "现金被烧穿打折清算价值、审计或治理造假、退市风险显著上升、催化消失，或承接债务与税务成本高于入场假设时，立即离场。"
     }
   },
   "war_story": {
@@ -390,25 +390,27 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：被嫌弃的小店",
-    "caption": "机构扔掉的，可能是钱包",
+    "caption": "机构扔掉的，可能是钱包，也可能是账。",
+    "left_label": "嫌小抛售",
+    "right_label": "先算清算账",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目轻视",
         "bubble": "太小了，快扔掉！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "现金比售价还多啊。"
+        "bubble": "先扣欠账，再看现金。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "组合复盘",
         "mood": "真相反转",
-        "bubble": "他扔钱包，我捡翻倍。"
+        "bubble": "有退市，也有组合正收益。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Corporate Spinoffs & Net-Net Deep Value Arbitrage",
     "feynman": {
       "hook_question": "The wallet is worth more than the shop. Who is dumping it?",
-      "everyday_scene": "A big mall hands a small shop to its shareholders. Big institutions say it is too small to fit their rules and dump it in week one. The till holds more cash than the asking price. You buy cheap, wait for the dumping to end, and price drifts back to real worth.",
+      "everyday_scene": "A big mall hands a small shop to its shareholders. Some institutions sell because of size or mandate limits. Cash in the till may exceed the asking price, but debts, leases, taxes, and future cash burn still come first. Finish the ledger before calling it cheap.",
       "jargon_bridge": [
         {
           "plain": "Mall hands out a small shop",
           "term": "Corporate spinoff",
-          "role": "Subsidiary lists separately, distributed to shareholders"
+          "role": "A subsidiary lists separately and is distributed to shareholders; verify distribution ratio, allocated debt, tax status, and management incentives"
         },
         {
-          "plain": "Too small, dumped blindly",
+          "plain": "Too small, forced to sell",
           "term": "Institutional forced selling",
-          "role": "Market cap too small for mandates; holders must sell"
+          "role": "Call it forced selling only after verifying index deletion, mandate limits, and abnormal volume. Small market cap alone does not prove undervaluation"
         },
         {
-          "plain": "More cash than the price",
-          "term": "Net cash above market cap",
-          "role": "Liquidation value gives a huge margin of safety"
+          "plain": "Cash first, debts deducted",
+          "term": "Graham net current asset value, NCAV",
+          "role": "NCAV equals current assets minus total liabilities. Classic discipline requires price no higher than two-thirds of NCAV per share. Net cash above market cap is not automatic liquidation safety"
         }
       ],
-      "mnemonic": "Spun-off shop they scorn; cash above price, pick it up"
+      "mnemonic": "Check forced selling first. Haircut value, then pick."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Only names with net cash near or above market cap",
-          "Hold at least ten cigar-butt stocks, equal weight",
-          "Qualify only if still cheap after liquidation haircuts"
+          "Separate net cash from NCAV: NCAV equals current assets minus total liabilities, and entry price must be no higher than two-thirds of NCAV per share. Liquidation haircuts adjust only asset values and incremental costs: discount receivables for collectability and inventory for realizability, exclude restricted or doubtful cash, and deduct off-balance-sheet commitments, wind-down costs, incremental taxes, and expected cash burn not already recognized. Never subtract debt, leases, pension deficits, or minority interests twice when they are already inside total liabilities",
+          "Select only verified cash, controlled burn, acceptable governance, and a catalyst such as buyback, asset sale, takeover, or liquidation. Hold at least ten names equal-weighted, with both position size and stressed loss capped",
+          "For spinoffs, verify index deletion, mandate limits, distribution ratio, when-issued trading, allocated debt, tax status, insider ownership, incentives, and selling volume versus normal liquidity. Without evidence, call it an undervaluation candidate, not forced institutional selling"
         ],
-        "metrics_threshold": "Green: net cash at least market cap; Red: persistent cash burn, no catalyst"
+        "metrics_threshold": "Green: price no higher than two-thirds of NCAV per share, asset-haircut liquidation value still above market cap, verified cash, controlled burn, and a catalyst. Red: persistent burn, no catalyst, doubtful governance, restricted cash, or rising delisting risk. Synthetic teaching basket, not a real-market backtest: assume 2024-01-02 to 2026-01-02, 20 equal-weighted simulated names passing price no higher than two-thirds of NCAV, each 1.5% of net worth, average entry at 58% of NCAV. Preset single-name returns are -100%, -100%, -80%, -45%, -30%, -15%, -5%, 0%, 8%, 15%, 21%, 30%, 42%, 55%, 70%, 90%, 110%, 140%, 180%, and 240%, including two delistings to zero and one fraud down 80%; median return is 18%, mean return 31.3%, worst -100%. Assume interim portfolio maximum drawdown of 6.2% of net worth. After 0.5% transaction cost per name, net portfolio contribution is about 9.2% of net worth."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Sleeve",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Buy in tranches during week-one institutional dumping",
-          "Add when management owns heavily and buybacks catalyze"
+          "Buy spinoffs in tranches during week one only when index deletion, mandate limits, and abnormal volume are verified and asset-haircut liquidation value remains above market cap. Never infer selling exhaustion from a first-week price fall alone",
+          "Consider adding only when management ownership is substantial and a buyback, asset sale, takeover, or liquidation catalyst appears. After adding, stressed single-name loss must still respect the cap"
         ],
-        "risk_cap": "Worst loss per name capped at 1.5% of net worth, no leverage",
-        "invalidation": "Exit at once if cash burns away, fraud appears, or delisting threatens"
+        "risk_cap": "Maximum stressed loss is 1.5% of net worth per name and 6% of net worth across the cigar-butt and spinoff basket. No leverage and no hedging with unconfirmed borrow.",
+        "invalidation": "Exit immediately when cash burn breaches asset-haircut liquidation value, audit or governance fraud appears, delisting risk rises materially, the catalyst disappears, or allocated debt and tax costs exceed entry assumptions."
       }
     },
     "war_story": {
@@ -809,7 +811,9 @@
     ],
     "comic_panel": {
       "title": "One Picture: The Scorned Shop",
-      "caption": "What institutions throw away may be a wallet",
+      "caption": "Institutions may throw away a wallet, or a ledger.",
+      "left_label": "Dumps the small shop",
+      "right_label": "Checks liquidation math",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Cash exceeds the asking price."
+          "bubble": "Deduct debts before counting cash."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Basket review",
           "mood": "Reversal",
-          "bubble": "He threw a wallet. I doubled."
+          "bubble": "Some delisted. The basket still gained."
         }
       ]
     }
