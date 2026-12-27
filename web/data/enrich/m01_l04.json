@@ -5,22 +5,22 @@
   "title_zh": "汇率机制与跨境资本流动",
   "feynman": {
     "hook_question": "好公司没变差，为何被外资砸？",
-    "everyday_scene": "两个村子各开一家钱庄，东村存钱利息五分，西村只有一分。村民自然把钱搬去东村，西村钱庄门口排起取钱长队，好铺子也被迫贱卖筹钱。钱往利息高的地方流，汇率就是搬钱的桥价。",
+    "everyday_scene": "桥西的美元钱庄存钱利息五分，桥东的人民币钱庄只有一分。村民自然把钱从东村搬去西村，东村钱庄门口排起取钱长队，好铺子也被迫贱卖筹钱。钱往利息高的地方流，汇率就是搬钱的桥价。",
     "jargon_bridge": [
       {
-        "plain": "东村利息更高",
+        "plain": "西村美元利息更高",
         "term": "中美利差倒挂",
-        "role": "美元无风险收益虹吸全球资金"
+        "role": "中国10年期国债收益率低于美国，美元无风险收益虹吸全球资金"
       },
       {
-        "plain": "村民搬钱过桥",
+        "plain": "村民搬钱向西过桥",
         "term": "跨境资本流动",
-        "role": "套息资金借低息投高息资产"
+        "role": "资金借低息货币、投高息资产，汇率随供求移动"
       },
       {
         "plain": "好铺子被贱卖",
         "term": "北向资金提款机",
-        "role": "外资砍核心资产换回美元"
+        "role": "外资卖出流动性最好的核心资产，换回美元离场"
       }
     ],
     "mnemonic": "利差倒挂钱西流，贬值期躲提款机"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "利差倒挂超150bp，底仓切高股息防御",
-        "北向连续5日净流出，降外资重仓股",
-        "汇率企稳利差收窄，再分批回核心资产"
+        "定义利差=中国10年期国债收益率-美国10年期国债收益率，数据源为中债估值与FRED DGS10，美元兑人民币用FRED DEXCHUS，美元指数用ICE DXY；美股收盘后更新，次一亚洲交易时段执行。权重顺序为外资重仓核心股/高股息防御/债券/现金，合计80%",
+        "红灯：利差<-150bp，且美元兑人民币>7.30或DXY>105，权重15/40/15/10；黄灯：利差-150bp至-50bp，权重30/30/10/10；绿灯：利差>-50bp、美元兑人民币<7.20且DXY<103并连续20个交易日成立，权重45/20/10/5",
+        "数据限制：北向资金日度净买入已不再按旧口径披露，禁止用成交额冒充净流向。改用可观察代理：沪深港通成交额20日均值相对60日均值、季度北向持仓变化、人民币中间价与即期价偏离、离岸在岸价差；离岸价弱于在岸超过300个基点且中间价偏离扩大时，按红灯处理"
       ],
-      "metrics_threshold": "绿灯利差收窄汇率稳，红灯倒挂贬值双压"
+      "metrics_threshold": "红灯：中美10年利差<-150bp且美元兑人民币>7.30或DXY>105；绿灯：利差>-50bp、美元兑人民币<7.20、DXY<103并连续20个交易日成立。盲测案例（先决策、后揭晓）：2023-10-27中国10年期国债收益率约2.72%、美国10年期4.84%，利差约-212bp，美元兑人民币7.3171，DXY约106.6，判定红灯；核心80%采用外资重仓核心股15/高股息防御40/债券15/现金10，投机20%采用高股息10+现金10。随后至2024-01-12，以ETF周收盘价为代理，沪深300约-7.3%，中证红利约-2.7%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "贬值末期外资砸出折价核心资产小仓承接",
-        "利差见顶美元转弱时博外资回流反弹"
+        "红灯末期仅当美元兑人民币连续10个交易日不再创新高、离岸在岸价差收窄至150个基点以内时，用投机仓最多10个百分点分批承接被外资砸出折价的核心资产",
+        "利差由<-150bp收窄至>-100bp、DXY跌破103且人民币中间价偏离收窄时，用投机仓最多10个百分点博外资回流反弹"
       ],
       "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
-      "invalidation": "贬值加速且外资流出扩大，立即离场"
+      "invalidation": "美元兑人民币突破7.35、DXY突破107、离岸价弱于在岸超过500个基点，或利差重新跌破-200bp，立即退出投机仓并回到红灯权重"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：搬钱过桥",
     "caption": "抄底提款机的人套牢，躲防御的人保本",
+    "left_label": "抄底外资提款机",
+    "right_label": "躲进高股息防御",
     "panels": [
       {
         "panel": 1,
@@ -424,25 +426,25 @@
     "title": "FX Mechanics, Interest Rate Differentials & Capital Flows",
     "feynman": {
       "hook_question": "Great companies did not get worse. Why are foreigners dumping them?",
-      "everyday_scene": "Two villages each run a money shop. The east village pays five percent on deposits; the west village pays only one. Naturally, villagers carry their money east, queues form to withdraw from the west shop, and even good stores there are forced to sell cheap to raise cash. Money flows toward higher interest, and the exchange rate is the price of crossing.",
+      "everyday_scene": "West of the bridge, the dollar money shop pays five percent on deposits. East of the bridge, the renminbi money shop pays only one. Naturally, villagers carry money from east to west, queues form to withdraw from the eastern shop, and even good stores there are forced to sell cheap to raise cash. Money flows toward higher interest, and the exchange rate is the price of crossing.",
       "jargon_bridge": [
         {
-          "plain": "East village pays more interest",
-          "term": "US-China rate differential inversion",
-          "role": "Risk-free dollar yields siphon global capital"
+          "plain": "West-side dollar interest is higher",
+          "term": "China-US yield differential inversion",
+          "role": "China's 10-year yield sits below the US 10-year yield, so risk-free dollar returns siphon global capital"
         },
         {
-          "plain": "Villagers carrying money across the bridge",
+          "plain": "Villagers carry money west across the bridge",
           "term": "Cross-border capital flows",
-          "role": "Carry money borrows cheap and buys high-yield assets"
+          "role": "Capital borrows in low-yield currencies and buys high-yield assets while exchange rates adjust"
         },
         {
           "plain": "Good stores forced to sell cheap",
           "term": "Foreign selling as a cash machine (ATM effect)",
-          "role": "Foreigners sell core holdings to withdraw dollars, whatever the quality"
+          "role": "Foreigners sell their most liquid core holdings to withdraw dollars, whatever the quality"
         }
       ],
-      "mnemonic": "When dollar rates win, foreign money leaves; do not catch its selling"
+      "mnemonic": "When dollar yields climb, foreign bids decline"
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "80% steady compounding core",
         "actions": [
-          "If inversion exceeds 150bp, switch core to high-dividend defensives",
-          "After five straight days of northbound outflows, cut foreign-heavy names",
-          "When FX stabilizes and the gap narrows, scale back into core assets"
+          "Define the spread as China's 10-year government bond yield minus the US 10-year Treasury yield. Sources: ChinaBond valuation yields, FRED DGS10 for the US yield, FRED DEXCHUS for USD/CNY, and ICE DXY for the dollar index. Update after the US close and act in the next Asian session. Weights are foreign-heavy core equities/high-dividend defensives/bonds/cash and sum to 80%",
+          "Red: spread below -150 basis points and either USD/CNY above 7.30 or DXY above 105, weights 15/40/15/10. Yellow: spread from -150 to -50 basis points, weights 30/30/10/10. Green: spread above -50 basis points, USD/CNY below 7.20, and DXY below 103 for 20 consecutive sessions, weights 45/20/10/5",
+          "Data limitation: daily northbound net buying is no longer disclosed in the old form, so never present Stock Connect turnover as net flow. Use observable proxies instead: 20-day versus 60-day Stock Connect turnover, quarterly northbound holdings changes, deviation between the CNY central parity and spot rate, and the offshore-onshore CNY spread. Treat the signal as Red if offshore CNY is more than 300 pips weaker than onshore CNY while the fixing deviation widens"
         ],
-        "metrics_threshold": "Green: gap narrowing, FX stable. Red: inversion plus depreciation pressure."
+        "metrics_threshold": "Red: China-US 10-year spread below -150 basis points and either USD/CNY above 7.30 or DXY above 105. Green: spread above -50 basis points, USD/CNY below 7.20, and DXY below 103 for 20 consecutive sessions. Blind case, decision before outcome: on 2023-10-27, China's 10-year yield was about 2.72% and the US 10-year yield was 4.84%, giving a spread near -212 basis points; USD/CNY was 7.3171 and DXY was about 106.6, so the signal was Red. Core 80% allocation: foreign-heavy core equities 15, high-dividend defensives 40, bonds 15, cash 10; tactical 20%: high-dividend defensives 10 plus cash 10. By 2024-01-12, using weekly ETF closes as proxies, the CSI 300 had returned about -7.3% and the CSI Dividend Index about -2.7%."
       },
       "spec_20": {
         "title": "20% controlled high-payoff speculation",
         "asymmetric_setups": [
-          "Small long in discounted core assets late in depreciation",
-          "Bet on foreign-return rebound when the gap peaks and dollars soften"
+          "Late in a Red regime, allocate at most 10 percentage points of the tactical sleeve to discounted core assets only after USD/CNY makes no new high for 10 consecutive sessions and the offshore-onshore spread narrows inside 150 pips",
+          "Allocate at most 10 percentage points to a foreign-return rebound only after the spread narrows from below -150 basis points to above -100 basis points, DXY falls below 103, and the CNY fixing deviation narrows"
         ],
         "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
-        "invalidation": "Exit at once if depreciation accelerates and outflows widen"
+        "invalidation": "Exit tactical positions and return to Red weights if USD/CNY breaks above 7.35, DXY breaks above 107, offshore CNY trades more than 500 pips weaker than onshore CNY, or the spread falls back below -200 basis points"
       }
     },
     "war_story": {
@@ -810,6 +812,8 @@
     "comic_panel": {
       "title": "Carrying Money Across the Bridge",
       "caption": "Dip-buyers catching foreign selling get trapped; defensive dodgers keep capital",
+      "left_label": "Catches foreign selling",
+      "right_label": "Hides in dividend defensives",
       "panels": [
         {
           "panel": 1,
