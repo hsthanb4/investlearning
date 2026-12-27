@@ -81,11 +81,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓按百分比风险贡献配置，单资产风险贡献不超过40%，股票、债券、商品与现金的目标风险贡献须预先写明；协方差用过去36个月月收益估计并做Ledoit-Wolf收缩，单资产资金权重限制在5%至60%，股票资金通常控制在15%至25%，不得为追求等风险无限加债券",
-        "无杠杆版本接受较低波动与较低预期收益；若用杠杆把年化波动目标提高到10%，总敞口上限为净值的1.5倍，融资成本按借款部分乘实际利率逐日计入，预留至少20%净值现金或短债应对保证金追缴，组合回撤达到10%时先降杠杆再谈再平衡",
+        "底仓按百分比风险贡献配置，单资产风险贡献不超过40%，股票、债券、商品与现金的目标风险贡献预先写明。协方差使用截至调仓日前一交易日的过去36个月月度对数总收益，Ledoit-Wolf收缩目标为缩放单位矩阵；任一资产缺失的月份整行删除，至少保留30个月，价格陈旧超过5个交易日的资产当期剔除。优化器为只做多、权重和为100%、单资产资金权重5%至60%，目标是最小化实际与目标风险份额差的平方和；若等风险在边界内不可行，选择偏差最小的可行解并报告剩余偏差，绝不突破权重边界或临时加杠杆强行等险",
+        "无杠杆版本只持有现货或全额付款基金，接受较低波动与较低预期收益，现金按实际短期国债收益计入并单列现金拖累。杠杆版本与无杠杆版本分开记账：总敞口不超过净值1.5倍，融资成本按借款余额乘隔夜担保融资利率加合同利差逐日计提，利差、初始保证金、维持保证金和追缴时限以经纪商或交易对手书面条款为准；期货按季度展期并计入买卖价差、佣金与基差，互换计入重置融资利差和抵押品收益，抵押现金收益不得重复计算。预留至少20%净值现金或短债。组合自高水位回撤达到10%时，依次取消新增风险、按风险贡献比例把总敞口降至1.0倍以内、把波动目标降至7.5%，完成降杠杆后才允许再平衡；回撤收窄至5%以内且保证金缓冲恢复后才分两步恢复",
         "每季度重算波动、相关性与风险贡献；任一资产百分比风险贡献偏离目标超过5个百分点，或资金权重偏离目标超过5个百分点时再平衡。股债60日相关性连续20个交易日高于0.50且通胀上升时，主动降低总风险预算，不假设债券必然对冲股票"
       ],
-      "metrics_threshold": "绿灯：单资产风险贡献≤40%、组合年化波动≤10%、总敞口≤1.5倍。黄灯：单资产风险贡献40%至55%或股债相关性持续高于0.50。红灯：单资产风险贡献>70%、组合波动>14%、保证金缓冲低于20%净值。盲测历史案例：2021年12月31日设定无杠杆风险平价教学组合为股票20%、债券60%、黄金20%，2022年不调仓、无融资成本、年内换手为0；按股票含股息收益约-18.0%、10年期美国国债约-17.8%、黄金约0.6%估算，组合全年约-14.2%。同年60%股票加40%债券约-18.0%。这说明通胀冲击下股债同跌时风险平价仍会明显亏损；年度收益不能推出年内最大回撤和实现波动，实盘评估必须用月度或日度净值另行计算。"
+      "metrics_threshold": "绿灯：单资产风险贡献不超过40%、组合年化波动不超过10%、总敞口不超过1.5倍。黄灯：单资产风险贡献40%至55%或股债相关性持续高于0.50。红灯：单资产风险贡献超过70%、组合波动超过14%、保证金缓冲低于20%净值。盲测历史案例：2021年12月31日收盘设定无杠杆教学组合为20%美元标普500指数基金SPY、60%美元7至10年期美国国债基金IEF、20%美元黄金信托GLD，2022年不调仓、无融资、年内换手为0；三者均用复权收盘价，股息和票息按基金总回报口径再投资，基金费用已反映在净值中，IEF久期约7年而非单只10年期国债。截至2022年12月30日收盘，SPY约跌18.2%、IEF约跌15.2%、GLD约跌0.8%，组合约跌12.9%；同口径60% SPY加40% IEF约跌17.0%。年度收益不能推出年内最大回撤和实现波动，实盘评估必须用月度或日度净值另行计算。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -93,8 +93,8 @@
         "低波动跨式期权：标的30日隐含波动率低于过去3年10分位、未来30天有明确催化事件、跨式组合盈亏平衡移动小于过去同类事件中位移动时买入，预期赔率至少3比1，权利金全额计入风险上限",
         "相关性回归：股债60日相关性高于0.80且处于过去3年95分位以上、通胀同比连续2个月回落、债券价格停止创新低后，分批恢复债券风险预算或买入限定亏损看涨期权，预期赔率至少3比1"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，投机仓总敞口≤总净值20%；期权权利金预付，不使用保证金杠杆。",
-      "invalidation": "债券年化波动较入场时翻倍、股债相关性维持0.80以上超过60个交易日、通胀重新加速，或组合回撤达到10%时降低风险预算并退出相关性回归交易。"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%，投机仓总敞口不超过总净值20%；期权权利金预付，不使用保证金杠杆。",
+      "invalidation": "债券年化波动较入场时翻倍、股债相关性维持0.80以上超过60个交易日、通胀重新加速，或组合回撤达到10%时先降杠杆、再降低风险预算并退出相关性回归交易。"
     }
   },
   "war_story": {
@@ -502,11 +502,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Allocate by percentage risk contribution, cap any one asset at 40% of portfolio risk, and state target risk contributions for equities, bonds, commodities, and cash in advance. Estimate covariance from the prior 36 monthly returns with Ledoit-Wolf shrinkage, bound each asset between 5% and 60% of capital, normally keep equity capital between 15% and 25%, and never add bonds without limit merely to force equal risk",
-          "Accept lower volatility and lower expected return in the unlevered version. If leverage raises the annualized volatility target to 10%, cap gross exposure at 1.5 times net worth, charge financing cost daily on the borrowed portion at the actual rate, hold at least 20% of net worth in cash or short-term bonds for margin calls, and deleverage before rebalancing after a 10% portfolio drawdown",
+          "Allocate by percentage risk contribution, cap any one asset at 40% of portfolio risk, and state target risk contributions in advance. Estimate covariance from 36 monthly log total returns ending the session before rebalancing, using Ledoit-Wolf shrinkage toward a scaled identity matrix. Delete any month missing an asset, require at least 30 aligned months, and exclude assets with prices stale for more than five sessions. The optimizer is long-only, weights sum to 100%, each capital weight stays between 5% and 60%, and the objective minimizes squared deviations between actual and target risk shares. If equal risk is infeasible inside the bounds, choose the feasible solution with the smallest deviation and report the residual gap; never breach bounds or add leverage merely to force equality",
+          "Keep unlevered and levered implementations in separate ledgers. The unlevered version holds fully paid securities or funds, accepts lower volatility and expected return, credits cash at its actual Treasury-bill yield, and reports cash drag separately. The levered version caps gross exposure at 1.5 times net worth. Financing accrues daily on borrowed balance at the overnight secured funding rate plus the contractual spread; spread, initial margin, maintenance margin, and call deadlines follow written broker or counterparty terms. Quarterly futures rolls include bid-ask spread, commissions, and basis; swaps include reset financing spread and collateral yield without double counting. Hold at least 20% of net worth in cash or short-term bonds. At a 10% drawdown from the high-water mark, first cancel new risk, then reduce gross exposure to no more than 1.0 times net worth in proportion to risk contribution, then lower the volatility target to 7.5%; rebalance only after deleveraging. Restore exposure in two steps only after drawdown narrows inside 5% and the margin buffer is rebuilt",
           "Recalculate volatility, correlation, and risk contributions quarterly. Rebalance when percentage risk contribution drifts more than 5 percentage points from target or capital weight drifts more than 5 percentage points. When 60-day stock-bond correlation stays above 0.50 for 20 consecutive sessions while inflation rises, cut the total risk budget instead of assuming bonds must hedge equities"
         ],
-        "metrics_threshold": "Green: single-asset risk contribution no higher than 40%, annualized portfolio volatility no higher than 10%, and gross exposure no higher than 1.5 times net worth. Yellow: single-asset risk contribution between 40% and 55%, or persistent stock-bond correlation above 0.50. Red: single-asset risk contribution above 70%, portfolio volatility above 14%, or margin buffer below 20% of net worth. Blind historical case: on December 31, 2021, set an unlevered teaching risk-parity portfolio at 20% equities, 60% bonds, and 20% gold, with no 2022 rebalancing, no financing cost, and zero intra-year turnover. Using approximate 2022 returns of -18.0% for equities with dividends, -17.8% for 10-year United States Treasuries, and 0.6% for gold gives about -14.2% for the year, versus about -18.0% for 60% equities and 40% bonds. Risk parity still loses heavily when inflation makes stocks and bonds fall together. Annual returns cannot establish intra-year maximum drawdown or realized volatility; live evaluation must calculate both from monthly or daily net asset values."
+        "metrics_threshold": "Green: single-asset risk contribution no higher than 40%, annualized portfolio volatility no higher than 10%, and gross exposure no higher than 1.5 times net worth. Yellow: single-asset risk contribution between 40% and 55%, or persistent stock-bond correlation above 0.50. Red: single-asset risk contribution above 70%, portfolio volatility above 14%, or margin buffer below 20% of net worth. Blind historical case: at the December 31, 2021 close, set an unlevered teaching portfolio at 20% SPY, a United States dollar S&P 500 fund; 60% IEF, a United States dollar 7-to-10-year Treasury fund; and 20% GLD, a United States dollar gold trust. Hold through 2022 with no rebalancing, financing, or intra-year turnover. Use adjusted closing prices with dividends and coupons reinvested under each fund total-return convention and fund fees already reflected in net asset value; IEF duration is about seven years, not a single 10-year Treasury. Through the December 30, 2022 close, SPY fell about 18.2%, IEF about 15.2%, and GLD about 0.8%, giving a portfolio loss near 12.9%, versus about 17.0% for 60% SPY and 40% IEF on the same basis. Annual returns cannot establish intra-year maximum drawdown or realized volatility; live evaluation must calculate both from monthly or daily net asset values."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -515,7 +515,7 @@
           "Correlation mean reversion: restore bond risk budget in tranches or buy defined-loss calls only after 60-day stock-bond correlation exceeds 0.80 and its three-year 95th percentile, year-over-year inflation falls for two consecutive months, and bond prices stop making new lows. Require expected payoff of at least 3 to 1"
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and speculative gross exposure is capped at 20% of net worth. Option premium is paid upfront with no margin leverage.",
-        "invalidation": "Reduce the risk budget and exit correlation-reversion trades if bond annualized volatility doubles from entry, stock-bond correlation remains above 0.80 for more than 60 trading days, inflation reaccelerates, or portfolio drawdown reaches 10%."
+        "invalidation": "Deleverage first, then reduce the risk budget and exit correlation-reversion trades if bond annualized volatility doubles from entry, stock-bond correlation remains above 0.80 for more than 60 trading days, inflation reaccelerates, or portfolio drawdown reaches 10%."
       }
     },
     "war_story": {
