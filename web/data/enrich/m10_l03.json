@@ -10,17 +10,17 @@
       {
         "plain": "大瓜切成两半",
         "term": "送股转增",
-        "role": "股本变多，单股价格机械折算"
+        "role": "股本变多，单股价格机械折算；持仓总价值不因拆分本身改变"
       },
       {
         "plain": "拿旧价比新价",
-        "term": "不复权价格",
-        "role": "分红送股造成假暴跌断崖"
+        "term": "不复权可交易价格",
+        "role": "分红送股会造成价格断崖；下单、止损、仓位和成交必须使用当时真实可交易价格"
       },
       {
         "plain": "统一按半瓜算",
-        "term": "前复权",
-        "role": "以今日价为锚平滑历史价格"
+        "term": "前复权与后复权",
+        "role": "前复权以最新价格为锚、重缩放更早价格；后复权以最早价格为锚、重缩放更晚价格。英文不用含混的前后标签，分别称最新价锚定与最早价锚定"
       }
     ],
     "mnemonic": "瓜切两半价减半，复权对齐别误砍"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "信号计算一律用前复权价格",
-        "除权日先核对分红送股公告",
-        "长周期收益用后复权测算"
+        "乘法复权因子统一定义：每次公司行动因子等于除权参考价除以除权前收盘价。前复权价等于原始价乘其后全部因子，锚定最新价；后复权价等于原始价除其后全部因子，锚定最早价。现金分红例：除息前收盘10元、每股分红1元，参考价9元、因子0.9，前复权把此前10元改写为9元。1拆2例：参考价5元、因子0.5。配股例：10股配2股、配股价6元、除权前10元，理论除权价等于(10×10+2×6)/12=9.333元，因子0.9333。分拆或特殊分配按每股分配资产可核验价值从除权前价格中扣除后计算因子；价值不可核验时标记缺失，不猜测",
+        "日期与税费分开记录：登记日决定谁有权获得分配，除权除息日是价格开始按无权状态交易的日期，派息日是现金到账日。研究收益须声明税前或税后、股息税率、持有期规则和现金再投资假设；价格保留至少6位小数，订单价格再按最小价位取整，现金按分取整并保留尾差记录",
+        "研究价与可交易价严格分离：新公司行动会改写前复权历史，因此历史信号只能用当时已经知道的数据版本生成；订单、止损、仓位、保证金和成交回报一律使用未复权真实价格。复权序列只用于收益连续性和指标研究，不得直接生成历史订单价格"
       ],
-      "metrics_threshold": "绿灯价格连续，红灯出现假断崖"
+      "metrics_threshold": "双时态时点数据库每条记录至少包含证券标识、字段值、有效时间区间、知识时间、原始披露时间、入库时间、版本序号和来源文件哈希。原始财报不可覆盖，修订值新增版本；查询必须同时满足有效时间覆盖目标日期且知识时间不晚于决策时点。验收测试：用修订公布前一秒查询只能得到旧值，公布后才能得到新值；未来公司行动不得改变历史决策时点查询结果；缺失披露时间、版本链断裂或哈希不一致即审计失败。绿灯为全部测试通过，红灯为任一未来版本泄漏。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "除权假跌引发错杀时小仓接",
-        "复权后趋势未破而恐慌抛售时试"
+        "除权假跌引发错杀时，先核对登记日、除权日、派息日和复权因子，再用未复权价格确认真实跌幅与流动性，之后才小仓接",
+        "复权后趋势未破而恐慌抛售时，只在真实可交易价格、价差和成交量均可执行时试仓；不得把复权价当作可成交价"
       ],
-      "risk_cap": "单笔亏损不超过总净值1.5%，不用杠杆",
-      "invalidation": "复权后真破位且放量立即离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，不用杠杆，不用未确认借券做空。",
+      "invalidation": "未复权真实价格跌破预设止损且放量，或公司行动、税务、版本链审计失败，立即离场并停用相关信号。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：切瓜记",
-    "caption": "瓜没少，价记错了",
+    "caption": "瓜没少，价格口径要对齐。",
+    "left_label": "误看假暴跌",
+    "right_label": "先核对公司行动",
     "panels": [
       {
         "panel": 1,
@@ -406,9 +408,9 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "复核结果",
         "mood": "真相反转",
-        "bubble": "他误砍，我还拿着瓜。"
+        "bubble": "价格对齐，趋势没破。"
       }
     ]
   },
@@ -428,21 +430,21 @@
       "jargon_bridge": [
         {
           "plain": "Melon cut in two",
-          "term": "Stock split / bonus shares",
-          "role": "More shares; price per share mechanically resets"
+          "term": "Stock split or bonus shares",
+          "role": "Share count rises and price per share mechanically resets; total holding value does not change from the split alone"
         },
         {
           "plain": "Old price versus new price",
-          "term": "Unadjusted price",
-          "role": "Dividends and splits create fake crash cliffs"
+          "term": "Unadjusted tradable price",
+          "role": "Dividends and splits create price cliffs; orders, stops, sizing, and fills must use the real tradable price available then"
         },
         {
           "plain": "Price everything by the half",
-          "term": "Backward adjustment",
-          "role": "Rescale past prices so returns stay comparable"
+          "term": "Latest-anchored and earliest-anchored adjustment",
+          "role": "Latest-anchored adjustment keeps the latest price fixed and rescales earlier prices; earliest-anchored adjustment keeps the earliest price fixed and rescales later prices. Avoid ambiguous forward and backward labels"
         }
       ],
-      "mnemonic": "Cut in two, price halves too; adjust the chart before you sell"
+      "mnemonic": "Cut in two, price halves too. Align before you sell."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Compute signals on backward-adjusted prices",
-          "Check dividend and split notices on ex-dates",
-          "Measure long horizons with forward adjustment"
+          "Define multiplicative factors consistently: each corporate-action factor equals ex-date reference price divided by prior close. Latest-anchored adjusted price equals raw price times all later factors; earliest-anchored adjusted price equals raw price divided by all later factors. Cash dividend example: prior close 10, dividend 1 per share, reference price 9, factor 0.9, so latest-anchored history rewrites 10 as 9. Two-for-one split example: reference price 5, factor 0.5. Rights example: 2 new shares per 10 held at subscription price 6 with prior price 10 gives theoretical ex-rights price (10 times 10 plus 2 times 6) divided by 12, or 9.333, and factor 0.9333. For spinoffs or special distributions, deduct verifiable distributed value per share from prior price before computing the factor; if value cannot be verified, mark it missing rather than guessing",
+          "Record dates and taxes separately: record date determines entitlement, ex-date is when trading begins without entitlement, and payment date is when cash arrives. Research returns must state pre-tax or after-tax treatment, dividend tax rate, holding-period rule, and cash-reinvestment assumption. Keep prices to at least six decimal places, round order prices to tick size only at execution, round cash to cents, and retain rounding residuals",
+          "Separate research prices from tradable prices: new corporate actions rewrite latest-anchored history, so historical signals must use only data versions known then. Orders, stops, position sizing, margin, and fill reports always use unadjusted real prices. Adjusted series support return continuity and indicator research only; never derive historical order prices directly from them"
         ],
-        "metrics_threshold": "Green: continuous prices. Red: fake cliff"
+        "metrics_threshold": "Each bi-temporal point-in-time record contains security identifier, field value, valid-time interval, knowledge time, original filing timestamp, ingestion timestamp, version number, and source-file hash. Original filings are immutable; restatements create new versions. A query must satisfy both valid time covering the target date and knowledge time no later than decision time. Acceptance tests: one second before a restatement is published, as-of query returns only the old value; after publication it may return the new value; future corporate actions cannot change historical as-of results; missing filing time, broken version chain, or hash mismatch fails audit. Green means every test passes; red means any future-version leakage."
       },
       "spec_20": {
-        "title": "20% measured high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Buy small when fake drops trigger panic",
-          "Try when adjusted trend holds amid selling"
+          "When an ex-date fake drop triggers panic, first verify record date, ex-date, payment date, and adjustment factor, then confirm the real move and liquidity in unadjusted prices before buying small",
+          "When the adjusted trend holds amid panic selling, trade only if real tradable price, spread, and volume are executable; never treat an adjusted price as a fill price"
         ],
-        "risk_cap": "Max loss 1.5% of net worth, no leverage",
-        "invalidation": "Exit if adjusted price truly breaks on volume"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. No leverage and no shorting with unconfirmed borrow.",
+        "invalidation": "Exit and disable related signals if unadjusted real price breaks the preset stop on volume, or if corporate-action, tax, or version-chain audit fails."
       }
     },
     "war_story": {
@@ -809,7 +811,9 @@
     ],
     "comic_panel": {
       "title": "One Picture: Cut Melon",
-      "caption": "Same melon, misleading price tag.",
+      "caption": "Same melon. Align the price basis.",
+      "left_label": "Sees a fake crash",
+      "right_label": "Checks corporate actions",
       "panels": [
         {
           "panel": 1,
@@ -825,9 +829,9 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Audit result",
           "mood": "Reversal",
-          "bubble": "He miscut. I kept the melon."
+          "bubble": "Prices aligned. Trend intact."
         }
       ]
     }
