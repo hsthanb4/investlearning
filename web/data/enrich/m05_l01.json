@@ -4,23 +4,23 @@
   "version": 2,
   "title_zh": "单因子有效性检验 (Rank IC)",
   "feynman": {
-    "hook_question": "胜率只高2%，为何能稳赚？",
-    "everyday_scene": "菜市场选西瓜，老手不猜哪颗最甜，只按敲声排队，月月看排前面的是否真更甜。排得准一点点，天天卖几千颗，薄利也堆成山。只盯一颗爆甜瓜，运气没了就翻车。",
+    "hook_question": "排名只准一点点，为何能堆成大钱？",
+    "everyday_scene": "菜市场选西瓜，老手不猜哪颗最甜，只按敲声排队，月月看排前面的是否真更甜。排得准一点点、又能独立判断很多颗，薄利才可能堆起来；若判断彼此高度相关，或只盯一颗爆甜瓜，优势很快被运气和成本吃掉。",
     "jargon_bridge": [
       {
         "plain": "按敲声排队",
         "term": "因子排名",
-        "role": "把股票按指标从高到低排序"
+        "role": "在调仓日收盘后，用当时已公开的数据把股票按因子从高到低排序；股票池须为时点成分股并包含后来退市股票，缺失因子值的股票当期剔除且不得用未来数据填补"
       },
       {
         "plain": "排前是否真甜",
         "term": "Rank IC",
-        "role": "检验排名与下月涨幅是否一致"
+        "role": "Rank IC是调仓时因子排名与随后1个月股票收益排名的Spearman相关系数；先做MAD去极值和截面标准化，再用行业哑变量与对数市值做OLS中性化，残差才是被检验因子"
       },
       {
-        "plain": "天天卖几千颗",
-        "term": "广度",
-        "role": "独立下注越多，优势越稳定"
+        "plain": "独立判断很多颗",
+        "term": "广度与基本定律",
+        "role": "近似关系为信息比率约等于IC乘以独立下注数平方根，前提是下注相互独立、技能稳定、无约束且信号能完整转成仓位；相关下注只能计有效广度，不能把股票数量直接当独立下注数"
       }
     ],
     "mnemonic": "排名对涨幅，月月验真假"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "因子入库须Rank IC>0.03且ICIR>0.50",
-        "先去极值标准化，再行业市值中性化",
-        "分组收益不单调的因子直接淘汰"
+        "因子入库门槛：样本外至少60个月，平均Rank IC至少0.03，年化ICIR至少0.50，Newey-West滞后3期t值至少2，且多因子筛选时用Bonferroni或错误发现率校正；ICIR年化等于月均IC除以月IC标准差再乘以12的平方根",
+        "预处理顺序固定：时点股票池含退市股，缺失值当期剔除；MAD三倍去极值，截面标准化，再对行业哑变量与对数市值OLS中性化。调仓日收盘后形成信号，次日交易，收益窗口为随后1个月，禁止前视",
+        "五分组检验：最高组减最低组收益扣除换手成本后为正，至少4组呈递增顺序且最高组高于最低组；单边月换手率不超过60%，单股交易量不超过其20日平均成交量10%，容量不足或借券不可得时降仓或淘汰"
       ],
-      "metrics_threshold": "绿灯：IC>0.03且t>2；红灯反之"
+      "metrics_threshold": "绿灯：样本外平均Rank IC至少0.03、年化ICIR至少0.50、Newey-West t值至少2、扣成本五分组价差为正。红灯：任一核心门槛失败、分组不单调或成本后价差转负。可复现合成盲测（非真实收益）：Python random种子7，500只股票、10个行业、180个月，行业编号为股票序号对10取余。抽样顺序固定：先抽500个标准正态对数市值，再抽500个标准正态潜在信号初值，随后逐月以0.9倍旧值加根号下0.19倍标准正态创新演化潜在信号；生成全部潜在信号后逐月依次抽10个标准差0.01的行业效应、1个标准差0.005的市值效应、500个标准差0.7的观测噪声、500个标准差0.06的收益噪声。观测因子等于潜在信号加0.8倍对数市值加0.5乘以股票序号对3取余再减1加观测噪声；月收益等于信号强度乘潜在信号加所属行业效应加市值效应乘对数市值加收益噪声。前60个月训练，后120个月样本外；每月以中位数加减3乘1.4826乘MAD去极值、总体标准差标准化、行业去均值，再回归对数市值并取残差中性化。信号强度0.004时，平均Rank IC为0.0463，年化ICIR为3.95，Newey-West滞后3期t值为13.02，正IC月份占85.0%，严格五分组单调月份占3.3%，月均单边换手率50.6%，五分组月均收益由低到高依次为-0.500%、-0.197%、-0.013%、0.199%、0.320%，按每单位换手0.10%成本计最高组减最低组月均净价差0.719%。信号衰减：1个月平均Rank IC为0.0463，3个月累计为0.0774，6个月累计为0.1022。敏感性：信号强度0时平均Rank IC为-0.0044，五分组月均收益依次为-0.048%、-0.023%、-0.012%、0.021%、-0.140%，净价差为-0.193%；信号强度0.008时平均Rank IC为0.0967，五分组月均收益依次为-0.953%、-0.370%、-0.014%、0.377%、0.780%，净价差为1.632%。合成信号偏强，真实因子须在目标股票池样本外复验。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "新因子小仓试跑三月，达标再放大赔率≥3:1",
-        "因子拥挤回撤后分批低吸，赔率≥3:1"
+        "新因子试跑：先用不超过总净值2%的仓位样本外试跑6个月，平均Rank IC至少0.03、扣成本五分组价差为正且换手率不超过60%才放大至总净值5%；预期收益风险比至少3比1",
+        "因子拥挤回撤：仅当因子组合回撤超过其历史波动2倍、样本外IC未转负且流动性恢复时分批低吸；用限定亏损期权表达时权利金计入风险上限，预期赔率至少3比1"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，先付清权利金不加杠杆",
-      "invalidation": "连续三月IC转负或分组单调消失即离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，新因子试跑仓位≤总净值2%、验证后≤总净值5%；期权权利金预付且不加杠杆，融券须确认借券与召回条款。",
+      "invalidation": "连续3个月Rank IC为负、滚动12个月平均IC跌破0、扣成本五分组价差转负或分组单调性消失时离场并停止放大。"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：爆甜瓜与排队瓜",
     "caption": "真本事是月月排得准。",
+    "left_label": "押一颗瓜",
+    "right_label": "月月验排名",
     "panels": [
       {
         "panel": 1,
@@ -423,26 +425,26 @@
   "en": {
     "title": "Cross-Sectional Single-Factor Testing (Rank IC & IR)",
     "feynman": {
-      "hook_question": "How can a 2% edge print money?",
-      "everyday_scene": "At a melon stall, the veteran never guesses the sweetest melon. He taps each one, sorts them by sound, then checks month after month whether the melons at the front really taste sweeter. Being slightly better at sorting, repeated across thousands of sales a day, turns thin margins into serious money. Betting everything on one miracle melon works until luck runs out.",
+      "hook_question": "How can slightly better ranking compound into serious money?",
+      "everyday_scene": "At a melon stall, the veteran never guesses the sweetest melon. He taps each one, sorts them by sound, then checks month after month whether the melons at the front really taste sweeter. Slightly better sorting can compound only across many independent judgments; if those judgments are highly correlated, or he bets everything on one miracle melon, luck and costs quickly erase the edge.",
       "jargon_bridge": [
         {
           "plain": "Sort by the tap test",
           "term": "Factor ranking",
-          "role": "Sort stocks from highest to lowest signal"
+          "role": "After the rebalance-day close, rank stocks by factor value using only data public at that time. The universe must be point-in-time and include stocks that later delist; exclude missing factor values for that period and never fill them with future data"
         },
         {
           "plain": "Is the front really sweeter?",
           "term": "Rank IC",
-          "role": "Tests if rankings match next month's returns"
+          "role": "Rank IC is the Spearman correlation between factor ranks at formation and stock return ranks over the following month. First winsorize by median absolute deviation and standardize cross-sectionally, then neutralize with industry dummies and log market capitalization by ordinary least squares; test the residual factor"
         },
         {
-          "plain": "Thousands of sales a day",
-          "term": "Breadth",
-          "role": "More independent bets, steadier edge"
+          "plain": "Many independent judgments",
+          "term": "Breadth and the fundamental law",
+          "role": "The approximation is information ratio equals IC times the square root of independent bets, assuming independent bets, stable skill, no constraints, and full transfer from signal to positions. Correlated bets count only as effective breadth; the number of stocks is not automatically the number of independent bets"
         }
       ],
-      "mnemonic": "Sort it, score it, every month"
+      "mnemonic": "Sort it, score it, every month."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Admit factors only with Rank IC > 0.03 and ICIR > 0.50",
-          "Winsorize and standardize first, then neutralize industry and size",
-          "Reject any factor whose bucket returns are not monotonic"
+          "Admission gate: at least 60 out-of-sample months, mean Rank IC of at least 0.03, annualized ICIR of at least 0.50, Newey-West t-statistic with three lags of at least 2, and Bonferroni or false-discovery-rate control when screening many factors. Annualized ICIR equals monthly mean IC divided by monthly IC standard deviation, times the square root of 12",
+          "Fix preprocessing order: point-in-time universe including delisted stocks, missing values excluded for that period, three-MAD winsorization, cross-sectional standardization, then ordinary-least-squares neutralization on industry dummies and log market capitalization. Form signals after the rebalance-day close, trade next day, and measure the following month with no lookahead",
+          "Require the top-minus-bottom quintile spread to stay positive after turnover costs, at least four quintiles in increasing order with the top above the bottom, one-way monthly turnover no higher than 60%, and trading in one stock no higher than 10% of its 20-day average volume. Reduce size or reject the factor when capacity or borrow is unavailable"
         ],
-        "metrics_threshold": "Green: IC > 0.03 and t > 2; red: otherwise"
+        "metrics_threshold": "Green: out-of-sample mean Rank IC of at least 0.03, annualized ICIR of at least 0.50, Newey-West t-statistic of at least 2, and positive quintile spread after costs. Red: any core gate fails, quintiles are not monotonic, or the net spread turns negative. Reproducible synthetic blind test, not a real return claim: Python random seed 7, 500 stocks, 10 industries, and 180 months, with industry equal to stock index modulo 10. Draw order is fixed: first draw 500 standard-normal log sizes, then 500 standard-normal initial latent signals, then evolve every latent signal month by month as 0.9 times its prior value plus the square root of 0.19 times a standard-normal innovation. After generating all latent signals, for each month draw in order 10 industry effects with standard deviation 0.01, one size effect with standard deviation 0.005, 500 observation noises with standard deviation 0.7, and 500 return noises with standard deviation 0.06. Observed factor equals latent signal plus 0.8 times log size plus 0.5 times stock index modulo 3 minus 1 plus observation noise. Monthly return equals signal strength times latent signal plus its industry effect plus size effect times log size plus return noise. The first 60 months train and the last 120 are out of sample. Each month winsorizes at the median plus or minus 3 times 1.4826 times median absolute deviation, standardizes by population standard deviation, demeans by industry, and residualizes against log size. At signal strength 0.004, mean Rank IC was 0.0463, annualized ICIR was 3.95, Newey-West t-statistic with three lags was 13.02, 85.0% of months had positive IC, strict quintile monotonicity occurred in 3.3% of months, average one-way monthly turnover was 50.6%, average monthly quintile returns from lowest to highest were -0.500%, -0.197%, -0.013%, 0.199%, and 0.320%, and the top-minus-bottom spread averaged 0.719% per month after 0.10% cost per unit of turnover. Signal decay: mean Rank IC was 0.0463 over one month, 0.0774 over cumulative three months, and 0.1022 over cumulative six months. Sensitivity: signal strength 0 produced mean Rank IC of -0.0044, quintile returns of -0.048%, -0.023%, -0.012%, 0.021%, and -0.140%, and net spread of -0.193%; signal strength 0.008 produced mean Rank IC of 0.0967, quintile returns of -0.953%, -0.370%, -0.014%, 0.377%, and 0.780%, and net spread of 1.632%. The synthetic signal is intentionally strong; retest any real factor out of sample on its target universe."
       },
       "spec_20": {
-        "title": "20% sized high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Trial new factors small for three months; scale only at 3:1 payoff or better",
-          "Buy factor-crowding drawdowns in tranches at 3:1 payoff or better"
+          "New-factor trial: run no more than 2% of net worth out of sample for six months and scale to at most 5% only if mean Rank IC is at least 0.03, quintile spread stays positive after costs, and turnover stays at or below 60%. Require expected payoff of at least 3 to 1",
+          "Factor-crowding drawdown: buy in tranches only when the factor portfolio drawdown exceeds twice its historical volatility, out-of-sample IC has not turned negative, and liquidity has recovered. If expressed with defined-loss options, premium counts inside the risk cap and expected payoff must be at least 3 to 1"
         ],
-        "risk_cap": "Single-trade stop <= 1.5% of net worth; premium paid upfront, no leverage",
-        "invalidation": "Exit if IC turns negative three months running or monotonicity vanishes"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. New-factor trials are capped at 2% of net worth and validated factors at 5%. Option premium is paid upfront with no leverage, and short stock requires confirmed borrow and recall terms.",
+        "invalidation": "Exit and stop scaling after three consecutive negative Rank IC months, rolling 12-month mean IC below zero, negative quintile spread after costs, or loss of quintile monotonicity."
       }
     },
     "war_story": {
@@ -817,8 +819,10 @@
       }
     ],
     "comic_panel": {
-      "title": "One picture: miracle melon vs the sorted line",
+      "title": "One Picture: Miracle Melon vs Sorted Line",
       "caption": "Real skill is sorting right every month.",
+      "left_label": "Bets on one melon",
+      "right_label": "Tests ranking monthly",
       "panels": [
         {
           "panel": 1,
