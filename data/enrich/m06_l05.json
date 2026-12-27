@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "黑天鹅防御与反脆弱杠铃策略",
   "feynman": {
-    "hook_question": "股市单日跌22%，为何有人财富自由？",
-    "everyday_scene": "村里人嫌火灾保险费白交，年年退保。老手每年花小钱买足保险，平时少赚一点。真着火那天，退保的倾家荡产，买保险的拿到赔款重建家园。",
+    "hook_question": "单日跌22.6%，保险能救命吗？",
+    "everyday_scene": "村里人嫌火灾保险费白交，年年退保。老手每年花小钱买保险，平时少赚一点。真着火那天，保险可能帮他重建家园；但如果多年没着火，保费就是实实在在的成本。1987年10月19日道琼斯工业平均指数单日下跌22.6%，本课只把它当压力情景，不宣称某个人靠它实现财富自由。",
     "jargon_bridge": [
       {
         "plain": "每年花小钱买保险",
         "term": "深度虚值看跌期权",
-        "role": "平时便宜，崩盘时暴涨几十倍"
+        "role": "行权价远低于现价的看跌期权平时权利金较低，崩盘时可能大幅增值，但多数到期作废；收益倍数取决于行权价、到期日、隐含波动率、名义本金和多年累计保费，不能预先承诺几十倍"
       },
       {
         "plain": "退保倾家荡产",
         "term": "脆弱负偏态",
-        "role": "平时赚小钱，极端一次亏光"
+        "role": "平时赚小钱、极端时一次亏大的收益分布。杠杆、裸卖期权和流动性差的中等风险资产常把尾部损失藏在平静期里"
       },
       {
         "plain": "赔款重建家园",
         "term": "反脆弱凸性",
-        "role": "冲击越大，收益跃升越大"
+        "role": "损失被权利金封顶，而极端下跌时赔付加速上升。凸性不是免费午餐：没有崩盘时，持续保费会拖累复利"
       }
     ],
-    "mnemonic": "平时买保险，崩盘反赚钱"
+    "mnemonic": "平时付保费，崩盘有赔付"
   },
   "interactive_toy": {
     "archetype": "barbell_stress",
@@ -81,20 +81,21 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓85%-90%放超短期国债与现金类",
-        "放弃中等风险高收益债，中间地带最脆弱",
-        "保险预算每年≤净值2%，用利息支付"
+        "全组合预算合计100%：80%核心中72%放短期国债与现金类资产、8%放短久期高质量债券；20%投机袖中每年最多2%用作尾部期权保费、其余18%放现金或限定亏损的不对称机会",
+        "中间地带限额：高收益债、杠杆贷款、裸卖期权和流动性差的结构化产品合计不超过总净值5%，不得用稳定票息掩盖尾部损失；核心资产须能在5个交易日内变现至少90%",
+        "保费从利息和现金流支付，但仍计入总收益拖累：每年保费上限为净值2%，连续5年无赔付时累计拖累可达约10%净值，须在复盘中单独列示，不能把过期权利金当作不存在"
       ],
-      "metrics_threshold": "绿灯：安全资产≥85%；红灯：中间资产过半"
+      "metrics_threshold": "绿灯：72%短期国债与现金、8%短久期高质量债券、20%投机袖合计100%，年保费≤2%。红灯：中间脆弱资产>5%、年保费>2%，或任何裸卖期权与保证金杠杆。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "深度虚值看跌期权分批布局，赔率≥10:1",
-        "极端低估高弹性品种小仓，赔率≥3:1"
+        "尾部对冲：买入标普500指数看跌期权，行权价为现价80%，到期6个月，名义本金不超过净值100%；每季度检查，剩余到期3个月时滚动到新的6个月合约。30日隐含波动率处于过去3年80分位以上视为昂贵，暂停新增并把保费预算减半；50分位以下才恢复全额预算",
+        "崩盘变现：期权价值达到累计已付保费5倍时卖出三分之一，达到10倍时再卖出三分之一，剩余三分之一滚动到更低行权价或更远到期日；标的单日下跌超过10%且流动性仍可用时，先变现至少三分之一锁定赔付，不等反弹确认",
+        "情景核算：名义本金为净值100%、行权价为现价80%时，标的到期下跌22.6%的内在价值为净值2.6%，下跌40%时为20%。若此前5年每年支付1.5%保费，累计拖累7.5%，则两种情景扣除累计保费后分别约为-4.9%与12.5%净值。其他不对称机会单笔预期赔率至少3比1，最大亏损预先封顶"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不裸卖",
-      "invalidation": "保险价格涨至昂贵区即暂停买入等便宜"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，尾部期权年保费≤总净值2%；权利金预付，禁止裸卖期权和保证金杠杆。",
+      "invalidation": "隐含波动率高于3年80分位时暂停新增尾部期权；连续5年累计保费超过净值7.5%且无赔付时，把年保费预算降至1%并重新评估行权价与到期日。"
     }
   },
   "war_story": {
@@ -391,6 +392,8 @@
   "comic_panel": {
     "title": "一图秒懂：退保与买保险",
     "caption": "晴天嫌保费，火灾见真章。",
+    "left_label": "退保省钱",
+    "right_label": "年年买保险",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +405,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "我年年买足保险。"
+        "bubble": "保费封顶，我年年买。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "退保的没了，赔款重建了。"
+        "bubble": "火灾来了，赔款帮我重建。"
       }
     ]
   },
@@ -423,26 +426,26 @@
   "en": {
     "title": "Black Swan Defense & Antifragile Barbell Sizing",
     "feynman": {
-      "hook_question": "Stocks fall 22% in one day. Why did someone become financially free?",
-      "everyday_scene": "Villagers call fire insurance wasted money and cancel it yearly. A veteran pays a little each year for full coverage, earning slightly less in calm times. When fire truly comes, cancellers lose everything while the insured collects payouts and rebuilds home.",
+      "hook_question": "Down 22.6% in one day. Can insurance save you?",
+      "everyday_scene": "Villagers call fire insurance wasted money and cancel it every year. A veteran pays a little each year for coverage and earns slightly less in calm times. When fire comes, insurance may help rebuild the house; when no fire comes for years, premiums are a real cost. The Dow Jones Industrial Average fell 22.6% on October 19, 1987. This lesson uses that day only as a stress scenario and does not claim anyone became financially free from it.",
       "jargon_bridge": [
         {
           "plain": "Small yearly insurance payments",
           "term": "Deep out-of-the-money puts",
-          "role": "Cheap in calm times, up dozens of times in crashes"
+          "role": "Puts struck far below spot usually cost less in calm markets and can rise sharply in a crash, but most expire worthless. Payoff multiple depends on strike, expiry, implied volatility, notional size, and years of accumulated premium; never promise dozens-fold gains in advance"
         },
         {
           "plain": "Canceling and losing everything",
           "term": "Fragile negative skew",
-          "role": "Small calm profits, total loss in one extreme"
+          "role": "A return distribution with small calm profits and one extreme loss. Leverage, naked option selling, and illiquid medium-risk assets often hide tail losses during quiet periods"
         },
         {
           "plain": "Payouts rebuilding home",
           "term": "Antifragile convexity",
-          "role": "Bigger shocks produce bigger payoff jumps"
+          "role": "Loss is capped at premium while payout accelerates in extreme declines. Convexity is not a free lunch: without a crash, recurring premium drags on compounding"
         }
       ],
-      "mnemonic": "Buy insurance in sunshine; profit in the crash"
+      "mnemonic": "Pay premiums in calm; collect in the crash."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +501,23 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Hold 85%-90% core in ultra-short Treasuries and cash-like assets",
-          "Abandon medium-risk high-yield bonds; the middle is most fragile",
-          "Annual insurance budget at most 2% of net worth, paid from interest"
+          "Use one total-portfolio budget summing to 100%: within the 80% core, hold 72% in Treasury bills and cash-like assets plus 8% in short-duration high-quality bonds; within the 20% speculative sleeve, spend at most 2% per year on tail-option premium and keep the other 18% in cash or defined-loss asymmetric opportunities",
+          "Cap the fragile middle: high-yield bonds, leveraged loans, naked option selling, and illiquid structured products together cannot exceed 5% of net worth. At least 90% of core assets must be saleable within five trading days",
+          "Pay premium from interest and cash flow but still count it as return drag: annual premium is capped at 2% of net worth, and five claim-free years can cost about 10% of net worth cumulatively. Report expired premium separately in every review"
         ],
-        "metrics_threshold": "Green: safe assets at least 85%. Red: middle assets over half."
+        "metrics_threshold": "Green: 72% Treasury bills and cash, 8% short-duration high-quality bonds, and a 20% speculative sleeve sum to 100%, with annual premium no higher than 2%. Red: fragile-middle assets above 5%, annual premium above 2%, naked option selling, or margin leverage."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Scale into deep out-of-the-money puts, payoff at least 10:1",
-          "Small positions in extreme-value high-elasticity assets, payoff at least 3:1"
+          "Tail hedge: buy S&P 500 puts struck at 80% of spot with six months to expiry and notional no higher than 100% of net worth. Review quarterly and roll into a fresh six-month contract when three months remain. Treat 30-day implied volatility above its three-year 80th percentile as expensive: pause new purchases and halve the premium budget; restore the full budget only below the 50th percentile",
+          "Crash monetization: sell one-third when option value reaches five times cumulative premium paid, another third at ten times, and roll the final third to a lower strike or later expiry. If the underlying falls more than 10% in one day while liquidity remains available, monetize at least one-third immediately instead of waiting for a rebound",
+          "Scenario accounting: with notional equal to 100% of net worth and an 80% strike, intrinsic value at expiry is 2.6% of net worth after a 22.6% underlying decline and 20% after a 40% decline. After five years of 1.5% annual premium, cumulative drag is 7.5%, so net results are about -4.9% and 12.5% of net worth respectively. Other asymmetric trades require expected payoff of at least 3 to 1 with maximum loss capped in advance"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; premium prepaid, never naked-sell",
-        "invalidation": "Pause buying when insurance turns expensive; wait for cheap again"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and annual tail-option premium is capped at 2% of net worth. Premium is paid upfront; naked option selling and margin leverage are prohibited.",
+        "invalidation": "Pause new tail puts when implied volatility exceeds its three-year 80th percentile. After five years with cumulative premium above 7.5% of net worth and no payout, cut the annual premium budget to 1% and reassess strike and expiry."
       }
     },
     "war_story": {
@@ -808,8 +812,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Cancelers vs. Insured",
-      "caption": "Sunshine resents premiums; fire reveals truth",
+      "title": "One Picture: Cancelers vs Insured",
+      "caption": "Sunshine resents premiums; fire reveals truth.",
+      "left_label": "Cancels to save",
+      "right_label": "Insures every year",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +827,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "I buy full insurance yearly."
+          "bubble": "Premium is capped. I renew yearly."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "Cancelers ruined. Payouts rebuilt mine."
+          "bubble": "Fire came. Payout helped rebuild."
         }
       ]
     }
