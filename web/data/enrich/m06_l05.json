@@ -19,8 +19,8 @@
       },
       {
         "plain": "赔款重建家园",
-        "term": "反脆弱凸性",
-        "role": "损失被权利金封顶，而极端下跌时赔付加速上升。凸性不是免费午餐：没有崩盘时，持续保费会拖累复利"
+        "term": "反脆弱凸性与极值理论",
+        "role": "凸性使损失被权利金封顶、极端下跌时赔付加速上升，但持续保费拖累复利。极值理论的超阈值法只用超过高阈值的损失拟合广义帕累托分布，形状参数决定尾部厚薄；阈值太低会混入普通波动，太高则样本太少，重现水平必须报告置信区间，不能把点估计当保险定价真理"
       }
     ],
     "mnemonic": "平时付保费，崩盘有赔付"
@@ -81,21 +81,21 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "全组合预算合计100%：80%核心中72%放短期国债与现金类资产、8%放短久期高质量债券；20%投机袖中每年最多2%用作尾部期权保费、其余18%放现金或限定亏损的不对称机会",
-        "中间地带限额：高收益债、杠杆贷款、裸卖期权和流动性差的结构化产品合计不超过总净值5%，不得用稳定票息掩盖尾部损失；核心资产须能在5个交易日内变现至少90%",
-        "保费从利息和现金流支付，但仍计入总收益拖累：每年保费上限为净值2%，连续5年无赔付时累计拖累可达约10%净值，须在复盘中单独列示，不能把过期权利金当作不存在"
+        "先纠正90%国债加10%深度虚值期权的口号：它不是本课配置，10%绝不是每年保费。全组合预算合计100%：80%核心中72%放短期国债与现金类资产、8%放短久期高质量债券；20%投机袖中每年最多2%用作尾部期权保费、其余18%放现金或限定亏损的不对称机会",
+        "中间地带限额：高收益债、杠杆贷款、裸卖期权和流动性差的结构化产品合计不超过总净值5%，不得用稳定票息掩盖尾部损失；核心资产须能在5个交易日内变现至少90%。极值理论只作压力校准：至少使用20年日收益，超阈值法以损失95至98分位为候选阈值，报告超阈样本数、广义帕累托形状参数、尺度参数、20年与50年重现水平及95%置信区间；超阈样本少于100个或区间过宽时不得据此放大保费",
+        "保费从利息和现金流支付，但仍计入总收益拖累：每年保费上限为净值2%，连续5年无赔付时累计拖累可达约10%净值，须在复盘中单独列示，不能把过期权利金当作不存在。指数看跌期权只对冲指数价格下跌，不自动补偿核心组合的个股跳空、股息变化、停牌、流动性和跟踪误差，基差须在压力测试中单列"
       ],
-      "metrics_threshold": "绿灯：72%短期国债与现金、8%短久期高质量债券、20%投机袖合计100%，年保费≤2%。红灯：中间脆弱资产>5%、年保费>2%，或任何裸卖期权与保证金杠杆。"
+      "metrics_threshold": "绿灯：72%短期国债与现金、8%短久期高质量债券、20%投机袖合计100%，年保费不超过2%，极值理论样本和置信区间完整。红灯：把10%误作年度保费、中间脆弱资产超过5%、年保费超过2%，或任何裸卖期权与保证金杠杆。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "尾部对冲：买入标普500指数看跌期权，行权价为现价80%，到期6个月，名义本金不超过净值100%；每季度检查，剩余到期3个月时滚动到新的6个月合约。30日隐含波动率处于过去3年80分位以上视为昂贵，暂停新增并把保费预算减半；50分位以下才恢复全额预算",
-        "崩盘变现：期权价值达到累计已付保费5倍时卖出三分之一，达到10倍时再卖出三分之一，剩余三分之一滚动到更低行权价或更远到期日；标的单日下跌超过10%且流动性仍可用时，先变现至少三分之一锁定赔付，不等反弹确认",
-        "情景核算：名义本金为净值100%、行权价为现价80%时，标的到期下跌22.6%的内在价值为净值2.6%，下跌40%时为20%。若此前5年每年支付1.5%保费，累计拖累7.5%，则两种情景扣除累计保费后分别约为-4.9%与12.5%净值。其他不对称机会单笔预期赔率至少3比1，最大亏损预先封顶"
+        "可执行尾部对冲：优先使用欧式现金结算指数看跌期权，行权价为现价80%，到期6个月，名义本金不超过净值100%。以标普500指数6000点为例，标准指数合约乘数100，一张名义本金60万美元；净值低于60万美元时一张已超过100%覆盖，应改用迷你指数合约或降低覆盖目标，不能硬买。股票或ETF期权通常为美式实物交割，须另查提前行权、股息和交割风险。每季度检查，剩余到期3个月时滚动到新的6个月合约；30日隐含波动率高于过去3年80分位时暂停新增并把保费预算减半，50分位以下才恢复全额预算",
+        "流动性与替代规则：只交易买卖价差不超过中间价10%、单笔订单不超过当日成交量10%且未平仓量足以退出的合约；限价成交，禁止用市价单追崩盘报价。若80%行权价或6个月到期日未上市，只能选择最接近且不超过预算的已上市合约并记录覆盖缺口，或暂停对冲，禁止用裸卖期权、杠杆ETF或流动性差的替代品冒充。税务按账户所在地和持有期单独核算，期权收益、过期损失与核心资产损益不得默认相互抵扣",
+        "带日期保费与变现审计示例：2021年1月4日至2025年12月31日连续5年每年支付净值1.5%保费，累计过期保费7.5%，滚动买卖价差和佣金另计0.3%，总拖累7.8%。若2026年到期时标的下跌22.6%，80%行权价、100%名义本金的内在价值为净值2.6%，到期前可执行卖价还取决于剩余时间价值和买价，扣除累计拖累后约为-5.2%；若下跌40%，内在价值20%，扣除累计拖累后约为12.2%。崩盘中按可执行买价而非中间价变现：价值达到累计已付保费5倍卖三分之一，10倍再卖三分之一，剩余滚动；标的单日下跌超过10%且价差仍在门槛内时先变现至少三分之一。其他不对称机会单笔预期赔率至少3比1，最大亏损预先封顶"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，尾部期权年保费≤总净值2%；权利金预付，禁止裸卖期权和保证金杠杆。",
-      "invalidation": "隐含波动率高于3年80分位时暂停新增尾部期权；连续5年累计保费超过净值7.5%且无赔付时，把年保费预算降至1%并重新评估行权价与到期日。"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%，尾部期权年保费不超过总净值2%；权利金预付，禁止裸卖期权和保证金杠杆。",
+      "invalidation": "隐含波动率高于3年80分位、买卖价差超过中间价10%、合适行权价或到期日未上市时暂停新增；连续5年累计保费超过净值7.5%且无赔付时，把年保费预算降至1%并重新评估行权价与到期日。"
     }
   },
   "war_story": {
@@ -441,8 +441,8 @@
         },
         {
           "plain": "Payouts rebuilding home",
-          "term": "Antifragile convexity",
-          "role": "Loss is capped at premium while payout accelerates in extreme declines. Convexity is not a free lunch: without a crash, recurring premium drags on compounding"
+          "term": "Antifragile convexity and Extreme Value Theory",
+          "role": "Convexity caps loss at premium while payout accelerates in extreme declines, but recurring premium drags on compounding. Peaks-over-Threshold Extreme Value Theory fits a generalized Pareto distribution only to losses above a high threshold; its shape parameter governs tail thickness. A threshold that is too low mixes in ordinary volatility, while one that is too high leaves too few observations, so return levels require confidence intervals and must never be treated as exact insurance prices"
         }
       ],
       "mnemonic": "Pay premiums in calm; collect in the crash."
@@ -503,21 +503,21 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Use one total-portfolio budget summing to 100%: within the 80% core, hold 72% in Treasury bills and cash-like assets plus 8% in short-duration high-quality bonds; within the 20% speculative sleeve, spend at most 2% per year on tail-option premium and keep the other 18% in cash or defined-loss asymmetric opportunities",
-          "Cap the fragile middle: high-yield bonds, leveraged loans, naked option selling, and illiquid structured products together cannot exceed 5% of net worth. At least 90% of core assets must be saleable within five trading days",
-          "Pay premium from interest and cash flow but still count it as return drag: annual premium is capped at 2% of net worth, and five claim-free years can cost about 10% of net worth cumulatively. Report expired premium separately in every review"
+          "Correct the 90% bills plus 10% deep out-of-the-money puts slogan first: it is not this lesson allocation, and 10% is never the annual premium. Use one total-portfolio budget summing to 100%: within the 80% core, hold 72% in Treasury bills and cash-like assets plus 8% in short-duration high-quality bonds; within the 20% speculative sleeve, spend at most 2% per year on tail-option premium and keep the other 18% in cash or defined-loss asymmetric opportunities",
+          "Cap the fragile middle: high-yield bonds, leveraged loans, naked option selling, and illiquid structured products together cannot exceed 5% of net worth, and at least 90% of core assets must be saleable within five trading days. Use Extreme Value Theory only for stress calibration: require at least 20 years of daily returns, test Peaks-over-Threshold cutoffs at the 95th to 98th loss percentiles, and report exceedance count, generalized Pareto shape and scale parameters, 20-year and 50-year return levels, and 95% confidence intervals. Do not increase premium when exceedances number fewer than 100 or intervals are too wide",
+          "Pay premium from interest and cash flow but still count it as return drag: annual premium is capped at 2% of net worth, and five claim-free years can cost about 10% cumulatively. Report expired premium separately. Index puts hedge index price declines only; they do not automatically offset single-stock gaps, dividend changes, halts, illiquidity, or tracking error in the actual core, so basis risk belongs in every stress test"
         ],
-        "metrics_threshold": "Green: 72% Treasury bills and cash, 8% short-duration high-quality bonds, and a 20% speculative sleeve sum to 100%, with annual premium no higher than 2%. Red: fragile-middle assets above 5%, annual premium above 2%, naked option selling, or margin leverage."
+        "metrics_threshold": "Green: 72% Treasury bills and cash, 8% short-duration high-quality bonds, and a 20% speculative sleeve sum to 100%, annual premium is no higher than 2%, and Extreme Value Theory sample size and confidence intervals are complete. Red: treating 10% as annual premium, fragile-middle assets above 5%, annual premium above 2%, naked option selling, or margin leverage."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Tail hedge: buy S&P 500 puts struck at 80% of spot with six months to expiry and notional no higher than 100% of net worth. Review quarterly and roll into a fresh six-month contract when three months remain. Treat 30-day implied volatility above its three-year 80th percentile as expensive: pause new purchases and halve the premium budget; restore the full budget only below the 50th percentile",
-          "Crash monetization: sell one-third when option value reaches five times cumulative premium paid, another third at ten times, and roll the final third to a lower strike or later expiry. If the underlying falls more than 10% in one day while liquidity remains available, monetize at least one-third immediately instead of waiting for a rebound",
-          "Scenario accounting: with notional equal to 100% of net worth and an 80% strike, intrinsic value at expiry is 2.6% of net worth after a 22.6% underlying decline and 20% after a 40% decline. After five years of 1.5% annual premium, cumulative drag is 7.5%, so net results are about -4.9% and 12.5% of net worth respectively. Other asymmetric trades require expected payoff of at least 3 to 1 with maximum loss capped in advance"
+          "Executable tail hedge: prefer European cash-settled index puts struck at 80% of spot with six months to expiry and notional no higher than 100% of net worth. At an S&P 500 level of 6,000, a standard index contract with a 100 multiplier controls 600,000 dollars of notional; below 600,000 dollars of net worth, one contract already exceeds 100% coverage, so use a mini index contract or lower the coverage target instead of forcing the trade. Stock and ETF options are usually American and physically settled, requiring separate checks for early exercise, dividends, and delivery. Review quarterly, roll into a fresh six-month contract when three months remain, pause new purchases and halve the premium budget when 30-day implied volatility exceeds its three-year 80th percentile, and restore the full budget only below the 50th percentile",
+          "Liquidity and substitution rules: trade only contracts whose bid-ask spread is no wider than 10% of midpoint, whose order size is no more than 10% of daily volume, and whose open interest supports exit; use limit orders and never chase crash quotes with market orders. If the 80% strike or six-month expiry is not listed, choose the closest listed contract that stays within budget and record the coverage gap, or pause the hedge; never substitute naked option selling, leveraged ETFs, or illiquid products. Account for tax by jurisdiction and holding period, and do not assume option gains, expired-premium losses, and core-asset gains or losses offset automatically",
+          "Dated premium-bleed and monetization audit: from January 4, 2021 through December 31, 2025, pay 1.5% of net worth in premium each year for five years, producing 7.5% cumulative expired premium plus an assumed 0.3% in roll spreads and commissions, for 7.8% total drag. If the underlying then falls 22.6% by expiry in 2026, an 80% strike with 100% notional has intrinsic value of 2.6% of net worth; before expiry, executable bid value also depends on remaining time value, and net result after cumulative drag is about -5.2%. A 40% decline produces 20% intrinsic value and about 12.2% after cumulative drag. Monetize at executable bid prices, not midpoint marks: sell one-third at five times cumulative premium paid, another third at ten times, and roll the remainder; after a one-day underlying fall above 10%, monetize at least one-third while spreads remain inside the gate. Other asymmetric trades require expected payoff of at least 3 to 1 with maximum loss capped in advance"
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and annual tail-option premium is capped at 2% of net worth. Premium is paid upfront; naked option selling and margin leverage are prohibited.",
-        "invalidation": "Pause new tail puts when implied volatility exceeds its three-year 80th percentile. After five years with cumulative premium above 7.5% of net worth and no payout, cut the annual premium budget to 1% and reassess strike and expiry."
+        "invalidation": "Pause new tail puts when implied volatility exceeds its three-year 80th percentile, bid-ask spread exceeds 10% of midpoint, or suitable strikes and expiries are not listed. After five years with cumulative premium above 7.5% of net worth and no payout, cut the annual premium budget to 1% and reassess strike and expiry."
       }
     },
     "war_story": {
