@@ -5,25 +5,25 @@
   "title_zh": "可转债定价与双低轮动策略",
   "feynman": {
     "hook_question": "借钱给公司，为何还能分享大涨？",
-    "everyday_scene": "你借一百块给邻居开店，约定到期还本付息；店火了，你还能把欠条换成股份一起赚钱。店冷清时欠条有底价，店爆红时股份不封顶，关键是买欠条别太贵。",
+    "everyday_scene": "你借一百块给邻居开店，约定到期还本付息；店火了，你还能把欠条换成股份一起赚钱。店冷清时欠条看似有底价，但邻居若还不起钱，底价也会塌；店爆红时股份不封顶，关键是买欠条别太贵，也别把信用风险当成保险。",
     "jargon_bridge": [
       {
         "plain": "到期还本付息",
-        "term": "纯债底",
-        "role": "正股下跌时转债价格的防守下界"
+        "term": "纯债价值与债底",
+        "role": "把剩余票息和赎回款按无风险利率加信用利差折现，得到模型纯债价值；它不是保证底价，信用恶化、流动性枯竭或违约时可以失效"
       },
       {
         "plain": "欠条换股份",
-        "term": "转股期权",
-        "role": "正股大涨时转债跟涨的进攻弹性"
+        "term": "转股价值与转股溢价率",
+        "role": "转股价值等于面值除以转股价再乘正股价；转股溢价率等于转债价格除以转股价值再减一，溢价越高，正股上涨传导到转债的弹性通常越弱"
       },
       {
         "plain": "买欠条别太贵",
         "term": "双低值",
-        "role": "现价加溢价率，越低越便宜"
+        "role": "双低值等于转债价格（元）加转股溢价率的百分点数，例如价格108元、溢价率20%时双低值为128；它是排序分数，不是收益率或安全保证"
       }
     ],
-    "mnemonic": "下有债底上有股，双低便宜轮着捡"
+    "mnemonic": "债底会塌股有顶，双低便宜轮着捡"
   },
   "interactive_toy": {
     "archetype": "barbell_stress",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "每周五筛双低最低前15只等权持有",
-        "只选价格低于120元且评级AA-以上",
-        "单只仓位不超过底仓的7%"
+        "先算清定价再排序。教学例：面值100元、转股价10元、正股价9元时，转股价值为90元；转债价格108元时，转股溢价率为20%，双低值为128。剩余期限3年，未来现金流依次为第1年1元、第2年1.5元、第3年112元，其中第3年含110元到期赎回款；按无风险利率2%加信用利差2%、合计4%折现，纯债价值约101.9元，按108元买入的到期收益率约2.0%。债底只是折现模型结果，信用利差扩大、停牌或违约都会使它下移甚至失效",
+        "每周五收盘后筛双低最低前15只等权持有，但入选须同时满足价格不高于120元、转股溢价率不高于30%、双低值不高于140、评级AA-或以上、剩余期限至少1年、近20日平均成交额至少500万元且未停牌；同一发行人合计不超过底仓7%，单只不超过底仓7%。排名跌出前25、双低值较买入时上升10以上、评级下调、流动性跌破门槛或剩余期限少于6个月时，在下一可交易时段调出；买不到或卖不出时顺延并记录未成交，不用涨停价追单",
+        "逐只核对募集说明书条款，不套用统一触发线：转股期通常在发行结束6个月后开始；下修条款常见条件为正股在连续30个交易日中至少15日低于转股价85%，但是否下修及下修幅度仍须董事会提议和股东大会批准；有条件赎回常见条件为正股在连续30个交易日中至少15日不低于转股价130%，强赎公告后必须在公告规定的最后转股日前比较转股价值、卖出价格与赎回价并完成转股或卖出；回售条款常见于最后两个计息年度且正股连续30日低于转股价70%。评级下调、停牌、退市风险或到期前流动性消失时立即降仓评估"
       ],
-      "metrics_threshold": "绿灯双低靠前且价<120元，红灯高价高溢价"
+      "metrics_threshold": "绿灯：价格≤120元、溢价率≤30%、双低值≤140、评级AA-或以上、剩余期限≥1年、20日平均成交额≥500万元且条款与强赎日历已核对；黄灯：双低靠前但信用利差扩大、成交额下降或临近强赎与回售窗口，只持有不加仓；红灯：高价高溢价、评级下调、停牌、违约风险、强赎公告后仍未处理或把模型债底当保证。不得宣称十年年化超过15%或回撤低于8%，除非盲测预先冻结样本期、全部存续与已退市转债、调仓时点、佣金、滑点、税费、未成交规则、换手率和基准，并报告年化收益、最大回撤及相对等权转债与股票基准的超额收益。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "正股低位且公司有下修动力时小仓埋伏",
-        "强赎临近且溢价低时博弈转股价值"
+        "下修博弈只在条款可验证时小仓参与：正股已满足募集说明书的下修触发窗口、转债价格和溢价率仍低、发行人有明确促转股动机且信用与流动性过关时才埋伏；下修不是义务，股东大会可能否决，下修幅度也受净资产、面值和条款下限约束，未公告前不得把下修收益计入估值",
+        "强赎与到期事件只做可计算套利：强赎公告后逐日比较转股价值、转债卖出净价和赎回价，扣除费用、税费与结算时滞后选择最高者，并在最后转股日前完成操作；临近到期或回售期时比较持有现金流、回售价、转股价值和市场价，信用或流动性不达标时不因名义折价抄底"
       ],
-      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆",
-      "invalidation": "评级下调、违约风险或强赎公告后立即处理"
+      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆；投机仓同一发行人合计不超过总净值3%，停牌、退市或违约情景下按可能全损计入压力测试，价格便宜不能突破仓位上限",
+      "invalidation": "评级下调、信用利差异常扩大、停牌或退市风险出现、下修被否决、强赎公告后错过最后转股日、回售与到期现金流无法验证，或流动性不足以按计划退出时立即处理，不把事件博弈拖成被动持有"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：百元欠条",
-    "caption": "便宜欠条有底，热门欠条没垫",
+    "caption": "便宜欠条有垫，热门欠条悬空，信用变差垫也会塌",
+    "left_label": "追热门高溢价",
+    "right_label": "筛双低控信用",
     "panels": [
       {
         "panel": 1,
@@ -408,7 +410,7 @@
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "他跌没底，我涨有份。"
+        "bubble": "他跌没垫，我涨有份。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Convertible Bond Pricing & Double-Low Rotation",
     "feynman": {
       "hook_question": "Lend a company money, yet share its big rally?",
-      "everyday_scene": "You lend a neighbor $100 to open a shop, repaid with interest at maturity. If the shop booms, you can swap the IOU for shares and profit together. Quiet shop: the IOU has a floor. Runaway hit: shares have no cap. The key is not overpaying for the IOU.",
+      "everyday_scene": "You lend a neighbor 100 to open a shop, repaid with interest at maturity. If the shop booms, you can swap the IOU for shares and profit together. A quiet shop makes the IOU look floored, but that floor can collapse if the neighbor cannot repay. A runaway hit gives shares no cap. The key is not overpaying for the IOU or mistaking credit risk for insurance.",
       "jargon_bridge": [
         {
           "plain": "Repaid with interest",
-          "term": "Bond floor",
-          "role": "Defensive lower bound when the stock falls"
+          "term": "Straight-bond value and bond floor",
+          "role": "Discount remaining coupons and redemption cash flows at the risk-free rate plus a credit spread to estimate straight-bond value. It is not a guaranteed floor and can fail when credit deteriorates, liquidity vanishes, or default occurs"
         },
         {
           "plain": "IOU swapped for shares",
-          "term": "Conversion option",
-          "role": "Upside elasticity when the stock rallies"
+          "term": "Conversion value and conversion premium",
+          "role": "Conversion value equals par divided by conversion price, multiplied by the share price. Conversion premium equals convertible price divided by conversion value, minus one; a higher premium usually weakens upside participation"
         },
         {
           "plain": "Do not overpay for the IOU",
           "term": "Double-low score",
-          "role": "Price plus premium rate; lower is cheaper"
+          "role": "The score equals convertible price in yuan plus conversion premium in percentage points. A price of 108 with a 20% premium scores 128. It is a ranking score, not a yield or safety guarantee"
         }
       ],
-      "mnemonic": "Floor below, shares above; rotate the double-lows"
+      "mnemonic": "Floors can crack, shares can run; rotate double-lows"
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Every Friday hold the 15 lowest double-low bonds, equal weight",
-          "Only bonds under 120 yuan rated AA- or above",
-          "No single bond above 7% of the core"
+          "Price before ranking. Teaching example: par is 100, conversion price is 10, and the share price is 9, so conversion value is 90. At a convertible price of 108, conversion premium is 20% and the double-low score is 128. With three years remaining, cash flows are 1 in year one, 1.5 in year two, and 112 in year three including a 110 maturity redemption payment. Discounting at a 2% risk-free rate plus a 2% credit spread, or 4% total, gives straight-bond value near 101.9; buying at 108 gives yield to maturity near 2.0%. The floor is only a discounted model value and can fall or fail if spreads widen, trading halts, or default occurs",
+          "After each Friday close, hold the 15 lowest double-low bonds equally weighted only if each also has price no higher than 120, conversion premium no higher than 30%, double-low score no higher than 140, rating AA- or above, at least one year remaining, 20-day average turnover of at least 5 million yuan, and no trading halt. Cap each bond and each issuer at 7% of the core. Rotate out at the next tradable session if rank falls below 25, score rises more than 10 from purchase, rating is cut, liquidity breaks the threshold, or remaining maturity falls below six months. Record failed trades and defer them rather than chasing limit-up prices",
+          "Verify every prospectus instead of assuming universal triggers. Conversion commonly begins six months after issuance. A reset clause often requires the share price below 85% of conversion price on at least 15 of 30 consecutive trading days, but any reset still needs board proposal and shareholder approval. Conditional redemption often requires the share price at or above 130% of conversion price on at least 15 of 30 trading days; after notice, compare conversion value, net sale proceeds, and redemption price and convert or sell before the stated final conversion date. Put clauses often apply in the final two interest years after 30 days below 70% of conversion price. Cut exposure immediately for downgrade, halt, delisting risk, or vanishing pre-maturity liquidity"
         ],
-        "metrics_threshold": "Green: low double-low rank and price under 120; Red: high price, high premium"
+        "metrics_threshold": "Green: price at most 120, premium at most 30%, double-low score at most 140, rating AA- or above, maturity at least one year, 20-day average turnover at least 5 million yuan, and clauses plus redemption calendar verified. Yellow: low score but widening credit spread, falling turnover, or an approaching redemption or put window; hold without adding. Red: high price and premium, downgrade, halt, default risk, an unhandled redemption notice, or treating the model floor as guaranteed. Do not claim ten-year annualized returns above 15% or drawdown below 8% unless a blind test pre-registers the sample period, all surviving and delisted convertibles, rebalance timing, commissions, slippage, taxes, failed-trade rules, turnover, and benchmarks, then reports annualized return, maximum drawdown, and excess return versus equal-weight convertible and equity benchmarks."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Sleeve",
+        "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Probe small when the stock is low and the issuer wants a conversion-price cut",
-          "Trade conversion value when forced redemption nears and premium is low"
+          "Trade a possible conversion-price reset only when terms are verifiable: the share price has met the prospectus reset window, convertible price and premium remain low, the issuer has a clear incentive to encourage conversion, and credit plus liquidity pass. A reset is not an obligation, shareholders may reject it, and size is constrained by net asset value, par, and prospectus floors; do not capitalize reset gains before announcement",
+          "Trade redemption and maturity events only as calculable choices. After a forced-redemption notice, compare conversion value, net sale price, and redemption price daily after fees, taxes, and settlement lag, choose the highest, and act before the final conversion date. Near maturity or a put window, compare hold-to-maturity cash flows, put price, conversion value, and market price; do not buy a nominal discount when credit or liquidity fails"
         ],
-        "risk_cap": "Worst loss per bond capped at 1.5% of net worth, no leverage",
-        "invalidation": "Act at once on downgrade, default risk, or forced-redemption notice"
+        "risk_cap": "Maximum loss per bond is 1.5% of net worth with no leverage. Cap one issuer at 3% of net worth in the speculative sleeve and stress-test halt, delisting, or default as possible total loss; cheapness never overrides position limits",
+        "invalidation": "Act immediately on downgrade, abnormal credit-spread widening, halt or delisting risk, rejected reset, missed final conversion date after redemption notice, unverifiable put or maturity cash flows, or liquidity too weak for the planned exit; never let an event trade become passive holding"
       }
     },
     "war_story": {
@@ -809,7 +811,9 @@
     ],
     "comic_panel": {
       "title": "One Picture: The Par-Value IOU",
-      "caption": "Cheap IOUs have a floor; hot ones have no cushion",
+      "caption": "Cheap IOUs have a cushion; hot ones hang in air, and weak credit can tear the cushion",
+      "left_label": "Chasing hot premium",
+      "right_label": "Screening double-lows",
       "panels": [
         {
           "panel": 1,
