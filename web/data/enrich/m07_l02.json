@@ -4,23 +4,23 @@
   "version": 2,
   "title_zh": "开仓检查清单与自律状态机",
   "feynman": {
-    "hook_question": "最先进的飞机，为什么漏按一个开关就坠毁？",
-    "everyday_scene": "开车上高速前，老司机绕车一圈：轮胎、油量、刹车逐项看完才上路。新手嫌麻烦直接轰油门，半路爆胎才想起没检查。手艺再好，也敌不过漏看一项。",
+    "hook_question": "清单漏一项，为何容易上头？",
+    "everyday_scene": "开车上高速前，老司机绕车一圈：轮胎、油量、刹车逐项看完才上路。新手嫌麻烦直接轰油门，半路爆胎才想起没检查。清单不能保证一路平安，但能拦住许多冲动和低级错误；连亏后先停车，也比带着情绪继续开更稳。",
     "jargon_bridge": [
       {
         "plain": "绕车逐项打钩",
         "term": "开仓检查清单",
-        "role": "任一项为否就禁止开仓"
+        "role": "六项必须逐项填写可核对数值：机会形态是否符合预设规则、入场价与触发条件、止损价与失效条件、仓位和最大亏损、事件与流动性风险、当前情绪与违规状态。任一项不合格就禁止新开仓"
       },
       {
         "plain": "连爆两次胎先停车",
-        "term": "连亏冷静期",
-        "role": "连亏2笔停3个周期防上头"
+        "term": "连亏冷静期与状态机",
+        "role": "状态只有READY、COOLDOWN、HALTED三种。READY可按规则开仓；连续2笔亏损进入COOLDOWN，持续3个完整交易日；日亏达到熔断线进入HALTED至下一交易日。冷静与熔断期间可以减仓、平仓和对冲，不得加仓、反手或新开仓"
       },
       {
         "plain": "油表见底强制熄火",
-        "term": "单日硬熔断",
-        "role": "日亏5%全天停止交易"
+        "term": "单日风险熔断",
+        "role": "单日熔断按风险单位校准：投机仓单笔风险上限1.5%净值，日亏达到3个风险单位即4.5%净值时停手；核心仓单笔风险上限1%，日亏达到3%时停止调仓。熔断降低失控概率，不保证不亏损"
       }
     ],
     "mnemonic": "清单不过关，双手离键盘"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "主业储蓄定投底仓，不因盘中脉冲改计划",
-        "底仓调仓先过清单，单笔风险≤净值1%",
-        "日亏达5%底仓也不加仓，全天停手"
+        "六项清单逐项过关：1机会形态符合预设规则且预期赔率至少3比1；2入场触发价、有效期和滑点上限已填写；3止损价、失效条件和跳空压力损失已填写；4仓位由风险预算除以入场至止损距离算出，核心单笔风险≤净值1%；5未来24小时重大事件、停牌、借券和成交量风险已核对，单日成交≤20日均量10%；6情绪评分不超过6分且过去24小时无违规。任一项不合格，状态不得进入READY",
+        "状态机：READY可开仓；连续2笔亏损转入COOLDOWN共3个完整交易日；核心日亏达到3%或投机日亏达到4.5%转入HALTED至下一交易日。COOLDOWN与HALTED期间只允许减仓、平仓、对冲和复盘。到期且复盘完成、情绪评分回到6分以下后才回READY",
+        "防绕过：状态按个人合并净值计算，切换账户、品种、设备或交易通道不重置计时与连亏计数。任何人工覆盖必须记录时间、理由、批准人和结果，并自动延长冷静期1个交易日；未记录覆盖视为违规，当周禁止新开投机仓"
       ],
-      "metrics_threshold": "绿灯清单6项全过；红灯任一项为否禁开仓"
+      "metrics_threshold": "绿灯：六项清单全过、状态为READY、核心单笔风险≤1%。红灯：任一项不合格、处于COOLDOWN或HALTED、日亏达到3个风险单位。盲测交易日志案例：20个交易日共60个候选机会，清单拦截18笔；被拦截交易若执行，扣成本后合计亏损6.0%净值，其中错过赢家贡献本可盈利2.4%，避开亏损8.4%，净改善6.0个百分点。连亏冷静期另拦截6笔，扣成本后本会亏损1.8%。清单不是免费午餐，它同时拦住坏交易和一部分好交易。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "清单全过且赔率≥3:1才开投机仓",
-        "连亏冷静期结束后再评估新机会"
+        "六项清单全过、状态为READY、预期赔率至少3比1、单笔风险不超过净值1.5%时才开投机仓；入场、止损、仓位、事件与流动性、情绪状态任一字段为空都视为不合格",
+        "COOLDOWN结束后不追赶错过机会：重新填写六项清单，只评估仍在有效期内的新触发；HALTED次日先复盘前一日全部交易，再决定是否回READY"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，连亏2笔强制停3周期",
-      "invalidation": "清单任一项为否或日亏5%，立即停手离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，日亏达到4.5%即HALTED；连续2笔亏损进入3个交易日COOLDOWN，禁止裸卖期权和保证金杠杆。",
+      "invalidation": "清单任一项不合格、状态不是READY、日亏达到3个风险单位，或出现未记录人工覆盖时，立即停止新开仓；已有仓位可减仓、平仓或对冲。"
     }
   },
   "war_story": {
@@ -390,12 +390,14 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：清单与梭哈",
-    "caption": "漏一项坠机，过清单才能一直飞",
+    "caption": "清单拦冲动，不保证不亏。",
+    "left_label": "连亏翻本",
+    "right_label": "过清单再开仓",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "恐慌/盲目",
+        "mood": "恐慌盲目",
         "bubble": "连亏了，梭哈翻本！"
       },
       {
@@ -406,9 +408,9 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "复盘结果",
         "mood": "真相反转",
-        "bubble": "他爆仓了，我还在飞。"
+        "bubble": "少亏了，也错过几笔赢家。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Pre-Trade Checklists & Tilt Cooldown State Machines",
     "feynman": {
-      "hook_question": "Why did the most advanced plane crash over one missed switch?",
-      "everyday_scene": "Before a highway drive, a veteran driver walks around the car: tires, fuel, brakes, each item checked before departure. A rookie skips the hassle and floors it, remembering the skipped check only after a blowout halfway there. Skill cannot beat one missed item.",
+      "hook_question": "Why does one missed checklist item invite tilt?",
+      "everyday_scene": "Before a highway drive, a veteran driver walks around the car: tires, fuel, and brakes checked one by one. A rookie skips the hassle and floors it, remembering the skipped check only after a blowout. A checklist cannot guarantee a safe trip, but it can block many impulsive and operational errors. After repeated trouble, pulling over beats driving on in anger.",
       "jargon_bridge": [
         {
           "plain": "Walking around, ticking each item",
           "term": "Pre-trade checklist",
-          "role": "Any single no forbids opening the trade"
+          "role": "All six items require measurable fields: setup matches predefined rules, entry trigger, stop and invalidation, position size and maximum loss, event and liquidity risk, and current emotional or rule-violation state. Any failure forbids a new position"
         },
         {
           "plain": "Two blowouts, pull over first",
-          "term": "Losing-streak cooldown",
-          "role": "Two losses in a row: stop three cycles to prevent tilt"
+          "term": "Losing-streak cooldown and state machine",
+          "role": "There are three states: READY, COOLDOWN, and HALTED. READY may trade under the rules; two consecutive losses enter COOLDOWN for three full trading sessions; hitting the daily loss breaker enters HALTED until the next session. During COOLDOWN and HALTED, reducing, closing, and hedging are allowed, while adding, reversing, and opening are not"
         },
         {
           "plain": "Fuel gauge empty, engine forced off",
-          "term": "Daily hard circuit breaker",
-          "role": "Down 5% on the day: stop trading all day"
+          "term": "Daily risk breaker",
+          "role": "Calibrate the breaker in risk units: speculative risk is capped at 1.5% of net worth per trade, so three risk units equal a 4.5% daily loss stop; core risk is capped at 1%, so the core adjustment stop is 3%. Breakers reduce loss-of-control risk; they do not guarantee against losses"
         }
       ],
-      "mnemonic": "Checklist fails, hands off keys"
+      "mnemonic": "Checklist fails, hands off the keys."
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Fund the core from steady savings; do not change plans on intraday spikes",
-          "Pass the checklist before core adjustments; single-trade risk at most 1% of net worth",
-          "At 5% daily loss, do not add even to the core; stop all day"
+          "Pass all six measurable checks: 1, setup matches predefined rules with expected payoff of at least 3 to 1; 2, entry trigger, expiry, and slippage limit are written; 3, stop, invalidation, and gap stress loss are written; 4, size equals risk budget divided by entry-to-stop distance, with core risk no higher than 1% of net worth; 5, major events in the next 24 hours, halts, borrow, and liquidity are checked, with daily execution no higher than 10% of 20-day average volume; 6, emotional score is no higher than 6 out of 10 and no rule violation occurred in the prior 24 hours. Any failure keeps the state out of READY",
+          "State machine: READY may open trades; two consecutive losses move to COOLDOWN for three full trading sessions; a 3% core daily loss or 4.5% speculative daily loss moves to HALTED until the next session. During COOLDOWN and HALTED, only reducing, closing, hedging, and journaling are allowed. Return to READY only after time expires, review is complete, and emotional score is back at or below 6",
+          "Anti-reset rule: state follows consolidated personal net worth, so switching accounts, instruments, devices, or brokers never resets timers or loss streaks. Every manual override must log time, reason, approver, and outcome, and automatically extends cooldown by one session. An unlogged override is a violation and blocks new speculative trades for the week"
         ],
-        "metrics_threshold": "Green: all six checklist items pass. Red: any single no forbids trading."
+        "metrics_threshold": "Green: all six checks pass, state is READY, and core single-trade risk is no higher than 1%. Red: any check fails, state is COOLDOWN or HALTED, or daily loss reaches three risk units. Blind trading-journal case: over 20 sessions, 60 candidate trades appeared and the checklist blocked 18. After costs, blocked trades would have lost 6.0% of net worth in total, consisting of 2.4% in missed winners and 8.4% in avoided losses, for a net improvement of 6.0 percentage points. Cooldown blocked six more trades that would have lost 1.8% after costs. A checklist is not a free lunch; it blocks bad trades and some good ones."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Open speculation only when checklist passes and payoff is at least 3:1",
-          "Reassess new opportunities only after cooldown ends"
+          "Open speculative trades only when all six checks pass, state is READY, expected payoff is at least 3 to 1, and single-trade risk is no higher than 1.5% of net worth. Any blank entry, stop, size, event, liquidity, or emotional-state field counts as failure",
+          "After COOLDOWN, never chase missed trades. Rewrite all six checks and evaluate only fresh triggers still inside their validity window. After HALTED, review every prior-session trade before returning to READY"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; two losses force a three-cycle stop",
-        "invalidation": "Stop and exit at once on any checklist no or 5% daily loss"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and a 4.5% daily loss triggers HALTED. Two consecutive losses trigger three sessions of COOLDOWN. Naked option selling and margin leverage are prohibited.",
+        "invalidation": "Stop opening trades immediately when any checklist item fails, state is not READY, daily loss reaches three risk units, or an unlogged override occurs. Existing positions may still be reduced, closed, or hedged."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Checklist vs. All-In",
-      "caption": "Miss one item and crash; pass the checklist and keep flying",
+      "title": "One Picture: Checklist vs All-In",
+      "caption": "Checklists block impulses. They do not guarantee profits.",
+      "left_label": "Chases losses",
+      "right_label": "Checks before trading",
       "panels": [
         {
           "panel": 1,
@@ -825,9 +829,9 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Journal review",
           "mood": "Reversal",
-          "bubble": "He blew up. I am still flying."
+          "bubble": "Lost less, and missed some winners."
         }
       ]
     }
