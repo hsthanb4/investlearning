@@ -5,25 +5,25 @@
   "title_zh": "商业护城河与投入资本回报率 (ROIC)",
   "feynman": {
     "hook_question": "便宜的破店，为何越买越亏钱？",
-    "everyday_scene": "两家小店：纺织铺年年花大钱换新机器，布价还被同行压着打，赚的钱全填回机器；糖果铺不用添设备，年年涨价客人还排队，赚的钱大半能揣进口袋。",
+    "everyday_scene": "两家小店：纺织铺年年花大钱换新机器，布价还被同行压着打，赚的钱全填回机器；糖果铺不用添设备，年年涨价客人还排队，赚的钱大半能揣进口袋。便宜只是一次性的，赚钱机器的效率却年年复利。",
     "jargon_bridge": [
       {
         "plain": "投入一元赚回多少",
         "term": "投入资本回报率 ROIC",
-        "role": "衡量每元本钱的真实赚钱效率"
+        "role": "ROIC=税后营业利润NOPAT/平均投入资本；投入资本须口径一致，并调整超额现金、经营租赁与商誉"
       },
       {
-        "plain": "借钱与股东的保底价",
+        "plain": "钱不用在这里的机会价",
         "term": "加权平均资本成本 WACC",
-        "role": "ROIC跑不赢它，扩张就是毁价值"
+        "role": "WACC是投资者放弃其他同等风险机会所要求的机会成本，不是公司字面上欠付的回报；价值创造利差=ROIC-WACC，经济增加值EVA=(ROIC-WACC)×投入资本，百分比利差本身不是EVA"
       },
       {
         "plain": "涨价客人还排队",
         "term": "品牌护城河",
-        "role": "定价权让利润不用再投入也能增长"
+        "role": "定价权与低再投资需求让高ROIC能持续多年，而不是只在周期高点昙花一现"
       }
     ],
-    "mnemonic": "便宜烂生意是坑，贵点好生意是金"
+    "mnemonic": "回报跑赢资本价，扩张才把价值加"
   },
   "interactive_toy": {
     "archetype": "reservoir_flow",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "只选ROIC连续5年＞15%的公司",
-        "ROIC与WACC差值＜3个百分点不入底仓",
-        "资本开支占经营现金流＞70%降权"
+        "五年15%规则须先调整口径：投入资本扣除超额现金、资本化经营租赁，收购型公司同时看含商誉ROIC与剔除商誉的经营ROIC；周期股用完整周期中位数且低谷年ROIC仍须高于WACC，不能只看高点。调整后五年ROIC中位数≥15%才入围",
+        "按价值创造利差分档执行：ROIC-WACC<0个百分点剔除或卖出底仓；0-3个百分点只观察、不新增底仓且仓位上限2%；3-5个百分点可精选入底仓、单股上限5%；>5个百分点且护城河耐久者为核心候选、单股上限10%，仍须通过估值关",
+        "再投资强度量化降权：三年平均资本开支/经营现金流>70%时目标仓位减半；>90%时不入底仓、已有仓位上限降至2%；只有自由现金流转换率连续两年修复至≥0.8才恢复正常权重"
       ],
-      "metrics_threshold": "绿灯：ROIC-WACC＞5%；红灯：＜0"
+      "metrics_threshold": "红灯：ROIC-WACC<0个百分点，剔除或卖出。黄灯：0-3个百分点，观察且上限2%。浅绿：3-5个百分点，精选持有且单股上限5%。绿灯：>5个百分点、调整后五年ROIC中位数≥15%、低谷年ROIC>WACC，核心候选且单股上限10%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "护城河完好但估值杀至低位，分批埋伏修复",
-        "ROIC拐点向上且未被定价，赔率≥3:1试错"
+        "护城河完好、调整后ROIC-WACC仍>5个百分点，但估值杀至低位时分批埋伏修复；以喜诗糖果为标尺：1972年收购价2500万美元，至2007年累计税前利润13.5亿美元，价值来自数十年高回报与低再投资，而非买入折扣本身",
+        "ROIC拐点向上、利差由0-3个百分点扩至3-5个百分点且未被定价，预期赔率≥3:1时小仓试错；周期股必须用中周期利润验证，不能把高点ROIC年化"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，现货分批不加杠杆",
-      "invalidation": "ROIC跌破WACC且提价权消失，离场"
+      "risk_cap": "单笔止损≤总净值1.5%，现货分批不加杠杆；投机仓单股≤总净值5%。",
+      "invalidation": "调整后ROIC跌破WACC、价值创造利差转负，或提价权消失且资本开支/经营现金流连续两年>90%，离场。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：烟蒂与糖果",
-    "caption": "散户捡便宜，老手买卓越，半世纪见分晓",
+    "caption": "1972年以2500万美元买入喜诗糖果，至2007年累计税前利润13.5亿美元，35年见分晓",
+    "left_label": "便宜破店",
+    "right_label": "糖果护城河",
     "panels": [
       {
         "panel": 1,
@@ -406,9 +408,9 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "数十年后结果",
         "mood": "真相反转",
-        "bubble": "糖果赚了20亿。"
+        "bubble": "喜诗税前赚13.5亿美元。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Economic Moats, ROIC & Value Creation Spreads",
     "feynman": {
       "hook_question": "A cheap, shabby shop. Why does buying it keep losing money?",
-      "everyday_scene": "Two small shops. The textile shop spends heavily yearly on new machines, rivals keep crushing its cloth prices, and every profit goes back into machines. The candy shop needs no new equipment, raises prices yearly, customers still queue, and most profit goes straight into the owner's pocket.",
+      "everyday_scene": "Two small shops. The textile shop spends heavily every year on new machines, rivals keep crushing its cloth prices, and every profit goes back into machines. The candy shop needs no new equipment, raises prices every year, customers still queue, and most profit goes straight into the owner's pocket. Cheapness happens once; the efficiency of the earning machine compounds every year.",
       "jargon_bridge": [
         {
           "plain": "How much each dollar invested earns back",
           "term": "Return on invested capital (ROIC)",
-          "role": "True earning efficiency of each dollar of capital"
+          "role": "ROIC = NOPAT / average invested capital, with invested capital defined consistently and adjusted for excess cash, operating leases, and goodwill"
         },
         {
-          "plain": "Minimum return owed lenders and owners",
+          "plain": "The opportunity price of money",
           "term": "Weighted average cost of capital (WACC)",
-          "role": "If ROIC cannot beat it, expansion destroys value"
+          "role": "WACC is investors' opportunity cost for bearing comparable risk, not a return literally owed; value-creation spread = ROIC - WACC, while economic value added, EVA = (ROIC - WACC) x invested capital, so the percentage spread itself is not EVA"
         },
         {
           "plain": "Prices rise, customers still queue",
           "term": "Brand moat",
-          "role": "Pricing power grows profit without fresh investment"
+          "role": "Pricing power and low reinvestment needs let high ROIC persist for years instead of flashing only at a cyclical peak"
         }
       ],
-      "mnemonic": "Cheap bad business is a trap; fair-priced great business is gold"
+      "mnemonic": "Spread above WACC creates; below it, value deflates."
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Select only companies with ROIC above 15% for five straight years",
-          "Exclude from core if ROIC minus WACC is under three points",
-          "Downweight if capital spending exceeds 70% of operating cash flow"
+          "Apply the five-year 15% rule only after adjustments: deduct excess cash from invested capital, capitalize operating leases, and for acquisitive companies review both ROIC including goodwill and operating ROIC excluding goodwill. For cyclicals use the full-cycle median and require trough-year ROIC to remain above WACC rather than annualizing peak ROIC; qualify only when adjusted five-year median ROIC is at least 15%",
+          "Act on every value-creation band: ROIC minus WACC below 0 percentage points means exclude or sell from the core; 0-3 points means watch only, no new core buying, and a 2% position cap; 3-5 points means selective core eligibility with a 5% single-stock cap; above 5 points with a durable moat means core candidate with a 10% single-stock cap, still subject to valuation",
+          "Quantify reinvestment downweighting: when three-year average capital expenditure / operating cash flow exceeds 70%, halve the target weight; above 90%, exclude from the core and cap any existing position at 2%. Restore normal weight only after free-cash-flow conversion recovers to at least 0.8 for two consecutive years"
         ],
-        "metrics_threshold": "Green: ROIC minus WACC above 5%. Red: below zero."
+        "metrics_threshold": "Red: ROIC minus WACC below 0 percentage points; exclude or sell. Amber: 0-3 points; watch only with a 2% cap. Light green: 3-5 points; selective holding with a 5% single-stock cap. Green: above 5 points, adjusted five-year median ROIC at least 15%, and trough-year ROIC above WACC; core candidate with a 10% single-stock cap."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Intact moats beaten down in valuation: scale into repair",
-          "Upward ROIC inflection not yet priced, payoff at least 3:1 tries"
+          "Scale into repair when the moat is intact, adjusted ROIC minus WACC remains above 5 percentage points, and valuation has been beaten down. Use See's Candies as the yardstick: acquired in 1972 for US$25 million and earning US$1.35 billion in cumulative pre-tax profit through 2007, its value came from decades of high returns and low reinvestment, not from the purchase discount alone",
+          "Take a small trial position when ROIC inflects upward, the spread widens from 0-3 to 3-5 percentage points before the market prices it, and expected payoff is at least 3:1; validate cyclicals on mid-cycle earnings rather than peak ROIC"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, no leverage",
-        "invalidation": "Exit if ROIC breaks below WACC and pricing power vanishes"
+        "risk_cap": "Maximum loss per trade is 1.5% of net worth; scale in with cash equities, use no leverage, and cap one speculative stock at 5% of net worth.",
+        "invalidation": "Exit if adjusted ROIC falls below WACC and the value-creation spread turns negative, or pricing power disappears while capital expenditure / operating cash flow stays above 90% for two consecutive years."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Cigar Butt vs. Candy",
-      "caption": "Retail picks cheap; veterans buy excellence; half-century verdict",
+      "title": "One Picture: Cigar Butt vs. Candy",
+      "caption": "See's Candies, bought in 1972 for US$25 million, earned US$1.35 billion pre-tax cumulatively through 2007: a 35-year verdict",
+      "left_label": "Cheap shabby shop",
+      "right_label": "Candy moat",
       "panels": [
         {
           "panel": 1,
@@ -825,9 +829,9 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Decades later",
           "mood": "Reversal",
-          "bubble": "Candy earned two billion."
+          "bubble": "See's earned $1.35B pre-tax."
         }
       ]
     }
