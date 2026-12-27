@@ -4,23 +4,23 @@
   "version": 2,
   "title_zh": "期权希腊字母与备兑收租策略",
   "feynman": {
-    "hook_question": "股票没涨没跌，你的钱怎么天天变少？",
-    "everyday_scene": "你把闲置铺面租给卖伞的，约定下月涨价他能低价买走，你先收一笔租金。日子一天天过，租约越来越不值钱，租金稳稳落进你口袋。",
+    "hook_question": "股票没涨没跌，期权为何天天变价？",
+    "everyday_scene": "你把闲置铺面租给卖伞的，约定下月涨价他能低价买走，你先收一笔租金。若铺面大涨，你只能按约定价卖，涨幅被封顶；若铺面大跌，租金只能抵一小部分损失。日子一天天过，租约价值通常衰减，但这不是每天到账的现金。",
     "jargon_bridge": [
+      {
+        "plain": "涨1块你跟涨几毛，越接近行权价跟涨越快",
+        "term": "Delta与Gamma",
+        "role": "Delta是标的涨1元时期权价格约变多少；Gamma是标的涨1元时Delta约变多少，接近行权价且临近到期时通常更敏感"
+      },
+      {
+        "plain": "租约天天贬值，天越阴伞越贵",
+        "term": "Theta与Vega",
+        "role": "Theta是时间流逝造成的市值衰减，不是每日现金收入；Vega是隐含波动率上升1个百分点时期权价格约变多少"
+      },
       {
         "plain": "铺面涨价他能买走",
         "term": "备兑认购Covered Call",
-        "role": "持现货卖认购收权利金租金"
-      },
-      {
-        "plain": "租约天天贬值",
-        "term": "Theta时间衰减",
-        "role": "买方每天损耗、卖方每天收租"
-      },
-      {
-        "plain": "天越阴伞越贵",
-        "term": "Vega波动敏感",
-        "role": "恐慌升1%保费随之上涨"
+        "role": "持有现货卖出认购收权利金，但上涨收益被行权价封顶，下跌风险几乎仍由持股者承担，权利金只提供有限缓冲"
       }
     ],
     "mnemonic": "有房出租收租金，没房裸卖要人命"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓每月卖虚值5%-10%备兑认购收租",
-        "单月租金目标占底仓0.5%-1.5%",
-        "股价冲破行权价接受被行权不追高"
+        "备兑认购只覆盖愿意在行权价卖出的核心持股：目标Delta绝对值0.20至0.30、到期30至45天、隐含波动率排名至少30%，单月权利金目标为覆盖市值0.5%至1.5%；不得为了凑租金卖出深度实值认购",
+        "管理规则：权利金跌至开仓价50%时买回，或剩余21天时滚动/平仓；股价冲破行权价接受被行权，不追高买回。美式认购在除息日前若剩余时间价值低于股息，提前指派风险上升，须提前滚动或接受卖股",
+        "希腊字母每日复核：Delta看方向暴露，Gamma看Delta变化速度，Theta看市值衰减，Vega看隐含波动率每升1个百分点的影响；Rho为利率敏感度，本课不展开，但长久期期权须单独核对。备兑认购封顶上涨、保留几乎全部下跌，不得称为无风险租金"
       ],
-      "metrics_threshold": "绿灯有现货全覆盖；红灯裸卖无现货打底"
+      "metrics_threshold": "绿灯：现货全覆盖、Delta绝对值0.20至0.30、30至45天到期、隐含波动率排名≥30%。红灯：裸卖、无现货覆盖、除息日前忽视提前指派、把Theta当每日现金。教学例：股价100，卖出行权价105认购收权利金1，到期股价130时组合价值106，少赚24；到期股价70时组合价值71，权利金只缓冲1。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "恐慌高波动卖虚值认沽收高租金接货",
-        "低波动买跨式赌跳空赔率≥3:1"
+        "现金担保认沽只卖愿意接货的标的：Delta绝对值0.20至0.30、30至45天到期、隐含波动率排名至少50%，并预留行权价乘股数的全额现金。仓位按指派后股价跌至压力价的损失定，不按收到的权利金定；压力损失不得超过净值1.5%",
+        "低波动跨式须先算盈亏平衡涨跌幅：认购加认沽权利金除以股价。再与期权隐含波动推导的到期隐含涨跌幅比较；只有事件跳空情景收益至少为总权利金3倍、隐含波动率排名低于20%，且到期前14天有退出规则时才考虑"
       ],
-      "risk_cap": "单笔风险≤总净值1.5%，卖认沽须备足接货现金",
-      "invalidation": "股价跌破接货价且逻辑证伪立即止损"
+      "risk_cap": "单笔最大压力损失≤总净值1.5%，组合热度≤总净值6%；现金担保认沽预留全额接货现金，禁止裸卖认购、裸卖认沽和保证金杠杆。",
+      "invalidation": "标的跌破接货逻辑价、隐含波动率排名跌破入场门槛、剩余21天未管理，或跨式剩余情景赔率低于3比1时，立即平仓或滚动并重新评估。"
     }
   },
   "war_story": {
@@ -390,12 +390,14 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：有房与裸卖",
-    "caption": "有房收租睡安稳，没房裸卖暴涨爆仓",
+    "caption": "备兑收租封顶上涨，也保留下跌。",
+    "left_label": "裸卖收租",
+    "right_label": "有现货备兑",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目贪婪",
         "bubble": "裸卖收租，月月印钞！"
       },
       {
@@ -406,9 +408,9 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "到期复盘",
         "mood": "真相反转",
-        "bubble": "暴涨30%，他爆仓我收租。"
+        "bubble": "他爆仓，我少赚但收租。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Option Greeks, Dynamic Delta Hedging & Covered Calls",
     "feynman": {
-      "hook_question": "Stock goes nowhere, so why do you bleed daily?",
-      "everyday_scene": "You rent your idle shopfront to an umbrella seller, agreeing he can buy it cheap next month if prices rise, and collect rent upfront. Day by day the lease loses value, and the rent settles safely in your pocket.",
+      "hook_question": "Stock goes nowhere, so why does the option reprice daily?",
+      "everyday_scene": "You rent your idle shopfront to an umbrella seller, agreeing he can buy it at a preset price next month if prices rise, and collect rent upfront. If the shop soars, your upside is capped at the agreed price. If it falls hard, rent offsets only a small part of the loss. The lease usually decays with time, but that decay is not daily cash in your pocket.",
       "jargon_bridge": [
+        {
+          "plain": "Stock up one, option follows by cents; near strike it follows faster",
+          "term": "Delta and Gamma",
+          "role": "Delta is approximate option price change for a one-unit underlying move. Gamma is approximate Delta change for a one-unit move, often larger near the strike and near expiry"
+        },
+        {
+          "plain": "Lease decays daily; darker skies, pricier umbrellas",
+          "term": "Theta and Vega",
+          "role": "Theta is mark-to-market time decay, not daily cash collected. Vega is approximate premium change for a one-percentage-point rise in implied volatility"
+        },
         {
           "plain": "Shop rises, he can buy it",
           "term": "Covered call",
-          "role": "Hold stock, sell calls, collect premium rent"
-        },
-        {
-          "plain": "Lease decays daily",
-          "term": "Theta time decay",
-          "role": "Buyers bleed daily; sellers collect rent daily"
-        },
-        {
-          "plain": "Darker skies, pricier umbrellas",
-          "term": "Vega volatility sensitivity",
-          "role": "Panic up 1% pushes premium higher"
+          "role": "Hold stock and sell calls for premium, but upside is capped at the strike and nearly all downside remains with the stockholder; premium is only a limited cushion"
         }
       ],
-      "mnemonic": "Own the house, collect the rent; naked selling ends in ruin"
+      "mnemonic": "Own it first, then rent the rise; naked sellers pay the price."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Sell 5%-10% out-of-the-money covered calls monthly on core",
-          "Target monthly rent 0.5%-1.5% of core",
-          "If stock smashes strike, accept assignment, never chase"
+          "Sell covered calls only against core shares you are willing to sell at the strike: target absolute Delta 0.20 to 0.30, 30 to 45 days to expiry, implied-volatility rank at least 30%, and monthly premium target 0.5% to 1.5% of covered value. Never sell deep in-the-money calls just to manufacture rent",
+          "Management rule: buy back when premium falls to 50% of entry credit, or roll/close at 21 days to expiry. If stock rises through strike, accept assignment rather than chasing. For American calls before ex-dividend dates, early-assignment risk rises when remaining time value is below the dividend; roll early or accept share sale",
+          "Review Greeks daily: Delta for directional exposure, Gamma for speed of Delta change, Theta for mark-to-market decay, and Vega for premium change per one-percentage-point implied-volatility move. Rho, interest-rate sensitivity, is not covered in this lesson but must be checked separately for long-dated options. Covered calls cap upside and retain nearly all downside; never call them risk-free rent"
         ],
-        "metrics_threshold": "Green: stock fully covers; Red: naked selling with no stock"
+        "metrics_threshold": "Green: shares fully cover calls, absolute Delta 0.20 to 0.30, 30 to 45 days to expiry, implied-volatility rank at least 30%. Red: naked selling, no share coverage, ignoring early assignment before dividends, or treating Theta as daily cash. Teaching example: stock at 100, sell a 105 call for premium 1. At expiry stock 130, covered portfolio is worth 106 and gives up 24 of upside. At expiry stock 70, portfolio is worth 71; premium cushions only 1."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Panic high vol: sell out-of-the-money puts, collect rich rent to buy",
-          "Low vol: buy straddles for jumps, payoff >=3:1"
+          "Sell cash-secured puts only on stocks you are willing to own: absolute Delta 0.20 to 0.30, 30 to 45 days to expiry, implied-volatility rank at least 50%, and reserve full strike-times-shares cash. Size by loss if assigned and stock falls to a stress price, not by premium collected; stress loss must stay within 1.5% of net worth",
+          "For low-volatility straddles, first compute break-even move as call plus put premium divided by stock price. Compare it with expiry implied move from implied volatility. Consider only when event-jump scenario profit is at least three times total premium, implied-volatility rank is below 20%, and a 14-days-to-expiry exit rule is written"
         ],
-        "risk_cap": "Single-trade risk <=1.5% of net value; selling puts requires full cash to buy",
-        "invalidation": "Exit if stock breaks buy price and thesis is falsified"
+        "risk_cap": "Maximum stress loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. Cash-secured puts reserve full assignment cash. Naked calls, naked puts, and margin leverage are prohibited.",
+        "invalidation": "Close or roll and reassess immediately when the underlying breaks the ownership thesis price, implied-volatility rank falls below entry threshold, position reaches 21 days to expiry unmanaged, or remaining straddle scenario payoff falls below 3 to 1."
       }
     },
     "war_story": {
@@ -818,13 +820,15 @@
     ],
     "comic_panel": {
       "title": "One Picture: House vs Naked",
-      "caption": "House owners sleep on rent; naked sellers blow up in rallies",
+      "caption": "Covered calls cap upside and keep downside.",
+      "left_label": "Sells naked",
+      "right_label": "Owns stock first",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind greed",
-          "bubble": "Naked rent, money printer every month!"
+          "bubble": "Selling naked — a money printer!"
         },
         {
           "panel": 2,
@@ -834,9 +838,9 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Expiry review",
           "mood": "Reversal",
-          "bubble": "Up 30%: he blew up, I collected rent."
+          "bubble": "He blew up. I earned less, kept rent."
         }
       ]
     }
