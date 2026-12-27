@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "机器学习因子合成与防过拟合",
   "feynman": {
-    "hook_question": "回测年化100%，实盘为何雪崩？",
-    "everyday_scene": "学生考试前偷看了答案，模拟考满分，真考场换新题立刻现形。更隐蔽的是题目互相重叠，背过周一题，周五题答案也露了。防偷看，要把重叠题全撕掉再隔离。",
+    "hook_question": "回测年化100%，为何实盘一考就雪崩？",
+    "everyday_scene": "学生偷看答案，模拟考满分，真考换新题立刻现形。更隐蔽的是题目互相重叠：背过周一题，周五题的答案也露了。防偷看不能只换考卷，还要撕掉所有与考题重叠的练习，再留一段隔离期。",
     "jargon_bridge": [
       {
         "plain": "偷看答案",
         "term": "未来信息泄露",
-        "role": "训练时偷看测试答案，回测虚高"
+        "role": "每个特征必须记录可得时间戳，决策时点之后才发布、修订或生效的数据一律禁用；股票池须为时点成分并保留退市股，公司行动调整与财务数据须使用当时版本，防止幸存者偏差和修订数据泄露。"
       },
       {
         "plain": "题目互相重叠",
-        "term": "标签重叠",
-        "role": "相邻样本标签时间重叠互相泄露"
+        "term": "三重屏障与样本唯一性",
+        "role": "标签期限H=10个交易日：上屏障为+2倍EWMA日波动、下屏障为-1倍EWMA日波动、垂直屏障为10日，先触及者定标签；重叠标签按平均唯一性加权，避免同一段行情被重复计数。"
       },
       {
         "plain": "撕掉再隔离",
-        "term": "净化封锁切分",
-        "role": "切除重叠样本并设冷却隔离期"
+        "term": "净化滚动前推验证",
+        "role": "扩张训练窗至少756日、测试窗63日、每折重训；删除标签区间[t,t+H]与测试期相交的训练样本，测试期后设H=10日禁运期；标准化、缺失填补和特征选择只在训练折内拟合，超参数用内层净化验证选择。"
       }
     ],
-    "mnemonic": "回测太完美，先查偷答案"
+    "mnemonic": "先封答案，再净重叠，隔离后开考"
   },
   "interactive_toy": {
     "archetype": "barbell_stress",
@@ -79,22 +79,22 @@
   },
   "barbell_playbook": {
     "core_80": {
-      "title": "80% 稳健复利底仓用法",
+      "title": "80%稳健复利底仓用法",
       "actions": [
-        "模型须净化封锁滚动验证才进底仓",
-        "特征逐个查未来函数，零容忍泄露",
-        "样本外夏普低于样本内一半即淘汰"
+        "模型须通过净化滚动前推验证才进底仓：标签期限10日，扩张训练窗至少756日、测试窗63日、每折重训，净化所有标签区间与测试期相交的训练样本，测试后禁运10日；特征只用决策时点前可得的时点数据。",
+        "三重屏障固定为+2倍与-1倍EWMA日波动及10日垂直屏障，样本按平均唯一性加权；预处理只在训练折内拟合，超参数在内层净化验证中选择，特征重要性须跨折排名和方向稳定，股票池保留退市股并处理公司行动与数据修订。",
+        "仓位硬上限：单模型≤净值10%、单股≤5%、单行业≤20%、总杠杆≤1.5倍、组合总风险敞口≤净值6%、单日换手≤净值20%、年化单边换手≤600%、单股参与率≤5%日均成交额；任一上限触发即禁止加仓。"
       ],
-      "metrics_threshold": "绿灯：样本外不腰斩；红灯：虚高雪崩"
+      "metrics_threshold": "绿灯：盲滚动前推净夏普≥1.0、通缩夏普置信度≥95%、过拟合概率≤20%、最大回撤≤15%、成本翻倍后净夏普仍为正、特征重要性跨折稳定，且单模型≤10%、总杠杆≤1.5倍、组合风险≤6%、年化单边换手≤600%。红灯：任一时点泄露、净夏普或容量不达标、回撤超限或任一仓位硬上限被突破。"
     },
     "spec_20": {
-      "title": "20% 适量高赔率投机仓用法",
+      "title": "20%适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "新模型小仓实盘试跑三月，赔率≥3:1再放大",
-        "净化后仍有效的因子错杀低吸，赔率≥3:1"
+        "新模型先以≤净值2%的试跑仓盲跑至少63个交易日，实盘净收益、换手、滑点和回撤均落在回测分布内且赔率≥3:1，才可分两步放大至≤净值5%。",
+        "净化、禁运和成本翻倍压力测试后仍有效的因子被错杀时小仓低吸；若优势只来自单一折、单一特征或极低交易成本假设，则放弃。"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，试跑仓严格封顶",
-      "invalidation": "实盘与回测差距腰斩即停机排查"
+      "risk_cap": "硬上限：试跑仓≤净值2%、验证后单模型≤5%、投机袖套≤20%、单笔止损≤净值1.5%、单股≤3%、单行业≤10%、总杠杆≤1.2倍、组合总风险敞口≤净值4%、单日换手≤净值10%、年化单边换手≤300%、单股参与率≤3%日均成交额。",
+      "invalidation": "滚动63日实盘净夏普低于盲测净夏普的50%、实现滑点持续超过假设两倍、最大回撤突破15%、特征重要性方向反转、发现时点泄露或突破任一仓位硬上限，立即停机并回到净化验证。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：背答案与真考试",
-    "caption": "模拟满分，真考现形。",
+    "caption": "模拟满分不算数，净化隔离后活下来才算数。",
+    "left_label": "泄露回测：偷看答案",
+    "right_label": "净化验证：隔离重叠",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "先查有没有偷答案。"
+        "bubble": "先净化重叠，再隔离考试。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "神模型雪崩了，净化的活着。"
+        "bubble": "偷看的雪崩，净化的活着。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Machine Learning Factor Synthesis & Purged CV",
     "feynman": {
       "hook_question": "Backtest doubles yearly. Why does live trading collapse?",
-      "everyday_scene": "A student peeks at the answer key, aces the mock exam, then falls apart when the real exam asks new questions. Sneakier still, the questions overlap: memorize Monday's question and Friday's answer leaks too. Stopping the cheating means tearing out overlapping questions and sealing off the rest.",
+      "everyday_scene": "A student peeks at the answer key, aces the mock exam, then falls apart on new questions. Sneakier still, the questions overlap: memorize Monday's question and Friday's answer leaks too. Preventing cheating means tearing out every overlapping practice question and adding a sealed gap before the real exam.",
       "jargon_bridge": [
         {
           "plain": "Peeking at the answer key",
           "term": "Lookahead leakage",
-          "role": "Training peeks at test answers, inflating backtests"
+          "role": "Every feature needs an availability timestamp; data published, revised, or effective after the decision time is forbidden. Use point-in-time universes that retain delisted stocks, consistent corporate-action adjustments, and as-first-reported vintages to control survivorship and revised-data leakage."
         },
         {
           "plain": "Questions overlapping each other",
-          "term": "Label overlap",
-          "role": "Neighboring labels overlap in time and leak into each other"
+          "term": "Triple barrier and sample uniqueness",
+          "role": "Set label horizon H to 10 trading days: upper barrier at +2 times EWMA daily volatility, lower barrier at -1 times EWMA daily volatility, and a 10-day vertical barrier; the first barrier touched sets the label. Weight overlapping labels by average uniqueness so one market move is not counted repeatedly."
         },
         {
           "plain": "Tear out and seal off",
-          "term": "Purged and embargoed CV",
-          "role": "Remove overlapping samples, add a cooling-off gap"
+          "term": "Purged walk-forward validation",
+          "role": "Use an expanding training window of at least 756 days, 63-day test windows, and refit every fold. Purge training samples whose label interval [t, t+H] intersects the test interval, embargo H = 10 days after each test window, fit preprocessing only inside each training fold, and select hyperparameters with nested purged validation."
         }
       ],
-      "mnemonic": "Too perfect? Check for cheating"
+      "mnemonic": "Seal answers, purge overlap, embargo, then test"
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "80% steady compounding core",
         "actions": [
-          "Models enter the core only after purged walk-forward validation",
-          "Audit every feature for future information; zero leakage tolerated",
-          "Reject if out-of-sample Sharpe falls below half of in-sample"
+          "Models enter the core only after purged walk-forward validation: 10-day label horizon, expanding training window of at least 756 days, 63-day test windows, refit every fold, purge training labels overlapping each test interval, embargo 10 days after testing, and use only point-in-time features available before each decision.",
+          "Fix triple barriers at +2 and -1 times EWMA daily volatility plus a 10-day vertical barrier, weight samples by average uniqueness, fit preprocessing only inside training folds, tune hyperparameters in nested purged validation, require stable feature-importance ranks and signs across folds, retain delisted stocks, and handle corporate actions and data revisions point-in-time.",
+          "Hard caps: single model <= 10% of net worth, single name <= 5%, single sector <= 20%, gross leverage <= 1.5x, portfolio heat <= 6% of net worth, daily turnover <= 20% of net worth, annualized one-way turnover <= 600%, and participation <= 5% of average daily volume per name; breaching any cap blocks further buying."
         ],
-        "metrics_threshold": "Green: out-of-sample holds up; red: inflated collapse"
+        "metrics_threshold": "Green: blind walk-forward net Sharpe >= 1.0, deflated Sharpe confidence >= 95%, probability of backtest overfitting <= 20%, maximum drawdown <= 15%, positive net Sharpe at doubled costs, stable feature importance across folds, single model <= 10%, gross leverage <= 1.5x, portfolio heat <= 6%, and annualized one-way turnover <= 600%. Red: any point-in-time leakage, failed net Sharpe or capacity, excess drawdown, or any breached hard cap."
       },
       "spec_20": {
         "title": "20% sized high-payoff speculation",
         "asymmetric_setups": [
-          "Trial new models live and small for three months; scale at 3:1 or better",
-          "Buy wrongly crushed factors that survive purging at 3:1 or better"
+          "Trial new models live at no more than 2% of net worth for at least 63 trading days; scale in two steps to at most 5% only if live net return, turnover, slippage, and drawdown stay inside the backtest distribution and payoff remains at least 3:1.",
+          "Buy wrongly crushed factors only when the edge survives purging, embargo, and doubled-cost stress; reject edges driven by one fold, one feature, or unrealistically low trading costs."
         ],
-        "risk_cap": "Single-trade stop <= 1.5% of net worth; keep test size small",
-        "invalidation": "Halt and investigate if live results halve versus backtest"
+        "risk_cap": "Hard caps: trial allocation <= 2% of net worth, validated single model <= 5%, speculative sleeve <= 20%, single-trade loss <= 1.5%, single name <= 3%, single sector <= 10%, gross leverage <= 1.2x, portfolio heat <= 4% of net worth, daily turnover <= 10% of net worth, annualized one-way turnover <= 300%, and participation <= 3% of average daily volume per name.",
+        "invalidation": "Halt and return to purged validation if rolling 63-day live net Sharpe falls below 50% of blind backtest net Sharpe, realized slippage persistently exceeds twice the assumption, drawdown exceeds 15%, feature-importance signs flip, point-in-time leakage is found, or any hard cap is breached."
       }
     },
     "war_story": {
@@ -818,7 +820,9 @@
     ],
     "comic_panel": {
       "title": "One picture: memorized answers vs real exam",
-      "caption": "Perfect mock exam, exposed live.",
+      "caption": "A perfect mock exam proves nothing; surviving purged isolation does.",
+      "left_label": "Leaky backtest: peeking at answers",
+      "right_label": "Purged validation: overlap sealed off",
       "panels": [
         {
           "panel": 1,
@@ -830,13 +834,13 @@
           "panel": 2,
           "speaker": "Calm professional",
           "mood": "Clear-eyed",
-          "bubble": "First, did it peek at answers?"
+          "bubble": "Purge overlap. Embargo the exam."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "Miracle model collapsed. The honest one survived."
+          "bubble": "The cheater collapsed. The purged model survived."
         }
       ]
     }
