@@ -5,22 +5,22 @@
   "title_zh": "实盘前置风控网关与熔断机制",
   "feynman": {
     "hook_question": "代码抽风四十五分钟，能烧掉一家公司？",
-    "everyday_scene": "家里水管爆了，若没有总阀门，水会一直喷到淹没全屋。装个自动阀门，水流异常立刻关闸，最多湿一块地板，不会倾家荡产。",
+    "everyday_scene": "家里水管爆了，若没有总阀门，水会一直喷到淹没全屋。装个自动阀门，水流异常立刻关闸，最多湿一块地板。真实案例中，骑士资本在2012年8月1日因新软件部署遗漏一台服务器、旧代码被误触发，约45分钟产生约4.4亿美元税前亏损；这不是所有代码故障的必然结果，而是缺少独立阀门时的极端教训。",
     "jargon_bridge": [
       {
         "plain": "自动总阀门",
         "term": "前置风控网关",
-        "role": "订单出门前先过金额价格检查"
+        "role": "订单离开系统前依次通过金额、价格、仓位、频率、数据新鲜度和禁限标的检查；关键检查失败时默认拒单"
       },
       {
         "plain": "水流异常关闸",
-        "term": "熔断开关",
-        "role": "回撤超限立刻停单撤单"
+        "term": "熔断开关与断线撤单",
+        "role": "亏损、状态不一致或心跳中断时停止新单并撤销可撤订单；外部券商确认前不能声称已经全部撤销"
       },
       {
         "plain": "淹没全屋",
-        "term": "乌龙指失控",
-        "role": "错误订单循环放大巨额亏损"
+        "term": "失控订单循环",
+        "role": "错误信号、重复下单或状态误判不断放大成交，直到独立风控、人工干预或资金耗尽才停止"
       }
     ],
     "mnemonic": "策略别直通柜台，阀门熔断保命来"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "单笔委托金额设硬上限",
-        "价格偏离市价过大自动拒单",
-        "当日回撤超线自动停单"
+        "订单生命周期状态机固定为待校验、已拒单、已发送、已确认、部分成交、全部成交、待撤单、已撤单、已过期、状态未知。每个订单带全局唯一幂等键；相同幂等键重复请求只返回原订单，不重复下单。部分成交后剩余量继续受原限价和风控约束；撤单请求2秒未收到确认即标记状态未知、禁止同标的新开仓并启动对账。本地与券商状态不一致时以券商成交回报为准重建仓位，差异未清零前保持停机",
+        "四层前置风控全部失败关闭：第一层订单层，单笔名义金额≤净值2%、限价偏离最新可交易价≤1%、最小价位与数量合法；第二层组合层，单标的仓位≤净值10%、总敞口≤净值100%、单笔压力亏损≤净值1.5%、组合热度≤净值6%；第三层行为层，下单速率≤每秒5笔、每分钟撤单率≤80%、相同信号60秒内不得重复开仓；第四层环境层，行情延迟超过2秒、账户资金或借券状态未知、标的停牌或在禁限名单、交易时段不合法时一律拒单",
+        "熔断与断线撤单独立于策略进程：客户端每1秒发送心跳，连续3秒无心跳即停止新单并请求撤销全部可撤订单；当日亏损达到净值3%、状态未知订单超过1笔或对账差异超过净值0.1%时触发熔断。熔断只保证本地停止发单和发出撤单请求，外部系统不存在跨券商原子性，必须等待逐笔确认。恢复交易须由人工核对仓位、订单、资金和日志后双人授权，策略不得自动重启"
       ],
-      "metrics_threshold": "绿灯订单过阀，红灯异常关闸"
+      "metrics_threshold": "绿灯：四层检查全过、订单状态可对账、心跳与行情新鲜。红灯：任一关键检查失败、状态未知、行情过期或对账差异超限。审计日志不可篡改地记录幂等键、状态迁移、风控输入、拒单原因、撤单请求与确认、熔断触发和恢复授权。混沌测试至少覆盖断线、重复成交回报、重复下单、时钟偏移、券商接口超时和部分成交后撤单失败；任一测试出现重复开仓或无法对账即禁止上线。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "新策略先小额灰度验证再放大",
-        "异常波动时先撤单再查原因"
+        "新策略先用不超过净值1%的灰度额度验证订单状态、成交回报和对账，再分阶段放大；每次放大前重跑断线、重复回报和撤单超时测试",
+        "异常波动或状态不一致时先停新单、撤可撤单、冻结同标的，再查原因；不得用反向新单掩盖未确认订单"
       ],
-      "risk_cap": "单笔亏损不超过总净值1.5%，熔断必开",
-      "invalidation": "订单状态对不上立即停机核查"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，当日亏损达到净值3%熔断；熔断与断线撤单必须开启，不用杠杆，不用未确认借券做空。",
+      "invalidation": "订单状态对不上、幂等键失效、重复成交无法解释、行情或心跳过期，或审计日志缺失时，立即停机核查；未完成对账和双人授权前不得恢复。"
     }
   },
   "war_story": {
@@ -390,12 +390,14 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：总阀门",
-    "caption": "爆管不可怕，没阀门才可怕",
+    "caption": "爆管不可怕，没阀门才可怕。",
+    "left_label": "直通无阀门",
+    "right_label": "四层阀门加熔断",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目自信",
         "bubble": "代码没问题，直通！"
       },
       {
@@ -406,7 +408,7 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "故障复盘",
         "mood": "真相反转",
         "bubble": "他淹全屋，我湿地板。"
       }
@@ -424,25 +426,25 @@
     "title": "Live Pre-Trade Risk Gateway & Kill-Switch Architecture",
     "feynman": {
       "hook_question": "Can 45 minutes of buggy code burn a whole firm?",
-      "everyday_scene": "A pipe bursts at home. Without a main valve, water sprays until the whole house floods. With an automatic valve, abnormal flow shuts the gate at once: one wet floor, not ruin.",
+      "everyday_scene": "A pipe bursts at home. Without a main valve, water sprays until the whole house floods. With an automatic valve, abnormal flow shuts the gate at once: one wet floor, not ruin. In the real Knight Capital case on 2012-08-01, a software deployment missed one server and dormant code was triggered, producing about 440 million dollars of pre-tax losses in roughly 45 minutes. That is not the inevitable result of every coding failure; it is the extreme lesson of missing an independent valve.",
       "jargon_bridge": [
         {
           "plain": "Automatic main valve",
           "term": "Pre-trade risk gateway",
-          "role": "Orders pass size and price checks before leaving"
+          "role": "Orders pass notional, price, position, rate, data-freshness, and restricted-instrument checks before leaving; critical failures reject by default"
         },
         {
           "plain": "Abnormal flow shuts gate",
-          "term": "Kill switch",
-          "role": "Drawdown breach stops and cancels orders"
+          "term": "Kill switch and cancel-on-disconnect",
+          "role": "Loss, state divergence, or heartbeat failure stops new orders and requests cancellation of cancellable orders; nothing is fully cancelled until the broker confirms"
         },
         {
           "plain": "Whole house flooded",
-          "term": "Runaway fat-finger loop",
-          "role": "Bad orders repeat and magnify losses"
+          "term": "Runaway order loop",
+          "role": "Bad signals, duplicate orders, or state misreads keep multiplying fills until independent risk controls, human intervention, or capital exhaustion stops them"
         }
       ],
-      "mnemonic": "No valve, no trade; kill switch on, losses fade"
+      "mnemonic": "No valve, no trade. Kill switch first."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Hard cap on single-order size",
-          "Reject prices far from market",
-          "Auto-stop on daily drawdown breach"
+          "Fix the order-lifecycle state machine as pending validation, rejected, sent, acknowledged, partially filled, filled, cancel pending, cancelled, expired, and unknown. Every order carries a globally unique idempotency key; a repeated request with the same key returns the original order and never places a duplicate. After a partial fill, the remainder remains bound by the original limit price and risk checks. If cancel acknowledgment is not received within two seconds, mark the order unknown, block new positions in that instrument, and start reconciliation. When local and broker states diverge, rebuild positions from broker fill reports and remain halted until differences clear",
+          "All four pre-trade layers fail closed. Layer one, order checks: single-order notional no higher than 2% of net worth, limit price within 1% of latest tradable price, valid tick and quantity. Layer two, portfolio checks: single-name position no higher than 10% of net worth, gross exposure no higher than 100%, single-trade stressed loss no higher than 1.5%, portfolio heat no higher than 6%. Layer three, behavior checks: order rate no higher than five per second, one-minute cancel rate no higher than 80%, and no repeat opening from the same signal within 60 seconds. Layer four, environment checks: reject when market data is older than two seconds, cash or borrow state is unknown, the instrument is halted or restricted, or trading-session rules do not permit the order",
+          "Kill switch and cancel-on-disconnect run independently from the strategy process. The client sends a heartbeat every second; three seconds without heartbeat stops new orders and requests cancellation of all cancellable orders. Daily loss reaching 3% of net worth, more than one unknown-state order, or reconciliation difference above 0.1% of net worth triggers the kill switch. It guarantees only local order stop and cancel requests; there is no atomicity across external brokers, so wait for order-by-order confirmation. Restart requires human review of positions, orders, cash, and logs plus two-person authorization; the strategy must never restart itself"
         ],
-        "metrics_threshold": "Green: orders pass valve. Red: anomaly shuts gate"
+        "metrics_threshold": "Green: all four layers pass, order states reconcile, and heartbeat and market data are fresh. Red: any critical check fails, state is unknown, data are stale, or reconciliation difference exceeds tolerance. Immutable audit logs record idempotency keys, state transitions, risk inputs, rejection reasons, cancel requests and acknowledgments, kill-switch triggers, and restart authorization. Chaos tests cover disconnects, duplicate fill reports, duplicate order requests, clock skew, broker-interface timeouts, and failed cancels after partial fills; any duplicate opening or unreconcilable state blocks launch."
       },
       "spec_20": {
-        "title": "20% measured high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "New strategies start small, scale after proof",
-          "On anomalies, cancel first, investigate later"
+          "Validate new strategies with a canary budget no higher than 1% of net worth, checking order states, fill reports, and reconciliation before staged scaling. Rerun disconnect, duplicate-report, and cancel-timeout tests before every scale-up",
+          "On abnormal volatility or state divergence, stop new orders first, cancel cancellable orders, freeze the instrument, then investigate. Never mask an unconfirmed order with a reverse order"
         ],
-        "risk_cap": "Max loss 1.5% of net worth; kill switch always on",
-        "invalidation": "Halt and reconcile if order states mismatch"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, portfolio heat is capped at 6%, and daily loss of 3% triggers the kill switch. Kill switch and cancel-on-disconnect must stay enabled. No leverage and no shorting with unconfirmed borrow.",
+        "invalidation": "Halt immediately for order-state mismatch, idempotency failure, unexplained duplicate fills, stale market data or heartbeat, or missing audit logs. Do not resume before reconciliation and two-person authorization."
       }
     },
     "war_story": {
@@ -810,11 +812,13 @@
     "comic_panel": {
       "title": "One Picture: Main Valve",
       "caption": "Pipes burst. Valves decide who survives.",
+      "left_label": "Direct connection, no valve",
+      "right_label": "Four gates plus kill switch",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
-          "mood": "Blind greed",
+          "mood": "Blind confidence",
           "bubble": "Code is fine. Wire it direct!"
         },
         {
@@ -825,7 +829,7 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Failure review",
           "mood": "Reversal",
           "bubble": "His house flooded. Mine stayed dry."
         }
