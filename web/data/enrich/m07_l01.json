@@ -5,25 +5,25 @@
   "title_zh": "前景理论与处置效应克服",
   "feynman": {
     "hook_question": "为什么赚5%想跑，亏20%却敢死扛？",
-    "everyday_scene": "摆摊卖西瓜，刚赚五块就怕烂在手里赶紧贱卖；亏了二十却舍不得扔，抱着烂瓜等涨价，最后整车发臭。不是瓜变了，是心被那点小赚和大亏牵着走。",
+    "everyday_scene": "摆摊卖西瓜，刚赚五块就怕烂在手里赶紧贱卖；亏了二十却舍不得扔，抱着烂瓜等涨价，最后整车发臭。不是瓜变了，是心把进价当成零点：小赚怕消失，大亏怕认账。先把卖瓜记录摊开数一数，再决定是真判断，还是被盈亏牵着走。",
     "jargon_bridge": [
       {
         "plain": "刚赚五块就贱卖",
         "term": "处置效应",
-        "role": "浮盈急卖、浮亏死扛的本能"
+        "role": "用已实现盈利比例PGR=已实现盈利次数除以已实现加账面盈利次数，与已实现亏损比例PLR=已实现亏损次数除以已实现加账面亏损次数比较；PGR显著高于PLR才支持处置效应。须控制持有期、换手、税费和流动性，并用个人交易日志逐笔审计，不能只靠故事判断"
       },
       {
         "plain": "抱着烂瓜等涨价",
-        "term": "损失厌恶",
-        "role": "亏的痛约是赚的2.25倍"
+        "term": "损失厌恶与价值函数",
+        "role": "相对参考点x，价值函数可写为x不小于0时v(x)=x的alpha次方，x小于0时v(x)=-lambda乘以负x的beta次方；alpha与beta小于1表示收益和亏损两侧都边际敏感度递减。lambda约2.25只是特定样本与估计方法下的参数，不是普适常数，须报告样本和不确定性"
       },
       {
         "plain": "进价那条线",
-        "term": "参考点",
-        "role": "盈亏感知以成本为零点切换"
+        "term": "参考点与概率权重",
+        "role": "参考点决定结果被编码为收益还是亏损，常是成本价，也可随预期和财富变化。概率权重w(p)描述人对概率的主观扭曲，常见小概率高估、中高概率低估；它与价值函数曲率是两套机制，不能把怕亏、爱彩票和参考点漂移混为一谈"
       }
     ],
-    "mnemonic": "小赚别慌跑，大亏别装睡"
+    "mnemonic": "小赚别慌跑，大亏别装睡，先数日志"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "买入即设止损单，单笔风险≤总净值1%",
-        "浮盈达20%只上移止损，不手动清仓",
-        "每周复盘卖盈扛亏次数，目标降至0"
+        "入场前写明参考点、失效价和止损价，股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]；单笔计划风险不超过净值1%。全组合唯一绑定总风险敞口上限为净值6%，底仓与投机仓合并计算，任一袖套都不得突破该总上限。止损单须注明触发价、限价保护、有效期和到期替换检查，公司行动或停牌后重新核对数量与价格",
+        "浮盈达到预设里程碑后只上移止损，不因害怕回吐手动清仓；移动止损距离须在入场前按波动或固定百分比冻结。压力测试假设隔夜跳空越过止损且成交价再差2倍正常滑点，若压力损失超过单笔上限或使合并总风险敞口超过净值6%就先减仓，止损单不被当作成交保证",
+        "每月用交易日志审计PGR、PLR、持有期、换手、税费、流动性和未执行止损次数。盲测案例须预先冻结入场样本与规则，比较同一批入场的手动离场和预承诺止损或移动止损，扣除佣金、价差、滑点、跳空与税费后报告净收益、最大回撤、胜率和平均盈亏"
       ],
-      "metrics_threshold": "绿灯：止损单覆盖100%；红灯：任一持仓无止损"
+      "metrics_threshold": "绿灯：止损覆盖率100%、订单有效期与替换检查无遗漏、单笔压力损失不超过净值1%、底仓加投机仓合并总风险敞口不超过净值6%，且滚动日志的PGR减PLR向0收敛。红灯：任一持仓无有效止损、订单过期未替换、跳空压力损失超限、合并总风险敞口超过6%，或PGR持续显著高于PLR且未用持有期、换手、税费和流动性解释"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "趋势突破后回踩确认，赔率≥3:1才入场",
-        "浮盈翻倍后移动止损锁利，让利润奔跑"
+        "趋势突破后回踩确认，扣除佣金、价差、滑点和税费后预期赔率至少3比1才入场；股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]，并预写止损触发、订单有效期、到期替换和最多一次再入场条件",
+        "浮盈翻倍后按预设波动距离移动止损锁利，让利润奔跑；止损被跳空越过时按实际可成交价离场，不把限价保护误当保证。止损后只有价格重新站回失效位、形成新确认且合并风险预算仍足时才可再入场"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，现货仓位反推，禁裸卖期权",
-      "invalidation": "跌破预设止损或逻辑证伪，当日无条件离场"
+      "risk_cap": "硬上限：投机袖套不超过净值20%、单笔计划及跳空压力损失不超过净值1.5%、投机仓自身风险敞口不超过净值4%，且底仓加投机仓合并总风险敞口以净值6%为唯一绑定总上限；总杠杆不超过1.0倍，禁止裸卖期权，订单过期必须当日替换或取消交易计划",
+      "invalidation": "跌破预设止损、逻辑证伪、订单失效未替换、跳空压力损失突破上限、合并总风险敞口超过净值6%，或再入场条件未重新确认时，当日无条件离场且不摊低成本"
     }
   },
   "war_story": {
@@ -390,19 +390,21 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：卖盈扛亏的摊主",
-    "caption": "小赚贱卖好瓜，大亏抱紧烂瓜",
+    "caption": "小赚贱卖好瓜，大亏抱紧烂瓜；先数记录，再谈感觉。",
+    "left_label": "处置效应：卖盈扛亏",
+    "right_label": "预承诺：日志加止损",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "恐慌/盲目",
+        "mood": "恐慌盲目",
         "bubble": "赚五块了，快卖别回吐！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "移止损，好瓜让它涨。"
+        "bubble": "先查日志，再移止损。"
       },
       {
         "panel": 3,
@@ -424,25 +426,25 @@
     "title": "Prospect Theory & Overcoming the Disposition Effect",
     "feynman": {
       "hook_question": "Why grab a 5% gain but stubbornly hold a 20% loss?",
-      "everyday_scene": "A watermelon vendor makes five dollars and rushes to discount the rest before they spoil. Down twenty, he refuses to throw anything away, hugging rotting melons while waiting for prices to recover until the whole cart stinks. The melons did not change. His mind is being dragged by a small gain and a big loss.",
+      "everyday_scene": "A watermelon vendor makes five dollars and rushes to discount the rest before they spoil. Down twenty, he refuses to throw anything away, hugging rotting melons while waiting for prices to recover until the whole cart stinks. The melons did not change. His mind treats purchase price as zero: small gains feel fragile, while losses feel unbearable to admit. Spread out the sales record and count before calling it judgment.",
       "jargon_bridge": [
         {
           "plain": "Discounting after a tiny gain",
           "term": "Disposition effect",
-          "role": "The instinct to sell winners fast and hold losers"
+          "role": "Compare the proportion of gains realized, PGR equals realized gains divided by realized plus paper gains, with the proportion of losses realized, PLR equals realized losses divided by realized plus paper losses. PGR materially above PLR supports a disposition effect. Control for holding period, turnover, taxes, and liquidity, and audit a personal trade journal instead of relying on anecdotes"
         },
         {
           "plain": "Hugging rotting melons for a rebound",
-          "term": "Loss aversion",
-          "role": "Losses hurt about 2.25 times as much as gains please"
+          "term": "Loss aversion and the value function",
+          "role": "For outcome x relative to a reference point, write v(x) as x to the alpha power when x is nonnegative and minus lambda times negative x to the beta power when x is negative. Alpha and beta below 1 imply diminishing sensitivity in both gains and losses. Lambda near 2.25 is an estimated parameter from particular samples and methods, not a universal constant"
         },
         {
           "plain": "The purchase-price line",
-          "term": "Reference point",
-          "role": "Gain and loss feelings flip around your cost basis"
+          "term": "Reference point and probability weighting",
+          "role": "The reference point determines whether an outcome is coded as a gain or loss and may be cost basis, expectations, or current wealth. Probability weighting w(p) describes subjective distortion of probabilities, often overweighting small probabilities and underweighting moderate to high probabilities. It is distinct from value-function curvature and should not be conflated with loss aversion"
         }
       ],
-      "mnemonic": "Do not flee small gains or sleep on big losses"
+      "mnemonic": "Do not flee small gains, sleep on losses, or skip the journal"
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "80% steady compounding core",
         "actions": [
-          "Place a stop-loss at entry; cap single-trade risk at 1% of net worth",
-          "At +20% unrealized gain, raise the stop instead of manually exiting",
-          "Review sell-winner hold-loser episodes weekly; target zero"
+          "Before entry, record the reference point, invalidation price, and stop price. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share]; cap planned single-trade risk at 1% of net worth. The one binding total portfolio-heat cap is 6% of net worth across core plus speculative sleeves combined, and neither sleeve may breach that combined total. Specify stop trigger, limit protection, order expiry, replacement checks, and quantity or price adjustments after corporate actions or halts",
+          "After predefined profit milestones, raise the stop instead of manually exiting from fear of giveback; freeze the trailing distance from volatility or a fixed percentage before entry. Stress-test an overnight gap through the stop with execution worse by twice normal slippage, and reduce size first if stressed loss exceeds the single-trade cap or pushes combined portfolio heat above 6% of net worth because a stop is not a fill guarantee",
+          "Audit the trade journal monthly for PGR, PLR, holding period, turnover, taxes, liquidity, and missed stop executions. In a blind case, freeze entries and rules in advance, compare manual exits with precommitted stop or trailing-stop exits on the same entries, and report net return, maximum drawdown, win rate, and average win and loss after commissions, spreads, slippage, gaps, and taxes"
         ],
-        "metrics_threshold": "Green: 100% stop-loss coverage. Red: any holding without a stop."
+        "metrics_threshold": "Green: 100% stop coverage, no missed expiry or replacement checks, stressed single-trade loss no higher than 1% of net worth, combined core-plus-speculative portfolio heat no higher than 6% of net worth, and rolling PGR minus PLR converging toward zero. Red: any holding without a valid stop, an expired order left unreplaced, stressed gap loss above cap, combined heat above 6%, or persistently higher PGR than PLR unexplained by holding period, turnover, taxes, and liquidity"
       },
       "spec_20": {
         "title": "20% controlled high-payoff speculation",
         "asymmetric_setups": [
-          "Enter only on breakout retests with payoff at least 3:1",
-          "After gains double, trail the stop and let profits run"
+          "Enter breakout retests only when expected payoff is at least 3 to 1 after commissions, spreads, slippage, and taxes. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share], and predefine the stop trigger, order expiry, replacement procedure, and at most one re-entry condition",
+          "After gains double, trail the stop by the predefined volatility distance and let profits run. If price gaps through the stop, exit at the actually available price rather than treating limit protection as a guarantee. Re-enter only after price reclaims the invalidation level, forms fresh confirmation, and combined risk budget remains available"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; size spot backward from stop, no naked short options",
-        "invalidation": "Exit same day if stop breaks or thesis is falsified"
+        "risk_cap": "Hard caps: speculative sleeve no higher than 20% of net worth, planned and gap-stressed single-trade loss no higher than 1.5%, speculative-sleeve heat no higher than 4%, and combined core-plus-speculative portfolio heat capped at the one binding total of 6% of net worth. Gross leverage is capped at 1.0x, naked short options are prohibited, and expired orders must be replaced the same day or the trade plan cancelled",
+        "invalidation": "Exit the same day without averaging down if the stop breaks, the thesis is falsified, an expired order is not replaced, gap-stressed loss breaches its cap, combined portfolio heat exceeds 6% of net worth, or re-entry confirmation has not formed anew"
       }
     },
     "war_story": {
@@ -809,7 +811,9 @@
     ],
     "comic_panel": {
       "title": "Selling Winners, Hugging Losers",
-      "caption": "Discount good melons early, hug rotting ones late",
+      "caption": "Discount good melons early, hug rotting ones late; count the record first.",
+      "left_label": "Disposition effect: sell gains, hold losses",
+      "right_label": "Precommitment: journal plus stops",
       "panels": [
         {
           "panel": 1,
@@ -821,7 +825,7 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Raise the stop. Let good melons ripen."
+          "bubble": "Check the journal. Raise the stop."
         },
         {
           "panel": 3,
