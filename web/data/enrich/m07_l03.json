@@ -5,25 +5,25 @@
   "title_zh": "交易日志与贝叶斯复盘归因",
   "feynman": {
     "hook_question": "闭眼闯红灯没被撞，你就成好司机了？",
-    "everyday_scene": "打牌时新手乱出牌却连赢三把，拍桌子说自己是高手；老手按牌理打输一把，却默默记下每手牌。赢一把靠运气，记一百把才知道谁真会打。",
+    "everyday_scene": "打牌时新手乱出牌却连赢三把，拍桌子说自己是高手；老手按牌理打输一把，却默默记下每手牌。赢一把可能靠运气，记下许多把才能慢慢分清运气和本事，但一百把也远不是最终判决。",
     "jargon_bridge": [
       {
         "plain": "乱出牌连赢三把",
         "term": "坏过程好结果",
-        "role": "最毒象限，运气强化坏习惯"
+        "role": "最危险的组合：运气奖励了坏习惯，下一次可能用更大仓位重复错误"
       },
       {
         "plain": "按牌理打输一把",
         "term": "好过程坏结果",
-        "role": "合理代价，是正常商业成本"
+        "role": "规则内亏损是正常经营成本，不能因为单笔亏损就推翻系统"
       },
       {
-        "plain": "记下一百把牌",
+        "plain": "一手一手记下来",
         "term": "贝叶斯后验修正",
-        "role": "用大样本剥离运气看真能力"
+        "role": "先给胜率一个先验分布，每新增一笔胜负就更新后验。样本越大，后验越集中，但区分55%与50%胜率通常需要数百笔，而不是几十笔"
       }
     ],
-    "mnemonic": "赢钱先问过程，输钱别怪运气"
+    "mnemonic": "赢了查过程，输了记日志"
   },
   "interactive_toy": {
     "archetype": "quadrant_clock",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓每笔调仓记日志，标注过程质量分",
-        "月复盘四象限占比，好过程占比≥80%",
-        "底仓止损属合理代价，不因单笔改系统"
+        "每笔交易按100分过程质量评分：机会形态符合预设规则30分，仓位与风险预算正确25分，止损与失效条件预先写明并执行25分，日志字段完整20分。得分至少80且无致命违规才算好过程；无止损、超风险上限、未记录覆盖任一出现直接判坏过程",
+        "每月复盘四象限：好过程好结果、好过程坏结果、坏过程好结果、坏过程坏结果。绿灯为滚动20笔好过程占比至少80%；黄灯为坏过程好结果出现1笔；红灯为滚动20笔中坏过程好结果至少2笔或占比超过10%，须暂停放大并复盘",
+        "底仓止损属于规则内成本，不因单笔亏损改系统；只有滚动100笔后验与过程评分同时恶化，才调整参数。日志必须记录入场理由、仓位、止损、实际成交、成本、情绪评分和是否违规"
       ],
-      "metrics_threshold": "绿灯好过程≥80%；红灯坏过程好结果出现"
+      "metrics_threshold": "绿灯：滚动20笔好过程≥80%。黄灯：坏过程好结果1笔。红灯：滚动20笔坏过程好结果≥2笔或占比>10%。贝叶斯教学例：胜率先验为Beta(5,5)，均值50%，95%可信区间约21.2%至78.8%；首笔获胜后变为Beta(6,5)，均值54.5%，区间约26.2%至81.3%。累计17胜13负后为Beta(22,18)，均值55.0%，区间约39.6%至69.9%，仍不能排除50%。累计55胜45负后为Beta(60,50)，均值54.5%，区间约45.2%至63.7%。30笔只能筛掉明显失败，区分55%与50%胜率在常用检验强度下约需800笔。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "投机仓样本≥30笔再评估真实胜率赔率",
-        "只放大好过程好结果的策略仓位"
+        "投机策略至少30笔只做粗筛：检查过程评分、扣成本期望值和最大回撤，不宣称已证明胜率。达到100笔且后验均值高于盈亏平衡胜率、好过程占比至少80%时，才考虑小幅放大",
+        "只放大好过程且扣成本后仍盈利的策略；坏过程盈利不得加仓，须先复盘并把该笔标记为运气样本"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，坏过程盈利禁止加仓",
-      "invalidation": "坏过程占比超20%立即停投机仓复盘"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%；坏过程盈利禁止加仓，禁止裸卖期权和保证金杠杆。",
+      "invalidation": "滚动20笔坏过程占比超过20%、坏过程好结果至少2笔，或日志缺失率超过10%时，暂停投机仓并完成复盘后再评估。"
     }
   },
   "war_story": {
@@ -390,25 +390,27 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：闯红灯与老司机",
-    "caption": "闯红灯没撞不等于会开车",
+    "caption": "闯红灯没撞，不等于会开车。",
+    "left_label": "乱打连赢",
+    "right_label": "按规则记录",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "恐慌/盲目",
+        "mood": "盲目兴奋",
         "bubble": "满仓赚了，我是股神！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "坏过程好结果，毒药。"
+        "bubble": "乱打赢的，是毒药。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "复盘结果",
         "mood": "真相反转",
-        "bubble": "加杠杆后，他全没了。"
+        "bubble": "日志一查，运气占大半。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Trade Journaling & Bayesian Post-Mortem Attribution",
     "feynman": {
       "hook_question": "You ran a red light blindfolded and survived. Are you a good driver now?",
-      "everyday_scene": "At cards, a rookie plays randomly yet wins three hands in a row and slaps the table claiming mastery. A veteran plays correctly, loses one hand, and quietly records every hand. One win is luck; a hundred recorded hands reveal who can actually play.",
+      "everyday_scene": "At cards, a rookie plays randomly yet wins three hands in a row and slaps the table claiming mastery. A veteran plays correctly, loses one hand, and quietly records every hand. One win may be luck. Many recorded hands slowly separate luck from skill, but even a hundred hands are far from a final verdict.",
       "jargon_bridge": [
         {
           "plain": "Random play, three straight wins",
           "term": "Bad process, good outcome",
-          "role": "The most toxic quadrant: luck reinforces bad habits"
+          "role": "The most dangerous combination: luck rewards bad habits, inviting the same mistake next time with larger size"
         },
         {
           "plain": "Correct play, one loss",
           "term": "Good process, bad outcome",
-          "role": "A reasonable cost, normal business expense"
+          "role": "A rule-based loss is a normal business cost and should not overturn the system by itself"
         },
         {
-          "plain": "Recording a hundred hands",
+          "plain": "Recording hand after hand",
           "term": "Bayesian posterior updating",
-          "role": "Large samples strip away luck to reveal true skill"
+          "role": "Start with a prior distribution for win rate and update it after every win or loss. More samples concentrate the posterior, but distinguishing a 55% win rate from 50% usually requires hundreds of trades, not dozens"
         }
       ],
-      "mnemonic": "When you win, question process; when you lose, do not blame luck"
+      "mnemonic": "Win? Check the play. Lose? Log the day."
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Journal every core adjustment with a process-quality score",
-          "Monthly quadrant review: good-process share at least 80%",
-          "Core stop-losses are reasonable costs; never rewrite the system over one trade"
+          "Score every trade out of 100: setup matches predefined rules 30 points, position size and risk budget correct 25, stop and invalidation written in advance and followed 25, journal fields complete 20. Good process requires at least 80 points and no fatal violation; missing stop, breached risk cap, or unlogged override automatically means bad process",
+          "Review four quadrants monthly: good process good outcome, good process bad outcome, bad process good outcome, and bad process bad outcome. Green means at least 80% good process over the latest 20 trades. Yellow means one bad-process good-outcome trade. Red means at least two such trades in the latest 20 or a rate above 10%, requiring a scaling pause and review",
+          "Core stop-losses are rule-based costs; never rewrite the system over one trade. Change parameters only when posterior evidence and process scores deteriorate together over a rolling 100 trades. Journal entry reason, size, stop, actual fills, costs, emotional score, and violations"
         ],
-        "metrics_threshold": "Green: good process at least 80%. Red: bad-process good-outcome appears."
+        "metrics_threshold": "Green: at least 80% good process over the latest 20 trades. Yellow: one bad-process good-outcome trade. Red: at least two such trades in the latest 20 or a rate above 10%. Bayesian teaching example: start with a Beta(5,5) prior for win rate, mean 50% and 95% credible interval about 21.2% to 78.8%. After one win, Beta(6,5) has mean 54.5% and interval about 26.2% to 81.3%. After 17 wins and 13 losses, Beta(22,18) has mean 55.0% and interval about 39.6% to 69.9%, still not excluding 50%. After 55 wins and 45 losses, Beta(60,50) has mean 54.5% and interval about 45.2% to 63.7%. Thirty trades only screen out gross failure; distinguishing 55% from 50% at conventional test strength requires roughly 800 trades."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Judge true win rate and payoff only after at least 30 speculation samples",
-          "Scale only strategies with good process and good outcomes"
+          "Use the first 30 speculative trades only as a gross screen for process score, after-cost expectancy, and maximum drawdown; do not claim proven win rate. Consider modest scaling only after 100 trades, posterior mean above break-even win rate, and at least 80% good process",
+          "Scale only strategies with good process and after-cost profits. Never add size after a bad-process win; mark it as a luck sample and review it first"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; never add after bad-process wins",
-        "invalidation": "Stop speculation and review if bad-process share exceeds 20%"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. Never add after bad-process wins; naked option selling and margin leverage are prohibited.",
+        "invalidation": "Pause speculation and review when bad process exceeds 20% of the latest 20 trades, bad-process good outcomes reach two trades, or journal missingness exceeds 10%."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Red-Light Runner vs. Veteran Driver",
-      "caption": "Surviving a red light does not make you a driver",
+      "title": "One Picture: Red-Light Runner vs Veteran Driver",
+      "caption": "Surviving a red light does not make you a driver.",
+      "left_label": "Wins by luck",
+      "right_label": "Records every trade",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Bad process, good outcome. Poison."
+          "bubble": "Lucky and sloppy? That is poison."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Journal review",
           "mood": "Reversal",
-          "bubble": "After leverage, he lost everything."
+          "bubble": "The journal says luck did most work."
         }
       ]
     }
