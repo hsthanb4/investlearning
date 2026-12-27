@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "现金并购要约套利策略",
   "feynman": {
-    "hook_question": "人家明码标价二十块，为何只卖十九？",
-    "everyday_scene": "菜市场里大老板贴告示，三个月后二十块一斤全收白菜，今天摊主只卖十九块一，因为怕老板反悔，也等不起。你有闲钱买下等交割，赚一块；老板真跑了，白菜跌回十四块。",
+    "hook_question": "明码二十收，为何只卖十九块一？",
+    "everyday_scene": "菜市场大老板贴告示：三个月后二十块一斤全收白菜。今天摊主只卖十九块一，因为怕他反悔，也等不起。你买下等交割，成功只赚九毛；老板真跑了，白菜跌回十四块，一斤亏五块一。",
     "jargon_bridge": [
       {
         "plain": "二十块全收告示",
         "term": "现金要约价",
-        "role": "交割成功时每股收到的确定现金"
+        "role": "交割成功时每股收到的确定现金；本例买入19.10、要约20，毛收益0.90"
       },
       {
         "plain": "只卖十九块一",
         "term": "并购利差",
-        "role": "补偿等待时间和交易失败风险"
+        "role": "补偿等待与破裂风险；三个月毛利差收益4.71%，简单年化约18.8%，未扣成本"
       },
       {
         "plain": "老板跑了跌回十四",
-        "term": "未受干扰价",
-        "role": "交易破裂后股价可能跌回的位置"
+        "term": "未受干扰价与隐含概率",
+        "role": "破裂损失5.10；忽略折现、股息和成本时，隐含完成概率=(19.10-14)/(20-14)=85.0%，但这只是模型推导，不是真实完成概率"
       }
     ],
-    "mnemonic": "明码收菜等交割，利差虽小怕反悔"
+    "mnemonic": "赚九毛等交割，亏五块一怕反悔"
   },
   "interactive_toy": {
     "archetype": "barbell_stress",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "只做现金要约且融资已落实的案子",
-        "单案仓位不超过底仓的5%",
-        "利差年化低于8%直接放弃"
+        "入场前逐项核验：融资承诺是否无条件且覆盖全额对价、反垄断与外资审查路径、股东投票门槛与已锁定票数、重大不利变化条款、终止费、外部截止日、收购方信用和监管救济风险；任一关键项无法核验就不进底仓",
+        "按破裂损失定仓，不按仓位百分比定仓：股数乘以入场价减压力未受干扰价，必须≤总净值1.5%。同一监管机构、同一司法辖区或同一收购方的相关交易，合计压力破裂损失≤总净值3%",
+        "隐含概率只作模型信号：须调整时间价值、预计交割日、股息、借券与交易成本、竞价上调、重新谈判和未受干扰价不确定性；不得把市场隐含概率当真实完成概率。入场前写好退出触发，不等正式否决或撤回"
       ],
-      "metrics_threshold": "绿灯年化≥12%且成功率≥90%，红灯反垄断高风险"
+      "metrics_threshold": "绿灯：尽调清单全过、压力破裂损失≤净值1.5%、扣成本后简单年化利差≥12%、外部截止日前有明确监管与投票里程碑。红灯：融资附带重大条件、监管救济可能改变交易经济性、投票未锁定、收购方信用恶化。盲测教学例：2024年1月2日以19.10买入、现金要约20、未受干扰价14；三个月交割毛赚0.90，毛收益4.71%，简单年化约18.8%；扣每股0.05成本后净赚0.85，净收益4.45%，简单年化约17.8%。若延迟至六个月，毛简单年化降至约9.4%；若破裂跌回14，含成本每股亏5.15。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "利差突然扩大但基本面未变时小仓试探",
-        "多案分散而非单案重仓赌交割"
+        "利差突然扩大时先复核融资、监管、投票、重大不利变化和外部截止日是否出现新事实；只有价格变、事实未变且压力破裂损失仍在限额内，才小仓试探",
+        "多案分散并按相关性合并限额：同一监管审查、同一行业救济或同一融资来源的交易视为一组，不把表面分散当真实分散"
       ],
-      "risk_cap": "单案最大亏损预估不超过总净值1.5%，不用杠杆",
-      "invalidation": "监管否决、融资断裂或要约撤回立即离场"
+      "risk_cap": "单案压力破裂损失≤总净值1.5%，相关监管组别合计≤总净值3%，全部并购套利压力损失≤总净值6%；不用杠杆，不用未确认借券做对冲。",
+      "invalidation": "触发任一预设退出条件即离场或减仓：融资承诺到期或被附加条件、监管提出可能改变对价的救济、投票支持不足、收购方援引重大不利变化、外部截止日被延长、收购方信用被下调，或压力未受干扰价下修使破裂损失突破限额。"
     }
   },
   "war_story": {
@@ -389,26 +389,28 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：十九块的白菜",
+    "title": "一图秒懂：十九块一的白菜",
     "caption": "小利差背后是大破裂风险",
+    "left_label": "只看利差",
+    "right_label": "先算破裂损失",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
-        "bubble": "二十收十九卖，稳赚！"
+        "mood": "盲目贪婪",
+        "bubble": "十九块一买，二十卖，稳赚！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "先看老板会不会反悔。"
+        "bubble": "先查融资、监管和退出触发。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "到期复盘",
         "mood": "真相反转",
-        "bubble": "成了赚一块，跑了亏五块。"
+        "bubble": "成了赚九毛，跑了亏五块一。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Cash Merger Arbitrage & Implied Deal-Break Probability",
     "feynman": {
-      "hook_question": "Why sell for $19 when the buyer promises $20?",
-      "everyday_scene": "A market boss posts a sign: in three months he will buy all cabbages at $20 a pound. Today the stall sells at $19.10 because he might back out and sellers cannot wait. Buy, wait, pocket the gap; if he vanishes, cabbages fall back to $14.",
+      "hook_question": "Why sell at $19.10 when the buyer promises $20?",
+      "everyday_scene": "A market boss posts a sign: in three months he will buy all cabbages at $20 a pound. Today the stall sells at $19.10 because he might back out and sellers cannot wait. Buy and wait, and success earns only $0.90. If he vanishes and cabbages fall back to $14, you lose $5.10 a pound.",
       "jargon_bridge": [
         {
           "plain": "$20 buy-all sign",
           "term": "Cash offer price",
-          "role": "Certain cash per share if the deal closes"
+          "role": "Certain cash per share if the deal closes; here buying at 19.10 for a 20 offer gains 0.90 before costs"
         },
         {
           "plain": "Selling at $19.10",
           "term": "Merger spread",
-          "role": "Pays you for waiting and deal-break risk"
+          "role": "Pay for waiting and break risk; the three-month gross spread return is 4.71%, about 18.8% simple annualized before costs"
         },
         {
           "plain": "Boss vanishes, back to $14",
-          "term": "Unaffected price",
-          "role": "Where the stock may fall if the deal breaks"
+          "term": "Unaffected price and implied probability",
+          "role": "Break loss is 5.10; ignoring discounting, dividends, and costs, implied completion probability is (19.10-14)/(20-14)=85.0%, a model output, not the true completion probability"
         }
       ],
-      "mnemonic": "Posted price, patient wait; small spread, fear the break"
+      "mnemonic": "Earn ninety cents waiting; fear losing five-ten."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Only cash deals with financing fully committed",
-          "No single deal above 5% of the core",
-          "Walk away below 8% annualized spread"
+          "Before entry, verify each item: unconditional financing commitment covering full consideration, antitrust and foreign-investment approval path, shareholder vote threshold and locked votes, material-adverse-change clause, termination fee, outside date, acquirer credit, and regulatory remedy risk. If a key item cannot be verified, keep it out of the core",
+          "Size from break loss, not position percentage alone: shares multiplied by entry price minus stressed unaffected price must stay within 1.5% of net worth. Deals sharing a regulator, jurisdiction, or acquirer have a combined stressed break-loss cap of 3% of net worth",
+          "Treat implied probability as model-dependent: adjust for time value, expected closing date, dividends, borrow and transaction costs, topping bids, renegotiation, and uncertainty in unaffected price. Never present market-implied probability as true completion probability. Write exit triggers before entry instead of waiting for formal rejection or withdrawal"
         ],
-        "metrics_threshold": "Green: annualized at least 12% and close odds at least 90%; Red: high antitrust risk"
+        "metrics_threshold": "Green: diligence checklist passes, stressed break loss no higher than 1.5% of net worth, after-cost simple annualized spread at least 12%, and clear regulatory and vote milestones before the outside date. Red: financing has material conditions, remedies may change deal economics, votes are not locked, or acquirer credit deteriorates. Blind teaching case: on 2024-01-02, buy at 19.10 for a 20 cash offer with unaffected price 14. Closing in three months gains 0.90 gross, a 4.71% gross return and about 18.8% simple annualized. After 0.05 per-share costs, net gain is 0.85, net return 4.45%, about 17.8% simple annualized. A six-month delay cuts gross simple annualized return to about 9.4%. A break back to 14 loses 5.15 per share including costs."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Sleeve",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Probe small when spread widens but facts are unchanged",
-          "Diversify across deals instead of betting one close"
+          "When a spread widens suddenly, recheck financing, approvals, votes, material-adverse-change claims, and outside date for new facts. Probe small only when price changed but facts did not and stressed break loss remains within limits",
+          "Diversify across deals while aggregating correlated exposure: deals sharing regulatory review, industry remedies, or financing sources count as one group, so apparent diversification is not treated as real diversification"
         ],
-        "risk_cap": "Worst-case loss per deal capped at 1.5% of net worth, no leverage",
-        "invalidation": "Exit at once on regulatory veto, financing failure, or offer withdrawal"
+        "risk_cap": "Stressed break loss is capped at 1.5% of net worth per deal, 3% for a correlated regulatory group, and 6% across all merger-arbitrage positions. No leverage and no hedging with unconfirmed borrow.",
+        "invalidation": "Exit or cut on any preset trigger: financing commitment expires or gains conditions, regulators demand remedies that may change consideration, vote support falls short, acquirer invokes material adverse change, outside date is extended, acquirer credit is downgraded, or a lower stressed unaffected price pushes break loss beyond limits."
       }
     },
     "war_story": {
@@ -808,26 +810,28 @@
       }
     ],
     "comic_panel": {
-      "title": "One Picture: The $19 Cabbage",
+      "title": "One Picture: The $19.10 Cabbage",
       "caption": "A small spread hides a large break risk",
+      "left_label": "Sees only the spread",
+      "right_label": "Sizes the break loss",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind greed",
-          "bubble": "Buy at nineteen, sell at twenty. Free money!"
+          "bubble": "Buy at 19.10, sell at 20. Free money!"
         },
         {
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "First check whether the boss walks away."
+          "bubble": "Check financing, approvals, votes, and exit triggers first."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Expiry review",
           "mood": "Reversal",
-          "bubble": "Closed: win one. Broke: lose five."
+          "bubble": "Closed: win 0.90. Broke: lose 5.10."
         }
       ]
     }
