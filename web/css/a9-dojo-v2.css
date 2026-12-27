@@ -35,6 +35,7 @@
   --a9v2-mnemonic-bg: #0f2942;
   --a9v2-mnemonic-fg: #ffffff;
   --a9v2-mnemonic-border: rgba(15, 41, 66, 0.22);
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
@@ -67,6 +68,7 @@
   --a9v2-mnemonic-bg: #111827;
   --a9v2-mnemonic-fg: #fafafa;
   --a9v2-mnemonic-border: rgba(96, 165, 250, 0.32);
+  color-scheme: dark;
 }
 
 /* Bilingual Isolation Rules */
