@@ -10,17 +10,17 @@
       {
         "plain": "抽屉里的白条",
         "term": "应收账款",
-        "role": "收入已记账、现金未收回；必须比较应收增速与营收增速"
+        "role": "收入已记账、现金未收回；必须比较应收增速与营收增速，并分开贸易应收、其他应收、关联方款项和按市值计价的风险管理资产"
       },
       {
         "plain": "银行卡真进钱",
         "term": "现金转换率",
-        "role": "三年经营现金流除以净利润；经营现金流也会被营运资本与分类粉饰，并非不可造假"
+        "role": "三年经营现金流除以净利润；累计净利润接近零或为负时比率失效，必须同时看经营现金流绝对额、现金利润率和资产负债表"
       },
       {
         "plain": "五根杠杆一起抬回报",
         "term": "杜邦五因子",
-        "role": "ROE=税收负担(净利润/税前利润)×利息负担(税前利润/息税前利润)×营业利润率(息税前利润/营收)×资产周转率(营收/总资产)×权益乘数(总资产/股东权益)"
+        "role": "ROE等于税收负担乘利息负担乘营业利润率乘资产周转率乘权益乘数。资产周转率用营收除以平均总资产，权益乘数用平均总资产除以平均股东权益；税前利润、息税前利润、净利润或权益为负时只报告符号和原始金额，不机械解释因子高低"
       }
     ],
     "mnemonic": "五因子拆穿高回报，现金不到账别上当"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "现金门槛：近三年累计经营现金流/净利润≥1.0，自由现金流转换率=(经营现金流-资本开支)/净利润≥0.8；任一单年经营现金流为负须用三年累计复核",
-        "应收门槛：应收账款增速-营收增速≤5个百分点，且应收账款天数三年升幅≤10%；超标先降权，连续两年超标剔除",
-        "杠杆门槛（非金融企业）：权益乘数≤2.5、净债务/EBITDA≤3.0、利息覆盖倍数=息税前利润/利息支出≥5；单股仓位≤总净值10%，分批建仓"
+        "杜邦口径固定：资产周转率等于营收除以期初与期末平均总资产，权益乘数等于平均总资产除以平均股东权益，ROE等于净利润除以平均股东权益。若税前利润、息税前利润、净利润或平均权益任一为负，或利息支出为零或为负，停止机械排名，改看原始金额、现金流和偿债能力；负权益公司的正ROE不代表经营优秀",
+        "现金门槛：近三年累计经营现金流除以累计净利润至少1.0，自由现金流转换率等于经营现金流减资本开支后除以累计净利润，至少0.8。若累计净利润小于等于零，或绝对值低于三年累计营收2%，两个比率一律标记不适用，改要求三年累计经营现金流和自由现金流均为正、经营现金流利润率至少5%、净债务不增加且流动比率至少1.2",
+        "应收与杠杆门槛：应收账款增速减营收增速不超过5个百分点，应收天数三年升幅不超过10%。非金融企业权益乘数不超过2.5、净债务除以息税折旧摊销前利润不超过3.0、息税前利润除以利息支出至少5；单股仓位不超过总净值10%，分批建仓"
       ],
-      "metrics_threshold": "绿灯：三年经营现金流/净利润≥1.0、自由现金流转换率≥0.8、应收与营收增速差≤5个百分点、权益乘数≤2.5、净债务/EBITDA≤3.0、利息覆盖≥5。红灯：净利润为正但三年现金转换率<0.7，或应收增速差>15个百分点，或权益乘数>3.5，或净债务/EBITDA>4.0，或利息覆盖<3。"
+      "metrics_threshold": "绿灯：现金比率适用且达标，或比率不适用但绝对现金流、现金利润率和资产负债表替代门槛全部达标；应收增速差不超过5个百分点；权益乘数不超过2.5；净债务倍数不超过3.0；利息覆盖至少5。红灯：净利润为正但三年现金转换率低于0.7，或累计净利润接近零却只展示漂亮比率，或应收增速差超过15个百分点，或权益乘数超过3.5，或净债务倍数超过4.0，或利息覆盖低于3。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "现金修复埋伏：现金转换率由<0.7修复至≥1.0、应收增速差收窄至≤5个百分点、权益乘数降至≤2.5，且估值仍处自身历史低位、预期赔率≥3:1时小仓参与；单股≤总净值5%",
-        "盲测历史案例：只用截至2000-12-31的报表先决策——净利润约9.79亿美元、经营现金流约47.79亿美元、应收账款约104亿美元、权益乘数约5.7、2000年末股价83.13美元约56倍市盈率；写下回避、做空或买入看跌期权的决定与仓位后，再揭晓该公司于2001-12-02申请破产保护。教训是经营现金流为正也不能抵消极端杠杆、巨额应收与高估值"
+        "现金修复埋伏：现金转换率由低于0.7修复至至少1.0、应收增速差收窄至不超过5个百分点、权益乘数降至不超过2.5时才考虑。估值低位定义为市价除以每股自由现金流不超过8倍且位于自身十年历史25分位以下。教学赔率例：入场20元、24个月目标32元、下行情景16元，上行12元除以下行4元等于3比1；单股不超过总净值5%。现金修复连续两季中断、应收重新失控、净债务上升或审计意见恶化即推翻修复论点",
+        "盲测历史案例：决策日设为2001年4月3日，只用2001年4月2日提交的2000年原始年报，不用后来重述数。原始披露净利润9.79亿美元、经营现金流约47.79亿美元、贸易应收账款103.96亿美元、其他应收18.74亿美元，价格风险管理资产120.18亿美元单列且包含按市值计价余额，不能混入贸易应收；关联方票据和衍生品须在附注中单查。稀释加权平均股数8.14亿股、稀释每股收益1.12美元；2000年末股价83.13美元对应约74倍报告每股收益，若用公司强调的经营口径每股收益1.47美元则约57倍，两个口径不得混写。先写回避、做空或买入看跌期权决定，再揭晓该公司2001年11月宣布既往报表不可靠，并于2001年12月2日申请破产保护"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%。做空前必须确认借券可得、借券费率、召回条款与回补流动性；裸空仓位≤总净值2.5%，股价逆行15%或借券被召回立即回补。流通股空头比例>20%或回补天数>5时禁止裸空，改用限定亏损的买入看跌期权，权利金≤总净值0.5%。",
-      "invalidation": "现金转换率连续两季≥1.0、应收增速差收窄至≤5个百分点、权益乘数降至≤2.5、净债务/EBITDA降至≤3.0且利息覆盖升至≥5时，空头与看跌期权离场；价格或借券条件先触发风控时不等基本面确认。"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%。做空前必须确认借券可得、借券费率、召回条款与回补流动性；裸空仓位不超过总净值2.5%，股价逆行15%或借券被召回立即回补。流通股空头比例超过20%或回补天数超过5时禁止裸空，改用限定亏损的买入看跌期权，权利金不超过总净值0.5%。",
+      "invalidation": "现金转换率连续两季至少1.0、应收增速差收窄至不超过5个百分点、权益乘数降至不超过2.5、净债务倍数降至不超过3.0且利息覆盖升至至少5时，空头与看跌期权离场。现金修复多头在修复中断、应收重新失控、净债务上升、审计意见恶化或24个月期限届满仍未达目标时离场；价格或借券风控先触发时不等基本面确认。"
     }
   },
   "war_story": {
@@ -390,7 +390,7 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：面子与命根子",
-    "caption": "利润化妆，现金心跳；杠杆放大，也会反噬",
+    "caption": "利润化妆，现金心跳；杠杆放大，也会反噬。",
     "left_label": "纸面利润",
     "right_label": "真实现金",
     "panels": [
@@ -408,7 +408,7 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "复盘结果",
         "mood": "真相反转",
         "bubble": "它倒下，我守住本金。"
       }
@@ -420,7 +420,13 @@
   },
   "media": {
     "cover": "assets/visuals/m03/m03_l01_cover.webp",
-    "comic": "assets/visuals/m03/m03_l01_comic.webp"
+    "comic": "assets/visuals/m03/m03_l01_comic.webp",
+    "video": {
+      "url": "https://github.com/hsthanb4/investlearning/releases/download/media-v1/m03_l01_mechanism.mp4",
+      "poster": "assets/visuals/m03/m03_l01_cover.webp",
+      "duration_sec": 10,
+      "caption": "10 秒核心机制动态演示（点击按需加载）"
+    }
   },
   "en": {
     "title": "Three-Statement Reconciliation & Five-Factor DuPont",
@@ -431,20 +437,20 @@
         {
           "plain": "IOUs in the drawer",
           "term": "Accounts receivable",
-          "role": "Revenue booked, cash uncollected; always compare receivables growth with revenue growth"
+          "role": "Revenue booked, cash uncollected; compare receivables growth with revenue growth and separate trade receivables, other receivables, related-party balances, and mark-to-market risk-management assets"
         },
         {
           "plain": "Money actually hitting the bank",
           "term": "Cash conversion",
-          "role": "Three-year operating cash flow divided by net income; operating cash flow can still be flattered by working capital and classification choices"
+          "role": "Three-year operating cash flow divided by net income; when cumulative net income is near zero or negative, the ratio fails and absolute cash flow, cash margin, and balance-sheet checks must replace it"
         },
         {
           "plain": "Five levers lifting the return",
           "term": "Five-factor DuPont identity",
-          "role": "ROE = tax burden (net income / pretax income) x interest burden (pretax income / EBIT) x operating margin (EBIT / revenue) x asset turnover (revenue / total assets) x equity multiplier (total assets / shareholders equity)"
+          "role": "ROE equals tax burden times interest burden times operating margin times asset turnover times equity multiplier. Asset turnover uses revenue over average total assets, and equity multiplier uses average total assets over average equity. When pretax income, EBIT, net income, or equity is negative, report signs and raw amounts instead of interpreting factors mechanically"
         }
       ],
-      "mnemonic": "Split ROE five ways; cash, not IOUs, pays."
+      "mnemonic": "Split ROE five ways. Cash, not IOUs, pays."
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -502,20 +508,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Cash gate: three-year cumulative operating cash flow / net income at least 1.0 and free-cash-flow conversion, defined as (operating cash flow - capital expenditure) / net income, at least 0.8; any single negative operating-cash-flow year must be rechecked on the three-year cumulative basis",
-          "Receivables gate: receivables growth minus revenue growth no more than 5 percentage points, and receivables days up no more than 10% over three years; trim on a breach and exclude after two consecutive years of breaches",
-          "Leverage gate for non-financial companies: equity multiplier no more than 2.5, net debt / EBITDA no more than 3.0, and interest coverage, defined as EBIT / interest expense, at least 5; cap one stock at 10% of net worth and build in tranches"
+          "Fix DuPont definitions: asset turnover equals revenue divided by average total assets, equity multiplier equals average total assets divided by average shareholders equity, and ROE equals net income divided by average equity. If pretax income, EBIT, net income, or average equity is negative, or interest expense is zero or negative, stop mechanical ranking and inspect raw amounts, cash flow, and solvency. Positive ROE with negative equity does not signal operating excellence",
+          "Cash gate: three-year cumulative operating cash flow divided by cumulative net income must be at least 1.0, and free-cash-flow conversion, defined as operating cash flow minus capital expenditure divided by cumulative net income, must be at least 0.8. If cumulative net income is zero or negative, or its absolute value is below 2% of three-year revenue, mark both ratios not applicable and require positive cumulative operating and free cash flow, operating-cash-flow margin of at least 5%, no increase in net debt, and current ratio of at least 1.2",
+          "Receivables and leverage gates: receivables growth minus revenue growth no more than 5 percentage points and receivables days up no more than 10% over three years. For non-financial companies, equity multiplier no more than 2.5, net debt divided by EBITDA no more than 3.0, and EBIT divided by interest expense at least 5. Cap one stock at 10% of net worth and build in tranches"
         ],
-        "metrics_threshold": "Green: three-year operating cash flow / net income at least 1.0, free-cash-flow conversion at least 0.8, receivables-minus-revenue growth gap no more than 5 percentage points, equity multiplier no more than 2.5, net debt / EBITDA no more than 3.0, and interest coverage at least 5. Red: positive net income with three-year cash conversion below 0.7, a receivables growth gap above 15 percentage points, equity multiplier above 3.5, net debt / EBITDA above 4.0, or interest coverage below 3."
+        "metrics_threshold": "Green: cash ratios are applicable and pass, or ratios are not applicable but absolute cash-flow, cash-margin, and balance-sheet substitutes all pass; receivables growth gap no more than 5 percentage points; equity multiplier no more than 2.5; net-debt multiple no more than 3.0; interest coverage at least 5. Red: positive net income with three-year cash conversion below 0.7, near-zero cumulative net income hidden behind attractive ratios, receivables growth gap above 15 percentage points, equity multiplier above 3.5, net-debt multiple above 4.0, or interest coverage below 3."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Cash-repair setup: participate small only when cash conversion recovers from below 0.7 to at least 1.0, the receivables growth gap narrows to no more than 5 percentage points, the equity multiplier falls to no more than 2.5, valuation remains in its own historical low range, and expected payoff is at least 3:1; cap one stock at 5% of net worth",
-          "Blind historical case: decide using only statements through 2000-12-31, showing net income of about $0.979 billion, operating cash flow of about $4.779 billion, receivables of about $10.4 billion, an equity multiplier of about 5.7, and a 2000 year-end share price of $83.13, roughly 56 times earnings; record an avoid, short, or long-put decision and position size before revealing the bankruptcy filing on 2001-12-02. The lesson is that positive operating cash flow does not offset extreme leverage, huge receivables, and a rich valuation"
+          "Cash-repair setup: consider entry only when cash conversion recovers from below 0.7 to at least 1.0, the receivables growth gap narrows to no more than 5 percentage points, and the equity multiplier falls to no more than 2.5. Define valuation low as price divided by free cash flow per share no higher than 8 times and below the stock's own ten-year 25th percentile. Teaching payoff example: entry 20, 24-month target 32, downside case 16, so upside 12 divided by downside 4 equals 3 to 1. Cap one stock at 5% of net worth. Two interrupted quarters of cash repair, renewed receivables blowout, rising net debt, or worsening audit opinion invalidates the repair thesis",
+          "Blind historical case: set decision date to 2001-04-03 and use only the original 2000 annual report filed on 2001-04-02, never later restated figures. Original disclosure showed net income of 979 million dollars, operating cash flow of about 4.779 billion dollars, trade receivables of 10.396 billion dollars, and other receivables of 1.874 billion dollars. Price-risk-management assets of 12.018 billion dollars were separate and included mark-to-market balances, so do not merge them into trade receivables; inspect related-party notes and derivatives separately in the footnotes. Diluted weighted-average shares were 814 million and diluted earnings per share were 1.12 dollars. The 2000 year-end price of 83.13 dollars was about 74 times reported earnings per share, or about 57 times the emphasized operating earnings per share of 1.47 dollars; never mix those bases. Record an avoid, short, or long-put decision before revealing that the company said prior statements were unreliable in November 2001 and filed for bankruptcy protection on 2001-12-02"
         ],
-        "risk_cap": "Maximum loss per trade is 1.5% of net worth. Before shorting, confirm borrow availability, borrow fee, recall terms, and cover liquidity; cap a naked short at 2.5% of net worth and cover immediately on a 15% adverse move or a borrow recall. If short interest exceeds 20% of float or days to cover exceed 5, do not short naked; use defined-loss long puts with premium no more than 0.5% of net worth.",
-        "invalidation": "Exit shorts and puts when cash conversion stays at or above 1.0 for two consecutive quarters, the receivables growth gap narrows to no more than 5 percentage points, the equity multiplier falls to no more than 2.5, net debt / EBITDA falls to no more than 3.0, and interest coverage rises to at least 5; if price or borrow triggers fire first, exit without waiting for fundamental confirmation."
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. Before shorting, confirm borrow availability, borrow fee, recall terms, and cover liquidity. Cap a naked short at 2.5% of net worth and cover immediately on a 15% adverse move or borrow recall. If short interest exceeds 20% of float or days to cover exceed 5, do not short naked; use defined-loss long puts with premium no more than 0.5% of net worth.",
+        "invalidation": "Exit shorts and puts when cash conversion stays at or above 1.0 for two consecutive quarters, the receivables growth gap narrows to no more than 5 percentage points, the equity multiplier falls to no more than 2.5, the net-debt multiple falls to no more than 3.0, and interest coverage rises to at least 5. Exit cash-repair longs when repair is interrupted, receivables blow out again, net debt rises, audit opinion worsens, or the 24-month horizon expires without reaching target. If price or borrow risk triggers first, exit without waiting for fundamental confirmation."
       }
     },
     "war_story": {
@@ -811,7 +817,7 @@
     ],
     "comic_panel": {
       "title": "One Picture: Makeup vs Lifeline",
-      "caption": "Profit wears makeup; cash has a heartbeat; leverage cuts both ways",
+      "caption": "Profit wears makeup. Cash has a heartbeat. Leverage cuts both ways.",
       "left_label": "Paper profit",
       "right_label": "Real cash",
       "panels": [
@@ -829,7 +835,7 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Review result",
           "mood": "Reversal revealed",
           "bubble": "It collapsed. My capital survived."
         }
