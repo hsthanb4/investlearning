@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "截面动量与时序趋势双动量策略",
   "feynman": {
-    "hook_question": "强者恒强，为何熊市崩一半？",
-    "everyday_scene": "赛马时押跑在最前面的马，通常还能领先。但先看天气：暴雨洪水来了，领跑的马也会摔。老手先看天，天晴押领跑，天变立刻离场去棚里避雨。",
+    "hook_question": "强者恒强，为何急反弹时反而最危险？",
+    "everyday_scene": "赛马时押跑在最前面的马，通常还能领先。但先看每匹马自己的状态和天气：暴雨后赛道突然放晴，被远远甩下的马可能猛冲，押满领跑者、又反押落后者的人会被两边夹击。老手只押仍在向前跑的领跑者，状态转弱就去棚里避雨，不保证躲过每一次摔倒。",
     "jargon_bridge": [
       {
         "plain": "押领跑的马",
-        "term": "截面动量",
-        "role": "选过去一年涨幅最强的资产"
+        "term": "截面12-1动量",
+        "role": "在流动性充足的股票或分散化ETF池中，用过去12个月、剔除最近1个月的收益排名，选前10%并等权持有；每月首个交易日调仓、持有1个月，本课采用只做多版本，不做空落后者。"
       },
       {
-        "plain": "先看天气",
+        "plain": "每匹马先看自己的脚步",
         "term": "时序动量",
-        "role": "大盘趋势转弱就清仓避险"
+        "role": "逐个资产比较自身过去12个月收益与1至3个月短期国债收益，超额收益为正才可持有；它不是只看大盘200日均线，200日线只能作辅助过滤。"
       },
       {
-        "plain": "去棚里避雨",
-        "term": "切换国债",
-        "role": "熊市切短期国债吃利息保命"
+        "plain": "暴雨后落后马猛冲",
+        "term": "动量崩溃",
+        "role": "截面动量崩溃常发生在熊市急反弹时，做空被打残的落后者会遭受剧烈挤压；只做多双动量没有这条空头腿，但仍会遇到趋势反转、来回打脸和错过反弹，离场只是降低风险，不是保证避开崩盘。"
       }
     ],
-    "mnemonic": "天晴押领跑，暴雨先离场"
+    "mnemonic": "选领跑，看自身，弱了去避雨"
   },
   "interactive_toy": {
     "archetype": "quadrant_clock",
@@ -79,22 +79,22 @@
   },
   "barbell_playbook": {
     "core_80": {
-      "title": "80% 稳健复利底仓用法",
+      "title": "80%稳健复利底仓用法",
       "actions": [
-        "12-1动量选领跑资产，月度轮动底仓",
-        "大盘跌破200日线清仓切短期国债",
-        "年收益转负同样离场，不抄底死扛"
+        "每月首个交易日，在流动性充足的股票或分散化ETF池中按12-1收益排名选前10%等权只做多，持有1个月；保留缓冲带：已持仓排名跌出前20%才因排名卖出，减少边界来回换仓。",
+        "每个资产还须通过自身时序动量：过去12个月收益高于1至3个月短期国债收益才持有；用±2%滞后带和连续两次月末确认减少打脸，未通过者资金停放在1至3个月短期国债，不用长期国债冒充现金。",
+        "按目标年化波动10%缩放仓位且总仓位≤100%、不加杠杆，单股≤5%、单ETF袖套≤40%、单月单边换手≤30%；回测和实盘均扣佣金、价差、滑点并单列税费，税敏感账户优先在免税或递延账户执行月度轮动。"
       ],
-      "metrics_threshold": "绿灯：站上200日线；红灯：跌破离场"
+      "metrics_threshold": "绿灯：12-1排名前10%、自身12个月超额收益为正且缓冲带未触发。盲测案例须在2019-12-31冻结规则，报告2020-01至2022-12的最大回撤、打脸交易次数与累计打脸损失、换手、成本、税费和净收益，并与买入持有比较；2009年3月至5月急反弹只用于说明多空动量空头挤压，不冒充只做多组合收益。红灯：自身超额收益转负并越过滞后带，或排名跌出前20%。"
     },
     "spec_20": {
-      "title": "20% 适量高赔率投机仓用法",
+      "title": "20%适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "趋势确认后领跑龙头回踩低吸，赔率≥3:1",
-        "熊市末期趋势翻多首仓试探，赔率≥3:1"
+        "趋势与12-1排名同时确认后，领跑资产回踩但未跌出前20%且自身超额收益仍为正时小仓跟随；不预设或保证固定赔率，仓位由波动和止损距离决定。",
+        "熊市后趋势翻多时先以小仓试探，连续两次月末确认且换手与成本预算未超限才加仓；急反弹初期不做空落后者，也不把一次避险成功写成必然躲过崩盘。"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，趋势破位必离场",
-      "invalidation": "跌破200日线或年收益转负即清仓"
+      "risk_cap": "硬上限：投机袖套≤净值20%、单笔止损≤净值1.5%、单股≤3%、单ETF袖套≤20%、总杠杆≤1.0倍、组合总风险敞口≤净值4%、单月单边换手≤20%；成本与税费须在入场前计入净预期收益。",
+      "invalidation": "自身12个月超额收益转负并越过-2%滞后带、排名跌出前20%、波动缩放后仍突破仓位上限，或盲测显示打脸损失与成本吞噬趋势收益，即离场至1至3个月短期国债并复核规则。"
     }
   },
   "war_story": {
@@ -390,25 +390,27 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：看天押马",
-    "caption": "天晴押领跑，暴雨先离场。",
+    "caption": "只押仍向前的领跑者；转弱避雨，不保证躲过每次反转。",
+    "left_label": "多空动量：反弹挤压空头",
+    "right_label": "只做多双动量：转弱离场",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目",
-        "bubble": "领跑的马，押满它！"
+        "bubble": "领跑最强，押满再空落后者！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "先看天，暴雨要来了。"
+        "bubble": "我只做多，先看自身趋势。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "领跑摔了，避雨的活着。"
+        "bubble": "急反弹挤压空头，避雨者少挨打。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Cross-Sectional & Time-Series Dual Momentum",
     "feynman": {
-      "hook_question": "Winners keep winning. Why cut exposure in bear markets?",
-      "everyday_scene": "At the races, backing the horse in front usually keeps you in front. But check the sky first: when storm floods arrive, even the leader falls. Veterans read the weather, back the leader in sunshine, and head for the shelter the moment it turns.",
+      "hook_question": "Winners keep winning. Why are sharp rebounds so dangerous?",
+      "everyday_scene": "At the races, backing the horse in front usually keeps you in front. But check each horse and the weather first: after a storm, the track can clear suddenly and beaten-down horses may surge, squeezing anyone who bet heavily on leaders and against losers. Veterans back only leaders still moving forward and shelter when their own trend weakens, without pretending every fall can be avoided.",
       "jargon_bridge": [
         {
           "plain": "Back the leading horse",
-          "term": "Cross-sectional momentum",
-          "role": "Pick the strongest asset of the past year"
+          "term": "Cross-sectional 12-1 momentum",
+          "role": "Rank liquid stocks or diversified ETFs by trailing 12-month return excluding the most recent month, hold the top decile equal-weighted, rebalance on the first trading day each month, and hold for one month. This lesson uses the long-only version and does not short losers."
         },
         {
-          "plain": "Check the weather first",
+          "plain": "Check each horse's own stride",
           "term": "Time-series momentum",
-          "role": "When the broad trend weakens, exit to safety"
+          "role": "For each asset, compare its own trailing 12-month return with 1-to-3-month Treasury bill returns; hold it only when excess return is positive. A broad-market 200-day moving average is only an auxiliary filter, not the definition."
         },
         {
-          "plain": "Shelter from the rain",
-          "term": "Rotate to Treasuries",
-          "role": "In bear markets, hold short Treasuries and collect interest"
+          "plain": "Beaten horses surge after the storm",
+          "term": "Momentum crash",
+          "role": "Cross-sectional momentum crashes often occur in sharp bear-market rebounds, when shorting beaten-down losers is violently squeezed. Long-only dual momentum has no short leg, but still faces reversals, whipsaws, and missed rebounds; trend exits reduce risk rather than guarantee crash avoidance."
         }
       ],
-      "mnemonic": "Sunshine, back leaders; storms, leave first"
+      "mnemonic": "Pick leaders, check each trend, shelter when weak"
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "80% steady compounding core",
         "actions": [
-          "Use 12-1 momentum leaders; rotate the core monthly",
-          "Below the 200-day average, exit into short Treasuries",
-          "Negative yearly return also means exit; never catch falling knives"
+          "On the first trading day each month, rank liquid stocks or diversified ETFs by 12-1 return, hold the top decile equal-weighted and long-only for one month, and use a buffer band: sell for rank only after an existing holding falls outside the top 20%, reducing boundary churn.",
+          "Each asset must also pass its own time-series momentum test: trailing 12-month return above 1-to-3-month Treasury bill returns. Use a plus-or-minus 2% hysteresis band and two consecutive month-end confirmations to reduce whipsaws; park failed assets in 1-to-3-month Treasury bills, not long-duration bonds dressed up as cash.",
+          "Scale to 10% target annualized volatility with gross exposure capped at 100% and no leverage, single stocks capped at 5%, single ETF sleeves at 40%, and monthly one-way turnover at 30%. Deduct commissions, spreads, and slippage in backtests and live trading, report taxes separately, and prefer tax-advantaged accounts for monthly rotation."
         ],
-        "metrics_threshold": "Green: above the 200-day average; red: below, exit"
+        "metrics_threshold": "Green: top-decile 12-1 rank, positive own 12-month excess return, and no buffer-band exit. Freeze rules on 2019-12-31 for a blind case and report January 2020 to December 2022 maximum drawdown, whipsaw count and cumulative whipsaw loss, turnover, costs, taxes, and net return versus buy-and-hold; use the March to May 2009 rebound only to explain long-short momentum short squeezes, not as a long-only portfolio return. Red: own excess return turns negative through the hysteresis band or rank falls outside the top 20%."
       },
       "spec_20": {
         "title": "20% sized high-payoff speculation",
         "asymmetric_setups": [
-          "After trend confirmation, buy leader pullbacks at 3:1 payoff or better",
-          "Probe first positions when bear trends flip bullish at 3:1 or better"
+          "After trend and 12-1 rank confirmation, follow leader pullbacks only while rank remains inside the top 20% and own excess return stays positive; assume no fixed or guaranteed payoff and size from volatility and stop distance.",
+          "Probe small when bear-market trends flip positive, adding only after two consecutive month-end confirmations within turnover and cost budgets; do not short losers into early sharp rebounds or describe one successful shelter move as certain crash avoidance."
         ],
-        "risk_cap": "Single-trade stop <= 1.5% of net worth; broken trend means exit",
-        "invalidation": "Exit below the 200-day average or on negative yearly return"
+        "risk_cap": "Hard caps: speculative sleeve <= 20% of net worth, single-trade loss <= 1.5%, single stock <= 3%, single ETF sleeve <= 20%, gross leverage <= 1.0x, portfolio heat <= 4% of net worth, and monthly one-way turnover <= 20%; include costs and taxes in expected net return before entry.",
+        "invalidation": "Exit to 1-to-3-month Treasury bills and review the rules if own 12-month excess return turns negative through the -2% hysteresis band, rank falls outside the top 20%, volatility scaling still breaches position caps, or blind testing shows whipsaw losses and costs consuming the trend edge."
       }
     },
     "war_story": {
@@ -818,25 +820,27 @@
     ],
     "comic_panel": {
       "title": "One picture: reading the sky at the races",
-      "caption": "Sunshine, back leaders; storms, leave first.",
+      "caption": "Back leaders still moving forward; shelter when weak, with no promise of dodging every reversal.",
+      "left_label": "Long-short momentum: rebound squeezes shorts",
+      "right_label": "Long-only dual momentum: exit when weak",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind greed",
-          "bubble": "Leading horse! Bet everything on it!"
+          "bubble": "Leaders strongest! Max bet, short losers!"
         },
         {
           "panel": 2,
           "speaker": "Calm professional",
           "mood": "Clear-eyed",
-          "bubble": "Check the sky. Storm is coming."
+          "bubble": "Long only. Check each asset's trend."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "Leader fell. The sheltered bettor survived."
+          "bubble": "Rebound squeezed shorts. Shelter reduced damage."
         }
       ]
     }
