@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "多腿期权组合与财报隐波陷阱",
   "feynman": {
-    "hook_question": "股票涨了，你的看涨票怎么反而腰斩？",
-    "everyday_scene": "庙会前夜人人抢高价雨伞，摊主把伞价炒到天上；第二天雨停天晴，伞再好也无人问津，囤伞的人抱着一堆伞哭。贵不在伞，在那夜的怕。",
+    "hook_question": "股票涨了，你的看涨期权为何反而腰斩？",
+    "everyday_scene": "庙会前夜人人抢高价雨伞，摊主把伞价炒到天上；第二天雨停天晴，伞再好也无人问津，囤伞的人抱着一堆伞哭。贵的不只是伞，还有那夜对暴雨的恐惧。买伞时同时卖出一把更贵的伞，能收回一部分恐惧溢价，但雨真下大时，收益也被封顶。",
     "jargon_bridge": [
       {
         "plain": "庙会前夜抢伞",
-        "term": "隐含波动率IV泡沫",
-        "role": "财报前恐慌把保费炒至100%以上"
+        "term": "隐含波动率与期限结构",
+        "role": "财报前最近到期合约的IV常高于更远到期合约，须同时看IV水平、期限结构、偏斜和历史财报实际波动，不能只凭一个IV数字判断贵贱"
       },
       {
         "plain": "雨停伞价崩塌",
         "term": "IV Crush隐波崩塌",
-        "role": "靴子落地IV断崖跌回30%"
+        "role": "事件不确定性消除后，IV和期权时间价值可能快速下降；股价方向猜对，仍可能被Vega与Theta损失盖过Delta收益"
       },
       {
         "plain": "买伞同时卖伞",
         "term": "垂直价差组合",
-        "role": "卖腿收回溢价抵消隐波崩塌"
+        "role": "卖腿收回部分溢价并降低净Vega，但只能部分抵消IV崩塌，同时封顶收益并引入价差流动性、提前行权和指派风险"
       }
     ],
-    "mnemonic": "财报前夜伞最贵，靴子落地全崩溃"
+    "mnemonic": "财报前夜伞最贵，靴子落地防崩溃"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓财报前用保护性看跌或备兑对冲",
-        "财报周不裸买单腿期权赌方向",
-        "多腿组合最大亏损预先锁定≤净值1%"
+        "教学合成盲测案例（非真实个股）：财报前股价100元，7天后到期，近月IV为80%，次月IV为50%，历史财报绝对涨跌幅中位数6%、75分位9%，由近月IV粗算的预期波动约±11.1元；买入110元看涨期权支付2.00元，次日股价涨4%至104元但近月IV降至45%，该期权只值0.80元，每股亏1.20元、跌60%。改用买105元看涨期权3.00元、卖115元看涨期权0.80元的牛市价差，净支出2.20元，次日两腿分别值1.60元和0.25元，价差值1.35元，每股亏0.85元；卖腿只减轻损失，并未保证盈利",
+        "用Greeks拆解而非只看方向：上述裸买110元看涨期权近似归因为Delta贡献+1.00元、Gamma贡献+0.32元、Vega贡献-1.40元、Theta贡献-0.70元、交叉与模型残差-0.42元，合计-1.20元；105/115牛市价差近似归因为Delta+1.04元、Gamma+0.24元、Vega-0.88元、Theta-0.30元、残差-0.95元，合计-0.85元。残差较大说明财报跳空下线性Greeks只是近似，必须用完整重定价复核",
+        "底仓对冲先算总成本与剩余风险：保护性看跌期权保留下行保护但持续支付权利金，备兑看涨期权收取权利金却封顶上涨并可能被指派卖出股票；两者都有基差、流动性、提前行权和机会成本。财报周不裸买单腿赌方向，多腿组合最大亏损预先锁定且不超过总净值1%，每条腿买卖价差过宽、成交量不足或无法整体平仓时放弃交易"
       ],
-      "metrics_threshold": "绿灯组合亏损锁定；红灯财报前裸买单腿"
+      "metrics_threshold": "绿灯：已比较近月与远月IV期限结构、看跌偏斜、历史财报实际波动和市场预期波动，组合最大亏损、盈亏平衡点、指派与流动性风险均可计算且最大亏损≤总净值1%；黄灯：IV期限结构倒挂但历史实际波动接近预期波动，只允许定义风险价差并缩小仓位；红灯：财报前裸买单腿、只看方向不算Vega与Theta、任一腿流动性不足或最大亏损无法锁定，禁止开仓。垂直价差到期收益为两腿内在价值差减净支出，牛市看涨价差盈亏平衡点为低行权价加净支出，最大亏损为净支出，最大收益为价差宽度减净支出。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "牛市看涨价差赌财报，赔率≥3:1",
-        "铁鹰式收高IV租金赌横盘区间"
+        "牛市或熊市垂直价差：只有当方向判断、预期波动、历史财报波动和价差盈亏平衡点同时支持时才交易；到期收益等于多头腿内在价值减空头腿内在价值再减净支出，最大亏损为净支出，最大收益为价差宽度减净支出，不预设固定赔率。跨式组合买入同行权价看涨与看跌期权，盈亏平衡点为行权价加减总权利金，最大亏损为总权利金，只有实际波动显著超过市场预期波动且能覆盖买卖价差与佣金时才考虑",
+        "铁鹰式组合卖出虚值看跌与看涨价差收取净权利金，盈亏平衡点为两个卖出行权价分别减和加净权利金，最大收益为净权利金，最大亏损为较宽一侧价差宽度减净权利金；只有预期实际波动低于隐含波动、财报跳空尾部可承受、保证金充足且四条腿均有流动性时才考虑。所有组合按整体限价单成交，逐腿成交会产生腿部风险，提前指派、股息、停牌和跳空都可能使实际损失接近或达到理论最大亏损"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，价差宽度封顶风险",
-      "invalidation": "股价突破价差区间或IV未崩立即离场"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，权利金、佣金、买卖价差和滑点全部计入；价差宽度只封顶到期理论风险，不保证盘中能按理论价格平仓，禁止用追加保证金或滚动亏损腿扩大原始风险",
+      "invalidation": "股价突破预设价差区间、实际波动与隐含波动关系反转、任一腿流动性消失、出现提前指派或保证金不足、组合市值触及预设止损，或财报后IV未按假设变化时立即按整体组合评估退出，不把亏损单腿改成裸卖期权"
     }
   },
   "war_story": {
@@ -389,8 +389,10 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：囤伞与卖伞",
-    "caption": "高价囤伞者雨停哭，买伞卖伞者稳收租",
+    "title": "一图秒懂：囤伞与价差",
+    "caption": "裸买恐惧溢价者次日受损，价差只部分对冲且封顶收益",
+    "left_label": "裸买单腿",
+    "right_label": "垂直价差",
     "panels": [
       {
         "panel": 1,
@@ -402,11 +404,11 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "我做价差，卖腿收溢价。"
+        "bubble": "我做价差，只部分对冲。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "次日开盘结果",
         "mood": "真相反转",
         "bubble": "股价涨了，他期权腰斩。"
       }
@@ -423,26 +425,26 @@
   "en": {
     "title": "Multi-Leg Option Spreads & Earnings IV Crush Traps",
     "feynman": {
-      "hook_question": "Stock rises, so why did your call get halved?",
-      "everyday_scene": "The night before the fair, everyone scrambles for pricey umbrellas and sellers jack prices sky-high. Next day rain stops, skies clear, and hoarders weep over piles nobody wants. The price was never the umbrella; it was that night's fear.",
+      "hook_question": "The stock rises, so why did your call lose half its value?",
+      "everyday_scene": "The night before the fair, everyone scrambles for pricey umbrellas and sellers jack prices sky-high. Next day rain stops, skies clear, and hoarders weep over piles nobody wants. The price was not only the umbrella; it was that night's fear of a storm. Buying one umbrella while selling a dearer one recovers part of that fear premium, but it also caps the gain if the storm truly arrives.",
       "jargon_bridge": [
         {
-          "plain": "Umbrella scramble before fair",
-          "term": "Implied volatility IV bubble",
-          "role": "Pre-earnings panic inflates premium above 100%"
+          "plain": "Umbrella scramble before the fair",
+          "term": "Implied volatility and term structure",
+          "role": "Front-expiry IV often rises above later-expiry IV before earnings; judge richness from IV level, term structure, skew, and historical earnings moves together, never from one IV number alone"
         },
         {
-          "plain": "Rain stops, umbrella prices collapse",
+          "plain": "Rain stops and umbrella prices collapse",
           "term": "IV crush",
-          "role": "Event passes, IV cliffs back to 30%"
+          "role": "Once event uncertainty resolves, IV and time value can fall quickly; a correct direction call can still lose when vega and theta overwhelm delta gains"
         },
         {
-          "plain": "Buy umbrella, sell umbrella",
+          "plain": "Buy an umbrella and sell another",
           "term": "Vertical spread",
-          "role": "Short leg recovers premium, offsets IV crush"
+          "role": "The short leg recovers part of the premium and lowers net vega, but only partly offsets IV crush while capping upside and adding spread-liquidity, early-exercise, and assignment risk"
         }
       ],
-      "mnemonic": "Umbrellas peak before the storm, then crush when skies clear"
+      "mnemonic": "Umbrellas peak before earnings, then IV can crush"
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Hedge core pre-earnings with protective puts or covered calls",
-          "Never naked-buy single legs in earnings week",
-          "Lock multi-leg max loss in advance at <=1% of net value"
+          "Synthetic teaching blind case, not a real stock: before earnings the share price is 100, expiry is seven days away, front-month IV is 80%, next-month IV is 50%, historical absolute earnings moves have a 6% median and 9% seventy-fifth percentile, and front IV implies roughly an 11.1-point expected move. A 110 call costs 2.00; next session the stock rises 4% to 104 but front IV falls to 45%, leaving the call worth 0.80 for a 1.20 loss per share, down 60%. A bull call spread buying the 105 call for 3.00 and selling the 115 call for 0.80 costs 2.20 net; next session the legs are worth 1.60 and 0.25, so the spread is worth 1.35 and loses 0.85 per share. The short leg reduces the loss but does not guarantee profit",
+          "Decompose Greeks instead of watching direction alone: the naked 110 call is approximately delta +1.00, gamma +0.32, vega -1.40, theta -0.70, and cross-effect plus model residual -0.42, totaling -1.20 per share. The 105/115 bull call spread is approximately delta +1.04, gamma +0.24, vega -0.88, theta -0.30, and residual -0.95, totaling -0.85. The large residual warns that linear Greeks are only an approximation around an earnings gap and must be checked by full repricing",
+          "Price core hedges by total cost and remaining risk: protective puts retain downside protection but repeatedly cost premium, while covered calls collect premium but cap upside and can be assigned, forcing stock delivery. Both retain basis, liquidity, early-exercise, and opportunity-cost risk. Do not naked-buy single legs to bet on earnings direction; lock multi-leg maximum loss in advance at no more than 1% of net worth and skip trades when any leg has a wide bid-ask spread, weak volume, or no reliable whole-spread exit"
         ],
-        "metrics_threshold": "Green: spread loss locked; Red: naked single-leg before earnings"
+        "metrics_threshold": "Green: front-versus-later IV term structure, put skew, historical earnings moves, and implied move have all been compared; maximum loss, breakevens, assignment, and liquidity are calculable and maximum loss is at most 1% of net worth. Yellow: IV term structure is inverted but historical realized moves are close to the implied move, so use only defined-risk spreads at reduced size. Red: naked single-leg earnings bets, direction-only analysis without vega and theta, illiquid legs, or unquantifiable maximum loss. A vertical spread expiry payoff equals long-leg intrinsic value minus short-leg intrinsic value minus net debit; a bull call spread breakeven is the lower strike plus net debit, maximum loss is net debit, and maximum gain is spread width minus net debit."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Speculation",
+        "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Bull call spreads for earnings, payoff >=3:1",
-          "Iron condors collecting high IV rent on sideways ranges"
+          "Use bull or bear vertical spreads only when direction, implied move, historical earnings moves, and breakevens align. Expiry payoff equals long-leg intrinsic value minus short-leg intrinsic value minus net debit; maximum loss is net debit and maximum gain is spread width minus net debit, with no fixed payoff multiple assumed. A long straddle buys a call and put at the same strike; breakevens are the strike plus and minus total premium, maximum loss is total premium, and it requires realized movement well above the implied move after bid-ask spreads and commissions",
+          "An iron condor sells out-of-the-money put and call spreads for net credit; breakevens are the short put strike minus net credit and the short call strike plus net credit, maximum gain is net credit, and maximum loss is the wider wing width minus net credit. Consider it only when expected realized volatility is below implied volatility, earnings gap tails are affordable, margin is sufficient, and all four legs are liquid. Execute as one spread order because legging in creates leg risk; early assignment, dividends, halts, and gaps can push realized loss toward the theoretical maximum"
         ],
-        "risk_cap": "Single-trade max loss <=1.5% of net value; spread width caps risk",
-        "invalidation": "Exit if stock breaks spread range or IV fails to crush"
+        "risk_cap": "Maximum loss per trade is 1.5% of net worth including premium, commissions, bid-ask spreads, and slippage; spread width caps theoretical expiry risk but does not guarantee an exit at theoretical value, and losing legs must not be rolled into larger original risk",
+        "invalidation": "Exit or reassess the whole spread immediately if price breaks the planned range, the implied-versus-realized volatility premise reverses, any leg loses liquidity, early assignment or margin pressure appears, spread value hits the preset stop, or post-earnings IV fails to behave as assumed; never convert a losing spread into a naked short option"
       }
     },
     "war_story": {
@@ -817,8 +819,10 @@
       }
     ],
     "comic_panel": {
-      "title": "One Picture: Hoard vs Hedge",
-      "caption": "Dear umbrella hoarders weep at clear skies; hedgers collect rent",
+      "title": "One Picture: Hoarding Versus Spreads",
+      "caption": "Naked fear premium suffers next session; a spread only partly hedges and caps upside",
+      "left_label": "Naked single leg",
+      "right_label": "Vertical spread",
       "panels": [
         {
           "panel": 1,
@@ -830,11 +834,11 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "I sold the upside to fund it."
+          "bubble": "I use a spread, only partly hedged."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Next-session open",
           "mood": "Reversal",
           "bubble": "Stock rose. His options halved."
         }
