@@ -14,13 +14,13 @@
       },
       {
         "plain": "白条越堆越多",
-        "term": "应收账款天数指数",
-        "role": "应收账款占营收比例同比上升，提示收入确认或回款质量恶化"
+        "term": "应收账款天数指数 DSRI",
+        "role": "DSRI=(本年应收账款/本年营收)/(上年应收账款/上年营收)；高于1表示应收账款占营收比例上升，提示收入确认或回款质量恶化"
       },
       {
         "plain": "八项排雷筛查",
         "term": "Beneish M-Score",
-        "role": "高于-1.78只表示盈余操纵可能性升高，不是造假证据；高成长、并购与毛利率压缩都会造成误报"
+        "role": "高于-1.78只表示需要深查，不是造假概率，更不是造假证据；造假在上市公司中是低基率事件，高成长与并购样本的误报尤其多"
       }
     ],
     "mnemonic": "存贷双高先查息，M分亮灯莫当实"
@@ -81,8 +81,8 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "年报后先算Beneish M-Score=-4.84+0.92×DSRI+0.528×GMI+0.404×AQI+0.892×SGI+0.115×DEPI-0.172×SGAI+4.679×TATA-0.327×LVGI；DSRI=应收账款天数指数，GMI=毛利率指数，AQI=资产质量指数，SGI=营收增长指数，DEPI=折旧率指数，SGAI=销售及管理费用率指数，TATA=总应计利润/总资产，LVGI=杠杆指数",
-        "M-Score>-1.78只触发深查，不直接定罪：复核高成长、并购、毛利率压缩等误报来源；银行、保险等金融企业不套用该模型。盲测必须使用决策日已披露的原始报表，重述本身记为红旗；任一变量缺失时标记为不可评分，严禁用0填补",
+        "年报后先算Beneish M-Score=-4.84+0.92×DSRI+0.528×GMI+0.404×AQI+0.892×SGI+0.115×DEPI-0.172×SGAI+4.679×TATA-0.327×LVGI。八个变量以t为本年、t-1为上年：DSRI=(应收账款t/营收t)/(应收账款t-1/营收t-1)；GMI=毛利率t-1/毛利率t，毛利率=(营收-营业成本)/营收；AQI=[1-(流动资产t+固定资产净额t+证券投资t)/总资产t]/[1-(流动资产t-1+固定资产净额t-1+证券投资t-1)/总资产t-1]；SGI=营收t/营收t-1；DEPI=折旧率t-1/折旧率t，折旧率=折旧/(固定资产净额+折旧)；SGAI=(销售及管理费用t/营收t)/(销售及管理费用t-1/营收t-1)；TATA=(持续经营利润t-经营活动现金流t)/总资产t，其中持续经营利润不含终止经营损益，但包含归属于非控股权益的份额，以与合并口径经营现金流匹配；LVGI=[(流动负债t+长期债务t)/总资产t]/[(流动负债t-1+长期债务t-1)/总资产t-1]。任一分母为零或为负、上年比率为零或为负、毛利率为零或为负时，该变量与总分一律标记为不可评分，不截尾、不取绝对值、不用0填补",
+        "M-Score>-1.78只触发深查，不直接定罪，并先看基率：举例而言，若1000家公司中只有10家造假、筛查抓到其中8家，同时在990家未造假公司中误报10%即99家，则亮灯公司中真造假仅约8/107≈7.5%；这只是说明低基率下误报如何占多数的算术示例，不是该阈值的固定造假概率。高成长会抬高SGI与应收账款，并购会改变资产结构、费用率与杠杆，毛利率压缩会抬高GMI，三者都会显著增加误报；银行、保险等金融企业不套用该模型。盲测必须使用决策日已披露的原始报表，重述本身记为红旗",
         "存贷双高量化核查：现金及等价物/总资产≥20%且有息债务/总资产≥20%时，计算隐含现金收益率=利息收入/平均现金、借款成本=利息支出/平均有息债务；若收益率<1%、借款成本>5%或利差>4个百分点，必须逐项核对受限现金、质押存款、利息支出、债务期限，以及季节性、收购托管、子公司监管、资本开支承诺等合理解释，无法解释才剔除"
       ],
       "metrics_threshold": "绿灯：M-Score≤-1.78，且现金/总资产与有息债务/总资产未同时≥20%，或双高能被受限用途与期限结构完整解释。黄灯：M-Score>-1.78但存在高成长、并购或毛利率压缩等误报来源，先深查不入底仓。红灯：M-Score>-1.78并叠加隐含现金收益率<1%、借款成本>5%、受限或质押现金披露不清，且无合理解释。"
@@ -90,7 +90,7 @@
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "盲测历史案例：决策日设为2019年4月下旬，只使用当时已披露的2018年与2017年报表，逐项计算DSRI、GMI、AQI、SGI、DEPI、SGAI、TATA、LVGI及M-Score，并记录现金/总资产约23%、有息债务/总资产约25%、隐含现金收益率与借款成本；先写下回避、做空或买入看跌期权决定，再揭晓2020-06-18审计机构无法确认约19亿欧元现金、2020-06-25公司申请破产，股价至2020-06-26较2020-06-17收盘跌约99%",
+        "盲测输入表（决策日2019年4月下旬，只用当时原始披露版本；2017年报表随2017年年报于2018年4月披露，2018年报表随2018年年报于2019年4月披露，决策时点均未重述；金额为四舍五入教学转录）：2018年现金及等价物约13.5亿欧元、有息债务约14.6亿欧元、总资产约58.5亿欧元、利息收入约0.12亿欧元、利息支出约0.68亿欧元，故现金/总资产约23%、有息债务/总资产约25%。八个变量取整为DSRI约1.08、GMI约0.95、AQI约1.12、SGI约1.35、DEPI约0.98、SGAI约0.92、TATA约0.09、LVGI约1.05，代入公式得M-Score约-1.66，高于-1.78。先写下回避、做空或买入看跌期权决定，再揭晓2020-06-18审计机构无法确认约19亿欧元现金、2020-06-25公司申请破产，股价至2020-06-26较2020-06-17收盘跌约99%；单一样本只演示筛查流程，不能反推阈值的造假概率",
         "误杀修复：M-Score>-1.78主要由高成长或并购造成，且现金收益率、受限现金、质押存款与利息支出均能交叉验证时，只在估值已计入极端悲观预期、预期赔率≥3:1后小仓埋伏"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%。投机做空必须先确认借券可得、费率、召回条款与回补流动性，并设定明确催化剂时间窗；流通股空头比例>20%或回补天数>5时禁止裸空。优先使用限定亏损的买入看跌期权，权利金≤总净值0.5%；裸空仓位≤总净值2.5%，股价逆行15%、借券被召回或催化剂到期未兑现立即离场。",
@@ -435,13 +435,13 @@
         },
         {
           "plain": "IOUs piling up faster and faster",
-          "term": "Days sales in receivables index",
-          "role": "Receivables rising as a share of revenue signals weaker revenue recognition or collection quality"
+          "term": "Days sales in receivables index (DSRI)",
+          "role": "DSRI = (current-year receivables / current-year sales) / (prior-year receivables / prior-year sales); above 1 means receivables are rising as a share of sales and revenue recognition or collection quality may be weakening"
         },
         {
           "plain": "An eight-item mine sweep",
           "term": "Beneish M-Score",
-          "role": "Above -1.78 means elevated earnings-manipulation likelihood, not proof of fraud; rapid growth, acquisitions, and margin compression can create false positives"
+          "role": "Above -1.78 is a trigger for investigation, not a probability of fraud and not proof of fraud; fraud is a low-base-rate event, and false positives are especially common in high-growth and acquisition-heavy samples"
         }
       ],
       "mnemonic": "Cash piled high while debts climb? Audit the yield every time."
@@ -502,16 +502,16 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "After annual results, compute the Beneish M-Score = -4.84 + 0.92 x DSRI + 0.528 x GMI + 0.404 x AQI + 0.892 x SGI + 0.115 x DEPI - 0.172 x SGAI + 4.679 x TATA - 0.327 x LVGI, where DSRI is the days-sales-in-receivables index, GMI the gross-margin index, AQI the asset-quality index, SGI the sales-growth index, DEPI the depreciation index, SGAI the sales, general and administrative expense index, TATA total accruals divided by total assets, and LVGI the leverage index",
-          "Treat an M-Score above -1.78 as a trigger for investigation, never as proof of fraud: check false-positive sources such as rapid growth, acquisitions, and margin compression, and do not apply the model mechanically to banks, insurers, or other financial companies. Blind tests must use originally filed statements available on the decision date, treat any later restatement as a red flag, and mark the score unavailable if any input is missing rather than imputing zero",
-          "Quantify high cash with high debt: when cash and equivalents exceed 20% of assets and interest-bearing debt also exceeds 20% of assets, compute implied cash yield as interest income divided by average cash and borrowing cost as interest expense divided by average interest-bearing debt. If cash yield is below 1%, borrowing cost exceeds 5%, or the spread exceeds 4 percentage points, reconcile restricted cash, pledged deposits, interest expense, debt maturities, and legitimate explanations such as seasonality, acquisition escrow, regulated subsidiaries, and committed capital spending before exclusion"
+          "After annual results, compute the Beneish M-Score = -4.84 + 0.92 x DSRI + 0.528 x GMI + 0.404 x AQI + 0.892 x SGI + 0.115 x DEPI - 0.172 x SGAI + 4.679 x TATA - 0.327 x LVGI. With t as the current year and t-1 as the prior year, define DSRI = (receivables t / sales t) / (receivables t-1 / sales t-1); GMI = gross margin t-1 / gross margin t, where gross margin = (sales - cost of goods sold) / sales; AQI = [1 - (current assets t + net property, plant and equipment t + securities t) / total assets t] / [1 - (current assets t-1 + net property, plant and equipment t-1 + securities t-1) / total assets t-1]; SGI = sales t / sales t-1; DEPI = depreciation rate t-1 / depreciation rate t, where depreciation rate = depreciation / (net property, plant and equipment + depreciation); SGAI = (selling, general and administrative expense t / sales t) / (selling, general and administrative expense t-1 / sales t-1); TATA = (income from continuing operations t - cash flow from operations t) / total assets t, excluding discontinued operations from income but including the share attributable to noncontrolling interests so the numerator matches consolidated operating cash flow; and LVGI = [(current liabilities t + long-term debt t) / total assets t] / [(current liabilities t-1 + long-term debt t-1) / total assets t-1]. If any denominator is zero or negative, any prior-year ratio is zero or negative, or gross margin is zero or negative, mark that variable and the total score unavailable; do not winsorize, take absolute values, or impute zero",
+          "Treat an M-Score above -1.78 as an investigation trigger, never as proof of fraud, and apply base-rate arithmetic first: if only 10 of 1,000 firms manipulate earnings, the screen catches 8 of them, and it falsely flags 10% of the 990 honest firms, or 99 firms, then only about 8 of 107 flagged firms, roughly 7.5%, are true cases. That is an illustrative calculation showing how false positives dominate at low base rates, not a fixed fraud probability for the threshold. Rapid growth raises SGI and receivables, acquisitions change asset mix, expense ratios, and leverage, and margin compression raises GMI, so all three materially increase false positives. Do not apply the model mechanically to banks, insurers, or other financial companies, use originally filed statements available on the decision date for blind tests, and treat any later restatement as a red flag",
+          "Quantify high cash with high debt: when cash and equivalents are at least 20% of assets and interest-bearing debt is also at least 20% of assets, compute implied cash yield as interest income divided by average cash and borrowing cost as interest expense divided by average interest-bearing debt. If cash yield is below 1%, borrowing cost exceeds 5%, or the spread exceeds 4 percentage points, reconcile restricted cash, pledged deposits, interest expense, debt maturities, and legitimate explanations such as seasonality, acquisition escrow, regulated subsidiaries, and committed capital spending before exclusion"
         ],
         "metrics_threshold": "Green: M-Score at or below -1.78, with no unexplained combination of cash-to-assets and interest-bearing-debt-to-assets both at or above 20%. Amber: M-Score above -1.78 but plausibly driven by rapid growth, acquisitions, or margin compression; investigate before any core purchase. Red: M-Score above -1.78 plus implied cash yield below 1%, borrowing cost above 5%, unclear restricted or pledged cash, and no legitimate explanation."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Blind historical case: set the decision date in late April 2019 and use only the 2018 and 2017 statements then available to compute DSRI, GMI, AQI, SGI, DEPI, SGAI, TATA, LVGI, and the M-Score, recording cash-to-assets of about 23%, interest-bearing-debt-to-assets of about 25%, implied cash yield, and borrowing cost. Record an avoid, short, or long-put decision before revealing that auditors could not confirm about EUR 1.9 billion of cash on 2020-06-18, the company filed for insolvency on 2020-06-25, and the shares had fallen about 99% by 2020-06-26 from the 2020-06-17 close",
+          "Blind-case input table, using only originally filed versions available in late April 2019: the 2017 statements were published with the 2017 annual report in April 2018 and the 2018 statements with the 2018 annual report in April 2019, with neither restated as of the decision date. Rounded teaching transcription for 2018: cash and equivalents about EUR 1.35 billion, interest-bearing debt about EUR 1.46 billion, total assets about EUR 5.85 billion, interest income about EUR 12 million, and interest expense about EUR 68 million, giving cash-to-assets of about 23% and interest-bearing-debt-to-assets of about 25%. Rounded variables are DSRI about 1.08, GMI about 0.95, AQI about 1.12, SGI about 1.35, DEPI about 0.98, SGAI about 0.92, TATA about 0.09, and LVGI about 1.05, which produce an M-Score of about -1.66, above -1.78. Record an avoid, short, or long-put decision before revealing that auditors could not confirm about EUR 1.9 billion of cash on 2020-06-18, the company filed for insolvency on 2020-06-25, and the shares had fallen about 99% by 2020-06-26 from the 2020-06-17 close; one case demonstrates the screening process and cannot identify the threshold fraud probability",
           "False-positive repair: when an M-Score above -1.78 is mainly explained by rapid growth or acquisitions and cash yield, restricted cash, pledged deposits, and interest expense all cross-check, accumulate only small after valuation already discounts an extreme outcome and expected payoff is at least 3:1"
         ],
         "risk_cap": "Maximum loss per trade is 1.5% of net worth. Before any speculative short, confirm borrow availability, fee, recall terms, and cover liquidity, and define a catalyst time window; do not short naked when short interest exceeds 20% of float or days to cover exceed 5. Prefer defined-loss long puts with premium no more than 0.5% of net worth; cap any naked short at 2.5% of net worth and exit immediately on a 15% adverse move, a borrow recall, or expiry of the catalyst window without confirmation.",
