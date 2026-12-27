@@ -18,6 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="theme-color" id="themeColor" content="#fafafa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,12 +32,15 @@
         var sl=localStorage.getItem('investlearning_locale');
         var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));
         document.documentElement.setAttribute('data-locale',loc);
+        document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');
+        var tc=document.getElementById('themeColor');
+        if(tc)tc.setAttribute('content',document.documentElement.getAttribute('data-theme')==='dark'?'#09090b':'#fafafa');
       }catch(e){}
     })();
   </script>
   <link rel="stylesheet" href="css/style.css?v=20261226_v44">
-  <link rel="stylesheet" href="css/a9-dojo.css?v=20261226_v83">
-  <link rel="stylesheet" href="css/a9-dojo-v2.css?v=20261226_v83">
+  <link rel="stylesheet" href="css/a9-dojo.css?v=20261226_v84">
+  <link rel="stylesheet" href="css/a9-dojo-v2.css?v=20261226_v84">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -922,8 +926,8 @@
   <script defer src="js/funnel-telemetry.js?v=20261225_v43"></script>
   <script src="js/data-books.js?v=20261225_v41"></script>
   <script src="js/charts.js?v=20261226_v44"></script>
-  <script src="js/a9-dojo.js?v=20261226_v83"></script>
-  <script src="js/a9-dojo-v2.js?v=20261226_v83"></script>
-  <script src="js/app.js?v=20261226_v83"></script>
+  <script src="js/a9-dojo.js?v=20261226_v84"></script>
+  <script src="js/a9-dojo-v2.js?v=20261226_v84"></script>
+  <script src="js/app.js?v=20261226_v84"></script>
 </body>
 </html>
