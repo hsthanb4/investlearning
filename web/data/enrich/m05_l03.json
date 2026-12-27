@@ -5,25 +5,25 @@
   "title_zh": "协整检验与统计套利配对",
   "feynman": {
     "hook_question": "同涨同跌，为何套利必死？",
-    "everyday_scene": "两条狗拴在同一根弹簧绳上，一条跑远，绳子就把它拽回来。路边两棵树看着一起晃，其实没绳子，风一停各走各的。配对要找有绳子的，不找一起晃的。",
+    "everyday_scene": "两条狗拴在同一根弹簧绳上，一条跑远，绳子就把它拽回来。路边两棵树看着一起晃，其实没绳子，风一停各走各的。配对要找有绳子的，不找一起晃的；绳子拉得越开，回归空间可能越大，绳子断裂的概率也越高。",
     "jargon_bridge": [
       {
         "plain": "弹簧绳拽回来",
         "term": "协整",
-        "role": "价差长期被拉回均值，可配对"
+        "role": "两只股票价格水平各自可长期漂移，但按对冲比率组合出的价差平稳并倾向回到均值。协整看的是价格水平的长期关系，不是日收益相关性"
       },
       {
         "plain": "一起晃没绳子",
-        "term": "伪相关",
-        "role": "相关再高价差也无限发散"
+        "term": "高相关不等于协整",
+        "role": "日收益相关性再高，价格水平组合仍可能非平稳，价差可长期发散。相关性描述同向晃动，协整检验才检查价差是否被拉回"
       },
       {
         "plain": "绳子拉太开",
-        "term": "价差偏离",
-        "role": "偏离越大回归获利空间越大"
+        "term": "价差偏离与结构断裂",
+        "role": "偏离扩大可能增加回归空间，也提高基本面变化、流动性枯竭或原关系断裂的概率；极端偏离不是无条件加仓理由"
       }
     ],
-    "mnemonic": "有绳才配对，无绳莫乱配"
+    "mnemonic": "有绳才配对，拉断先离场"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "配对须通过平稳检验才进底仓观察池",
-        "价差偏离2倍标准差才小仓入场",
-        "偏离3.5倍标准差硬止损离场"
+        "配对选择协议固定为252个交易日形成期、随后126个交易日交易期，滚动重估只能使用信号日前数据。形成期用两只股票对数价格回归估计对冲比率，残差做Engle-Granger两步法ADF检验，滞后阶数用BIC选择且上限10阶，临界值必须用Engle-Granger协整临界值而非普通ADF临界值；要求p值不超过0.01。扫描多对时对全部候选做Benjamini-Hochberg假发现率控制，q值不超过0.10。形成期前后两半估计的对冲比率同号且相对差异不超过20%，否则淘汰",
+        "可交易门槛：用OU过程估计价差半衰期，只接受5至30个交易日；两腿日均成交额均至少为计划单腿名义的20倍，借券、卖空资格、借券费和召回条款在入场前确认。佣金、买卖价差、滑点、借券费全部计入预期收益；分红、拆股、并购、停牌和退市按公司行动规则调整价格与持仓，无法可靠调整或任一腿停牌时禁止新开仓",
+        "交易管理：价差绝对z分数达到2才考虑入场，回到0.5附近退出，达到3.5硬止损，或持有2至3个半衰期仍未回归即退出，最长60个交易日。每月用滚动形成期复检协整、对冲比率和半衰期；复检失败只减仓或退出，不摊平"
       ],
-      "metrics_threshold": "绿灯：检验通过且偏离2倍；红灯：3.5倍"
+      "metrics_threshold": "绿灯：Engle-Granger p值不超过0.01、假发现率q值不超过0.10、对冲比率稳定、半衰期5至30日、借券与流动性通过且绝对z分数达到2。黄灯：半衰期接近边界、借券费上升或对冲比率漂移，只观察。红灯：绝对z分数达到3.5、持有超过3个半衰期、复检失败、借券召回或公司行动无法处理。样本外评估必须报告候选对总数、通过数、交易数、胜率、平均净盈亏、最大回撤、换手、全部成本和参数敏感性；未完成样本外验证前不得把历史价差回归写成预期收益。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "同行业双子价差极端撕裂，赔率≥3:1小仓配对",
-        "结构未断裂的回归交易，赔率≥3:1"
+        "同行业双子价差达到2倍标准差且协整、半衰期、借券和流动性全部通过时才小仓配对。所谓3比1赔率必须数值计算：预期净回归收益等于模型估计的价差回归金额减佣金、价差、滑点和借券费，止损损失等于入场至3.5倍标准差止损的价差金额加全部成本；只有预期净回归收益除以止损损失至少为3才交易，2倍标准差本身不自动等于3比1",
+        "结构未断裂的回归交易同样要求预期净回归收益与止损损失之比至少3比1。仓位按价差波动和止损距离反推：单腿名义等于风险预算除以止损价差占单腿名义的比例，并同时受流动性和借券额度上限约束；极端偏离时先复核结构断裂概率，不因偏离更大而放大仓位"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，3.5倍标准差必砍",
-      "invalidation": "价差破3.5倍或检验失效即离场"
+      "risk_cap": "单笔止损损失不超过总净值1.5%，组合热度不超过总净值6%，同一行业或同一股票参与的配对合并计算；3.5倍标准差、持有3个半衰期或60个交易日任一触发即离场，禁止无借券卖空和杠杆摊平。",
+      "invalidation": "价差达到3.5倍标准差、持有超过3个半衰期、协整复检失败、对冲比率漂移超过20%、借券被召回、任一腿停牌或公司行动改变原关系时立即退出。"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：弹簧狗与晃树",
     "caption": "有绳拽得回，无绳各走各。",
+    "left_label": "只看同涨同跌",
+    "right_label": "先验协整与半衰期",
     "panels": [
       {
         "panel": 1,
@@ -424,25 +426,25 @@
     "title": "Cointegration Testing & Statistical Arbitrage Pairs",
     "feynman": {
       "hook_question": "They move together. Why will the pair trade kill you?",
-      "everyday_scene": "Two dogs share one spring leash. When one runs too far, the spring pulls it back. Two trees by the road also sway together, but nothing connects them; when the wind stops, each goes its own way. Pair trading means finding the leash, not the sway.",
+      "everyday_scene": "Two dogs share one spring leash. When one runs too far, the spring pulls it back. Two trees by the road also sway together, but nothing connects them; when the wind stops, each goes its own way. Pair trading means finding the leash, not the sway. A wider stretch may offer more snap-back room, but it also raises the chance that the leash has broken.",
       "jargon_bridge": [
         {
           "plain": "The spring pulls them back",
           "term": "Cointegration",
-          "role": "The spread is pulled back to its mean over time"
+          "role": "Each price level may drift over time, while the hedge-ratio combination remains stationary and tends to return toward its mean. Cointegration concerns long-run price levels, not daily return correlation"
         },
         {
           "plain": "Swaying together, no leash",
-          "term": "Spurious correlation",
-          "role": "However high the correlation, the spread can diverge forever"
+          "term": "High correlation is not cointegration",
+          "role": "Daily returns can be highly correlated while the price-level spread remains non-stationary and diverges for a long time. Correlation measures shared sway; cointegration testing checks whether the spread is pulled back"
         },
         {
           "plain": "The leash stretched wide",
-          "term": "Spread deviation",
-          "role": "Wider stretch, more room to profit from the snap-back"
+          "term": "Spread deviation and structural break",
+          "role": "A wider deviation may increase reversion room while also raising the probability of fundamental change, liquidity failure, or a broken historical relationship. Extreme stretch is not an unconditional reason to add size"
         }
       ],
-      "mnemonic": "No leash, no pair; find the spring"
+      "mnemonic": "No leash, no pair; stretched too far, step aside."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Pairs enter the core watchlist only after passing stationarity tests",
-          "Enter small only at a 2 standard deviation spread stretch",
-          "Hard stop and exit at 3.5 standard deviations"
+          "Fix pair selection at a 252-session formation window followed by a 126-session trading window, with rolling refits using only data available before each signal. Estimate the hedge ratio by regressing log prices in the formation window, then run the Engle-Granger residual ADF test with lag length selected by BIC up to 10 lags and Engle-Granger cointegration critical values rather than ordinary ADF cutoffs. Require a p-value no higher than 0.01. When scanning many pairs, apply Benjamini-Hochberg false-discovery control across every candidate and require q no higher than 0.10. Hedge ratios estimated from the first and second halves of formation must keep the same sign and differ by no more than 20%",
+          "Apply tradability gates: estimate spread half-life with an Ornstein-Uhlenbeck process and accept only 5 to 30 trading days. Each leg average daily traded value must be at least 20 times planned leg notional. Confirm borrow availability, short-sale eligibility, borrow fee, and recall terms before entry. Include commissions, bid-ask spread, slippage, and borrow fees in expected return. Adjust prices and positions for dividends, splits, mergers, halts, and delistings under preset corporate-action rules; forbid new entries when adjustment is unreliable or either leg is halted",
+          "Manage trades by absolute spread z-score: consider entry at 2, exit near 0.5, hard-stop at 3.5, or exit after two to three half-lives without reversion, with a 60-session maximum holding period. Re-test cointegration, hedge ratio, and half-life monthly on rolling formation data. Failed re-tests permit only reduction or exit, never averaging down"
         ],
-        "metrics_threshold": "Green: test passed and stretch at 2; red: 3.5"
+        "metrics_threshold": "Green: Engle-Granger p-value no higher than 0.01, false-discovery q no higher than 0.10, stable hedge ratio, half-life of 5 to 30 sessions, borrow and liquidity gates passed, and absolute z-score at least 2. Yellow: half-life near either bound, rising borrow fee, or hedge-ratio drift, so observe only. Red: absolute z-score reaches 3.5, holding period exceeds three half-lives, re-test fails, borrow is recalled, or corporate actions cannot be handled. Out-of-sample evaluation must report candidate pairs scanned, pairs passed, trades, hit rate, average net profit and loss, maximum drawdown, turnover, all costs, and parameter sensitivity. Never present historical spread reversion as expected return before out-of-sample validation."
       },
       "spec_20": {
-        "title": "20% sized high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Same-industry twins torn to extremes: small pair at 3:1 payoff or better",
-          "Mean-reversion trades with structure intact at 3:1 payoff or better"
+          "Trade same-industry twins in small size only when absolute spread reaches 2 standard deviations and cointegration, half-life, borrow, and liquidity gates all pass. Define 3-to-1 odds numerically: expected net reversion equals model-estimated spread reversion minus commissions, spread, slippage, and borrow fees; stop loss equals spread movement from entry to the 3.5-standard-deviation stop plus all costs. Trade only when expected net reversion divided by stop loss is at least 3. A 2-standard-deviation entry does not automatically create 3-to-1 odds",
+          "Apply the same expected-net-reversion to stop-loss ratio of at least 3 to structurally intact reversion trades. Size from spread volatility and stop distance: leg notional equals risk budget divided by stop spread movement as a fraction of leg notional, subject to liquidity and borrow limits. At extreme deviation, re-check structural-break probability first and never increase size merely because the spread is wider"
         ],
-        "risk_cap": "Single-trade stop <= 1.5% of net worth; cut at 3.5 standard deviations, no debate",
-        "invalidation": "Exit if the spread breaks 3.5 or the test fails"
+        "risk_cap": "Stop loss per trade is capped at 1.5% of net worth and total portfolio heat at 6% of net worth, aggregating pairs sharing an industry or a stock. Exit at 3.5 standard deviations, three half-lives, or 60 sessions, whichever comes first. Shorting without confirmed borrow and leveraged averaging down are prohibited.",
+        "invalidation": "Exit immediately if spread reaches 3.5 standard deviations, holding period exceeds three half-lives, cointegration re-test fails, hedge ratio drifts more than 20%, borrow is recalled, either leg halts, or a corporate action changes the original relationship."
       }
     },
     "war_story": {
@@ -817,8 +819,10 @@
       }
     ],
     "comic_panel": {
-      "title": "One picture: leashed dogs vs swaying trees",
+      "title": "One Picture: Leashed Dogs vs Swaying Trees",
       "caption": "Leashes pull back; sway drifts apart.",
+      "left_label": "Chases shared movement",
+      "right_label": "Tests cointegration and half-life",
       "panels": [
         {
           "panel": 1,
@@ -828,7 +832,7 @@
         },
         {
           "panel": 2,
-          "speaker": "Calm professional",
+          "speaker": "Seasoned pro",
           "mood": "Clear-eyed",
           "bubble": "First, show me the spring leash."
         },
