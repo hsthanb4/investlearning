@@ -4,23 +4,23 @@
   "version": 2,
   "title_zh": "Barra 多因子风险归因",
   "feynman": {
-    "hook_question": "年赚三成，为何一夜腰斩？",
-    "everyday_scene": "小贩说自己手艺好，天天爆单。其实他摊位正赶上庙会人潮，庙会一散立刻没人。真本事要扣掉人潮、天气和地段，剩下还卖得好，才算手艺。",
+    "hook_question": "一年多赚6%，真本事占多少？",
+    "everyday_scene": "小贩说自己手艺好，天天爆单。其实摊位正赶上庙会人潮，庙会一散顾客就少了。要判断手艺，先扣掉人潮、天气和地段，再看剩下的部分；剩下的也不全是手艺，还可能藏着没量到的运气和误差。",
     "jargon_bridge": [
       {
         "plain": "庙会人潮",
         "term": "风格暴露",
-        "role": "坐电梯赚的风格红利，非选股本事"
+        "role": "暴露用截面标准化单位表示：因子值先去极值，再减截面均值并除以截面标准差。0.3表示比平均股票高0.3个标准差，不是0.3倍仓位"
       },
       {
         "plain": "扣掉人潮地段",
         "term": "风险归因",
-        "role": "把收益拆成市场风格行业与残差"
+        "role": "Fama-French五因子是收益回归：组合超额收益等于Alpha加市场、规模、价值、盈利、投资五类因子载荷乘因子收益再加残差。Barra式结构风险模型则写成股票收益等于标准化暴露矩阵乘因子收益加特质收益，协方差等于暴露乘因子协方差乘暴露转置再加特质风险对角阵"
       },
       {
-        "plain": "剩下真手艺",
-        "term": "纯Alpha",
-        "role": "剥离一切暴露后的特质超额收益"
+        "plain": "剩下那部分",
+        "term": "残差Alpha",
+        "role": "残差Alpha依赖所选模型，遗漏因子、暴露估计误差和交易成本都可能藏在里面，不能直接证明纯选股本事；须同时报告t值与置信区间"
       }
     ],
     "mnemonic": "先拆运气，再认本事"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓单风格暴露绝对值控制在0.3以内",
-        "每月做归因，纯Alpha为负的经理淘汰",
-        "微盘暴露超0.5的基金不进底仓"
+        "暴露口径：每月末用当时数据计算标准化暴露，单风格主动暴露绝对值不超过0.30，微盘或小盘主动暴露不超过0.50；因子收益与协方差用过去60个月月度数据估计，半衰期24个月，禁止用未来暴露解释过去收益",
+        "主动风险分解：主动权重等于组合权重减基准权重，主动方差等于主动权重转置乘总协方差乘主动权重；总协方差由因子协方差与特质风险组成。底仓年化主动风险不超过4%，单一因子风险贡献不超过主动方差的35%，特质风险贡献至少保留40%以避免风格押注冒充选股",
+        "经理评估不用单月Alpha定生死：至少36个月滚动归因，报告Alpha年化值、Newey-West t值与95%置信区间；只有Alpha置信区间整体低于0、扣费后仍为负且暴露持续越界时才淘汰。月换手率不超过20%，交易成本按每单位换手0.10%计入净Alpha"
       ],
-      "metrics_threshold": "绿灯：暴露≤0.3且Alpha为正；红灯反之"
+      "metrics_threshold": "绿灯：单风格主动暴露绝对值不超过0.30、年化主动风险不超过4%、单因子风险贡献不超过35%、36个月Alpha置信区间不整体为负。红灯：暴露或风险贡献持续越界，或扣费Alpha置信区间整体低于0。教学归因例：某组合一年相对基准多赚6.00%，贡献分别为市场2.40%、规模0.80%、价值1.10%、盈利0.60%、投资-0.30%、行业0.90%、残差0.50%，合计恰为6.00%；残差只占0.50%，且仍含遗漏因子与估计误差。盲测教学案例：2021年1月至2023年12月共36个月，某经理月均残差Alpha为0.08%，年化约0.96%，Newey-West t值为0.80，95%置信区间为年化-1.39%至3.31%，结论只能是证据不足，不能因某个月Alpha为负就淘汰。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "风格踩踏后错杀真Alpha，分批买入赔率≥3:1",
-        "拥挤暴露极端时买看跌期权，赔率≥3:1"
+        "风格踩踏后错杀：因子拥挤度用因子估值价差分位、做空余额占比与持仓相关性三项衡量；当拥挤分位高于90%后快速回落至50%以下、组合主动暴露仍在限内且36个月Alpha置信区间未整体为负时，分批买入，预期赔率至少3比1",
+        "拥挤暴露对冲：单风格主动暴露绝对值超过0.50且拥挤分位高于90%时，用限定亏损看跌期权或降低该风格暴露对冲；权利金计入风险上限，预期赔率至少3比1，不把归因残差当作确定Alpha"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，权利金先付清不加杠杆",
-      "invalidation": "归因显示Alpha转负且暴露继续放大即离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，单风格主动暴露绝对值≤0.50，年化主动风险≤6%；期权权利金预付且不加杠杆。",
+      "invalidation": "滚动36个月Alpha置信区间整体低于0、单因子风险贡献超过主动方差50%、拥挤分位维持90%以上且暴露继续放大，或扣费后残差连续12个月为负时离场。"
     }
   },
   "war_story": {
@@ -391,24 +391,26 @@
   "comic_panel": {
     "title": "一图秒懂：庙会摊与真手艺",
     "caption": "人潮散了，才知谁有手艺。",
+    "left_label": "只看总收益",
+    "right_label": "先做归因",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目",
-        "bubble": "年赚三成，股神啊！"
+        "bubble": "多赚6%，股神啊！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "先扣庙会人潮再说。"
+        "bubble": "先扣人潮和地段。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "神仙腰斩了，拆过的没事。"
+        "bubble": "归因不保命，只露隐藏风险。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Fama-French & Barra Multi-Factor Risk Attribution",
     "feynman": {
-      "hook_question": "Up 30% one year, halved overnight. How?",
-      "everyday_scene": "A street vendor brags about his cooking because his stall sells out every day. In truth, a festival crowd is flowing past his pitch, and when the festival ends, the customers vanish. Real skill is what remains after you subtract the crowd, the weather, and the location.",
+      "hook_question": "It beat the benchmark by 6%. How much was skill?",
+      "everyday_scene": "A street vendor brags about his cooking because his stall sells out every day. In truth, a festival crowd is flowing past his pitch, and when the festival ends, customers thin out. To judge skill, subtract the crowd, weather, and location first, then inspect what remains. Even the remainder is not pure skill; unmeasured luck and estimation error can hide inside it.",
       "jargon_bridge": [
         {
           "plain": "The festival crowd",
           "term": "Style exposure",
-          "role": "Riding a style tailwind, not picking stocks"
+          "role": "Exposures use cross-sectionally standardized units: winsorize the factor, subtract the cross-sectional mean, and divide by the cross-sectional standard deviation. An exposure of 0.3 means 0.3 standard deviations above the average stock, not a 0.3 position weight"
         },
         {
           "plain": "Subtract crowd and location",
           "term": "Risk attribution",
-          "role": "Split returns into market, style, industry, residual"
+          "role": "The Fama-French five-factor model is a return regression: portfolio excess return equals alpha plus loadings times market, size, value, profitability, and investment factor returns, plus residual. A Barra-style structured risk model writes stock returns as standardized exposures times factor returns plus specific returns, with covariance equal to exposures times factor covariance times transposed exposures plus a diagonal specific-risk matrix"
         },
         {
-          "plain": "The skill left over",
-          "term": "Pure alpha",
-          "role": "Excess return after stripping every exposure"
+          "plain": "What remains",
+          "term": "Residual alpha",
+          "role": "Residual alpha depends on the chosen model. Omitted factors, exposure estimation error, and trading costs can remain inside it, so it does not prove pure stock-selection skill. Always report its t-statistic and confidence interval"
         }
       ],
-      "mnemonic": "Strip the luck, then judge the skill"
+      "mnemonic": "Strip the luck, then judge the skill."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Keep any single style exposure within 0.3 in absolute terms",
-          "Run attribution monthly; fire managers with negative pure alpha",
-          "No fund with micro-cap exposure above 0.5 enters the core"
+          "Exposure rules: calculate standardized exposures at each month-end from data available then, cap absolute active exposure to any one style at 0.30 and micro-cap or small-cap active exposure at 0.50. Estimate factor returns and covariance from the prior 60 monthly observations with a 24-month half-life, and never explain past returns with future exposures",
+          "Decompose active risk: active weights equal portfolio weights minus benchmark weights, and active variance equals transposed active weights times total covariance times active weights. Total covariance combines factor covariance and specific risk. Cap core annualized active risk at 4%, cap any one factor at 35% of active variance, and keep at least 40% of active variance in specific risk so style bets cannot masquerade as stock selection",
+          "Never judge a manager by one monthly alpha: use rolling attribution over at least 36 months and report annualized alpha, Newey-West t-statistic, and 95% confidence interval. Remove a manager only when the alpha interval lies entirely below zero after fees and exposures remain outside limits. Cap monthly turnover at 20% and charge 0.10% per unit of turnover in net alpha"
         ],
-        "metrics_threshold": "Green: exposure <= 0.3 and alpha positive; red: otherwise"
+        "metrics_threshold": "Green: absolute active style exposure no higher than 0.30, annualized active risk no higher than 4%, single-factor contribution no higher than 35% of active variance, and the 36-month alpha confidence interval not entirely below zero. Red: persistent exposure or risk-contribution breaches, or an after-fee alpha interval entirely below zero. Worked attribution example: a portfolio beat its benchmark by 6.00% over one year, with contributions of market 2.40%, size 0.80%, value 1.10%, profitability 0.60%, investment -0.30%, industry 0.90%, and residual 0.50%, summing exactly to 6.00%. The residual is only 0.50% and still contains omitted factors and estimation error. Dated blind teaching case: from January 2021 through December 2023, a manager had mean residual alpha of 0.08% per month, about 0.96% annualized, Newey-West t-statistic of 0.80, and a 95% confidence interval from -1.39% to 3.31% annualized. The correct conclusion is insufficient evidence, not dismissal because one month had negative alpha."
       },
       "spec_20": {
-        "title": "20% sized high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "After a style stampede, buy wrongly crushed real alpha in tranches at 3:1 or better",
-          "When crowded exposure turns extreme, buy puts at 3:1 payoff or better"
+          "Post-stampede mispricing: measure crowding with factor valuation-spread percentile, short-interest share, and holdings correlation. Buy in tranches only after crowding falls from above the 90th percentile to below the 50th, active exposures remain within limits, and the 36-month alpha interval is not entirely below zero. Require expected payoff of at least 3 to 1",
+          "Crowded-exposure hedge: when absolute active style exposure exceeds 0.50 and crowding is above the 90th percentile, hedge with defined-loss puts or reduce that style exposure. Premium counts inside the risk cap, expected payoff must be at least 3 to 1, and residual alpha must never be treated as certain skill"
         ],
-        "risk_cap": "Single-trade stop <= 1.5% of net worth; premium paid upfront, no leverage",
-        "invalidation": "Exit if attribution shows alpha turning negative while exposure grows"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, absolute active style exposure is capped at 0.50, and annualized active risk is capped at 6%. Option premium is paid upfront with no leverage.",
+        "invalidation": "Exit when the rolling 36-month alpha confidence interval lies entirely below zero, one factor contributes more than 50% of active variance, crowding stays above the 90th percentile while exposure keeps rising, or after-cost residual alpha stays negative for 12 consecutive months."
       }
     },
     "war_story": {
@@ -817,26 +819,28 @@
       }
     ],
     "comic_panel": {
-      "title": "One picture: festival stall vs real cooking",
+      "title": "One Picture: Festival Stall vs Real Cooking",
       "caption": "When the crowd leaves, skill shows.",
+      "left_label": "Sees total return",
+      "right_label": "Runs attribution first",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind greed",
-          "bubble": "Up 30%! A stock god!"
+          "bubble": "Beat it by 6%. Genius!"
         },
         {
           "panel": 2,
           "speaker": "Calm professional",
           "mood": "Clear-eyed",
-          "bubble": "Subtract the festival crowd first."
+          "bubble": "Subtract crowd and location first."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "The god halved. The X-ray crowd survived."
+          "bubble": "Attribution reveals risk. It guarantees nothing."
         }
       ]
     }
