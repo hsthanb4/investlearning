@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "财务三表勾稽与杜邦分析",
   "feynman": {
-    "hook_question": "账面大赚的公司，为何一夜就倒闭？",
-    "everyday_scene": "小店老板吹嘘今年卖货赚了大钱，抽屉里却全是客人打的白条，银行卡里没进几分钱，房租到期拿不出。隔壁店赚得少些，但每单都收现钱，底子越攒越厚。",
+    "hook_question": "利润翻倍的公司，为何现金断气？",
+    "everyday_scene": "小店老板吹嘘回报惊人，可细看全是混账：扣税后剩多少、付利息后剩多少、每单到底赚多少、货架转得多快、又借了多少钱，全搅在一起。抽屉里塞满客人白条，银行卡却没进几分钱，房租到期拿不出。隔壁店赚得少些，但每单收现、少借钱，底子越攒越厚。",
     "jargon_bridge": [
       {
         "plain": "抽屉里的白条",
         "term": "应收账款",
-        "role": "利润有了现金没到账的危险信号"
+        "role": "收入已记账、现金未收回；必须比较应收增速与营收增速"
       },
       {
         "plain": "银行卡真进钱",
-        "term": "经营现金流",
-        "role": "收付实现制下最难造假的命根子"
+        "term": "现金转换率",
+        "role": "三年经营现金流除以净利润；经营现金流也会被营运资本与分类粉饰，并非不可造假"
       },
       {
-        "plain": "借钱撑起的赚头",
-        "term": "权益乘数杠杆",
-        "role": "高杠杆驱动的虚假高回报陷阱"
+        "plain": "五根杠杆一起抬回报",
+        "term": "杜邦五因子",
+        "role": "ROE=税收负担(净利润/税前利润)×利息负担(税前利润/息税前利润)×营业利润率(息税前利润/营收)×资产周转率(营收/总资产)×权益乘数(总资产/股东权益)"
       }
     ],
-    "mnemonic": "利润是面子现金是命，杠杆撑的回报要命"
+    "mnemonic": "五因子拆穿高回报，现金不到账别上当"
   },
   "interactive_toy": {
     "archetype": "reservoir_flow",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "经营现金流连续大于净利润才入底仓",
-        "权益乘数过高靠杠杆驱动直接剔除",
-        "应收增速远超营收增速降权"
+        "现金门槛：近三年累计经营现金流/净利润≥1.0，自由现金流转换率=(经营现金流-资本开支)/净利润≥0.8；任一单年经营现金流为负须用三年累计复核",
+        "应收门槛：应收账款增速-营收增速≤5个百分点，且应收账款天数三年升幅≤10%；超标先降权，连续两年超标剔除",
+        "杠杆门槛（非金融企业）：权益乘数≤2.5、净债务/EBITDA≤3.0、利息覆盖倍数=息税前利润/利息支出≥5；单股仓位≤总净值10%，分批建仓"
       ],
-      "metrics_threshold": "绿灯：现金流大于净利；红灯：净利正现金流负"
+      "metrics_threshold": "绿灯：三年经营现金流/净利润≥1.0、自由现金流转换率≥0.8、应收与营收增速差≤5个百分点、权益乘数≤2.5、净债务/EBITDA≤3.0、利息覆盖≥5。红灯：净利润为正但三年现金转换率<0.7，或应收增速差>15个百分点，或权益乘数>3.5，或净债务/EBITDA>4.0，或利息覆盖<3。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "现金流修复但估值仍低时埋伏",
-        "纸面富贵暴雷前做空或买看跌期权"
+        "现金修复埋伏：现金转换率由<0.7修复至≥1.0、应收增速差收窄至≤5个百分点、权益乘数降至≤2.5，且估值仍处自身历史低位、预期赔率≥3:1时小仓参与；单股≤总净值5%",
+        "盲测历史案例：只用截至2000-12-31的报表先决策——净利润约9.79亿美元、经营现金流约47.79亿美元、应收账款约104亿美元、权益乘数约5.7、2000年末股价83.13美元约56倍市盈率；写下回避、做空或买入看跌期权的决定与仓位后，再揭晓该公司于2001-12-02申请破产保护。教训是经营现金流为正也不能抵消极端杠杆、巨额应收与高估值"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权限定最大亏损",
-      "invalidation": "现金流转正且杠杆下降，空头离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%。做空前必须确认借券可得、借券费率、召回条款与回补流动性；裸空仓位≤总净值2.5%，股价逆行15%或借券被召回立即回补。流通股空头比例>20%或回补天数>5时禁止裸空，改用限定亏损的买入看跌期权，权利金≤总净值0.5%。",
+      "invalidation": "现金转换率连续两季≥1.0、应收增速差收窄至≤5个百分点、权益乘数降至≤2.5、净债务/EBITDA降至≤3.0且利息覆盖升至≥5时，空头与看跌期权离场；价格或借券条件先触发风控时不等基本面确认。"
     }
   },
   "war_story": {
@@ -390,25 +390,27 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：面子与命根子",
-    "caption": "利润化妆，现金心跳",
+    "caption": "利润化妆，现金心跳；杠杆放大，也会反噬",
+    "left_label": "纸面利润",
+    "right_label": "真实现金",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目",
-        "bubble": "利润大增，冲啊！"
+        "bubble": "利润翻倍，冲啊！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "现金流是负的。"
+        "bubble": "应收暴涨，现金没到。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "它破产，我躲过雷。"
+        "bubble": "它倒下，我守住本金。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Three-Statement Reconciliation & Five-Factor DuPont",
     "feynman": {
-      "hook_question": "How does a wildly profitable company die overnight?",
-      "everyday_scene": "A shop owner brags about a huge year, but his drawer holds only customer IOUs and almost no money reached his bank account, so rent day finds him empty-handed. The shop next door earns less, yet every sale is cash, and its foundation keeps thickening.",
+      "hook_question": "How can profits double while cash runs out?",
+      "everyday_scene": "A shop owner brags about spectacular returns, but the story is tangled: how much survives tax, how much survives interest, how much each sale truly earns, how fast the shelves turn, and how much money was borrowed. His drawer is stuffed with customer IOUs, almost nothing reached the bank, and rent day finds him empty-handed. The shop next door earns less, collects cash on every sale, borrows little, and keeps thickening its foundation.",
       "jargon_bridge": [
         {
           "plain": "IOUs in the drawer",
           "term": "Accounts receivable",
-          "role": "Profit booked, cash missing: a danger sign"
+          "role": "Revenue booked, cash uncollected; always compare receivables growth with revenue growth"
         },
         {
           "plain": "Money actually hitting the bank",
-          "term": "Operating cash flow",
-          "role": "Cash-basis lifeline, hardest to fake"
+          "term": "Cash conversion",
+          "role": "Three-year operating cash flow divided by net income; operating cash flow can still be flattered by working capital and classification choices"
         },
         {
-          "plain": "Returns propped up by borrowing",
-          "term": "Equity multiplier leverage",
-          "role": "High leverage can fake a high return"
+          "plain": "Five levers lifting the return",
+          "term": "Five-factor DuPont identity",
+          "role": "ROE = tax burden (net income / pretax income) x interest burden (pretax income / EBIT) x operating margin (EBIT / revenue) x asset turnover (revenue / total assets) x equity multiplier (total assets / shareholders equity)"
         }
       ],
-      "mnemonic": "Profit is makeup, cash is breath; levered returns flirt with death."
+      "mnemonic": "Split ROE five ways; cash, not IOUs, pays."
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Admit to the core only if operating cash flow beats net profit persistently",
-          "Exclude leverage-driven names with an excessive equity multiplier",
-          "Cut weight when receivables grow far faster than revenue"
+          "Cash gate: three-year cumulative operating cash flow / net income at least 1.0 and free-cash-flow conversion, defined as (operating cash flow - capital expenditure) / net income, at least 0.8; any single negative operating-cash-flow year must be rechecked on the three-year cumulative basis",
+          "Receivables gate: receivables growth minus revenue growth no more than 5 percentage points, and receivables days up no more than 10% over three years; trim on a breach and exclude after two consecutive years of breaches",
+          "Leverage gate for non-financial companies: equity multiplier no more than 2.5, net debt / EBITDA no more than 3.0, and interest coverage, defined as EBIT / interest expense, at least 5; cap one stock at 10% of net worth and build in tranches"
         ],
-        "metrics_threshold": "Green: cash flow above net profit. Red: positive profit, negative cash flow."
+        "metrics_threshold": "Green: three-year operating cash flow / net income at least 1.0, free-cash-flow conversion at least 0.8, receivables-minus-revenue growth gap no more than 5 percentage points, equity multiplier no more than 2.5, net debt / EBITDA no more than 3.0, and interest coverage at least 5. Red: positive net income with three-year cash conversion below 0.7, a receivables growth gap above 15 percentage points, equity multiplier above 3.5, net debt / EBITDA above 4.0, or interest coverage below 3."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Accumulate when cash flow repairs but valuation still lags",
-          "Short or buy puts ahead of a paper-wealth blowup"
+          "Cash-repair setup: participate small only when cash conversion recovers from below 0.7 to at least 1.0, the receivables growth gap narrows to no more than 5 percentage points, the equity multiplier falls to no more than 2.5, valuation remains in its own historical low range, and expected payoff is at least 3:1; cap one stock at 5% of net worth",
+          "Blind historical case: decide using only statements through 2000-12-31, showing net income of about $0.979 billion, operating cash flow of about $4.779 billion, receivables of about $10.4 billion, an equity multiplier of about 5.7, and a 2000 year-end share price of $83.13, roughly 56 times earnings; record an avoid, short, or long-put decision and position size before revealing the bankruptcy filing on 2001-12-02. The lesson is that positive operating cash flow does not offset extreme leverage, huge receivables, and a rich valuation"
         ],
-        "risk_cap": "Max loss per trade 1.5% of net worth; options cap the downside",
-        "invalidation": "Cash flow turns positive and leverage falls: cover shorts"
+        "risk_cap": "Maximum loss per trade is 1.5% of net worth. Before shorting, confirm borrow availability, borrow fee, recall terms, and cover liquidity; cap a naked short at 2.5% of net worth and cover immediately on a 15% adverse move or a borrow recall. If short interest exceeds 20% of float or days to cover exceed 5, do not short naked; use defined-loss long puts with premium no more than 0.5% of net worth.",
+        "invalidation": "Exit shorts and puts when cash conversion stays at or above 1.0 for two consecutive quarters, the receivables growth gap narrows to no more than 5 percentage points, the equity multiplier falls to no more than 2.5, net debt / EBITDA falls to no more than 3.0, and interest coverage rises to at least 5; if price or borrow triggers fire first, exit without waiting for fundamental confirmation."
       }
     },
     "war_story": {
@@ -809,25 +811,27 @@
     ],
     "comic_panel": {
       "title": "One Picture: Makeup vs Lifeline",
-      "caption": "Profit wears makeup; cash has a heartbeat",
+      "caption": "Profit wears makeup; cash has a heartbeat; leverage cuts both ways",
+      "left_label": "Paper profit",
+      "right_label": "Real cash",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blinded",
-          "bubble": "Profits soaring, charge!"
+          "bubble": "Profits doubled. Charge!"
         },
         {
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Cash flow is negative."
+          "bubble": "Receivables surged. Cash never arrived."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal revealed",
-          "bubble": "It went bankrupt; I dodged the mine."
+          "bubble": "It collapsed. My capital survived."
         }
       ]
     }
