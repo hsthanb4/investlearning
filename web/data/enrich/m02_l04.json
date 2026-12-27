@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "交易冲击成本与拆单算法",
   "feynman": {
-    "hook_question": "大买家一出手，为何先把自己买贵？",
-    "everyday_scene": "酒楼老板要办百桌宴，清晨冲进菜市场喊包圆所有青菜。摊主们一听大客户来了，立刻把价签全往上翻。聪明的采购员分三天、派几个人在不同摊位慢慢买，价格纹丝不动。大张旗鼓，本身就贵。",
+    "hook_question": "大买家为何越急，越把自己买贵？",
+    "everyday_scene": "酒楼老板要办百桌宴，清晨冲进菜市场喊包圆青菜，摊主立刻翻高价签，他还把便宜菜筐一扫而空。聪明采购员按各时段人流分批买，价格仍会小幅上移，也要承担等待时涨价或缺货的风险。拆单不是让价格纹丝不动，而是在冲击成本与等待风险之间取舍。",
     "jargon_bridge": [
       {
-        "plain": "喊包圆后价签全翻",
+        "plain": "喊包圆后价签长期抬高",
         "term": "永久冲击",
-        "role": "意图泄露让市场提前抬价"
+        "role": "交易把均衡价格推向新水平，线性模型常写为g(v)=γv，其中v为交易速率，γ为永久冲击系数"
       },
       {
-        "plain": "一口买空摊位",
+        "plain": "一口买空摊位付的急单溢价",
         "term": "临时冲击",
-        "role": "吃空流动性造成的瞬时滑点"
+        "role": "为立即获得流动性支付的瞬时让价，线性模型常写为h(v)=ηv，其中η为临时冲击系数，交易越快通常越贵"
       },
       {
-        "plain": "分几天慢慢买",
-        "term": "拆单算法TWAP",
-        "role": "均匀分批把冲击成本压到最低"
+        "plain": "按时间、人流或风险分批",
+        "term": "TWAP、VWAP、POV与Almgren-Chriss",
+        "role": "TWAP按时间等分，VWAP按历史成交量曲线分配，POV按实际成交量固定参与率执行；Almgren-Chriss选择交易轨迹以最小化E[实施缺口]+λVar(实施缺口)，λ越大越厌恶等待风险、越倾向前置交易"
       }
     ],
-    "mnemonic": "大单拆小慢慢买，喊包圆的先挨宰"
+    "mnemonic": "急单冲击贵，慢单担时险；拆单看量价，成本风险算"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓单笔不超当日成交量5%",
-        "按早尾盘活跃时段分批限价执行",
-        "浮亏绝不加仓摊成本，先停手复核"
+        "先选算法再下单：无时效信号用VWAP或低λ的Almgren-Chriss，成交量曲线不可靠时用TWAP，必须跟随实际流动性时用POV；母单超过平均日成交量ADV的5%必须拆单，任一15分钟窗口参与率不超过实际成交量15%，子单最小500股且不低于母单0.25%，不足时合并到下一窗口",
+        "设置限价 collar：买入子单价格不超过到达中间价上方30个基点，卖出对称设置；价差超过10个基点或达到到达价差3倍、30分钟已实现波动率超过预测2倍、价格逆向移动超过50个基点、实际成交量低于预测50%或出现停牌与重大新闻时，撤销未成交子单并暂停复核",
+        "把紧迫度写成数字：记录信号预期收益、alpha半衰期和最晚完成时间；半衰期短于2小时或等待的预期alpha衰减超过预计冲击节省时，提高Almgren-Chriss的λ并前置交易，半衰期长且无截止压力时降低λ，禁止只凭感觉催单或无限拖延"
       ],
-      "metrics_threshold": "绿灯滑点<10bp，红灯单笔超量5%立即拆单"
+      "metrics_threshold": "绿灯：参与率≤15%、价差≤10个基点且实施缺口≤15个基点；黄灯：参与率10%-15%或实施缺口15-25个基点，缩小子单；红灯：参与率>15%、价差>10个基点或波动率超过预测2倍，暂停。教学盲测执行案例（合成情景，非真实收益）：买入200000股，ADV为200万股，母单占ADV的10%，到达中间价50.00元，价差0.02元即4个基点，日波动率2%，4小时分8个30分钟桶，历史量比依次为18%、14%、11%、9%、9%、11%、13%、15%，参与率上限15%。立即执行成交均价50.18元，实施缺口36个基点；TWAP每桶25000股，均价50.07元，缺口14个基点；VWAP子单依次为36000、28000、22000、18000、18000、22000、26000、30000股，均价50.055元，缺口11个基点；POV按实际成交量12.5%执行，均价50.06元，缺口12个基点。Almgren-Chriss低λ=0.01/基点时量比为16%、13%、11%、10%、10%、11%、13%、16%，预期缺口10个基点、标准差18个基点；高λ=0.10/基点时量比为25%、19%、15%、12%、10%、8%、6%、5%，预期缺口16个基点、标准差8个基点。高λ预期成本更高但完成更早、时点风险更低。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "大资金拆单建仓痕迹出现时小仓跟随，赔率靠其持续买盘",
-        "冲击砸出非理性低价时限价承接博均值回归"
+        "不得仅凭拆单足迹推断大买家：须先排除指数调仓、ETF申赎、公开新闻和到期日效应，并与过去20日同时段成交量、价差和订单流不平衡基线比较；只有参与率异常、买方订单流连续3个15分钟窗口为正且价格未透支时，才小仓跟随，并把结论写成概率假设而非身份判断",
+        "承接冲击低价必须确认非基本面冲击：无重大新闻、价差由10个基点以上收窄至5个基点以内、最优档深度恢复至冲击前50%以上且价格连续15分钟不再创新低时，才分批限价承接；子单参与率不超过10%，价格上限不超过冲击前中间价"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，投机仓分批限价，期权只买限定亏损",
-      "invalidation": "跟随买盘消失或浮亏触发止损，立即离场不加仓"
+      "risk_cap": "单笔最大损失不超过总净值1.5%，仓位按入场价与失效价距离反推；投机子单参与率不超过实际成交量10%，期权只买限定亏损合约且权利金计入同一风险上限",
+      "invalidation": "跟随买盘连续2个15分钟窗口消失、订单流不平衡转负、价差重新扩大至10个基点以上、波动率超过预测2倍、出现基本面新闻或价格跌破失效位时立即离场，禁止摊低成本或把执行足迹解释成确定内幕买盘"
     }
   },
   "war_story": {
@@ -389,26 +389,28 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：包圆与慢买",
-    "caption": "喊包圆的人抬价自己，慢买的人不动声色",
+    "title": "一图秒懂：包圆与算法拆单",
+    "caption": "立即包圆贵36个基点，低风险厌恶拆单贵10个基点",
+    "left_label": "立即市价包圆",
+    "right_label": "按量拆单设上限",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目急切",
         "bubble": "市价全买，晚了没了！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "拆小慢慢买，不惊动市场。"
+        "bubble": "按参与率拆单，设价格上限。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "当日收盘结果",
         "mood": "真相反转",
-        "bubble": "他买贵一截，我省下利润。"
+        "bubble": "他贵36bp，我贵10bp。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Market Impact Cost & Almgren-Chriss Optimal Execution",
     "feynman": {
-      "hook_question": "Why does a big buyer drive up his own price?",
-      "everyday_scene": "A restaurant owner planning a hundred-table banquet storms the morning market shouting that he will buy every green vegetable. Stallholders hear a big customer coming and flip every price tag upward. A smart buyer spreads purchases over three days, sending different people to different stalls, and prices never move. Making a scene is itself expensive.",
+      "hook_question": "Why does a big buyer pay more the faster he buys?",
+      "everyday_scene": "A restaurant owner planning a hundred-table banquet storms the morning market shouting that he will buy every green vegetable. Stallholders flip price tags upward, and he sweeps away the cheap crates in one bite. A smart buyer splits purchases according to foot traffic through the day. Prices still move a little, and waiting creates the risk of higher prices or empty stalls. Splitting does not freeze price; it trades impact cost against timing risk.",
       "jargon_bridge": [
         {
-          "plain": "Price tags flip after the shout",
+          "plain": "Price tags stay higher after the shout",
           "term": "Permanent impact",
-          "role": "Leaked intent lets the market raise prices early"
+          "role": "Trading shifts the equilibrium price, often modeled linearly as g(v)=gamma times v, where v is trading rate and gamma is the permanent-impact coefficient"
         },
         {
-          "plain": "Buying a stall empty in one bite",
+          "plain": "The urgency premium for emptying a stall",
           "term": "Temporary impact",
-          "role": "Instant slippage from eating through liquidity"
+          "role": "The instant concession paid for immediate liquidity, often modeled linearly as h(v)=eta times v, where eta is the temporary-impact coefficient and faster trading usually costs more"
         },
         {
-          "plain": "Buying slowly over several days",
-          "term": "TWAP order splitting",
-          "role": "Even slices that keep impact cost minimal"
+          "plain": "Splitting by time, traffic, or risk",
+          "term": "TWAP, VWAP, POV, and Almgren-Chriss",
+          "role": "TWAP slices evenly by time, VWAP follows a historical volume profile, and POV targets a fixed participation rate in realized volume; Almgren-Chriss chooses a trajectory minimizing E[implementation shortfall] plus lambda times Var(implementation shortfall), so higher lambda means more timing-risk aversion and more front-loading"
         }
       ],
-      "mnemonic": "Split it small and buy it slow; shout for all, and prices grow"
+      "mnemonic": "Rush and impact bites; wait and timing risks"
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Keep core orders under 5% of daily volume",
-          "Execute split limits in active open and close sessions",
-          "Never average into a losing position; stop and review first"
+          "Choose the algorithm before trading: use VWAP or low-lambda Almgren-Chriss without a time-sensitive signal, TWAP when the volume profile is unreliable, and POV when execution must follow realized liquidity. Split any parent order above 5% of average daily volume, cap participation at 15% of actual volume in every 15-minute window, and set a minimum child size of 500 shares and 0.25% of the parent, merging smaller clips into the next window",
+          "Set a limit-price collar: buy child orders no higher than 30 basis points above arrival midpoint, with the mirror rule for sells. Cancel unfilled child orders and pause for review if spread exceeds 10 basis points or three times arrival spread, 30-minute realized volatility exceeds twice forecast, price moves adversely by more than 50 basis points, realized volume falls below 50% of forecast, or trading halts or major news arrives",
+          "Write urgency as numbers: record expected alpha, alpha half-life, and latest completion time. Raise Almgren-Chriss lambda and front-load when half-life is under two hours or expected alpha decay from waiting exceeds expected impact savings; lower lambda when half-life is long and there is no deadline, rather than rushing or delaying by feel"
         ],
-        "metrics_threshold": "Green: slippage under 10bp. Red: an order over 5% of volume, split it now."
+        "metrics_threshold": "Green: participation at most 15%, spread at most 10 basis points, and implementation shortfall at most 15 basis points. Yellow: participation from 10% to 15% or shortfall from 15 to 25 basis points, so shrink child orders. Red: participation above 15%, spread above 10 basis points, or volatility above twice forecast, so pause. Synthetic blind execution case, not a real return claim: buy 200,000 shares against average daily volume of 2,000,000 shares, so the parent is 10% of average daily volume; arrival midpoint is 50.00, spread is 0.02 or four basis points, daily volatility is 2%, and the four-hour horizon has eight 30-minute buckets with historical volume shares of 18%, 14%, 11%, 9%, 9%, 11%, 13%, and 15%, under a 15% participation cap. Immediate execution averages 50.18 for 36 basis points of implementation shortfall. TWAP trades 25,000 shares per bucket and averages 50.07 for 14 basis points. VWAP child orders are 36,000, 28,000, 22,000, 18,000, 18,000, 22,000, 26,000, and 30,000 shares and average 50.055 for 11 basis points. POV at 12.5% of realized volume averages 50.06 for 12 basis points. Almgren-Chriss with low lambda of 0.01 per basis point uses volume shares of 16%, 13%, 11%, 10%, 10%, 11%, 13%, and 16%, with expected shortfall of 10 basis points and standard deviation of 18 basis points. High lambda of 0.10 per basis point uses 25%, 19%, 15%, 12%, 10%, 8%, 6%, and 5%, with expected shortfall of 16 basis points and standard deviation of eight basis points. Higher lambda costs more in expectation but finishes earlier with lower timing risk."
       },
       "spec_20": {
-        "title": "The 20% Asymmetric Speculative Sleeve",
+        "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Follow small when big-money splitting footprints appear; their steady buying carries you",
-          "Catch irrational impact-driven lows with limits for mean reversion"
+          "Never infer a large buyer from split-order footprints alone: first exclude index rebalancing, ETF creation or redemption, public news, and expiry effects, then compare participation, spread, and order flow imbalance with the prior 20-day same-time baseline. Follow in small size only when participation is abnormal, buy-side order flow imbalance stays positive for three consecutive 15-minute windows, and price has not already overshot; state the conclusion as a probabilistic hypothesis, not an identity claim",
+          "Catch an impact-driven low only after confirming it is not fundamental: no major news, spread narrows from above 10 basis points to at most five, top-of-book depth recovers to at least 50% of its pre-impact level, and price makes no new low for 15 minutes. Then bid in split limit orders at no more than 10% participation and no higher than the pre-impact midpoint"
         ],
-        "risk_cap": "Risk at most 1.5% of net worth per trade; split speculative limits, defined-loss options only",
-        "invalidation": "Exit without adding if follow-through buying vanishes or the stop triggers"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with size derived from entry-to-invalidation distance; speculative child orders are capped at 10% of realized volume, and defined-loss option premium counts inside the same risk cap",
+        "invalidation": "Exit immediately if follow-through buying disappears for two consecutive 15-minute windows, order flow imbalance turns negative, spread widens beyond 10 basis points, volatility exceeds twice forecast, fundamental news arrives, or price breaks invalidation; never average down or describe an execution footprint as certain informed buying"
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "One Picture: Shouting vs Slow Buying",
-      "caption": "Shouters reprice themselves; slow buyers stay invisible",
+      "title": "One Picture: Shouting vs Algorithmic Splitting",
+      "caption": "Immediate buying costs 36 basis points; low-risk-aversion splitting costs 10",
+      "left_label": "Immediate market sweep",
+      "right_label": "Volume-aware split with a collar",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Split small, buy slow, wake nobody."
+          "bubble": "Split by participation. Cap the price."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Same-day close",
           "mood": "Reversal",
-          "bubble": "He overpaid badly. I banked the savings."
+          "bubble": "He paid 36bp. I paid 10bp."
         }
       ]
     }
