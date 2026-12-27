@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "马科维茨均值-方差组合优化",
   "feynman": {
-    "hook_question": "买十样东西，为何还是一夜全亏光？",
-    "everyday_scene": "街边摆两个摊，晴天冰棍卖爆、热汤没人买，雨天正好反过来。只摆冰棍摊，碰上连雨天就断粮。两摊一起摆，天天都有进账，收入反而稳得多。",
+    "hook_question": "买了十样，为何还是一夜全亏？",
+    "everyday_scene": "街边摆两个摊，晴天冰棍卖爆、热汤没人买，雨天正好反过来。只摆冰棍摊，碰上连雨天就断粮。两摊一起摆，收入未必每天都有，但大起大落会小得多；真正要找的，是同等进账里最稳的摆法。",
     "jargon_bridge": [
       {
         "plain": "晴雨正好反过来",
         "term": "负相关",
-        "role": "两资产反向波动，互相抵消风险"
+        "role": "两项资产倾向反向波动时，组合波动可能低于各自波动；相关性不是固定属性，通胀冲击时股票、债券和商品也可能一起下跌"
       },
       {
         "plain": "两摊一起摆",
-        "term": "协方差组合",
-        "role": "组合风险取决于资产间联动"
+        "term": "组合方差由协方差决定",
+        "role": "组合预期收益等于权重乘各资产预期收益之和，组合方差等于权重转置乘协方差矩阵乘权重；只看单项波动会漏掉资产一起涨跌的风险"
       },
       {
-        "plain": "天天都有进账",
+        "plain": "同等进账里最稳的摆法",
         "term": "有效前沿",
-        "role": "同收益下波动最小的配比集合"
+        "role": "在给定预期收益下波动最低，或在给定波动下预期收益最高的组合集合；它依赖收益与协方差估计，估计错了，前沿也会跟着错"
       }
     ],
-    "mnemonic": "不怕单跌怕同跌，反着走才稳当"
+    "mnemonic": "不怕一家跌，怕的是一起跌；晴雨反着走，天天有得收"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓股债商品三类负相关资产搭配",
-        "单资产权重截断≤40%，防优化器极端解",
-        "协方差收缩处理，每季再平衡一次"
+        "底仓可搭配股票、债券、商品与现金，但不得假设它们可靠负相关：相关性随宏观状态变化，通胀冲击时股债相关性可转正并同跌；每月用过去36个月收益检查滚动相关性，股债60日相关性连续20个交易日高于0.50时降低组合风险预算",
+        "防估计误差：预期收益向跨资产共同均值收缩至少50%，协方差用Ledoit-Wolf方法向缩放单位阵或常相关目标收缩；单资产权重限制在5%至40%，股票总权重不超过65%，债券不超过60%，商品不超过20%，现金至少5%，禁止优化器给出全仓单一资产的极端解",
+        "每季度检查再平衡，任一资产偏离目标权重超过5个百分点才交易；组合年化波动目标不超过10%，高于14%时降风险，高于18%时暂停新增风险资产。教学例：两资产年化波动分别为20%与10%，各占50%，相关性为-0.50时组合波动约8.7%；相关性升至0.80时组合波动约14.3%，资产没变，联动变了"
       ],
-      "metrics_threshold": "绿灯：组合波动≤10%；红灯：>18%"
+      "metrics_threshold": "绿灯：组合年化波动≤10%、单资产权重≤40%、偏离目标≤5个百分点。黄灯：波动10%至14%或股债60日相关性高于0.50。红灯：波动>18%、优化结果触及多项权重上限，或通胀上升且股债持续同跌。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "相关性极端冲高后押注回归，赔率≥3:1",
-        "负相关资产错杀时分批低吸，赔率≥3:1"
+        "相关性回归：以过去60个交易日收益计算股债相关性，并与过去3年60日相关性分布比较；当相关性高于0.80且处于95分位以上、通胀同比连续2个月回落、债券价格不再创新低时，才分批恢复债券对冲或买入限定亏损看涨期权，预期赔率至少3比1",
+        "负相关资产错杀：目标资产相对组合的60日相关性低于0、价格较60日高点回撤至少15%、流动性未恶化且基本面无结构破坏时分批低吸，预期赔率至少3比1；不得仅因历史负相关就假设它下一次必然对冲"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
-      "invalidation": "股债相关性持续为正且通胀高企即降仓"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，投机仓单一资产≤总净值5%；期权权利金预付且不加杠杆。",
+      "invalidation": "相关性回归交易在入场后60个交易日内未降至0.40以下、通胀重新加速、股债相关性维持0.80以上，或组合年化波动突破18%时退出并降仓。"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：冰棍摊与热汤摊",
     "caption": "反着走的搭配，晴雨都稳当。",
+    "left_label": "只押晴天",
+    "right_label": "晴雨都摆",
     "panels": [
       {
         "panel": 1,
@@ -402,7 +404,7 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "我冰棍热汤一起摆。"
+        "bubble": "你押晴天，我晴雨都摆。"
       },
       {
         "panel": 3,
@@ -423,26 +425,26 @@
   "en": {
     "title": "Markowitz Mean-Variance Portfolio Optimization",
     "feynman": {
-      "hook_question": "You bought ten things. Why did they all lose money overnight?",
-      "everyday_scene": "Run two street stalls: ice pops sell out on sunny days while hot soup sits unsold, and rainy days flip the pattern completely. An ice-pop-only stand starves through a rainy week. Run both stalls together and money comes in every day, far more steadily.",
+      "hook_question": "You bought ten things. Why did they all fall together?",
+      "everyday_scene": "Run two street stalls: ice pops sell out on sunny days while hot soup sits unsold, and rainy days flip the pattern. An ice-pop-only stand starves through a rainy week. Running both does not guarantee income every day, but it can smooth the swings. The real goal is the steadiest mix for the same income.",
       "jargon_bridge": [
         {
           "plain": "Sun and rain flip the winners",
           "term": "Negative correlation",
-          "role": "Assets moving oppositely cancel each other's risk"
+          "role": "When assets tend to move in opposite directions, portfolio volatility can fall below each asset's own volatility. Correlation is not a fixed property: during inflation shocks, stocks, bonds, and commodities can fall together"
         },
         {
           "plain": "Running both stalls together",
-          "term": "Covariance-based portfolio",
-          "role": "Portfolio risk depends on how assets move together"
+          "term": "Portfolio variance is driven by covariance",
+          "role": "Expected portfolio return is the weighted sum of expected asset returns, while portfolio variance equals transposed weights times the covariance matrix times weights. Looking only at individual volatility misses the risk that assets rise and fall together"
         },
         {
-          "plain": "Income every single day",
+          "plain": "The steadiest mix for the same income",
           "term": "Efficient frontier",
-          "role": "Lowest volatility available for each return level"
+          "role": "The set of portfolios with the lowest volatility for a given expected return, or the highest expected return for a given volatility. It depends on return and covariance estimates, so estimation error moves the frontier"
         }
       ],
-      "mnemonic": "Fear falling together, not falling alone"
+      "mnemonic": "Don't fear one stall's fall — fear them falling all; sun and rain apart keep income smart."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Blend negatively correlated stocks, bonds, and commodities in the core",
-          "Cap any single asset at 40% to block optimizer extremes",
-          "Shrink covariance estimates and rebalance quarterly"
+          "Blend stocks, bonds, commodities, and cash without assuming reliable negative correlation: correlations are regime-dependent, and stock-bond correlation can turn positive during inflation shocks so both fall together. Check rolling correlations monthly over 36 months, and cut the risk budget when 60-day stock-bond correlation stays above 0.50 for 20 consecutive sessions",
+          "Guard against estimation error: shrink expected returns at least 50% toward a common cross-asset mean, and shrink covariance with a Ledoit-Wolf estimator toward a scaled-identity or constant-correlation target. Bound each asset between 5% and 40%, cap equities at 65%, bonds at 60%, and commodities at 20%, keep at least 5% cash, and reject optimizer solutions that put everything into one asset",
+          "Check rebalancing quarterly and trade only when an asset drifts more than 5 percentage points from target. Target annualized portfolio volatility no higher than 10%, reduce risk above 14%, and pause new risk above 18%. Worked example: two assets with 20% and 10% annualized volatility, held 50-50, produce about 8.7% portfolio volatility at -0.50 correlation, but about 14.3% at 0.80 correlation. The assets did not change; their co-movement did"
         ],
-        "metrics_threshold": "Green: portfolio volatility at or below 10%. Red: above 18%."
+        "metrics_threshold": "Green: annualized portfolio volatility no higher than 10%, no asset above 40%, and drift within 5 percentage points of target. Yellow: volatility between 10% and 14%, or 60-day stock-bond correlation above 0.50. Red: volatility above 18%, optimizer solutions hitting several weight bounds, or rising inflation with stocks and bonds falling together."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Bet on correlation mean reversion after extreme spikes, payoff at least 3:1",
-          "Scale into oversold negatively correlated assets, payoff at least 3:1"
+          "Correlation mean reversion: calculate stock-bond correlation from the prior 60 trading days and compare it with the prior three years of 60-day correlations. Restore bond hedges in tranches or buy defined-loss calls only when correlation exceeds 0.80 and sits above its 95th percentile, year-over-year inflation has fallen for two consecutive months, and bond prices have stopped making new lows. Require expected payoff of at least 3 to 1",
+          "Oversold diversifier: scale in only when the target asset's 60-day correlation with the portfolio is below zero, price is at least 15% below its 60-day high, liquidity has not deteriorated, and fundamentals show no structural break. Require expected payoff of at least 3 to 1, and never assume historical negative correlation guarantees the next hedge"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
-        "invalidation": "Cut exposure if stock-bond correlation stays positive with high inflation"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and any one speculative asset is capped at 5% of net worth. Option premium is paid upfront with no leverage.",
+        "invalidation": "Exit and reduce exposure if correlation has not fallen below 0.40 within 60 trading days after entry, inflation reaccelerates, stock-bond correlation remains above 0.80, or annualized portfolio volatility breaks above 18%."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Ice-Pop Stall vs. Hot-Soup Stall",
-      "caption": "Opposite movers stay steady in sun and rain",
+      "title": "One Picture: Ice-Pop Stall vs Hot-Soup Stall",
+      "caption": "Opposite movers stay steadier in sun and rain.",
+      "left_label": "Bets on sunshine",
+      "right_label": "Runs both stalls",
       "panels": [
         {
           "panel": 1,
@@ -821,7 +825,7 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "I run ice pops and hot soup together."
+          "bubble": "You bet on sun. I run both."
         },
         {
           "panel": 3,
