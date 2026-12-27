@@ -5,22 +5,22 @@
   "title_zh": "概率思维与正期望决策系统",
   "feynman": {
     "hook_question": "赌场老板为何从不猜下一把红黑？",
-    "everyday_scene": "夜市套圈摊主不猜你下个圈套中啥，他只知道一百个圈卖出去，奖品成本占三成，剩下全是赚。客人盯着单个圈祈祷，摊主盯着一百个圈收钱。",
+    "everyday_scene": "夜市套圈摊主不猜你下个圈套中啥，他只知道卖出许多圈后，奖品成本平均约占三成。客人盯着单个圈祈祷，摊主盯着一长串结果算平均账。平均数会慢慢显形，但一百个圈仍可能偏离长期水平。",
     "jargon_bridge": [
       {
-        "plain": "一百个圈的账",
+        "plain": "一长串圈的平均账",
         "term": "大数定律",
-        "role": "重复足够多次期望必然兑现"
+        "role": "在独立或弱相关、期望有限等条件下，样本平均会随次数增加趋近长期期望；它不保证100笔必赚，也不消除中途回撤"
       },
       {
         "plain": "奖品成本占三成",
         "term": "数学期望E",
-        "role": "E≥0.20R才批准开仓"
+        "role": "E等于胜率乘净赔率，减败率，再减成本，单位为R；R是单笔计划亏损。扣成本后E至少0.20R才考虑开仓"
       },
       {
         "plain": "客人盯单个圈",
         "term": "单次预测执念",
-        "role": "散户痛苦与推翻系统的根源"
+        "role": "把单次结果当能力证明，容易在连亏时推翻系统或加倍下注"
       }
     ],
     "mnemonic": "别猜单把红黑，要做开赌场的人"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓定投不预测单日涨跌，按计划执行",
-        "底仓调仓只在期望为正时分批进行",
-        "单笔风险锁死≤净值1%，重复执行"
+        "底仓定投不预测单日涨跌，按计划执行；调仓前用扣成本期望评估，不因单日结果改变系统",
+        "期望公式统一为E=p×b-(1-p)-c，单位R：p为胜率，b为净赔率，c为以R计的成本，R为单笔计划亏损。胜率40%、赔率3比1时，毛期望为0.40×3-0.60=0.60R；若成本0.05R，净期望为0.55R",
+        "估计胜率必须附样本量和置信区间；相关交易合并计算有效样本。核心单笔风险≤净值1%，组合热度≤6%，并预先写明最大回撤与停做条件"
       ],
-      "metrics_threshold": "绿灯E≥0.20R；红灯E<0.20坚决放弃"
+      "metrics_threshold": "绿灯：扣成本E≥0.20R、置信区间下限大于0、样本与相关性已核对。红灯：E<0.20R、区间包含0、成本或赔率分布不明。可复现教学模拟：随机种子7，10000条路径，每条500笔独立交易，胜率40%，赢得3R、亏1R，每笔成本0.05R，单笔风险为当前净值1%。模拟胜率39.98%，平均赢2.95R、平均亏1.05R，终值中位数14.13倍，10%至90%分位为8.11至24.60倍，中位最大回撤12.6%，中位最长连亏11笔。敏感性：胜率25%时净期望-0.05R，终值中位数0.72倍，中位最大回撤44.7%；胜率22%时净期望-0.17R，终值中位数0.40倍，中位最大回撤64.7%。这是合成教学模拟，不是收益承诺。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "胜率40%赔率≥3:1的非对称机会",
-        "期望E≥0.20R才批准投机仓开仓"
+        "只做扣成本E≥0.20R、预期赔率至少3比1、置信区间下限大于0的机会；40%胜率与3比1赔率只是教学例，不能把估计胜率当真实胜率",
+        "重复执行前先做破产压力测试：至少模拟500笔、成本翻倍、胜率下降5个百分点和相关交易同时亏损，确认最大回撤与连亏在可承受范围内"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，凯利仓位打折使用",
-      "invalidation": "期望跌破0.20R或样本证伪立即停做"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%；仓位取四分之一凯利、1.5%风险上限和流动性上限三者最小值，禁止裸卖期权和保证金杠杆。",
+      "invalidation": "扣成本期望跌破0.20R、置信区间包含0、实际成本显著高于假设，或滚动样本显示赔率分布恶化时，立即停做并重新估计。"
     }
   },
   "war_story": {
@@ -390,25 +390,27 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：赌徒与赌场",
-    "caption": "赌徒猜红黑失眠，赌场喝咖啡收税",
+    "caption": "赌徒猜单把，系统看长串平均。",
+    "left_label": "猜下一把",
+    "right_label": "重复正期望",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "恐慌/盲目",
+        "mood": "恐慌盲目",
         "bubble": "下一把必出红色！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "我只做正期望，重复收税。"
+        "bubble": "我不猜单把，只看平均账。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "模拟复盘",
         "mood": "真相反转",
-        "bubble": "他全归赌场，我喝咖啡收税。"
+        "bubble": "连亏十一把，平均仍向上。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Probabilistic Thinking & Positive-Expectancy Systems",
     "feynman": {
       "hook_question": "Why does the casino owner never guess the next red or black?",
-      "everyday_scene": "A night-market ring-toss vendor never guesses what your next ring lands on. He only knows that across a hundred rings sold, prizes cost thirty percent and the rest is profit. Customers pray over one ring; the vendor collects over a hundred.",
+      "everyday_scene": "A night-market ring-toss vendor never guesses what your next ring lands on. Across many rings, prizes cost about thirty percent on average. Customers pray over one ring; the vendor watches the long-run average. Averages emerge slowly, and even a hundred rings can stray from the long-run level.",
       "jargon_bridge": [
         {
-          "plain": "The hundred-ring ledger",
+          "plain": "The average over a long run of rings",
           "term": "Law of large numbers",
-          "role": "Repeat enough times and expectancy must pay out"
+          "role": "Under conditions such as independence or weak dependence and finite expectation, sample averages approach long-run expectancy as trials increase. It does not guarantee profit after 100 trades or remove interim drawdowns"
         },
         {
           "plain": "Prizes cost thirty percent",
           "term": "Mathematical expectancy E",
-          "role": "Approve trades only at E at least 0.20R"
+          "role": "E equals win rate times net payoff odds, minus loss rate, minus costs, measured in R, where R is planned loss per trade. Consider trades only when after-cost E is at least 0.20R"
         },
         {
           "plain": "Customers fixate on one ring",
           "term": "Single-outcome prediction obsession",
-          "role": "Root of retail pain and system abandonment"
+          "role": "Treating one result as proof of skill invites system abandonment or doubling down after losses"
         }
       ],
-      "mnemonic": "Do not guess one spin; be the casino"
+      "mnemonic": "Do not guess one spin. Be the house."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Core scheduled investing without daily predictions; execute the plan",
-          "Adjust core in slices only when expectancy is positive",
-          "Lock single-trade risk at most 1% of net worth; repeat"
+          "Fund the core on schedule without daily predictions. Judge adjustments by after-cost expectancy, never by one day's result",
+          "Use one expectancy formula: E = p x b - (1-p) - c, measured in R, where p is win rate, b is net payoff odds, c is cost in R, and R is planned loss per trade. At 40% win rate and 3 to 1 payoff, gross expectancy is 0.40 x 3 - 0.60 = 0.60R; with 0.05R costs, net expectancy is 0.55R",
+          "Report sample size and confidence interval with every win-rate estimate, and merge correlated trades into effective samples. Core single-trade risk is capped at 1% of net worth, portfolio heat at 6%, with maximum drawdown and stop rules written in advance"
         ],
-        "metrics_threshold": "Green: E at least 0.20R. Red: E below 0.20, firmly walk away."
+        "metrics_threshold": "Green: after-cost E at least 0.20R, confidence-interval lower bound above zero, and sample size plus correlation checked. Red: E below 0.20R, interval includes zero, or costs and payoff distribution are unknown. Reproducible teaching simulation: random seed 7, 10,000 paths, 500 independent trades per path, 40% win rate, win 3R, lose 1R, cost 0.05R per trade, risk 1% of current net worth per trade. Simulated win rate was 39.98%, average win 2.95R, average loss 1.05R, median terminal wealth 14.13 times starting capital, 10th to 90th percentiles 8.11 to 24.60 times, median maximum drawdown 12.6%, and median longest losing streak 11 trades. Sensitivity: at 25% win rate, net expectancy is -0.05R, median terminal wealth 0.72 times, and median maximum drawdown 44.7%; at 22% win rate, net expectancy is -0.17R, median terminal wealth 0.40 times, and median maximum drawdown 64.7%. This is a synthetic teaching simulation, not a return promise."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Asymmetric chances: 40% win rate, payoff at least 3:1",
-          "Approve speculation only at expectancy E at least 0.20R"
+          "Take only opportunities with after-cost E of at least 0.20R, expected payoff of at least 3 to 1, and confidence-interval lower bound above zero. Forty percent win rate at 3 to 1 is a teaching example, not proof of true win rate",
+          "Before repeating a setup, stress-test ruin over at least 500 simulated trades with doubled costs, win rate reduced by five percentage points, and correlated trades losing together; confirm drawdown and losing streaks remain survivable"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; use discounted Kelly sizing",
-        "invalidation": "Stop at once if expectancy falls below 0.20R or samples falsify it"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. Size at the smallest of quarter-Kelly, the 1.5% risk cap, and the liquidity limit. Naked option selling and margin leverage are prohibited.",
+        "invalidation": "Stop and re-estimate immediately when after-cost expectancy falls below 0.20R, the confidence interval includes zero, realized costs materially exceed assumptions, or rolling samples show payoff distribution deterioration."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Gambler vs. Casino",
-      "caption": "Gamblers lose sleep guessing colors; casinos sip coffee collecting tax",
+      "title": "One Picture: Gambler vs House",
+      "caption": "Gamblers guess one spin. Systems watch long-run averages.",
+      "left_label": "Guesses next spin",
+      "right_label": "Repeats positive expectancy",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "I trade positive expectancy, collecting repeatedly."
+          "bubble": "I never guess one spin."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Simulation review",
           "mood": "Reversal",
-          "bubble": "He lost to the house. I collect."
+          "bubble": "Eleven losses straight. Average still rose."
         }
       ]
     }
