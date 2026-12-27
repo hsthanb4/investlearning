@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "涨跌停制度与流动性枯竭",
   "feynman": {
-    "hook_question": "跌停明明只跌一成，为何几天就腰斩？",
-    "everyday_scene": "小镇集市规定摊位每天最多降价一成，本想让大家冷静。结果坏消息一来，人人抢着在开市前排队退货，摊前却一个接手的人都没有。门被堵死三天，货一天比一天不值钱，想跑的人只能干瞪眼。",
+    "hook_question": "主板每天只跌一成，七天为何只剩一半？",
+    "everyday_scene": "小镇集市规定主街摊位每天最多降价一成，本想让大家冷静。坏消息一来，昨天以前买货的人抢着排队退货，摊前却没有接手的人；今天刚买的货按规矩当天还不能退。铁门连堵七天，价格从100元一路降到47.8元，想跑的人只能看着仓位近乎腰斩。",
     "jargon_bridge": [
       {
-        "plain": "每天最多降一成",
+        "plain": "每天降价有上限",
         "term": "涨跌停板",
-        "role": "限制单日涨跌幅度的价格边界"
+        "role": "A股主板通常为±10%，创业板和科创板通常为±20%，北交所通常为±30%，主板ST股通常为±5%，新股上市初期等情形另有规则"
       },
       {
-        "plain": "没人接手门被堵死",
+        "plain": "没人接手，铁门堵死",
         "term": "流动性枯竭",
-        "role": "想卖卖不掉，变现功能丧失"
+        "role": "旧持仓可以挂卖单但封死跌停时可能无法成交；当日买入的股票受T+1限制，当天不能卖出"
       },
       {
-        "plain": "开市前抢着排队",
+        "plain": "越接近跌停越抢着排队",
         "term": "磁吸效应",
-        "role": "越接近跌停越加速抛售踩踏"
+        "role": "价格接近跌停时卖单加速聚集，买盘进一步撤退，封板更难打开"
       }
     ],
-    "mnemonic": "跌停堵门跑不掉，单股两成是铁律"
+    "mnemonic": "跌停锁门难脱身，单股两成守本金"
   },
   "interactive_toy": {
     "archetype": "reservoir_flow",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "单股持仓严禁超过总净值20%",
-        "底仓分散至少5个不相关行业",
-        "预留股指期货或期权对冲额度"
+        "仓位上限按核心仓与投机仓合并计算：单只股票不超过总净值20%，单一行业不超过总净值25%，底仓分散至少5个行业；买入前标明当日买入部分受T+1限制，旧持仓与当日新仓分别记录可卖数量",
+        "对冲必须预先可执行：红灯时卖出股指期货，名义本金为经贝塔调整后核心股票敞口的50%，市场跌停家数占比超过5%时最高升至75%；另备不低于期货名义本金20%的现金作保证金与追加保证金储备，期货相对现货指数贴水超过1.5%时暂停加空并改用期权或降低敞口",
+        "期权保险只买限定亏损看跌期权：单次权利金不超过总净值0.75%，12个月累计不超过1.5%，到期30-60天，行权价约在指数现货95%附近；无合格期权账户、合约流动性不足或买卖价差过宽时不得用裸卖期权替代"
       ],
-      "metrics_threshold": "绿灯单股<20%且可当日变现，红灯一字跌停立即启动对冲"
+      "metrics_threshold": "绿灯：单股合并仓位≤20%、跌停家数占比<1%且旧持仓可正常成交；黄灯：跌停家数占比1%-5%或单股卖单队列持续增厚，停止补仓并准备对冲；红灯：持仓一字跌停封死或跌停家数占比>5%，立即执行50%敞口期货对冲。盲测案例：以100元主板股票连续7个交易日跌停为历史型压力情景，价格依次降至47.8元，单股实际跌幅52.2%；若该股占总净值20%，组合损失10.4个百分点，若违规占50%，组合损失26.1个百分点。案例中第1个跌停日启动相当于核心敞口50%的指数期货空头只能对冲系统性部分，不能保证抵消个股跌幅，基差与保证金占用须单独记录。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "连续跌停打开放量换手后小仓博反弹，赔率靠止损明确",
-        "系统性恐慌时买入看跌期权保险，对冲底仓尾部风险"
+        "连续至少3个跌停后博反弹必须同时满足：跌停打开后30分钟不再封死，未成交卖单队列较峰值下降至少70%且低于流通股本1%，当日换手率达到流通股本8%或20日均量3倍；投机仓单股不超过总净值5%，分两批进场，止损设在打开跌停后的最低价下方或入场价下方5%中的较紧者",
+        "系统性恐慌时买入指数看跌期权保险：单次权利金不超过总净值0.75%，12个月累计不超过1.5%，到期30-60天，行权价约在指数现货95%附近；只买限定亏损合约，不裸卖期权，不把保险仓当作方向性满仓做空"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，投机仓单股不超5%，期权只买限定亏损",
-      "invalidation": "打开跌停后再次封死或利空被证实，立即离场"
+      "risk_cap": "单笔最大损失不超过总净值1.5%，仓位按入场价与止损价距离反推；投机仓单股不超过总净值5%，且与核心仓合并后单股仍不超过20%，期权权利金计入同一风险上限",
+      "invalidation": "打开跌停后再次封死、卖单队列重新增厚至流通股本2%以上、价格跌破止损、利空被证实、期货贴水超过1.5%或保证金储备低于期货名义本金20%时立即退出或降至预设对冲比例，不得摊低成本"
     }
   },
   "war_story": {
@@ -389,8 +389,10 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：跌停铁门锁死谁",
-    "caption": "重仓补仓者被锁，守仓位者用对冲逃生",
+    "title": "一图秒懂：七个跌停锁死谁",
+    "caption": "重仓者七天近腰斩，限仓对冲者守住本金",
+    "left_label": "重仓补仓",
+    "right_label": "单股两成加对冲",
     "panels": [
       {
         "panel": 1,
@@ -406,9 +408,9 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "七日后结果",
         "mood": "真相反转",
-        "bubble": "他锁五天，我已保住本金。"
+        "bubble": "他锁七天只剩四成八。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Price Limits, T+1 Rules & Liquidity Droughts",
     "feynman": {
-      "hook_question": "A limit-down is only 10%. How can it cut you in half in days?",
-      "everyday_scene": "A town market lets each stall cut prices by at most a tenth a day, hoping everyone stays calm. Then bad news hits. Before opening, everyone queues to return goods, but not one buyer shows up to take them. The gate stays jammed for three days, the goods lose value daily, and sellers can only watch, trapped.",
+      "hook_question": "Main-board limit-downs are 10% a day. Why is half gone in seven sessions?",
+      "everyday_scene": "A town market lets main-street stalls cut prices by at most a tenth a day, hoping everyone stays calm. Bad news hits. People who bought before today queue to return goods, but no buyer takes them, and goods bought today cannot be returned until tomorrow. The gate stays jammed for seven sessions as the price falls from 100 to 47.8, leaving trapped sellers watching almost half their position disappear.",
       "jargon_bridge": [
         {
-          "plain": "At most a tenth off per day",
+          "plain": "A daily cap on price cuts",
           "term": "Daily price limit",
-          "role": "A hard boundary on one day's price move"
+          "role": "A-share main boards are usually plus or minus 10%, ChiNext and STAR Market usually 20%, Beijing Stock Exchange usually 30%, and main-board ST shares usually 5%, with separate rules for cases such as early IPO trading"
         },
         {
-          "plain": "No takers, gate jammed shut",
+          "plain": "No takers and a jammed gate",
           "term": "Liquidity drought",
-          "role": "You cannot sell; convertibility disappears"
+          "role": "Older holdings can be offered for sale but may not fill at a sealed limit-down; shares bought today cannot be sold until the next trading day under T+1"
         },
         {
-          "plain": "Queuing before the open",
+          "plain": "Queuing faster near the limit",
           "term": "Magnet effect",
-          "role": "Near the limit, selling accelerates into a stampede"
+          "role": "As price approaches limit-down, sell orders accelerate, bids withdraw, and the seal becomes harder to break"
         }
       ],
-      "mnemonic": "Limit-down locks the door; cap one stock at twenty percent"
+      "mnemonic": "Limit-down locks the gate; twenty percent caps your fate"
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Never let one stock exceed 20% of net worth",
-          "Spread the core across at least 5 unrelated sectors",
-          "Keep index-futures or options hedge capacity in reserve"
+          "Apply position caps across core and tactical sleeves combined: one stock at most 20% of net worth, one sector at most 25%, and the core spread across at least five sectors. Before buying, record separately how many older shares are sellable and how many shares bought today are locked by T+1 until the next trading day",
+          "Make the hedge executable in advance: on a red signal, short index futures with notional equal to 50% of beta-adjusted core equity exposure, rising to at most 75% when more than 5% of listed stocks are at limit-down. Hold separate cash of at least 20% of futures notional for initial and variation margin; if futures trade more than 1.5% below the cash index, stop adding shorts and use options or reduce exposure instead",
+          "Buy only defined-loss put insurance: premium at most 0.75% of net worth per episode and 1.5% over 12 months, expiry 30 to 60 days, strike near 95% of the index spot level. If the account is not eligible, contracts are illiquid, or spreads are too wide, do not substitute naked short options"
         ],
-        "metrics_threshold": "Green: single name under 20% and sellable today. Red: locked limit-down, hedge at once."
+        "metrics_threshold": "Green: combined single-stock exposure at most 20%, limit-down breadth below 1%, and older holdings trading normally. Yellow: limit-down breadth from 1% to 5% or a thickening sell queue in a holding, so stop averaging down and prepare the hedge. Red: a holding is sealed at limit-down or limit-down breadth exceeds 5%, so execute futures covering 50% of core exposure at once. Blind stress case: a main-board stock starting at 100 closes limit-down for seven consecutive sessions and reaches 47.8, a realized fall of 52.2%; at a 20% net-worth position the portfolio loses 10.4 percentage points, while an oversized 50% position loses 26.1 points. A short index-futures hedge equal to 50% of core exposure started on the first limit-down day offsets only systematic risk and cannot guarantee compensation for the single-stock fall; record basis and margin use separately."
       },
       "spec_20": {
-        "title": "The 20% Asymmetric Speculative Sleeve",
+        "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Small rebound trades after consecutive limit-downs open on heavy turnover, with clear stops",
-          "Buy put-option insurance in systemic panic to cover core tail risk"
+          "Trade a rebound after at least three limit-downs only if all conditions hold: the limit opens and does not reseal for 30 minutes, the unfilled sell queue falls at least 70% from its peak and below 1% of free float, and turnover reaches 8% of free float or three times the 20-day average volume. Cap one tactical stock at 5% of net worth, enter in two tranches, and place the stop at the tighter of below the post-open low or 5% below entry",
+          "Buy index put insurance during systemic panic with premium at most 0.75% of net worth per episode and 1.5% over 12 months, expiry 30 to 60 days, and strike near 95% of index spot. Buy defined-loss contracts only, never sell naked options, and do not treat insurance as a full directional short"
         ],
-        "risk_cap": "Risk at most 1.5% of net worth per trade; speculative single names capped at 5%, defined-loss options only",
-        "invalidation": "Exit if it seals limit-down again after opening, or the bad news is confirmed"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with size derived from entry-to-stop distance; one tactical stock is capped at 5% of net worth and at 20% combined with the core, with option premium counted inside the same risk cap",
+        "invalidation": "Exit or cut back to the preset hedge ratio immediately if the stock reseals at limit-down after opening, the sell queue rebuilds above 2% of free float, price breaks the stop, bad news is confirmed, futures discount exceeds 1.5%, or margin reserve falls below 20% of futures notional; never average down after invalidation"
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "One Picture: Who the Iron Door Locks In",
-      "caption": "Oversized averagers get locked; capped hedgers escape",
+      "title": "One Picture: Who Seven Limit-Downs Lock In",
+      "caption": "Oversized positions nearly halve in seven sessions; capped hedgers protect capital",
+      "left_label": "Oversized averaging down",
+      "right_label": "Twenty percent cap plus hedge",
       "panels": [
         {
           "panel": 1,
@@ -825,9 +829,9 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Seven sessions later",
           "mood": "Reversal",
-          "bubble": "He was locked five days. I kept my capital."
+          "bubble": "Seven locked days nearly halved him."
         }
       ]
     }
