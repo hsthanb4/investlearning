@@ -5,22 +5,22 @@
   "title_zh": "凯利公式与破产风险控制",
   "feynman": {
     "hook_question": "明明占上风，为何押太重反而破产？",
-    "everyday_scene": "打牌时手气占优，老手每把只押一小摞筹码，输几把也不伤筋骨。新手觉得稳赢就全押，连输三把直接出局。占上风拼的是活得久，不是押得狠。",
+    "everyday_scene": "打牌时手气占优，老手每把只押一小摞筹码，输几把也不伤筋骨。新手觉得稳赢就全押，连输三把直接出局。占上风拼的是活得久，不是押得狠；胜率估错时，押得越重，错得越快。",
     "jargon_bridge": [
       {
         "plain": "每把只押一小摞",
         "term": "凯利仓位",
-        "role": "按胜率赔率算出的最优下注比例"
+        "role": "二元下注中，胜率为p、败率为q等于1减p、净赔率为b，即押1单位赢时净赚b单位，则全凯利比例f星等于p减q除以b。连续时间近似则为超额收益均值除以收益方差，前提是收益分布与波动估计稳定，不能把两种公式混用"
       },
       {
         "plain": "全押连输出局",
-        "term": "破产悬崖",
-        "role": "仓位超最优两倍，长期增长转负"
+        "term": "破产悬崖与波动拖累",
+        "role": "对数增长近似等于算术收益减二分之一方差，这一项叫波动拖累；它只是小收益、对数正态等条件下的近似，不是所有收益分布的精确公式。二次增长近似下，超过2倍全凯利会使长期对数增长转负"
       },
       {
         "plain": "只押算出的一半",
         "term": "半凯利",
-        "role": "保留七成五速度，破产风险大降"
+        "role": "二次增长近似下，半凯利保留约75%的最大对数增长，方差约为全凯利的25%。胜率或赔率估计误差、同时下注之间的相关性、跳空和非二元盈亏都会要求再降到四分之一凯利或更低"
       }
     ],
     "mnemonic": "占上风押一半，活久才赚钱"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓单笔风险≤总净值2%，先算仓位再下单",
-        "胜率估计打八折，仓位再取半凯利",
-        "连亏五笔强制降仓一半，复盘胜率"
+        "先用至少200笔同类、扣成本后的样本外交易估计胜率与净赔率；胜率向盈亏平衡胜率收缩至少50%，再计算凯利比例。实际仓位取半凯利、总净值1.5%单笔风险上限、流动性上限三者最小值，先算仓位再下单",
+        "同时持有多笔交易时先合并相关风险：相关系数高于0.50的交易视为同一注，合计风险不得超过单笔上限；出现跳空、停牌、借券召回或盈亏分布明显非二元时，改用四分之一凯利并按压力损失定仓",
+        "连亏5笔或滚动100笔实际胜率低于估计胜率10个百分点时，仓位减半并冻结放大；只有重新完成样本外验证且胜率置信区间下限仍高于盈亏平衡胜率，才恢复原仓位"
       ],
-      "metrics_threshold": "绿灯：单笔风险≤2%；红灯：>5%"
+      "metrics_threshold": "绿灯：单笔风险≤1.5%、实际仓位≤半凯利、相关交易合并后不超限。红灯：单笔风险>2%、仓位超过全凯利，或胜率估计来自样本内回测。可复现盲测模拟：Python随机种子7，每个情景重置随机数发生器；10000条路径，每条1000笔相互独立的等赔率二元下注，估计胜率55%，净赔率1比1，全凯利10%、半凯利5%、四分之一凯利2.5%，每笔成本为下注额的0.10%。真实胜率55%时，终值中位数分别为初始资金的135.4倍、40.6倍、8.7倍，最大回撤中位数分别为89.6%、61.4%、35.8%，曾经腰斩概率分别为47.6%、12.1%、0.8%，曾经跌至初始资金1%以下的概率分别为0.79%、0%、0%。敏感性测试：真实胜率只有50%而仍按55%定仓时，终值中位数分别降至0.006倍、0.272倍、0.713倍，曾经腰斩概率升至98.3%、86.0%、51.8%。这是教学模拟，不是收益承诺。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "赔率≥3:1且胜率≥40%才小仓试，半凯利封顶",
-        "极端错价期权权利金≤净值1%，赔率≥3:1"
+        "净赔率至少3比1、扣成本后样本外胜率至少40%、样本至少100笔时才小仓试跑；仓位取四分之一凯利与总净值1.5%风险上限的较小者，预期赔率至少3比1",
+        "极端错价期权只买限定亏损合约，权利金不超过总净值1%，并把全部权利金视为单笔最大亏损；胜率与赔率须用到期盈亏分布估计，不能只看标的方向胜率"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
-      "invalidation": "实际胜率连续低于估计十个百分点即停手"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，相关交易合并计算；期权权利金预付且不加杠杆。",
+      "invalidation": "滚动100笔实际胜率低于估计胜率10个百分点、胜率置信区间下限跌破盈亏平衡胜率、相关性突然升至0.80以上，或组合回撤达到10%时停手并重新估计。"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：小摞筹码与全押",
     "caption": "占上风拼活久，不拼押狠。",
+    "left_label": "全押",
+    "right_label": "半凯利",
     "panels": [
       {
         "panel": 1,
@@ -423,26 +425,26 @@
   "en": {
     "title": "Kelly Criterion, Volatility Drag & Risk of Ruin",
     "feynman": {
-      "hook_question": "You clearly have the edge. Why does betting bigger bankrupt you?",
-      "everyday_scene": "At cards with luck in his favor, a veteran bets only a small stack each hand; losing a few hands barely hurts. A rookie who feels certain bets everything and is eliminated after three straight losses. With an edge, survival beats aggression.",
+      "hook_question": "You have the edge. Why does betting bigger bankrupt you?",
+      "everyday_scene": "At cards with luck in his favor, a veteran bets only a small stack each hand; losing a few hands barely hurts. A rookie who feels certain bets everything and is eliminated after three straight losses. With an edge, survival beats aggression. When the win rate is estimated wrongly, bigger bets simply make the mistake compound faster.",
       "jargon_bridge": [
         {
           "plain": "Only a small stack each hand",
           "term": "Kelly position size",
-          "role": "Optimal bet fraction from win rate and payoff odds"
+          "role": "For a binary bet with win probability p, loss probability q equal to 1 minus p, and net payoff odds b, meaning a winning unit stake earns b units of profit, full Kelly is f-star equals p minus q divided by b. The continuous-time approximation is excess-return mean divided by return variance, assuming a stable return distribution and volatility estimate. Do not mix the two formulas"
         },
         {
           "plain": "All-in, straight losses, eliminated",
-          "term": "Ruin cliff",
-          "role": "Beyond twice optimal size, long-run growth turns negative"
+          "term": "Ruin cliff and volatility drag",
+          "role": "Log growth is approximately arithmetic return minus one-half variance; the variance term is volatility drag. This is an approximation under small-return or lognormal-style conditions, not an exact identity for every return distribution. Under the quadratic growth approximation, betting more than twice full Kelly makes long-run log growth negative"
         },
         {
           "plain": "Betting only half the computed size",
           "term": "Half-Kelly",
-          "role": "Keeps 75% of speed with ruin risk sharply lower"
+          "role": "Under the quadratic growth approximation, half-Kelly retains about 75% of maximum log growth with about 25% of full-Kelly variance. Estimation error in win rate or payoff, correlation among simultaneous bets, gaps, and non-binary payoffs all argue for quarter-Kelly or less"
         }
       ],
-      "mnemonic": "With an edge, bet half; live long, get paid"
+      "mnemonic": "With an edge, bet half; live long, get paid."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Cap core single-trade risk at 2% of net worth; size before ordering",
-          "Haircut win-rate estimates by 20%, then take half-Kelly",
-          "After five straight losses, halve size and review win rate"
+          "Estimate win rate and net payoff from at least 200 comparable out-of-sample trades after costs. Shrink the win-rate estimate at least 50% toward break-even before calculating Kelly, then size at the smallest of half-Kelly, a 1.5% of net worth single-trade risk cap, and the liquidity limit. Size before ordering",
+          "Aggregate correlated risk before sizing: trades with correlation above 0.50 count as one bet, and their combined risk cannot exceed the single-trade cap. With gaps, trading halts, borrow recalls, or clearly non-binary payoffs, use quarter-Kelly and size from stress loss instead",
+          "Halve size and freeze scaling after five consecutive losses or when realized win rate over the latest 100 trades runs 10 percentage points below estimate. Restore size only after fresh out-of-sample validation shows the lower confidence bound for win rate still above break-even"
         ],
-        "metrics_threshold": "Green: single-trade risk at or below 2%. Red: above 5%."
+        "metrics_threshold": "Green: single-trade risk no higher than 1.5%, actual size no higher than half-Kelly, and correlated trades within the combined cap. Red: single-trade risk above 2%, size above full Kelly, or win-rate estimates taken from in-sample backtests. Reproducible blind simulation: Python random seed 7, resetting the generator for each scenario; 10,000 paths of 1,000 independent even-money binary bets; estimated win rate 55%, net payoff odds 1 to 1, full Kelly 10%, half-Kelly 5%, quarter-Kelly 2.5%, and cost equal to 0.10% of stake per bet. At a true 55% win rate, median terminal wealth was 135.4 times, 40.6 times, and 8.7 times starting capital; median maximum drawdown was 89.6%, 61.4%, and 35.8%; probability of ever halving was 47.6%, 12.1%, and 0.8%; probability of ever falling below 1% of starting capital was 0.79%, 0%, and 0%. Sensitivity test: when the true win rate was only 50% but sizing still assumed 55%, median terminal wealth fell to 0.006 times, 0.272 times, and 0.713 times starting capital, while ever-halving probability rose to 98.3%, 86.0%, and 51.8%. This is a teaching simulation, not a return promise."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Small tries only at payoff at least 3:1 and win rate at least 40%, half-Kelly cap",
-          "Extreme-mispricing option premium at most 1% of net worth, payoff at least 3:1"
+          "Take small trials only when net payoff odds are at least 3 to 1, after-cost out-of-sample win rate is at least 40%, and the sample contains at least 100 trades. Size at the smaller of quarter-Kelly and the 1.5% of net worth risk cap, with expected payoff of at least 3 to 1",
+          "For extreme option mispricing, buy defined-loss contracts only, cap premium at 1% of net worth, and treat the full premium as maximum loss. Estimate win rate and payoff from the expiry profit-and-loss distribution, not merely directional accuracy on the underlying"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
-        "invalidation": "Stop if realized win rate runs ten points below estimate persistently"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and correlated trades are aggregated. Option premium is paid upfront with no leverage.",
+        "invalidation": "Stop and re-estimate when realized win rate over 100 trades runs 10 percentage points below estimate, the lower confidence bound falls below break-even, correlation jumps above 0.80, or portfolio drawdown reaches 10%."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Small Stack vs. All-In",
-      "caption": "With an edge, survival beats aggression",
+      "title": "One Picture: Small Stack vs All-In",
+      "caption": "With an edge, survival beats aggression.",
+      "left_label": "All-in",
+      "right_label": "Half-Kelly",
       "panels": [
         {
           "panel": 1,
