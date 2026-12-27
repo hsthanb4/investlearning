@@ -5,25 +5,25 @@
   "title_zh": "自由现金流折现 (DCF) 估值",
   "feynman": {
     "hook_question": "没利润的网站，凭什么值上千美元？",
-    "everyday_scene": "买一家小店，老板说未来十年生意会翻五十倍，要你按那个价付钱。聪明买家反过来算：按他要的价，这店得年年赚多少才回本，算完发现根本不可能，扭头就走。",
+    "everyday_scene": "买一家小店，老板说未来十年生意会翻五十倍，要你按那个价付钱。聪明买家先反算：十年翻五十倍，等于每年复合增长约47.8%，十年不能失手。按他要的价，这店得年年赚多少现钱才回本？算完发现根本不可能，扭头就走。",
     "jargon_bridge": [
       {
-        "plain": "未来赚的现钱",
-        "term": "自由现金流",
-        "role": "资产价值等于未来现金折现总和"
+        "plain": "未来能揣进口袋的现钱",
+        "term": "企业自由现金流 FCFF",
+        "role": "FCFF=息税前利润×(1-税率)+折旧摊销-资本开支-营运资本增加额，也等于税后营业利润减净投资"
       },
       {
-        "plain": "反算要赚多少",
-        "term": "逆向反推隐含增速",
-        "role": "用市价反推市场预期是否荒谬"
+        "plain": "把未来现钱折回今天",
+        "term": "两阶段DCF",
+        "role": "企业价值=Σ[FCFFt/(1+WACC)^t]+[FCFF(n+1)/(WACC-g)]/(1+WACC)^n；永续增速g必须低于WACC，也必须低于长期名义经济增速"
       },
       {
-        "plain": "打七折才买",
-        "term": "安全边际",
-        "role": "保守价值打折买入留容错"
+        "plain": "反算市价要求多神",
+        "term": "逆向DCF与安全边际",
+        "role": "用市价反推隐含增速、再投资率与ROIC是否可信；只在保守价值至少打七折时买入，给预测错误留容错"
       }
     ],
-    "mnemonic": "市价反推增速荒，七折买入才不慌"
+    "mnemonic": "五十倍要年增四八，七折买入才不怕"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "市价反推隐含增速超过15%不入底仓",
-        "保守内在价值打七折才分批买",
-        "永续增速假设超过3%直接否决"
+        "先定基准年正常化FCFF与预测期（通常5年或10年），再用再投资率=净投资/税后营业利润、预期增速≈再投资率×ROIC交叉验证；隐含增速不能只看15%单线，必须同时看基准现金流大小、持续年数、所需再投资与ROIC是否曾被同类公司实现",
+        "两阶段DCF用WACC折现FCFF得到企业价值，再桥接股权价值：股权价值=企业价值+现金及等价物+非经营资产-有息债务-租赁负债-少数股东权益-养老金缺口等索取权，每股价值除以含价内期权与限制性股票的稀释股数；永续增速g<WACC且低于长期名义经济增速",
+        "做敏感性而非点估值：WACC上下浮动1个百分点、永续增速上下浮动0.5个百分点各算一遍；终值占企业价值>75%时降权或要求更大安全边际。只在市价≤保守价值70%时分批买入，单股≤总净值10%"
       ],
-      "metrics_threshold": "绿灯：七折内买入；红灯：隐含增速荒谬"
+      "metrics_threshold": "绿灯：市价≤保守价值70%，终值占比≤75%，WACC上调1个百分点后仍有安全边际，隐含增速可由再投资率×ROIC支持。黄灯：市价为保守价值70%-100%，或终值占比75%-85%，只观察或小仓。红灯：市价>保守价值、终值占比>85%、永续增速接近或超过WACC，或隐含增速要求ROIC与再投资率同时创历史纪录。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "隐含预期极低但现金流稳健时埋伏",
-        "泡沫隐含增速极端时买看跌期权"
+        "隐含预期极低但现金流稳健时埋伏：逆向DCF显示市场只要求低个位数FCFF增速，而公司再投资率与ROIC能支持更高增速，且市价≤保守价值70%、预期赔率≥3:1时分批参与",
+        "盲测历史案例：决策日2000-03-27，只用当时已披露数据——股价约80.06美元、上一完整财年FCFF约29.5亿美元；以WACC=10%、永续增速=3%反推，市价要求未来十年FCFF年增约35%-40%。若保守假设FCFF年增15%十年，价值约15美元/股，30%安全边际买入价约10.50美元。随后现金流确有增长，2002财年FCFF约54亿美元，但股价至2002年10月低点约8.12美元，较决策日跌约90%"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权限定最大亏损",
-      "invalidation": "现金流超预期兑现，空头离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%。泡沫做空必须有明确催化剂与时间窗，并先确认借券可得、费率、召回条款与回补流动性；流通股空头比例>20%或回补天数>5时禁止裸空。优先使用限定亏损的买入看跌期权，权利金≤总净值0.5%；裸空仓位≤总净值2.5%，股价逆行15%、借券被召回或催化剂到期未兑现立即离场。",
+      "invalidation": "FCFF连续两季超预期且上修后保守价值覆盖市价、隐含增速回落至可由再投资率×ROIC支持的区间时，空头与看跌期权离场；价格、借券或催化剂期限先触发风控时不等基本面确认。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：水晶球与照妖镜",
-    "caption": "正算骗人，反推识破",
+    "caption": "正算讲故事，反推查现金；十年五十倍约等于年增47.8%",
+    "left_label": "目标价故事",
+    "right_label": "现金流反推",
     "panels": [
       {
         "panel": 1,
@@ -402,7 +404,7 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "隐含增速太荒谬。"
+        "bubble": "年增四八，太荒谬。"
       },
       {
         "panel": 3,
@@ -424,25 +426,25 @@
     "title": "Discounted Cash Flow (DCF) & Reverse Valuation",
     "feynman": {
       "hook_question": "A website with no profit. Why is it worth over a thousand dollars?",
-      "everyday_scene": "Buying a small shop, the owner claims business will grow fiftyfold in ten years and wants that price today. A smart buyer reverses the math: at his price, how much must this shop earn yearly to break even? The answer proves impossible, so the buyer walks away.",
+      "everyday_scene": "Buying a small shop, the owner claims business will grow fiftyfold in ten years and wants that price today. A smart buyer reverses the math first: fiftyfold in ten years means about 47.8% compound annual growth with no room for a bad year. At his price, how much cash must this shop earn every year to break even? The answer proves impossible, so the buyer walks away.",
       "jargon_bridge": [
         {
-          "plain": "Cash it will earn in future",
-          "term": "Free cash flow",
-          "role": "Asset value equals discounted sum of future cash"
+          "plain": "Cash it can actually pocket",
+          "term": "Free cash flow to firm (FCFF)",
+          "role": "FCFF = EBIT x (1 - tax rate) + depreciation and amortization - capital expenditure - increase in working capital, equivalently NOPAT minus net investment"
         },
         {
-          "plain": "Reversing required earnings",
-          "term": "Reverse-engineered implied growth",
-          "role": "Use market price to test whether expectations are absurd"
+          "plain": "Discounting future cash to today",
+          "term": "Two-stage DCF",
+          "role": "Enterprise value = sum of FCFFt / (1 + WACC)^t plus [FCFF(n+1) / (WACC - g)] / (1 + WACC)^n; terminal growth g must stay below WACC and below long-run nominal economic growth"
         },
         {
-          "plain": "Buy only at thirty percent off",
-          "term": "Margin of safety",
-          "role": "Discount conservative value to leave room for error"
+          "plain": "Reversing what the price demands",
+          "term": "Reverse DCF and margin of safety",
+          "role": "Use market price to infer implied growth, reinvestment rate, and ROIC, then buy only at least 30% below conservative value to leave room for forecast error"
         }
       ],
-      "mnemonic": "Reverse the price, spot absurd growth; buy at thirty off, sleep sound"
+      "mnemonic": "Fiftyfold needs forty-eight a year; thirty off keeps danger clear."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Exclude from core if price-implied growth exceeds 15%",
-          "Scale in only thirty percent below conservative intrinsic value",
-          "Reject outright if perpetual growth assumptions exceed 3%"
+          "Start with normalized base-year FCFF and an explicit forecast horizon, usually five or ten years, then cross-check growth with reinvestment rate = net investment / NOPAT and expected growth approximately equal to reinvestment rate x ROIC. Never judge implied growth by a bare 15% cutoff; assess base cash flow, duration, required reinvestment, and whether comparable companies have ever sustained the implied ROIC",
+          "Discount FCFF at WACC in a two-stage DCF to obtain enterprise value, then bridge to equity value: equity value = enterprise value + cash and equivalents + non-operating assets - interest-bearing debt - lease liabilities - minority interests - pension deficits and similar claims. Divide by diluted shares including in-the-money options and restricted stock units. Terminal growth must remain below WACC and below long-run nominal economic growth",
+          "Use sensitivities, not point estimates: rerun value with WACC plus and minus 1 percentage point and terminal growth plus and minus 0.5 percentage point. If terminal value exceeds 75% of enterprise value, downweight or demand a larger margin of safety. Scale in only at or below 70% of conservative value, capping one stock at 10% of net worth"
         ],
-        "metrics_threshold": "Green: buying within thirty-percent discount. Red: absurd implied growth."
+        "metrics_threshold": "Green: price at or below 70% of conservative value, terminal value no more than 75% of enterprise value, margin of safety survives a 1-percentage-point WACC increase, and implied growth is supported by reinvestment rate x ROIC. Amber: price at 70%-100% of conservative value or terminal value at 75%-85% of enterprise value; watch or hold only small. Red: price above conservative value, terminal value above 85%, terminal growth near or above WACC, or implied growth requiring record ROIC and reinvestment at the same time."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Position when implied expectations are tiny but cash flow is solid",
-          "Buy puts when bubble-implied growth turns extreme"
+          "Position when implied expectations are tiny but cash flow is solid: reverse DCF requires only low-single-digit FCFF growth while reinvestment rate and ROIC can support more, price is at or below 70% of conservative value, and expected payoff is at least 3:1",
+          "Blind historical case: set the decision date at 2000-03-27 and use only information then available, with the share price about $80.06 and latest full-year FCFF about $2.95 billion. At a 10% WACC and 3% terminal growth, the price implied roughly 35%-40% annual FCFF growth for ten years. Under a conservative 15% FCFF growth assumption for ten years, value was about $15 per share, giving a 30% margin-of-safety entry near $10.50. Cash flow did grow, reaching about $5.4 billion of FCFF in fiscal 2002, yet the shares fell to about $8.12 in October 2002, roughly 90% below the decision-date price"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; options cap maximum loss",
-        "invalidation": "Exit shorts if cash flow delivers beyond expectations"
+        "risk_cap": "Maximum loss per trade is 1.5% of net worth. Bubble shorts require a defined catalyst and time window plus confirmed borrow availability, fee, recall terms, and cover liquidity; do not short naked when short interest exceeds 20% of float or days to cover exceed 5. Prefer defined-loss long puts with premium no more than 0.5% of net worth; cap any naked short at 2.5% of net worth and exit immediately on a 15% adverse move, a borrow recall, or expiry of the catalyst window without confirmation.",
+        "invalidation": "Exit shorts and puts if FCFF beats expectations for two consecutive quarters, revised conservative value covers the market price, and implied growth falls back to a range supported by reinvestment rate x ROIC; if price, borrow, or catalyst-timing triggers fire first, exit without waiting for fundamental confirmation."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Crystal Ball vs. X-Ray",
-      "caption": "Forward math deceives; reverse math exposes",
+      "title": "One Picture: Crystal Ball vs. X-Ray",
+      "caption": "Forward math tells stories; reverse math audits cash. Fiftyfold in ten years is about 47.8% a year",
+      "left_label": "Target-price story",
+      "right_label": "Cash-flow reverse check",
       "panels": [
         {
           "panel": 1,
@@ -821,7 +825,7 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Implied growth is absurd."
+          "bubble": "Forty-eight percent yearly? Absurd."
         },
         {
           "panel": 3,
