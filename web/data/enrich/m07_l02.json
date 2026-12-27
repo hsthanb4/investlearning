@@ -15,12 +15,12 @@
       {
         "plain": "连爆两次胎先停车",
         "term": "连亏冷静期与状态机",
-        "role": "状态只有READY、COOLDOWN、HALTED三种。READY可按规则开仓；连续2笔亏损进入COOLDOWN，持续3个完整交易日；日亏达到熔断线进入HALTED至下一交易日。冷静与熔断期间可以减仓、平仓和对冲，不得加仓、反手或新开仓"
+        "role": "状态只有READY、COOLDOWN、HALTED三种，优先级为HALTED高于COOLDOWN高于READY。READY可按规则开仓；连续2笔亏损进入COOLDOWN，持续3个完整交易日；组合日亏达到熔断线进入HALTED至下一交易日。冷静与熔断期间可以减仓、平仓和对冲，不得加仓、反手或新开仓"
       },
       {
         "plain": "油表见底强制熄火",
-        "term": "单日风险熔断",
-        "role": "单日熔断按风险单位校准：投机仓单笔风险上限1.5%净值，日亏达到3个风险单位即4.5%净值时停手；核心仓单笔风险上限1%，日亏达到3%时停止调仓。熔断降低失控概率，不保证不亏损"
+        "term": "组合单日风险熔断",
+        "role": "核心仓日亏3%停止核心调仓，投机仓日亏4.5%停止投机开仓，但两者合并后的组合日亏达到4.5%净值即全账户熔断，任一先触发者生效；不得把3%与4.5%相加成7.5%额度。熔断降低失控概率，不保证不亏损"
       }
     ],
     "mnemonic": "清单不过关，双手离键盘"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "六项清单逐项过关：1机会形态符合预设规则且预期赔率至少3比1；2入场触发价、有效期和滑点上限已填写；3止损价、失效条件和跳空压力损失已填写；4仓位由风险预算除以入场至止损距离算出，核心单笔风险≤净值1%；5未来24小时重大事件、停牌、借券和成交量风险已核对，单日成交≤20日均量10%；6情绪评分不超过6分且过去24小时无违规。任一项不合格，状态不得进入READY",
-        "状态机：READY可开仓；连续2笔亏损转入COOLDOWN共3个完整交易日；核心日亏达到3%或投机日亏达到4.5%转入HALTED至下一交易日。COOLDOWN与HALTED期间只允许减仓、平仓、对冲和复盘。到期且复盘完成、情绪评分回到6分以下后才回READY",
+        "六项清单逐项过关：1机会形态符合预设规则且预期赔率至少3比1；2入场触发价、有效期和滑点上限已填写；3止损价、失效条件和跳空压力损失已填写；4仓位由风险预算除以入场至止损距离算出，核心单笔风险不超过净值1%；5未来24小时重大事件、停牌、借券和成交量风险已核对，单日成交不超过20日均量10%；6情绪评分不超过6分且过去24小时无违规。情绪采用0至10分锚定量表：0至2平静专注，3至4轻微紧张但能复述计划，5至6明显急躁或频繁看盘，7至8强烈想翻本、改计划或加仓，9至10失控、无法等待或已违规。开仓前由交易者填写，系统同时用下单频率、撤单率、仓位放大、清单填写耗时和过去24小时违规记录交叉校验；任一行为指标触发7分档规则时，系统评分取自评与行为评分较高者，交易者不得在同一交易时段自行下调。无系统校验时须由预先指定的复核人确认；无人复核则按7分处理并禁止新开仓",
+        "状态机优先级为HALTED高于COOLDOWN高于READY，两者重叠时计时并行、取较晚结束者，不得因HALTED到期而提前结束COOLDOWN。连续亏损按完整策略编号计算：多腿交易合并为一笔，部分平仓在全部腿关闭或剩余风险归零前不计数；扣成本后净盈亏高于正0.05个风险单位为盈利并清零连亏计数，低于负0.05个风险单位为亏损并计数，介于两者之间为保本，不清零也不增加。READY可开仓；连续2笔亏损转入COOLDOWN共3个完整交易日；核心日亏达到3%、投机日亏达到4.5%或组合合并日亏达到4.5%时转入HALTED至下一交易日。到期、复盘完成且经校验的情绪评分回到6分以下后才回READY",
         "防绕过：状态按个人合并净值计算，切换账户、品种、设备或交易通道不重置计时与连亏计数。任何人工覆盖必须记录时间、理由、批准人和结果，并自动延长冷静期1个交易日；未记录覆盖视为违规，当周禁止新开投机仓"
       ],
-      "metrics_threshold": "绿灯：六项清单全过、状态为READY、核心单笔风险≤1%。红灯：任一项不合格、处于COOLDOWN或HALTED、日亏达到3个风险单位。盲测交易日志案例：20个交易日共60个候选机会，清单拦截18笔；被拦截交易若执行，扣成本后合计亏损6.0%净值，其中错过赢家贡献本可盈利2.4%，避开亏损8.4%，净改善6.0个百分点。连亏冷静期另拦截6笔，扣成本后本会亏损1.8%。清单不是免费午餐，它同时拦住坏交易和一部分好交易。"
+      "metrics_threshold": "绿灯：六项清单全过、状态为READY、核心单笔风险不超过1%、组合合并日亏未达4.5%。红灯：任一项不合格、处于COOLDOWN或HALTED、核心日亏达到3%、投机日亏达到4.5%或组合合并日亏达到4.5%。盲测交易日志案例：20个交易日共60个候选机会，清单先拦截18笔；连亏冷静期后来拦截另外6笔，两组不重叠，合计拦截24笔。清单组扣成本后本会净亏6.0%净值，其中错过赢家2.4%、避开亏损8.4%；冷静组扣成本后本会净亏1.8%，其中错过赢家0.4%、避开亏损2.2%。合并后错过赢家2.8%、避开亏损10.6%，净改善7.8个百分点，无重复计算。清单不是免费午餐，它同时拦住坏交易和一部分好交易。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "六项清单全过、状态为READY、预期赔率至少3比1、单笔风险不超过净值1.5%时才开投机仓；入场、止损、仓位、事件与流动性、情绪状态任一字段为空都视为不合格",
-        "COOLDOWN结束后不追赶错过机会：重新填写六项清单，只评估仍在有效期内的新触发；HALTED次日先复盘前一日全部交易，再决定是否回READY"
+        "六项清单全过、状态为READY、预期赔率至少3比1、单笔风险不超过净值1.5%时才开投机仓；入场、止损、仓位、事件与流动性、经校验的情绪评分任一字段为空或不合格都禁止开仓",
+        "COOLDOWN结束后不追赶错过机会：重新填写六项清单，只评估仍在有效期内的新触发；HALTED与COOLDOWN重叠时等两者都结束，次日先复盘全部交易，再决定是否回READY"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，日亏达到4.5%即HALTED；连续2笔亏损进入3个交易日COOLDOWN，禁止裸卖期权和保证金杠杆。",
-      "invalidation": "清单任一项不合格、状态不是READY、日亏达到3个风险单位，或出现未记录人工覆盖时，立即停止新开仓；已有仓位可减仓、平仓或对冲。"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%。核心日亏3%停止核心调仓，投机日亏4.5%停止投机开仓，组合合并日亏达到4.5%即全账户HALTED，任一先触发者生效；连续2笔完整策略亏损进入3个交易日COOLDOWN，禁止裸卖期权和保证金杠杆。",
+      "invalidation": "清单任一项不合格、状态不是READY、任一日亏熔断触发，或出现未记录人工覆盖时，立即停止新开仓；已有仓位可减仓、平仓或对冲。"
     }
   },
   "war_story": {
@@ -436,12 +436,12 @@
         {
           "plain": "Two blowouts, pull over first",
           "term": "Losing-streak cooldown and state machine",
-          "role": "There are three states: READY, COOLDOWN, and HALTED. READY may trade under the rules; two consecutive losses enter COOLDOWN for three full trading sessions; hitting the daily loss breaker enters HALTED until the next session. During COOLDOWN and HALTED, reducing, closing, and hedging are allowed, while adding, reversing, and opening are not"
+          "role": "There are three states with precedence HALTED above COOLDOWN above READY. READY may trade under the rules; two consecutive losses enter COOLDOWN for three full trading sessions; hitting the combined daily loss breaker enters HALTED until the next session. During COOLDOWN and HALTED, reducing, closing, and hedging are allowed, while adding, reversing, and opening are not"
         },
         {
           "plain": "Fuel gauge empty, engine forced off",
-          "term": "Daily risk breaker",
-          "role": "Calibrate the breaker in risk units: speculative risk is capped at 1.5% of net worth per trade, so three risk units equal a 4.5% daily loss stop; core risk is capped at 1%, so the core adjustment stop is 3%. Breakers reduce loss-of-control risk; they do not guarantee against losses"
+          "term": "Combined daily risk breaker",
+          "role": "A 3% core daily loss stops core adjustments and a 4.5% speculative daily loss stops speculative entries, but combined portfolio daily loss of 4.5% of net worth halts the whole account. Whichever triggers first binds; never add 3% and 4.5% into a 7.5% allowance. Breakers reduce loss-of-control risk; they do not guarantee against losses"
         }
       ],
       "mnemonic": "Checklist fails, hands off the keys."
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Pass all six measurable checks: 1, setup matches predefined rules with expected payoff of at least 3 to 1; 2, entry trigger, expiry, and slippage limit are written; 3, stop, invalidation, and gap stress loss are written; 4, size equals risk budget divided by entry-to-stop distance, with core risk no higher than 1% of net worth; 5, major events in the next 24 hours, halts, borrow, and liquidity are checked, with daily execution no higher than 10% of 20-day average volume; 6, emotional score is no higher than 6 out of 10 and no rule violation occurred in the prior 24 hours. Any failure keeps the state out of READY",
-          "State machine: READY may open trades; two consecutive losses move to COOLDOWN for three full trading sessions; a 3% core daily loss or 4.5% speculative daily loss moves to HALTED until the next session. During COOLDOWN and HALTED, only reducing, closing, hedging, and journaling are allowed. Return to READY only after time expires, review is complete, and emotional score is back at or below 6",
+          "Pass all six measurable checks: 1, setup matches predefined rules with expected payoff of at least 3 to 1; 2, entry trigger, expiry, and slippage limit are written; 3, stop, invalidation, and gap stress loss are written; 4, size equals risk budget divided by entry-to-stop distance, with core risk no higher than 1% of net worth; 5, major events in the next 24 hours, halts, borrow, and liquidity are checked, with daily execution no higher than 10% of 20-day average volume; 6, validated emotional score is no higher than 6 out of 10 and no rule violation occurred in the prior 24 hours. The anchored emotion scale is 0 to 2 calm and focused, 3 to 4 mildly tense but able to restate the plan, 5 to 6 visibly impatient or checking prices compulsively, 7 to 8 strongly driven to get even, change the plan, or add size, and 9 to 10 out of control, unable to wait, or already in violation. The trader records the score before entry while the system cross-checks order frequency, cancel rate, size escalation, checklist completion time, and prior-24-hour violations. If any behavioral marker reaches the 7-point band, the binding score is the higher of self-report and behavioral score, and the trader cannot lower it during the same session. Without system validation, a preassigned reviewer must confirm the score; with no reviewer, treat it as 7 and forbid new positions",
+          "State precedence is HALTED above COOLDOWN above READY. When they overlap, timers run in parallel and the later expiry binds; HALTED expiry never ends COOLDOWN early. Count consecutive losses by complete strategy identifier: multi-leg trades count as one, and partial closes do not count until every leg is closed or remaining risk reaches zero. After costs, net profit above positive 0.05 risk units is a win and resets the streak, net loss below negative 0.05 risk units increments it, and results between those bounds are break-even, neither resetting nor incrementing. READY may open trades; two consecutive losses move to COOLDOWN for three full sessions; core daily loss of 3%, speculative daily loss of 4.5%, or combined portfolio daily loss of 4.5% moves to HALTED until the next session. Return to READY only after all timers expire, review is complete, and validated emotional score is at or below 6",
           "Anti-reset rule: state follows consolidated personal net worth, so switching accounts, instruments, devices, or brokers never resets timers or loss streaks. Every manual override must log time, reason, approver, and outcome, and automatically extends cooldown by one session. An unlogged override is a violation and blocks new speculative trades for the week"
         ],
-        "metrics_threshold": "Green: all six checks pass, state is READY, and core single-trade risk is no higher than 1%. Red: any check fails, state is COOLDOWN or HALTED, or daily loss reaches three risk units. Blind trading-journal case: over 20 sessions, 60 candidate trades appeared and the checklist blocked 18. After costs, blocked trades would have lost 6.0% of net worth in total, consisting of 2.4% in missed winners and 8.4% in avoided losses, for a net improvement of 6.0 percentage points. Cooldown blocked six more trades that would have lost 1.8% after costs. A checklist is not a free lunch; it blocks bad trades and some good ones."
+        "metrics_threshold": "Green: all six checks pass, state is READY, core single-trade risk is no higher than 1%, and combined daily loss has not reached 4.5%. Red: any check fails, state is COOLDOWN or HALTED, core daily loss reaches 3%, speculative daily loss reaches 4.5%, or combined daily loss reaches 4.5%. Blind trading-journal case: over 20 sessions, 60 candidate trades appeared. The checklist blocked the first 18, and losing-streak cooldown later blocked six different trades, with no overlap, for 24 blocked trades in total. After costs, the checklist group would have lost 6.0% of net worth, consisting of 2.4% in missed winners and 8.4% in avoided losses. The cooldown group would have lost 1.8%, consisting of 0.4% in missed winners and 2.2% in avoided losses. Combined missed winners were 2.8%, avoided losses were 10.6%, and net improvement was 7.8 percentage points, with no double counting. A checklist is not a free lunch; it blocks bad trades and some good ones."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Open speculative trades only when all six checks pass, state is READY, expected payoff is at least 3 to 1, and single-trade risk is no higher than 1.5% of net worth. Any blank entry, stop, size, event, liquidity, or emotional-state field counts as failure",
-          "After COOLDOWN, never chase missed trades. Rewrite all six checks and evaluate only fresh triggers still inside their validity window. After HALTED, review every prior-session trade before returning to READY"
+          "Open speculative trades only when all six checks pass, state is READY, expected payoff is at least 3 to 1, and single-trade risk is no higher than 1.5% of net worth. Any blank or failing entry, stop, size, event, liquidity, or validated emotional-score field forbids entry",
+          "After COOLDOWN, never chase missed trades. Rewrite all six checks and evaluate only fresh triggers still inside their validity window. When HALTED and COOLDOWN overlap, wait for both to expire and review every trade before returning to READY"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and a 4.5% daily loss triggers HALTED. Two consecutive losses trigger three sessions of COOLDOWN. Naked option selling and margin leverage are prohibited.",
-        "invalidation": "Stop opening trades immediately when any checklist item fails, state is not READY, daily loss reaches three risk units, or an unlogged override occurs. Existing positions may still be reduced, closed, or hedged."
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. Core daily loss of 3% stops core adjustments, speculative daily loss of 4.5% stops speculative entries, and combined portfolio daily loss of 4.5% triggers account-wide HALTED, whichever comes first. Two consecutive complete-strategy losses trigger three sessions of COOLDOWN. Naked option selling and margin leverage are prohibited.",
+        "invalidation": "Stop opening trades immediately when any checklist item fails, state is not READY, any daily breaker triggers, or an unlogged override occurs. Existing positions may still be reduced, closed, or hedged."
       }
     },
     "war_story": {
