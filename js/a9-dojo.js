@@ -538,7 +538,7 @@
           <!-- 1. Visual Hero + Optional Mechanism Video -->
           <div class="dojo-media-card dojo-hero-card">
             <div class="dojo-media-stage" id="dojoHeroMediaStage">
-              <img src="${esc(coverSrc)}" alt="${esc(heroCaption)}" loading="eager" id="dojoHeroCoverImg">
+              <img src="${esc(coverSrc)}" alt="${esc(heroCaption)}" loading="eager" fetchpriority="high" id="dojoHeroCoverImg">
               ${
                 video
                   ? `<div class="dojo-video-overlay" id="dojoVideoOverlay">
