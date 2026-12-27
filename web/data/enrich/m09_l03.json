@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "指数成分股定期调整套利",
   "feynman": {
-    "hook_question": "谁必须在某天不计价买股票？",
-    "everyday_scene": "学校食堂公布下月菜单，几百个班级到那天必须买同一种菜。你提前按菜单规则猜中菜品，低价囤好，等班级排队抢购前一天卖给他们，晚一天需求就消失。",
+    "hook_question": "谁会在某天集中买股票，却并非不计价格？",
+    "everyday_scene": "学校食堂公布下月菜单，许多班级要在换菜单前后买同一种菜。你提前按菜单规则推算候选菜品并低价准备，等班级陆续排队时分批卖出。班级并非不计价硬买，他们会分散采购、控制成本；猜错菜品、囤得太贵或卖得太晚，都会亏损。",
     "jargon_bridge": [
       {
         "plain": "公布下月菜单",
-        "term": "指数调仓公告",
-        "role": "提前公开纳入与剔除名单"
+        "term": "指数定期调整公告",
+        "role": "本课只交易沪深300与中证500的定期调整；两者通常在6月和12月实施样本调整，具体公告日、实施日和生效日必须以中证指数当年官方日历为准，英文材料中的标普500只作机制对照，不纳入本课交易范围"
       },
       {
-        "plain": "班级必须买菜",
-        "term": "被动指数基金",
-        "role": "生效日尾盘刚性买入成分股"
+        "plain": "班级陆续买菜",
+        "term": "被动指数基金调仓",
+        "role": "被动基金以控制跟踪误差为目标，常在公告后至生效日前后分批交易，并可能使用收盘竞价、算法拆单或替代工具，并非不计价格、必须在尾盘刚性买入"
       },
       {
-        "plain": "前一天卖给他们",
-        "term": "生效日前兑现",
-        "role": "把筹码倒给刚性买盘锁定收益"
+        "plain": "提前备菜分批卖",
+        "term": "指数事件交易",
+        "role": "这是承担预测错误、价格反转、流动性和停牌风险的事件交易，不是无风险套利；收益来自提前承担不确定性并向后续调仓需求提供流动性"
       }
     ],
-    "mnemonic": "菜单明牌提前囤，生效前夕卖给人"
+    "mnemonic": "菜单先读囤得早，排队分批卖得巧"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "只做沪深300与中证500定期调仓",
-        "提前一至两个月按规则推算候选",
-        "生效日前1至2天全部卖出"
+        "只做沪深300与中证500定期调整，并以当年官方公告核对公告日、实施日和生效日。教学筛选门槛为：沪深300非成分股综合排名进入前240名才列为高概率纳入候选、现有成分股跌出前360名列为剔除观察；中证500非成分股进入前400名列为纳入候选、现有成分股跌出前600名列为剔除观察。排名须按最新指数编制方案复算市值、成交额、上市时间、停牌和财务异常等资格条件，不能把教学门槛冒充官方保证",
+        "流动性与需求同时过关才建仓：自由流通市值至少50亿元、近20日平均成交额至少1亿元、近20日停牌不超过2个交易日；用跟踪该指数的基金规模乘以预计目标权重估算被动需求，预计需求须达到日均成交额的0.5至3倍。低于0.5倍说明事件流量太小，高于3倍说明退出冲击过大。公告前20个交易日相对所属指数超额涨幅超过10%，或公告后单日涨幅超过7%且换手率超过20日均值3倍时跳过，不追已定价候选",
+        "退出不用口号决定，先做盲测再执行：比较生效日前2日、前1日与生效日收盘竞价三种退出方式的成交量、买卖价差、滑点、公告后收益和生效后5日反转，样本须包含未入选候选与已退市或停牌股票。默认分批退出，生效日前2至1日卖出至少50%，剩余仓位只有在生效日买卖价差不超过20个基点、预计收盘竞价成交量足以覆盖剩余仓位3倍且价格未较公告前高点回落超过5%时才进入收盘竞价；任一条件失败则提前卖完。未入选公告发布后下一可交易时段退出，不把事件仓改成长线持仓"
       ],
-      "metrics_threshold": "绿灯规则排名靠前，红灯公告后已大涨"
+      "metrics_threshold": "绿灯：候选进入上述缓冲排名、自由流通市值≥50亿元、20日平均成交额≥1亿元、预计被动需求为日均成交额0.5至3倍、公告前20日相对指数超额涨幅≤10%，且官方日历与退出流动性已核对；黄灯：排名在缓冲带边缘、需求估算区间跨越门槛或价差扩大，只允许小仓并提前退出；红灯：公告后追高、预计需求超过日均成交额3倍、停牌、资格条件不确定、把被动基金说成不计价刚性买入，或把事件交易称为无风险套利。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "候选排名边缘但流动性改善时小仓潜伏",
-        "剔除股被错杀后博弈均值反转"
+        "边缘候选只做小仓概率交易：排名位于沪深300第241至300名或中证500第401至500名、流动性持续改善、预计被动需求至少为日均成交额0.5倍且公告前相对指数超额涨幅不超过10%时才潜伏；公告未入选即在下一可交易时段退出，入选后按核心仓分批退出规则处理，不因排名接近而加仓",
+        "剔除反转须有明确触发：股票正式剔除后相对所属指数累计超额跌幅至少8%、无业绩预告下修、监管处罚、重大诉讼或流动性枯竭等基本面恶化，生效后成交量较20日均值放大至少2倍且买卖价差回落至30个基点以内，才在生效后第1至3个交易日分批买入；最长持有10个交易日，相对指数再跌5%、出现基本面恶化或第10个交易日仍未反弹时退出"
       ],
-      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆",
-      "invalidation": "未入选公告或生效日未卖出立即离场"
+      "risk_cap": "单只最大亏损不超过总净值1.5%，不用杠杆；同一指数调整事件全部候选合计风险不超过总净值3%，停牌或连续跌停情景按无法退出计入压力测试，预测概率再高也不突破仓位上限",
+      "invalidation": "未入选公告、资格规则变化、停牌、预计被动需求跌破日均成交额0.5倍、公告前超额涨幅突破10%、生效日流动性条件失败、剔除股出现基本面恶化或持有期届满时立即离场，不把失败事件仓改名为价值投资"
     }
   },
   "war_story": {
@@ -389,26 +389,28 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：菜单明牌",
-    "caption": "提前囤菜的人，卖给排队的人",
+    "title": "一图秒懂：食堂菜单",
+    "caption": "提前按规则备菜的人，分批卖给排队班级",
+    "left_label": "公告后追高",
+    "right_label": "公告前推算",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目",
-        "bubble": "官宣了，快追高！"
+        "bubble": "菜单官宣了，快追高！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "我两月前就囤好了。"
+        "bubble": "我按规则提前备菜。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "生效日结果",
         "mood": "真相反转",
-        "bubble": "生效后，他买我已卖。"
+        "bubble": "他排队追，我分批卖。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Index Reconstitution & Passive-Flow Arbitrage",
     "feynman": {
-      "hook_question": "Who must buy a stock on a set day, price be damned?",
-      "everyday_scene": "The school cafeteria publishes next month's menu; hundreds of classes must buy the same dish that day. You guess the dish from the menu rules, stock up cheap, and sell to the queue the day before. One day late, demand vanishes.",
+      "hook_question": "Who buys heavily on a set date, yet still cares about price?",
+      "everyday_scene": "The school cafeteria publishes next month's menu, and many classes must buy the same dish around the changeover. You infer likely dishes from the menu rules, prepare early at lower prices, and sell in tranches as classes queue. The classes do not buy at any price; they spread purchases and control cost. Guess the wrong dish, overpay, or sell too late, and the trade loses money.",
       "jargon_bridge": [
         {
           "plain": "Publishing next month's menu",
-          "term": "Index reconstitution announcement",
-          "role": "Additions and deletions disclosed in advance"
+          "term": "Scheduled index reconstitution",
+          "role": "This lesson trades only CSI 300 and CSI 500 reviews, normally implemented in June and December. Verify each year's announcement, implementation, and effective dates in the official index calendar. Any S&P 500 reference is only a mechanism comparison and is outside this lesson's trading universe"
         },
         {
-          "plain": "Classes must buy the dish",
-          "term": "Passive index funds",
-          "role": "Forced buyers of constituents at the effective-date close"
+          "plain": "Classes queue in stages",
+          "term": "Passive index-fund rebalancing",
+          "role": "Passive funds aim to control tracking error and often trade in tranches before, on, and after the effective date using closing auctions, algorithms, or substitutes. They are not price-insensitive buyers forced to purchase everything at the close"
         },
         {
-          "plain": "Sell to them the day before",
-          "term": "Pre-effective exit",
-          "role": "Hand shares to forced buyers and lock in gains"
+          "plain": "Prepare early and sell in tranches",
+          "term": "Index event trade",
+          "role": "This is a risky event trade exposed to forecast error, reversal, liquidity, and halts, not riskless arbitrage. Returns compensate for bearing uncertainty early and supplying liquidity to later rebalancing demand"
         }
       ],
-      "mnemonic": "Menu is public, stock up early; sell before the date"
+      "mnemonic": "Read the menu, stock it early; sell the queue, leave before expiry."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Only CSI 300 and CSI 500 scheduled reconstitutions",
-          "Project candidates from rules one to two months ahead",
-          "Sell everything one to two days before effectiveness"
+          "Trade only CSI 300 and CSI 500 scheduled reviews and verify announcement, implementation, and effective dates against that year's official calendar. Teaching screen: CSI 300 non-constituents ranked in the top 240 are high-probability addition candidates, while incumbents falling outside the top 360 enter deletion watch. CSI 500 non-constituents in the top 400 are addition candidates, while incumbents outside the top 600 enter deletion watch. Recalculate market value, turnover, listing age, halts, and financial-eligibility rules from the current methodology; never present teaching thresholds as an official guarantee",
+          "Require liquidity and demand together: free-float market value of at least 5 billion yuan, 20-day average daily value traded of at least 100 million yuan, and no more than two halted sessions in 20 days. Estimate passive demand as assets tracking the index multiplied by expected target weight, and require demand between 0.5 and 3 times average daily value traded. Below 0.5 times, event flow is too small; above 3 times, exit impact is too large. Skip candidates with more than 10% excess return versus their index in the 20 sessions before announcement, or a post-announcement jump above 7% with turnover above three times its 20-day average",
+          "Resolve exit timing with evidence, not slogans. Blind-test exits two sessions before effectiveness, one session before, and into the effective-date closing auction on volume, bid-ask spread, slippage, post-announcement return, and five-session reversal, including failed candidates and halted or delisted shares. Default to tranches: sell at least 50% one to two sessions before effectiveness. Leave the remainder for the closing auction only when spread is no wider than 20 basis points, expected auction volume covers the remainder at least three times, and price has not fallen more than 5% from its post-announcement high; otherwise finish earlier. If the stock is not added, exit in the next tradable session and never convert an event position into a long-term holding"
         ],
-        "metrics_threshold": "Green: front-ranked by rules; Red: already surged after announcement"
+        "metrics_threshold": "Green: candidate inside the stated buffer rank, free-float value at least 5 billion yuan, 20-day average value traded at least 100 million yuan, estimated passive demand between 0.5 and 3 times daily value traded, pre-announcement 20-session excess return no higher than 10%, and official calendar plus exit liquidity verified. Yellow: borderline buffer rank, demand estimate straddling a threshold, or widening spreads; use small size and exit early. Red: chasing after announcement, demand above three times daily value traded, halts, uncertain eligibility, calling passive funds price-insensitive forced buyers, or calling the event trade riskless arbitrage."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Sleeve",
+        "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Probe small in borderline candidates with improving liquidity",
-          "Trade mean reversion after deletions are oversold"
+          "Use borderline candidates only as small probability trades: CSI 300 ranks 241 to 300 or CSI 500 ranks 401 to 500, improving liquidity, estimated passive demand at least 0.5 times daily value traded, and pre-announcement excess return no higher than 10%. Exit in the next tradable session if not added; if added, follow the core tranche-exit rules and never add merely because the rank was close",
+          "Deletion reversal needs an explicit trigger: after formal deletion, cumulative excess decline versus the index is at least 8%, with no earnings downgrade, regulatory penalty, major litigation, or liquidity collapse; post-effective volume is at least twice the 20-day average and bid-ask spread has narrowed to 30 basis points or less. Enter in tranches one to three sessions after effectiveness, hold no longer than ten sessions, and exit on another 5% relative decline, fundamental deterioration, or no rebound by session ten"
         ],
-        "risk_cap": "Worst loss per stock capped at 1.5% of net worth, no leverage",
-        "invalidation": "Exit at once if not added, or if still holding on the effective date"
+        "risk_cap": "Maximum loss per stock is 1.5% of net worth with no leverage. Cap combined risk across all candidates in one index event at 3% of net worth and stress-test halts or consecutive limit-down sessions as no-exit scenarios; high forecast probability never overrides position limits",
+        "invalidation": "Exit immediately if the stock is not added, eligibility rules change, trading halts, estimated passive demand falls below 0.5 times daily value traded, pre-announcement excess return exceeds 10%, effective-date liquidity fails, a deleted stock deteriorates fundamentally, or the holding period expires; never rename a failed event trade as value investing"
       }
     },
     "war_story": {
@@ -808,26 +810,28 @@
       }
     ],
     "comic_panel": {
-      "title": "One Picture: The Public Menu",
-      "caption": "Early stockpilers sell to the queue",
+      "title": "One Picture: The Cafeteria Menu",
+      "caption": "Early rule-based preparation sells in tranches to the queue",
+      "left_label": "Chasing after announcement",
+      "right_label": "Projecting before announcement",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind greed",
-          "bubble": "Announced! Chase it now!"
+          "bubble": "Menu announced! Chase it now!"
         },
         {
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "I stocked up two months ago."
+          "bubble": "I prepared from the rules."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Effective-date result",
           "mood": "Reversal",
-          "bubble": "He bought the top. I already sold."
+          "bubble": "He queued high. I sold in tranches."
         }
       ]
     }
