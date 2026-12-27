@@ -5,25 +5,25 @@
   "title_zh": "央行资产负债表与净流动性",
   "feynman": {
     "hook_question": "水库放水，为何田里还是旱？",
-    "everyday_scene": "村里水库开闸放水，庄稼却越长越蔫。原来水先被村长的私人泳池截走一大半，又被富户锁进自家蓄水塘。真正流进灌溉渠的，只剩细细一股。看水库总水量没用，要看渠里真水。",
+    "everyday_scene": "村里水库开闸放水，庄稼却越长越蔫。原来水先被村长的私人泳池截走一大半，又被富户锁进自家蓄水塘。真正流进灌溉渠的，只剩细细一股。看水库总水量没用，要看渠里真水；渠水变多也不保证庄稼立刻长好，天气和种子价格同样重要。",
     "jargon_bridge": [
       {
         "plain": "水库总水量",
-        "term": "美联储总资产",
-        "role": "印钞购债放出的基础货币总量"
+        "term": "美联储总资产 WALCL",
+        "role": "净流动性市场代理指标等于WALCL减财政部TGA存款再减隔夜逆回购ON RRP，统一用十亿美元。它不是美联储官方总量，也不等于银行准备金或广义货币；准备金是银行在美联储的存款，广义货币还包括公众持有的存款等"
       },
       {
         "plain": "村长私人泳池",
         "term": "财政部TGA存款",
-        "role": "政府发债囤钱，抽走银行准备金"
+        "role": "财政部在美联储的存款上升时，在其他条件不变下会减少银行准备金；财政支出使TGA下降时则把准备金返还银行体系。它是政府现金账户，不是私人资金池"
       },
       {
         "plain": "富户蓄水塘",
         "term": "隔夜逆回购ON RRP",
-        "role": "货基闲钱停泊联储，未进市场"
+        "role": "货币基金等合格对手方把现金隔夜停泊在美联储。ON RRP下降只表示这部分现金离开该工具，可能进入国库券、回购市场或银行存款，不能自动等同于买入股票"
       }
     ],
-    "mnemonic": "总水减两坑，活钱才推涨"
+    "mnemonic": "总量减两池，活钱看渠里"
   },
   "interactive_toy": {
     "archetype": "reservoir_flow",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "净流动性4周脉冲为正，底仓保持70%-80%",
-        "准备金跌破3万亿美元，底仓降至60%",
-        "每周五更新净流动性，连续2周转负减仓"
+        "数据源与时点固定：WALCL、TGA和银行准备金分别用FRED序列WALCL、WDTGAL、WRESBAL，ON RRP用纽约联储公布的隔夜逆回购使用量；统一换算为十亿美元。H.4.1以周三为观察日、通常周四美东时间16:30发布，信号只能在发布后的下一交易日执行。每次保存当时发布版本，修订值只影响以后信号，禁止用修订后数据重写历史决策",
+        "四周脉冲等于本周三净流动性减四周前周三净流动性。绿灯为脉冲至少增加750亿美元且银行准备金至少3万亿美元，底仓保持70%至80%；黄灯为脉冲介于负750亿与正750亿美元之间，底仓保持60%至70%且不追涨；红灯为脉冲不超过负750亿美元或准备金低于3万亿美元，底仓降至50%至60%。单次调仓不超过总净值10个百分点，交易成本和滑点单独记录",
+        "中国央行传导单列，不能套用美联储公式：中国人民银行资产负债表按月公布，资产端看外汇储备、对政府债权和对其他存款性公司债权，负债端看储备货币、政府存款和发行债券；日常流动性用公开市场逆回购投放与到期、MLF投放与到期、准备金率调整和PSL余额变化观察。人民币流动性信号须同时看DR007相对政策利率、银行间质押式回购成交量和政府债券发行缴款日历，且发布时间、频率和制度含义与美联储周度数据不同"
       ],
-      "metrics_threshold": "绿灯脉冲>0且准备金>3万亿，红灯双负停加仓"
+      "metrics_threshold": "绿灯：四周脉冲至少增加750亿美元且准备金至少3万亿美元。黄灯：脉冲介于负750亿与正750亿美元之间。红灯：脉冲不超过负750亿美元或准备金低于3万亿美元。盲测案例：2023年3月15日WALCL为86393亿美元、TGA为2776亿美元、ON RRP为20558亿美元，净流动性为63058亿美元，四周脉冲增加3728亿美元，准备金为32515亿美元，信号绿灯；按下一交易日2023年3月17日标普500收盘3916.64点执行，至2023年6月28日4376.86点上涨11.8%，扣除假设往返成本0.10%后约11.7%。失败案例：2022年上半年TGA下降曾阶段性抵消缩表、净流动性代理指标并非单调下行，但通胀和加息推高折现率，标普500仍大幅下跌，证明流动性脉冲不能单独决定股票收益。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "逆回购快速泄洪+脉冲转正，小仓博成长股反弹",
-        "财政存款见顶回落时，提前布局风险资产"
+        "ON RRP四周下降至少1000亿美元、净流动性四周脉冲至少增加750亿美元且准备金不低于3万亿美元时，才小仓博成长股反弹；入场在数据发布后的下一交易日，目标收益至少为止损距离3倍",
+        "TGA四周下降至少1000亿美元且财政支出或国债净发行日历显示后续四周不再快速回升时，提前布局风险资产；若TGA下降只是税期或发债结算造成的单周噪声，不交易"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
-      "invalidation": "脉冲转负且准备金加速下滑，立即离场"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%；现货分批，期权只买限定亏损合约且权利金计入同一上限。",
+      "invalidation": "四周脉冲转至负750亿美元以下、准备金跌破3万亿美元、数据修订使原信号消失，或入场后价格跌破预设止损时立即离场。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：水库与灌溉渠",
-    "caption": "看总水量的人踏空，看活钱的人先行",
+    "caption": "看总水量会踏空，看活钱也要看天气。",
+    "left_label": "只看缩表",
+    "right_label": "看净流动性脉冲",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "逆回购泄洪，活钱在涨。"
+        "bubble": "两池泄洪，活钱在涨。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "他踏空整段，我吃反弹。"
+        "bubble": "他踏空，我吃到一段反弹。"
       }
     ]
   },
@@ -430,25 +432,25 @@
     "title": "Central Bank Balance Sheets & Net Liquidity Transmission",
     "feynman": {
       "hook_question": "The reservoir is releasing water. Why are the fields still dry?",
-      "everyday_scene": "A village opens its reservoir, yet the crops keep wilting. Half the water is diverted into the mayor's private pool, and wealthy households lock more away in their own ponds. Only a thin stream reaches the irrigation canal. What matters is not the reservoir's total, but the water that actually arrives.",
+      "everyday_scene": "A village opens its reservoir, yet the crops keep wilting. Half the water is diverted into the mayor's private pool, and wealthy households lock more away in their own ponds. Only a thin stream reaches the irrigation canal. What matters is not the reservoir total, but the water that actually arrives; even then, more canal water does not guarantee a good harvest when weather and seed prices turn hostile.",
       "jargon_bridge": [
         {
           "plain": "Total water in the reservoir",
-          "term": "Federal Reserve total assets",
-          "role": "Base money created through bond purchases"
+          "term": "Federal Reserve total assets (WALCL)",
+          "role": "The market net-liquidity proxy equals WALCL minus the Treasury General Account minus overnight reverse repo usage, all measured in billions of dollars. It is not an official Federal Reserve aggregate and equals neither bank reserves nor broad money; reserves are bank deposits at the Federal Reserve, while broad money also includes deposits held by the public"
         },
         {
           "plain": "The mayor's private pool",
           "term": "Treasury General Account (TGA)",
-          "role": "Government cash hoarding drains bank reserves"
+          "role": "A rising Treasury balance at the Federal Reserve drains bank reserves when other factors are unchanged, while Treasury spending that lowers the TGA returns reserves to banks. It is a government cash account, not a private pool"
         },
         {
           "plain": "Wealthy households' ponds",
           "term": "Overnight reverse repo (ON RRP)",
-          "role": "Money-fund cash parked at the Fed, outside markets"
+          "role": "Money funds and other eligible counterparties park cash overnight at the Federal Reserve. Falling ON RRP use means cash left that facility for Treasury bills, repo markets, or bank deposits; it does not automatically mean equities were bought"
         }
       ],
-      "mnemonic": "Total minus two dams, live cash lifts the land"
+      "mnemonic": "Total less two pools; watch the canal."
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -504,22 +506,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Keep the core at 70%-80% when the four-week impulse is positive",
-          "Cut the core to 60% if reserves fall below $3 trillion",
-          "Update net liquidity every Friday; de-risk after two negative weeks"
+          "Fix sources and timing: use FRED WALCL for Federal Reserve total assets, WDTGAL for the Treasury General Account, and WRESBAL for bank reserves, plus Federal Reserve Bank of New York overnight reverse repo usage, converting every series to billions of dollars. The H.4.1 observation date is Wednesday and release is normally Thursday at 4:30 p.m. Eastern, so signals execute no earlier than the next trading session. Store the vintage available at decision time; revisions affect future signals only and never rewrite historical decisions",
+          "Define the four-week impulse as current-Wednesday net liquidity minus net liquidity four Wednesdays earlier. Green requires an impulse of at least plus 75 billion dollars and bank reserves of at least 3 trillion dollars, keeping the core at 70% to 80%. Yellow is an impulse between minus 75 billion and plus 75 billion dollars, keeping the core at 60% to 70% without chasing rallies. Red is an impulse no higher than minus 75 billion dollars or reserves below 3 trillion dollars, cutting the core to 50% to 60%. Move no more than 10 percentage points of net worth at once and record transaction costs and slippage separately",
+          "Treat People's Bank of China transmission separately and never apply the Federal Reserve formula to it. Its balance sheet is monthly: assets include foreign-exchange reserves, claims on government, and claims on other depository corporations, while liabilities include reserve money, government deposits, and bonds issued. Track daily open-market reverse-repo injections and maturities, medium-term lending facility injections and maturities, reserve-requirement changes, and pledged supplementary lending balances. A renminbi liquidity signal also requires DR007 relative to the policy rate, interbank pledged-repo volume, and the government-bond issuance and payment calendar; release timing, frequency, and institutional meaning differ from weekly Federal Reserve data"
         ],
-        "metrics_threshold": "Green: impulse above zero and reserves above $3T. Red: both negative, stop adding."
+        "metrics_threshold": "Green: four-week impulse of at least plus 75 billion dollars and reserves of at least 3 trillion dollars. Yellow: impulse between minus 75 billion and plus 75 billion dollars. Red: impulse no higher than minus 75 billion dollars or reserves below 3 trillion dollars. Blind case: on March 15, 2023, WALCL was 8,639.3 billion dollars, TGA was 277.6 billion, ON RRP was 2,055.8 billion, net liquidity was 6,305.8 billion, the four-week impulse was plus 372.8 billion, and reserves were 3,251.5 billion, producing a green signal. Executing at the next session close of 3,916.64 on March 17, 2023, the S&P 500 reached 4,376.86 by June 28, 2023, up 11.8%, or about 11.7% after an assumed 0.10% round-trip cost. Failure case: during the first half of 2022, TGA drawdowns at times offset balance-sheet runoff and the net-liquidity proxy did not fall monotonically, yet inflation and rate hikes raised discount rates and equities fell sharply, proving that liquidity impulse alone does not determine equity returns."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Small growth-stock long when ON RRP drains fast and impulse turns positive",
-          "Pre-position in risk assets as the TGA peaks and starts falling"
+          "Take a small growth-stock rebound position only when ON RRP falls by at least 100 billion dollars over four weeks, the net-liquidity impulse rises by at least 75 billion dollars, and reserves remain at or above 3 trillion dollars; enter in the session after data release with target gain at least three times stop distance",
+          "Pre-position in risk assets only when the TGA falls by at least 100 billion dollars over four weeks and the Treasury spending and net-issuance calendar does not show a rapid rebuild over the next four weeks; ignore one-week tax-date or settlement noise"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot entries, buy only defined-loss options",
-        "invalidation": "Exit if impulse turns negative and reserves fall faster"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. Scale spot entries and use only defined-loss options, with premium counted inside the same cap.",
+        "invalidation": "Exit immediately if the four-week impulse falls to minus 75 billion dollars or lower, reserves drop below 3 trillion dollars, revisions erase the original signal, or price breaks the preset stop."
       }
     },
     "war_story": {
@@ -814,8 +816,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Reservoir vs. Irrigation Canal",
-      "caption": "Total-water watchers miss out; live-cash watchers move first",
+      "title": "One Picture: Reservoir vs. Irrigation Canal",
+      "caption": "Totals can mislead; live cash still needs fair weather.",
+      "left_label": "Watches QT only",
+      "right_label": "Watches liquidity impulse",
       "panels": [
         {
           "panel": 1,
@@ -827,13 +831,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Reverse repo is draining. Live cash is rising."
+          "bubble": "Both pools drain. Live cash rises."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "He missed the rally. I rode it."
+          "bubble": "He missed it. I caught part."
         }
       ]
     }
