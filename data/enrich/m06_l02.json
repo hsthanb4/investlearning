@@ -5,22 +5,22 @@
   "title_zh": "风险平价 (Risk Parity) 模型",
   "feynman": {
     "hook_question": "六成股票四成债，为何跌得像满仓股？",
-    "everyday_scene": "两人抬水桶，一人力气小却分到大半桶，走两步就洒光。钱分得平均不算公平，要按谁容易洒来分：容易晃的少抬点，稳当的多抬点，两边洒水一样多，桶才走得远。",
+    "everyday_scene": "两人抬水桶，一人力气小却分到大半桶，走两步就洒光。钱分得平均不算公平，要按谁容易洒来分：容易晃的少抬点，稳当的多抬点，两边洒水一样多，桶才走得远。但稳当的人抬得太多，桶也可能走得慢；借力加速，又要付借力成本。",
     "jargon_bridge": [
       {
         "plain": "容易洒的人少抬",
         "term": "风险贡献",
-        "role": "每类资产对组合波动的真实占比"
+        "role": "组合波动等于权重转置乘协方差矩阵乘权重后再开平方根。边际风险贡献等于协方差矩阵乘权重再除以组合波动；成分风险贡献等于资产权重乘边际风险贡献；百分比风险贡献等于成分风险贡献除以组合波动。所有成分风险贡献相加恰等于组合波动"
       },
       {
         "plain": "两边洒水一样多",
         "term": "风险平价",
-        "role": "让各资产风险贡献相等而非资金相等"
+        "role": "让各资产百分比风险贡献接近相等，而非资金权重相等。教学假设：股票年化波动16%、债券5%、相关性0.20，60%股票加40%债券的组合波动约10.2%，股票成分风险贡献约9.4个百分点、债券约0.8个百分点，即风险约92%对8%，不是资金的六四开"
       },
       {
         "plain": "稳当的多抬点",
-        "term": "低波动加仓",
-        "role": "债券波动小，须配更多资金才平衡"
+        "term": "低波动资产加仓",
+        "role": "债券波动小，通常需要更高资金权重才能贡献相同风险；无杠杆风险平价因此可能债券很重、预期收益偏低。把波动目标放大往往需要杠杆，并承担融资利息、保证金追缴和被迫降杠杆风险"
       }
     ],
     "mnemonic": "分钱不算平，分险才算平"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓按风险贡献配，单资产风险占比≤40%",
-        "股票资金15%-25%，债券商品补足风险预算",
-        "每季重算波动与相关性，偏离±5%再平衡"
+        "底仓按百分比风险贡献配置，单资产风险贡献不超过40%，股票、债券、商品与现金的目标风险贡献须预先写明；协方差用过去36个月月收益估计并做Ledoit-Wolf收缩，单资产资金权重限制在5%至60%，股票资金通常控制在15%至25%，不得为追求等风险无限加债券",
+        "无杠杆版本接受较低波动与较低预期收益；若用杠杆把年化波动目标提高到10%，总敞口上限为净值的1.5倍，融资成本按借款部分乘实际利率逐日计入，预留至少20%净值现金或短债应对保证金追缴，组合回撤达到10%时先降杠杆再谈再平衡",
+        "每季度重算波动、相关性与风险贡献；任一资产百分比风险贡献偏离目标超过5个百分点，或资金权重偏离目标超过5个百分点时再平衡。股债60日相关性连续20个交易日高于0.50且通胀上升时，主动降低总风险预算，不假设债券必然对冲股票"
       ],
-      "metrics_threshold": "绿灯：单资产风险占比≤40%；红灯：>70%"
+      "metrics_threshold": "绿灯：单资产风险贡献≤40%、组合年化波动≤10%、总敞口≤1.5倍。黄灯：单资产风险贡献40%至55%或股债相关性持续高于0.50。红灯：单资产风险贡献>70%、组合波动>14%、保证金缓冲低于20%净值。盲测历史案例：2021年12月31日设定无杠杆风险平价教学组合为股票20%、债券60%、黄金20%，2022年不调仓、无融资成本、年内换手为0；按股票含股息收益约-18.0%、10年期美国国债约-17.8%、黄金约0.6%估算，组合全年约-14.2%。同年60%股票加40%债券约-18.0%。这说明通胀冲击下股债同跌时风险平价仍会明显亏损；年度收益不能推出年内最大回撤和实现波动，实盘评估必须用月度或日度净值另行计算。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "波动率极低时买入跨式期权，赔率≥3:1",
-        "股债同跌后押注相关性回归，赔率≥3:1"
+        "低波动跨式期权：标的30日隐含波动率低于过去3年10分位、未来30天有明确催化事件、跨式组合盈亏平衡移动小于过去同类事件中位移动时买入，预期赔率至少3比1，权利金全额计入风险上限",
+        "相关性回归：股债60日相关性高于0.80且处于过去3年95分位以上、通胀同比连续2个月回落、债券价格停止创新低后，分批恢复债券风险预算或买入限定亏损看涨期权，预期赔率至少3比1"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
-      "invalidation": "利率趋势逆转致债券波动翻倍即降风险预算"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，投机仓总敞口≤总净值20%；期权权利金预付，不使用保证金杠杆。",
+      "invalidation": "债券年化波动较入场时翻倍、股债相关性维持0.80以上超过60个交易日、通胀重新加速，或组合回撤达到10%时降低风险预算并退出相关性回归交易。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：抬水桶的假公平",
-    "caption": "资金六四，风险九一开。",
+    "caption": "资金六四，风险九二八。",
+    "left_label": "按资金分",
+    "right_label": "按风险分",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "九成水会从你那边洒。"
+        "bubble": "九成风险在股票那边。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "桶翻了，平价的走远了。"
+        "bubble": "通胀来了，平价也得降风险。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Risk Parity & Equal Risk Contribution Models",
     "feynman": {
       "hook_question": "Sixty percent stocks, forty percent bonds. Why does it fall like all stocks?",
-      "everyday_scene": "Two people carry a water bucket. The weaker one is assigned most of the weight and spills it within steps. Splitting money evenly is not fairness; split by who spills easily. The shaky carrier takes less, the steady one takes more, both spill the same amount, and the bucket travels far.",
+      "everyday_scene": "Two people carry a water bucket. The weaker one is assigned most of the weight and spills it within steps. Splitting money evenly is not fairness; split by who spills easily. The shaky carrier takes less, the steady one takes more, and both spill the same amount. But loading the steady carrier too heavily can slow the journey, and borrowing strength to move faster carries a financing cost.",
       "jargon_bridge": [
         {
           "plain": "The spill-prone carrier takes less",
           "term": "Risk contribution",
-          "role": "Each asset's true share of portfolio volatility"
+          "role": "Portfolio volatility is the square root of transposed weights times the covariance matrix times weights. Marginal risk contribution equals covariance times weights divided by portfolio volatility. Component risk contribution equals asset weight times marginal risk contribution, and percentage risk contribution equals component contribution divided by portfolio volatility. Component contributions sum exactly to portfolio volatility"
         },
         {
           "plain": "Both sides spill equally",
           "term": "Risk parity",
-          "role": "Equalize risk contributions, not capital weights"
+          "role": "Equalize percentage risk contributions rather than capital weights. Teaching assumptions: stocks have 16% annualized volatility, bonds 5%, and correlation is 0.20. A portfolio with 60% stocks and 40% bonds has about 10.2% volatility, with component contributions near 9.4 percentage points from stocks and 0.8 from bonds, roughly 92% versus 8% of risk rather than a 60-40 split"
         },
         {
           "plain": "The steady carrier takes more",
           "term": "Overweight low-volatility assets",
-          "role": "Bonds swing little, so they need more capital to balance"
+          "role": "Bonds usually need a larger capital weight to contribute the same risk. Unlevered risk parity can therefore be bond-heavy with lower expected return. Raising the volatility target often requires leverage, bringing financing interest, margin calls, and forced deleveraging risk"
         }
       ],
-      "mnemonic": "Equal money is not equal risk"
+      "mnemonic": "Equal money is not equal risk."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Allocate core by risk contribution; cap any asset at 40% of risk",
-          "Hold 15%-25% equity capital; bonds and commodities fill the risk budget",
-          "Recalculate volatility and correlation quarterly; rebalance beyond plus or minus 5%"
+          "Allocate by percentage risk contribution, cap any one asset at 40% of portfolio risk, and state target risk contributions for equities, bonds, commodities, and cash in advance. Estimate covariance from the prior 36 monthly returns with Ledoit-Wolf shrinkage, bound each asset between 5% and 60% of capital, normally keep equity capital between 15% and 25%, and never add bonds without limit merely to force equal risk",
+          "Accept lower volatility and lower expected return in the unlevered version. If leverage raises the annualized volatility target to 10%, cap gross exposure at 1.5 times net worth, charge financing cost daily on the borrowed portion at the actual rate, hold at least 20% of net worth in cash or short-term bonds for margin calls, and deleverage before rebalancing after a 10% portfolio drawdown",
+          "Recalculate volatility, correlation, and risk contributions quarterly. Rebalance when percentage risk contribution drifts more than 5 percentage points from target or capital weight drifts more than 5 percentage points. When 60-day stock-bond correlation stays above 0.50 for 20 consecutive sessions while inflation rises, cut the total risk budget instead of assuming bonds must hedge equities"
         ],
-        "metrics_threshold": "Green: single-asset risk share at or below 40%. Red: above 70%."
+        "metrics_threshold": "Green: single-asset risk contribution no higher than 40%, annualized portfolio volatility no higher than 10%, and gross exposure no higher than 1.5 times net worth. Yellow: single-asset risk contribution between 40% and 55%, or persistent stock-bond correlation above 0.50. Red: single-asset risk contribution above 70%, portfolio volatility above 14%, or margin buffer below 20% of net worth. Blind historical case: on December 31, 2021, set an unlevered teaching risk-parity portfolio at 20% equities, 60% bonds, and 20% gold, with no 2022 rebalancing, no financing cost, and zero intra-year turnover. Using approximate 2022 returns of -18.0% for equities with dividends, -17.8% for 10-year United States Treasuries, and 0.6% for gold gives about -14.2% for the year, versus about -18.0% for 60% equities and 40% bonds. Risk parity still loses heavily when inflation makes stocks and bonds fall together. Annual returns cannot establish intra-year maximum drawdown or realized volatility; live evaluation must calculate both from monthly or daily net asset values."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Buy straddles when volatility is extremely low, payoff at least 3:1",
-          "Bet on correlation mean reversion after stocks and bonds fall together, payoff at least 3:1"
+          "Low-volatility straddle: buy only when 30-day implied volatility is below its three-year 10th percentile, a defined catalyst falls within 30 days, and the straddle break-even move is smaller than the median move around comparable past events. Require expected payoff of at least 3 to 1 and count the full premium inside the risk cap",
+          "Correlation mean reversion: restore bond risk budget in tranches or buy defined-loss calls only after 60-day stock-bond correlation exceeds 0.80 and its three-year 95th percentile, year-over-year inflation falls for two consecutive months, and bond prices stop making new lows. Require expected payoff of at least 3 to 1"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
-        "invalidation": "Cut risk budget if rate regime flips and bond volatility doubles"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and speculative gross exposure is capped at 20% of net worth. Option premium is paid upfront with no margin leverage.",
+        "invalidation": "Reduce the risk budget and exit correlation-reversion trades if bond annualized volatility doubles from entry, stock-bond correlation remains above 0.80 for more than 60 trading days, inflation reaccelerates, or portfolio drawdown reaches 10%."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Fake Fairness Carrying Water",
-      "caption": "Capital splits 60/40; risk splits 90/10",
+      "title": "One Picture: The Fake Fairness of Carrying Water",
+      "caption": "Capital splits 60-40; risk splits about 92-8.",
+      "left_label": "Split by capital",
+      "right_label": "Split by risk",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Ninety percent spills from your side."
+          "bubble": "Ninety percent of risk is stocks."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "His bucket flipped. Parity walked far."
+          "bubble": "Inflation hit. Parity cut risk too."
         }
       ]
     }
