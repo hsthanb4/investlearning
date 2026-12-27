@@ -9,18 +9,18 @@
     "jargon_bridge": [
       {
         "plain": "过桥路费",
-        "term": "印花税与佣金",
-        "role": "每次买卖都要付的固定摩擦"
+        "term": "佣金、印花税与过户费",
+        "role": "佣金买卖双向收取，印花税只在卖出时收取，过户费按成交金额双向收取；小单还会撞上最低佣金"
       },
       {
         "plain": "被挤贵几毛",
-        "term": "滑点",
-        "role": "实际成交价比看到的价格更差"
+        "term": "价差与市场冲击滑点",
+        "role": "实际成交价差于决策价，包含买卖价差和订单推动价格的临时与永久冲击"
       },
       {
         "plain": "天天过桥",
-        "term": "高换手",
-        "role": "交易越频繁摩擦吃掉越多利润"
+        "term": "年换手率",
+        "role": "本课定义为全年买卖成交额绝对值之和除以两倍平均净值，即单边等值换手；10倍约等于完成10轮全仓往返"
       }
     ],
     "mnemonic": "天天换手交路费，利润全喂过桥费"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "年换手控制在二十次以内",
-        "回测单次成本至少按0.3%扣",
-        "涨停封板假设买不到不成交"
+        "采用2026年1月1日教学成本表并在实盘前按券商与交易所最新费率更新：买卖佣金均假设0.025%、单笔最低5元且已含经手费，卖出印花税0.05%，过户费双向各0.001%。1万元往返：买入5.10元、卖出10.10元，合计15.20元，即0.152%；100万元往返：买入260元、卖出760元，合计1,020元，即0.102%。本课0.3%明确指保守往返总摩擦上限，含显性费用、价差与滑点，不是单边费率",
+        "平方根冲击模型写明为临时冲击等于Y乘日波动率乘订单量除以20日平均成交量之平方根。Y为无量纲校准系数，教学基准0.5；日波动率2%、订单为平均成交量5%时，临时冲击约22.4个基点。永久冲击另按临时冲击一半建模，半价差单独计算，避免重复收费。每次回测同时报告半成本、基准成本和双倍成本结果",
+        "撮合规则预先声明：单根K线成交量上限为该K线实际成交量10%，不足部分只能部分成交；限价单按价格优先、时间优先排队。涨停封板买单和跌停封板卖单默认不成交，停牌不成交；当日买入股票受T+1限制不得当日卖出。主板、创业板、科创板、北交所及风险警示股票分别使用其当日涨跌幅限制。拆股、分红和配股按除权除息规则调整持仓与成本。未成交订单默认当日收盘取消，次日须重新生成信号，不得自动沿用旧价格"
       ],
-      "metrics_threshold": "绿灯扣成本后仍盈利，红灯靠零成本才盈利"
+      "metrics_threshold": "绿灯：双倍成本压力下样本外净收益仍为正、容量内单根K线参与率不超过10%、未成交规则完整。红灯：只有零成本或基准成本才盈利。合成教学案例而非真实回测：年单边等值换手10倍，毛收益12.0%，显性费用拖累1.02个百分点，价差与冲击拖累1.80个百分点，净收益9.18%；半成本净收益10.59%，双倍成本净收益6.36%。假设毛收益最大回撤14.0%、净收益最大回撤15.2%，容量上限为单股20日平均成交量5%且单根K线参与率不超过10%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "预期涨幅远大于三倍摩擦才出手",
-        "流动性好且价差小的标的才试"
+        "预期收益至少为往返总摩擦3倍才出手；小单先检查最低佣金是否把实际费率推高，涨停封板、停牌或队列位置无法确认时不假设成交",
+        "只试流动性充足且价差小的标的，订单不超过20日平均成交量5%、单根K线参与率不超过10%；部分成交后按实际持仓重新计算风险，不追补至原计划仓位"
       ],
-      "risk_cap": "单笔亏损不超过总净值1.5%，不用杠杆",
-      "invalidation": "扣真实成本后收益转负立即停用"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，不用杠杆，不用未确认借券做空。",
+      "invalidation": "扣真实费用、价差与冲击后样本外收益转负，或实际滑点连续20笔超过模型预测两倍，立即停用并重新校准。"
     }
   },
   "war_story": {
@@ -390,12 +390,14 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：过桥费",
-    "caption": "选股没错，路费交到破产",
+    "caption": "选股没错，路费也能吃掉利润。",
+    "left_label": "天天过桥",
+    "right_label": "先算全部摩擦",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目贪婪",
         "bubble": "天天换手抓涨停！"
       },
       {
@@ -406,9 +408,9 @@
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "成本复盘",
         "mood": "真相反转",
-        "bubble": "他喂桥腰斩，我低频剩九成。"
+        "bubble": "毛收益还在，净收益缩水。"
       }
     ]
   },
@@ -428,21 +430,21 @@
       "jargon_bridge": [
         {
           "plain": "Bridge toll",
-          "term": "Stamp tax and commission",
-          "role": "Fixed friction on every buy and sell"
+          "term": "Commission, stamp duty, and transfer fee",
+          "role": "Commission applies to buys and sells, stamp duty applies only to sales, transfer fees apply both ways, and small orders can hit minimum commission"
         },
         {
           "plain": "Nudged a little worse",
-          "term": "Slippage",
-          "role": "Actual fill is worse than the screen price"
+          "term": "Spread and market-impact slippage",
+          "role": "The fill is worse than the decision price because of bid-ask spread plus temporary and permanent price impact"
         },
         {
           "plain": "Crossing daily",
-          "term": "High turnover",
-          "role": "More trades, more friction eating profit"
+          "term": "Annual turnover",
+          "role": "Defined here as total absolute buy and sell notional divided by twice average net worth, a one-way-equivalent measure; 10 times approximates ten full round trips"
         }
       ],
-      "mnemonic": "Trade every day, tolls take their pay"
+      "mnemonic": "Trade every day, tolls take their pay."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Keep yearly turnover under twenty",
-          "Charge at least 0.3% per round trip",
-          "Assume limit-lock days do not fill"
+          "Use this teaching cost schedule dated 2026-01-01 and refresh it from broker and exchange schedules before live trading: buy and sell commission each assumed at 0.025% with a 5 yuan minimum and handling fees included, sell-side stamp duty 0.05%, transfer fee 0.001% each way. A 10,000 yuan round trip costs 5.10 yuan to buy and 10.10 yuan to sell, totaling 15.20 yuan or 0.152%. A 1,000,000 yuan round trip costs 260 yuan to buy and 760 yuan to sell, totaling 1,020 yuan or 0.102%. The lesson's 0.3% is a conservative round-trip total-friction cap including explicit fees, spread, and slippage, not a one-way rate",
+          "State square-root impact as temporary impact equals Y times daily volatility times the square root of order size divided by 20-day average volume. Y is a dimensionless calibration coefficient with teaching baseline 0.5; at 2% daily volatility and order size equal to 5% of average volume, temporary impact is about 22.4 basis points. Model permanent impact separately at half of temporary impact and charge half-spread separately to avoid double counting. Report half-cost, base-cost, and double-cost results in every backtest",
+          "Declare matching rules in advance: fills in one bar cannot exceed 10% of that bar's actual volume, so insufficient liquidity means partial fills. Limit orders follow price priority then time priority. Buy orders locked at limit-up and sell orders locked at limit-down do not fill by default; halted names do not fill. Shares bought today cannot be sold today under T+1. Apply the board-specific daily price limit for main board, ChiNext, STAR Market, Beijing Stock Exchange, and risk-warning shares. Adjust holdings and cost for splits, dividends, and rights issues on ex-dates. Unfilled orders cancel at the close by default; next-day trading requires a fresh signal, never automatic reuse of stale prices"
         ],
-        "metrics_threshold": "Green: profitable after costs. Red: needs zero cost"
+        "metrics_threshold": "Green: out-of-sample net return remains positive under double costs, bar participation stays within 10%, and unfilled-order rules are complete. Red: profitability requires zero or only base costs. Synthetic teaching case, not a real backtest: annual one-way-equivalent turnover is 10 times, gross return 12.0%, explicit-fee drag 1.02 percentage points, spread and impact drag 1.80 percentage points, and net return 9.18%. Half-cost net return is 10.59%; double-cost net return is 6.36%. Assume gross maximum drawdown of 14.0% and net maximum drawdown of 15.2%. Capacity is capped at 5% of each stock's 20-day average volume and 10% participation in any single bar."
       },
       "spec_20": {
-        "title": "20% measured high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Act only if expected move dwarfs friction",
-          "Trade only liquid, tight-spread names"
+          "Act only when expected return is at least three times round-trip total friction. Check whether minimum commission raises the effective rate on small orders, and never assume fills during limit-up locks, halts, or unverifiable queue positions",
+          "Trade only liquid, tight-spread names. Cap orders at 5% of 20-day average volume and 10% participation in any single bar; after a partial fill, recalculate risk from the actual position instead of chasing the original target"
         ],
-        "risk_cap": "Max loss 1.5% of net worth, no leverage",
-        "invalidation": "Stop if returns turn negative after real costs"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. No leverage and no shorting with unconfirmed borrow.",
+        "invalidation": "Stop and recalibrate if out-of-sample return turns negative after real fees, spread, and impact, or if realized slippage exceeds twice model prediction for 20 consecutive trades."
       }
     },
     "war_story": {
@@ -809,7 +811,9 @@
     ],
     "comic_panel": {
       "title": "One Picture: Bridge Tolls",
-      "caption": "Right stocks, ruined by tolls.",
+      "caption": "Right stocks can still lose to friction.",
+      "left_label": "Crosses every day",
+      "right_label": "Counts every toll",
       "panels": [
         {
           "panel": 1,
@@ -825,9 +829,9 @@
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Cost review",
           "mood": "Reversal",
-          "bubble": "He fed the bridge; I kept ninety."
+          "bubble": "Gross gain stayed. Net gain shrank."
         }
       ]
     }
