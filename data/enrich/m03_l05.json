@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "相对估值法与周期股博弈",
   "feynman": {
-    "hook_question": "最便宜的时候，为何恰恰是山顶？",
-    "everyday_scene": "卖西瓜的摊子夏天一天赚平时十倍，旁人按夏天收入算这摊子便宜极了抢着买。冬天一到没人吃瓜，收入雪崩，买摊子的人才发现便宜是按最旺季算的假象。",
+    "hook_question": "最便宜的时候，为何可能恰恰是山顶？",
+    "everyday_scene": "卖西瓜的摊子夏天一天赚平时十倍，旁人按夏天收入算这摊子便宜极了，抢着买。聪明人先算账：若旺季利润是正常年份的十倍，摊子按旺季利润三倍卖出，其实等于按正常利润三十倍卖出。冬天一到收入雪崩，买家才发现便宜是旺季制造的假象。",
     "jargon_bridge": [
       {
         "plain": "按旺季收入算便宜",
         "term": "周期顶低市盈率陷阱",
-        "role": "利润在顶峰时倍数最低最危险"
+        "role": "高峰利润为正常利润十倍时，3倍高峰市盈率等于30倍正常化市盈率；必须用完整周期平均利润重算"
       },
       {
         "plain": "不同摊子不同尺子",
         "term": "估值乘数决策树",
-        "role": "银行看净资产科技看销售额"
+        "role": "银行主要看市净率相对可持续ROE与资产质量；市销率必须结合毛利率与现金转换率，低市销率可能只是低毛利"
       },
       {
         "plain": "便宜还要长得快",
-        "term": "PEG性价比",
-        "role": "倍数除增速小于1才划算"
+        "term": "PEG",
+        "role": "PEG=市盈率/EPS增速百分点数，如20倍市盈率配20%增速等于1；PEG低于1不自动划算，还要查现金流、杠杆与增速可持续性"
       }
     ],
-    "mnemonic": "周期顶上倍数低，巨亏大底才是机"
+    "mnemonic": "旺季三倍莫欢喜，正常利润三十倍"
   },
   "interactive_toy": {
     "archetype": "quadrant_clock",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "成熟消费倍数合理且增速匹配入底仓",
-        "银行只看净资产配资产回报率",
-        "周期股不进底仓只做投机仓"
+        "成熟消费股用市盈率配增速分档：EPS增速≥10%且市盈率≤15倍、或PEG≤1.0且自由现金流转换率≥0.8、ROIC>WACC时可入底仓；PEG 1.0-1.5只小仓观察；市盈率>25倍而EPS增速<15%不入底仓",
+        "银行以市净率相对可持续ROE定价并查资产质量：ROE≥15%时市净率≤1.5倍，ROE 10%-15%时市净率≤1.0倍，ROE<8%时市净率≤0.7倍且须不良率<2%、拨备覆盖率>150%、核心一级资本充足率>10%；ROA只作辅助，不能替代ROE与资产质量",
+        "周期股不按高峰利润入底仓：先用完整周期平均利润算正常化市盈率，并查低谷期资产负债表生存力与潜在稀释；正常化市盈率>15倍或低谷需大额增发续命者直接排除"
       ],
-      "metrics_threshold": "绿灯：性价比小于1；红灯：周期顶低倍数"
+      "metrics_threshold": "绿灯：消费股PEG≤1.0且现金转换率≥0.8，或银行市净率与可持续ROE匹配且资产质量达标。黄灯：PEG 1.0-1.5，或银行ROE 8%-10%且市净率接近1倍，只观察。红灯：高峰利润算出低市盈率但正常化市盈率>20倍，或PEG<1却靠不可持续增速、低毛利市销率与弱现金流支撑。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "全行业巨亏大底分批埋伏周期股",
-        "景气顶倍数3倍时买看跌期权"
+        "周期低谷埋伏须同时满足：正常化市盈率≤10倍、按中周期EBITDA算净债务/EBITDA≤3.0、现金与授信可覆盖至少24个月低谷支出、预计股本稀释≤10%，且行业产能出清或价格已见底信号；满足后分批，单股≤总净值5%",
+        "景气顶对冲不能只看3倍高峰市盈率：须正常化市盈率≥25倍、产品价格或利润率已现拐点且有明确催化剂，才考虑买入看跌期权；行权价选现价下方10%-20%，到期6-12个月，隐含波动率分位<70，权利金≤总净值0.5%"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权限定最大亏损",
-      "invalidation": "产品价格继续新高且利润兑现，空头离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%。看跌期权只买限定亏损合约，权利金≤总净值0.5%，避免临近到期与隐含波动率分位≥70时追买；裸空须先确认借券、费率、召回条款与回补流动性，仓位≤总净值2.5%，股价逆行15%立即离场。",
+      "invalidation": "产品价格继续新高、正常化利润被上修且现金流兑现，或催化剂到期未兑现、隐含波动率骤降侵蚀期权价值时，空头与看跌期权离场；周期低谷仓若流动性跑道跌破12个月或被迫大额增发，立即退出。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：旺季西瓜摊",
-    "caption": "旺季便宜是陷阱，淡季才是机会",
+    "caption": "高峰利润十倍于正常年份时，3倍高峰市盈率等于30倍正常化市盈率",
+    "left_label": "旺季低倍数",
+    "right_label": "正常化倍数",
     "panels": [
       {
         "panel": 1,
@@ -402,7 +404,7 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "这是景气顶峰。"
+        "bubble": "旺季十倍，实为三十倍。"
       },
       {
         "panel": 3,
@@ -423,26 +425,26 @@
   "en": {
     "title": "Relative Multiples & Cyclical Stock Inversion",
     "feynman": {
-      "hook_question": "When it looks cheapest, why is that usually the peak?",
-      "everyday_scene": "A watermelon stall earns ten times normal income in summer. Bystanders value it on summer earnings, call it dirt cheap, and rush to buy. Winter arrives, nobody eats watermelon, income collapses, and buyers realize cheapness was a peak-season illusion.",
+      "hook_question": "When it looks cheapest, why might that be the peak?",
+      "everyday_scene": "A watermelon stall earns ten times its normal income in summer. Bystanders value it on summer earnings, call it dirt cheap, and rush to buy. A careful buyer does the arithmetic first: if peak profit is ten times normal profit, a price of 3 times peak earnings is really 30 times normalized earnings. Winter arrives, income collapses, and buyers discover that cheapness was a peak-season illusion.",
       "jargon_bridge": [
         {
           "plain": "Cheap on peak-season earnings",
           "term": "Low P/E trap at cycle peaks",
-          "role": "Multiples look lowest and most dangerous when profits peak"
+          "role": "When peak earnings are ten times normal earnings, 3 times peak earnings equals 30 times normalized earnings; always recalculate on through-cycle average earnings"
         },
         {
           "plain": "Different stalls, different rulers",
           "term": "Valuation multiple decision tree",
-          "role": "Banks by net assets, tech by sales"
+          "role": "Frame banks mainly by price-to-book versus sustainable ROE and asset quality; sales multiples require gross-margin and cash-conversion context because a low price-to-sales ratio may simply mean low margins"
         },
         {
           "plain": "Cheap must also grow fast",
-          "term": "PEG value-for-growth",
-          "role": "Multiple divided by growth below 1 is worthwhile"
+          "term": "PEG ratio",
+          "role": "PEG = P/E divided by EPS growth in percentage points, so a 20 times P/E with 20% growth equals 1; PEG below 1 is not automatically worthwhile without checking cash flow, leverage, and growth durability"
         }
       ],
-      "mnemonic": "Buy the losses, sell the party"
+      "mnemonic": "Three times peak can mean thirty normalized; check the cycle before you prize it."
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Mature consumer names enter core only at fair multiples matching growth",
-          "Banks judged only by net assets paired with return on assets",
-          "Cyclicals never enter core; speculation only"
+          "Band mature consumer stocks by P/E versus growth: core-eligible when EPS growth is at least 10% with P/E no more than 15 times, or PEG no more than 1.0 with free-cash-flow conversion at least 0.8 and ROIC above WACC; PEG of 1.0-1.5 is watch-only or small, and P/E above 25 times with EPS growth below 15% is excluded",
+          "Price banks by price-to-book against sustainable ROE, then verify asset quality: P/B no more than 1.5 times when ROE is at least 15%, no more than 1.0 times when ROE is 10%-15%, and no more than 0.7 times when ROE is below 8% plus non-performing loans below 2%, provision coverage above 150%, and core tier 1 capital above 10%. ROA is only a supporting check, never a substitute for ROE and asset quality",
+          "Never admit cyclicals to the core on peak earnings: calculate normalized P/E on through-cycle average earnings and test trough balance-sheet survival and dilution risk; exclude normalized P/E above 15 times or any company likely to need a large equity raise to survive the trough"
         ],
-        "metrics_threshold": "Green: PEG below 1. Red: low multiples at cycle peaks."
+        "metrics_threshold": "Green: consumer PEG no more than 1.0 with cash conversion at least 0.8, or bank P/B matched to sustainable ROE with asset-quality gates passed. Amber: PEG of 1.0-1.5, or bank ROE of 8%-10% near 1.0 times book; watch only. Red: low peak-earnings P/E but normalized P/E above 20 times, or PEG below 1 supported only by unsustainable growth, low-margin sales multiples, and weak cash flow."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Scale into cyclicals at whole-industry huge-loss bottoms",
-          "Buy puts when cycle-peak multiples hit 3x"
+          "Buy cyclical troughs only when all gates pass: normalized P/E no more than 10 times, net debt / mid-cycle EBITDA no more than 3.0, cash plus committed facilities cover at least 24 months of trough spending, expected share dilution no more than 10%, and industry capacity exit or price-bottoming evidence is visible; then scale in with one stock capped at 5% of net worth",
+          "Hedge cycle peaks only beyond the headline 3 times peak earnings: require normalized P/E of at least 25 times, a visible turn in product price or margins, and a defined catalyst before buying puts with strikes 10%-20% below spot, expiry of 6-12 months, implied-volatility percentile below 70, and premium no more than 0.5% of net worth"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; options cap maximum loss",
-        "invalidation": "Exit shorts if product prices make new highs with profits delivering"
+        "risk_cap": "Maximum loss per trade is 1.5% of net worth. Use only defined-loss long puts with premium no more than 0.5% of net worth, avoiding near-expiry contracts and implied-volatility percentiles at or above 70. Any naked short requires confirmed borrow, fee, recall terms, and cover liquidity, is capped at 2.5% of net worth, and exits immediately on a 15% adverse move.",
+        "invalidation": "Exit shorts and puts if product prices make new highs, normalized earnings are revised upward with cash flow delivering, the catalyst window expires unconfirmed, or collapsing implied volatility destroys option value. Exit cyclical trough positions immediately if liquidity runway falls below 12 months or a large dilutive equity raise becomes necessary."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Peak-Season Watermelon Stall",
-      "caption": "Peak-season cheapness traps; off-season is opportunity",
+      "title": "One Picture: Peak-Season Watermelon Stall",
+      "caption": "When peak earnings are ten times normal, 3 times peak earnings equals 30 times normalized earnings",
+      "left_label": "Peak-season multiple",
+      "right_label": "Normalized multiple",
       "panels": [
         {
           "panel": 1,
@@ -821,7 +825,7 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "This is the cycle peak."
+          "bubble": "Peak tenfold means thirty normalized."
         },
         {
           "panel": 3,
