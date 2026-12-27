@@ -5,25 +5,25 @@
   "title_zh": "国债收益率曲线与利差倒挂",
   "feynman": {
     "hook_question": "借十年比借两年还便宜，啥信号？",
-    "everyday_scene": "村口老王开借贷摊，平时借得越久利息越高。忽然他把十年借条的利息压得比两年还低，老手一看就懂：他笃定过两年村里要闹灾，到时大家抢着借长钱避险。价格反常，预言灾年。",
+    "everyday_scene": "村口老王开借贷摊，平时借得越久利息越高。忽然十年借条利息低于两年。老手不会断言灾年必到，只会追问：市场是否预期未来短期利率下降，或者大家愿意少收一点利息也要持有更安全的长期借条？价格反常是警告，不是预言书。",
     "jargon_bridge": [
       {
         "plain": "借十年利息更低",
         "term": "收益率曲线倒挂",
-        "role": "长端低于短端，衰退预警信号"
+        "role": "10年期减2年期利差与10年期减3个月利差是两个不同指标，须分别报告。日度收盘为负只是一日倒挂；本课把月平均利差低于0且连续至少3个月定义为持续倒挂，并同时报告最深月平均值。衰退观察期为信号后6至24个月，超过24个月仍无衰退记为误报或超长领先"
       },
       {
         "plain": "老王压低长借利息",
-        "term": "长债抢购压低长端",
-        "role": "机构锁定收益，预判未来降息"
+        "term": "预期短期利率加期限溢价",
+        "role": "长期收益率主要反映未来短期利率的平均预期加期限溢价。预期降息会压低长端，安全资产需求和央行购债也可压缩期限溢价；不能说借款人抢着锁定长期资金会机械造成倒挂，借款需求增加反而可能推高长端收益率"
       },
       {
         "plain": "灾年真来了",
-        "term": "牛市陡峭化转正",
-        "role": "利差转正时衰退与暴跌常至"
+        "term": "牛陡与熊陡",
+        "role": "牛市陡峭化是短期收益率下降快于长期收益率，常见于降息预期升温；熊市陡峭化是长期收益率上升快于短期收益率，常见于通胀、供给或期限溢价上升。利差转正只改变风险状态，不证明衰退或暴跌已经到来"
       }
     ],
-    "mnemonic": "倒挂不跌转正跌，牛陡杀机最致命"
+    "mnemonic": "倒挂是警告，转正看失业"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "倒挂期底仓不超70%，留足现金",
-        "利差转正+失业率上行，底仓降至50%",
-        "倒挂超12个月逐步增配长债对冲"
+        "指标口径固定：10年期减2年期用FRED的T10Y2Y日度收盘，10年期减3个月用T10Y3M日度收盘；持续倒挂要求任一指标月平均低于0且连续至少3个月，并记录最深值。教学逻辑回归以未来12个月衰退概率为因变量、10年期减3个月利差百分点为自变量，概率等于1除以1加自然指数负的括号负0.85减1.01乘利差；训练样本为1960年1月至2019年12月月度数据，2020年以后只作样本外观察。该系数是教学近似，实盘前须用当时可得数据重新估计并公布标准误",
+        "样本外纪律：1966年信用紧缩、2019年短暂倒挂后疫情冲击和2022至2024年长倒挂后24个月内未出现美国衰退，说明误报、外部冲击和超长领先都真实存在；报告时必须分开统计真阳性、误报、漏报、领先月数中位数和四分位区间，不能只展示成功案例。持续倒挂时80%底仓内部股票不超过70%、临时现金至少10%，投机袖单列",
+        "利差由持续倒挂转正后，若3个月平均失业率较此前12个月最低3个月平均值上升至少0.5个百分点，或美联储已开始降息且失业率继续上升，则底仓内部股票降至50%、临时现金升至30%。长债对冲只用久期15至20年的高质量国债，底仓内部上限20%，并计入利率上升时久期乘收益率升幅的近似损失。重新入场要求10年期减2年期利差连续20个交易日高于50个基点且3个月平均失业率连续2个月不上升，随后每次恢复15个百分点；每次调仓成本假设0.10%，滑点假设0.05%"
       ],
-      "metrics_threshold": "绿灯利差>50bp，红灯转正且降息启动"
+      "metrics_threshold": "绿灯：10年期减2年期利差连续20个交易日高于50个基点且失业率稳定。黄灯：月平均利差连续3个月低于0。红灯：持续倒挂后转正，同时失业率触发上升0.5个百分点或降息与失业上升并存。盲测案例：2024年10月4日10年期减2年期利差约正5个基点，标普500收盘5751.07点；当时只知道倒挂刚结束、失业率尚未形成衰退确认，因此不把转正本身当崩盘信号。教学看跌期权到期日为2025年3月21日、行权价约5460点，标普500当日收盘5667.56点，高于行权价，期权到期作废；权利金预算上限为净值0.75%，该损失是防守成本而非模型失败的掩盖项。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "倒挂末日逼空期小仓跟随强势股，止损贴身",
-        "转正初期买入看跌期权博衰退暴跌"
+        "持续倒挂但失业率未触发、盈利预期未下修时，只小仓跟随强势股，止损贴身且目标收益至少为止损距离3倍；倒挂本身不构成做空理由",
+        "持续倒挂后牛市陡峭化转正，同时失业率触发上升0.5个百分点或降息与失业上升并存时，买入150至210天到期的看跌期权，行权价约为现价95%，单次权利金不超过净值0.75%，12个月滚动权利金不超过净值1.5%，禁止裸卖期权"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，期权只买限定亏损合约",
-      "invalidation": "利差重新走阔且盈利上修，立即离场"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%；期权只买限定亏损合约，权利金计入同一上限。",
+      "invalidation": "利差连续20个交易日高于50个基点、失业率连续2个月不上升且盈利预期上修，或看跌期权催化剂到期未兑现时立即离场。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：乌云与暴雨",
-    "caption": "看倒挂清仓的人踏空，看转正的人逃顶",
+    "caption": "倒挂先降风险，转正再看失业与降息。",
+    "left_label": "倒挂就清仓",
+    "right_label": "分阶段防守",
     "panels": [
       {
         "panel": 1,
@@ -402,7 +404,7 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "倒挂不跌，转正才逃。"
+        "bubble": "先降仓，转正看失业。"
       },
       {
         "panel": 3,
@@ -424,25 +426,25 @@
     "title": "Treasury Yield Curve & Inversion Recession Models",
     "feynman": {
       "hook_question": "Why would borrowing for ten years cost less than borrowing for two?",
-      "everyday_scene": "A village lender normally charges more for longer loans. One day he cuts the ten-year rate below the two-year rate. Veterans understand instantly: he expects hard times within two years, when everyone will rush to lock in long-term money for safety. That backwards price is his forecast: hard times are coming.",
+      "everyday_scene": "A village lender normally charges more for longer loans. One day the ten-year rate falls below the two-year rate. A veteran does not declare disaster certain; he asks whether the market expects future short-term rates to fall, or whether buyers accept less interest for the safety of a long-term claim. A backwards price is a warning, not a prophecy.",
       "jargon_bridge": [
         {
           "plain": "Ten-year borrowing is cheaper",
           "term": "Yield curve inversion",
-          "role": "Long yields below short yields warn of recession"
+          "role": "The 10-year minus 2-year spread and the 10-year minus 3-month spread are different indicators and must be reported separately. A negative daily close is only a one-day inversion; this lesson defines persistent inversion as a monthly-average spread below zero for at least three consecutive months, with the deepest monthly average disclosed. The recession watch window is 6 to 24 months after the signal, and no recession within 24 months counts as a false positive or excessively long lead"
         },
         {
           "plain": "Lender cuts long-term rates",
-          "term": "Long-end compression",
-          "role": "Long-bond buying locks in yields and bets on future rate cuts"
+          "term": "Expected short rates plus term premium",
+          "role": "A long yield mainly reflects the average expected path of future short rates plus a term premium. Expected rate cuts can pull the long end down, while safe-asset demand and central-bank purchases can compress term premium. Borrowers rushing to lock in long-term funding do not mechanically cause inversion; stronger borrowing demand can instead push long yields up"
         },
         {
           "plain": "Rates fall fast as trouble hits",
-          "term": "Bull steepening back to positive",
-          "role": "Recession and market crashes often follow re-steepening"
+          "term": "Bull steepening versus bear steepening",
+          "role": "Bull steepening means short yields fall faster than long yields, often as rate-cut expectations rise. Bear steepening means long yields rise faster than short yields, often through inflation, bond supply, or higher term premium. A spread turning positive changes the risk state; it does not prove recession or a crash has arrived"
         }
       ],
-      "mnemonic": "Inversion warns, re-steepening storms"
+      "mnemonic": "Inversion warns; re-steepening checks jobs."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Cap the core at 70% during inversion and keep ample cash",
-          "Cut the core to 50% if spread turns positive and unemployment rises",
-          "After 12 months inverted, gradually add long bonds as a hedge"
+          "Fix the measurement rules: use FRED T10Y2Y daily closes for the 10-year minus 2-year spread and T10Y3M daily closes for the 10-year minus 3-month spread. Persistent inversion requires either monthly-average spread below zero for at least three consecutive months, with the deepest value recorded. The teaching logistic model estimates recession probability over the next 12 months from the 10-year minus 3-month spread in percentage points as 1 divided by 1 plus the exponential of minus the quantity negative 0.85 minus 1.01 times spread. Its training sample is monthly data from January 1960 through December 2019, with 2020 onward reserved for out-of-sample observation; coefficients are a teaching approximation and must be re-estimated with data available at decision time, with standard errors disclosed, before live use",
+          "Apply out-of-sample discipline: the 1966 credit crunch, the brief 2019 inversion followed by a pandemic shock, and the long 2022 to 2024 inversion without a United States recession within 24 months show that false positives, external shocks, and very long leads are real. Report true positives, false positives, misses, median lead time, and interquartile lead-time range separately instead of showcasing only successes. During persistent inversion, cap equities at 70% inside the 80% core, hold at least 10% temporary cash, and keep the speculative sleeve separate",
+          "After persistent inversion turns positive, cut equities inside the core to 50% and raise temporary cash to 30% only if the three-month average unemployment rate has risen at least 0.5 percentage point from its lowest prior 12-month three-month average, or the Federal Reserve has begun cutting while unemployment keeps rising. Long-bond hedges use high-quality government bonds with duration of 15 to 20 years, capped at 20% inside the core, with approximate loss equal to duration times yield increase. Re-enter only after the 10-year minus 2-year spread stays above 50 basis points for 20 consecutive sessions and the three-month average unemployment rate does not rise for two consecutive months, restoring 15 percentage points at a time. Assume 0.10% transaction cost and 0.05% slippage per rebalance"
         ],
-        "metrics_threshold": "Green: spread above 50bp. Red: positive spread plus rate cuts starting."
+        "metrics_threshold": "Green: 10-year minus 2-year spread above 50 basis points for 20 consecutive sessions with stable unemployment. Yellow: monthly-average spread below zero for three consecutive months. Red: re-steepening after persistent inversion together with a 0.5-percentage-point unemployment trigger, or rate cuts alongside rising unemployment. Blind case: on October 4, 2024, the 10-year minus 2-year spread was about plus 5 basis points and the S&P 500 closed at 5,751.07. At that date inversion had only just ended and unemployment had not confirmed recession, so re-steepening alone was not treated as a crash signal. A teaching put expiring March 21, 2025 with strike near 5,460 expired worthless because the S&P 500 closed at 5,667.56 that day; the premium budget cap was 0.75% of net worth, recorded openly as defense cost rather than hidden model failure."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Small long in leaders during the final melt-up, with a tight stop",
-          "Buy puts early in re-steepening to bet on recession downside"
+          "During persistent inversion without an unemployment trigger or earnings downgrades, follow leaders only in small size with a tight stop and target gain at least three times stop distance; inversion alone is not a short signal",
+          "After bull steepening from persistent inversion, buy puts with 150 to 210 days to expiry and strike near 95% of spot only when unemployment triggers a 0.5-percentage-point rise or rate cuts coincide with rising unemployment. Cap premium at 0.75% of net worth per entry and 1.5% across rolls over 12 months; never sell naked options"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; buy only defined-loss options",
-        "invalidation": "Exit if spread widens healthily and earnings estimates rise"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. Use only defined-loss options, with premium counted inside the same cap.",
+        "invalidation": "Exit immediately if the spread stays above 50 basis points for 20 consecutive sessions, unemployment does not rise for two consecutive months while earnings estimates improve, or the put catalyst window expires unconfirmed."
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "Storm Clouds vs. Downpour",
-      "caption": "Selling the warning misses gains; escaping the re-steepening saves capital.",
+      "title": "One Picture: Storm Clouds vs. Downpour",
+      "caption": "Reduce risk on inversion; check jobs after re-steepening.",
+      "left_label": "Sells everything",
+      "right_label": "Defends in stages",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Inversion warns. I escape on re-steepening."
+          "bubble": "Trim first. Jobs decide next."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "He sold early, then got trapped. I got out in time."
+          "bubble": "He sold early, then got trapped."
         }
       ]
     }
