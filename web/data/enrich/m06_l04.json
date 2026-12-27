@@ -4,23 +4,23 @@
   "version": 2,
   "title_zh": "尾部风险度量 (CVaR) 与回撤熔断",
   "feynman": {
-    "hook_question": "模型说万年一遇，为何几个月就穿仓？",
-    "everyday_scene": "水库管理员只看平时水位，说堤坝万无一失。老手却问：真来百年洪水，堤外会淹多深？平时再稳没用，要提前算最惨那几天平均淹多少，并备好泄洪闸。",
+    "hook_question": "模型说极罕见，为何几个月就穿仓？",
+    "everyday_scene": "水库管理员只看平时水位，说堤坝万无一失。老手却问：真来大洪水，堤外会淹多深？平时再稳没用，要提前算最惨那几天平均淹多少，并备好泄洪闸。闸门能减小损失，但洪水瞬间漫堤或闸门打不开时，谁也不能保证不淹。",
     "jargon_bridge": [
       {
         "plain": "平时水位线",
         "term": "VaR",
-        "role": "只报门槛，不报门槛外亏多深"
+        "role": "先定符号：损失L取正数。给定持有期与置信水平α，VaR是损失分布的α分位数，即损失不超过该门槛的概率至少为α。它只报门槛，不报越过门槛后亏多深"
       },
       {
         "plain": "最惨几天平均淹多深",
-        "term": "CVaR",
-        "role": "极端日子的平均期望损失深度"
+        "term": "CVaR / Expected Shortfall",
+        "role": "CVaR也叫预期短缺ES，等于损失达到或超过VaR时的平均损失。教学例：100天里最差5天损失分别为4%、5%、6%、8%、12%，95% VaR门槛为4%，95% ES为五者平均7%。在损失可积等条件下，ES满足单调性、平移不变性、正齐次性与次可加性，因此是一致性风险度量；VaR一般不保证次可加性"
       },
       {
         "plain": "提前备好泄洪闸",
         "term": "回撤熔断",
-        "role": "触线机械降仓，阻断穿仓"
+        "role": "净值从历史最高水位回撤达到预设线时机械降仓。它只能降低后续暴露，不能保证阻断穿仓：价格跳空、停牌、流动性消失或市场关闭时，实际成交可能远差于触发价"
       }
     ],
     "mnemonic": "别问多罕见，要问多惨烈"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓按最惨5%平均亏损定仓位，上限15%",
-        "回撤达8%降仓三分之一，12%再降一半",
-        "杠杆总敞口≤净值1.5倍，尾部对冲常备"
+        "统一熔断档位：以每日收盘净值的历史最高水位为基准，回撤达到5%时把风险敞口降至原来的一半；回撤达到10%时退出投机仓并把核心风险敞口降至原来的四分之一。旧版8%与12%档位废止，全部材料只保留5%与10%两档",
+        "按ES定仓：先算每单位敞口在10日期、97.5%置信水平下的ES，仓位上限等于ES风险预算除以单位ES。底仓ES风险预算不超过净值3%，总敞口不超过净值1.5倍；压力测试须同时假设隔夜跳空10%、买卖价差扩大至正常水平5倍、20%持仓三天无法成交，压力损失超过净值8%时继续降仓",
+        "执行与再入场：触发后下一交易时段用限价单分批执行，单日成交不超过该资产20日平均成交量10%，无法成交部分按未降仓处理并继续计入风险。回撤收窄至2.5%以内、价格重新站上20日均线且连续5个交易日不再创新低后，才分两次恢复敞口，避免刚降仓又追回的反复打脸"
       ],
-      "metrics_threshold": "绿灯：极端平均亏损≤15%；红灯：>30%"
+      "metrics_threshold": "绿灯：10日期97.5% ES≤净值3%、回撤<5%。黄灯：回撤5%至10%，风险敞口减半。红灯：回撤≥10%、压力损失>净值8%，或关键持仓无法成交。带日期的盲测教学案例：2024年1月2日净值高水位100，1月31日跌至94触发减半；2月29日未降仓净值反弹至97，降仓组合约95.5；3月29日未降仓净值跌至89，降仓组合约91.6，少亏2.6个百分点；4月30日未降仓净值冲至104，降仓组合约99.3，反复打脸成本约4.7个百分点。熔断买的是生存概率，不是免费保险。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "波动率极低时买尾部看跌期权，赔率≥3:1",
-        "熔断踩踏后错杀资产分批低吸，赔率≥3:1"
+        "尾部看跌期权：买入行权价为现价90%、到期3个月的指数看跌期权，名义本金不超过净值100%，单季权利金预算不超过净值0.50%，全年不超过2%。到期前30天或行权价偏离现价超过15%时滚动；到期时标的下跌10%、20%、30%的内在价值分别为名义本金的0%、10%、20%，扣除0.50%权利金后净收益约为-0.50%、9.50%、19.50%，不预先宣称固定赔率",
+        "熔断踩踏后错杀低吸：回撤熔断触发后不立即抄底；等价格连续5个交易日不再创新低、成交量回到20日均量1.5倍以内、ES风险预算重新有空间时分三批买入，每批不超过投机仓三分之一，预期赔率至少3比1"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，期权权利金先付清不加杠杆",
-      "invalidation": "回撤触熔断线无条件降仓，不讨论"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，尾部期权全年权利金≤总净值2%；权利金预付，不加杠杆，回撤达到10%时投机仓全部退出。",
+      "invalidation": "回撤达到5%先减半风险敞口，达到10%退出投机仓；若跳空或停牌导致无法执行，按实际可成交价格重新计算ES与压力损失，不假设熔断价必然成交。"
     }
   },
   "war_story": {
@@ -391,12 +391,14 @@
   "comic_panel": {
     "title": "一图秒懂：水位线与洪水",
     "caption": "平时水位稳，洪水淹多深？",
+    "left_label": "只看门槛",
+    "right_label": "看门槛外深度",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目",
-        "bubble": "模型说万年一遇！"
+        "bubble": "模型说极罕见！"
       },
       {
         "panel": 2,
@@ -408,7 +410,7 @@
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "堤垮了，备闸的活着。"
+        "bubble": "备闸少亏了，没人保证不淹。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Tail Risk (CVaR) & High-Water-Mark Circuit Breakers",
     "feynman": {
-      "hook_question": "The model said once in ten thousand years. Why wiped out in months?",
-      "everyday_scene": "A reservoir manager watches normal water levels and calls the dam foolproof. A veteran asks: in a true hundred-year flood, how deep does water rise beyond the dam? Calm-day stability means little; compute average flooding depth on the worst days, and install spillway gates in advance.",
+      "hook_question": "The model called it vanishingly rare. Why wiped out in months?",
+      "everyday_scene": "A reservoir manager watches normal water levels and calls the dam foolproof. A veteran asks: in a true flood, how deep does water rise beyond the dam? Calm-day stability means little; compute average flooding depth on the worst days and install spillway gates in advance. Gates reduce damage, but nobody can guarantee safety when water overtops instantly or the gates cannot open.",
       "jargon_bridge": [
         {
           "plain": "Normal waterline",
           "term": "VaR",
-          "role": "Reports only the threshold, never losses beyond it"
+          "role": "Fix the sign convention first: loss L is positive. For a stated horizon and confidence level alpha, VaR is the alpha quantile of the loss distribution, so losses stay at or below the threshold with probability at least alpha. It reports the threshold, not how deep losses go beyond it"
         },
         {
           "plain": "Average depth on worst days",
-          "term": "CVaR",
-          "role": "Expected average loss depth on extreme days"
+          "term": "CVaR / Expected Shortfall",
+          "role": "CVaR, also called Expected Shortfall or ES, is the average loss conditional on reaching or exceeding VaR. Teaching example: the five worst losses in 100 days are 4%, 5%, 6%, 8%, and 12%, so 95% VaR is 4% and 95% ES is their 7% average. Under integrability and related conditions, ES satisfies monotonicity, translation invariance, positive homogeneity, and subadditivity, making it coherent; VaR does not generally guarantee subadditivity"
         },
         {
           "plain": "Spillway gates installed early",
           "term": "Drawdown circuit breaker",
-          "role": "Mechanical de-risking at the line, blocking wipeout"
+          "role": "Mechanically reduce exposure when net asset value falls by a preset amount from its high-water mark. It lowers subsequent exposure but cannot guarantee protection from wipeout: gaps, halts, vanished liquidity, or closed markets can make execution far worse than the trigger level"
         }
       ],
-      "mnemonic": "Ask not how rare, ask how ruinous"
+      "mnemonic": "Ask not how rare. Ask how ruinous."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Size core by worst-5% average loss, capped at 15%",
-          "At 8% drawdown cut one-third; at 12% cut half again",
-          "Total leveraged exposure at most 1.5x net worth; tail hedges always on"
+          "Use one breaker schedule everywhere: measure drawdown from the high-water mark of daily closing net asset value, halve risk exposure at 5% drawdown, and at 10% drawdown exit the speculative sleeve and cut core risk exposure to one-quarter of its prior level. Retire the conflicting 8% and 12% tiers",
+          "Size by ES: calculate unit-exposure ES over a 10-day horizon at 97.5% confidence, then cap position size at the ES risk budget divided by unit ES. Keep the core ES budget within 3% of net worth and gross exposure within 1.5 times net worth. Stress-test a 10% overnight gap, bid-ask spreads at five times normal, and 20% of holdings untradeable for three days; cut further if stress loss exceeds 8% of net worth",
+          "Execution and re-entry: after a trigger, trade in limit-order tranches during the next session, cap daily execution at 10% of each asset's 20-day average volume, and keep unfilled exposure in the risk calculation. Restore exposure in two steps only after drawdown narrows inside 2.5%, price reclaims its 20-day average, and five consecutive sessions pass without a new low"
         ],
-        "metrics_threshold": "Green: average extreme loss at or below 15%. Red: above 30%."
+        "metrics_threshold": "Green: 10-day 97.5% ES no higher than 3% of net worth and drawdown below 5%. Yellow: drawdown from 5% to 10%, with risk exposure halved. Red: drawdown at or above 10%, stress loss above 8% of net worth, or key holdings untradeable. Dated blind teaching case: high-water net asset value was 100 on January 2, 2024; it fell to 94 on January 31 and triggered halving. By February 29 the uncut portfolio recovered to 97 while the cut portfolio was about 95.5. By March 29 the uncut portfolio fell to 89 while the cut portfolio was about 91.6, avoiding 2.6 percentage points of loss. By April 30 the uncut portfolio reached 104 while the cut portfolio was about 99.3, a whipsaw cost of about 4.7 percentage points. Circuit breakers buy survival probability, not free insurance."
       },
       "spec_20": {
-        "title": "20% controlled high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Buy tail puts when volatility is extremely low, payoff at least 3:1",
-          "Scale into wrongly-sold assets after breaker stampedes, payoff at least 3:1"
+          "Tail puts: buy three-month index puts struck at 90% of spot, with notional no higher than 100% of net worth, quarterly premium budget no higher than 0.50% of net worth, and annual premium no higher than 2%. Roll when 30 days remain or the strike sits more than 15% from spot. If the underlying falls 10%, 20%, or 30% by expiry, intrinsic value is 0%, 10%, or 20% of notional; after 0.50% premium, net payoff is about -0.50%, 9.50%, or 19.50%. Do not claim a fixed payoff ratio in advance",
+          "Post-breaker mispricing: do not buy the first stampede. Scale in three tranches only after five consecutive sessions without a new low, volume back within 1.5 times its 20-day average, and ES budget available again. Each tranche is at most one-third of the speculative sleeve, with expected payoff of at least 3 to 1"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; options premium prepaid, no leverage",
-        "invalidation": "Drawdown hitting breaker lines means unconditional de-risking, no debate"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and annual tail-option premium is capped at 2% of net worth. Premium is paid upfront with no leverage, and the speculative sleeve exits fully at 10% drawdown.",
+        "invalidation": "Halve risk exposure at 5% drawdown and exit the speculative sleeve at 10%. If gaps or halts prevent execution, recalculate ES and stress loss from actually tradeable prices; never assume the breaker level was filled."
       }
     },
     "war_story": {
@@ -808,14 +810,16 @@
       }
     ],
     "comic_panel": {
-      "title": "Waterline vs. Flood",
+      "title": "One Picture: Waterline vs Flood",
       "caption": "Calm waterlines look stable. How deep is the flood?",
+      "left_label": "Sees the threshold",
+      "right_label": "Measures beyond it",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind enthusiasm",
-          "bubble": "Model says ten-thousand-year event!"
+          "bubble": "Model says vanishingly rare!"
         },
         {
           "panel": 2,
@@ -827,7 +831,7 @@
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "Dam broke. Gate-keepers survived."
+          "bubble": "Gates cut losses. Nothing was guaranteed."
         }
       ]
     }
