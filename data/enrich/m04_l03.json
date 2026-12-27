@@ -5,25 +5,25 @@
   "title_zh": "底部反转形态量化识别",
   "feynman": {
     "hook_question": "跌了这么多，为什么还不能抄底？",
-    "everyday_scene": "小店清仓时第一次降价人人抢着割肉离场，老板低价收货；涨回一点又跌回原价附近，这次没人再卖了，老板才敢把价格一步步抬过原来的门槛，顾客才重新排队。",
+    "everyday_scene": "小店清仓时第一次降价到一百元，人人抢着割肉离场；价格涨回一点又跌回一百元附近，这次来卖的人明显少了。老板仍不急着收货，等价格放量站上原来一百三十元的门槛并回踩守住，才敢逐步抬价。卖家减少只是线索，不是卖压消失的证明。",
     "jargon_bridge": [
       {
         "plain": "两次跌回原价附近",
         "term": "双重底 W底",
-        "role": "两底容差≤2%才算有效形态"
+        "role": "操作定义：左底前收盘低于50日均线且60日收益为负；两底均为五日分形摆动低点、右侧两日确认，间隔10至80根日线，价差不超过左底2%且不超过0.75倍ATR14，颈线深度至少5%且至少2倍ATR14。ATR14为最近14根日线真实波幅的简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值，只用信号日及以前数据"
       },
       {
         "plain": "原来的门槛",
         "term": "颈线",
-        "role": "放量突破颈线才确认反转"
+        "role": "两底之间最高价；右底后40根日线内收盘高于颈线加0.25倍ATR14且成交量至少为20日均量1.5倍才算突破，随后10根内回踩颈线加0.25倍ATR14区并收盘守住颈线才确认"
       },
       {
-        "plain": "没人再卖了",
-        "term": "右底缩量沉淀",
-        "role": "浮动筹码出清的胜负手信号"
+        "plain": "来卖的人变少",
+        "term": "右底缩量与弹簧",
+        "role": "右底中心前后5日平均量不超过左底的80%只是卖压减弱的代理变量；弹簧须在支撑区下沿下方1%至2%且不超过0.5倍ATR14内、3根日线内收盘收回支撑区，并出现至少0.8倍ATR14的向上位移，不能证明卖家已经出清"
       }
     ],
-    "mnemonic": "两底齐平破颈线，左侧抄底是飞刀"
+    "mnemonic": "两底齐平破颈线，回踩守住再进场"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "两底容差≤2%且颈线深度≥5%才观察",
-        "放量突破颈线后回踩确认再进底仓",
-        "跌破右底底仓立即离场"
+        "只观察合格双底：左底前为下降趋势，两底间隔10至80根日线、价差不超过2%且不超过0.75倍ATR14，颈线深度至少5%且至少2倍ATR14，右底5日平均量不超过左底80%；摆动低点用五日分形并滞后两日确认。ATR14为最近14根日线真实波幅的简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值",
+        "突破后回踩才进底仓：右底后40根日线内收盘高于颈线加0.25倍ATR14且量能至少1.5倍，随后10根内回踩至颈线加0.25倍ATR14区并收盘守住颈线，次日入场；止损放颈线下方0.5倍ATR14，量度目标为颈线加颈线深度，预期收益风险比低于1.5比1不交易",
+        "收盘跌回颈线下方0.25倍ATR14、盘中触及止损或收盘跌破右底时底仓离场；形态与缩量都只是概率线索，不能证明卖家出清或机构吸筹"
       ],
-      "metrics_threshold": "绿灯：突破颈线站稳；红灯：跌破右底"
+      "metrics_threshold": "绿灯：合格双底放量突破颈线且回踩守住。黄灯：只有两底与缩量、尚未突破，只观察。红灯：收盘跌回颈线下方0.25倍ATR14或跌破右底。可复现合成盲测（非真实收益）：Python random种子0至99，每条路径初始价100、初始状态0、生成2520根日线；三状态Markov过程的日漂移与波动率依次为(0.0006,0.011)、(0,0.009)、(-0.0007,0.015)，每日先以1.2%概率在三状态中等概率随机切换，再抽取正态收益，开盘等于前收盘，收盘等于开盘乘以收益指数，高价等于开收盘较大者乘以exp(|N(0,0.5倍波动率)|)，低价等于开收盘较小者乘以exp(-|N(0,0.5倍波动率)|)，成交量等于exp(N(13.8,0.55))乘以(1+8乘以当日收益绝对值)。ATR14为最近14根日线真实波幅的简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值。前1260根预热，后1260根样本外；按本课双底、突破与回踩规则入场，每笔按止损亏损等于当前净值1.5%定仓，入场与离场各计0.10%成本，目标为颈线加深度，持有上限60根日线，入场后10根内跌回颈线下方0.25倍ATR14或先触止损记假突破。两底容差2%时共177个信号，胜率24.9%，平均盈利为净值4.62%，平均亏损为净值1.58%，假突破率75.1%，策略最大回撤中位数1.60%，同路径买入持有最大回撤中位数39.89%。敏感性：容差1%时134个信号、胜率21.6%、假突破率78.4%；容差3%时180个信号、胜率24.4%、假突破率75.6%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "右底弹簧砸穿1%到2%后收回低吸",
-        "突破颈线量度目标至少颈线高度"
+        "Wyckoff弹簧：支撑区取右底上下0.25倍ATR14，价格下穿支撑区下沿1%至2%且不超过0.5倍ATR14，3根日线内收盘收回支撑区并出现至少0.8倍ATR14向上位移；回踩支撑区上沿上下0.25倍ATR14且收盘守住时入场，止损放弹簧极值下方0.10倍ATR14，目标先看颈线再看颈线加深度，收益风险比至少2比1",
+        "颈线突破回踩：放量突破后10根日线内回踩颈线加0.25倍ATR14区并收盘守住颈线才入场，止损放颈线下方0.5倍ATR14，量度目标为颈线加颈线深度；预期收益风险比低于1.5比1放弃"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，止损放右底下方现货执行",
-      "invalidation": "收盘跌破右底或跌回颈线下，离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，股数=风险预算/入场价与止损价距离，组合热度≤总净值6%；现货执行，不用杠杆摊低成本。",
+      "invalidation": "弹簧收盘跌破极值、突破回踩收盘跌回颈线下方0.25倍ATR14、收盘跌破右底，或10根日线内未达目标且量价转弱时离场。"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：飞刀与电梯",
     "caption": "左侧猜底，右侧确认",
+    "left_label": "左侧猜底",
+    "right_label": "右侧确认",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "等突破颈线再说。"
+        "bubble": "等破颈线回踩守住。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "数周后结果",
         "mood": "真相反转",
-        "bubble": "他接飞刀，我坐电梯。"
+        "bubble": "他接飞刀，我等确认。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Quantitative Bottom Reversal Pattern Detection",
     "feynman": {
       "hook_question": "It has fallen this far. Why still not buy the bottom?",
-      "everyday_scene": "Think of a used-bike stall. The first time the price drops to $100, panicked owners rush in to sell theirs for anything. The price recovers a bit, then sinks back to $100, but this time almost no one shows up to sell. With sellers gone, the stall can raise its asking price past the old $130 mark, and buyers return.",
+      "everyday_scene": "Think of a used-bike stall. The first time price drops to 100, panicked owners rush in to sell. Price recovers a bit, then sinks back near 100, but this time far fewer sellers show up. The owner still waits until price breaks above the old 130 threshold on heavy volume and holds a retest before raising bids. Fewer sellers are a clue, not proof that selling pressure has vanished.",
       "jargon_bridge": [
         {
           "plain": "Falling back near the same low twice",
-          "term": "Double Bottom (W Bottom)",
-          "role": "Valid only when the two lows sit within 2% of each other"
+          "term": "Double bottom",
+          "role": "Operational definition: before the left low, close is below the 50-day average with negative 60-day return; both lows are five-day fractal swing lows confirmed after two right-hand days, separated by 10 to 80 daily bars, within 2% and 0.75 times ATR14 of each other, with neckline depth of at least 5% and at least 2 times ATR14. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close, using only data through the signal day"
         },
         {
           "plain": "The old threshold",
           "term": "Neckline",
-          "role": "A volume-backed break above it confirms the reversal"
+          "role": "The highest high between the lows; confirmation requires a close above the neckline plus 0.25 times ATR14 within 40 daily bars after the right low on volume at least 1.5 times the 20-day average, then a retest into the neckline plus 0.25 times ATR14 zone within 10 bars that closes at or above the neckline"
         },
         {
-          "plain": "Nobody left to sell",
-          "term": "Seller Exhaustion at the Second Low",
-          "role": "Sellers are spent; the decisive tell"
+          "plain": "Fewer sellers showing up",
+          "term": "Right-low volume contraction and spring",
+          "role": "Five-day average volume around the right low at most 80% of the left low is only a proxy for weaker selling. A spring must undercut the support-zone lower boundary by 1% to 2% and no more than 0.5 times ATR14, close back inside the zone within three daily bars, and displace upward by at least 0.8 times ATR14; none of this proves sellers are exhausted"
         }
       ],
-      "mnemonic": "Two level lows, then break the neckline"
+      "mnemonic": "Two level lows, break the neckline, hold the retest."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Watch only when lows are within 2% and neckline depth is at least 5%",
-          "Enter the core after a volume neckline break and a confirming retest",
-          "Exit the core at once if the second low breaks"
+          "Watch only qualified double bottoms: prior downtrend before the left low, lows separated by 10 to 80 daily bars and within 2% and 0.75 times ATR14, neckline depth of at least 5% and at least 2 times ATR14, and right-low five-day average volume no more than 80% of the left low. Confirm swing lows with a five-day fractal and two-day lag. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close",
+          "Enter the core only after breakout and retest: within 40 daily bars after the right low, close above the neckline plus 0.25 times ATR14 on volume at least 1.5 times average; within the next 10 bars, retest the neckline plus 0.25 times ATR14 zone and close at or above the neckline, then enter next day. Place the stop 0.5 times ATR14 below the neckline, target the neckline plus depth, and skip trades with expected reward-to-risk below 1.5 to 1",
+          "Exit the core on a close back below the neckline minus 0.25 times ATR14, an intraday stop touch, or a close below the right low. Pattern shape and volume contraction are probabilistic clues, not proof of seller exhaustion or institutional accumulation"
         ],
-        "metrics_threshold": "Green: neckline break holds; Red: second low breaks"
+        "metrics_threshold": "Green: a qualified double bottom breaks the neckline on volume and holds the retest. Amber: two lows and volume contraction without a breakout, so observe only. Red: a close back below the neckline minus 0.25 times ATR14 or below the right low. Reproducible synthetic blind test, not a real return claim: Python random seeds 0 through 99, each path starting at price 100 in state 0 with 2,520 daily bars. The three-state Markov process has daily drift and volatility pairs of (0.0006, 0.011), (0, 0.009), and (-0.0007, 0.015); each day first switches with 1.2% probability to a uniformly chosen state, then draws a normal return. Open equals prior close, close equals open times the exponential of return, high equals the larger of open and close times exp of the absolute value of N(0, 0.5 times volatility), low equals the smaller times exp of minus that absolute draw, and volume equals exp(N(13.8, 0.55)) times one plus eight times absolute daily return. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close. The first 1,260 bars warm up the model and the last 1,260 are out of sample. Entries follow the double-bottom, breakout, and retest rules in this lesson, sized so stop loss equals 1.5% of current equity, with 0.10% cost on entry and exit, target at neckline plus depth, maximum holding period of 60 daily bars, and a false breakout defined as closing below the neckline minus 0.25 times ATR14 within 10 bars after entry or hitting the stop first. At 2% low tolerance there were 177 signals, a 24.9% win rate, average win of 4.62% of equity, average loss of 1.58% of equity, a 75.1% false-breakout rate, median strategy maximum drawdown of 1.60%, and median buy-and-hold maximum drawdown of 39.89% on the same paths. Sensitivity: 1% tolerance produced 134 signals, a 21.6% win rate, and a 78.4% false-breakout rate; 3% tolerance produced 180 signals, a 24.4% win rate, and a 75.6% false-breakout rate."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Buy the spring: a 1% to 2% undercut of the second low that snaps back",
-          "After the neckline break, the measured target is at least the neckline height"
+          "Wyckoff spring: define support as the right low plus or minus 0.25 times ATR14. Require an undercut of the support lower boundary by 1% to 2% and no more than 0.5 times ATR14, a close back inside the zone within three daily bars, and upward displacement of at least 0.8 times ATR14. Enter only on a retest within 0.25 times ATR14 of the support upper boundary that closes holding the zone, stop 0.10 times ATR14 below the spring extreme, target first the neckline and then neckline plus depth, and require reward-to-risk of at least 2 to 1",
+          "Neckline breakout retest: after a volume breakout, enter only if price retests the neckline plus 0.25 times ATR14 zone within 10 daily bars and closes at or above the neckline. Stop 0.5 times ATR14 below the neckline, target neckline plus depth, and skip expected reward-to-risk below 1.5 to 1"
         ],
-        "risk_cap": "Single-trade stop at most 1.5% of net worth; stop below the second low, spot execution",
-        "invalidation": "A close below the second low, or back below the neckline: exit"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with shares equal to the risk budget divided by entry-to-stop distance and total portfolio heat capped at 6% of net worth. Use spot execution and never average down with leverage.",
+        "invalidation": "Exit if a spring closes below its extreme, a breakout retest closes back below the neckline minus 0.25 times ATR14, price closes below the right low, or the target is not reached within 10 daily bars while volume and price weaken."
       }
     },
     "war_story": {
@@ -810,24 +812,26 @@
     "comic_panel": {
       "title": "One Picture: Falling Knife or Elevator",
       "caption": "Guessing bottoms on the left; confirming on the right",
+      "left_label": "Guesses the bottom",
+      "right_label": "Waits for confirmation",
       "panels": [
         {
           "panel": 1,
-          "speaker": "Retail Crowd",
+          "speaker": "Retail crowd",
           "mood": "Blind euphoria",
           "bubble": "Down enough. Buy the bottom!"
         },
         {
           "panel": 2,
-          "speaker": "Seasoned Pro",
+          "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Wait for the neckline break."
+          "bubble": "Wait for neckline retest to hold."
         },
         {
           "panel": 3,
-          "speaker": "Months Later",
+          "speaker": "Weeks later",
           "mood": "Truth revealed",
-          "bubble": "He caught knives; I rode the elevator."
+          "bubble": "He caught knives. I waited."
         }
       ]
     }
