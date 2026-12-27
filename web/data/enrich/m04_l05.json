@@ -5,25 +5,25 @@
   "title_zh": "筹码分布与成交量加权均价 (VWAP)",
   "feynman": {
     "hook_question": "同样放量，为何有人吸筹有人出逃？",
-    "everyday_scene": "菜市场看哪天卖得多没用，要看货都堆在哪个价位成交：低价摊位堆成山说明大买家在那收货，高价摊位堆成山说明大卖家在那卸货。价格回到堆货价，买卖双方都会拼命守。",
+    "everyday_scene": "菜市场里，某个价位成交最多，只能说明买卖双方都在那里大量换手，不能单凭堆货判断大买家收货还是大卖家卸货，因为每笔成交同时有买方和卖方。还要看价格随后往哪边走、主动买入还是主动卖出更强，以及回到该价位时守不守得住。",
     "jargon_bridge": [
       {
-        "plain": "堆货最高的价位",
+        "plain": "成交最密集的价位",
         "term": "筹码控制点 POC",
-        "role": "成交最密集的公允价值中枢"
+        "role": "用最近20个交易日常规时段的逐笔成交构建，价格箱宽取最小跳动与0.10倍ATR14中的较大者并按跳动取整；POC是成交量最大的价格箱，只表示成交最密集，不证明主力成本或公允价值。ATR14为最近14日真实波幅简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值"
       },
       {
-        "plain": "七成货成交的区间",
+        "plain": "七成成交所在的区间",
         "term": "70%价值区 VAH/VAL",
-        "role": "脱离价值区即趋势加速或反转"
+        "role": "从POC开始，每次比较上方相邻两个价格箱与下方相邻两个价格箱的总成交量，纳入较大一侧，重复至累计成交量达到总量的70%；VAH与VAL分别为价值区上沿和下沿。脱离价值区本身不等于加速或反转，须用连续收盘与回踩确认接受或拒绝"
       },
       {
-        "plain": "大买家收货均价",
-        "term": "锚定均价 AVWAP",
-        "role": "主力保本成本线回踩支撑"
+        "plain": "从某个起点算的平均成交价",
+        "term": "锚定成交量加权均价 AVWAP",
+        "role": "AVWAP等于锚点以来每笔价格乘成交量之和除以成交量总和。锚点只能预先选最近一个已确认五日分形摆动低点或高点、财报日、跳空日或突破收盘日，不得事后挑最好看的起点；它只是锚点以来平均成交价，不是已知机构的保本线"
       }
     ],
-    "mnemonic": "筹码堆哪主力在哪，脱离价值别抄底"
+    "mnemonic": "量堆只记换手处，方向要看后续步"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底部单峰密集且突破价值区上沿再进",
-        "回踩锚定均价不破分批加仓",
-        "跌破价值区下沿底仓离场"
+        "构建口径固定：最近20个交易日常规时段逐笔成交，价格箱宽为最小跳动与0.10倍ATR14的较大者；ATR14为最近14日真实波幅简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值。无逐笔数据时只能称K线估算分布，不得与逐笔分布混用。POC与70%价值区按相邻双箱扩展算法计算",
+        "接受确认后进底仓：连续3个日线收盘高于VAH加0.25倍ATR14，且10日内首次回踩VAH上下0.25倍ATR14区时收盘守住VAH，才分两批进入；单只股票底仓不超过总净值10%。仅有高成交量或单峰密集，不贴吸筹标签",
+        "拒绝与离场：盘中越过VAH但2日内收盘跌回价值区内记拒绝，不进底仓；持仓后连续2个收盘低于VAL减0.25倍ATR14，或收盘跌破AVWAP下方0.5倍ATR14，底仓离场。AVWAP锚点须在交易前按摆动点、财报、跳空或突破规则选定"
       ],
-      "metrics_threshold": "绿灯：站上价值区上沿；红灯：跌破下沿"
+      "metrics_threshold": "绿灯：3个收盘接受于VAH上方且回踩守住。黄灯：价格在价值区内或刚脱离但未满3个收盘，只观察。红灯：2个收盘低于VAL减0.25倍ATR14。主动成交差定义为买方主动成交量减卖方主动成交量：成交价在卖一价记买方主动，成交价在买一价记卖方主动，中间价成交不计入分子但计入总成交量；归一化主动成交差等于主动成交差除以总成交量，正值表示主动买入占优，负值表示主动卖出占优。吸筹或派发标签还须同时有价格响应、主动成交差或订单流方向与后续跟随，三者缺一只能称高换手区。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "主升浪首次回踩锚定均价低吸",
-        "高位筹码下移反抽价值区下沿做空"
+        "价值区接受回踩做多：3个日线收盘高于VAH加0.25倍ATR14后，10日内回踩VAH上下0.25倍ATR14并收盘守住VAH时现货买入；止损放VAH下方0.5倍ATR14，目标至少为入场价加2倍风险距离，单笔仓位不超过总净值5%",
+        "高位拒绝后的反抽做空：价格先连续3个收盘低于VAL减0.25倍ATR14，随后10日内反抽至VAL上下0.25倍ATR14但收盘仍低于VAL，且反抽日归一化主动成交差为负时，才用已确认可借券的融券做空或限定亏损看跌期权；主动成交差等于买方主动成交量减卖方主动成交量，负值表示主动卖出占优。现货账户只能减仓或离场，不能把现货执行写成做空。止损放VAL上方0.5倍ATR14，目标至少2倍风险距离"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，止损放价值区外现货执行",
-      "invalidation": "收盘反向站回价值区内，立即离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，股数=风险预算/入场价与止损价距离，单笔仓位≤总净值5%，组合热度≤总净值6%；看跌期权权利金计入同一风险上限，融券须预先确认借券、费率与召回条款。",
+      "invalidation": "做多后收盘跌回VAH下方0.25倍ATR14、做空后收盘站回VAL上方0.25倍ATR14，或10日内未达目标且价格重新接受于价值区内时离场。"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：筹码山峰",
     "caption": "量柱看天，筹码看价",
+    "left_label": "只看放量",
+    "right_label": "看价格响应",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "筹码在高位下移。"
+        "bubble": "先看守不守价值区。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "数周后结果",
         "mood": "真相反转",
-        "bubble": "他接派发，我躲崩盘。"
+        "bubble": "他猜主力，我看确认。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Volume Profile, Value Area & Anchored VWAP",
     "feynman": {
       "hook_question": "Same surge in volume: why is one accumulating and the other distributing?",
-      "everyday_scene": "At a farmers market, which day sold the most tells you little. What matters is at which price most trading happened. Heavy trading at low stalls means a big buyer was collecting there; heavy trading at high stalls means a big seller was unloading there. When price returns to that level, both sides fight to defend it.",
+      "everyday_scene": "At a farmers market, the price where the most trading occurred only proves that buyers and sellers exchanged heavily there. It cannot by itself show whether a big buyer accumulated or a big seller distributed, because every trade has both sides. You still need to see where price goes next, whether aggressive buying or selling dominates, and whether that level holds when price returns.",
       "jargon_bridge": [
         {
-          "plain": "The price where most trading happened",
-          "term": "Point of Control (POC)",
-          "role": "The fair-value center where trading was densest"
+          "plain": "The price where trading was densest",
+          "term": "Point of control",
+          "role": "Build the profile from tick trades over the regular sessions of the latest 20 trading days, with price-bin width equal to the larger of one minimum tick and 0.10 times ATR14, rounded to a tick. The point of control is the highest-volume bin; it marks dense trading, not a known institution cost or proven fair value. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close"
         },
         {
-          "plain": "The range where 70% of trading happened",
-          "term": "70% Value Area (VAH/VAL)",
-          "role": "Leaving the value area means trend acceleration or reversal"
+          "plain": "The range containing 70% of trading",
+          "term": "70% value area",
+          "role": "Start at the point of control, repeatedly compare the combined volume of the next two bins above with the next two bins below, add the larger side, and stop once cumulative volume reaches 70% of the total. The upper and lower boundaries are the value area high and low. Leaving the value area alone means neither acceleration nor reversal; acceptance or rejection requires consecutive closes and retest behavior"
         },
         {
-          "plain": "The big buyer's average collecting price",
-          "term": "Anchored VWAP (AVWAP)",
-          "role": "The big player's break-even cost line; support on pullbacks"
+          "plain": "Average transaction price since a chosen start",
+          "term": "Anchored VWAP",
+          "role": "Anchored VWAP equals the sum of price times volume divided by total volume since the anchor. Choose the anchor in advance as the most recent confirmed five-day fractal swing low or high, earnings day, gap day, or breakout close; never select it afterward because it looks supportive. It is only the average transaction price since that anchor, not a known institution break-even line"
         }
       ],
-      "mnemonic": "Where volume piles, the big money sits"
+      "mnemonic": "Volume marks the exchange; follow-through shows direction."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Enter only after a single peak at the lows breaks above the value area high",
-          "Add in tranches when an anchored VWAP pullback holds",
-          "Exit the core below the value area low"
+          "Fix construction in advance: use tick trades from the regular sessions of the latest 20 trading days and price bins equal to the larger of one minimum tick and 0.10 times ATR14. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close. If only bars are available, label the result a bar-estimated profile and never mix it with tick profiles. Calculate the point of control and 70% value area with the adjacent two-bin expansion algorithm",
+          "Enter the core only after acceptance: require three consecutive daily closes above the value area high plus 0.25 times ATR14, then a first retest within 10 days into the value area high plus or minus 0.25 times ATR14 that closes holding the value area high. Enter in two tranches and cap one core stock at 10% of net worth. Heavy volume or a single peak alone never earns an accumulation label",
+          "Treat an intraday move beyond the value area high that closes back inside the value area within two days as rejection and do not enter. Exit the core after two consecutive closes below the value area low minus 0.25 times ATR14 or a close 0.5 times ATR14 below anchored VWAP. Select the anchored VWAP anchor before trading by the swing, earnings, gap, or breakout rule"
         ],
-        "metrics_threshold": "Green: holding above the value area high; Red: below the value area low"
+        "metrics_threshold": "Green: three closes accepted above the value area high and a retest holds. Amber: price remains inside the value area or has left without three confirming closes, so observe only. Red: two closes below the value area low minus 0.25 times ATR14. Aggressive-trade delta equals buyer-initiated volume minus seller-initiated volume: trades at the ask count as buyer-initiated, trades at the bid count as seller-initiated, and midpoint trades are excluded from the numerator but included in total volume. Normalized delta equals delta divided by total volume; positive means aggressive buying dominates and negative means aggressive selling dominates. Label accumulation or distribution only when price response, delta or order flow, and follow-through agree; otherwise call it a high-turnover zone."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Buy the first anchored VWAP pullback in the main advance",
-          "Short a retest of the value area low as high-level volume migrates down"
+          "Value-area acceptance retest long: after three daily closes above the value area high plus 0.25 times ATR14, buy spot only if price retests the value area high plus or minus 0.25 times ATR14 within 10 days and closes holding that level. Stop 0.5 times ATR14 below the value area high, require a target at least twice the risk distance, and cap the position at 5% of net worth",
+          "High-level rejection retest short: after three consecutive closes below the value area low minus 0.25 times ATR14, require a retest within 10 days into the value area low plus or minus 0.25 times ATR14 that still closes below that level with negative normalized aggressive-trade delta on the retest day. Delta equals buyer-initiated volume minus seller-initiated volume, so negative means aggressive selling dominates. Use only borrow-confirmed short stock or defined-loss puts; a spot account may only reduce or exit and must not label that action a short. Stop 0.5 times ATR14 above the value area low and require a target at least twice the risk distance"
         ],
-        "risk_cap": "Single-trade stop at most 1.5% of net worth; stop outside the value area, spot execution",
-        "invalidation": "A close back inside the value area against you: exit at once"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with shares equal to the risk budget divided by entry-to-stop distance, one position capped at 5% of net worth, and total portfolio heat capped at 6% of net worth. Put premium counts inside the same cap, and short stock requires confirmed borrow, fee, and recall terms in advance.",
+        "invalidation": "Exit a long on a close back below the value area high minus 0.25 times ATR14, exit a short on a close back above the value area low plus 0.25 times ATR14, or exit either setup if price is accepted back inside the value area and the target is not reached within 10 days."
       }
     },
     "war_story": {
@@ -810,24 +812,26 @@
     "comic_panel": {
       "title": "One Picture: The Volume Mountain",
       "caption": "Volume bars show days; the profile shows prices",
+      "left_label": "Sees only volume",
+      "right_label": "Checks price response",
       "panels": [
         {
           "panel": 1,
-          "speaker": "Retail Crowd",
+          "speaker": "Retail crowd",
           "mood": "Blind euphoria",
           "bubble": "Volume is surging. Charge!"
         },
         {
           "panel": 2,
-          "speaker": "Seasoned Pro",
+          "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "That is selling, not buying."
+          "bubble": "First, does value hold?"
         },
         {
           "panel": 3,
-          "speaker": "Months Later",
+          "speaker": "Weeks later",
           "mood": "Truth revealed",
-          "bubble": "He bought their exit; I dodged the crash."
+          "bubble": "He guessed intent. I waited."
         }
       ]
     }
