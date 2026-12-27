@@ -5,25 +5,25 @@
   "title_zh": "机构订单块与假突破识别",
   "feynman": {
     "hook_question": "突破新高那天，为何最容易被套在山顶？",
-    "everyday_scene": "鱼塘边大鱼故意把水花溅过堤坝，岸上小鱼一窝蜂跳过去抢食，大鱼趁机把网里存货全倒给它们，自己悄悄游走。真想收货的大买家从不声张，只在安静角落留一张大订单慢慢收。",
+    "everyday_scene": "鱼塘边水花溅过堤坝，岸上小鱼一窝蜂跳过去抢食，随后水面迅速平静。旁观者可以怀疑有人借热闹出货，却不能只凭水花断定大鱼的意图，更看不见水下是否真留着大订单。安静角落可能有耐心买家，也可能什么都没有；先把猜想写成可检验规则，再等回踩和成交证据。",
     "jargon_bridge": [
       {
-        "plain": "溅过堤坝诱跳",
+        "plain": "溅过堤坝又退回",
         "term": "流动性扫荡 Sweep",
-        "role": "触发追涨与止损单后反手出货"
+        "role": "操作定义：日线影线越过至少10日前已确认的五日分形摆动高点至少0.10倍ATR或10个基点中的较大者，且2根日线内收盘跌回该高点下方；这只是假突破假设，不证明机构意图或止损池存在"
       },
       {
-        "plain": "安静角落大订单",
-        "term": "机构订单块 OB",
-        "role": "未成交限价单残留的回踩买点"
+        "plain": "安静角落的候选区",
+        "term": "订单块 Order Block",
+        "role": "操作定义：价格在3根日线内以至少1.5倍ATR的位移突破摆动高点前，最后一根下跌日线的实体区间为候选区，下沿取开盘与收盘较低者、上沿取较高者；未成交限价单只是待验证假设，不是观察事实"
       },
       {
-        "plain": "堤坝上方小鱼群",
-        "term": "流动性池塘",
-        "role": "散户挂单密集的猎杀目标区"
+        "plain": "堤坝上方拥挤区",
+        "term": "流动性池假设",
+        "role": "前高上方可能聚集追涨单与止损单，但K线本身不能证明其密度；须用成交量、逐笔成交、订单簿或样本外结果验证"
       }
     ],
-    "mnemonic": "突破收不回是诱多，回踩订单块再上车"
+    "mnemonic": "破高收不回先疑诱多，回踩守住再考虑"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "突破只认日线收盘站稳阻力上方",
-        "首次缩量回踩订单块不破再加仓",
-        "收盘跌回阻力下方底仓立即离场"
+        "突破只认日线确认：收盘高于至少10日前已确认的五日分形摆动高点加0.25倍ATR，收盘位于当日振幅上四分之一，且成交量至少为20日均量1.5倍；盘中影线越过前高不算突破",
+        "首次回踩才考虑加仓：20根日线内价格回到订单块实体区间上半部，连续两日收盘不低于区间下沿，且回踩量低于突破日量；订单块下沿为位移前最后一根下跌日线开盘与收盘的较低者，上沿为较高者",
+        "收盘跌回摆动高点下方0.25倍ATR，或收盘跌破订单块下沿减0.10倍ATR，底仓退出；K线形态不能证明机构意图、未成交订单或止损池，底仓决策仍须服从趋势与基本面规则"
       ],
-      "metrics_threshold": "绿灯：收盘站稳；红灯：长上影跌回阻力下"
+      "metrics_threshold": "绿灯：日线收盘站稳摆动高点加0.25倍ATR、量能至少1.5倍且首次回踩守住订单块。黄灯：影线扫过前高但2根日线内收回，或回踩量能不降，只观察。红灯：收盘跌回前高下方0.25倍ATR或跌破订单块下沿减0.10倍ATR。可复现合成盲测（非真实收益）：Python random种子0至99，每条路径初始价100、初始状态0、生成2520根日线；三状态Markov过程的日漂移与波动率依次为(0.0006,0.011)、(0,0.009)、(-0.0007,0.015)，每日先以1.2%概率在三状态中等概率随机切换，再抽取正态收益，开盘等于前收盘，收盘等于开盘乘以收益指数，高价等于开收盘较大者乘以exp(|N(0,0.5倍波动率)|)，低价等于开收盘较小者乘以exp(-|N(0,0.5倍波动率)|)，成交量等于exp(N(13.8,0.55))乘以(1+8乘以当日收益绝对值)。前1260根预热，后1260根样本外。摆动高点为五日分形，取中心距信号日10至119根日线内最近的已确认者；信号要求影线越过它至少0.10倍14日ATR或10个基点中的较大者、当日收回其下、阴线实体至少0.8倍ATR、收盘位于振幅下四分之一且量能至少为20日均量1.3倍。随后5根日线内首次反抽至摆动高点减0.25倍ATR以上但收盘仍在其下时，次日开盘减0.10%成本做空；每笔按止损亏损等于当前净值1.5%定仓，止损为扫荡高点加0.10倍信号日ATR，目标2倍风险，入场日起10根日线内先触止损记假阳性、先触目标离场，否则第10根收盘加0.10%成本离场，同日双触按止损优先。100条路径共296个信号，胜率34.8%，平均盈利为净值1.86%即1.24倍风险，平均亏损为净值1.38%即0.92倍风险，假阳性率53.4%，策略最大回撤中位数1.96%，同路径买入持有最大回撤中位数39.89%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "假突破收盘跌回阻力下反手做空",
-        "订单块首次回踩止损放其下沿低吸"
+        "假突破做空：影线越过已确认摆动高点至少0.10倍ATR或10个基点中的较大者，2根日线内收盘跌回其下，位移阴线实体至少0.8倍ATR、收盘位于当日振幅下四分之一且量能至少1.3倍；5根日线内反抽至前高减0.25倍ATR以上但收盘仍在其下时入场，止损放扫荡极值上方0.10倍ATR，目标至少2倍风险",
+        "订单块首次回踩做多：20根日线内首次回到实体区间上半部且出现收盘转强，入场价不高于区间中点加0.25倍ATR，止损放该下跌日线最低价下方0.10倍ATR，目标为位移后的摆动高点；预期收益风险比低于2比1不交易"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，现货或期权限定最大亏损",
-      "invalidation": "收盘重新站稳突破位上方，立即离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，股数=风险预算/入场价与止损价距离，组合热度≤总净值6%。做空前确认借券可得、借券费率、召回条款与回补流动性；无法确认时只买限定亏损看跌期权，权利金计入同一上限。",
+      "invalidation": "假突破空单在日线收盘站上扫荡极值，或订单块多单收盘跌破区间下沿减0.10倍ATR时立即离场；10根日线内未达目标且结构转弱也退出，不把形态假设当事实加仓。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：鱼饵与餐桌",
-    "caption": "追突破者成鱼饵，守订单块者上桌",
+    "caption": "追突破风险升高，等回踩证据再决策",
+    "left_label": "追逐盘中突破",
+    "right_label": "等待回踩确认",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "收不回，是诱多。"
+        "bubble": "收不回，先疑诱多。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "数周后结果",
         "mood": "真相反转",
-        "bubble": "他套山顶，我吃回踩。"
+        "bubble": "他套山顶，我等回踩。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Institutional Order Blocks & Liquidity Sweeps",
     "feynman": {
       "hook_question": "Why does the breakout day trap buyers at the top?",
-      "everyday_scene": "A fish seller wants to unload old stock. He splashes water over the dam so small fish leap across chasing food, then sells them everything and slips away. Across the pond, a patient buyer who truly wants fish makes no splash at all; he waits in a quiet corner with one big standing order, buying slowly.",
+      "everyday_scene": "Water splashes over a pond dam and small fish leap across chasing food, then the surface quickly calms. An observer may suspect someone sold into the excitement, but splashes alone do not prove a big fish intended anything, and nobody can see whether a large order waits underwater. A quiet corner may hold a patient buyer or nothing at all; write the guess as a testable rule and wait for retest and trade evidence.",
       "jargon_bridge": [
         {
-          "plain": "Splashing over the dam to lure jumpers",
-          "term": "Liquidity Sweep",
-          "role": "Pushes price through a level to trigger chasing and stop orders, then sells into that rush"
+          "plain": "Splashing over, then falling back",
+          "term": "Liquidity sweep",
+          "role": "Operational definition: a daily wick exceeds a confirmed five-day fractal swing high at least 10 sessions old by at least the greater of 0.10 ATR or 10 basis points, and price closes back below that high within two daily bars; this is a false-breakout hypothesis, not proof of institutional intent or a stop pool"
         },
         {
-          "plain": "A big standing order in a quiet corner",
-          "term": "Institutional Order Block",
-          "role": "Big buy orders that were never filled, so price often bounces there on its first return"
+          "plain": "A candidate zone in a quiet corner",
+          "term": "Order block",
+          "role": "Operational definition: before price displaces through a swing high by at least 1.5 ATR within three daily bars, the body of the last down day forms the candidate zone, bounded below by the lower of its open and close and above by the higher; unfilled limit orders remain a hypothesis, not an observed fact"
         },
         {
-          "plain": "Small fish crowded above the dam",
-          "term": "Liquidity Pool",
-          "role": "A dense cluster of retail orders, the prime hunting target"
+          "plain": "A crowded area above the dam",
+          "term": "Liquidity-pool hypothesis",
+          "role": "Chasing orders and stops may cluster above a prior high, but candles alone cannot prove their density; validate with volume, trade prints, order-book data, or out-of-sample results"
         }
       ],
-      "mnemonic": "No close above, it was bait; buy the block, do not chase"
+      "mnemonic": "No close above, suspect bait; wait for retest, then evaluate."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Trust only a daily close that holds above resistance",
-          "Add only on the first quiet order block retest that holds",
-          "Exit the core at once on a close back below resistance"
+          "Trust only a confirmed daily breakout: close above a confirmed five-day fractal swing high at least 10 sessions old plus 0.25 ATR, close in the top quartile of the daily range, and volume at least 1.5 times the 20-day average; an intraday wick through the high is not a breakout",
+          "Consider adding only on the first retest: within 20 daily bars price returns to the upper half of the order-block body zone, holds two closes at or above its lower boundary, and retest volume is below breakout-day volume. The lower boundary is the lower of the pre-displacement down day open and close; the upper boundary is the higher",
+          "Exit the core on a close back below the swing high minus 0.25 ATR or below the order-block lower boundary minus 0.10 ATR. Candle patterns do not prove institutional intent, unfilled orders, or stop pools, so core decisions still obey trend and fundamental rules"
         ],
-        "metrics_threshold": "Green: close holds above; Red: long wick falls back below resistance"
+        "metrics_threshold": "Green: a daily close holds above the swing high plus 0.25 ATR on at least 1.5 times volume and the first retest holds the order block. Amber: a wick sweeps the high but price closes back below within two daily bars, or retest volume does not contract, so observe only. Red: a close below the prior high minus 0.25 ATR or below the order-block lower boundary minus 0.10 ATR. Reproducible synthetic blind test, not a real return claim: Python random seeds 0 through 99, each path starting at price 100 in state 0 with 2,520 daily bars. The three-state Markov process has daily drift and volatility pairs of (0.0006, 0.011), (0, 0.009), and (-0.0007, 0.015); each day first switches with 1.2% probability to a uniformly chosen state, then draws a normal return. Open equals prior close, close equals open times the exponential of return, high equals the larger of open and close times exp of the absolute value of N(0, 0.5 times volatility), low equals the smaller times exp of minus that absolute draw, and volume equals exp(N(13.8, 0.55)) times one plus eight times absolute daily return. The first 1,260 bars warm up the model and the last 1,260 are out of sample. The swing high is the nearest confirmed five-day fractal whose center is 10 to 119 bars before the signal. A signal requires a wick beyond it by at least the greater of 0.10 times 14-day ATR or 10 basis points, a same-day close back below it, a bearish body of at least 0.8 ATR closing in the bottom quartile, and volume at least 1.3 times the 20-day average. On the first retest within five bars that reaches the swing high minus 0.25 ATR while still closing below the swing high, short at the next open minus 0.10% cost. Size every trade so stop loss equals 1.5% of current equity, place the stop at the sweep high plus 0.10 times signal-day ATR, target twice the risk, count a stop hit before target within 10 bars from entry as a false positive, otherwise exit at the tenth bar close plus 0.10% cost, with stop priority on a same-day double touch. Across 100 paths there were 296 signals, a 34.8% win rate, average win of 1.86% of equity or 1.24 times risk, average loss of 1.38% of equity or 0.92 times risk, a 53.4% false-positive rate, median strategy maximum drawdown of 1.96%, and median buy-and-hold maximum drawdown of 39.89% on the same paths."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Short the fake breakout after it closes back below resistance",
-          "Buy the first order block retest with a stop below its low"
+          "False-breakout short: require a wick beyond a confirmed swing high by at least the greater of 0.10 ATR or 10 basis points, a close back below it within two daily bars, a bearish displacement body of at least 0.8 ATR closing in the bottom quartile of the range, and volume at least 1.3 times average. Enter on a retest within five bars that reaches the prior high minus 0.25 ATR but still closes below the prior high, place the stop 0.10 ATR beyond the sweep extreme, and require a target of at least twice the risk",
+          "First order-block retest long: within 20 daily bars, buy only the first return into the upper half of the body zone with a strengthening close, paying no more than the zone midpoint plus 0.25 ATR. Place the stop 0.10 ATR below that down day low, target the post-displacement swing high, and skip the trade if expected reward-to-risk is below 2 to 1"
         ],
-        "risk_cap": "Single-trade stop at most 1.5% of net worth; spot or options with capped loss",
-        "invalidation": "A close that reclaims and holds above the breakout level: exit at once"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with shares equal to the risk budget divided by entry-to-stop distance and total portfolio heat capped at 6% of net worth. Confirm borrow availability, borrow fee, recall terms, and cover liquidity before shorting; otherwise use defined-loss puts with premium inside the same cap.",
+        "invalidation": "Exit a false-breakout short on a daily close above the sweep extreme and an order-block long on a close below the zone lower boundary minus 0.10 ATR. Also exit if the target is not reached within 10 daily bars and structure weakens; never add size by treating a pattern hypothesis as fact."
       }
     },
     "war_story": {
@@ -809,25 +811,27 @@
     ],
     "comic_panel": {
       "title": "One Picture: Bait and the Quiet Corner",
-      "caption": "Chasers take the bait; patient buyers wait at the block",
+      "caption": "Chasing raises risk; wait for retest evidence",
+      "left_label": "Chases intraday breakout",
+      "right_label": "Waits for retest proof",
       "panels": [
         {
           "panel": 1,
-          "speaker": "Retail Crowd",
+          "speaker": "Retail crowd",
           "mood": "Blind euphoria",
           "bubble": "Breakout! All in, go!"
         },
         {
           "panel": 2,
-          "speaker": "Seasoned Pro",
+          "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "No close above. It is bait."
+          "bubble": "No close above. Suspect bait."
         },
         {
           "panel": 3,
-          "speaker": "Months Later",
+          "speaker": "Weeks later",
           "mood": "Truth revealed",
-          "bubble": "He is trapped on top; I bought the retest."
+          "bubble": "He chased. I waited for retest."
         }
       ]
     }
