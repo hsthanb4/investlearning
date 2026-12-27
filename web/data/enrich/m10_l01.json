@@ -5,22 +5,22 @@
   "title_zh": "回测前视偏差与幸存者偏差审计",
   "feynman": {
     "hook_question": "回测年化翻倍，为何一实盘就亏？",
-    "everyday_scene": "打牌时偷看别人底牌，当然把把都赢；复盘时又把输掉的牌局全删掉，只留赢的。真上桌既看不到底牌，输局也躲不掉，立刻原形毕露。",
+    "everyday_scene": "打牌时偷看别人底牌，当然容易赢；复盘时又删掉输局，只留赢局。真上桌既看不到底牌，输局也躲不掉。这里的翻倍只是修辞例子，不是统计结论；真正要查的是数据当时能不能拿到、样本有没有被挑过。",
     "jargon_bridge": [
       {
         "plain": "偷看底牌",
         "term": "前视偏差",
-        "role": "用了当时还没公布的数据"
+        "role": "用了信号时点尚未公布或尚不可交易的数据，例如用财报期末日代替真实披露时间"
       },
       {
-        "plain": "删掉输局",
-        "term": "幸存者偏差",
-        "role": "只测活下来的股票虚增收益"
+        "plain": "删输局又挑赢家",
+        "term": "幸存者、选择与数据窥探偏差",
+        "role": "幸存者偏差是漏掉退市者；选择偏差是事后挑样本或参数；数据窥探是反复试到偶然好看，三者不能混为一谈"
       },
       {
-        "plain": "真上桌",
-        "term": "实盘验证",
-        "role": "信号必须滞后一拍才成交"
+        "plain": "真上桌按时出牌",
+        "term": "时点一致审计与实盘验证",
+        "role": "每条数据保留当时已知版本，信号在信息可交易后按下一开盘、收盘或成交量加权均价执行，并预先声明规则"
       }
     ],
     "mnemonic": "偷看未来假繁荣，删掉输家更骗人"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "财报只在真实披露日后使用",
-        "信号滞后一拍再撮合成交",
-        "退市股票必须留在样本里"
+        "时点审计逐项过关：财报使用原始披露时间戳，修订值只能在修订公布后使用；指数成分按每个历史日期当时名单；退市收益、并购对价、拆股分红、停牌和流动性不足股票全部保留并按预设规则处理",
+        "成交规则预先声明：信息在盘后公布则最早下一交易日开盘成交；盘中信息须加数据延迟后按下一可成交价或成交量加权均价成交。不得用信号当日收盘价回填盘后才知道的信息",
+        "代码扫描只能标记可疑的未来索引、负滞后和全样本标准化，不能证明语义上的时点正确；最终须抽查原始文件时间、数据库版本、指数名单和公司行动记录"
       ],
-      "metrics_threshold": "绿灯时间对齐，红灯偷看未来"
+      "metrics_threshold": "绿灯：时点审计全过、退市与公司行动完整、成交时点可执行。红灯：任一未来数据、幸存者样本、事后挑参数或无法解释的时间戳。去膨胀夏普比率DSR必须同时报告观测夏普、跨试验夏普估计方差、试验次数、收益频率、样本长度、偏度、峰度和概率门槛。教学例：试验100次、日收益、样本756个交易日、观测日夏普0.12（年化约1.90）、跨试验夏普方差0.0004、偏度-0.5、峰度6（非超额口径），由试验次数与方差推导的零假设基准夏普约0.0506，DSR概率约96.7%；晋升门槛为DSR概率至少95%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "审计通过且样本外仍盈利才小仓试",
-        "参数简单不挑最优的策略优先"
+        "晋升模拟盘门槛：样本外至少3年或500笔交易、自由参数不超过5个、DSR概率至少95%、扣双倍预估成本和滑点后仍为正、单股成交不超过20日均量10%，且容量上限已写明",
+        "晋升实盘先小仓：单笔风险≤净值1.5%，策略回撤达到15%自动停机复核；模拟与实盘成交价、成交率和数据延迟偏差超过预设容忍度时降级回模拟盘"
       ],
-      "risk_cap": "单笔亏损不超过总净值1.5%，不用杠杆",
-      "invalidation": "发现前视或删输家立即停用"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，策略回撤15%停机；不用杠杆，不用未确认借券做空。",
+      "invalidation": "股票池、时间戳或公司行动审计任一失败，立即自动停用策略并冻结新开仓；修复后须从受影响日期重跑完整样本外验证，不得只修最近一段。"
     }
   },
   "war_story": {
@@ -390,25 +390,27 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：偷看底牌",
-    "caption": "偷看赢的局，上桌就输",
+    "caption": "回测先过时点审计，再谈收益。",
+    "left_label": "偷看加删输局",
+    "right_label": "时点一致复核",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目贪婪",
         "bubble": "回测翻倍，加杠杆！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "你偷看底牌了。"
+        "bubble": "先查数据当时能不能用。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "审计复盘",
         "mood": "真相反转",
-        "bubble": "他爆仓，我小赚。"
+        "bubble": "删掉偷看，优势消失了。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Backtest Lookahead & Survivorship Bias Audits",
     "feynman": {
       "hook_question": "Backtest doubles yearly. Why does live trading bleed?",
-      "everyday_scene": "At poker, peeking at everyone else's cards wins every hand. Then you delete every losing hand from your review and keep only the wins. At a real table, you cannot see the cards and you cannot dodge the losses, so the illusion collapses instantly.",
+      "everyday_scene": "At poker, peeking at everyone else's cards makes winning easy. Then you delete losing hands from review and keep only wins. At a real table, you cannot see the cards and cannot dodge losses. Doubling here is a rhetorical example, not a statistical claim; the real audit asks whether data were available then and whether the sample was cherry-picked.",
       "jargon_bridge": [
         {
           "plain": "Peeking at cards",
           "term": "Lookahead bias",
-          "role": "Using data that was not public yet"
+          "role": "Using data not yet public or tradable at signal time, such as using fiscal period-end instead of actual filing timestamp"
         },
         {
-          "plain": "Deleting losing hands",
-          "term": "Survivorship bias",
-          "role": "Testing only stocks that survived inflates returns"
+          "plain": "Deleting losers and picking winners",
+          "term": "Survivorship, selection, and data-snooping bias",
+          "role": "Survivorship bias omits delisted names; selection bias cherry-picks samples or parameters afterward; data snooping repeatedly trials until noise looks good. They are distinct failures"
         },
         {
-          "plain": "A real table",
-          "term": "Live validation",
-          "role": "Signals must trade one step after publication"
+          "plain": "Playing on time at a real table",
+          "term": "Point-in-time audit and live validation",
+          "role": "Keep the version known at each date, execute after information becomes tradable at the next open, close, or volume-weighted average price, and declare the rule in advance"
         }
       ],
-      "mnemonic": "Peek ahead, delete the dead; paper riches, live instead"
+      "mnemonic": "No peeking ahead. No burying the dead."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% steady compounding core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Use earnings only after true publication",
-          "Execute signals one step later",
-          "Keep delisted stocks in the sample"
+          "Pass point-in-time audit item by item: filings use original publication timestamps, restatements enter only after republication, index membership uses the list known on each historical date, and delisting returns, merger consideration, splits, dividends, halts, and illiquid names remain in sample under preset rules",
+          "Declare execution in advance: information released after the close trades no earlier than next session open; intraday information adds data latency and executes at the next tradable price or volume-weighted average price. Never fill after-close information at that day's close",
+          "Code scanners can flag suspicious future indexing, negative lags, and full-sample standardization, but cannot prove semantic point-in-time correctness. Final audit samples original filing times, database vintages, index lists, and corporate-action records"
         ],
-        "metrics_threshold": "Green: time aligned. Red: peeking ahead"
+        "metrics_threshold": "Green: point-in-time audit passes, delistings and corporate actions are complete, and execution timing is tradable. Red: any future data, survivorship-only sample, after-the-fact parameter selection, or unexplained timestamp. Deflated Sharpe Ratio reporting must state observed Sharpe, cross-trial Sharpe-estimate variance, number of trials, return frequency, sample length, skewness, kurtosis, and probability threshold. Teaching example: 100 trials, daily returns, 756 trading days, observed daily Sharpe 0.12 (about 1.90 annualized), cross-trial Sharpe variance 0.0004, skewness -0.5, kurtosis 6 on a non-excess basis, null benchmark Sharpe about 0.0506 derived from trial count and variance, and DSR probability about 96.7%. Promotion requires DSR probability of at least 95%."
       },
       "spec_20": {
-        "title": "20% measured high-payoff speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Small size only if out-of-sample still works",
-          "Prefer simple parameters, not optimized ones"
+          "Paper-trading promotion gate: at least three years or 500 out-of-sample trades, no more than five free parameters, DSR probability at least 95%, positive result after doubled estimated costs and slippage, single-stock execution no higher than 10% of 20-day average volume, and a written capacity limit",
+          "Live promotion starts small: single-trade risk no higher than 1.5% of net worth, automatic shutdown and review at 15% strategy drawdown, and demotion to paper trading when live fills, fill rate, or data latency breach preset tolerance versus simulation"
         ],
-        "risk_cap": "Max loss 1.5% of net worth, no leverage",
-        "invalidation": "Stop at once on lookahead or deleted losers"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and strategy drawdown of 15% triggers shutdown. No leverage and no shorting with unconfirmed borrow.",
+        "invalidation": "If universe, timestamp, or corporate-action audit fails, automatically disable the strategy and freeze new positions. After repair, rerun the full affected out-of-sample period; never patch only the latest segment."
       }
     },
     "war_story": {
@@ -809,7 +811,9 @@
     ],
     "comic_panel": {
       "title": "One Picture: Peeking at Cards",
-      "caption": "Peeked wins lose at the real table",
+      "caption": "Audit timestamps before believing returns.",
+      "left_label": "Peeks and deletes losses",
+      "right_label": "Checks point-in-time data",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "You peeked at the cards."
+          "bubble": "Was that data tradable then?"
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Audit review",
           "mood": "Reversal",
-          "bubble": "He blew up. I earned a little."
+          "bubble": "Remove the peek. Edge vanished."
         }
       ]
     }
