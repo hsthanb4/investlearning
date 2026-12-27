@@ -23,8 +23,8 @@
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
   <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v59">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v59">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v60">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v60">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — Module 10 Lesson 03", "description": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture & Execution Engineering: Derives cumulative backward-adjustment fac…", "url": "https://hsthanb4.github.io/investlearning/lessons/m10_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive exact cumulative backward-adjustment factors for splits/dividends and bi-temporal Point-in-Time (PIT) schema design.", "Mastery Standard: Build reproducible time-series data pipelines that serve only historical snapshots actually knowable on each backtest date.", "核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。", "掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。"]}</script>
 </head>
 <body>
@@ -135,8 +135,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v59"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v59"></script>
+  <script src="../js/a9-dojo.js?v=20261226_v60"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261226_v60"></script>
   <script>
     (function() {
       var cachedEnrich = null;
