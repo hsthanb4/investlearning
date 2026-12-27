@@ -12,6 +12,52 @@
   "use strict";
 
   var SRS_KEY = "investlearning_a9_srs_v1";
+  var STREAK_KEY = "investlearning_a9_streak_v1";
+  var LIVE_FRED_TOYS = { m01_l01: 1, m01_l02: 1, m01_l04: 1, m01_l05: 1, m08_l04: 1 };
+  var DIAG_TRACKS = [
+    {
+      id: "macro",
+      title_zh: "总在紧缩期接飞刀 / 踩错宏观大周期",
+      title_en: "Caught Buying Into Liquidity Drains",
+      sub_zh: "先打通流动性水源、美债倒挂与全天候防撤",
+      sub_en: "Master net liquidity, yield curves & all-weather defense",
+      lessons: [
+        { id: "m01_l01", zh: "M01 央行净流动性", en: "M01 Net Liquidity" },
+        { id: "m01_l02", zh: "M01 利率倒挂预警", en: "M01 Yield Curve" },
+        { id: "m01_l05", zh: "M01 全天候配置", en: "M01 All-Weather" },
+        { id: "m06_l04", zh: "M06 CVaR 熔断", en: "M06 VaR / CVaR" },
+        { id: "m06_l05", zh: "M06 反脆弱哑铃", en: "M06 Tail Barbell" },
+      ],
+    },
+    {
+      id: "discipline",
+      title_zh: "追高踏空、盈利拿不住、亏损爱死扛",
+      title_en: "Chasing Rallies & Holding Losers Too Long",
+      sub_zh: "用清单状态机、凯利控仓与右侧结构阻断情绪",
+      sub_en: "Break emotional loops with checklists, Kelly sizing & structure",
+      lessons: [
+        { id: "m07_l01", zh: "M07 处置效应拆解", en: "M07 Prospect Biases" },
+        { id: "m07_l02", zh: "M07 开仓清单状态机", en: "M07 Checklist FSM" },
+        { id: "m06_l03", zh: "M06 凯利防破产", en: "M06 Kelly Sizing" },
+        { id: "m04_l01", zh: "M04 市场结构 BOS", en: "M04 Market Structure" },
+        { id: "m07_l03", zh: "M07 贝叶斯复盘", en: "M07 Bayesian Journal" },
+      ],
+    },
+    {
+      id: "convexity",
+      title_zh: "已有稳定主业现金流，想系统化复利 + 期权增厚",
+      title_en: "Build Systematic Compounding & Option Convexity",
+      sub_zh: "多因子筛选 + BSM 希腊字母对冲 + 可转债/并购稳健垫",
+      sub_en: "Combine multi-factor alpha, option hedges & event arbitrage",
+      lessons: [
+        { id: "m05_l01", zh: "M05 单因子 IC 检验", en: "M05 Factor IC Test" },
+        { id: "m08_l01", zh: "M08 BSM 期权定价", en: "M08 BSM Pricing" },
+        { id: "m08_l02", zh: "M08 希腊字母对冲", en: "M08 Greeks Hedging" },
+        { id: "m09_l02", zh: "M09 可转债双低", en: "M09 Convertibles" },
+        { id: "m10_l01", zh: "M10 回测防前视审计", en: "M10 Backtest Audits" },
+      ],
+    },
+  ];
   var MODULE_META = [
     { id: "m01", num: "01", title_zh: "宏观经济与流动性传导", title_en: "Macroeconomics & Liquidity" },
     { id: "m02", num: "02", title_zh: "市场微观结构与订单流", title_en: "Market Microstructure & Order Flow" },
@@ -162,6 +208,95 @@
     }
   }
 
+  function touchStreak() {
+    try {
+      var today = new Date().toISOString().slice(0, 10);
+      var raw = JSON.parse(localStorage.getItem(STREAK_KEY) || "{}");
+      if (raw.lastDate === today) return Math.max(1, Number(raw.days || 1));
+      var yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      var days = raw.lastDate === yest ? Number(raw.days || 1) + 1 : 1;
+      localStorage.setItem(STREAK_KEY, JSON.stringify({ lastDate: today, days: days }));
+      return days;
+    } catch (e) {
+      return 1;
+    }
+  }
+
+  function downloadSharePoster(opts) {
+    if (typeof document === "undefined") return;
+    var isEn = opts.locale === "en";
+    var canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Stripe Press Oxford Navy Editorial Poster
+    ctx.fillStyle = "#0F2942";
+    ctx.fillRect(0, 0, 1200, 630);
+    ctx.fillStyle = "#0F766E";
+    ctx.fillRect(64, 56, 72, 6);
+
+    ctx.fillStyle = "#93C5FD";
+    ctx.font = "700 20px 'JetBrains Mono', monospace";
+    ctx.fillText(isEn ? "INVESTLEARNING · A9 COGNITIVE DOJO" : "INVESTLEARNING · A9 实战认知道场", 64, 100);
+
+    ctx.fillStyle = "#FAFAFA";
+    ctx.font = "700 34px 'Plus Jakarta Sans', 'PingFang SC', sans-serif";
+    ctx.fillText(String(opts.title || "").slice(0, 42), 64, 158);
+
+    // Wrap quote text cleanly
+    function drawWrapped(text, x, y, maxW, lineH, maxLines) {
+      var chars = Array.from(String(text || ""));
+      var line = "";
+      var drawn = 0;
+      for (var i = 0; i < chars.length; i++) {
+        var test = line + chars[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, y + drawn * lineH);
+          line = chars[i];
+          drawn++;
+          if (drawn >= maxLines) return y + drawn * lineH;
+        } else {
+          line = test;
+        }
+      }
+      if (line && drawn < maxLines) {
+        ctx.fillText(line, x, y + drawn * lineH);
+        drawn++;
+      }
+      return y + drawn * lineH;
+    }
+
+    // Card surface for mnemonic
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(64, 198, 1072, 260);
+    ctx.strokeStyle = "rgba(96,165,250,0.45)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(64, 198, 1072, 260);
+
+    ctx.fillStyle = "#2DD4BF";
+    ctx.font = "700 18px 'JetBrains Mono', monospace";
+    ctx.fillText(isEn ? "CORE MEMORY ANCHOR" : "核心实盘口诀", 100, 246);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 38px 'Plus Jakarta Sans', 'PingFang SC', sans-serif";
+    drawWrapped(isEn ? "“" + (opts.mnemonic || "") + "”" : "「" + (opts.mnemonic || "") + "」", 100, 308, 1000, 54, 3);
+
+    ctx.fillStyle = "#CBD5E1";
+    ctx.font = "500 22px 'Plus Jakarta Sans', 'PingFang SC', sans-serif";
+    drawWrapped(opts.hook || "", 64, 512, 1072, 32, 2);
+
+    ctx.fillStyle = "#94A3B8";
+    ctx.font = "500 18px 'JetBrains Mono', monospace";
+    ctx.fillText("hsthanb4.github.io/investlearning · MIT Open-Source", 64, 594);
+
+    var a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "investlearning-" + (opts.lessonId || "card") + "-quote.png";
+    a.click();
+  }
+
   function buildComicHtml(comic, media, assetBase, locale) {
     if (!comic || !Array.isArray(comic.panels) || comic.panels.length !== 3) return "";
     var isEn = locale === "en";
@@ -301,7 +436,7 @@
     );
   }
 
-  function renderInteractiveToy(toy, locale) {
+  function renderInteractiveToy(toy, locale, lessonId, assetBase) {
     if (typeof document === "undefined" || !toy) return null;
     var isEn = locale === "en";
     var sliders = toy.sliders || [];
@@ -310,6 +445,7 @@
     sliders.forEach(function (s) {
       values[s.id] = Number(s.default || 0);
     });
+    var hasLiveFred = Boolean(lessonId && LIVE_FRED_TOYS[lessonId]);
 
     var root = document.createElement("section");
     root.className = "a9v2 a9v2-card a9v2-toy";
@@ -342,6 +478,11 @@
           return '<button type="button" class="a9v2-btn" data-preset="' + i + '">▶ ' + esc(pr.label) + "</button>";
         })
         .join("") +
+      (hasLiveFred
+        ? '<button type="button" class="a9v2-btn a9v2-btn-primary" data-live-fred>⚡ ' +
+          (isEn ? "Load Today's Live FRED Data" : "载入今日真实美联储水位") +
+          "</button>"
+        : "") +
       "</div>" +
       '<div class="a9v2-preset-note" data-note style="display:none"></div>';
 
@@ -363,7 +504,7 @@
         if (b) b.textContent = String(values[s.id]) + (s.unit || "");
       });
       if (noteText) {
-        noteEl.textContent = (isEn ? "Historical Replay Note: " : "历史回放解读：") + noteText;
+        noteEl.textContent = noteText;
         noteEl.style.display = "block";
       }
     }
@@ -387,9 +528,58 @@
             if (inp) inp.value = String(values[s.id]);
           }
         });
-        updateVisual(pr.note || "");
+        updateVisual((isEn ? "Historical Replay Note: " : "历史回放解读：") + (pr.note || ""));
       });
     });
+
+    var fredBtn = root.querySelector("[data-live-fred]");
+    if (fredBtn) {
+      fredBtn.addEventListener("click", function () {
+        fetch((assetBase || "") + "js/live-market-data.json")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (live) {
+            if (!live || !live.metrics) return;
+            var m = live.metrics;
+            var fed = m.fed_liquidity || {};
+            var yc = m.yield_curve || {};
+            var vix = m.vix || {};
+            var usd = m.usd_broad || m.dxy || {};
+            var mapByNorm = [0.5, 0.5, 0.5];
+            var note = "";
+            if (lessonId === "m01_l01") {
+              mapByNorm = [clamp(((Number(fed.walcl_b) || 6800) - 4000) / 5000, 0.05, 0.95), clamp(((Number(fed.tga_b) || 800) + (Number(fed.rrp_b) || 10)) / 2500, 0.05, 0.95)];
+              note = isEn
+                ? "Live FRED (" + (fed.date || live.updated_at) + "): Fed Net Liquidity $" + fed.net_liquidity_b + "B (WALCL $" + fed.walcl_b + "B - TGA $" + fed.tga_b + "B - RRP $" + fed.rrp_b + "B), 4W impulse " + fed.impulse_4w_pct + "%."
+                : "今日 FRED 实盘水位（" + (fed.date || live.updated_at) + "）：美联储净流动性 $" + fed.net_liquidity_b + "B（WALCL $" + fed.walcl_b + "B − TGA $" + fed.tga_b + "B − RRP $" + fed.rrp_b + "B），4周脉冲 " + fed.impulse_4w_pct + "%。";
+            } else if (lessonId === "m01_l02") {
+              mapByNorm = [clamp((Number(yc.us02y) || 4.5) / 6.5, 0.05, 0.95), clamp((Number(yc.us10y) || 4.8) / 6.5, 0.05, 0.95)];
+              note = isEn
+                ? "Live FRED (" + (yc.date || live.updated_at) + "): US 2Y " + yc.us02y + "% vs 10Y " + yc.us10y + "% (spread " + yc.spread_bps + " bps)."
+                : "今日 FRED 实盘曲线（" + (yc.date || live.updated_at) + "）：美债 2Y " + yc.us02y + "% / 10Y " + yc.us10y + "%（利差 " + yc.spread_bps + " bps）。";
+            } else if (lessonId === "m01_l04") {
+              mapByNorm = [clamp(((Number(usd.value) || 120) - 100) / 35, 0.05, 0.95), clamp((Number(yc.us02y) || 4.5) / 6.5, 0.05, 0.95)];
+              note = isEn
+                ? "Live FRED (" + (usd.date || live.updated_at) + "): USD Broad (DTWEXBGS) " + usd.value + ", US 2Y " + yc.us02y + "%."
+                : "今日 FRED 实盘汇率（" + (usd.date || live.updated_at) + "）：广义美元指数 " + usd.value + "，美债 2Y " + yc.us02y + "%。";
+            } else {
+              mapByNorm = [clamp(((Number(vix.value) || 20) - 10) / 40, 0.05, 0.95), clamp(((Number(fed.impulse_4w_pct) || 0) + 4) / 8, 0.05, 0.95)];
+              note = isEn
+                ? "Live FRED (" + (vix.date || live.updated_at) + "): VIX " + vix.value + ", Net Liquidity 4W impulse " + fed.impulse_4w_pct + "%, 10Y-2Y " + yc.spread_bps + " bps."
+                : "今日 FRED 实盘环境（" + (vix.date || live.updated_at) + "）：VIX " + vix.value + "，净流动性 4周脉冲 " + fed.impulse_4w_pct + "%，10Y-2Y " + yc.spread_bps + " bps。";
+            }
+            sliders.forEach(function (s, idx) {
+              var frac = mapByNorm[idx] != null ? mapByNorm[idx] : 0.5;
+              var raw = Number(s.min) + frac * (Number(s.max) - Number(s.min));
+              var stp = Number(s.step || 1);
+              values[s.id] = clamp(Math.round(raw / stp) * stp, Number(s.min), Number(s.max));
+              var inp = root.querySelector('input[data-id="' + s.id + '"]');
+              if (inp) inp.value = String(values[s.id]);
+            });
+            updateVisual(note);
+          })
+          .catch(function () {});
+      });
+    }
 
     updateVisual("");
     return root;
@@ -398,6 +588,7 @@
   function renderFeynman(f, lessonId, titleDisplay, locale) {
     if (typeof document === "undefined" || !f) return null;
     var isEn = locale === "en";
+    var canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
     var root = document.createElement("section");
     root.className = "a9v2 a9v2-feynman";
     root.innerHTML =
@@ -406,9 +597,15 @@
       "</span><p>" +
       esc(f.hook_question) +
       "</p></div>" +
-      '<div class="a9v2-card a9v2-scene"><span class="a9v2-kicker">' +
+      '<div class="a9v2-card a9v2-scene"><div class="a9v2-scene-head"><span class="a9v2-kicker">' +
       (isEn ? "STEP 02 · ZERO-JARGON EVERYDAY SCENE (30s INTUITION)" : "第二步 · 零术语生活画面（30 秒秒懂）") +
-      "</span><p>" +
+      "</span>" +
+      (canSpeak
+        ? '<button type="button" class="a9v2-audio-btn" data-audio-toggle>🔊 ' +
+          (isEn ? "Listen (Audio Brief)" : "语音导读（通勤听）") +
+          "</button>"
+        : "") +
+      "</div><p>" +
       esc(f.everyday_scene) +
       "</p></div>" +
       '<div class="a9v2-card"><span class="a9v2-kicker">' +
@@ -428,8 +625,10 @@
       '<div class="a9v2-mnemonic">' +
       '<span class="a9v2-mnemonic-kicker">' + (isEn ? "MEMORY ANCHOR" : "核心顺口溜口诀") + "</span>" +
       '<div class="a9v2-mnemonic-text">' + (isEn ? "“" + esc(f.mnemonic) + "”" : "「" + esc(f.mnemonic) + "」") + "</div>" +
+      '<div class="a9v2-mnemonic-actions">' +
       '<button type="button" class="a9v2-mnemonic-save" data-save-mnemonic>' + (isEn ? "+ Add to Daily Review Queue" : "＋ 记入今日复习闪卡") + "</button>" +
-      "</div>";
+      '<button type="button" class="a9v2-mnemonic-save" data-share-poster>' + (isEn ? "Save Quote Poster PNG" : "生成金句分享卡 PNG") + "</button>" +
+      "</div></div>";
 
     root.querySelectorAll(".a9v2-flip").forEach(function (card) {
       card.addEventListener("click", function () {
@@ -439,6 +638,31 @@
         card.querySelector(".a9v2-flip-back").style.display = flipped ? "none" : "block";
       });
     });
+
+    var audioBtn = root.querySelector("[data-audio-toggle]");
+    if (audioBtn && canSpeak) {
+      var speaking = false;
+      audioBtn.addEventListener("click", function () {
+        if (speaking || window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+          speaking = false;
+          audioBtn.textContent = isEn ? "🔊 Listen (Audio Brief)" : "🔊 语音导读（通勤听）";
+          return;
+        }
+        var script = [f.hook_question, f.everyday_scene, f.mnemonic].filter(Boolean).join(isEn ? ". " : "。");
+        var utt = new SpeechSynthesisUtterance(script);
+        utt.lang = isEn ? "en-US" : "zh-CN";
+        utt.rate = isEn ? 1.0 : 1.05;
+        utt.onend = utt.onerror = function () {
+          speaking = false;
+          audioBtn.textContent = isEn ? "🔊 Listen (Audio Brief)" : "🔊 语音导读（通勤听）";
+        };
+        speaking = true;
+        audioBtn.textContent = isEn ? "⏹ Stop Audio" : "⏹ 停止朗读";
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
+      });
+    }
 
     var saveBtn = root.querySelector("[data-save-mnemonic]");
     if (saveBtn) {
@@ -460,6 +684,19 @@
         saveSrs(store);
         saveBtn.textContent = isEn ? "Added to Review Queue ✓" : "已加入今日复习队列 ✓";
         saveBtn.disabled = true;
+      });
+    }
+
+    var shareBtn = root.querySelector("[data-share-poster]");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        downloadSharePoster({
+          lessonId: lessonId,
+          title: titleDisplay,
+          hook: f.hook_question,
+          mnemonic: f.mnemonic,
+          locale: locale,
+        });
       });
     }
     return root;
@@ -545,6 +782,7 @@
     var store = loadSrs();
     var due = getDueCards(store, Date.now());
     var totalSaved = Object.keys(store).length;
+    var streakDays = touchStreak();
 
     function summaryHtml(dueLen, totalLen) {
       if (isEn) {
@@ -558,6 +796,7 @@
     srsBox.innerHTML =
       '<div class="a9v2-srs-home-top">' +
       '<div><span class="a9v2-kicker">' + (isEn ? "DAILY 2-MIN REVIEW · SPACED REPETITION" : "每日 2 分钟复习 · 艾宾浩斯间隔记忆") + "</span>" +
+      '<span class="a9v2-streak-pill">' + (isEn ? "Streak " + streakDays + "d" : "连续学习 " + streakDays + " 天") + "</span>" +
       "<h3>" + (isEn ? "2-Minute Daily Memory Drill" : "今日 2 分钟记忆复习") + "</h3>" +
       '<p class="a9v2-sub" data-srs-summary>' + summaryHtml(due.length, totalSaved) + "</p></div>" +
       '<div class="a9v2-srs-actions">' +
@@ -635,6 +874,45 @@
     });
 
     wrap.appendChild(srsBox);
+
+    // 30-Second Adaptive Diagnostic Path Card
+    var diagBox = document.createElement("section");
+    diagBox.className = "a9v2-card a9v2-diag-card";
+    diagBox.innerHTML =
+      '<div class="a9v2-sec-head"><span class="a9v2-kicker">' +
+      (isEn ? "ADAPTIVE DIAGNOSTIC · 30-SECOND PERSONALIZED ROUTE" : "30 秒实盘体检 · 定制专属跳课路线") +
+      "</span><h3>" +
+      (isEn ? "Pick Your #1 Bottleneck to Generate a 5-Lesson Sprint" : "选出你当前最痛的一点，立即生成 5 课精准突破路线") +
+      '</h3></div><div class="a9v2-diag-options">' +
+      DIAG_TRACKS.map(function (tr) {
+        return (
+          '<button type="button" class="a9v2-diag-btn" data-diag-id="' + esc(tr.id) + '">' +
+          "<strong>" + esc(isEn ? tr.title_en : tr.title_zh) + "</strong>" +
+          "<small>" + esc(isEn ? tr.sub_en : tr.sub_zh) + "</small>" +
+          "</button>"
+        );
+      }).join("") +
+      '</div><div data-diag-out></div>';
+    var diagOut = diagBox.querySelector("[data-diag-out]");
+    diagBox.querySelectorAll("[data-diag-id]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-diag-id");
+        diagBox.querySelectorAll("[data-diag-id]").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        var tr = DIAG_TRACKS.find(function (x) { return x.id === tid; });
+        if (!tr || !diagOut) return;
+        diagOut.innerHTML =
+          '<div class="a9v2-diag-plan"><strong>' +
+          (isEn ? "Recommended 5-Lesson Sprint:" : "推荐 5 课精准突破顺序：") +
+          '</strong><div class="a9v2-diag-links">' +
+          tr.lessons.map(function (l, i) {
+            return '<a class="a9v2-btn" href="lessons/' + esc(l.id) + ".html?lang=" + esc(locale) + '">' + (i + 1) + ". " + esc(isEn ? l.en : l.zh) + " →</a>";
+          }).join("") +
+          "</div></div>";
+      });
+    });
+    wrap.appendChild(diagBox);
 
     var modBox = document.createElement("section");
     modBox.className = "a9v2-card a9v2-mod-catalog";
@@ -731,7 +1009,7 @@
           var feyn = renderFeynman(data.feynman, data.lesson_id, data.title_zh, locale);
           if (feyn) pack.appendChild(feyn);
 
-          var toy = renderInteractiveToy(data.interactive_toy, locale);
+          var toy = renderInteractiveToy(data.interactive_toy, locale, data.lesson_id, assetBase);
           if (toy) pack.appendChild(toy);
 
           var comicWrap = document.createElement("div");
