@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "全天候资产配置策略",
   "feynman": {
-    "hook_question": "不预测天气，船为何不沉？",
-    "everyday_scene": "渔民出海不猜晴雨，船上常备风帆、船锚、救生衣和干粮。晴天靠帆跑快，风暴靠锚稳住，落水靠救生衣保命。押注单一天气的人，一次风暴就翻船。",
+    "hook_question": "不预测天气，船为何更稳？",
+    "everyday_scene": "渔民出海不猜晴雨，船上常备风帆、船锚、救生衣和干粮。晴天靠帆跑快，风暴靠锚稳住，落水靠救生衣保命，等待救援靠干粮续航。四宝不能保证任何天气都不受伤，只能降低押错一种天气时的单点失败。",
     "jargon_bridge": [
       {
-        "plain": "风帆船锚救生衣",
+        "plain": "风帆、船锚、救生衣、干粮",
         "term": "全天候资产配置",
-        "role": "股债金商互补覆盖四种环境"
+        "role": "风帆=股票，覆盖增长上行；船锚=债券，覆盖增长与通胀下行；救生衣=黄金/商品，覆盖通胀上行与危机；干粮=现金，覆盖流动性紧张与等待机会"
       },
       {
         "plain": "押注单一天气",
         "term": "单一剧本押注",
-        "role": "预测错一次组合遭灭顶之灾"
+        "role": "预测错误时损失更集中，但结果取决于仓位与杠杆，并非必然灭顶"
       },
       {
         "plain": "每年检修补齐",
         "term": "年度再平衡",
-        "role": "机械调回目标比例卖高买低"
+        "role": "每年首个交易日机械调回目标比例，月末偏离超过5个百分点时提前再平衡"
       }
     ],
-    "mnemonic": "不猜天气备四宝，风浪再大船不倒"
+    "mnemonic": "不猜天气备四宝，风浪再大船更稳"
   },
   "interactive_toy": {
     "archetype": "barbell_stress",
@@ -84,20 +84,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓股债金商四箱配置，风险平衡",
-        "每年机械再平衡回目标比例",
-        "危机恐慌爆表，股票压至20%防御"
+        "目标权重按总组合计：股票30%（容忍带25%-35%）、债券25%（20%-30%）、黄金/商品15%（10%-20%）、现金10%（5%-15%），四箱合计80%；20%投机袖套另计",
+        "每年首个交易日机械再平衡回目标权重；每月末检查，任一资产箱偏离目标超过5个百分点时，在下个交易日提前再平衡。年度再平衡是默认规则，不因主观预测跳过",
+        "危机覆盖规则：VIX连续3个交易日收于40或以上，或净流动性4周变化≤-1500亿美元时，股票由30%降至20%，差额转现金；这是临时偏离而非取消再平衡，每月复核一次。VIX连续20个交易日低于25后，分两个月各回补5个百分点至30%；若年度再平衡日危机触发仍成立，维持20%股票并记录偏离原因"
       ],
-      "metrics_threshold": "绿灯四箱均衡，红灯单资产超60%立即再平衡"
+      "metrics_threshold": "绿灯：四箱均在容忍带内且VIX<25；黄灯：任一箱偏离目标5个百分点或VIX为25-40；红灯：VIX连续3日≥40或净流动性4周变化≤-1500亿美元，股票压至20%。盲测案例（来源：Damodaran/NYU Stern年度资产收益与FRED SP500日收盘）：2022-01-03再平衡至核心股票30/债券25/黄金商品15/现金10、投机20%暂持现金，2023-01-03下一次年度再平衡。2022年标普500含股息-18.04%、10年期美债-17.83%、黄金+0.55%、3个月国库券+2.09%，按年初权重且年内不调仓计算，组合约-9.2%（未计费用税费）；同期标普500价格指数最大回撤为2022-01-03至2022-10-12的-25.4%。年度数据不能证明组合年内最大回撤，股债同跌也证明四箱并不覆盖所有环境。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "景气扩张放水期小仓增股票弹性",
-        "危机砸出折价时小仓分批承接优质资产"
+        "景气扩张且净流动性4周变化>750亿美元、VIX<20时，投机仓最多10个百分点增配股票弹性",
+        "标普500自52周高点回撤≥20%且VIX由40上方回落至30以下时，投机仓最多10个百分点分批承接优质资产"
       ],
       "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
-      "invalidation": "恐慌熔断触发，投机仓立即降至现金黄金"
+      "invalidation": "VIX连续3日≥40或净流动性4周变化≤-1500亿美元，投机仓立即降至现金与黄金，并执行核心股票20%的危机覆盖规则"
     }
   },
   "war_story": {
@@ -393,7 +393,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：晴天船与方舟",
-    "caption": "押注晴天的人翻船，备四宝的人靠岸",
+    "caption": "押注晴天的人受伤，备四宝的人靠岸",
+    "left_label": "只押晴天",
+    "right_label": "四宝齐备",
     "panels": [
       {
         "panel": 1,
@@ -411,7 +413,7 @@
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "风暴翻了他的船，我靠岸。"
+        "bubble": "风暴伤了他的船，我靠岸。"
       }
     ]
   },
@@ -426,26 +428,26 @@
   "en": {
     "title": "All-Weather Macro Regime & Multi-Asset Allocation",
     "feynman": {
-      "hook_question": "No weather forecast. Why does the boat never sink?",
-      "everyday_scene": "A fisherman never guesses sun or rain. His boat always carries sails, an anchor, a life jacket, and dry food. Sails make speed on sunny days, the anchor holds in storms, and the life jacket saves him overboard. Bet on one kind of weather, and one storm capsizes you.",
+      "hook_question": "No weather forecast. Why is the boat steadier?",
+      "everyday_scene": "A fisherman never guesses sun or rain. His boat always carries sails, an anchor, a life jacket, and dry food. Sails make speed on sunny days, the anchor holds in storms, the life jacket keeps him alive if he goes overboard, and dry food buys time while he waits for rescue. The four tools cannot prevent damage in every kind of weather; they reduce single-point failure when one forecast is wrong.",
       "jargon_bridge": [
         {
-          "plain": "Sails, anchor, life jacket",
+          "plain": "Sails, anchor, life jacket, dry food",
           "term": "All-weather asset allocation",
-          "role": "Stocks, bonds, gold, and commodities cover four environments"
+          "role": "Sails are equities for rising growth; the anchor is bonds for falling growth and inflation; the life jacket is gold/commodities for rising inflation and crisis; dry food is cash for liquidity stress and waiting for opportunity"
         },
         {
           "plain": "Betting on one kind of weather",
           "term": "Single-scenario bet",
-          "role": "One wrong forecast can devastate the portfolio"
+          "role": "A wrong forecast concentrates losses, but the damage depends on position size and leverage and is not automatically devastating"
         },
         {
           "plain": "Yearly inspection and restocking",
           "term": "Annual rebalancing",
-          "role": "Mechanically restore target weights, selling high and buying low"
+          "role": "Restore target weights on the first trading day each year, or earlier if a month-end weight drifts more than five percentage points"
         }
       ],
-      "mnemonic": "Pack for all weather; no storm sinks you"
+      "mnemonic": "Pack for every sky; storms pass you by."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -506,20 +508,20 @@
       "core_80": {
         "title": "80% steady compounding core",
         "actions": [
-          "Hold four core boxes, stocks bonds gold commodities, risk-balanced",
-          "Rebalance mechanically back to target weights every year",
-          "When panic is extreme in crisis, cut equities to 20% defense"
+          "Target weights as shares of the total portfolio: equities 30% (band 25%-35%), bonds 25% (20%-30%), gold/commodities 15% (10%-20%), and cash 10% (5%-15%). The four boxes sum to 80%; the 20% tactical sleeve is separate",
+          "Rebalance mechanically to target on the first trading day of each year. Check at every month-end and rebalance on the next trading day if any box drifts more than five percentage points from target. Annual rebalancing is the default rule and is not skipped on a subjective forecast",
+          "Crisis override: if VIX closes at or above 40 for three consecutive sessions, or four-week net liquidity falls by at least $150B, cut equities from 30% to 20% and move the difference to cash. This is a temporary deviation, not a cancellation of rebalancing, and is reviewed monthly. After VIX stays below 25 for 20 consecutive sessions, restore five percentage points per month over two months to return equities to 30%. If the crisis trigger is still active on the annual rebalancing date, keep equities at 20% and record the reason for the deviation"
         ],
-        "metrics_threshold": "Green: four boxes balanced. Red: any asset above 60%, rebalance at once."
+        "metrics_threshold": "Green: all four boxes inside their bands and VIX below 25. Yellow: any box five percentage points from target or VIX from 25 to 40. Red: VIX at or above 40 for three consecutive sessions or four-week net liquidity down at least $150B; cut equities to 20%. Blind case, sources Damodaran/NYU Stern annual asset returns and FRED SP500 daily closes: rebalance on 2022-01-03 to core equities 30, bonds 25, gold/commodities 15, cash 10, with the tactical 20% held in cash; next annual rebalance on 2023-01-03. In 2022 the S&P 500 with dividends returned -18.04%, 10-year Treasuries -17.83%, gold +0.55%, and three-month Treasury bills +2.09%. At starting weights with no intra-year rebalancing, the portfolio returned about -9.2% before fees and taxes. The S&P 500 price index maximum drawdown was -25.4% from 2022-01-03 to 2022-10-12. Annual data cannot establish the portfolio intra-year maximum drawdown, and stocks and bonds falling together proves the four boxes do not cover every environment."
       },
       "spec_20": {
         "title": "20% controlled high-payoff speculation",
         "asymmetric_setups": [
-          "Small equity add during expansion and liquidity easing",
-          "Scale into quality assets at crisis discounts in small size"
+          "Allocate at most 10 percentage points of the tactical sleeve to extra equity beta only during expansion when four-week net liquidity rises by more than $75B and VIX is below 20",
+          "Allocate at most 10 percentage points to quality assets in tranches only after the S&P 500 has drawn down at least 20% from its 52-week high and VIX has fallen back below 30 after exceeding 40"
         ],
         "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
-        "invalidation": "If panic turns extreme, cut speculation to cash and gold at once"
+        "invalidation": "Cut speculation to cash and gold at once and apply the 20% core-equity crisis override if VIX closes at or above 40 for three consecutive sessions or four-week net liquidity falls by at least $150B"
       }
     },
     "war_story": {
@@ -815,7 +817,9 @@
     ],
     "comic_panel": {
       "title": "Sunny-Day Boat vs. Ark",
-      "caption": "Sunshine bettors capsize; all-weather sailors reach shore.",
+      "caption": "Sunshine bettors get hurt; all-weather sailors reach shore.",
+      "left_label": "Bets only on sunshine",
+      "right_label": "Packs all four tools",
       "panels": [
         {
           "panel": 1,
@@ -833,7 +837,7 @@
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "Storm capsized his boat. I reached shore."
+          "bubble": "Storm damaged his boat. I reached shore."
         }
       ]
     }
