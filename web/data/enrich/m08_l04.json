@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "隐含波动率偏度与 VIX 恐慌指数",
   "feynman": {
-    "hook_question": "人人最怕时，为什么反而是买点？",
-    "everyday_scene": "菜市场台风前夜，青菜被抢到天价，人人喊要断货；台风过后菜价崩回原样，早囤菜的亏、等风停再买的赚。怕得最凶那刻，价最离谱。",
+    "hook_question": "保险最贵时，为何不能只喊抄底？",
+    "everyday_scene": "台风前夜，雨伞租金涨到平日十倍，不代表暴雨一定来，只代表大家愿为防雨付高价；地势最低的摊位，防淹保险又比高处更贵。风停后租金回落，囤伞的人亏钱。老手不把租金当天气预报，而是分批买被恐慌打折的菜摊，并为最坏情况留足现金。",
     "jargon_bridge": [
       {
-        "plain": "台风前菜价天价",
-        "term": "VIX恐慌指数飙升",
-        "role": "全市场保险价格的温度计"
+        "plain": "雨伞租金暴涨",
+        "term": "VIX",
+        "role": "VIX是由SPX期权价格推导的未来30天模型无关隐含波动率估计，年化后以百分点表示；它反映期权市场为波动定价的水平，不是恐惧本身，也不是保险价格的直接温度计"
       },
       {
-        "plain": "怕断货抢菜",
-        "term": "波动率偏斜Skew",
-        "role": "虚值看跌常年溢价买保险"
+        "plain": "低洼摊位保险更贵",
+        "term": "隐含波动率偏斜 Skew",
+        "role": "在同一到期日比较不同行权价或Delta的隐含波动率；虚值看跌隐含波动率常高于平值，但溢价大小随期限、供需和市场状态变化，并非所有时期都永久存在"
       },
       {
-        "plain": "风停再买便宜",
-        "term": "恐慌黄金坑",
-        "role": "VIX破38分批抄底胜率极高"
+        "plain": "风停分批买菜摊",
+        "term": "恐慌分批与盲测门槛",
+        "role": "不得宣称VIX高于38胜率极高。须预先冻结样本期、35/38/40三个触发值、分批比例、持有期和交易成本，盲测报告胜率、中位收益、最差回撤与样本数；未通过样本外检验时只作观察信号"
       }
     ],
-    "mnemonic": "恐慌破四十，黄金坑里拾"
+    "mnemonic": "恐慌先分批，卖沽备全款"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "VIX跌破13提前买看跌保险护底仓",
-        "VIX破35分批加仓宽基底仓不梭哈",
-        "底仓单笔加仓≤净值5%分3批执行"
+        "VIX低于13不自动买保险；同时检查SPX期权隐含波动率百分位、期限结构与偏斜。需要对冲时优先60至90天到期、虚值5%至10%的看跌期权，季度权利金预算不超过净值0.5%，并预写滚动与止盈规则",
+        "把VIX 35、38、40设为待验证的三个分批触发值，而非已证实的买点；每批宽基加仓不超过净值5%，三批合计不超过15%，且须通过预注册盲测后才可启用。盲测须披露样本期、持有期、成本、胜率、中位收益、最差回撤和样本数",
+        "执行前核对VIX、期权到期日、行权价、Delta、买卖价差与结算方式，并把股票、买入看跌期权和卖出看跌期权合并计算Delta调整敞口；任一数据过期、价差过宽或合并敞口超限时暂停新增仓位"
       ],
-      "metrics_threshold": "绿灯VIX>35分批买；红灯VIX<13裸奔贪婪"
+      "metrics_threshold": "绿灯：盲测通过、单批加仓不超过净值5%、三批合计不超过15%、季度对冲权利金不超过净值0.5%，且合并Delta敞口不超限。红灯：把VIX当恐惧本身、无盲测宣称高胜率、单批梭哈，或在数据与流动性未核对时交易"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "VIX破38卖虚值认沽收恐慌租金",
-        "低VIX买跨式赌黑天鹅赔率≥3:1"
+        "仅在盲测与流动性检查通过后考虑卖出看跌期权：30至45天到期、Delta约-0.10至-0.20，并按行权价名义本金预留全额现金。若用宽基ETF期权，须预写美式期权被指派后接货、持有或止损计划；若用SPX期权，须明确其为欧式、现金结算，不会指派股票，但仍须预留现金支付结算义务。卖沽不是收租金，而是承担标的大幅下跌的下行义务",
+        "低隐含波动率时评估45至60天平值跨式：先算盈亏平衡涨跌幅等于总权利金除以标的价格，再与预期事件波动、Theta损耗和买卖价差比较；只有压力情景净收益至少为最大权利金损失的3倍且退出规则预先冻结时才可小仓执行"
       ],
-      "risk_cap": "单笔风险≤总净值1.5%，卖认沽备足接货现金",
-      "invalidation": "VIX回落至20以下或趋势证伪离场"
+      "risk_cap": "硬上限：投机袖套不超过净值20%，单笔压力损失不超过净值1.5%，股票与卖出看跌期权合并的Delta调整敞口不超过净值100%；ETF卖沽须全额现金担保接货，SPX卖沽须全额预留现金结算款，禁止裸卖和用保证金放大义务",
+      "invalidation": "卖沽达到50%权利金利润、剩余期限少于21天、Delta绝对值升至0.35、合并Delta敞口突破100%，或盲测与流动性条件失效时减仓或平仓；跨式达到预设时间止损、波动率坍塌或最大权利金损失时离场"
     }
   },
   "war_story": {
@@ -389,26 +389,28 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：台风与菜价",
-    "caption": "台风前抢菜亏，风停买菜赚",
+    "title": "一图秒懂：台风、雨伞与菜摊",
+    "caption": "租金贵不等于暴雨必来；分批行动，现金兜底。",
+    "left_label": "把恐慌当天气预报",
+    "right_label": "分批买入并控制义务",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目恐慌",
         "bubble": "恐慌爆表，快割肉！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "破四十了，分批抄底。"
+        "bubble": "先分批，卖沽备全款。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "他割在底，我黄金坑满仓。"
+        "bubble": "他割在恐慌里，我守住现金。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Implied Volatility Skew & VIX Regime Diagnostics",
     "feynman": {
-      "hook_question": "When everyone is terrified, why is that the buy signal?",
-      "everyday_scene": "The night before a typhoon, greens at the market are bid to absurd prices as everyone shouts about shortages. After the storm, prices collapse back to normal: early hoarders lose, those who wait for calm profit. Peak fear means peak absurdity.",
+      "hook_question": "When insurance is priciest, why is shouting buy the dip not enough?",
+      "everyday_scene": "The night before a typhoon, umbrella rentals jump to ten times normal. That does not prove a deluge is coming; it only shows how much people will pay for protection. Insurance for the lowest stalls costs even more than for higher ground. After the storm, rental prices collapse and umbrella hoarders lose. A veteran does not treat rent as a weather forecast, but buys discounted stalls in tranches while keeping cash for the worst case.",
       "jargon_bridge": [
         {
-          "plain": "Greens sky-high before typhoon",
-          "term": "VIX panic index spike",
-          "role": "Thermometer for market-wide insurance prices"
+          "plain": "Umbrella rentals surge",
+          "term": "VIX",
+          "role": "VIX is a model-free estimate of 30-day implied volatility derived from SPX option prices and quoted in annualized percentage points. It measures how options price future volatility, not fear itself and not a direct thermometer of insurance prices"
         },
         {
-          "plain": "Hoarding greens fearing shortage",
-          "term": "Volatility skew",
-          "role": "Out-of-the-money puts carry permanent insurance premium"
+          "plain": "Low-lying stalls pay more for cover",
+          "term": "Implied volatility skew",
+          "role": "Skew compares implied volatility across strikes or deltas at a stated expiry. Out-of-the-money puts often trade at higher implied volatility than at-the-money options, but the premium varies by expiry, supply and demand, and market regime rather than existing permanently"
         },
         {
-          "plain": "Buy cheap after wind stops",
-          "term": "Panic bottom",
-          "role": "VIX above 38, tranche buying wins at very high rates"
+          "plain": "Buy stalls in tranches after the wind",
+          "term": "Panic tranches and blind-test gate",
+          "role": "Do not claim that VIX above 38 wins at very high rates. Pre-register the sample period, 35, 38, and 40 triggers, tranche sizes, holding horizon, and transaction costs, then report hit rate, median return, worst drawdown, and sample size. Until out-of-sample testing passes, treat the signal as observational only"
         }
       ],
-      "mnemonic": "Panic past forty, buy the bottom in tranches"
+      "mnemonic": "Stage the fear; cash-secured or steer clear"
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "80% Steady Compounding Core",
         "actions": [
-          "VIX below 13: buy put insurance early to guard core",
-          "VIX above 35: add broad core in tranches, never all-in",
-          "Single core add <=5% of net value, split into 3 tranches"
+          "Do not buy protection automatically below VIX 13; also check SPX implied-volatility percentile, term structure, and skew. When hedging is required, prefer puts expiring in 60 to 90 days and struck 5% to 10% out of the money, cap quarterly premium at 0.5% of net worth, and predefine roll and profit-taking rules",
+          "Treat VIX 35, 38, and 40 as three tranche triggers to be validated, not proven buy points. Cap each broad-market add at 5% of net worth and all three tranches at 15% combined, and enable the rule only after a pre-registered blind test discloses sample period, holding horizon, costs, hit rate, median return, worst drawdown, and sample size",
+          "Before trading, verify VIX, option expiry, strike, delta, bid-ask spread, and settlement method, and combine equities, long puts, and short puts into one delta-adjusted exposure measure. Pause new positions when data are stale, spreads are too wide, or combined exposure exceeds its cap"
         ],
-        "metrics_threshold": "Green: VIX >35 buy in tranches; Red: VIX <13 naked greed"
+        "metrics_threshold": "Green: blind test passed, each add no higher than 5% of net worth, three tranches no higher than 15% combined, quarterly hedge premium no higher than 0.5%, and combined delta exposure within cap. Red: treating VIX as fear itself, claiming high win rates without a blind test, going all-in on one tranche, or trading before data and liquidity checks pass"
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Speculation",
+        "title": "20% Controlled High-Payoff Speculation",
         "asymmetric_setups": [
-          "VIX above 38: sell out-of-the-money puts, collect panic rent",
-          "Low VIX: buy straddles for black swans, payoff >=3:1"
+          "Consider short puts only after blind-test and liquidity checks pass: 30 to 45 days to expiry, delta near -0.10 to -0.20, and cash reserved for the full strike notional. With broad-market ETF options, predefine the plan for American-style assignment, holding, or stopping out. With SPX options, state explicitly that they are European-style and cash-settled, so no shares are assigned, but cash must still be reserved for the settlement obligation. Selling a put is not collecting rent; it assumes downside obligation in a large decline",
+          "Evaluate 45-to-60-day at-the-money straddles when implied volatility is low. First compute the break-even move as total premium divided by spot price, then compare it with expected event volatility, theta decay, and bid-ask spreads. Trade small only when stressed net payoff is at least three times maximum premium loss and exit rules are frozen in advance"
         ],
-        "risk_cap": "Single-trade risk <=1.5% of net value; selling puts requires full cash to buy",
-        "invalidation": "Exit if VIX falls below 20 or thesis is falsified"
+        "risk_cap": "Hard caps: speculative sleeve no higher than 20% of net worth, single-trade stressed loss no higher than 1.5%, and combined equity plus short-put delta-adjusted exposure no higher than 100% of net worth. ETF short puts must be fully cash-secured for assignment, SPX short puts must have full cash reserved for cash settlement, naked selling is prohibited, and margin must not enlarge the obligation",
+        "invalidation": "Reduce or close short puts at 50% premium profit, below 21 days to expiry, if absolute delta reaches 0.35, if combined delta exposure exceeds 100%, or if blind-test and liquidity conditions fail. Exit straddles at the predefined time stop, volatility crush, or maximum premium loss"
       }
     },
     "war_story": {
@@ -817,8 +819,10 @@
       }
     ],
     "comic_panel": {
-      "title": "One Picture: Typhoon and Greens",
-      "caption": "Hoard before typhoon, lose; buy after calm, win",
+      "title": "One Picture: Typhoon, Umbrellas, and Stalls",
+      "caption": "Expensive rent is not a forecast; stage entries and fund obligations.",
+      "left_label": "Treating panic as a forecast",
+      "right_label": "Staged buying with funded obligations",
       "panels": [
         {
           "panel": 1,
@@ -830,13 +834,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Past forty. Buying in tranches."
+          "bubble": "Stage entries. Cash-secure every put."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "He sold the bottom. I bought the panic bottom."
+          "bubble": "He sold in panic. I kept cash ready."
         }
       ]
     }
