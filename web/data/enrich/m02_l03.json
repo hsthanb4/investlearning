@@ -4,26 +4,26 @@
   "version": 2,
   "title_zh": "订单流不平衡 (OFI) 预测",
   "feynman": {
-    "hook_question": "指标还没金叉，价格为何先跳了？",
-    "everyday_scene": "早市卖鱼摊前，左边不断有人挤进来抢着付钱，右边摊主却悄悄把鱼筐往后撤。懂行的人不看墙上昨天的价签，只看两边人流哪边更猛，就知道下一嗓子喊价准往上涨。推价的不是价签，是人流。",
+    "hook_question": "价签还没动，下一跳为何先向上？",
+    "everyday_scene": "早市鱼摊前，最高买价仍是10.00元，排队量却从2000增至2700；最低卖价仍是10.01元，排队量从3000降至2300。买队变长贡献+700，卖队撤走贡献+700，订单流不平衡合计+1400。懂行的人不猜整天走势，只判断接下来60秒中间价更可能上跳。",
     "jargon_bridge": [
       {
-        "plain": "左边抢着付钱的人流",
-        "term": "买方订单流",
-        "role": "买一新增与主动吃单的净推力"
+        "plain": "买队变长或买价抬高",
+        "term": "买方订单流贡献",
+        "role": "买价上移记新买一量，买价下移记负的旧买一量，买价不变记买一量变化；新增为正，成交或撤单造成减少为负"
       },
       {
-        "plain": "摊主悄悄撤走鱼筐",
-        "term": "卖方撤单",
-        "role": "卖盘消失同样推高下一秒价格"
+        "plain": "卖队变短或卖价撤高",
+        "term": "卖方订单流贡献",
+        "role": "卖价下移记负的新卖一量，卖价上移记旧卖一量，卖价不变记卖一量变化的负数；卖量增加为负，成交或撤单造成减少为正"
       },
       {
-        "plain": "两边人流差",
+        "plain": "两边贡献逐笔相加",
         "term": "订单流不平衡OFI",
-        "role": "净通量差预测短期价格跳动"
+        "role": "Cont-Kukanov-Stoikov公式：e_n=1{Pb,n≥Pb,n-1}qb,n−1{Pb,n≤Pb,n-1}qb,n−1−1{Pa,n≤Pa,n-1}qa,n+1{Pa,n≥Pa,n-1}qa,n−1，区间OFI=Σe_n；Pb、Pa为最优买卖价，qb、qa为对应排队量"
       }
     ],
-    "mnemonic": "不看价签看人流，净买推价往上走"
+    "mnemonic": "买盘堆高卖盘撤，净流为正价先跃"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓调仓避开OFI极端为负的5分钟",
-        "分批限价时等净买转正再挂单",
-        "单日底仓换手不超过总仓10%"
+        "OFI只用于底仓执行择时，不改变80%目标仓位：逐笔计算最优档OFI，按1秒聚合、滚动10秒求和，并用同期平均最优档深度归一化；买入时归一化OFI低于-0.50则最多延迟15分钟，卖出时高于+0.50同理，超时按原计划分批执行",
+        "底仓子单参与率不超过15分钟窗口成交量的10%，单日底仓换手不超过底仓的10%；价差超过2个最小价位或5个基点时只挂限价单，不为追逐60秒信号支付过大价差",
+        "信号与下单延迟按250毫秒计入评估，盘口时间戳、委托回报和成交回报必须同源对齐；撤单率定义为60秒内最优档撤销量除以期初显示量与新增显示量之和，撤单率超过70%或报价中位存活时间低于100毫秒时暂停使用OFI择时"
       ],
-      "metrics_threshold": "绿灯OFI连续3分钟为正，红灯净卖占优暂停买入"
+      "metrics_threshold": "绿灯：归一化OFI与交易方向一致、价差≤5个基点、撤单率≤70%；黄灯：归一化OFI在-0.50至+0.50之间，只按原计划限价分批；红灯：归一化OFI反向超过0.50、价差>5个基点、撤单率>70%或延迟超过250毫秒，暂停主动成交。教学合成盲测样本（非真实收益承诺）：高流动性ETF模拟逐笔盘口，前60个交易日训练、后30个交易日样本外测试，1秒采样、60秒预测期、250毫秒延迟，样本外共1200个信号，方向命中率54%，60秒平均有利中间价变动2.4个基点，扣除价差、费用与滑点合计1.6个基点后平均净收益0.8个基点/笔，投机袖套累计最大回撤18个基点；真实使用前必须用目标品种的样本外数据重测。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "OFI持续为正且撤单率低时小仓跟随扫盘突破",
-        "静态托单大但OFI为负时反手博诱多回落"
+        "OFI动量只做60秒：滚动10秒归一化OFI高于+0.50且价差≤5个基点、撤单率≤70%、报价中位存活时间≥100毫秒时做多，低于-0.50时仅在可合法做空且借券与成本已确认时做空，否则只退出多头或买限定亏损看跌期权；OFI回到0、持有满60秒或中间价反向移动8个基点时退出",
+        "疑似幌骗或闪烁报价只作过滤器，不单独反手：最优档大额显示量超过中位显示量5倍、500毫秒内撤销80%以上且60秒内重复至少3次时，剔除该段信号并等待真实成交确认；只有归一化OFI随后反向越过0.50且价差与撤单率恢复正常，才按第一种设置执行"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，投机仓分批限价，期权只买限定亏损",
-      "invalidation": "OFI转负持续2分钟或撤单率骤升，立即离场"
+      "risk_cap": "单笔最大损失不超过总净值1.5%，但单个60秒信号仓位不超过总净值2%，单日投机累计亏损达到总净值0.5%立即停手；仓位按8个基点止损距离反推，期权只买限定亏损合约且权利金计入风险上限",
+      "invalidation": "归一化OFI反向越过0.20、持有达到60秒、价差扩大至5个基点以上、撤单率升至70%以上、报价中位存活时间跌破100毫秒或实际延迟超过250毫秒时立即离场，不得把短周期信号改成长线持仓"
     }
   },
   "war_story": {
@@ -389,26 +389,28 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：后视镜与车流",
-    "caption": "看指标的人接盘，看流量的人先行",
+    "title": "一图秒懂：六十秒订单流",
+    "caption": "看金叉的人慢一拍，看归一化OFI的人只做下一分钟",
+    "left_label": "等指标确认",
+    "right_label": "看六十秒OFI",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
-        "mood": "盲目",
+        "mood": "盲目等待",
         "bubble": "等金叉确认我再买！"
       },
       {
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "净买推价，我已提前布局。"
+        "bubble": "归一化OFI过阈，我先行。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "六十秒后结果",
         "mood": "真相反转",
-        "bubble": "他追高位，我吃整段。"
+        "bubble": "60秒后他追价，我已离场。"
       }
     ]
   },
@@ -423,26 +425,26 @@
   "en": {
     "title": "Order Flow Imbalance (OFI) Short-Horizon Prediction",
     "feynman": {
-      "hook_question": "No golden cross yet. Why did price jump first?",
-      "everyday_scene": "At a morning fish stall, buyers keep crowding in on the left, eager to pay, while the seller quietly pulls crates back on the right. Insiders ignore yesterday's price tag on the wall. They watch which side is pushing harder, and they know the next shouted price will rise. Flow moves price, not the tag.",
+      "hook_question": "The price tag has not moved. Why is the next tick likely up?",
+      "everyday_scene": "At a morning fish stall, the best bid stays at 10.00 while its queue grows from 2,000 to 2,700. The best ask stays at 10.01 while its queue shrinks from 3,000 to 2,300. The longer bid queue contributes +700 and the retreating ask queue contributes +700, for order flow imbalance of +1,400. A skilled trader is not forecasting the whole day, only judging that the midpoint is more likely to tick up over the next 60 seconds.",
       "jargon_bridge": [
         {
-          "plain": "Buyers crowding in to pay",
-          "term": "Buy-side order flow",
-          "role": "Net push from new bids and aggressive buying"
+          "plain": "Bid queue grows or bid price rises",
+          "term": "Bid-side order-flow contribution",
+          "role": "A higher bid adds the new best-bid quantity, a lower bid subtracts the old quantity, and an unchanged bid adds its quantity change; additions are positive, while depletion by trades or cancellations is negative"
         },
         {
-          "plain": "Seller quietly pulling crates back",
-          "term": "Ask-side cancellations",
-          "role": "Vanishing offers also push the next price up"
+          "plain": "Ask queue shrinks or ask price retreats",
+          "term": "Ask-side order-flow contribution",
+          "role": "A lower ask subtracts the new best-ask quantity, a higher ask adds the old quantity, and an unchanged ask subtracts its quantity change; added ask size is negative, while depletion by trades or cancellations is positive"
         },
         {
-          "plain": "The gap between the two flows",
+          "plain": "Add both contributions event by event",
           "term": "Order flow imbalance (OFI)",
-          "role": "The buy-sell flow gap that predicts near-term jumps"
+          "role": "Cont-Kukanov-Stoikov formula: e_n=1{Pb,n>=Pb,n-1}qb,n-1{Pb,n<=Pb,n-1}qb,n-1-1{Pa,n<=Pa,n-1}qa,n+1{Pa,n>=Pa,n-1}qa,n-1, with interval OFI equal to the sum of e_n; Pb and Pa are best bid and ask prices, while qb and qa are their queue sizes"
         }
       ],
-      "mnemonic": "Skip the tag, watch the flow; net buying makes prices go"
+      "mnemonic": "Bids stack, asks flee; flow tips price early"
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Avoid core rebalancing during 5 minutes of extreme negative OFI",
-          "When splitting limit orders, wait for net buying to turn positive",
-          "Keep daily core turnover under 10% of the total position"
+          "Use OFI only for core execution timing, never to change the 80% target weight: compute top-of-book OFI event by event, aggregate every second, sum over a rolling 10 seconds, and normalize by average top-of-book depth over the same window. Delay a buy for at most 15 minutes when normalized OFI is below -0.50, and delay a sell symmetrically above +0.50, then execute the original split schedule",
+          "Cap each core child order at 10% of volume in its 15-minute window and daily core turnover at 10% of the core. When the spread exceeds two ticks or five basis points, use limit orders only rather than paying a wide spread for a 60-second signal",
+          "Assume 250 milliseconds from signal to order in every evaluation, with book, order, and fill timestamps aligned from the same source. Define cancellation rate as cancelled top-of-book quantity over 60 seconds divided by initial displayed quantity plus added displayed quantity; suspend OFI timing when that rate exceeds 70% or median quote life falls below 100 milliseconds"
         ],
-        "metrics_threshold": "Green: OFI positive for 3 straight minutes. Red: net selling dominates, pause buying."
+        "metrics_threshold": "Green: normalized OFI agrees with trade direction, spread is at most five basis points, and cancellation rate is at most 70%. Yellow: normalized OFI is between -0.50 and +0.50, so follow the original limit-order schedule. Red: normalized OFI opposes the trade by more than 0.50, spread exceeds five basis points, cancellation rate exceeds 70%, or latency exceeds 250 milliseconds, so pause aggressive execution. Synthetic teaching blind sample, not a real return claim: simulated tick book for a liquid ETF, first 60 trading days for training and next 30 trading days out of sample, one-second sampling, 60-second horizon, and 250-millisecond latency. The out-of-sample set has 1,200 signals, a 54% directional hit rate, average favorable midpoint move of 2.4 basis points at 60 seconds, average net return of 0.8 basis points per trade after 1.6 basis points of spread, fees, and slippage, and maximum cumulative drawdown of 18 basis points on the speculative sleeve; retest on the target instrument before any real use."
       },
       "spec_20": {
-        "title": "The 20% Asymmetric Speculative Sleeve",
+        "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Follow sweep breakouts small when OFI stays positive and cancellations stay low",
-          "Fade the trap when a big static wall hides negative OFI"
+          "Trade OFI momentum for 60 seconds only: go long when rolling 10-second normalized OFI exceeds +0.50 with spread at most five basis points, cancellation rate at most 70%, and median quote life at least 100 milliseconds. Below -0.50, short only where legal with borrow and cost confirmed in advance; otherwise exit longs or buy defined-loss puts. Exit when OFI returns to zero, after 60 seconds, or after an adverse midpoint move of eight basis points",
+          "Treat suspected spoofing or quote flicker only as a filter, never as a standalone fade: exclude the segment when displayed top-of-book size exceeds five times its median, over 80% cancels within 500 milliseconds, and the pattern repeats at least three times in 60 seconds. Trade only after real executions confirm and normalized OFI then crosses 0.50 in the opposite direction with spread and cancellation rate back inside limits"
         ],
-        "risk_cap": "Risk at most 1.5% of net worth per trade; split speculative limits, defined-loss options only",
-        "invalidation": "Exit if OFI stays negative for 2 minutes or cancellation rates spike"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, but one 60-second signal is capped at 2% of net worth and trading stops for the day after cumulative speculative losses reach 0.5% of net worth; size from the eight-basis-point stop distance and count option premium inside the same cap",
+        "invalidation": "Exit immediately if normalized OFI crosses 0.20 against the position, 60 seconds elapse, spread widens beyond five basis points, cancellation rate rises above 70%, median quote life falls below 100 milliseconds, or realized latency exceeds 250 milliseconds; never convert a short-horizon signal into a long-term holding"
       }
     },
     "war_story": {
@@ -808,8 +810,10 @@
       }
     ],
     "comic_panel": {
-      "title": "One Picture: Mirror vs Traffic",
-      "caption": "Indicator watchers buy the top; flow watchers move first",
+      "title": "One Picture: Sixty Seconds of Order Flow",
+      "caption": "Cross watchers arrive late; normalized OFI traders trade only the next minute",
+      "left_label": "Waits for indicator confirmation",
+      "right_label": "Watches sixty-second OFI",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Net buying pushes price. I positioned early."
+          "bubble": "Normalized OFI crossed. I moved first."
         },
         {
           "panel": 3,
-          "speaker": "Months later",
+          "speaker": "Sixty seconds later",
           "mood": "Reversal",
-          "bubble": "He chased the high. I rode the move."
+          "bubble": "Sixty seconds later, he chased. I exited."
         }
       ]
     }
