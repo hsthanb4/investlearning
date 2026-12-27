@@ -5,25 +5,25 @@
   "title_zh": "价格行为学与趋势结构突破",
   "feynman": {
     "hook_question": "为什么指标全绿时，价格却先崩给你看？",
-    "everyday_scene": "菜市场里老摊主不看天气预报，只记每天最高价和最低价：高价一天比一天高、回落的低点也一天比一天高，就敢多进货；哪天低点突然跌穿前几天，立刻收摊，因为买家已经跑了。",
+    "everyday_scene": "菜市场里老摊主不看天气预报，只记每天最高价和最低价：高价一天比一天高、回落的低点也一天比一天高，就敢多进货；哪天收盘跌穿最近的抬高低点，他先减货，因为买盘可能转弱，但这不证明买家全部离开，更不保证保住本金。",
     "jargon_bridge": [
       {
         "plain": "每天最高价",
         "term": "摆动波峰 Swing High",
-        "role": "多头力量的天花板标记"
+        "role": "日线五日分形：中间日高点严格高于左右各2日，2个右手日收盘后才确认，信号最早在确认日后使用；等高时只保留首次出现者，后续等高不重置。研究信号用复权价，订单、止损和成交用未复权可交易价"
       },
       {
         "plain": "回落的低点",
         "term": "摆动波谷 Swing Low",
-        "role": "多头最后的防守生命线"
+        "role": "日线五日分形：中间日低点严格低于左右各2日，同样有2日确认滞后；等低只保留首次出现者。周线结构用完整周线高低点和同一确认规则，不得用未完成周线或未来K线"
       },
       {
         "plain": "低点跌穿前几天",
-        "term": "结构反转 CHoCH",
-        "role": "趋势质变、必须离场的信号"
+        "term": "BOS与CHoCH",
+        "role": "上升序列为高点100、回落低点92、新高108、回落低点99，收盘站上108是顺势BOS；随后收盘跌破99是CHoCH，只表示结构转弱警告。下降序列为低点80、反弹高点88、新低74、反弹高点82，收盘跌破74是顺势BOS，收盘站上82才是CHoCH"
       }
     ],
-    "mnemonic": "高点抬高低点抬，跌破低点快跑开"
+    "mnemonic": "高点抬高低点抬，破低减仓等确认"
   },
   "interactive_toy": {
     "archetype": "quadrant_clock",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "周线高低点同步抬高才持有底仓",
-        "收盘跌破最近抬高低点，底仓减半",
-        "只用日线收盘确认，不看盘中刺破"
+        "Weinstein阶段用完整周线判定：第一阶段筑底为价格围绕走平的30周均线横盘，30周均线4周斜率绝对值不超过1%；第二阶段上升为价格在上行30周均线上方、周线高低点抬高、相对强弱线高于其30周均线且突破周成交量至少为前10周均量1.5倍；第三阶段筑顶为价格围绕走平或转跌的30周均线震荡且相对强弱转弱；第四阶段下降为价格在下行30周均线下方且高低点降低。只有第二阶段持有完整底仓，第一和第三阶段底仓上限减半，第四阶段退出至现金",
+        "日线收盘跌破最近已确认抬高低点减0.25倍ATR14时，次日开盘把底仓减半；10个交易日内收盘重新站上该低点加0.25倍ATR14且形成新的抬高低点才恢复。收盘跌破前一个更低低点或周线进入第四阶段时退出底仓。ATR14为最近14日真实波幅的简单平均，单日真实波幅等于当日高低价差、当日高点与前收盘价差绝对值、当日低点与前收盘价差绝对值三者最大值，只用信号日及以前数据",
+        "仓位等于风险预算除以入场价与止损价距离，单笔风险不超过总净值1.5%，组合热度不超过6%。跳空越过止损时按开盘价退出并把实际损失计入热度；结构破位只提高转弱概率，不证明买家离场，也不保证成交价或本金安全"
       ],
-      "metrics_threshold": "绿灯：高低点双抬；红灯：收盘破最近低点"
+      "metrics_threshold": "绿灯：周线第二阶段、价格高于上行30周均线、相对强弱高于其30周均线、日线高低点抬高。黄灯：第一或第三阶段、CHoCH出现但未形成更低低点。红灯：第四阶段、收盘跌破前低或相对强弱持续走弱。历史盲测案例：标普500指数2022年8月反弹高点约4325点后转跌，10月低点约3577点，说明未站稳前高且周线未转入第二阶段的反弹可为假突破；2023年1月收盘重新站上4000点上方且30周均线逐步走平转升后才逐步恢复风险，2023年12月29日收于4769.83点。教学执行假设每次调仓成本0.10%、滑点0.05%，跳空按开盘价成交；该案例只演示阶段过滤，不构成收益承诺。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "放量实体收盘突破前高，回踩不破再加",
-        "跌破关键低点后反抽失败，反手做空"
+        "BOS突破做多：日线收盘高于已确认摆动高点加0.25倍ATR14且至少穿透10个基点，收盘位于当日振幅上四分之一，实体至少0.8倍ATR14，成交量至少为20日均量1.5倍。首次回踩在10个交易日内进入前高加减0.5倍ATR14区间且连续两日收盘不低于前高减0.25倍ATR14时入场；止损在前高下方0.5倍ATR14，目标至少2倍风险，最长持有60个交易日，开盘跳空超过1倍ATR14不追",
+        "CHoCH反抽失败做空：收盘跌破最近抬高低点减0.25倍ATR14后，5个交易日内反抽至该低点加减0.25倍ATR14但收盘仍在其下，且反抽量低于破位日量时入场；止损在反抽高点上方0.25倍ATR14，目标至少2倍风险，最长持有30个交易日。做空前确认借券、费率、召回和回补流动性，否则只买限定亏损看跌期权且权利金计入风险上限"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，现货仓位按止损距离反推",
-      "invalidation": "收盘反向站回关键高低点，立即离场"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%，股数等于风险预算除以入场价与止损价距离；跳空、停牌和借券召回损失按压力情景计入。",
+      "invalidation": "多单收盘跌回前高下方0.25倍ATR14、空单收盘站上被破低点上方0.25倍ATR14、持有期到期、借券召回或周线阶段与交易方向相反时立即离场。"
     }
   },
   "war_story": {
@@ -390,7 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：指标与结构之争",
-    "caption": "指标迟到，结构先说话",
+    "caption": "指标迟到，结构先说话；破位只警告，不保本。",
+    "left_label": "只看指标全绿",
+    "right_label": "看结构与确认",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "低点破了，我先走。"
+        "bubble": "低点破了，我先减仓。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "他套牢，我保住本金。"
+        "bubble": "他套牢，我少亏但没保本。"
       }
     ]
   },
@@ -418,31 +420,37 @@
   },
   "media": {
     "cover": "assets/visuals/m04/m04_l01_cover.webp",
-    "comic": "assets/visuals/m04/m04_l01_comic.webp"
+    "comic": "assets/visuals/m04/m04_l01_comic.webp",
+    "video": {
+      "url": "https://github.com/hsthanb4/investlearning/releases/download/media-v1/m04_l01_mechanism.mp4",
+      "poster": "assets/visuals/m04/m04_l01_cover.webp",
+      "duration_sec": 10,
+      "caption": "10 秒核心机制动态演示（点击按需加载）"
+    }
   },
   "en": {
     "title": "Market Structure, Stage Analysis & Trend Breakouts",
     "feynman": {
       "hook_question": "Why does price collapse first while every indicator still glows green?",
-      "everyday_scene": "A veteran market-stall owner ignores forecasts and tracks only each day's highest and lowest prices. If highs keep rising and pullback lows keep rising too, he stocks more. The day a low suddenly breaks below the last few days, he closes the stall at once, because the buyers have left.",
+      "everyday_scene": "A veteran market-stall owner ignores forecasts and tracks only each day's highest and lowest prices. If highs keep rising and pullback lows keep rising too, he stocks more. When price closes below the latest higher low, he reduces inventory because buyers may be weakening, but that does not prove every buyer has left or guarantee capital preservation.",
       "jargon_bridge": [
         {
           "plain": "Each day's highest price",
           "term": "Swing high",
-          "role": "The ceiling marking buyer strength"
+          "role": "A daily five-bar fractal whose center high is strictly above two bars on each side and is confirmed only after the second right-hand close, so signals may use it only after confirmation. Equal highs keep the first occurrence and do not reset the level. Research signals use adjusted prices; orders, stops, and fills use unadjusted tradable prices"
         },
         {
           "plain": "The pullback low",
           "term": "Swing low",
-          "role": "The buyers' last defensive lifeline"
+          "role": "A daily five-bar fractal whose center low is strictly below two bars on each side, with the same two-bar confirmation lag. Equal lows keep the first occurrence. Weekly structure uses completed weekly bars under the same rule, never an unfinished week or future bars"
         },
         {
           "plain": "A low breaking prior days",
-          "term": "Change of character (CHoCH)",
-          "role": "Trend regime change; time to exit"
+          "term": "BOS and CHoCH",
+          "role": "An uptrend sequence of high 100, pullback low 92, high 108, and pullback low 99 produces continuation BOS on a close above 108; a later close below 99 is CHoCH, a weakening warning. A downtrend sequence of low 80, rebound high 88, low 74, and rebound high 82 produces continuation BOS below 74; a close above 82 is CHoCH"
         }
       ],
-      "mnemonic": "Higher highs and higher lows; break the low, and out you go"
+      "mnemonic": "Higher highs and higher lows; break the low, reduce and confirm."
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -500,20 +508,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Hold the core only while weekly highs and lows rise together",
-          "Halve the core on a close below the latest higher low",
-          "Confirm on daily closes only; ignore intraday pokes"
+          "Judge Weinstein stages on completed weekly bars. Stage 1 base: price ranges around a flat 30-week average whose four-week slope is within 1% in absolute value. Stage 2 advance: price is above a rising 30-week average, weekly highs and lows rise, relative strength is above its own 30-week average, and breakout-week volume is at least 1.5 times the prior 10-week average. Stage 3 top: price churns around a flattening or falling 30-week average while relative strength weakens. Stage 4 decline: price is below a falling 30-week average with lower highs and lows. Hold a full core only in Stage 2, cap Stages 1 and 3 at half size, and exit to cash in Stage 4",
+          "Halve the core at the next open after a daily close below the latest confirmed higher low minus 0.25 ATR14. Restore only if price closes back above that low plus 0.25 ATR14 within 10 sessions and forms a new higher low. Exit the core on a close below the prior lower low or a weekly move into Stage 4. ATR14 is the simple average of the latest 14 true ranges, where each true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close, using data through the signal day only",
+          "Size equals risk budget divided by entry-to-stop distance, with single-trade risk capped at 1.5% of net worth and portfolio heat at 6%. If price gaps through the stop, exit at the open and charge realized loss to heat. A structural break raises weakening probability; it does not prove buyers have left or guarantee fill price or capital preservation"
         ],
-        "metrics_threshold": "Green: highs and lows both rising. Red: a close below the latest low."
+        "metrics_threshold": "Green: weekly Stage 2, price above a rising 30-week average, relative strength above its 30-week average, and daily higher highs and lows. Yellow: Stage 1 or 3, or CHoCH without a lower low. Red: Stage 4, a close below the prior low, or persistent relative-strength deterioration. Historical blind case: the S&P 500 rebounded to about 4,325 in August 2022, failed to establish Stage 2, and fell to about 3,577 in October 2022, showing how an unconfirmed rally can become a false breakout. Risk was restored gradually only after January 2023 closes moved back above 4,000 and the 30-week average flattened and turned up; the index closed at 4,769.83 on December 29, 2023. Teaching execution assumes 0.10% transaction cost and 0.05% slippage per rebalance, with gaps filled at the open. The case demonstrates stage filtering, not a return promise."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Add on a retest that holds after a high-volume closing breakout",
-          "Short a failed retest after a key low breaks"
+          "BOS breakout long: daily close above a confirmed swing high plus 0.25 ATR14 and by at least 10 basis points, close in the top quartile of the daily range, body at least 0.8 ATR14, and volume at least 1.5 times the 20-day average. Enter on the first retest within 10 sessions into the prior high plus or minus 0.5 ATR14 when two closes hold at or above prior high minus 0.25 ATR14. Stop is 0.5 ATR14 below the prior high, target is at least twice risk, maximum holding period is 60 sessions, and opening gaps above 1 ATR14 are not chased",
+          "Failed CHoCH retest short: after a close below the latest higher low minus 0.25 ATR14, enter when a retest within five sessions reaches that low plus or minus 0.25 ATR14 but still closes below it on volume lower than the break day. Stop is 0.25 ATR14 above the retest high, target is at least twice risk, and maximum holding period is 30 sessions. Confirm borrow, fee, recall terms, and cover liquidity before shorting; otherwise use defined-loss puts with premium inside the risk cap"
         ],
-        "risk_cap": "Risk at most 1.5% of net worth per trade; size spot from stop distance",
-        "invalidation": "Exit at once on a close back through the key high or low"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and portfolio heat is capped at 6% of net worth. Shares equal risk budget divided by entry-to-stop distance, with gap, halt, and borrow-recall losses included in stress sizing.",
+        "invalidation": "Exit immediately if a long closes back below the prior high minus 0.25 ATR14, a short closes above the broken low plus 0.25 ATR14, holding period expires, borrow is recalled, or weekly stage opposes the trade."
       }
     },
     "war_story": {
@@ -809,7 +817,9 @@
     ],
     "comic_panel": {
       "title": "One Picture: Indicators vs Structure",
-      "caption": "Indicators arrive late; structure speaks first",
+      "caption": "Indicators lag; structure warns, but never guarantees capital.",
+      "left_label": "Trusts green indicators",
+      "right_label": "Checks structure and confirmation",
       "panels": [
         {
           "panel": 1,
@@ -821,13 +831,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "The low broke. I am out."
+          "bubble": "The low broke. I reduce first."
         },
         {
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "He is trapped. I kept my capital."
+          "bubble": "He is trapped. I lost less, not nothing."
         }
       ]
     }
