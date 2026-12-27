@@ -4,23 +4,23 @@
   "version": 2,
   "title_zh": "库存周期与大类资产轮动",
   "feynman": {
-    "hook_question": "仓库堆满货，为何反而是买点？",
-    "everyday_scene": "服装店老板春天进货太猛，夏末仓库堆满卖不掉，只能打折清仓。清到货架见底，秋装订单一来，他又得连夜补货。生意就在囤货、清仓、再囤货里打转，摸准节奏的人总在清仓末尾进场。",
+    "hook_question": "货架清到见底，为何反而该进场？",
+    "everyday_scene": "服装店老板春天进货太猛，需求突然转弱，仓库被动堆满，这是被动补库存；他打折清仓、削减进货，主动去库存；清到货架见底，秋装订单却提前涌来，库存被顾客买空，这是被动去库存；最后他连夜补货扩产，进入主动补库存。四阶段依次是被动补库存、主动去库存、被动去库存、主动补库存，摸准节奏的人总在清仓末尾进场。",
     "jargon_bridge": [
       {
-        "plain": "打折清仓见底",
+        "plain": "货架被顾客买空",
         "term": "被动去库存",
-        "role": "需求回暖库存被动下降，黄金买点"
+        "role": "需求回暖快于供给，库存被动下降，常是周期买点"
       },
       {
-        "plain": "连夜补货囤货",
+        "plain": "连夜补货扩产",
         "term": "主动补库存",
-        "role": "企业扩产囤原料，景气上行期"
+        "role": "企业主动扩产并囤积原料，景气上行期"
       },
       {
         "plain": "四季轮换选货",
         "term": "美林投资时钟",
-        "role": "按增长通胀四象限轮动资产"
+        "role": "按增长与通胀四象限轮动股票、债券、商品与现金"
       }
     ],
     "mnemonic": "去库见底是买点，时钟轮动定攻防"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "被动去库存确认，底仓升至80%股票",
-        "滞胀象限底仓降股票至40%增现金黄金",
-        "衰退象限底仓增配长债至30%"
+        "权重顺序为股票/长债/商品/黄金/现金，合计80%：复苏象限（增长↑、通胀↓）65/5/5/0/5；过热象限（增长↑、通胀↑）45/0/20/10/5",
+        "滞胀象限（增长↓、通胀↑）25/0/15/20/20；衰退象限（增长↓、通胀↓）30/35/0/5/10。象限切换后5个交易日内调仓，不追逐单月噪声",
+        "去库存确认：ISM制造业PMI新订单减产成品库存指数连续2个月>0，且总商业库存销售比连续2个月下降，才把股票权重升至当前象限上限；未确认时股票权重比上限低10个百分点，差额暂放现金"
       ],
-      "metrics_threshold": "绿灯增长↑通胀↓，红灯滞胀双杀降仓"
+      "metrics_threshold": "增长方向：PMI最近3个月均值高于此前3个月均值为↑，反之为↓，并同时报告PMI是否≥50；通胀方向：CPI最近3个月年化增速高于此前3个月年化增速为↑，反之为↓。盲测案例（先决策、后揭晓）：2020-08-14，7月PMI为54.2，新订单减库存指数6月+5.9、7月+14.5，6月总商业库存销售比初值为1.37，CPI最近3个月年化+3.7%且方向向上，判定增长↑、通胀↑的过热象限；核心80%采用股票45/长债0/商品20/黄金10/现金5，投机20%采用周期股10+商品趋势10。随后至2021-02-12，标普500价格+16.7%，10年期美债按久期近似约-4.2%，WTI原油+41.5%，现金约+0.05%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "去库存末期小仓博周期股盈利反转",
-        "过热期小仓跟随大宗商品趋势"
+        "去库存确认后，20%投机仓中最多10个百分点分批买入周期股，博盈利反转；PMI新订单减库存指数转负则退出",
+        "过热象限且商品价格站上200日均线时，20%投机仓中最多10个百分点跟随大宗商品趋势；跌破200日均线退出"
       ],
       "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
-      "invalidation": "库存再堆积且需求转弱，立即离场"
+      "invalidation": "新订单减库存指数连续2个月<0、库存销售比连续2个月上升且PMI 3个月均值转跌，立即退出周期与商品投机仓并切回衰退或滞胀权重"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：清仓与补货",
     "caption": "清仓恐慌的人踏空，摸准节奏的人进场",
+    "left_label": "清仓时逃跑",
+    "right_label": "见底时进场",
     "panels": [
       {
         "panel": 1,
@@ -408,7 +410,7 @@
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "他踏空复苏，我吃主升。"
+        "bubble": "他清仓时逃跑，补货时追高"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Kitchin Inventory Cycles & Cross-Asset Rotation",
     "feynman": {
       "hook_question": "Shelves are finally bare. Why is that the buy signal?",
-      "everyday_scene": "A clothing-shop owner over-orders in spring. By late summer the warehouse is stuffed with unsold stock, so he discounts everything to clear it. Once shelves are bare, autumn orders arrive and he restocks overnight. Business spins through stocking, clearing, and restocking, and smart buyers step in as the clearance ends.",
+      "everyday_scene": "A clothing-shop owner over-orders in spring, demand suddenly weakens, and unsold stock piles up: passive restocking. He discounts and cuts orders to clear the warehouse: active destocking. Once shelves are bare, autumn orders arrive early and customers empty what remains: passive destocking. Finally he restocks overnight and expands: active restocking. The sequence is passive restocking, active destocking, passive destocking, then active restocking, and smart buyers step in as clearance ends.",
       "jargon_bridge": [
         {
-          "plain": "Clearance shelves hit bottom",
+          "plain": "Customers empty the shelves",
           "term": "Passive destocking",
-          "role": "Demand recovers and inventories fall passively: a prime entry point"
+          "role": "Demand recovers faster than supply and inventories fall passively, often a cycle entry point"
         },
         {
           "plain": "Restocking overnight",
           "term": "Active restocking",
-          "role": "Firms expand output and stock up on inputs as demand rises"
+          "role": "Firms deliberately expand output and stock up on inputs as demand rises"
         },
         {
           "plain": "Picking goods by season",
           "term": "Merrill Lynch Investment Clock",
-          "role": "Rotate assets by growth and inflation quadrants"
+          "role": "Rotate equities, bonds, commodities, and cash by growth and inflation quadrants"
         }
       ],
-      "mnemonic": "Buy the destocking bottom; let the clock pick your assets"
+      "mnemonic": "When shelves run bare, buyers prepare"
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -500,20 +502,20 @@
       "core_80": {
         "title": "80% steady compounding core",
         "actions": [
-          "On confirmed passive destocking, raise core equities to 80%",
-          "In stagflation, cut core equities to 40% and add cash and gold",
-          "In recession, raise long bonds in the core to 30%"
+          "Weights are equities/long bonds/commodities/gold/cash and sum to 80%: Recovery, growth up and inflation down, 65/5/5/0/5; Overheat, growth up and inflation up, 45/0/20/10/5",
+          "Stagflation, growth down and inflation up, 25/0/15/20/20; Recession, growth down and inflation down, 30/35/0/5/10. Rebalance within five trading days of a quadrant change and never chase one noisy month",
+          "Destocking confirmation requires ISM manufacturing new orders minus finished-goods inventories above zero for two consecutive months and the total business inventory-to-sales ratio falling for two consecutive months. Only then raise equities to the quadrant cap; before confirmation, hold equities 10 percentage points below the cap and park the difference in cash"
         ],
-        "metrics_threshold": "Green: growth up, inflation down. Red: stagflation double-kill, cut exposure."
+        "metrics_threshold": "Growth direction: up when the latest three-month average PMI exceeds the prior three-month average, down otherwise, while also reporting whether PMI is at least 50. Inflation direction: up when the latest three-month annualized CPI rate exceeds the prior three-month annualized rate, down otherwise. Blind case, decision before outcome: on 2020-08-14, July PMI was 54.2, new orders minus inventories was +5.9 in June and +14.5 in July, the preliminary June total business inventory-to-sales ratio was 1.37, and three-month annualized CPI was +3.7% and rising, placing the economy in the Overheat quadrant of rising growth and rising inflation. Core 80% allocation: equities 45, long bonds 0, commodities 20, gold 10, cash 5; tactical 20%: cyclical equities 10 plus commodity trend 10. By 2021-02-12, the S&P 500 price return was +16.7%, 10-year Treasuries returned about -4.2% by duration approximation, WTI crude rose +41.5%, and cash returned about +0.05%."
       },
       "spec_20": {
         "title": "20% controlled high-payoff speculation",
         "asymmetric_setups": [
-          "Small cyclical long late in destocking, betting on earnings reversal",
-          "Small commodity trend long during overheating"
+          "After destocking confirmation, allocate at most 10 percentage points of the 20% tactical sleeve to cyclical equities in tranches; exit if new orders minus inventories turns negative",
+          "In Overheat, allocate at most 10 percentage points of the tactical sleeve to a commodity trend position only while prices remain above their 200-day moving average; exit on a close below it"
         ],
         "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
-        "invalidation": "Exit at once if inventories pile up again and demand weakens"
+        "invalidation": "Exit cyclical and commodity tactical positions and switch to Recession or Stagflation weights if new orders minus inventories is negative for two consecutive months, the inventory-to-sales ratio rises for two consecutive months, and the three-month average PMI turns down"
       }
     },
     "war_story": {
@@ -810,6 +812,8 @@
     "comic_panel": {
       "title": "Clearance vs. Restocking",
       "caption": "Clearance panickers miss out; smart buyers step in",
+      "left_label": "Flees the clearance",
+      "right_label": "Buys the bare shelves",
       "panels": [
         {
           "panel": 1,
@@ -827,7 +831,7 @@
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "He missed recovery. I rode the main leg."
+          "bubble": "He fled the clearance and chased the restock."
         }
       ]
     }
