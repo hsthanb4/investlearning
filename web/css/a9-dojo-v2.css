@@ -214,6 +214,13 @@ html[data-locale="zh"] .i18n-en-only {
   margin-bottom: 12px;
 }
 
+.a9v2-mnemonic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 .a9v2-mnemonic-save {
   border: 1px solid rgba(255, 255, 255, 0.45);
   background: rgba(255, 255, 255, 0.1);
@@ -225,6 +232,106 @@ html[data-locale="zh"] .i18n-en-only {
   font-size: 13px;
   font-weight: 600;
   transition: background 0.15s ease;
+}
+
+.a9v2-scene-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.a9v2-scene-head .a9v2-kicker {
+  margin-bottom: 0;
+}
+
+.a9v2-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--a9v2-border-strong);
+  background: var(--a9v2-subtle);
+  color: var(--a9v2-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.a9v2-audio-btn:hover {
+  border-color: var(--a9v2-accent);
+  color: var(--a9v2-accent);
+}
+
+.a9v2-diag-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.a9v2-diag-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--a9v2-border-strong);
+  background: var(--a9v2-subtle);
+  color: var(--a9v2-text);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.a9v2-diag-btn:hover,
+.a9v2-diag-btn.is-active {
+  border-color: var(--a9v2-accent);
+  background: var(--a9v2-accent-soft);
+}
+
+.a9v2-diag-btn strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 3px;
+}
+
+.a9v2-diag-btn small {
+  display: block;
+  font-size: 12px;
+  color: var(--a9v2-muted);
+  line-height: 1.45;
+}
+
+.a9v2-diag-plan {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--a9v2-subtle);
+  border-left: 3px solid var(--a9v2-green);
+}
+
+.a9v2-diag-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.a9v2-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--a9v2-green-soft);
+  color: var(--a9v2-green);
+  margin-left: 8px;
 }
 
 .a9v2-mnemonic-save:hover:not(:disabled) {
