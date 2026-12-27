@@ -10,7 +10,7 @@
       {
         "plain": "掀帘看买卖双方名单",
         "term": "龙虎榜席位",
-        "role": "达到披露条件的证券在盘后公布买入、卖出金额前五席位；席位是交易通道，不等于最终受益人，同一席位可汇总许多客户"
+        "role": "达到各交易所异常交易披露条件的证券在盘后公布买入、卖出金额前五席位；席位是交易通道，不等于最终受益人，同一席位可汇总许多客户"
       },
       {
         "plain": "炒热气氛的人可能离场",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "席位信号必须归一化：逐席位计算买入减卖出的净额，机构席位合计净买入至少达到当日成交额3%且达到流通市值0.3%，至少3家机构席位净买入，最大单一买席不超过买入前五席位总额50%，且最近3次披露中至少2次保持机构净买入；股价5日涨幅超过15%或高于20日均线20%时不追",
-        "北向数据只用可观察代理：日度净买入已不再按旧口径披露，禁止把沪深港通成交额写成净流入；改看成交额20日均值变化、定期披露的北向持仓占流通股本变化和个股持仓集中度。融资杠杆同步检查：融资余额占流通市值低于5%为绿灯，5%-8%为黄灯，高于8%或5日融资余额增长超过10%为红灯，红灯时底仓不新增追涨仓位",
-        "执行只在次日集合竞价后确认：竞价涨幅超过3%不追，限价不超过信号日收盘价上方3%，单只试探仓不超过总净值3%；当日买入受T+1限制不能卖出，止损按隔夜跳空压力测算，下一交易日跌破入场价下方5%或机构席位转为合计净卖出时退出"
+        "先按交易所分别核对披露触发条件，不套用统一龙虎榜门槛。教学口径截至2026年1月1日且实盘前须复核当期规则：上交所常见触发包括单日价格涨跌偏离值达到7%、单日振幅达到15%、单日换手率达到20%，以及连续3个交易日累计价格涨跌偏离值达到20%等情形；深交所常见触发同样包括偏离值7%、振幅15%和换手率20%，连续3个交易日累计偏离值主板通常为20%、创业板通常为30%；北交所使用其自身的价格偏离、振幅、换手率和连续异常波动标准，不得把沪深7%、15%、20%直接移植。连续涨停本身还要结合累计偏离、停牌核查和交易所公告判断，不能只凭涨停天数推断必然上榜。随后逐席位计算买入减卖出的净额，机构席位合计净买入至少达到当日成交额3%且达到流通市值0.3%，至少3家机构席位净买入，最大单一买席不超过买入前五席位总额50%，且最近3次披露中至少2次保持机构净买入；股价5日涨幅超过15%或高于20日均线20%时不追",
+        "席位标签必须可审计：机构席位只包括交易所披露中明确标注的机构专用席位及有公开来源证明主要服务机构客户的通道；游资或热钱席位按过去12个月在异常交易披露中的出现频率、短线反转特征和公开营业部历史记录滚动分类；散户主导席位按过去12个月公开可得的客户结构代理指标分类。每个标签保存来源、生效日期、置信等级和最近复核日。营业部更名用别名表按生效日映射，席位合并或拆分保留前任与继任关系且不得把合并前历史简单相加冒充同一客户；同一席位汇总多名客户时只报告通道净额，不推断最终受益人。北向与融资数据注明日期口径：自2024年8月19日起，沪深股通不再按旧口径披露日度净买入，盘后成交额只是买卖成交总额而非净流入；北向持仓按定期披露口径观察，须注明报告期、发布日期、是否仅覆盖合资格股票及流通股本分母日期。融资余额通常在下一交易日公布，使用时标注数据日期和发布时间，不得把前一交易日余额写成盘中实时杠杆。融资余额占流通市值低于5%为绿灯，5%至8%为黄灯，高于8%或5日增长超过10%为红灯",
+        "执行只在次日集合竞价后确认：记录龙虎榜披露时间戳，竞价涨幅超过3%不追，限价不超过信号日收盘价上方3%，单只试探仓不超过总净值3%；当日买入受T+1限制不能卖出，止损按隔夜跳空压力测算，下一交易日跌破入场价下方5%或机构席位转为合计净卖出时退出。样本外席位信号研究须预先冻结训练期、验证期和最终样本外期，信号只能使用盘后披露后已知信息，入场价用次日集合竞价或开盘后可执行价格，持有期受T+1约束并计入佣金、印花税、价差和滑点；报告次日跳空分布、胜率、中位收益、最差十分位收益、最大单笔损失和样本数，并对成交额门槛2%、3%、4%与流通市值门槛0.2%、0.3%、0.4%做敏感性分析"
       ],
-      "metrics_threshold": "绿灯：机构净买入≥成交额3%且≥流通市值0.3%、至少3家机构、最大买席集中度≤50%、融资余额占流通市值<5%；黄灯：任一归一化指标未达标或融资占比5%-8%，只观察；红灯：散户主导席位占买入前五席位60%以上、机构合计净卖出或融资占比>8%，底仓回避。教学合成盲测案例（非真实个股）：信号日收盘20.00元，机构净买入占成交额4.2%和流通市值0.4%，次日竞价以20.40元成交，上涨2.0%，仓位为总净值3%；因T+1当日不能卖出，下一交易日以21.20元退出，毛收益3.92%，扣除佣金、税费与滑点合计0.15%后单笔净收益3.77%，对组合贡献约0.11个百分点。"
+      "metrics_threshold": "绿灯：机构净买入≥成交额3%且≥流通市值0.3%、至少3家机构、最大买席集中度≤50%、融资余额占流通市值<5%，且交易所触发原因、席位标签来源和数据时间戳完整；黄灯：任一归一化指标未达标、席位标签置信度低或融资占比5%至8%，只观察；红灯：散户主导席位占买入前五席位60%以上、机构合计净卖出、融资占比>8%，或把北向成交额写成净流入，底仓回避。教学合成盲测案例（非真实个股）：信号日收盘20.00元，机构净买入占成交额4.2%和流通市值0.4%，次日竞价以20.40元成交，上涨2.0%，仓位为总净值3%；因T+1当日不能卖出，下一交易日以21.20元退出，毛收益3.92%，扣除佣金、税费与滑点合计0.15%后单笔净收益3.77%，对组合贡献约0.11个百分点。单个合成案例不能替代上述样本外研究。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "机构持续性跟随：满足机构净买入占成交额3%以上、占流通市值0.3%以上、至少3家机构且最近3次披露至少2次净买入时，次日竞价涨幅不超过3%才以不超过总净值3%试仓；竞价超过3%、开盘30分钟跌破竞价价或机构席位当日转卖时放弃或在可卖时退出",
+        "机构持续性跟随：满足机构净买入占成交额3%以上、占流通市值0.3%以上、至少3家机构且最近3次披露至少2次净买入时，次日竞价涨幅不超过3%才以不超过总净值3%试仓；席位标签来源、披露时间戳和交易所触发原因缺失时不交易，竞价超过3%、开盘30分钟跌破竞价价或机构席位当日转卖时放弃或在可卖时退出",
         "散户拥挤回避或对冲：散户主导席位占买入前五席位60%以上、游资或机构席位合计净卖出且融资余额5日增长超过10%时，优先减仓和回避；只有借券、成本、保证金与卖空规则全部确认后才可小仓做空，否则只买权利金不超过总净值0.75%的限定亏损看跌期权"
       ],
       "risk_cap": "单笔最大损失不超过总净值1.5%，单个席位信号仓位不超过总净值3%，仓位按至少8%的隔夜跳空压力损失反推；期权只买限定亏损合约且权利金计入同一风险上限",
-      "invalidation": "次日竞价涨幅超过3%仍追入、机构席位转为合计净卖出、散户主导席位占比升至60%以上、融资余额占流通市值超过8%、价格跌破入场价下方5%或借券被召回时立即退出或停止加仓，不得把席位标签当作确定身份或收益保证"
+      "invalidation": "次日竞价涨幅超过3%仍追入、机构席位转为合计净卖出、散户主导席位占比升至60%以上、融资余额占流通市值超过8%、价格跌破入场价下方5%、借券被召回，或席位标签与数据时间戳无法核验时立即退出或停止加仓，不得把席位标签当作确定身份或收益保证"
     }
   },
   "war_story": {
@@ -431,7 +431,7 @@
         {
           "plain": "Lifting the curtain on both sides",
           "term": "Top-trader disclosure list (Dragon-Tiger List)",
-          "role": "Securities meeting disclosure triggers publish the top five buy and sell seats after the close; a seat is a trading channel, not the ultimate beneficial owner, and one seat can aggregate many clients"
+          "role": "Securities meeting exchange-specific abnormal-trading triggers publish the top five buy and sell seats after the close; a seat is a trading channel, not the ultimate beneficial owner, and one seat can aggregate many clients"
         },
         {
           "plain": "The hype crew may have left",
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Normalize every seat signal: compute buys minus sells seat by seat and require aggregate institutional net buying of at least 3% of turnover and 0.3% of free-float market value, at least three institutional seats net buying, the largest buy seat at most 50% of top-five buy value, and institutional net buying in at least two of the latest three disclosures. Do not chase if the stock is up more than 15% in five sessions or more than 20% above its 20-day average",
-          "Use only observable northbound proxies: daily net buying is no longer disclosed in the old form, so never present Stock Connect turnover as net inflow. Track turnover versus its 20-day average, periodic northbound holdings as a share of free float, and holding concentration instead. Check leverage at the same time: margin balance below 5% of free-float market value is green, 5% to 8% is yellow, and above 8% or five-day margin growth above 10% is red, blocking new core chasing",
-          "Execute only after next-day auction confirmation: do not chase an auction gain above 3%, cap the limit price at 3% above the signal-day close, and cap one trial position at 3% of net worth. Shares bought that day cannot be sold until the next trading day under T+1, so size for overnight gap risk and exit on the next tradable session if price falls 5% below entry or institutional seats flip to aggregate net selling"
+          "Check disclosure triggers separately by exchange and never apply one universal Dragon-Tiger threshold. Teaching summary dated 2026-01-01, to be reverified against current rules before trading: Shanghai triggers commonly include one-day price deviation of 7%, one-day amplitude of 15%, one-day turnover of 20%, and cumulative three-session price deviation of 20%. Shenzhen commonly uses 7% deviation, 15% amplitude, and 20% turnover, with three-session cumulative deviation usually 20% on the main board and 30% on ChiNext. Beijing uses its own price-deviation, amplitude, turnover, and consecutive-abnormal-move standards; do not transplant the Shanghai and Shenzhen 7%, 15%, and 20% values. Consecutive limit-ups must be assessed with cumulative deviation, trading halts, inquiries, and exchange notices rather than assumed to guarantee disclosure. Then compute buys minus sells seat by seat and require aggregate institutional net buying of at least 3% of turnover and 0.3% of free-float market value, at least three institutional seats net buying, the largest buy seat at most 50% of top-five buy value, and institutional net buying in at least two of the latest three disclosures. Do not chase if the stock is up more than 15% in five sessions or more than 20% above its 20-day average",
+          "Make seat labels auditable. Institutional seats include exchange-labeled institutional seats and channels with public evidence that they mainly serve institutional clients. Hot-money seats are classified on a rolling 12-month lookback using abnormal-trading disclosure frequency, short-horizon reversal patterns, and public branch history. Retail-dominated seats use publicly available client-mix proxies over the same lookback. Store source, effective date, confidence grade, and last review date for every label. Map renamed branches through an alias table by effective date; preserve predecessor and successor links for merged or split seats and never add pre-merger history as if it were one client. When one seat aggregates many clients, report only channel net flow and do not infer the beneficial owner. Date-stamp northbound and margin data: since 2024-08-19, Stock Connect no longer discloses daily net buying in the old form, and after-close turnover is gross buys plus sells, not net inflow. Periodic northbound holdings must state reporting period, publication date, eligible-stock coverage, and free-float denominator date. Margin balance is normally published on the next trading day, so label its data date and release time rather than calling it intraday leverage. Margin balance below 5% of free-float value is green, 5% to 8% is yellow, and above 8% or five-day growth above 10% is red",
+          "Execute only after next-day auction confirmation and record the disclosure timestamp. Do not chase an auction gain above 3%, cap the limit price at 3% above the signal-day close, and cap one trial position at 3% of net worth. Shares bought that day cannot be sold until the next trading day under T+1, so size for overnight gap risk and exit on the next tradable session if price falls 5% below entry or institutional seats flip to aggregate net selling. An out-of-sample seat-signal study must pre-register training, validation, and final holdout periods; use only information known after disclosure; enter at the next auction or another executable post-open price; respect T+1; and include commissions, stamp duty, spread, and slippage. Report next-session gap distribution, hit rate, median return, worst-decile return, worst trade, sample size, and sensitivity to turnover thresholds of 2%, 3%, and 4% and free-float thresholds of 0.2%, 0.3%, and 0.4%"
         ],
-        "metrics_threshold": "Green: institutional net buying at least 3% of turnover and 0.3% of free-float value, at least three institutional seats, largest buy-seat concentration at most 50%, and margin balance below 5% of free-float value. Yellow: any normalized test fails or margin ratio is 5% to 8%, so observe only. Red: retail-dominated seats exceed 60% of top-five buying, institutions are aggregate net sellers, or margin ratio exceeds 8%, so the core avoids the name. Synthetic teaching blind case, not a real stock: signal-day close is 20.00, institutional net buying equals 4.2% of turnover and 0.4% of free-float value, next-day auction fills at 20.40 for a 2.0% gap, and position size is 3% of net worth. T+1 prevents a same-day sale; exit next session at 21.20 gives a 3.92% gross gain and 3.77% net gain after 0.15% commissions, taxes, and slippage, contributing about 0.11 percentage points to the portfolio."
+        "metrics_threshold": "Green: institutional net buying at least 3% of turnover and 0.3% of free-float value, at least three institutional seats, largest buy-seat concentration at most 50%, margin balance below 5% of free-float value, and complete exchange-trigger, seat-label, and timestamp records. Yellow: any normalized test fails, seat-label confidence is low, or margin ratio is 5% to 8%, so observe only. Red: retail-dominated seats exceed 60% of top-five buying, institutions are aggregate net sellers, margin ratio exceeds 8%, or Stock Connect turnover is presented as net inflow, so the core avoids the name. Synthetic teaching blind case, not a real stock: signal-day close is 20.00, institutional net buying equals 4.2% of turnover and 0.4% of free-float value, next-day auction fills at 20.40 for a 2.0% gap, and position size is 3% of net worth. T+1 prevents a same-day sale; exit next session at 21.20 gives a 3.92% gross gain and 3.77% net gain after 0.15% commissions, taxes, and slippage, contributing about 0.11 percentage points to the portfolio. One synthetic case never replaces the out-of-sample study above."
       },
       "spec_20": {
         "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Follow institutional persistence only when institutional net buying exceeds 3% of turnover and 0.3% of free-float value, at least three institutional seats participate, and at least two of the latest three disclosures show institutional net buying. Trial at most 3% of net worth only if the next-day auction gain is at most 3%; abandon or exit when tradable if the auction exceeds 3%, price breaks the auction price within 30 minutes, or institutional seats turn to selling",
+          "Follow institutional persistence only when institutional net buying exceeds 3% of turnover and 0.3% of free-float value, at least three institutional seats participate, and at least two of the latest three disclosures show institutional net buying. Do not trade when seat-label source, disclosure timestamp, or exchange trigger is missing. Trial at most 3% of net worth only if the next-day auction gain is at most 3%; abandon or exit when tradable if the auction exceeds 3%, price breaks the auction price within 30 minutes, or institutional seats turn to selling",
           "Avoid or hedge retail crowding when retail-dominated seats exceed 60% of top-five buying, hot-money or institutional seats are aggregate net sellers, and margin balance has grown more than 10% in five sessions. Short in small size only after borrow, cost, margin, and short-sale rules are confirmed; otherwise buy defined-loss puts with premium at most 0.75% of net worth"
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade, one seat-signal position is capped at 3% of net worth, and size is derived from at least an 8% overnight gap stress loss; defined-loss option premium counts inside the same risk cap",
-        "invalidation": "Exit or stop adding immediately if entry would require chasing an auction gain above 3%, institutional seats flip to aggregate net selling, retail-dominated seats rise above 60% of top-five buying, margin balance exceeds 8% of free-float value, price falls 5% below entry, or borrow is recalled; never treat a seat label as certain identity or a return guarantee"
+        "invalidation": "Exit or stop adding immediately if entry would require chasing an auction gain above 3%, institutional seats flip to aggregate net selling, retail-dominated seats rise above 60% of top-five buying, margin balance exceeds 8% of free-float value, price falls 5% below entry, borrow is recalled, or seat labels and data timestamps cannot be verified; never treat a seat label as certain identity or a return guarantee"
       }
     },
     "war_story": {
