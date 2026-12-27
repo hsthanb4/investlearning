@@ -10,17 +10,17 @@
       {
         "plain": "投入一元赚回多少",
         "term": "投入资本回报率 ROIC",
-        "role": "ROIC=税后营业利润NOPAT/平均投入资本；投入资本须口径一致，并调整超额现金、经营租赁与商誉"
+        "role": "ROIC=税后营业利润NOPAT/平均投入资本。经营投入资本须从报表勾稽：含非控股权益的总权益+有息债务+租赁负债+税后养老金缺口-超额现金-非经营投资+资本化研发等无形资产净额，并单列商誉与收购无形资产；平均资本取期初与期末平均，季节性或大额并购时用季度平均"
       },
       {
         "plain": "钱不用在这里的机会价",
         "term": "加权平均资本成本 WACC",
-        "role": "WACC是投资者放弃其他同等风险机会所要求的机会成本，不是公司字面上欠付的回报；价值创造利差=ROIC-WACC，经济增加值EVA=(ROIC-WACC)×投入资本，百分比利差本身不是EVA"
+        "role": "WACC=股权权重×股权成本+债务权重×税后债务成本；股权成本=无风险利率+贝塔×市场风险溢价+单列的国家或规模调整。它是同等风险的机会成本，不是公司字面上欠付的回报；利差=ROIC-WACC，EVA=(ROIC-WACC)×投入资本"
       },
       {
         "plain": "涨价客人还排队",
-        "term": "品牌护城河",
-        "role": "定价权与低再投资需求让高ROIC能持续多年，而不是只在周期高点昙花一现"
+        "term": "品牌护城河与增量回报",
+        "role": "定价权与低再投资需求让高ROIC持续。还要看增量ROIC=增量NOPAT/增量投入资本；可持续增速≈再投资率×增量ROIC，历史平均ROIC高不代表新投入的钱也赚同样多"
       }
     ],
     "mnemonic": "回报跑赢资本价，扩张才把价值加"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "五年15%规则须先调整口径：投入资本扣除超额现金、资本化经营租赁，收购型公司同时看含商誉ROIC与剔除商誉的经营ROIC；周期股用完整周期中位数且低谷年ROIC仍须高于WACC，不能只看高点。调整后五年ROIC中位数≥15%才入围",
-        "按价值创造利差分档执行：ROIC-WACC<0个百分点剔除或卖出底仓；0-3个百分点只观察、不新增底仓且仓位上限2%；3-5个百分点可精选入底仓、单股上限5%；>5个百分点且护城河耐久者为核心候选、单股上限10%，仍须通过估值关",
-        "再投资强度量化降权：三年平均资本开支/经营现金流>70%时目标仓位减半；>90%时不入底仓、已有仓位上限降至2%；只有自由现金流转换率连续两年修复至≥0.8才恢复正常权重"
+        "先做投入资本勾稽再算五年15%规则：经营投入资本=含非控股权益的总权益+有息债务+经营与融资租赁负债+税后养老金缺口-超额现金-非经营投资+资本化研发及其他内部无形资产净额；商誉与收购无形资产保留在含商誉口径、单列剔除后的经营口径，收购型公司两口径都看。平均投入资本=(期初+期末)/2，季节性强或年内大额并购时改用季度平均并披露。周期股用完整周期中位数且低谷年ROIC仍须高于WACC；调整后五年ROIC中位数≥15%才入围",
+        "WACC输入必须可复算：无风险利率取本币10年期国债收益率，贝塔取2至5年周度或月度对宽基指数回归并说明是否调整，市场风险溢价基准取4%-6%，税后债务成本=边际税前借款利率×(1-边际税率)，权重用目标市值资本结构，国家与规模调整单列且默认不叠加。敏感性至少重算无风险利率±1个百分点、贝塔±0.2、市场风险溢价±1个百分点、税后债务成本±1个百分点、股权权重±10个百分点。按利差分档：ROIC-WACC<0个百分点剔除或卖出；0-3个百分点只观察、上限2%；3-5个百分点精选入底仓、单股上限5%；>5个百分点且护城河耐久者为核心候选、单股上限10%，仍须通过估值关",
+        "区分平均与增量回报：增量ROIC=(期末NOPAT-期初NOPAT)/(期末投入资本-期初投入资本)，优先看3至5年窗口；再投资率=净投资/NOPAT，可持续增速≈再投资率×增量ROIC。增量ROIC低于WACC时增长毁损价值，即使历史平均ROIC仍高也降权。三年平均资本开支/经营现金流>70%时目标仓位减半，>90%时不入底仓、已有仓位上限2%；自由现金流转换率连续两年≥0.8才恢复正常权重"
       ],
-      "metrics_threshold": "红灯：ROIC-WACC<0个百分点，剔除或卖出。黄灯：0-3个百分点，观察且上限2%。浅绿：3-5个百分点，精选持有且单股上限5%。绿灯：>5个百分点、调整后五年ROIC中位数≥15%、低谷年ROIC>WACC，核心候选且单股上限10%。"
+      "metrics_threshold": "红灯：ROIC-WACC<0个百分点或增量ROIC<WACC，剔除或卖出。黄灯：利差0-3个百分点，观察且上限2%。浅绿：利差3-5个百分点，精选持有且单股上限5%。绿灯：利差>5个百分点、调整后五年ROIC中位数≥15%、低谷年ROIC>WACC且增量ROIC>WACC，核心候选且单股上限10%。所有分档须在WACC敏感性区间内方向不反转，否则降一档。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "护城河完好、调整后ROIC-WACC仍>5个百分点，但估值杀至低位时分批埋伏修复；以喜诗糖果为标尺：1972年收购价2500万美元，至2007年累计税前利润13.5亿美元，价值来自数十年高回报与低再投资，而非买入折扣本身",
-        "ROIC拐点向上、利差由0-3个百分点扩至3-5个百分点且未被定价，预期赔率≥3:1时小仓试错；周期股必须用中周期利润验证，不能把高点ROIC年化"
+        "护城河完好、调整后ROIC-WACC仍>5个百分点，但估值杀至低位时分批埋伏修复。以喜诗糖果为标尺并注明来源口径：伯克希尔2007年致股东信披露，喜诗于1972年以2500万美元买入，至2007年累计税前利润13.5亿美元；该13.5亿美元是企业所得税前、未扣买入价与后续追加投入资本的累计利润，且未计现金分回的时点，因此不能单独换算为投资者年化回报。价值来自数十年高增量回报与低再投资，而非买入折扣本身",
+        "ROIC拐点向上、利差由0-3个百分点扩至3-5个百分点且增量ROIC已高于WACC、未被定价，预期赔率≥3:1时小仓试错；周期股必须用中周期利润与完整周期平均投入资本验证，不能把高点ROIC年化"
       ],
       "risk_cap": "单笔止损≤总净值1.5%，现货分批不加杠杆；投机仓单股≤总净值5%。",
-      "invalidation": "调整后ROIC跌破WACC、价值创造利差转负，或提价权消失且资本开支/经营现金流连续两年>90%，离场。"
+      "invalidation": "调整后ROIC跌破WACC、增量ROIC连续两年低于WACC、价值创造利差转负，或提价权消失且资本开支/经营现金流连续两年>90%，离场。"
     }
   },
   "war_story": {
@@ -390,7 +390,7 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：烟蒂与糖果",
-    "caption": "1972年以2500万美元买入喜诗糖果，至2007年累计税前利润13.5亿美元，35年见分晓",
+    "caption": "喜诗糖果1972年以2500万美元买入，至2007年累计税前利润13.5亿美元",
     "left_label": "便宜破店",
     "right_label": "糖果护城河",
     "panels": [
@@ -431,17 +431,17 @@
         {
           "plain": "How much each dollar invested earns back",
           "term": "Return on invested capital (ROIC)",
-          "role": "ROIC = NOPAT / average invested capital, with invested capital defined consistently and adjusted for excess cash, operating leases, and goodwill"
+          "role": "ROIC = NOPAT / average invested capital. Reconcile operating invested capital from the balance sheet as total equity including noncontrolling interests plus interest-bearing debt, lease liabilities, and after-tax pension deficits, minus excess cash and non-operating investments, plus capitalized research and other intangible assets net of amortization, with goodwill and acquired intangibles shown separately. Average capital is beginning plus ending capital divided by two, or a quarterly average when seasonality or a large acquisition makes year-end capital unrepresentative"
         },
         {
           "plain": "The opportunity price of money",
           "term": "Weighted average cost of capital (WACC)",
-          "role": "WACC is investors' opportunity cost for bearing comparable risk, not a return literally owed; value-creation spread = ROIC - WACC, while economic value added, EVA = (ROIC - WACC) x invested capital, so the percentage spread itself is not EVA"
+          "role": "WACC = equity weight x cost of equity + debt weight x after-tax cost of debt, where cost of equity = risk-free rate + beta x market risk premium plus any separately disclosed country or size adjustment. It is the opportunity cost of comparable risk, not a return literally owed; spread = ROIC - WACC and EVA = (ROIC - WACC) x invested capital"
         },
         {
           "plain": "Prices rise, customers still queue",
-          "term": "Brand moat",
-          "role": "Pricing power and low reinvestment needs let high ROIC persist for years instead of flashing only at a cyclical peak"
+          "term": "Brand moat and incremental return",
+          "role": "Pricing power and low reinvestment needs sustain high ROIC. Also measure incremental ROIC = change in NOPAT / change in invested capital; sustainable growth is approximately reinvestment rate x incremental ROIC, so high historical average ROIC does not prove new capital earns the same return"
         }
       ],
       "mnemonic": "Spread above WACC creates; below it, value deflates."
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Apply the five-year 15% rule only after adjustments: deduct excess cash from invested capital, capitalize operating leases, and for acquisitive companies review both ROIC including goodwill and operating ROIC excluding goodwill. For cyclicals use the full-cycle median and require trough-year ROIC to remain above WACC rather than annualizing peak ROIC; qualify only when adjusted five-year median ROIC is at least 15%",
-          "Act on every value-creation band: ROIC minus WACC below 0 percentage points means exclude or sell from the core; 0-3 points means watch only, no new core buying, and a 2% position cap; 3-5 points means selective core eligibility with a 5% single-stock cap; above 5 points with a durable moat means core candidate with a 10% single-stock cap, still subject to valuation",
-          "Quantify reinvestment downweighting: when three-year average capital expenditure / operating cash flow exceeds 70%, halve the target weight; above 90%, exclude from the core and cap any existing position at 2%. Restore normal weight only after free-cash-flow conversion recovers to at least 0.8 for two consecutive years"
+          "Reconcile invested capital before applying the five-year 15% rule: operating invested capital = total equity including noncontrolling interests + interest-bearing debt + operating and finance lease liabilities + after-tax pension deficits - excess cash - non-operating investments + capitalized research and other internally generated intangibles net of amortization. Keep goodwill and acquired intangibles in the including-goodwill measure and show an excluding-goodwill operating measure separately; review both for acquisitive companies. Average invested capital is beginning plus ending capital divided by two, replaced by a quarterly average and disclosed when seasonality or a large in-year acquisition distorts year-end capital. For cyclicals use the full-cycle median and require trough-year ROIC above WACC; qualify only when adjusted five-year median ROIC is at least 15%",
+          "Make every WACC input reproducible: risk-free rate from the local-currency 10-year government bond yield; beta from two to five years of weekly or monthly returns against a broad index, stating whether it is adjusted; base market risk premium of 4%-6%; after-tax debt cost equal to marginal pre-tax borrowing rate x (1 - marginal tax rate); target market-value capital-structure weights; and country or size adjustments disclosed separately rather than stacked by default. Rerun sensitivity for risk-free rate plus and minus 1 percentage point, beta plus and minus 0.2, market risk premium plus and minus 1 percentage point, after-tax debt cost plus and minus 1 percentage point, and equity weight plus and minus 10 percentage points. Then act on the spread: ROIC minus WACC below 0 percentage points means exclude or sell; 0-3 points means watch only with a 2% cap; 3-5 points means selective core eligibility with a 5% single-stock cap; above 5 points with a durable moat means core candidate with a 10% cap, still subject to valuation",
+          "Separate average from incremental returns: incremental ROIC = (ending NOPAT - beginning NOPAT) / (ending invested capital - beginning invested capital), preferably over three to five years; reinvestment rate = net investment / NOPAT and sustainable growth is approximately reinvestment rate x incremental ROIC. When incremental ROIC is below WACC, growth destroys value and the position is downweighted even if historical average ROIC remains high. When three-year average capital expenditure / operating cash flow exceeds 70%, halve the target weight; above 90%, exclude from the core and cap any existing position at 2%. Restore normal weight only after free-cash-flow conversion reaches at least 0.8 for two consecutive years"
         ],
-        "metrics_threshold": "Red: ROIC minus WACC below 0 percentage points; exclude or sell. Amber: 0-3 points; watch only with a 2% cap. Light green: 3-5 points; selective holding with a 5% single-stock cap. Green: above 5 points, adjusted five-year median ROIC at least 15%, and trough-year ROIC above WACC; core candidate with a 10% single-stock cap."
+        "metrics_threshold": "Red: ROIC minus WACC below 0 percentage points or incremental ROIC below WACC; exclude or sell. Amber: spread of 0-3 points; watch only with a 2% cap. Light green: spread of 3-5 points; selective holding with a 5% single-stock cap. Green: spread above 5 points, adjusted five-year median ROIC at least 15%, trough-year ROIC above WACC, and incremental ROIC above WACC; core candidate with a 10% single-stock cap. Downgrade one band whenever the conclusion reverses inside the WACC sensitivity range."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Scale into repair when the moat is intact, adjusted ROIC minus WACC remains above 5 percentage points, and valuation has been beaten down. Use See's Candies as the yardstick: acquired in 1972 for US$25 million and earning US$1.35 billion in cumulative pre-tax profit through 2007, its value came from decades of high returns and low reinvestment, not from the purchase discount alone",
-          "Take a small trial position when ROIC inflects upward, the spread widens from 0-3 to 3-5 percentage points before the market prices it, and expected payoff is at least 3:1; validate cyclicals on mid-cycle earnings rather than peak ROIC"
+          "Scale into repair when the moat is intact, adjusted ROIC minus WACC remains above 5 percentage points, and valuation has been beaten down. Use See's Candies as the yardstick with its source and basis stated: Berkshire Hathaway's 2007 shareholder letter reports that See's was bought in 1972 for US$25 million and had earned US$1.35 billion in cumulative pre-tax profit through 2007. That US$1.35 billion is before corporate tax, before deducting the purchase price or additional invested capital, and without the timing of cash distributions, so cumulative profit alone cannot be converted into an investor annual return. The value came from decades of high incremental returns and low reinvestment, not from the purchase discount alone",
+          "Take a small trial position when ROIC inflects upward, the spread widens from 0-3 to 3-5 percentage points, incremental ROIC is already above WACC, the market has not priced the change, and expected payoff is at least 3:1; validate cyclicals on mid-cycle earnings and full-cycle average invested capital rather than peak ROIC"
         ],
         "risk_cap": "Maximum loss per trade is 1.5% of net worth; scale in with cash equities, use no leverage, and cap one speculative stock at 5% of net worth.",
-        "invalidation": "Exit if adjusted ROIC falls below WACC and the value-creation spread turns negative, or pricing power disappears while capital expenditure / operating cash flow stays above 90% for two consecutive years."
+        "invalidation": "Exit if adjusted ROIC falls below WACC, incremental ROIC stays below WACC for two consecutive years, the value-creation spread turns negative, or pricing power disappears while capital expenditure / operating cash flow stays above 90% for two consecutive years."
       }
     },
     "war_story": {
@@ -811,7 +811,7 @@
     ],
     "comic_panel": {
       "title": "One Picture: Cigar Butt vs. Candy",
-      "caption": "See's Candies, bought in 1972 for US$25 million, earned US$1.35 billion pre-tax cumulatively through 2007: a 35-year verdict",
+      "caption": "See's Candies, bought in 1972 for US$25 million, earned US$1.35 billion cumulatively before tax through 2007",
       "left_label": "Cheap shabby shop",
       "right_label": "Candy moat",
       "panels": [
