@@ -4,23 +4,23 @@
   "version": 2,
   "title_zh": "自由现金流折现 (DCF) 估值",
   "feynman": {
-    "hook_question": "没利润的网站，凭什么值上千美元？",
+    "hook_question": "没利润的网站，每股凭什么值上千美元？",
     "everyday_scene": "买一家小店，老板说未来十年生意会翻五十倍，要你按那个价付钱。聪明买家先反算：十年翻五十倍，等于每年复合增长约47.8%，十年不能失手。按他要的价，这店得年年赚多少现钱才回本？算完发现根本不可能，扭头就走。",
     "jargon_bridge": [
       {
         "plain": "未来能揣进口袋的现钱",
         "term": "企业自由现金流 FCFF",
-        "role": "FCFF=息税前利润×(1-税率)+折旧摊销-资本开支-营运资本增加额，也等于税后营业利润减净投资"
+        "role": "FCFF=息税前利润×(1-税率)+折旧摊销-资本开支-营运资本增加额，也等于税后营业利润减净投资；预测必须同时给出净投资，不能只把FCFF机械放大"
       },
       {
         "plain": "把未来现钱折回今天",
-        "term": "两阶段DCF",
-        "role": "企业价值=Σ[FCFFt/(1+WACC)^t]+[FCFF(n+1)/(WACC-g)]/(1+WACC)^n；永续增速g必须低于WACC，也必须低于长期名义经济增速"
+        "term": "两阶段DCF与终值一致性",
+        "role": "企业价值=Σ[FCFFt/(1+WACC)^t]+终值/(1+WACC)^n，终值=FCFF(n+1)/(WACC-g)。终年必须满足再投资率=g/终年ROIC、FCFF(n+1)=税后营业利润(n+1)×(1-g/终年ROIC)；例如g=3%、终年ROIC=15%时再投资率必须为20%。g必须低于WACC与长期名义经济增速，终年ROIC不高于g时该终值无效"
       },
       {
         "plain": "反算市价要求多神",
         "term": "逆向DCF与安全边际",
-        "role": "用市价反推隐含增速、再投资率与ROIC是否可信；只在保守价值至少打七折时买入，给预测错误留容错"
+        "role": "先由市价×稀释股数得到股权价值，再减现金、加债务与租赁及少数股东等索取权得到市价隐含企业价值，反解未来FCFF增速，并核对再投资率×ROIC能否支持；只在市价不高于保守价值70%时买入"
       }
     ],
     "mnemonic": "五十倍要年增四八，七折买入才不怕"
@@ -82,16 +82,16 @@
       "title": "80% 稳健复利底仓用法",
       "actions": [
         "先定基准年正常化FCFF与预测期（通常5年或10年），再用再投资率=净投资/税后营业利润、预期增速≈再投资率×ROIC交叉验证；隐含增速不能只看15%单线，必须同时看基准现金流大小、持续年数、所需再投资与ROIC是否曾被同类公司实现",
-        "两阶段DCF用WACC折现FCFF得到企业价值，再桥接股权价值：股权价值=企业价值+现金及等价物+非经营资产-有息债务-租赁负债-少数股东权益-养老金缺口等索取权，每股价值除以含价内期权与限制性股票的稀释股数；永续增速g<WACC且低于长期名义经济增速",
+        "两阶段DCF用WACC折现FCFF得到企业价值，再桥接股权价值：股权价值=企业价值+现金及等价物+非经营资产-有息债务-租赁负债-少数股东权益-养老金缺口等索取权。稀释股数=基本股数+价内期权股数-期权行权所得/平均市价（库存股法）+限制性股票单位及其他稀释索取权；市价隐含价值与保守价值必须使用同一稀释股数。终年FCFF=终年税后营业利润×(1-g/终年ROIC)，不得在假设低再投资的同时机械放大FCFF",
         "做敏感性而非点估值：WACC上下浮动1个百分点、永续增速上下浮动0.5个百分点各算一遍；终值占企业价值>75%时降权或要求更大安全边际。只在市价≤保守价值70%时分批买入，单股≤总净值10%"
       ],
-      "metrics_threshold": "绿灯：市价≤保守价值70%，终值占比≤75%，WACC上调1个百分点后仍有安全边际，隐含增速可由再投资率×ROIC支持。黄灯：市价为保守价值70%-100%，或终值占比75%-85%，只观察或小仓。红灯：市价>保守价值、终值占比>85%、永续增速接近或超过WACC，或隐含增速要求ROIC与再投资率同时创历史纪录。"
+      "metrics_threshold": "绿灯：市价≤保守价值70%，终值占比≤75%，WACC上调1个百分点后仍有安全边际，隐含增速可由再投资率×ROIC支持，且终年再投资率=g/终年ROIC。黄灯：市价为保守价值70%-100%，或终值占比75%-85%，只观察或小仓。红灯：市价>保守价值、终值占比>85%、永续增速接近或超过WACC、终年ROIC≤g，或隐含增速要求ROIC与再投资率同时创历史纪录。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
         "隐含预期极低但现金流稳健时埋伏：逆向DCF显示市场只要求低个位数FCFF增速，而公司再投资率与ROIC能支持更高增速，且市价≤保守价值70%、预期赔率≥3:1时分批参与",
-        "盲测历史案例：决策日2000-03-27，只用当时已披露数据——股价约80.06美元、上一完整财年FCFF约29.5亿美元；以WACC=10%、永续增速=3%反推，市价要求未来十年FCFF年增约35%-40%。若保守假设FCFF年增15%十年，价值约15美元/股，30%安全边际买入价约10.50美元。随后现金流确有增长，2002财年FCFF约54亿美元，但股价至2002年10月低点约8.12美元，较决策日跌约90%"
+        "可复算盲测（所有每股价格均为决策日股数口径的拆股调整价）：决策日2000-03-27，股价80.06美元/股；基准FCFF为截至1999-07-31的上一完整财年29.5亿美元。取整模型输入为稀释股数76亿股（库存股法计价内期权，并含限制性股票单位及其他稀释索取权）、现金及短期投资135亿美元、有息债务20亿美元、租赁负债10亿美元、少数股东索取权5亿美元，故净现金100亿美元，市价隐含企业价值=80.06×76-100=5984.6亿美元。预测期t=1至10年、年末折现、无年中调整，WACC=10%、永续增速g=3%，方程为5984.6=Σ[t=1..10]29.5×(1+x)^t/1.10^t+[29.5×(1+x)^10×1.03/(0.10-0.03)]/1.10^10，解得x≈39.4%，即约35%-40%。保守情形令x=15%，同一方程得企业价值约1057亿美元，每股价值=(1057+100)/76≈15.22美元，70%买入价约10.65美元。随后2002财年FCFF约54亿美元，但股价至2002年10月低点约8.12美元/股，较80.06美元跌约89.9%"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%。泡沫做空必须有明确催化剂与时间窗，并先确认借券可得、费率、召回条款与回补流动性；流通股空头比例>20%或回补天数>5时禁止裸空。优先使用限定亏损的买入看跌期权，权利金≤总净值0.5%；裸空仓位≤总净值2.5%，股价逆行15%、借券被召回或催化剂到期未兑现立即离场。",
       "invalidation": "FCFF连续两季超预期且上修后保守价值覆盖市价、隐含增速回落至可由再投资率×ROIC支持的区间时，空头与看跌期权离场；价格、借券或催化剂期限先触发风控时不等基本面确认。"
@@ -390,15 +390,15 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：水晶球与照妖镜",
-    "caption": "正算讲故事，反推查现金；十年五十倍约等于年增47.8%",
-    "left_label": "目标价故事",
+    "caption": "每股千元先反推现金；十年五十倍约等于年增47.8%",
+    "left_label": "每股目标价故事",
     "right_label": "现金流反推",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目",
-        "bubble": "目标价千元，冲！"
+        "bubble": "每股千元，冲！"
       },
       {
         "panel": 2,
@@ -425,23 +425,23 @@
   "en": {
     "title": "Discounted Cash Flow (DCF) & Reverse Valuation",
     "feynman": {
-      "hook_question": "A website with no profit. Why is it worth over a thousand dollars?",
+      "hook_question": "A website with no profit. Why is each share worth over a thousand dollars?",
       "everyday_scene": "Buying a small shop, the owner claims business will grow fiftyfold in ten years and wants that price today. A smart buyer reverses the math first: fiftyfold in ten years means about 47.8% compound annual growth with no room for a bad year. At his price, how much cash must this shop earn every year to break even? The answer proves impossible, so the buyer walks away.",
       "jargon_bridge": [
         {
           "plain": "Cash it can actually pocket",
           "term": "Free cash flow to firm (FCFF)",
-          "role": "FCFF = EBIT x (1 - tax rate) + depreciation and amortization - capital expenditure - increase in working capital, equivalently NOPAT minus net investment"
+          "role": "FCFF = EBIT x (1 - tax rate) + depreciation and amortization - capital expenditure - increase in working capital, equivalently NOPAT minus net investment; every forecast must state the net investment rather than merely scaling FCFF upward"
         },
         {
           "plain": "Discounting future cash to today",
-          "term": "Two-stage DCF",
-          "role": "Enterprise value = sum of FCFFt / (1 + WACC)^t plus [FCFF(n+1) / (WACC - g)] / (1 + WACC)^n; terminal growth g must stay below WACC and below long-run nominal economic growth"
+          "term": "Two-stage DCF and terminal consistency",
+          "role": "Enterprise value = sum of FCFFt / (1 + WACC)^t plus terminal value / (1 + WACC)^n, where terminal value = FCFF(n+1) / (WACC - g). The terminal year must satisfy reinvestment rate = g / terminal ROIC and FCFF(n+1) = NOPAT(n+1) x (1 - g / terminal ROIC); for example, g of 3% and terminal ROIC of 15% require a 20% reinvestment rate. Terminal growth must stay below WACC and long-run nominal economic growth, and terminal ROIC no higher than g invalidates the terminal value"
         },
         {
           "plain": "Reversing what the price demands",
           "term": "Reverse DCF and margin of safety",
-          "role": "Use market price to infer implied growth, reinvestment rate, and ROIC, then buy only at least 30% below conservative value to leave room for forecast error"
+          "role": "Multiply price per share by diluted shares to obtain equity value, subtract cash, and add debt, leases, minority claims, and similar claims to obtain market-implied enterprise value. Solve for future FCFF growth and test whether reinvestment rate x ROIC can support it; buy only at or below 70% of conservative value"
         }
       ],
       "mnemonic": "Fiftyfold needs forty-eight a year; thirty off keeps danger clear."
@@ -503,16 +503,16 @@
         "title": "The 80% Steady Compounding Core",
         "actions": [
           "Start with normalized base-year FCFF and an explicit forecast horizon, usually five or ten years, then cross-check growth with reinvestment rate = net investment / NOPAT and expected growth approximately equal to reinvestment rate x ROIC. Never judge implied growth by a bare 15% cutoff; assess base cash flow, duration, required reinvestment, and whether comparable companies have ever sustained the implied ROIC",
-          "Discount FCFF at WACC in a two-stage DCF to obtain enterprise value, then bridge to equity value: equity value = enterprise value + cash and equivalents + non-operating assets - interest-bearing debt - lease liabilities - minority interests - pension deficits and similar claims. Divide by diluted shares including in-the-money options and restricted stock units. Terminal growth must remain below WACC and below long-run nominal economic growth",
+          "Discount FCFF at WACC in a two-stage DCF to obtain enterprise value, then bridge to equity value: equity value = enterprise value + cash and equivalents + non-operating assets - interest-bearing debt - lease liabilities - minority interests - pension deficits and similar claims. Diluted shares equal basic shares plus in-the-money option shares minus option proceeds divided by average share price under the treasury-stock method, plus restricted stock units and other dilutive claims; use the same diluted share count for market-implied and conservative per-share values. Terminal FCFF must equal terminal NOPAT x (1 - g / terminal ROIC), never mechanical FCFF growth paired with an unrelated reinvestment rate",
           "Use sensitivities, not point estimates: rerun value with WACC plus and minus 1 percentage point and terminal growth plus and minus 0.5 percentage point. If terminal value exceeds 75% of enterprise value, downweight or demand a larger margin of safety. Scale in only at or below 70% of conservative value, capping one stock at 10% of net worth"
         ],
-        "metrics_threshold": "Green: price at or below 70% of conservative value, terminal value no more than 75% of enterprise value, margin of safety survives a 1-percentage-point WACC increase, and implied growth is supported by reinvestment rate x ROIC. Amber: price at 70%-100% of conservative value or terminal value at 75%-85% of enterprise value; watch or hold only small. Red: price above conservative value, terminal value above 85%, terminal growth near or above WACC, or implied growth requiring record ROIC and reinvestment at the same time."
+        "metrics_threshold": "Green: price at or below 70% of conservative value, terminal value no more than 75% of enterprise value, margin of safety survives a 1-percentage-point WACC increase, implied growth is supported by reinvestment rate x ROIC, and terminal reinvestment rate equals g / terminal ROIC. Amber: price at 70%-100% of conservative value or terminal value at 75%-85% of enterprise value; watch or hold only small. Red: price above conservative value, terminal value above 85%, terminal growth near or above WACC, terminal ROIC at or below g, or implied growth requiring record ROIC and reinvestment at the same time."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
           "Position when implied expectations are tiny but cash flow is solid: reverse DCF requires only low-single-digit FCFF growth while reinvestment rate and ROIC can support more, price is at or below 70% of conservative value, and expected payoff is at least 3:1",
-          "Blind historical case: set the decision date at 2000-03-27 and use only information then available, with the share price about $80.06 and latest full-year FCFF about $2.95 billion. At a 10% WACC and 3% terminal growth, the price implied roughly 35%-40% annual FCFF growth for ten years. Under a conservative 15% FCFF growth assumption for ten years, value was about $15 per share, giving a 30% margin-of-safety entry near $10.50. Cash flow did grow, reaching about $5.4 billion of FCFF in fiscal 2002, yet the shares fell to about $8.12 in October 2002, roughly 90% below the decision-date price"
+          "Reproducible blind case, with every per-share price split-adjusted to the decision-date share count: on 2000-03-27 the price was $80.06 per share and base FCFF was $2.95 billion for the latest full fiscal year ended 1999-07-31. Rounded model inputs are 7.6 billion diluted shares, using the treasury-stock method for in-the-money options and including restricted stock units and other dilutive claims; $13.5 billion of cash and short-term investments; $2.0 billion of interest-bearing debt; $1.0 billion of lease liabilities; and $0.5 billion of minority claims. Net cash is therefore $10.0 billion and market-implied enterprise value is $80.06 x 7.6 billion - $10.0 billion = $598.46 billion. Forecast t = 1 through 10 years with end-of-year discounting and no mid-year adjustment, WACC = 10%, and terminal growth g = 3%. The reverse-DCF equation is 598.46 = sum from t=1 to 10 of 2.95 x (1 + x)^t / 1.10^t + [2.95 x (1 + x)^10 x 1.03 / (0.10 - 0.03)] / 1.10^10, in billions of dollars, which solves to x of about 39.4%, within the stated 35%-40% range. Setting x = 15% in the same equation gives enterprise value of about $105.7 billion and conservative value of ($105.7 billion + $10.0 billion) / 7.6 billion = about $15.22 per share, so a 70% entry price is about $10.65. Fiscal 2002 FCFF later reached about $5.4 billion, yet the share price fell to about $8.12 in October 2002, down about 89.9% from $80.06"
         ],
         "risk_cap": "Maximum loss per trade is 1.5% of net worth. Bubble shorts require a defined catalyst and time window plus confirmed borrow availability, fee, recall terms, and cover liquidity; do not short naked when short interest exceeds 20% of float or days to cover exceed 5. Prefer defined-loss long puts with premium no more than 0.5% of net worth; cap any naked short at 2.5% of net worth and exit immediately on a 15% adverse move, a borrow recall, or expiry of the catalyst window without confirmation.",
         "invalidation": "Exit shorts and puts if FCFF beats expectations for two consecutive quarters, revised conservative value covers the market price, and implied growth falls back to a range supported by reinvestment rate x ROIC; if price, borrow, or catalyst-timing triggers fire first, exit without waiting for fundamental confirmation."
@@ -811,15 +811,15 @@
     ],
     "comic_panel": {
       "title": "One Picture: Crystal Ball vs. X-Ray",
-      "caption": "Forward math tells stories; reverse math audits cash. Fiftyfold in ten years is about 47.8% a year",
-      "left_label": "Target-price story",
+      "caption": "A thousand dollars per share must survive reverse cash math; fiftyfold in ten years is about 47.8% a year",
+      "left_label": "Per-share target story",
       "right_label": "Cash-flow reverse check",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind enthusiasm",
-          "bubble": "Thousand-dollar target. Charge!"
+          "bubble": "Thousand dollars a share. Charge!"
         },
         {
           "panel": 2,
