@@ -5,25 +5,25 @@
   "title_zh": "布林带波动率挤压策略",
   "feynman": {
     "hook_question": "最安静的时候，为何最危险也最赚钱？",
-    "everyday_scene": "水库闸门关得越久水压越大，堤坝看起来风平浪静，一旦开闸洪水比平时猛十倍。老农不看水面平不平，只看闸门憋了多久、开闸时水往哪边冲。",
+    "everyday_scene": "水库闸门久关时，堤外看起来风平浪静，但没人能仅凭安静判断开闸后水往哪边冲、冲多远。老农先看闸门憋了多久，再等水真正冲出闸口并守住方向，才决定跟不跟。安静只说明波动被压缩，不保证大行情，更不保证向上。",
     "jargon_bridge": [
       {
         "plain": "闸门憋压",
         "term": "布林带挤压 Squeeze",
-        "role": "带宽收缩至历史低位蓄势"
+        "role": "布林带取20日收盘均线为中轨、上下轨为中轨加减2倍20日收盘总体标准差；带宽连续5日处于此前252日带宽分布的10%分位或以下才记挤压，只用当日及以前数据。压缩不预测方向，也不保证随后波动更大"
       },
       {
         "plain": "开闸方向",
-        "term": "突破上轨大阳线",
-        "role": "放量打穿上轨确认主升浪"
+        "term": "突破上轨",
+        "role": "挤压后收盘站上上轨，实体至少0.8倍ATR14，收盘位于当日区间上四分之一，成交量至少为此前20日均量1.5倍，且Wilder RSI14在55至80之间，才算向上确认"
       },
       {
         "plain": "水压大小",
         "term": "带宽 BandWidth",
-        "role": "低于10%分位临近引爆点"
+        "role": "带宽等于上轨减下轨再除以中轨；分位用此前252个带宽值计算并排除当日，避免前视。ATR14为最近14日真实波幅简单平均，真实波幅取高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值"
       }
     ],
-    "mnemonic": "带宽越窄爆发越猛，突破上轨顺势跟"
+    "mnemonic": "带宽收窄先别猜，破轨守住顺势跟"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "带宽低于10%分位列入观察名单",
-        "放量实体突破上轨才进底仓",
-        "跌回中轨下方底仓离场"
+        "观察名单：布林带为20日中轨加减2倍20日收盘总体标准差，带宽等于上下轨差除以中轨；带宽连续5日不高于此前252日分布10%分位才记挤压。压缩本身不预测方向，不单独买入底仓",
+        "确认后进底仓：挤压后收盘站上上轨、实体至少0.8倍ATR14、收盘位于当日区间上四分之一、量能至少1.5倍、Wilder RSI14在55至80之间，次日入场；或10日内回踩上轨上下0.25倍ATR14且收盘守住上轨时入场。止损放突破日上轨下方0.5倍ATR14",
+        "离场：盘中触止损、入场后10日内收盘跌回中轨下方，或10日后收盘跌破中轨或自入场后最高收盘回落2.5倍ATR14时，底仓离场；RSI高于80不追高，低于55不确认"
       ],
-      "metrics_threshold": "绿灯：挤压后破上轨；红灯：跌回中轨下"
+      "metrics_threshold": "绿灯：五日挤压后放量实体破上轨且RSI14为55至80。黄灯：只有挤压、方向未确认，只观察。红灯：收盘跌回中轨下方或触止损。Wilder RSI14以首14日平均涨跌幅初始化，其后平均涨幅与平均跌幅均按十四分之十三旧值加十四分之一当日值递推。可复现合成盲测（非真实收益）：Python random种子0至99，每条路径初始价100、初始状态0、生成2520根日线；三状态Markov过程日漂移与波动率依次为(0.0006,0.011)、(0,0.009)、(-0.0007,0.015)，每日先以1.2%概率在三状态中等概率随机切换，再抽正态收益，开盘等于前收盘，收盘等于开盘乘以收益指数，高价等于开收盘较大者乘以exp(|N(0,0.5倍波动率)|)，低价等于开收盘较小者乘以exp(-|N(0,0.5倍波动率)|)，成交量等于exp(N(13.8,0.55))乘以(1+8乘以当日收益绝对值)。前1260根预热，后1260根样本外；按本课五日挤压与突破确认规则次日入场，每笔按止损亏损等于当前净值1.5%定仓，入场与离场各计0.10%成本，持有上限60根日线，触止损或入场后10日内收盘跌回中轨下方记假突破。10%分位时共56个信号，胜率16.1%，平均盈利为净值3.89%，平均亏损为净值1.58%，假突破率80.4%，策略最大回撤中位数0.00%（多数路径无交易），同路径买入持有最大回撤中位数39.89%。敏感性：5%分位时26个信号、胜率19.2%、假突破率76.9%；15%分位时77个信号、胜率18.2%、假突破率77.9%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "挤压末端突破上轨顺势追随",
-        "强趋势超买钝化只做多不做空"
+        "挤压突破顺势：五日挤压后收盘破上轨、实体至少0.8倍ATR14、收盘在当日区间上四分之一、量能至少1.5倍、RSI14为55至80时次日跟随；止损放突破日上轨下方0.5倍ATR14，10日后用中轨与最高收盘回落2.5倍ATR14移动离场",
+        "回踩确认：突破后10日内回踩上轨上下0.25倍ATR14且收盘守住上轨才入场；收盘跌回中轨下方或RSI14跌破50放弃。强趋势中RSI高于70只说明动量强，不单独做空，也不无止损追高"
       ],
-      "risk_cap": "单笔止损≤总净值1.5%，止损放突破阳线低点下",
-      "invalidation": "收盘跌回上轨内且带宽收窄，离场"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，股数=风险预算/入场价与止损价距离，组合热度≤总净值6%；跳空越过止损时按开盘离场并把实际亏损计入热度。",
+      "invalidation": "盘中触止损、入场后10日内收盘跌回中轨下方、10日后收盘跌破中轨或自最高收盘回落2.5倍ATR14时离场。"
     }
   },
   "war_story": {
@@ -391,6 +391,8 @@
   "comic_panel": {
     "title": "一图秒懂：弹簧与洪水",
     "caption": "安静蓄势，爆发顺势",
+    "left_label": "逆势猜顶",
+    "right_label": "等突破确认",
     "panels": [
       {
         "panel": 1,
@@ -402,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "挤压突破，顺势跟。"
+        "bubble": "等破上轨守住再跟。"
       },
       {
         "panel": 3,
-        "speaker": "数月后结果",
+        "speaker": "数周后结果",
         "mood": "真相反转",
-        "bubble": "他穿仓，我坐主升浪。"
+        "bubble": "他逆势空，我等确认。"
       }
     ]
   },
@@ -424,25 +426,25 @@
     "title": "Bollinger Volatility Squeeze & Adaptive Momentum",
     "feynman": {
       "hook_question": "Why is the quietest moment both the most dangerous and the most profitable?",
-      "everyday_scene": "The longer a reservoir gate stays shut, the greater the pressure behind it. The dam looks calm, but once the gate opens, the flood hits ten times harder than usual. An old farmer ignores how flat the water looks; he watches how long the gate has been shut and which way the water rushes when it opens.",
+      "everyday_scene": "When a reservoir gate stays shut, the surface can look perfectly calm, yet calm alone says neither which way water will rush nor how far it will go. The farmer first notes how long the gate has been shut, then waits for water to break through and hold its direction before following. Quiet means volatility is compressed; it guarantees neither a large move nor an upward one.",
       "jargon_bridge": [
         {
-          "plain": "Pressure building behind the gate",
-          "term": "Bollinger Band Squeeze",
-          "role": "Bands contract to historic lows, storing energy"
+          "plain": "Pressure behind the gate",
+          "term": "Bollinger Band squeeze",
+          "role": "Bands use a 20-day closing-price mean as the middle band and plus or minus 2 times the 20-day population standard deviation of closes as the outer bands. A squeeze requires BandWidth at or below the 10th percentile of the prior 252 BandWidth values for five consecutive days, using only data through each signal day. Compression predicts neither direction nor a guaranteed larger move"
         },
         {
           "plain": "Which way the water rushes",
-          "term": "Breakout Above the Upper Band",
-          "role": "A volume-backed thrust through the upper band confirms the main advance"
+          "term": "Upper-band breakout",
+          "role": "After a squeeze, upward confirmation requires a close above the upper band, a body of at least 0.8 times ATR14, a close in the top quartile of the daily range, volume at least 1.5 times the prior 20-day average, and Wilder RSI14 between 55 and 80"
         },
         {
           "plain": "How much pressure has built",
           "term": "BandWidth",
-          "role": "Below the 10th percentile, an explosion is near"
+          "role": "BandWidth equals upper band minus lower band, divided by the middle band. Its percentile uses the prior 252 BandWidth values and excludes the current day to avoid lookahead. ATR14 is the simple average of the latest 14 true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close"
         }
       ],
-      "mnemonic": "The narrower the bands, the bigger the blast; break up, ride it fast"
+      "mnemonic": "Narrow bands say wait; break and hold, then follow."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -498,22 +500,22 @@
     },
     "barbell_playbook": {
       "core_80": {
-        "title": "80% Steady Compounding Core",
+        "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Watchlist any name with BandWidth below the 10th percentile",
-          "Enter the core only on a big-bodied volume break above the upper band",
-          "Exit the core if price falls back below the middle band"
+          "Watchlist rule: bands are the 20-day closing mean plus or minus 2 times the 20-day population standard deviation of closes, and BandWidth is the band gap divided by the middle band. Mark a squeeze only after five consecutive days at or below the 10th percentile of the prior 252 BandWidth values. Compression alone predicts no direction and never justifies a core purchase",
+          "Enter only after confirmation: after a squeeze, require a close above the upper band, body of at least 0.8 times ATR14, close in the top quartile of the daily range, volume at least 1.5 times average, and Wilder RSI14 from 55 to 80, then enter next day; alternatively enter on a retest within 10 days into the upper band plus or minus 0.25 times ATR14 that closes holding the upper band. Place the stop 0.5 times ATR14 below the breakout-day upper band",
+          "Exit the core on an intraday stop touch, a close below the middle band within 10 days after entry, or after day 10 on a close below the middle band or 2.5 times ATR14 below the highest close since entry. Do not chase RSI above 80 or confirm below 55"
         ],
-        "metrics_threshold": "Green: squeeze, then upper-band break; Red: back below the middle band"
+        "metrics_threshold": "Green: five-day squeeze followed by a volume-backed upper-band body breakout with RSI14 from 55 to 80. Amber: squeeze only, direction unconfirmed, so observe. Red: close back below the middle band or stop touch. Wilder RSI14 initializes average gain and loss from the first 14 changes, then updates each as thirteen-fourteenths of the prior average plus one-fourteenth of the current gain or loss. Reproducible synthetic blind test, not a real return claim: Python random seeds 0 through 99, each path starting at price 100 in state 0 with 2,520 daily bars. The three-state Markov process has daily drift and volatility pairs of (0.0006, 0.011), (0, 0.009), and (-0.0007, 0.015); each day first switches with 1.2% probability to a uniformly chosen state, then draws a normal return. Open equals prior close, close equals open times the exponential of return, high equals the larger of open and close times exp of the absolute value of N(0, 0.5 times volatility), low equals the smaller times exp of minus that absolute draw, and volume equals exp(N(13.8, 0.55)) times one plus eight times absolute daily return. The first 1,260 bars warm up the model and the last 1,260 are out of sample. Entries follow the five-day squeeze and breakout rules in this lesson on the next day, sized so stop loss equals 1.5% of current equity, with 0.10% cost on entry and exit, maximum holding period of 60 daily bars, and a false breakout defined as a stop touch or a close below the middle band within 10 days after entry. At the 10th percentile there were 56 signals, a 16.1% win rate, average win of 3.89% of equity, average loss of 1.58% of equity, an 80.4% false-breakout rate, median strategy maximum drawdown of 0.00% because most paths had no trades, and median buy-and-hold maximum drawdown of 39.89% on the same paths. Sensitivity: the 5th percentile produced 26 signals, a 19.2% win rate, and a 76.9% false-breakout rate; the 15th percentile produced 77 signals, an 18.2% win rate, and a 77.9% false-breakout rate."
       },
       "spec_20": {
-        "title": "20% Sized High-Payoff Speculation",
+        "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Follow the upper-band breakout at the end of a squeeze",
-          "When overbought stays pinned in a strong trend, stay long, never short"
+          "Squeeze breakout follow-through: after a five-day squeeze, enter next day only on a close above the upper band with body of at least 0.8 times ATR14, close in the top quartile of the range, volume at least 1.5 times average, and RSI14 from 55 to 80. Stop 0.5 times ATR14 below the breakout-day upper band; after day 10, exit on the middle band or a 2.5 times ATR14 pullback from the highest close",
+          "Retest confirmation: within 10 days after breakout, enter only on a retest into the upper band plus or minus 0.25 times ATR14 that closes holding the upper band. Abandon the setup on a close below the middle band or RSI14 below 50. RSI above 70 in a strong trend signals momentum only; never short it alone or chase without a stop"
         ],
-        "risk_cap": "Single-trade stop at most 1.5% of net worth; stop below the breakout candle's low",
-        "invalidation": "A close back inside the upper band as BandWidth narrows again: exit"
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with shares equal to the risk budget divided by entry-to-stop distance and total portfolio heat capped at 6% of net worth. If price gaps through the stop, exit at the open and charge the realized loss to heat.",
+        "invalidation": "Exit on an intraday stop touch, a close below the middle band within 10 days after entry, or after day 10 on a close below the middle band or 2.5 times ATR14 below the highest close."
       }
     },
     "war_story": {
@@ -809,25 +811,27 @@
     ],
     "comic_panel": {
       "title": "One Picture: Spring and Flood",
-      "caption": "Quiet coiling, then ride the blast",
+      "caption": "Quiet coiling, then confirmed direction",
+      "left_label": "Guesses the top",
+      "right_label": "Waits for confirmation",
       "panels": [
         {
           "panel": 1,
-          "speaker": "Retail Crowd",
+          "speaker": "Retail crowd",
           "mood": "Blind euphoria",
           "bubble": "Overbought! Short it!"
         },
         {
           "panel": 2,
-          "speaker": "Seasoned Pro",
+          "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Squeeze breakout. Ride it."
+          "bubble": "Wait for upper-band hold."
         },
         {
           "panel": 3,
-          "speaker": "Months Later",
+          "speaker": "Weeks later",
           "mood": "Truth revealed",
-          "bubble": "He got wiped out; I rode the advance."
+          "bubble": "He shorted strength. I waited."
         }
       ]
     }
