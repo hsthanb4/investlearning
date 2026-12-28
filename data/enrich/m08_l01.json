@@ -29,7 +29,7 @@
     "archetype": "curve_bend",
     "title": "保险费弯曲实验室",
     "subtitle": "拖动股价涨跌与恐慌(0%=常态波动)，看保费变贵",
-    "output_label": "看跌保费占底仓",
+    "output_label": "看跌保费成本占底仓",
     "output_unit": "%",
     "base": 2.9,
     "output_min": 0,
@@ -76,7 +76,7 @@
   },
   "tldr_a9": {
     "hook": "期权价不是猜的，是复制成本算的。",
-    "plain_intuition": "动态调整股票与现金能合成期权损益，无套利迫使保费等于复制成本；平价偏离就是免费午餐信号。",
+    "plain_intuition": "动态调整股票与现金能近似复制期权损益，无套利把保费锚定在复制成本；扣清价差、借券、融资与费用后的平价偏离才是套利信号。",
     "metaphor": "期权是股票车险，BSM是精算表，平价是两张保单的对账单。"
   },
   "barbell_playbook": {
@@ -103,7 +103,7 @@
     "title": "CBOE开业与公式革命",
     "year": "1973",
     "signal_on_tape": "场外期权靠直觉报价，价差荒唐、流动性极差",
-    "turning_point": "BSM论文发表一月后CBOE开业，公式植入报价，期权变标准化保险",
+    "turning_point": "1973年4月CBOE开业、5月BSM论文见刊，公式迅速植入做市报价，期权变标准化保险",
     "a9_takeaway": "先算复制成本再谈贵贱，平价偏离就是套利信号"
   },
   "a9_checklist": [
@@ -307,7 +307,7 @@
       "lesson_summary": "哑铃纪律低价买保险护底仓、小仓抓平价偏离，胜过裸卖与恐慌追保。",
       "historical_event": "1973年BSM发表与CBOE开业，期权标准化定价革命",
       "period": "1973",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "欧式/美式指数与ETF看跌期权保险",
       "what_actually_happened": "哑铃纪律低价买保险护底仓、小仓抓平价偏离，胜过裸卖与恐慌追保。",
       "archetypes": {
         "core": {
@@ -340,7 +340,7 @@
         "裸卖期权"
       ],
       "correct_index": 1,
-      "explanation": "偏离超费用即无风险套利空间，锁定转换或反转组合。"
+      "explanation": "扣清价差、借券、融资与费用后偏离仍为正，方可用转换或反转组合锁定套利。"
     },
     {
       "id": "m08_l01_q2",
@@ -452,7 +452,7 @@
       "archetype": "curve_bend",
       "title": "Premium Curve Lab",
       "subtitle": "Drag stock move and panic (0% = normal vol) to see premium rise",
-      "output_label": "Put premium as % of core",
+      "output_label": "Put premium cost as % of core",
       "output_unit": "%",
       "base": 2.9,
       "output_min": 0,
@@ -499,7 +499,7 @@
     },
     "tldr_a9": {
       "hook": "Option prices are not guessed; they are replication costs.",
-      "plain_intuition": "Dynamically adjusting stock and cash replicates an option payoff, so no-arbitrage forces premium to equal replication cost; parity deviation is a free-lunch signal.",
+      "plain_intuition": "Dynamically adjusting stock and cash approximates an option payoff, anchoring premium to replication cost; parity deviation is arbitrage only after spreads, borrow, financing, and fees.",
       "metaphor": "Options are stock car insurance, BSM is the actuarial table, parity is the reconciliation."
     },
     "barbell_playbook": {
@@ -526,7 +526,7 @@
       "title": "CBOE Opens, Formula Revolution",
       "year": "1973",
       "signal_on_tape": "Over-the-counter options priced by gut feel, absurd spreads, no liquidity",
-      "turning_point": "One month after the BSM paper, CBOE opened with the formula in its quotes; options became standardized insurance",
+      "turning_point": "CBOE opened in April 1973 and the BSM paper appeared in May; the formula swiftly powered market-maker quotes, turning options into standardized insurance",
       "a9_takeaway": "Compute replication cost before judging price; parity deviation is the arbitrage signal"
     },
     "a9_checklist": [
@@ -739,7 +739,7 @@
         "lesson_summary": "Barbell discipline buys cheap insurance for the core and small parity trades, beating naked selling and panic chasing.",
         "historical_event": "1973 BSM paper and CBOE opening: standardized option pricing revolution",
         "period": "1973",
-        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "asset_focus": "European & American index/ETF protective puts",
         "what_actually_happened": "Barbell discipline buys cheap insurance for the core and small parity trades, beating naked selling and panic chasing.",
         "archetypes": {
           "core": {
@@ -772,7 +772,7 @@
           "Naked sell options"
         ],
         "correct_index": 1,
-        "explanation": "Deviation beyond fees is risk-free arbitrage space; lock the conversion or reversal."
+        "explanation": "Only when deviation stays positive after spreads, borrow, financing, and fees can conversion or reversal arbitrage lock profit."
       },
       {
         "id": "m08_l01_q2",

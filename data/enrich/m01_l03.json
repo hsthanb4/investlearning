@@ -63,7 +63,7 @@
         "note": "增长上行通胀下行，股票权益最优"
       },
       {
-        "label": "1970滞胀洗礼",
+        "label": "1973滞胀洗礼",
         "values": {
           "s1": -70,
           "s2": 90
@@ -93,14 +93,14 @@
         "去库存确认后，20%投机仓中最多10个百分点分批买入周期股，博盈利反转；PMI新订单减库存指数转负则退出",
         "过热象限且商品价格站上200日均线时，20%投机仓中最多10个百分点跟随大宗商品趋势；跌破200日均线退出"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
+      "risk_cap": "单笔周期股或商品趋势交易最大亏损≤总净值1.5%，组合总风险热度≤6%；现货分批建仓，期权仅限买入限定亏损合约。",
       "invalidation": "新订单减库存指数连续2个月<0、库存销售比连续2个月上升且PMI 3个月均值转跌，立即退出周期与商品投机仓并切回衰退或滞胀权重"
     }
   },
   "war_story": {
     "title": "滞胀洗礼与衰退长债",
-    "year": "1970",
-    "signal_on_tape": "石油危机推高通胀，增长停滞，股票估值腰斩",
+    "year": "1973–1974",
+    "signal_on_tape": "第一次石油危机引爆滞胀，通胀飙升而增长停滞，标普500腰斩近半",
     "turning_point": "死守股票者双杀，黄金商品大赚；2008衰退长债逆势大涨",
     "a9_takeaway": "先判象限再选资产，逆时钟必挨打"
   },
@@ -189,11 +189,11 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "清仓等更低再买",
-            "detail": "清仓等更低再买",
-            "return_pct": -7.0,
-            "drawdown_pct": 2.0,
-            "feedback": "踏空复苏主升段"
+            "label": "悲观追空顺周期板块",
+            "detail": "悲观追空顺周期板块",
+            "return_pct": -12.0,
+            "drawdown_pct": 17.0,
+            "feedback": "倒在被动去库拐点前夜，被盈利反转轧空"
           }
         ]
       },
@@ -304,8 +304,8 @@
       "real_event": "库存周期与美林时钟四象限轮动规律",
       "lesson_summary": "判阶段判象限再轮动的哑铃纪律赢过情绪重仓。",
       "historical_event": "库存周期与美林时钟四象限轮动规律",
-      "period": "1970",
-      "asset_focus": "多资产组合与核心风控标的",
+      "period": "1973–1974",
+      "asset_focus": "权益、长久期国债、大宗商品、黄金与现金四象限轮动",
       "what_actually_happened": "判阶段判象限再轮动的哑铃纪律赢过情绪重仓。",
       "archetypes": {
         "core": {
@@ -410,7 +410,7 @@
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "他清仓时逃跑，补货时追高"
+        "bubble": "他清仓时逃跑，补货时追高。"
       }
     ]
   },
@@ -444,7 +444,7 @@
           "role": "Rotate equities, bonds, commodities, and cash by growth and inflation quadrants"
         }
       ],
-      "mnemonic": "When shelves run bare, buyers prepare"
+      "mnemonic": "When shelves run bare, smart capital steps in; rotate with the clock, never against it."
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -484,7 +484,7 @@
           "note": "Growth up, inflation down: equities are optimal"
         },
         {
-          "label": "1970s stagflation trial",
+          "label": "1973 stagflation trial",
           "values": {
             "s1": -70,
             "s2": 90
@@ -514,14 +514,14 @@
           "After destocking confirmation, allocate at most 10 percentage points of the 20% tactical sleeve to cyclical equities in tranches; exit if new orders minus inventories turns negative",
           "In Overheat, allocate at most 10 percentage points of the tactical sleeve to a commodity trend position only while prices remain above their 200-day moving average; exit on a close below it"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
+        "risk_cap": "Cap max loss at 1.5% of net worth per cyclical or commodity trade and total portfolio heat at 6%; scale spot tranches and use only defined-loss options.",
         "invalidation": "Exit cyclical and commodity tactical positions and switch to Recession or Stagflation weights if new orders minus inventories is negative for two consecutive months, the inventory-to-sales ratio rises for two consecutive months, and the three-month average PMI turns down"
       }
     },
     "war_story": {
       "title": "Stagflation trial and recession long bonds",
-      "year": "1970",
-      "signal_on_tape": "Oil shocks pushed inflation up, growth stalled, and equity valuations halved",
+      "year": "1973-1974",
+      "signal_on_tape": "The first oil shock triggered stagflation: inflation surged, growth stalled, and the S&P 500 nearly halved",
       "turning_point": "Stock loyalists took a double kill while gold and commodities surged; in 2008 recession, long bonds rallied hard",
       "a9_takeaway": "Call the quadrant before picking assets. Fighting the clock gets punished."
     },
@@ -610,11 +610,11 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Sell out and wait for lower",
-              "detail": "Sell out and wait for lower",
-              "return_pct": -7.0,
-              "drawdown_pct": 2.0,
-              "feedback": "You missed the recovery's main leg"
+              "label": "Panic-short cyclicals at the trough",
+              "detail": "Panic-short cyclicals at the trough",
+              "return_pct": -12.0,
+              "drawdown_pct": 17.0,
+              "feedback": "Shorting right at the passive-destocking trough got squeezed by earnings recovery"
             }
           ]
         },
@@ -725,8 +725,8 @@
         "real_event": "Inventory cycles and Merrill Lynch Investment Clock quadrant rotation",
         "lesson_summary": "Barbell discipline calling phase and quadrant before rotating beat emotional sizing.",
         "historical_event": "Inventory cycles and Merrill Lynch Investment Clock quadrant rotation",
-        "period": "1970",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "period": "1973-1974",
+        "asset_focus": "Equities, long-duration Treasuries, commodities, gold, and cash",
         "what_actually_happened": "Barbell discipline calling phase and quadrant before rotating beat emotional sizing.",
         "archetypes": {
           "core": {

@@ -74,7 +74,7 @@
   },
   "tldr_a9": {
     "hook": "造假必留痕，八维筛查一票否决",
-    "plain_intuition": "M-Score用八项指标加权判定造假概率，高于-1.78即红线。应收超跑、毛利恶化、利润无现金、存贷双高任一触碰，年报10分钟排查后一票否决。",
+    "plain_intuition": "M-Score用八项财务变量筛查盈余操纵迹象，高于-1.78即触发深查红线。应收超跑、毛利恶化、利润无现金、存贷双高任一触碰，必须先核附注与现金真实性，无法合理解释则一票否决。",
     "metaphor": "造假是化妆，M-Score是卸妆水。"
   },
   "barbell_playbook": {
@@ -304,8 +304,8 @@
       "real_event": "2001年安然公司崩塌",
       "lesson_summary": "八维筛查一票否决，赢过光环与喊单。",
       "historical_event": "2001年安然公司崩塌",
-      "period": "1999",
-      "asset_focus": "多资产组合与核心风控标的",
+      "period": "1999–2001",
+      "asset_focus": "存在盈余操纵红旗、存贷双高标的与干净现金奶牛底仓",
       "what_actually_happened": "八维筛查一票否决，赢过光环与喊单。",
       "archetypes": {
         "core": {
@@ -338,7 +338,7 @@
         "等于1"
       ],
       "correct_index": 1,
-      "explanation": "高于-1.78判定造假概率高。"
+      "explanation": "高于-1.78触发盈余操纵深查红线，须进一步核验应收、毛利与现金真实性。"
     },
     {
       "id": "m03_l02_q2",
@@ -350,7 +350,7 @@
         "低杠杆"
       ],
       "correct_index": 1,
-      "explanation": "有钱还借贵钱必有妖。 实战中优先用量化阈值验证再行动。"
+      "explanation": "账面高现金却借高息债违背财务常识，扣除受限与客户存款后若仍无法解释，现金真实性高度存疑。"
     },
     {
       "id": "m03_l02_q3",
@@ -369,7 +369,7 @@
     {
       "id": "m03_l02_fc1",
       "front": "账上百亿现金还借高息债？",
-      "back_answer": "存贷双高，现金是假的",
+      "back_answer": "高度存疑，先扣受限与客户存款再验隐含利息收益率",
       "back_mnemonic": "存贷双高必有妖",
       "back_action": "直接剔除，一票否决"
     },
@@ -495,7 +495,7 @@
     },
     "tldr_a9": {
       "hook": "Fraud leaves traces. An eight-factor screen vetoes it.",
-      "plain_intuition": "The M-Score weights eight indicators to estimate fraud probability; above -1.78 is the red line. Receivables outrunning sales, deteriorating margins, profit without cash, or high cash with high debt: run the ten-minute annual-report check, then veto.",
+      "plain_intuition": "The M-Score combines eight accounting ratios to flag potential earnings manipulation; above -1.78 triggers forensic investigation. Receivables outrunning sales, margin erosion, cashless profits, or unexplained high cash alongside high debt must be audited in the footnotes—or vetoed.",
       "metaphor": "Fraud is makeup. The M-Score is makeup remover."
     },
     "barbell_playbook": {
@@ -725,8 +725,8 @@
         "real_event": "The 2001 Enron collapse",
         "lesson_summary": "Eight-factor veto beat halo and shouting.",
         "historical_event": "The 2001 Enron collapse",
-        "period": "1999",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "period": "1999-2001",
+        "asset_focus": "Earnings-manipulation red flags, high-cash/high-debt traps, and clean cash cows",
         "what_actually_happened": "Eight-factor veto beat halo and shouting.",
         "archetypes": {
           "core": {
@@ -759,7 +759,7 @@
           "Equal to 1"
         ],
         "correct_index": 1,
-        "explanation": "Above -1.78 means high fraud probability."
+        "explanation": "Above -1.78 triggers a forensic earnings-manipulation red flag requiring footnote and cash audits."
       },
       {
         "id": "m03_l02_q2",
@@ -771,7 +771,7 @@
           "Low leverage"
         ],
         "correct_index": 1,
-        "explanation": "Rich yet borrowing expensive money means trouble. Verify with quantified thresholds before acting."
+        "explanation": "Holding idle cash while paying steep debt rates defies logic unless restricted or customer deposits explain it."
       },
       {
         "id": "m03_l02_q3",
@@ -790,7 +790,7 @@
       {
         "id": "m03_l02_fc1",
         "front": "Billions in book cash, still borrowing at high rates?",
-        "back_answer": "High cash, high debt: the cash is fake.",
+        "back_answer": "High red flag: strip out restricted/client cash and check implied cash yield.",
         "back_mnemonic": "High cash, high debt, something is wrong",
         "back_action": "Remove outright; veto it"
       },

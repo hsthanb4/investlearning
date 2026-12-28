@@ -27,48 +27,48 @@
   },
   "interactive_toy": {
     "archetype": "curve_bend",
-    "title": "亏的痛有几倍？",
-    "subtitle": "同等幅度拖盈亏，看痛感锚在2.25倍",
-    "output_label": "亏痛相对赚乐倍数",
-    "output_unit": "倍",
+    "title": "处置效应亏损偏差秤",
+    "subtitle": "拖盈利放跑与浮亏扛单幅度，看偏差风险",
+    "output_label": "处置效应亏损偏差风险",
+    "output_unit": "分",
     "sliders": [
       {
         "id": "s1",
-        "label": "浮盈幅度",
+        "label": "盈利放跑幅度",
         "min": 0,
-        "max": 100,
+        "max": 50,
         "step": 5,
-        "default": 20,
+        "default": 10,
         "unit": "%",
-        "weight": 0.05
+        "weight": -0.8
       },
       {
         "id": "s2",
-        "label": "浮亏幅度",
-        "min": -100,
-        "max": 0,
+        "label": "浮亏扛单幅度",
+        "min": 0,
+        "max": 50,
         "step": 5,
-        "default": -20,
+        "default": 20,
         "unit": "%",
-        "weight": -0.0625
+        "weight": 1.2
       }
     ],
     "presets": [
       {
-        "label": "同赚同亏20%",
-        "values": {
-          "s1": 20,
-          "s2": -20
-        },
-        "note": "同等幅度下，亏的痛约是赚的快感2.25倍"
-      },
-      {
-        "label": "赚5%跑亏20%扛",
+        "label": "赚5%早跑、亏35%死扛",
         "values": {
           "s1": 5,
-          "s2": -20
+          "s2": 35
         },
-        "note": "小赚的乐压不住大亏的痛，于是卖盈扛亏"
+        "note": "损失痛感约2倍于赚乐，卖盈扛亏让风险飙升"
+      },
+      {
+        "label": "放跑30%、亏5%即砍",
+        "values": {
+          "s1": 30,
+          "s2": 5
+        },
+        "note": "条件单自动砍亏、移止损放跑，进入安全区"
       }
     ]
   },
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律让利润跑、自动砍亏，胜过卖盈扛亏的情绪本能",
       "historical_event": "奥丁1998年一万个散户账户处置效应实证",
       "period": "1998",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "持仓税务批次与条件止损单执行",
       "what_actually_happened": "哑铃纪律让利润跑、自动砍亏，胜过卖盈扛亏的情绪本能",
       "archetypes": {
         "core": {
@@ -431,7 +431,7 @@
         {
           "plain": "Discounting after a tiny gain",
           "term": "Disposition effect and PGR/PLR counting",
-          "role": "Use sale-opportunity days as the primary denominator: on any day the account sells any security, each tax lot held at the prior close counts as one opportunity. Shares sold that day count by share fraction as realized gains or losses, unsold shares count as paper gains or losses versus the chosen reference point, PGR equals realized-gain opportunity weight divided by realized plus paper gain opportunity weight, and PLR is defined symmetrically. Partial sales must not double-count the whole lot. Splits, spin-offs, and mergers adjust shares and cost basis while preserving lot lineage. If nothing is ever sold, the primary measure is undefined, so also report an all-position-days sensitivity measure. Lots held on a sale day but never considered for sale still count as paper opportunities and are disclosed separately. Control for holding period, turnover, taxes, and liquidity. The synthetic journal has 120 sale-opportunity weights reclassified under three reference points: cost gives realized gains 18, paper gains 42, realized losses 9, and paper losses 51, so PGR equals 0.300 and PLR equals 0.150; pre-entry expectation gives 12, 30, 15, and 63, so PGR equals 0.286 and PLR equals 0.192; recent high gives 7, 18, 20, and 75, so PGR equals 0.280 and PLR equals 0.211. Total weight is 120 under every reference point; only gain-versus-loss classification changes. This is teaching synthetic sensitivity, not a real-account estimate"
+          "role": "Use sale-opportunity days as the primary denominator: on any day the account sells any security, each tax lot held at the prior close counts as one opportunity. Shares sold that day count by share fraction as realized gains or losses, unsold shares count as paper gains or losses versus the chosen reference point, PGR equals realized-gain opportunity weight divided by realized plus paper gain opportunity weight, and PLR is defined symmetrically. Partial sales must not double-count the whole lot. Splits, spin-offs, and mergers adjust shares and cost basis while preserving lot lineage. If nothing is ever sold, the primary measure is not defined, so also report an all-position-days sensitivity measure. Lots held on a sale day but never considered for sale still count as paper opportunities and are disclosed separately. Control for holding period, turnover, taxes, and liquidity. The synthetic journal has 120 sale-opportunity weights reclassified under three reference points: cost gives realized gains 18, paper gains 42, realized losses 9, and paper losses 51, so PGR equals 0.300 and PLR equals 0.150; pre-entry expectation gives 12, 30, 15, and 63, so PGR equals 0.286 and PLR equals 0.192; recent high gives 7, 18, 20, and 75, so PGR equals 0.280 and PLR equals 0.211. Total weight is 120 under every reference point; only gain-versus-loss classification changes. This is teaching synthetic sensitivity, not a real-account estimate"
         },
         {
           "plain": "Hugging rotting melons for a rebound",
@@ -448,48 +448,48 @@
     },
     "interactive_toy": {
       "archetype": "curve_bend",
-      "title": "How Many Times More Does Losing Hurt?",
-      "subtitle": "Move equal gains and losses to see pain anchored near 2.25x",
-      "output_label": "Loss pain versus gain pleasure",
-      "output_unit": "x",
+      "title": "Disposition & Loss-Aversion Risk Scale",
+      "subtitle": "Drag winner run-up held vs unrealized loss held to see bias risk",
+      "output_label": "Disposition & loss-aversion risk",
+      "output_unit": "pts",
       "sliders": [
         {
           "id": "s1",
-          "label": "Unrealized gain size",
+          "label": "Winner run-up held",
           "min": 0,
-          "max": 100,
+          "max": 50,
           "step": 5,
-          "default": 20,
+          "default": 10,
           "unit": "%",
-          "weight": 0.05
+          "weight": -0.8
         },
         {
           "id": "s2",
-          "label": "Unrealized loss size",
-          "min": -100,
-          "max": 0,
+          "label": "Unrealized loss held",
+          "min": 0,
+          "max": 50,
           "step": 5,
-          "default": -20,
+          "default": 20,
           "unit": "%",
-          "weight": -0.0625
+          "weight": 1.2
         }
       ],
       "presets": [
         {
-          "label": "Equal 20% gain and loss",
-          "values": {
-            "s1": 20,
-            "s2": -20
-          },
-          "note": "At equal size, loss pain is about 2.25x gain pleasure"
-        },
-        {
-          "label": "Sell at +5%, hold at -20%",
+          "label": "Sell at +5%, hold at -35%",
           "values": {
             "s1": 5,
-            "s2": -20
+            "s2": 35
           },
-          "note": "Small-gain pleasure cannot offset big-loss pain, so winners get sold"
+          "note": "Loss pain ~2x gain pleasure drives sell-winner hold-loser risk"
+        },
+        {
+          "label": "Trail +30%, cut at -5%",
+          "values": {
+            "s1": 30,
+            "s2": 5
+          },
+          "note": "Preset stops cut losers and trail winners into the Safe Zone"
         }
       ]
     },
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline letting profits run and auto-cutting losses beat sell-winner hold-loser instinct.",
         "historical_event": "Odean's 1998 study of ten thousand retail accounts and the disposition effect",
         "period": "1998",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Tax-lot exits & conditional stop-loss execution",
         "what_actually_happened": "Barbell discipline letting profits run and auto-cutting losses beat sell-winner hold-loser instinct.",
         "archetypes": {
           "core": {

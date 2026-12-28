@@ -474,6 +474,12 @@ html[data-locale="zh"] .i18n-en-only {
   margin-bottom: 28px;
 }
 
+.dojo-card,
+.dojo-card-white,
+.dojo-sim-card {
+  scroll-margin-top: 132px;
+}
+
 .dojo-card {
   background: var(--dojo-paper);
   border: 1px solid var(--dojo-border);
@@ -1101,6 +1107,58 @@ html[data-locale="zh"] .i18n-en-only {
   border: 1px solid var(--dojo-border);
   border-radius: 10px;
   padding: 14px 16px;
+}
+
+.dojo-reveal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--dojo-border);
+}
+
+.dojo-equity-chart-wrap {
+  background: var(--dojo-card);
+  border: 1px solid var(--dojo-border);
+  border-radius: 10px;
+  padding: 12px 14px 8px;
+  margin-bottom: 14px;
+}
+
+.dojo-equity-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dojo-ink-muted);
+}
+
+.dojo-equity-legend-items {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dojo-legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.dojo-mode-btn svg,
+.dojo-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 /* ===================================================================

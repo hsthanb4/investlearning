@@ -29,7 +29,7 @@
     "archetype": "barbell_stress",
     "title": "双低便宜度压力秤",
     "subtitle": "拖动转债价格与溢价率，看双低是否够低",
-    "output_label": "双低值",
+    "output_label": "双低估值风险值",
     "output_unit": "分",
     "sliders": [
       {
@@ -74,7 +74,7 @@
   },
   "tldr_a9": {
     "hook": "买便宜的可转债，跌有底涨有份。",
-    "plain_intuition": "双低就是价格低、溢价率低；每周轮动最便宜的十五只，让债底防守、转股权进攻。",
+    "plain_intuition": "在信用与流动性达标前提下，双低即低价加低溢价；每周等权轮动最便宜的十五只，让债底防守、转股权进攻。",
     "metaphor": "像买带安全垫的彩票，垫子越厚越睡得着。"
   },
   "barbell_playbook": {
@@ -240,11 +240,11 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "恐慌卖光低价转债",
-            "detail": "恐慌卖光低价转债",
-            "return_pct": -2.0,
-            "drawdown_pct": 5.0,
-            "feedback": "在债底附近卖出，放弃期权价值。"
+            "label": "追高杀进高溢价下修传闻债",
+            "detail": "追高杀进高溢价下修传闻债",
+            "return_pct": -12.0,
+            "drawdown_pct": 16.0,
+            "feedback": "高溢价追传闻，下修被否决或不及预期立刻深亏。"
           }
         ]
       },
@@ -305,7 +305,7 @@
       "lesson_summary": "双低轮动靠便宜与分散赢过追热门，强赎纪律守住最后利润。",
       "historical_event": "2014-2024年双低轮动策略的长期实践",
       "period": "2014-2024年",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "AA-以上可转债双低等权轮动组合",
       "what_actually_happened": "双低轮动靠便宜与分散赢过追热门，强赎纪律守住最后利润。",
       "archetypes": {
         "core": {
@@ -450,7 +450,7 @@
       "archetype": "barbell_stress",
       "title": "Double-Low Cheapness Scale",
       "subtitle": "Drag bond price and premium; see if double-low is low enough",
-      "output_label": "Double-low score",
+      "output_label": "Double-low valuation risk",
       "output_unit": "pts",
       "sliders": [
         {
@@ -495,7 +495,7 @@
     },
     "tldr_a9": {
       "hook": "Buy cheap convertibles: floored downside, shared upside.",
-      "plain_intuition": "Double-low means low price and low premium. Rotate weekly into the fifteen cheapest; the bond floor defends, conversion attacks.",
+      "plain_intuition": "Once credit and liquidity pass, double-low means low price and low premium. Rotate weekly equal-weight into the fifteen cheapest; the bond floor defends, conversion attacks.",
       "metaphor": "Like a lottery ticket with a safety cushion; thicker cushion, better sleep."
     },
     "barbell_playbook": {
@@ -661,11 +661,11 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Panic-sell all cheap convertibles",
-              "detail": "Panic-sell all cheap convertibles",
-              "return_pct": -2.0,
-              "drawdown_pct": 5.0,
-              "feedback": "Selling near the floor surrenders option value."
+              "label": "Chase a high-premium rumored reset bond",
+              "detail": "Chase a high-premium rumored reset bond",
+              "return_pct": -12.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Paying rich premium on a rumor blows up when shareholders reject the cut."
             }
           ]
         },
@@ -726,7 +726,7 @@
         "lesson_summary": "Double-low rotation wins through cheapness and diversification; forced-redemption discipline protects the final profit.",
         "historical_event": "Long-run practice of double-low rotation, 2014-2024",
         "period": "2014-2024",
-        "asset_focus": "Multi-asset portfolio with core risk controls",
+        "asset_focus": "AA- and above convertible bond double-low rotation",
         "what_actually_happened": "Double-low rotation wins through cheapness and diversification; forced-redemption discipline protects the final profit.",
         "archetypes": {
           "core": {

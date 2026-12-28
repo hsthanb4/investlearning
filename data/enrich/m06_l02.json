@@ -65,17 +65,17 @@
       {
         "label": "风险平价配法",
         "values": {
-          "s1": 35,
+          "s1": 20,
           "s2": 80
         },
-        "note": "降股票加债券，股票风险占比约48%"
+        "note": "降股票至20%、配债券80%，股票风险占比压回约48%，真正风险均衡"
       }
     ]
   },
   "tldr_a9": {
     "hook": "60/40是假平衡，九成风险在股票。",
     "plain_intuition": "股票波动是债券四倍，资金六四开等于风险九一开。风险平价按风险贡献配仓，股少债多，各资产贡献相等才真平衡。",
-    "metaphor": "两人抬水桶，一人力气小却分到大半桶，走两步就洒光。钱分得平均不算公平，要按谁容易洒来分：容易晃的少抬点，稳当的多抬点，两边洒水一样多，桶才走得远。"
+    "metaphor": "两人抬水桶不按出钱多少分，按谁容易洒水来分。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律按风险配仓并随波动调整，情绪重仓死在假平衡。",
       "historical_event": "2008年次贷危机60/40回撤约30%，后2022年股债双杀",
       "period": "2008",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "股债商风险平价组合、Ledoit-Wolf协方差收缩与利率波动对冲",
       "what_actually_happened": "哑铃纪律按风险配仓并随波动调整，情绪重仓死在假平衡。",
       "archetypes": {
         "core": {
@@ -486,10 +486,10 @@
         {
           "label": "Risk parity allocation",
           "values": {
-            "s1": 35,
+            "s1": 20,
             "s2": 80
           },
-          "note": "Less equity, more bonds; equity risk share near 48%"
+          "note": "Trimming equity to 20% with 80% bonds brings equity risk share near 48% for real balance"
         }
       ]
     },
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline allocating by risk and adjusting with volatility beat emotional sizing dying in fake balance.",
         "historical_event": "2008 subprime crisis 60/40 drawdown near 30%, then 2022 stock-bond joint selloff",
         "period": "2008",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Risk-parity core allocations, Ledoit-Wolf shrinkage, and rate-vol stress controls",
         "what_actually_happened": "Barbell discipline allocating by risk and adjusting with volatility beat emotional sizing dying in fake balance.",
         "archetypes": {
           "core": {

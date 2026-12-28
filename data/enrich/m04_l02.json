@@ -305,7 +305,7 @@
       "lesson_summary": "认清猎场与餐桌，赢过突破就追的情绪。",
       "historical_event": "假突破扫荡与订单块回踩经典盘面",
       "period": "2021",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "横盘突破权益标的、流动性扫荡假突破与订单块回踩执行",
       "what_actually_happened": "认清猎场与餐桌，赢过突破就追的情绪。",
       "archetypes": {
         "core": {
@@ -350,7 +350,7 @@
         "均线交叉处"
       ],
       "correct_index": 1,
-      "explanation": "机构未成交买单残留在该区域。"
+      "explanation": "位移突破前最后下跌实体区是候选订单块，首次缩量回踩守住才确认承接有效。"
     },
     {
       "id": "m04_l02_q3",
@@ -726,7 +726,7 @@
         "lesson_summary": "Tell the hunting ground from the quiet corner, and you beat the urge to chase every breakout.",
         "historical_event": "The classic fake-breakout sweep and order block retest tape",
         "period": "2021",
-        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "asset_focus": "Range-breakout equities, liquidity-sweep fades, and order-block retests",
         "what_actually_happened": "Tell the hunting ground from the quiet corner, and you beat the urge to chase every breakout.",
         "archetypes": {
           "core": {
@@ -771,7 +771,7 @@
           "Where moving averages cross"
         ],
         "correct_index": 1,
-        "explanation": "Unfilled institutional buy orders remain in that zone."
+        "explanation": "The last down candle before displacement marks the candidate block, validated only if the first quiet retest holds."
       },
       {
         "id": "m04_l02_q3",

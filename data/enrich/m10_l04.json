@@ -29,7 +29,7 @@
     "archetype": "barbell_stress",
     "title": "失控订单熔断秤",
     "subtitle": "拖动发单速度与熔断线，看损失",
-    "output_label": "失控损失评分",
+    "output_label": "失控亏损风险",
     "output_unit": "分",
     "sliders": [
       {
@@ -40,7 +40,7 @@
         "step": 5,
         "default": 80,
         "unit": "分",
-        "weight": 0.6
+        "weight": 0.4
       },
       {
         "id": "s2",
@@ -50,7 +50,7 @@
         "step": 5,
         "default": 20,
         "unit": "分",
-        "weight": -0.6
+        "weight": -1.2
       }
     ],
     "presets": [
@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "策略与柜台之间，必须有阀门。",
     "plain_intuition": "再聪明的策略也会抽风，前置网关查金额、价格、集中度，熔断在回撤超限时停单，才能把乌龙锁成小事故。",
-    "metaphor": "家里水管爆了，若没有总阀门，水会一直喷到淹没全屋。装个自动阀门，水流异常立刻关闸，最多湿一块地板，不会倾家荡产。"
+    "metaphor": "没有总阀门，一根水管爆裂就能淹掉整栋屋。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -85,7 +85,7 @@
         "四层前置风控全部失败关闭：第一层订单层，单笔名义金额≤净值2%、限价偏离最新可交易价≤1%、最小价位与数量合法；第二层组合层，单标的仓位≤净值10%、总敞口≤净值100%、单笔压力亏损≤净值1.5%、组合热度≤净值6%；第三层行为层，下单速率≤每秒5笔、每分钟撤单率≤80%、相同信号60秒内不得重复开仓；第四层环境层，行情延迟超过2秒、账户资金或借券状态未知、标的停牌或在禁限名单、交易时段不合法时一律拒单",
         "熔断与断线撤单独立于策略进程：客户端每1秒发送心跳，连续3秒无心跳即停止新单并请求撤销全部可撤订单；当日亏损达到净值3%、状态未知订单超过1笔或对账差异超过净值0.1%时触发熔断。熔断只保证本地停止发单和发出撤单请求，外部系统不存在跨券商原子性，必须等待逐笔确认。恢复交易须由人工核对仓位、订单、资金和日志后双人授权，策略不得自动重启"
       ],
-      "metrics_threshold": "绿灯：四层检查全过、订单状态可对账、心跳与行情新鲜。红灯：任一关键检查失败、状态未知、行情过期或对账差异超限。审计日志不可篡改地记录幂等键、状态迁移、风控输入、拒单原因、撤单请求与确认、熔断触发和恢复授权。混沌测试至少覆盖断线、重复成交回报、重复下单、时钟偏移、券商接口超时和部分成交后撤单失败；任一测试出现重复开仓或无法对账即禁止上线。"
+      "metrics_threshold": "绿灯：四层检查全过（单笔≤净值2%、价偏≤1%、单日亏≤3%、速率≤5笔/秒、行情延迟≤2秒、心跳≤3秒、对账差≤0.1%），订单状态可对账。红灯：任一关键检查失败、状态未知>1笔、行情过期或对账差异超0.1%。审计日志不可篡改地记录幂等键、状态迁移、风控输入、拒单原因、撤单请求与确认、熔断触发和恢复授权。混沌测试至少覆盖断线、重复成交回报、重复下单、时钟偏移、券商接口超时和部分成交后撤单失败；任一测试出现重复开仓或无法对账即禁止上线。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -142,7 +142,7 @@
   ],
   "playable_case": {
     "title": "水管爆裂记",
-    "codename": "乌龙四十五",
+    "codename": "失控总阀",
     "briefing": "新系统上线开盘，订单开始异常循环发送。",
     "initial_capital": 1000000,
     "rounds": [
@@ -305,7 +305,7 @@
       "lesson_summary": "阀门熔断把灭顶之灾锁成小事故。",
       "historical_event": "2012年骑士资本与2013年光大乌龙指",
       "period": "2012",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "实盘前置风控网关、订单状态机与熔断系统",
       "what_actually_happened": "阀门熔断把灭顶之灾锁成小事故。",
       "archetypes": {
         "core": {
@@ -450,7 +450,7 @@
       "archetype": "barbell_stress",
       "title": "Runaway Order Kill-Switch Gauge",
       "subtitle": "Drag error speed and kill speed to see loss",
-      "output_label": "Runaway loss score",
+      "output_label": "Runaway loss risk",
       "output_unit": "pts",
       "sliders": [
         {
@@ -461,7 +461,7 @@
           "step": 5,
           "default": 80,
           "unit": "pts",
-          "weight": 0.6
+          "weight": 0.4
         },
         {
           "id": "s2",
@@ -471,7 +471,7 @@
           "step": 5,
           "default": 20,
           "unit": "pts",
-          "weight": -0.6
+          "weight": -1.2
         }
       ],
       "presets": [
@@ -506,7 +506,7 @@
           "All four pre-trade layers fail closed. Layer one, order checks: single-order notional no higher than 2% of net worth, limit price within 1% of latest tradable price, valid tick and quantity. Layer two, portfolio checks: single-name position no higher than 10% of net worth, gross exposure no higher than 100%, single-trade stressed loss no higher than 1.5%, portfolio heat no higher than 6%. Layer three, behavior checks: order rate no higher than five per second, one-minute cancel rate no higher than 80%, and no repeat opening from the same signal within 60 seconds. Layer four, environment checks: reject when market data is older than two seconds, cash or borrow state is unknown, the instrument is halted or restricted, or trading-session rules do not permit the order",
           "Kill switch and cancel-on-disconnect run independently from the strategy process. The client sends a heartbeat every second; three seconds without heartbeat stops new orders and requests cancellation of all cancellable orders. Daily loss reaching 3% of net worth, more than one unknown-state order, or reconciliation difference above 0.1% of net worth triggers the kill switch. It guarantees only local order stop and cancel requests; there is no atomicity across external brokers, so wait for order-by-order confirmation. Restart requires human review of positions, orders, cash, and logs plus two-person authorization; the strategy must never restart itself"
         ],
-        "metrics_threshold": "Green: all four layers pass, order states reconcile, and heartbeat and market data are fresh. Red: any critical check fails, state is unknown, data are stale, or reconciliation difference exceeds tolerance. Immutable audit logs record idempotency keys, state transitions, risk inputs, rejection reasons, cancel requests and acknowledgments, kill-switch triggers, and restart authorization. Chaos tests cover disconnects, duplicate fill reports, duplicate order requests, clock skew, broker-interface timeouts, and failed cancels after partial fills; any duplicate opening or unreconcilable state blocks launch."
+        "metrics_threshold": "Green: all four layers pass (single order <=2% of net worth, price collar <=1%, daily loss <=3%, rate <=5/sec, quote latency <=2s, heartbeat <=3s, recon diff <=0.1%) and order states reconcile. Red: any critical check fails, >1 unknown-state order, stale data, or recon diff above 0.1%. Immutable audit logs record idempotency keys, state transitions, risk inputs, rejection reasons, cancel requests and acknowledgments, kill-switch triggers, and restart authorization. Chaos tests cover disconnects, duplicate fill reports, duplicate order requests, clock skew, broker-interface timeouts, and failed cancels after partial fills; any duplicate opening or unreconcilable state blocks launch."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -563,7 +563,7 @@
     ],
     "playable_case": {
       "title": "Burst Pipe",
-      "codename": "Fat Finger 45",
+      "codename": "Runaway Valve",
       "briefing": "New system goes live at the open; orders start looping abnormally.",
       "initial_capital": 1000000,
       "rounds": [
@@ -726,7 +726,7 @@
         "lesson_summary": "Valves and kill switches shrink disasters into incidents.",
         "historical_event": "Knight Capital 2012 and Everbright fat finger 2013",
         "period": "2012",
-        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "asset_focus": "Pre-trade risk gateways, order state machines & kill switches",
         "what_actually_happened": "Valves and kill switches shrink disasters into incidents.",
         "archetypes": {
           "core": {

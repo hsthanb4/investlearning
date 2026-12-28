@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "底不是猜的，是突破颈线确认的",
     "plain_intuition": "双底两底容差≤2%、颈线深度≥5%才过几何过滤网。左底恐慌割肉，右底缩量沉淀或弹簧收回，放量突破颈线右侧或回踩颈线确认支撑时才进场。",
-    "metaphor": "小店清仓时第一次降价人人抢着割肉离场，老板低价收货；涨回一点又跌回原价附近，这次没人再卖了，老板才敢把价格一步步抬过原来的门槛，顾客才重新排队。"
+    "metaphor": "左侧抄底是徒手接飞刀，放量破颈线回踩才是坐电梯。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -305,7 +305,7 @@
       "lesson_summary": "等确认坐电梯，赢过左侧接飞刀。",
       "historical_event": "1932年大萧条底部双底反转",
       "period": "1932",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "深度回调权益标的、双底颈线确认与右侧反转布局",
       "what_actually_happened": "等确认坐电梯，赢过左侧接飞刀。",
       "archetypes": {
         "core": {
@@ -726,7 +726,7 @@
         "lesson_summary": "Wait for confirmation and ride the elevator; left-side knife catchers lose.",
         "historical_event": "The 1932 Great Depression double bottom reversal",
         "period": "1932",
-        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "asset_focus": "Deeply sold-off equities, quantified double bottoms, and right-side neckline entries",
         "what_actually_happened": "Wait for confirmation and ride the elevator; left-side knife catchers lose.",
         "archetypes": {
           "core": {

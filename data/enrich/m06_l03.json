@@ -27,48 +27,48 @@
   },
   "interactive_toy": {
     "archetype": "curve_bend",
-    "title": "拖动算你该押多少",
-    "subtitle": "拖胜率与赔率，看凯利仓位量级",
-    "output_label": "理论凯利仓位",
-    "output_unit": "%",
+    "title": "过压凯利破产风险仪",
+    "subtitle": "拖动胜率高估幅度与凯利安全折扣，看破产风险变化",
+    "output_label": "过压凯利破产风险",
+    "output_unit": "分",
     "sliders": [
       {
         "id": "s1",
-        "label": "真实胜率",
-        "min": 40,
-        "max": 70,
+        "label": "胜率高估幅度",
+        "min": 0,
+        "max": 30,
         "step": 5,
-        "default": 55,
+        "default": 10,
         "unit": "%",
-        "weight": 0.2
+        "weight": 1
       },
       {
         "id": "s2",
-        "label": "赔率优势",
+        "label": "凯利安全折扣",
         "min": 0,
-        "max": 60,
+        "max": 75,
         "step": 5,
         "default": 50,
         "unit": "%",
-        "weight": 0.05
+        "weight": -1
       }
     ],
     "presets": [
       {
-        "label": "索普算牌占优",
+        "label": "索普半凯利纪律",
         "values": {
-          "s1": 55,
+          "s1": 0,
           "s2": 50
         },
-        "note": "凯利仓位约14%，实盘半凯利约7%"
+        "note": "不虚估胜率且严守半凯利折扣，保留约75%复利速度同时大幅压低破产风险"
       },
       {
-        "label": "贪心高估胜率",
+        "label": "贪心高估满凯利",
         "values": {
-          "s1": 70,
-          "s2": 60
+          "s1": 25,
+          "s2": 0
         },
-        "note": "高估胜率仓位约17%，仍须减半执行"
+        "note": "高估胜率再满仓不打折，实际仓位跨过2倍凯利悬崖，长期复利转负"
       }
     ]
   },
@@ -113,7 +113,7 @@
     {
       "id": "m06_l03_c2",
       "item": "单笔最大风险",
-      "threshold": "≤总净值2%"
+      "threshold": "≤总净值1.5%"
     },
     {
       "id": "m06_l03_c3",
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律半凯利活得久，情绪重仓死在破产悬崖。",
       "historical_event": "索普1962年算牌与后创办普林斯顿-纽波特基金",
       "period": "1962",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "半凯利仓位缩放、胜率收缩估计与组合连亏降仓纪律",
       "what_actually_happened": "哑铃纪律半凯利活得久，情绪重仓死在破产悬崖。",
       "archetypes": {
         "core": {
@@ -448,48 +448,48 @@
     },
     "interactive_toy": {
       "archetype": "curve_bend",
-      "title": "Drag to Size Your Bet",
-      "subtitle": "Move win rate and payoff edge to see Kelly size",
-      "output_label": "Theoretical Kelly position",
-      "output_unit": "%",
+      "title": "Over-Kelly Ruin Risk Meter",
+      "subtitle": "Drag win-rate overestimation and Kelly safety haircut to see ruin risk",
+      "output_label": "Over-Kelly ruin risk",
+      "output_unit": "pts",
       "sliders": [
         {
           "id": "s1",
-          "label": "True win rate",
-          "min": 40,
-          "max": 70,
+          "label": "Win-rate overestimation",
+          "min": 0,
+          "max": 30,
           "step": 5,
-          "default": 55,
+          "default": 10,
           "unit": "%",
-          "weight": 0.2
+          "weight": 1
         },
         {
           "id": "s2",
-          "label": "Payoff edge",
+          "label": "Kelly safety haircut",
           "min": 0,
-          "max": 60,
+          "max": 75,
           "step": 5,
           "default": 50,
           "unit": "%",
-          "weight": 0.05
+          "weight": -1
         }
       ],
       "presets": [
         {
-          "label": "Thorp card-counting edge",
+          "label": "Thorp half-Kelly discipline",
           "values": {
-            "s1": 55,
+            "s1": 0,
             "s2": 50
           },
-          "note": "Kelly size near 14%; live half-Kelly near 7%"
+          "note": "Honest win-rate estimate with a 50% haircut keeps ~75% growth speed while slashing ruin risk"
         },
         {
-          "label": "Greedy win-rate overestimate",
+          "label": "Greedy overestimate, full Kelly",
           "values": {
-            "s1": 70,
-            "s2": 60
+            "s1": 25,
+            "s2": 0
           },
-          "note": "Overestimated win rate gives size near 17%; still halve it live"
+          "note": "Overstating win rate with zero haircut pushes actual sizing past 2x Kelly into negative compounding"
         }
       ]
     },
@@ -534,7 +534,7 @@
       {
         "id": "m06_l03_c2",
         "item": "Maximum single-trade risk",
-        "threshold": "At or below 2% of net worth"
+        "threshold": "At or below 1.5% of net worth"
       },
       {
         "id": "m06_l03_c3",
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell half-Kelly discipline lived long; emotional heavy bets died at the ruin cliff.",
         "historical_event": "Thorp 1962 card counting and later Princeton-Newport Partners",
         "period": "1962",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Half-Kelly sizing, win-rate shrinkage, and losing-streak de-risking",
         "what_actually_happened": "Barbell half-Kelly discipline lived long; emotional heavy bets died at the ruin cliff.",
         "archetypes": {
           "core": {

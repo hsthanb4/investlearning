@@ -33,6 +33,7 @@ class InvestLearningApp {
     this.theme = localStorage.getItem("investlearning_theme") || "light";
     this.locale = this.detectInitialLocale();
     this.completedLessons = this.loadCompletedLessons();
+    this.bookmarkedLessons = this.loadBookmarkedLessons();
     this.curriculumIndex = [];
     this._moduleCache = new Map();
     this._modulePromises = new Map();
@@ -60,6 +61,66 @@ class InvestLearningApp {
     } catch {
       return new Set();
     }
+  }
+
+  loadBookmarkedLessons() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("investlearning_bookmarks_v1") || "[]");
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  toggleLessonBookmark() {
+    const lesson = this.getLoadedLesson();
+    if (!lesson) return;
+    if (this.bookmarkedLessons.has(lesson.id)) {
+      this.bookmarkedLessons.delete(lesson.id);
+      this.showToast(this.t("已取消收藏本课", "Removed lesson bookmark"), "info");
+    } else {
+      this.bookmarkedLessons.add(lesson.id);
+      this.showToast(this.t("已收藏本课到本地书签", "Bookmarked lesson locally"), "success");
+    }
+    try {
+      localStorage.setItem("investlearning_bookmarks_v1", JSON.stringify([...this.bookmarkedLessons]));
+    } catch {}
+    this.syncBookmarkButton(lesson.id);
+  }
+
+  syncBookmarkButton(lessonId) {
+    const btn = document.getElementById("lessonBookmarkBtn");
+    const lbl = document.getElementById("lessonBookmarkLabel");
+    if (!btn || !lbl) return;
+    const saved = Boolean(lessonId && this.bookmarkedLessons.has(lessonId));
+    btn.classList.toggle("is-active", saved);
+    btn.setAttribute("aria-pressed", saved ? "true" : "false");
+    lbl.textContent = saved
+      ? this.t("已收藏", "Bookmarked")
+      : this.t("收藏本课", "Bookmark");
+  }
+
+  copyShareLink(includeLesson = false) {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("lang", this.locale);
+      if (includeLesson) {
+        const lesson = this.getLoadedLesson();
+        if (lesson && lesson.id) u.hash = "#" + lesson.id;
+      } else if (this.currentView !== "curriculum") {
+        u.hash = "";
+      }
+      const shareUrl = u.toString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          this.showToast(this.t("已复制带语言参数的分享链接", "Copied share link with language parameter"), "success");
+        }).catch(() => {
+          this.showToast(shareUrl, "info");
+        });
+      } else {
+        this.showToast(shareUrl, "info");
+      }
+    } catch {}
   }
 
   t(zh, en) {
@@ -1172,6 +1233,7 @@ class InvestLearningApp {
     if (!lesson) return;
 
     const isCompleted = this.completedLessons.has(lesson.id);
+    this.syncBookmarkButton(lesson.id);
 
     // 1. Breadcrumbs & Header (Null-safe & Module Blue Tone Sync)
     const modColor = mod.blue_color || "#1E3A5F";

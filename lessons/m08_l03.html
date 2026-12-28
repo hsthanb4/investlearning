@@ -6,7 +6,10 @@
   <title>Multi-Leg Option Spreads &amp; Earnings IV Crush Traps | 多腿期权组合与财报隐波陷阱 | InvestLearning</title>
   <meta name="description" content="Multi-Leg Option Spreads &amp; Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Derivatives &amp; Volatility Hedging: Constructs vertical spreads, straddles, and iron condors whil…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m08_l03.html">
-  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m08_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/lessons/m08_l03.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://hsthanb4.github.io/investlearning/lessons/m08_l03.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Multi-Leg Option Spreads &amp; Earnings IV Crush Traps | 多腿期权组合与财报隐波陷阱 | InvestLearning">
@@ -15,17 +18,23 @@
   <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Multi-Leg Option Spreads &amp; Earnings IV Crush Traps — InvestLearning">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multi-Leg Option Spreads &amp; Earnings IV Crush Traps | InvestLearning">
+  <meta name="twitter:description" content="Multi-Leg Option Spreads &amp; Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Derivatives &amp; Volatility Hedging: Constructs vertical spreads, straddles, and iron condors whil…">
   <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="twitter:image:alt" content="Multi-Leg Option Spreads &amp; Earnings IV Crush Traps — InvestLearning">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v258">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v258">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Multi-Leg Option Spreads & Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Module 08 Lesson 03", "description": "Multi-Leg Option Spreads & Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Derivatives & Volatility Hedging: Constructs vertical spreads, straddles, and iron condors whil…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Analyze payoff surfaces and Greeks of vertical spreads, long straddles, and iron condors across volatility regimes.", "Mastery Standard: Select volatility-appropriate multi-leg structures and avoid buying overpriced pre-earnings far-OTM options exposed to severe IV Crush.", "核心内容：掌握经典多腿期权组合（Covered Call, Protective Put, Long Straddle, Iron Condor 铁鹰式）损益曲面特征。", "掌握标准：能够根据标的资产的预期波动率状态选用合适的多腿期权策略；杜绝在重大财报发布前夕买入深度虚值期权赌单边的送钱行为。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v259">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v259">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Multi-Leg Option Spreads & Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Module 08 Lesson 03", "description": "Multi-Leg Option Spreads & Earnings IV Crush Traps (多腿期权组合与财报隐波陷阱) — Derivatives & Volatility Hedging: Constructs vertical spreads, straddles, and iron condors whil…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Analyze payoff surfaces and Greeks of vertical spreads, long straddles, and iron condors across volatility regimes.", "Mastery Standard: Select volatility-appropriate multi-leg structures and avoid buying overpriced pre-earnings far-OTM options exposed to severe IV Crush.", "核心内容：掌握经典多腿期权组合（Covered Call, Protective Put, Long Straddle, Iron Condor 铁鹰式）损益曲面特征。", "掌握标准：能够根据标的资产的预期波动率状态选用合适的多腿期权策略；杜绝在重大财报发布前夕买入深度虚值期权赌单边的送钱行为。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://hsthanb4.github.io/investlearning/"}, {"@type": "ListItem", "position": 2, "name": "Module 08: Derivatives & Volatility Hedging", "item": "https://hsthanb4.github.io/investlearning/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Multi-Leg Option Spreads & Earnings IV Crush Traps", "item": "https://hsthanb4.github.io/investlearning/lessons/m08_l03.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么在长周期回测中，长期机械性执行备兑看涨（Covered Call）策略在牛市主升浪中会严重跑输单纯持有股票指数（Buy-and-Hold）？", "acceptedAnswer": {"@type": "Answer", "text": "[非对称收益分布的肥尾截断机制] ：备兑看涨策略的收益结构具有严重的负偏斜属性：它完整保留了标的资产全部下行风险（除微弱的权利金缓冲外），却将上方收益严格截断在行权价 $K$。 [牛市单边暴涨的复利缺口] ：标普500等指数历史上的长期复利绝大部分由极少数几个月或几周的极端暴涨贡献。机械执行 Covered Call 的基金在主升浪中被动交割出局，错失 30%~50% 的指数β收益；而在随后的熊市深跌中依然承受腰斩回撤，最终在几何复利累积上显著落后于被动持有策略。 [投决会动态增强方案] ：专业机构仅在隐含波动率极度高估（IV Rank > 80%）或宏观技术面确认严重超买阻力位时阶段性卖出虚值 Call，严禁进行全天候机械备兑。"}}, {"@type": "Question", "name": "铁秃鹰（Iron Condor）策略四腿组合在居中平值附近的希腊字母特征（Delta, Gamma, Vega, Theta）是什么？应在何种市场环境中部署？", "acceptedAnswer": {"@type": "Answer", "text": "[居中平台希腊字母全景解析] ： Delta 接近 0（Delta-Neutral） ：多腿虚值 Call 与 Put 在中间平台相互中和，对现货微小波动保持方向免疫。 Theta 显著为正（Positive Theta） ：内侧卖出的期权时间价值远比外侧买入的深虚期权丰厚，组合每天稳定吞噬时间价值租金。 Gamma 与 Vega 显著为负（Negative Gamma & Negative Vega） ：组合痛恨大单边跳空暴走与波动率突发膨胀。 [最佳部署环境约束] ：市场处于隐含波动率经历恐慌脉冲后的高位均值回归期（IV Percentile > 75%），且标的基本面进入催化剂真空期、预期价格在箱体内窄幅横盘。此时能够最大化…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -37,14 +46,27 @@
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
         <a href="../index.html#m08_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实验室" data-i18n-en="Quant Lab">量化实验室</a>
         <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
         <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
         <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m08_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程与 Python 沙盒" data-i18n-en="Interactive Lesson &amp; Python Lab">交互式课程与 Python 沙盒</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实盘实验室" data-i18n-en="Quant Research Lab">量化实盘实验室</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">
@@ -64,6 +86,16 @@
         <a class="ed-btn ed-btn-primary" href="../index.html#m08_l03" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
+      </div>
+      <div class="ed-utility-strip">
+        <button type="button" class="ed-utility-btn" id="edShareLessonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n-zh="复制分享链接" data-i18n-en="Copy Share Link">复制分享链接</span>
+        </button>
+        <a class="ed-utility-btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n-zh="GitHub Star 开源仓库" data-i18n-en="Star on GitHub">GitHub Star 开源仓库</span>
+        </a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
@@ -135,8 +167,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v258"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v258"></script>
+  <script src="../js/a9-dojo.js?v=20261228_v259"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261228_v259"></script>
   <script>
     (function() {
       var cachedEnrich = null;
@@ -156,6 +188,10 @@
         document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
           a.setAttribute('href', spaHref);
         });
+        var labHref = '../lab/index.html?lang=' + loc;
+        document.querySelectorAll('[data-lab-link]').forEach(function(a) {
+          a.setAttribute('href', labHref);
+        });
       }
       function mountDojo() {
         if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
@@ -172,6 +208,21 @@
         });
       }
       syncStaticI18n();
+      var shareBtn = document.getElementById('edShareLessonBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          var loc = activeLocale();
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', loc);
+          var lbl = shareBtn.querySelector('span');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u.toString()).then(function() {
+              if (lbl) lbl.textContent = loc === 'en' ? 'Link Copied' : '已复制链接';
+              setTimeout(function() { syncStaticI18n(); }, 1600);
+            }).catch(function() {});
+          }
+        });
+      }
       var locBtn = document.getElementById('edLocaleToggle');
       if (locBtn) {
         locBtn.addEventListener('click', function() {

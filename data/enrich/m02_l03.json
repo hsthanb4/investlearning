@@ -5,7 +5,7 @@
   "title_zh": "订单流不平衡 (OFI) 预测",
   "feynman": {
     "hook_question": "价签还没动，下一跳为何先向上？",
-    "everyday_scene": "早市鱼摊前，最高买价仍是10.00元，排队量却从2000增至2700；最低卖价仍是10.01元，排队量从3000降至2300。买队变长贡献+700，卖队撤走贡献+700，订单流不平衡合计+1400。懂行的人不猜整天走势，只判断接下来60秒中间价更可能上跳。",
+    "everyday_scene": "早市鱼摊的价签还没改，但抢鱼的队伍已经从2000人挤到2700人，多了700人排队等着收；另一边摊主却悄悄收走700条鱼不急着卖，货架从3000条降到2300条。一边加人+700、一边撤货+700，两股推力合起来是+1400。懂行的老手不猜全天行情，只知道接下来一分钟摊主八成要抬价。",
     "jargon_bridge": [
       {
         "plain": "买队变长或买价抬高",
@@ -107,13 +107,13 @@
   "a9_checklist": [
     {
       "id": "m02_l03_c1",
-      "item": "观察买一新增减卖一新增",
-      "threshold": "连续3分钟为正"
+      "item": "计算滚动10秒归一化OFI",
+      "threshold": "持续越过±0.50触发"
     },
     {
       "id": "m02_l03_c2",
-      "item": "检查大托单撤单率",
-      "threshold": "撤单率<30%"
+      "item": "核查最优档撤单率与报价寿命",
+      "threshold": "撤单率≤70%且寿命≥100ms"
     },
     {
       "id": "m02_l03_c3",
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律看净通量提前布局并识破假托单，情绪追指标永远慢半拍接盘。",
       "historical_event": "2014年Cont订单流不平衡研究揭示的盘口物理",
       "period": "2014",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "高流动性日内回转ETF、股指期货与微观盘口信号",
       "what_actually_happened": "哑铃纪律看净通量提前布局并识破假托单，情绪追指标永远慢半拍接盘。",
       "archetypes": {
         "core": {
@@ -426,7 +426,7 @@
     "title": "Order Flow Imbalance (OFI) Short-Horizon Prediction",
     "feynman": {
       "hook_question": "The price tag has not moved. Why is the next tick likely up?",
-      "everyday_scene": "At a morning fish stall, the best bid stays at 10.00 while its queue grows from 2,000 to 2,700. The best ask stays at 10.01 while its queue shrinks from 3,000 to 2,300. The longer bid queue contributes +700 and the retreating ask queue contributes +700, for order flow imbalance of +1,400. A skilled trader is not forecasting the whole day, only judging that the midpoint is more likely to tick up over the next 60 seconds.",
+      "everyday_scene": "At a morning fish stall, the price tag has not changed yet, but the line of eager buyers swells from 2,000 to 2,700—an extra 700 waiting to buy. Across the counter, the fishmonger quietly pulls 700 fish off display, shrinking inventory from 3,000 to 2,300. Plus 700 on the buying line and plus 700 in disappearing supply combine for +1,400 of upward pressure. A veteran does not guess the whole day—he knows the price tag is about to tick up in the next minute.",
       "jargon_bridge": [
         {
           "plain": "Bid queue grows or bid price rises",
@@ -444,7 +444,7 @@
           "role": "Cont-Kukanov-Stoikov formula: e_n=1{Pb,n>=Pb,n-1}qb,n-1{Pb,n<=Pb,n-1}qb,n-1-1{Pa,n<=Pa,n-1}qa,n+1{Pa,n>=Pa,n-1}qa,n-1, with interval OFI equal to the sum of e_n; Pb and Pa are best bid and ask prices, while qb and qa are their queue sizes"
         }
       ],
-      "mnemonic": "Bids stack, asks flee; flow tips price early"
+      "mnemonic": "Moving averages read the rearview mirror; net order flow reads the windshield."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -528,13 +528,13 @@
     "a9_checklist": [
       {
         "id": "m02_l03_c1",
-        "item": "Track new bids minus new asks at the top",
-        "threshold": "Positive for 3 straight minutes"
+        "item": "Compute rolling 10s normalized OFI",
+        "threshold": "Exceeds +/-0.50 to act"
       },
       {
         "id": "m02_l03_c2",
-        "item": "Check the cancellation rate on big support walls",
-        "threshold": "Cancellation rate under 30%"
+        "item": "Check top-of-book cancel rate & quote life",
+        "threshold": "Cancel <=70% and life >=100ms"
       },
       {
         "id": "m02_l03_c3",
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline read net flux to position early and dodge fake walls; indicator-chasers arrived half a beat late and bought the top.",
         "historical_event": "The book physics revealed by Cont's 2014 order-flow imbalance research",
         "period": "2014",
-        "asset_focus": "Multi-asset portfolios and core risk names",
+        "asset_focus": "Liquid intraday ETFs, equity index futures, and tick order-book flow",
         "what_actually_happened": "Barbell discipline read net flux to position early and dodge fake walls; indicator-chasers arrived half a beat late and bought the top.",
         "archetypes": {
           "core": {

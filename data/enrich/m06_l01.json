@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "分散的真谛是反着走，不是买得多。",
     "plain_intuition": "十只同涨同跌的股票等于一只。把反向波动资产按最优权重搭配，波动可从22%降到8%，这就是免费午餐。",
-    "metaphor": "街边摆两个摊，晴天冰棍卖爆、热汤没人买，雨天正好反过来。只摆冰棍摊，碰上连雨天就断粮。两摊一起摆，天天都有进账，收入反而稳得多。"
+    "metaphor": "街边同时摆冰棍摊和热汤摊，晴天雨天都能稳稳进账。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律按相关性配仓，情绪重仓死在假分散。",
       "historical_event": "1952年马科维茨组合选择论文与2022年股债双杀",
       "period": "1952",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "跨资产股票、债券、商品与现金协方差分散组合",
       "what_actually_happened": "哑铃纪律按相关性配仓，情绪重仓死在假分散。",
       "archetypes": {
         "core": {
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline sizing by correlation survived; emotional sizing died in fake diversification.",
         "historical_event": "Markowitz portfolio selection in 1952 and the 2022 stock-bond joint selloff",
         "period": "1952",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Cross-asset equities, bonds, commodities, and covariance diversification",
         "what_actually_happened": "Barbell discipline sizing by correlation survived; emotional sizing died in fake diversification.",
         "archetypes": {
           "core": {

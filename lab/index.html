@@ -4,13 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InvestLearning | Quantitative Research &amp; Historical Crisis Lab</title>
-  <meta name="description" content="Zero-server interactive quantitative research lab powered by public Federal Reserve (FRED) historical data: Macro Regime Percentile & Similarity Radar, Blind Historical Crisis Replay Simulator, and Client-Side Pyodide Backtest Lab.">
+  <meta name="description" content="Zero-server interactive quantitative research lab powered by public Federal Reserve (FRED) historical data: Macro Regime Percentile &amp; Similarity Radar, Blind Historical Crisis Replay Simulator, and Client-Side Pyodide Backtest Lab.">
+  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lab/">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/lab/?lang=en">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lab/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://hsthanb4.github.io/investlearning/lab/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InvestLearning">
+  <meta property="og:title" content="InvestLearning | Quantitative Research &amp; Historical Crisis Lab">
+  <meta property="og:description" content="Inspect 20 years of Federal Reserve liquidity &amp; credit cycles, stress-test portfolio discipline in blind historical crises, and run anti-lookahead Pyodide Python backtests in the browser.">
+  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lab/">
+  <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InvestLearning Quantitative Research and Historical Crisis Lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InvestLearning | Quantitative Research &amp; Historical Crisis Lab">
+  <meta name="twitter:description" content="Zero-server FRED Macro Regime Radar, Blind Crisis Replay Simulator, and browser Pyodide Backtest Lab.">
+  <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="twitter:image:alt" content="InvestLearning Quantitative Research and Historical Crisis Lab">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="./lab.css?v=20261226_v44">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
+  <link rel="stylesheet" href="./lab.css?v=20261228_v45">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "InvestLearning Quantitative Research & Historical Crisis Lab",
+          "url": "https://hsthanb4.github.io/investlearning/lab/",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Any (Web Browser)",
+          "isAccessibleForFree": true,
+          "license": "https://opensource.org/licenses/MIT",
+          "inLanguage": ["en", "zh-CN"],
+          "description": "Zero-server interactive quantitative research lab powered by 20 years of public Federal Reserve (FRED) data: Macro Regime Percentile & Similarity Radar, Blind Historical Crisis Replay, and Client-Side Pyodide Backtest Lab."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Where does the Quant Lab historical macro data come from?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All weekly series (2007-2026) are strictly causally aligned from public Federal Reserve Economic Data (FRED): WALCL, WTREGEN, RRPONTSYD, DGS10, DGS2, VIXCLS, BAA10Y, BAMLH0A0HYM2, and NASDAQCOM."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the Pyodide Backtest Lab run on a remote server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Python, NumPy, and Pandas execute 100% client-side inside your browser using WebAssembly (Pyodide) with automated anti-lookahead static checks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <header class="ed-header">
@@ -26,10 +84,11 @@
         <a href="#replay" data-nav-tab="replay" data-i18n="nav_replay">Crisis Replay</a>
         <a href="#backtest" data-nav-tab="backtest" data-i18n="nav_backtest">Pyodide Backtest</a>
         <a href="../index.html" data-i18n="nav_home">Curriculum</a>
-        <a href="../en/index.html#deepdives">Deep Dives</a>
-        <a href="../en/pricing.html">Pricing</a>
+        <a href="../en/index.html#deepdives" data-i18n="nav_deepdives">Deep Dives</a>
+        <a href="../en/pricing.html" data-i18n="nav_pricing">Pricing</a>
       </nav>
       <div class="ed-header-actions">
+        <button type="button" class="ed-pill-link" id="labShareBtn" data-i18n="btn_share">Copy Link</button>
         <button type="button" class="ed-pill-link" id="langToggleBtn" aria-label="Switch language">中文</button>
         <button type="button" class="ed-icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle color theme"></button>
         <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener" class="ed-icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
@@ -46,9 +105,9 @@
         <a href="#replay" data-nav-tab="replay" data-i18n="nav_replay">Crisis Replay</a>
         <a href="#backtest" data-nav-tab="backtest" data-i18n="nav_backtest">Pyodide Backtest</a>
         <a href="../index.html" data-i18n="nav_home">Curriculum</a>
-        <a href="../en/index.html#deepdives">Deep Dives</a>
+        <a href="../en/index.html#deepdives" data-i18n="nav_deepdives">Deep Dives</a>
         <a href="../en/index.html#mcp">Quant MCP</a>
-        <a href="../en/pricing.html">Pricing</a>
+        <a href="../en/pricing.html" data-i18n="nav_pricing">Pricing</a>
       </div>
     </nav>
   </header>
