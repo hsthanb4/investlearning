@@ -94,6 +94,8 @@ html[data-locale="zh"] .i18n-en-only {
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  accent-color: var(--a9v2-accent);
+  caret-color: var(--a9v2-accent);
 }
 
 .a9v2 *,
