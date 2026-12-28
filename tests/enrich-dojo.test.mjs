@@ -290,16 +290,45 @@ test("Round-2 physical toy evaluator, dynamic SVG labels, favicon links, and leg
   assert.equal(evCheap.tone, "ok");
   assert.equal(evCrash.tone, "warn");
 
-  // 2. curve_bend on m08_l01 must NOT render hardcoded yield-curve inversion labels
+  // 2. curve_bend on m08_l01 prefers custom axis_labels, falls back to slider labels when omitted, and leaks 0 CJK in EN mode
   const svgM08 = v2.toyVisual(m08.interactive_toy, evCrash, { s1: -50, s2: 80 }, m08.interactive_toy.sliders, "zh");
   assert.ok(!svgM08.includes("倒挂"), "m08_l01 curve_bend must not hardcode yield curve inversion");
-  assert.ok(svgM08.includes("股价涨跌") && svgM08.includes("恐慌波动"), "m08_l01 curve_bend must use dynamic slider labels");
+  assert.ok(
+    svgM08.includes("标的涨跌幅") && svgM08.includes("恐慌隐含波动率") && svgM08.includes("保费溢价过载"),
+    "m08_l01 curve_bend must render custom ZH axis_labels"
+  );
 
-  // 3. reservoir_flow on m01_l01 must NOT render misleading minus/equals arithmetic operators
+  const toyNoAxis = { ...m08.interactive_toy, axis_labels: undefined };
+  const svgM08Fallback = v2.toyVisual(toyNoAxis, evCrash, { s1: -50, s2: 80 }, toyNoAxis.sliders, "zh");
+  assert.ok(
+    svgM08Fallback.includes("股价涨跌") && svgM08Fallback.includes("恐慌波动"),
+    "curve_bend without axis_labels must fall back to dynamic slider labels"
+  );
+
+  const evCrashEn = v2.evaluateToy(m08.en.interactive_toy, { s1: -50, s2: 80 }, "en");
+  const svgM08En = v2.toyVisual(m08.en.interactive_toy, evCrashEn, { s1: -50, s2: 80 }, m08.en.interactive_toy.sliders, "en");
+  assert.ok(
+    svgM08En.includes("Underlying Move") && svgM08En.includes("Implied Volatility"),
+    "m08_l01 EN curve_bend must render EN axis_labels"
+  );
+  assert.ok(!/[\u4e00-\u9fff]/.test(svgM08En), "EN toyVisual must contain zero CJK characters");
+
+  // Even when an EN toy accidentally carries ZH-only axis_labels, EN mode must ignore CJK axis_labels and fall back to EN sliders
+  const toyZhAxInEn = { ...m08.en.interactive_toy, axis_labels: m08.interactive_toy.axis_labels };
+  const svgM08EnSafe = v2.toyVisual(toyZhAxInEn, evCrashEn, { s1: -50, s2: 80 }, toyZhAxInEn.sliders, "en");
+  assert.ok(!/[\u4e00-\u9fff]/.test(svgM08EnSafe), "EN toyVisual must never leak ZH-only axis_labels into EN mode");
+
+  // 3. reservoir_flow (m01_l01) & quadrant_clock (m01_l03) support middle & top_left/bottom_right axis_labels with zero bad operators
   const m01 = JSON.parse(fs.readFileSync(path.join(ENRICH_DIR, "m01_l01.json"), "utf8"));
   const evM01 = v2.evaluateToy(m01.interactive_toy, { s1: 20, s2: -10 }, "zh");
   const svgM01 = v2.toyVisual(m01.interactive_toy, evM01, { s1: 20, s2: -10 }, m01.interactive_toy.sliders, "zh");
   assert.ok(!svgM01.includes(">−</text>") && !svgM01.includes(">=</text>"), "reservoir_flow must not show misleading minus/equals operators");
+  assert.ok(svgM01.includes("TGA+RRP 蓄水抽离"), "reservoir_flow must support axis_labels.middle");
+
+  const m01l03 = JSON.parse(fs.readFileSync(path.join(ENRICH_DIR, "m01_l03.json"), "utf8"));
+  const evM01l03 = v2.evaluateToy(m01l03.interactive_toy, { s1: 20, s2: 20 }, "zh");
+  const svgM01l03 = v2.toyVisual(m01l03.interactive_toy, evM01l03, { s1: 20, s2: 20 }, m01l03.interactive_toy.sliders, "zh");
+  assert.ok(svgM01l03.includes("滞胀 · 商品/现金") && svgM01l03.includes("复苏 · 成长/股票"), "quadrant_clock must support top_left/bottom_right axis_labels");
 
   // 4. Relative favicon.ico & OG metadata across root, EN, Lab, static lessons, and legal pages
   const faviconPages = [

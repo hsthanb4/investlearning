@@ -638,7 +638,14 @@
     var isEn = locale === "en";
     var toyObj = typeof kindOrToy === "object" && kindOrToy ? kindOrToy : { archetype: String(kindOrToy || "reservoir_flow") };
     var kind = toyObj.archetype || "reservoir_flow";
-    var ax = toyObj.axis_labels || null;
+    var ax = isEn ? (toyObj.axis_labels_en || toyObj.axis_labels || null) : (toyObj.axis_labels || null);
+    function pickAx(val) {
+      if (val == null) return "";
+      var s = String(val).trim();
+      if (!s) return "";
+      if (isEn && /[\u4e00-\u9fff]/.test(s)) return "";
+      return s;
+    }
     var p = r.percent;
     var s0 = sliders[0] ? clamp(((Number(values[sliders[0].id]) - Number(sliders[0].min)) / ((Number(sliders[0].max) - Number(sliders[0].min)) || 1)) * 100, 5, 100) : p;
     var s1 = sliders[1] ? clamp(((Number(values[sliders[1].id]) - Number(sliders[1].min)) / ((Number(sliders[1].max) - Number(sliders[1].min)) || 1)) * 100, 5, 100) : 100 - p;
@@ -659,14 +666,20 @@
       var inverted = y3 > y1 + 4;
       var strokeC = isYieldCurve ? (inverted ? "var(--a9v2-warn)" : "var(--a9v2-green)") : toneStroke;
       var fillC = isYieldCurve ? (inverted ? "var(--a9v2-warn-soft)" : "var(--a9v2-green-soft)") : toneFill;
-      var leftLabel = (Array.isArray(ax) && ax[0]) || (ax && ax.left) || s0Lbl;
-      var rightLabel = (Array.isArray(ax) && ax[2]) || (ax && ax.right) || s1Lbl;
+      var leftLabel = pickAx((Array.isArray(ax) && ax[0]) || (ax && ax.left)) || s0Lbl;
+      var rightLabel = pickAx((Array.isArray(ax) && ax[2]) || (ax && ax.right)) || s1Lbl;
+      var customCenter = pickAx((Array.isArray(ax) && ax[1]) || (ax && ax.center));
+      var customNormal = pickAx(ax && ax.normal);
+      var customInverted = pickAx(ax && ax.inverted);
       var centerLabel =
-        (Array.isArray(ax) && ax[1]) ||
-        (ax && ax.center) ||
+        customCenter ||
         (isYieldCurve
-          ? (inverted ? (isEn ? "INVERTED SLOPE" : "倒挂 / 负斜率") : (isEn ? "NORMAL SLOPE" : "常态 / 正斜率"))
-          : (r.state + " · " + readoutTxt));
+          ? (inverted ? (customInverted || (isEn ? "INVERTED SLOPE" : "倒挂 / 负斜率")) : (customNormal || (isEn ? "NORMAL SLOPE" : "常态 / 正斜率")))
+          : (r.tone === "warn" && customInverted
+              ? customInverted
+              : r.tone === "ok" && customNormal
+                ? customNormal
+                : r.state + " · " + readoutTxt));
       return (
         '<svg class="a9v2-svg" viewBox="0 0 420 148" aria-hidden="true">' +
         '<line x1="42" y1="24" x2="396" y2="24" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
@@ -696,10 +709,10 @@
       var qRight = cx >= 210;
       var qTop = cy < 72;
       var isMacroClock = /通胀|inflation|经济|growth/i.test(s0Lbl + " " + s1Lbl);
-      var qTL = (Array.isArray(ax) && ax[0]) || (ax && ax.tl) || (isMacroClock ? (isEn ? "Stagflation / Drag" : "高通胀 / 逆风") : (isEn ? "Low " + shortAxisLabel(s0Lbl, 10) + " · High " + shortAxisLabel(s1Lbl, 10) : "低" + shortAxisLabel(s0Lbl, 5) + " · 高" + shortAxisLabel(s1Lbl, 5)));
-      var qTR = (Array.isArray(ax) && ax[1]) || (ax && ax.tr) || (isMacroClock ? (isEn ? "Overheat / Cyclical" : "过热 / 顺周期") : (isEn ? "High " + shortAxisLabel(s0Lbl, 10) + " · High " + shortAxisLabel(s1Lbl, 10) : "高" + shortAxisLabel(s0Lbl, 5) + " · 高" + shortAxisLabel(s1Lbl, 5)));
-      var qBL = (Array.isArray(ax) && ax[2]) || (ax && ax.bl) || (isMacroClock ? (isEn ? "Recession / Defense" : "衰退 / 防御") : (isEn ? "Low " + shortAxisLabel(s0Lbl, 10) + " · Low " + shortAxisLabel(s1Lbl, 10) : "低" + shortAxisLabel(s0Lbl, 5) + " · 低" + shortAxisLabel(s1Lbl, 5)));
-      var qBR = (Array.isArray(ax) && ax[3]) || (ax && ax.br) || (isMacroClock ? (isEn ? "Recovery / Growth" : "复苏 / 成长") : (isEn ? "High " + shortAxisLabel(s0Lbl, 10) + " · Low " + shortAxisLabel(s1Lbl, 10) : "高" + shortAxisLabel(s0Lbl, 5) + " · 低" + shortAxisLabel(s1Lbl, 5)));
+      var qTL = pickAx((Array.isArray(ax) && ax[0]) || (ax && (ax.top_left || ax.tl))) || (isMacroClock ? (isEn ? "Stagflation / Drag" : "高通胀 / 逆风") : (isEn ? "Low " + shortAxisLabel(s0Lbl, 10) + " · High " + shortAxisLabel(s1Lbl, 10) : "低" + shortAxisLabel(s0Lbl, 5) + " · 高" + shortAxisLabel(s1Lbl, 5)));
+      var qTR = pickAx((Array.isArray(ax) && ax[1]) || (ax && (ax.top_right || ax.tr))) || (isMacroClock ? (isEn ? "Overheat / Cyclical" : "过热 / 顺周期") : (isEn ? "High " + shortAxisLabel(s0Lbl, 10) + " · High " + shortAxisLabel(s1Lbl, 10) : "高" + shortAxisLabel(s0Lbl, 5) + " · 高" + shortAxisLabel(s1Lbl, 5)));
+      var qBL = pickAx((Array.isArray(ax) && ax[2]) || (ax && (ax.bottom_left || ax.bl))) || (isMacroClock ? (isEn ? "Recession / Defense" : "衰退 / 防御") : (isEn ? "Low " + shortAxisLabel(s0Lbl, 10) + " · Low " + shortAxisLabel(s1Lbl, 10) : "低" + shortAxisLabel(s0Lbl, 5) + " · 低" + shortAxisLabel(s1Lbl, 5)));
+      var qBR = pickAx((Array.isArray(ax) && ax[3]) || (ax && (ax.bottom_right || ax.br))) || (isMacroClock ? (isEn ? "Recovery / Growth" : "复苏 / 成长") : (isEn ? "High " + shortAxisLabel(s0Lbl, 10) + " · Low " + shortAxisLabel(s1Lbl, 10) : "高" + shortAxisLabel(s0Lbl, 5) + " · 低" + shortAxisLabel(s1Lbl, 5)));
       return (
         '<svg class="a9v2-svg" viewBox="0 0 420 150" aria-hidden="true">' +
         '<rect x="212" y="10" width="196" height="60" rx="6" fill="var(--a9v2-green-soft)" stroke="' + (qRight && qTop ? "var(--a9v2-green)" : "transparent") + '" stroke-width="1.5"/>' +
@@ -733,8 +746,8 @@
           (isBid ? "var(--a9v2-green)" : "var(--a9v2-warn)") + '" opacity="' + (0.62 + (i % 3) * 0.14) + '"/>' +
           '<text x="' + (bx + 21) + '" y="' + (by - 5) + '" text-anchor="middle" font-size="9.5" font-weight="600" font-family="var(--font-mono)" fill="var(--a9v2-text)">' + depthVal + "</text>";
       }
-      var leftBookLbl = (Array.isArray(ax) && ax[0]) || (ax && ax.left) || s0Lbl;
-      var rightBookLbl = (Array.isArray(ax) && ax[1]) || (ax && ax.right) || s1Lbl;
+      var leftBookLbl = pickAx((Array.isArray(ax) && ax[0]) || (ax && ax.left)) || s0Lbl;
+      var rightBookLbl = pickAx((Array.isArray(ax) && ax[1]) || (ax && ax.right)) || s1Lbl;
       return (
         '<svg class="a9v2-svg" viewBox="0 0 420 144" aria-hidden="true">' +
         '<line x1="20" y1="38" x2="400" y2="38" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
@@ -767,9 +780,9 @@
     var h1 = Math.round(14 + s0 * 0.78);
     var h2 = Math.round(14 + s1 * 0.78);
     var hNet = Math.round(14 + p * 0.78);
-    var resLbl1 = (Array.isArray(ax) && ax[0]) || (ax && ax.left) || s0Lbl;
-    var resLbl2 = (Array.isArray(ax) && ax[1]) || (ax && ax.mid) || s1Lbl;
-    var resLbl3 = (Array.isArray(ax) && ax[2]) || (ax && ax.right) || outLbl;
+    var resLbl1 = pickAx((Array.isArray(ax) && ax[0]) || (ax && ax.left)) || s0Lbl;
+    var resLbl2 = pickAx((Array.isArray(ax) && ax[1]) || (ax && (ax.middle || ax.mid))) || s1Lbl;
+    var resLbl3 = pickAx((Array.isArray(ax) && ax[2]) || (ax && ax.right)) || outLbl;
     return (
       '<svg class="a9v2-svg" viewBox="0 0 420 150" aria-hidden="true">' +
       '<line x1="36" y1="22" x2="398" y2="22" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
