@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "先拆归因再决定",
-            "detail": "先拆归因再决定",
+            "detail": "先用Barra模型拆清市场、规模、价值与行业暴露，剥离风格后再评估真选股能力。",
             "return_pct": 3.0,
             "drawdown_pct": 2.0,
             "feedback": "先照妖，再给钱。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小额试水",
-            "detail": "投机仓小额试水",
+            "detail": "归因未完成前仅在投机袖套小额试水，绝不因短期排名榜直接重仓托付底仓。",
             "return_pct": 6.0,
             "drawdown_pct": 4.0,
             "feedback": "小钱买信息，不押神话。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓申购封神经理",
-            "detail": "满仓申购封神经理",
+            "detail": "只看年度收益率榜单便满仓申购“封神经理”，毫无防备地买进极端微盘风格赌局。",
             "return_pct": -20.0,
             "drawdown_pct": 25.0,
             "feedback": "买的是暴露，不是本事。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "拒绝进底仓",
-            "detail": "拒绝进底仓",
+            "detail": "确认八成收益源自微盘风格暴露且残差Alpha为负，按红线拒绝纳入80%底仓。",
             "return_pct": 2.0,
             "drawdown_pct": 1.0,
             "feedback": "假神仙不进底仓。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓博风格延续",
-            "detail": "小仓博风格延续",
+            "detail": "若仅想博风格惯性，只用小额投机仓严格止损，绝不把风格电梯误当选股阿尔法。",
             "return_pct": 5.0,
             "drawdown_pct": 5.0,
             "feedback": "只用投机仓赌人潮。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "不信归因继续加仓",
-            "detail": "不信归因继续加仓",
+            "detail": "无视X光归因报告继续加仓，把账户净值完全押在单边小微盘流动性风口上。",
             "return_pct": -25.0,
             "drawdown_pct": 30.0,
             "feedback": "庙会一散，摊位空空。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓安然无恙",
-            "detail": "底仓安然无恙",
+            "detail": "因提前守住单风格暴露≤0.30红线，微盘流动性踩踏期间核心底仓安然无恙。",
             "return_pct": 1.0,
             "drawdown_pct": 2.0,
             "feedback": "提前拆暴露，避开雪崩。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓抄错杀真Alpha",
-            "detail": "投机仓抄错杀真Alpha",
+            "detail": "待风格拥挤分位从>90%跌回50%以下，用投机仓分批低吸被无差别错杀的真Alpha。",
             "return_pct": 10.0,
             "drawdown_pct": 5.0,
             "feedback": "雪崩后买真本事，赔率划算。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "死扛等神仙回本",
-            "detail": "死扛等神仙回本",
+            "detail": "在微盘踩踏两周腰斩后仍死扛幻想“神仙翻身”，错失风控止损窗口。",
             "return_pct": -35.0,
             "drawdown_pct": 38.0,
             "feedback": "假神仙不会复活。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "先拆运气再认本事，哑铃纪律避开假神仙雪崩。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "Barra归因守门人",
+          "diagnosis": "你坚持先拆风险暴露再申购，将微盘暴露0.8且纯Alpha为负的伪神仙拒之门外，微盘雪崩时底仓毫发无损。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "风格归因哑铃猎手",
+          "diagnosis": "底仓死守风格中性红线躲过踩踏，投机袖套待拥挤分位回落至50%下精准抄底被错杀的真Alpha，攻防俱佳。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "风格电梯接盘赌徒",
+          "diagnosis": "你把乘微盘电梯当选股神技满仓申购、无视归因加仓、雪崩后还死扛等翻身；任何单风格暴露>0.50都绝不进底仓。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "归因分析进阶者",
+          "diagnosis": "你开始用Barra剥离运气与实力，但面对短期高收益榜单仍有动摇；牢记至少36个月滚动归因才配评判Alpha。"
         }
       }
     }
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Split attribution before deciding",
-              "detail": "Split attribution before deciding",
+              "detail": "Decompose returns across market, size, value, and sector exposures via Barra before committing core capital.",
               "return_pct": 3.0,
               "drawdown_pct": 2.0,
               "feedback": "X-ray first, money second.",
@@ -603,7 +603,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculation-sleeve test",
-              "detail": "Small speculation-sleeve test",
+              "detail": "Limit exposure to a small speculative test until 36-month rolling attribution separates luck from skill.",
               "return_pct": 6.0,
               "drawdown_pct": 4.0,
               "feedback": "Cheap information, no myth-sized bet.",
@@ -613,7 +613,7 @@
               "id": "C",
               "style": "degen",
               "label": "Go all in on the guru",
-              "detail": "Go all in on the guru",
+              "detail": "Subscribe at full size off a one-year leaderboard, unknowingly buying an unhedged micro-cap style bet.",
               "return_pct": -20.0,
               "drawdown_pct": 25.0,
               "feedback": "You bought exposure, not skill.",
@@ -647,7 +647,7 @@
               "id": "A",
               "style": "core",
               "label": "Refuse it a core slot",
-              "detail": "Refuse it a core slot",
+              "detail": "Deny a core slot once attribution shows 80% of gains came from micro-cap beta with negative residual alpha.",
               "return_pct": 2.0,
               "drawdown_pct": 1.0,
               "feedback": "Fake gurus never enter the core.",
@@ -657,7 +657,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small bet the crowd continues",
-              "detail": "Small bet the crowd continues",
+              "detail": "If riding style momentum at all, cap it inside the speculative sleeve with tight stops—never call it alpha.",
               "return_pct": 5.0,
               "drawdown_pct": 5.0,
               "feedback": "Only speculation money rents the crowd.",
@@ -667,7 +667,7 @@
               "id": "C",
               "style": "degen",
               "label": "Ignore the X-ray, add more",
-              "detail": "Ignore the X-ray, add more",
+              "detail": "Dismiss the Barra X-ray and add more, leaving the entire portfolio exposed to a micro-cap liquidity cliff.",
               "return_pct": -25.0,
               "drawdown_pct": 30.0,
               "feedback": "Festival ends, stall stands empty.",
@@ -701,7 +701,7 @@
               "id": "A",
               "style": "core",
               "label": "Core sits safely aside",
-              "detail": "Core sits safely aside",
+              "detail": "Keep the core unscathed through the micro-cap stampede by enforcing the <=0.30 single-style exposure cap.",
               "return_pct": 1.0,
               "drawdown_pct": 2.0,
               "feedback": "Splitting exposure early dodged the avalanche.",
@@ -711,7 +711,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Speculation buys crushed real alpha",
-              "detail": "Speculation buys crushed real alpha",
+              "detail": "Once style crowding drops from >90th to <50th percentile, scale speculative capital into wrongly crushed true alpha.",
               "return_pct": 10.0,
               "drawdown_pct": 5.0,
               "feedback": "After avalanches, real skill goes on sale.",
@@ -721,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold on for the guru comeback",
-              "detail": "Hold on for the guru comeback",
+              "detail": "Hold through a 35% two-week collapse waiting for the star manager to rebound.",
               "return_pct": -35.0,
               "drawdown_pct": 38.0,
               "feedback": "Fake gurus do not resurrect.",
@@ -739,20 +739,20 @@
         "what_actually_happened": "Strip the luck before judging skill, and barbell discipline sidesteps fake-guru avalanches.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+            "title": "Risk-Attribution Gatekeeper",
+            "diagnosis": "You ran Barra decomposition before subscribing, rejected a 0.8 micro-cap bet disguised as alpha, and stayed untouched in the crash."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "Neutral core limits dodged the micro-cap avalanche while your speculative sleeve bought wrongly crushed true alpha as crowding cleared."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+            "title": "Style-Elevator Gambler",
+            "diagnosis": "Mistaking micro-cap beta for manager genius and adding against attribution led straight into a 35% two-week collapse."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+            "title": "Developing Allocator",
+            "diagnosis": "You used factor X-rays well, though leaderboard FOMO tugged; rely on 36-month rolling attribution before granting core weight."
           }
         }
       }
@@ -805,14 +805,14 @@
       },
       {
         "id": "m05_l02_fc2",
-        "front": "Exposure 0.8, pure alpha negative. Now what?",
-        "back_answer": "Fake guru. Refuse the subscription.",
+        "front": "A fund shows 0.8 micro-cap beta and negative pure alpha. How do you judge it?",
+        "back_answer": "Uncompensated style beta, not true skill—skip the allocation.",
         "back_mnemonic": "Judge the skill",
         "back_action": "Speculation sleeve only, never heavy"
       },
       {
         "id": "m05_l02_fc3",
-        "front": "After a style avalanche, buy what?",
+        "front": "After a crowded style factor crashes, what should you consider buying?",
         "back_answer": "Wrongly crushed real alpha.",
         "back_mnemonic": "Strip the luck",
         "back_action": "Speculation sleeve buys real skill in tranches"

@@ -70,7 +70,13 @@
         },
         "note": "带宽宽量能散，能量约18分"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "布林极度收口",
+      "right": "突破量能爆发",
+      "normal": "蓄能放量突破",
+      "inverted": "动能衰减 / 假突破"
+    }
   },
   "tldr_a9": {
     "hook": "极度安静不是安全，是蓄势",
@@ -85,7 +91,7 @@
         "确认后进底仓：挤压后收盘站上上轨、实体至少0.8倍ATR14、收盘位于当日区间上四分之一、量能至少1.5倍、Wilder RSI14在55至80之间，次日入场；或10日内回踩上轨上下0.25倍ATR14且收盘守住上轨时入场。止损放突破日上轨下方0.5倍ATR14",
         "离场：盘中触止损、入场后10日内收盘跌回中轨下方，或10日后收盘跌破中轨或自入场后最高收盘回落2.5倍ATR14时，底仓离场；RSI高于80不追高，低于55不确认"
       ],
-      "metrics_threshold": "绿灯：五日挤压后放量实体破上轨且RSI14为55至80。黄灯：只有挤压、方向未确认，只观察。红灯：收盘跌回中轨下方或触止损。Wilder RSI14以首14日平均涨跌幅初始化，其后平均涨幅与平均跌幅均按十四分之十三旧值加十四分之一当日值递推。可复现合成盲测（非真实收益）：Python random种子0至99，每条路径初始价100、初始状态0、生成2520根日线；三状态Markov过程日漂移与波动率依次为(0.0006,0.011)、(0,0.009)、(-0.0007,0.015)，每日先以1.2%概率在三状态中等概率随机切换，再抽正态收益，开盘等于前收盘，收盘等于开盘乘以收益指数，高价等于开收盘较大者乘以exp(|N(0,0.5倍波动率)|)，低价等于开收盘较小者乘以exp(-|N(0,0.5倍波动率)|)，成交量等于exp(N(13.8,0.55))乘以(1+8乘以当日收益绝对值)。前1260根预热，后1260根样本外；按本课五日挤压与突破确认规则次日入场，每笔按止损亏损等于当前净值1.5%定仓，入场与离场各计0.10%成本，持有上限60根日线，触止损或入场后10日内收盘跌回中轨下方记假突破。10%分位时共56个信号，胜率16.1%，平均盈利为净值3.89%，平均亏损为净值1.58%，假突破率80.4%，策略最大回撤中位数0.00%（多数路径无交易），同路径买入持有最大回撤中位数39.89%。敏感性：5%分位时26个信号、胜率19.2%、假突破率76.9%；15%分位时77个信号、胜率18.2%、假突破率77.9%。"
+      "metrics_threshold": "绿灯：布林带宽连续5日≤近252日10%分位挤压后，放量≥1.5倍实体≥0.8×ATR14破上轨，且Wilder RSI14位于55–80。黄灯：仅挤压未出方向，只观察。红灯：10日内收盘跌回中轨下方或触及上轨-0.5×ATR14止损，果断离场防假突破。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "列入观察等突破确认",
-            "detail": "列入观察等突破确认",
+            "detail": "带宽连5日≤近252日10%分位只代表能量压缩而不指明方向，列入观察等实破。",
             "return_pct": 1.0,
             "drawdown_pct": 1.0,
             "feedback": "蓄势阶段备战，不猜方向"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓埋伏止损严格",
-            "detail": "小仓埋伏止损严格",
+            "detail": "若提前轻仓埋伏，必须严设窄止损并锁死单笔亏损≤净值1.5%，防方向走反。",
             "return_pct": 3.0,
             "drawdown_pct": 3.0,
             "feedback": "赔率占优但方向未明"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "嫌无聊满仓赌方向",
-            "detail": "嫌无聊满仓赌方向",
+            "detail": "在布林带极度收缩无方向时耐不住寂寞满仓乱赌，遭遇双向扫损或反边突破。",
             "return_pct": -9.0,
             "drawdown_pct": 14.0,
             "feedback": "挤压方向猜错，爆发反噬"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "确认后分批进底仓",
-            "detail": "确认后分批进底仓",
+            "detail": "放量≥1.5倍实体≥0.8×ATR14打穿上轨且RSI位于55–80，次日分批建立底仓。",
             "return_pct": 12.0,
             "drawdown_pct": 3.0,
             "feedback": "主升浪启航，顺势持有"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "突破追随加码",
-            "detail": "突破追随加码",
+            "detail": "上下轨同步张开确认主升浪启动，投机袖套顺势加码并将止损锚定上轨-0.5×ATR14。",
             "return_pct": 18.0,
             "drawdown_pct": 4.0,
             "feedback": "弹簧释放，赔率最佳"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "超买了逆势做空",
-            "detail": "超买了逆势做空",
+            "detail": "机械把强趋势突破时的RSI偏高当超买逆势做空，正撞上波动率爆发主升段。",
             "return_pct": -16.0,
             "drawdown_pct": 22.0,
             "feedback": "钝化中做空，连续穿仓"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "持有，跌回中轨离场",
-            "detail": "持有，跌回中轨离场",
+            "detail": "沿上轨贴身走强时坚定持有底仓，直到收盘跌破中轨或回落2.5×ATR14才离场。",
             "return_pct": 10.0,
             "drawdown_pct": 2.0,
             "feedback": "让利润奔跑，纪律守底"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "回踩中轨加仓",
-            "detail": "回踩中轨加仓",
+            "detail": "利用缩量回踩布林中轨企稳的机会小仓顺势加码，止损同步上移锁利。",
             "return_pct": 14.0,
             "drawdown_pct": 3.0,
             "feedback": "强趋势回调是机会"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "涨太多了重仓做空",
-            "detail": "涨太多了重仓做空",
+            "detail": "觉得涨太多便在强势趋势中重仓摸顶做空，屡次被钝化动量打爆止损。",
             "return_pct": -18.0,
             "drawdown_pct": 25.0,
             "feedback": "和弹簧释放方向对着干"
@@ -309,20 +315,20 @@
       "what_actually_happened": "顺挤压突破方向，赢过超买逆势做空。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "挤压爆发守门人",
+          "diagnosis": "你在带宽收缩期耐心观望不乱猜，待放量实体突破上轨确认才进底仓，并用中轨与2.5×ATR14稳稳锁住主升利润。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "布林挤压哑铃猎手",
+          "diagnosis": "收缩期严控试错、破上轨果断顺势加码、回踩中轨二次添仓，完整吃下波动率由极静到极动的单边红利。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "逆势摸顶赌徒",
+          "diagnosis": "横盘期你手痒满仓乱赌方向，真主升浪启动又拿RSI超买反复做空；牢记带宽≤10%分位只代表蓄力，强势钝化绝不逆势空。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "波动率进阶交易员",
+          "diagnosis": "你抓住了挤压突破的方向，但在趋势沿上轨运行中容易过早止盈；改用中轨收盘破位移动离场可多吃主升。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Wide bands, scattered volume: energy near 18"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Band Squeeze",
+        "right": "Breakout Volume",
+        "normal": "SQUEEZE RELEASE",
+        "inverted": "ENERGY FADE"
+      }
     },
     "tldr_a9": {
       "hook": "Extreme quiet is not safety; it is stored energy",
@@ -506,7 +518,7 @@
           "Enter only after confirmation: after a squeeze, require a close above the upper band, body of at least 0.8 times ATR14, close in the top quartile of the daily range, volume at least 1.5 times average, and Wilder RSI14 from 55 to 80, then enter next day; alternatively enter on a retest within 10 days into the upper band plus or minus 0.25 times ATR14 that closes holding the upper band. Place the stop 0.5 times ATR14 below the breakout-day upper band",
           "Exit the core on an intraday stop touch, a close below the middle band within 10 days after entry, or after day 10 on a close below the middle band or 2.5 times ATR14 below the highest close since entry. Do not chase RSI above 80 or confirm below 55"
         ],
-        "metrics_threshold": "Green: five-day squeeze followed by a volume-backed upper-band body breakout with RSI14 from 55 to 80. Amber: squeeze only, direction unconfirmed, so observe. Red: close back below the middle band or stop touch. Wilder RSI14 initializes average gain and loss from the first 14 changes, then updates each as thirteen-fourteenths of the prior average plus one-fourteenth of the current gain or loss. Reproducible synthetic blind test, not a real return claim: Python random seeds 0 through 99, each path starting at price 100 in state 0 with 2,520 daily bars. The three-state Markov process has daily drift and volatility pairs of (0.0006, 0.011), (0, 0.009), and (-0.0007, 0.015); each day first switches with 1.2% probability to a uniformly chosen state, then draws a normal return. Open equals prior close, close equals open times the exponential of return, high equals the larger of open and close times exp of the absolute value of N(0, 0.5 times volatility), low equals the smaller times exp of minus that absolute draw, and volume equals exp(N(13.8, 0.55)) times one plus eight times absolute daily return. The first 1,260 bars warm up the model and the last 1,260 are out of sample. Entries follow the five-day squeeze and breakout rules in this lesson on the next day, sized so stop loss equals 1.5% of current equity, with 0.10% cost on entry and exit, maximum holding period of 60 daily bars, and a false breakout defined as a stop touch or a close below the middle band within 10 days after entry. At the 10th percentile there were 56 signals, a 16.1% win rate, average win of 3.89% of equity, average loss of 1.58% of equity, an 80.4% false-breakout rate, median strategy maximum drawdown of 0.00% because most paths had no trades, and median buy-and-hold maximum drawdown of 39.89% on the same paths. Sensitivity: the 5th percentile produced 26 signals, a 19.2% win rate, and a 76.9% false-breakout rate; the 15th percentile produced 77 signals, an 18.2% win rate, and a 77.9% false-breakout rate."
+        "metrics_threshold": "Green: 5-day Bollinger bandwidth <=10th percentile of 252 days followed by a >=1.5x volume close above upper band (body >=0.8x ATR14) with Wilder RSI14 between 55 and 80. Yellow: squeeze without directional breakout—watch only. Red: close back below midline within 10 bars or stop hit at upper band - 0.5x ATR14."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Watchlist it; wait for breakout confirmation",
-              "detail": "Watchlist it; wait for breakout confirmation",
+              "detail": "Watchlist the 5-day <=10th-percentile squeeze without guessing direction—compression signals energy, not bias.",
               "return_pct": 1.0,
               "drawdown_pct": 1.0,
               "feedback": "Prepare during the coiling phase; do not guess direction"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small position, strict stop",
-              "detail": "Small position, strict stop",
+              "detail": "Keep any early probe tiny behind a tight stop (<=1.5% risk) in case the breakout fires the other way.",
               "return_pct": 3.0,
               "drawdown_pct": 3.0,
               "feedback": "The payoff favors you, but direction is still unknown"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Bored, so bet the farm on a direction",
-              "detail": "Bored, so bet the farm on a direction",
+              "detail": "Get impatient inside a flat squeeze and bet full size on a coin-flip direction.",
               "return_pct": -9.0,
               "drawdown_pct": 14.0,
               "feedback": "Guess the squeeze direction wrong and the blast hits you"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Scale into the core after confirmation",
-              "detail": "Scale into the core after confirmation",
+              "detail": "Scale into the core next open after a >=1.5x volume breakout (body >=0.8x ATR14) with RSI between 55 and 80.",
               "return_pct": 12.0,
               "drawdown_pct": 3.0,
               "feedback": "The main advance has launched; hold with the trend"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Follow the breakout with added size",
-              "detail": "Follow the breakout with added size",
+              "detail": "Add speculative momentum size as bands flare open, anchoring the stop at upper band - 0.5x ATR14.",
               "return_pct": 18.0,
               "drawdown_pct": 4.0,
               "feedback": "The spring releases; the payoff is at its best"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "It is overbought; short against the trend",
-              "detail": "It is overbought; short against the trend",
+              "detail": "Short an expanding breakout just because RSI looks overbought, stepping in front of a volatility expansion.",
               "return_pct": -16.0,
               "drawdown_pct": 22.0,
               "feedback": "Shorting pinned overbought gets accounts wiped out in sequence"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold; exit below the middle band",
-              "detail": "Hold; exit below the middle band",
+              "detail": "Ride the upper-band trend in the core until a close breaks the midline or trails 2.5x ATR14 off the peak.",
               "return_pct": 10.0,
               "drawdown_pct": 2.0,
               "feedback": "Let profits run, with discipline guarding the base"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add on a pullback to the middle band",
-              "detail": "Add on a pullback to the middle band",
+              "detail": "Add a small speculative tranche on a calm midline pullback while raising stops to lock gains.",
               "return_pct": 14.0,
               "drawdown_pct": 3.0,
               "feedback": "Pullbacks in a strong trend are opportunities"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "It has risen too much; short big",
-              "detail": "It has risen too much; short big",
+              "detail": "Short heavily into a pinned-overbought trend thinking it rose too far, getting run over by momentum.",
               "return_pct": -18.0,
               "drawdown_pct": 25.0,
               "feedback": "Fighting the direction of the spring's release"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Trade with the squeeze breakout and you beat countertrend overbought shorts.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+            "title": "Volatility-Squeeze Gatekeeper",
+            "diagnosis": "You waited calmly through the <=10th-percentile squeeze, entered on volume breakout confirmation, and trailed the midline."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+            "title": "Barbell Strategist",
+            "diagnosis": "You let the squeeze show its hand, scaled aggressively into band expansion, and added on a calm midline pullback."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+            "title": "Overbought-Top Fader",
+            "diagnosis": "Gambling inside flat bands and shorting pinned-overbought breakouts fought volatility expansion head-on."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+            "title": "Developing Momentum Trader",
+            "diagnosis": "You caught the breakout direction but took profit early; trailing closes against the midline captures the full trend tail."
           }
         }
       }
@@ -775,7 +787,7 @@
       },
       {
         "id": "m04_l04_q3",
-        "scenario": "Overbought stays pinned in a strong trend. What now?",
+        "scenario": "Oscillators stay pinned in overbought territory during a strong uptrend. How should you respond?",
         "options": [
           "Short blindly",
           "Hold with the trend, never against it",
@@ -796,7 +808,7 @@
       },
       {
         "id": "m04_l04_fc2",
-        "front": "A big volume candle punches through the upper band. What now?",
+        "front": "A high-volume candle breaks above the upper Bollinger Band after a tight squeeze. How do you respond?",
         "back_answer": "The main advance has launched; follow it",
         "back_mnemonic": "Break up, ride it fast",
         "back_action": "Scale in; stop below the breakout candle's low"

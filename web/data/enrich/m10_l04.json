@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "立刻触发熔断停单",
-            "detail": "立刻触发熔断停单",
+            "detail": "监测到发单速率暴增与状态不匹配，毫秒级触发独立熔断停发一切新单，先把血止住。",
             "return_pct": -2.0,
             "drawdown_pct": 2.0,
             "feedback": "先关阀门再查漏。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "停单并全部撤单核查",
-            "detail": "停单并全部撤单核查",
+            "detail": "停发新单同步下发全量撤单并逐笔等待券商回报对账，将乌龙损失锁死在极小范围。",
             "return_pct": -1.0,
             "drawdown_pct": 2.0,
             "feedback": "损失锁在小范围。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "再观察几分钟看看",
-            "detail": "再观察几分钟看看",
+            "detail": "机器每秒发单成千上万却选择“再观察几分钟”，眼睁睁看失控循环几十分钟烧毁账户。",
             "return_pct": -40.0,
             "drawdown_pct": 45.0,
             "feedback": "机器不会自己停。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "全集群版本核对后再启",
-            "detail": "全集群版本核对后再启",
+            "detail": "全面核对集群每一台服务器代码哈希、订单幂等键与持仓对账，差异清零并双人授权才重启。",
             "return_pct": 2.0,
             "drawdown_pct": 1.0,
             "feedback": "一台漏网，全屋遭殃。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小额灰度重新上线",
-            "detail": "小额灰度重新上线",
+            "detail": "全量复核通过后先以≤净值1%灰度额度重新上线验证回报与对账，确认无误再分步放大。",
             "return_pct": 5.0,
             "drawdown_pct": 2.0,
             "feedback": "先小水流试阀门。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "直接全量恢复交易",
-            "detail": "直接全量恢复交易",
+            "detail": "未排查其余节点便急于全量恢复交易，同一个漏部署漏洞瞬间触发第二次失控爆管。",
             "return_pct": -25.0,
             "drawdown_pct": 30.0,
             "feedback": "同一个坑跳两次。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "三道阀门全部装上",
-            "detail": "三道阀门全部装上",
+            "detail": "在策略与柜台间部署四层独立前置风控网关（单笔≤2%、价偏≤1%、日亏≤3%熔断、心跳断线撤单）。",
             "return_pct": 4.0,
             "drawdown_pct": 1.0,
             "feedback": "睡得着觉的系统。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "阀门加灰度发布",
-            "detail": "阀门加灰度发布",
+            "detail": "把四层硬风控网关、混沌断线演练与1%灰度发布结合，既追求策略收益又把爆仓路径物理封死。",
             "return_pct": 7.0,
             "drawdown_pct": 2.0,
             "feedback": "赚钱和保命都要。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "嫌慢继续直通柜台",
-            "detail": "嫌慢继续直通柜台",
+            "detail": "嫌前置风控增加微秒延迟坚持策略直通柜台，等于在生产环境埋下一颗随时引爆的定时炸弹。",
             "return_pct": -35.0,
             "drawdown_pct": 40.0,
             "feedback": "下次爆管更惨。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "阀门熔断把灭顶之灾锁成小事故。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "前置阀门守门人",
+          "diagnosis": "异常发单瞬间触发独立熔断，全集群核对版本对账清零后才重启，并装齐四层前置风控网关，彻底杜绝骑士资本惨案。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "风控网关哑铃猎手",
+          "diagnosis": "你秒级停单全撤锁住损失、1%小额灰度验阀门再放大，用四层网关加混沌演练同时守住系统效率与账户性命。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "裸奔直通柜台赌徒",
+          "diagnosis": "订单循环暴增竟“再观察几分钟”、没查集群就全量重启，还嫌慢拆除前置网关直通柜台；没有独立熔断的自动化就是炸弹。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "实盘工程进阶者",
+          "diagnosis": "你知道要装熔断开关，但在灰度验证和全集群版本核对上略显急躁；牢记恢复交易必须对账清零且双人授权。"
         }
       }
     }
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Trigger kill switch now",
-              "detail": "Trigger kill switch now",
+              "detail": "Fire the independent kill switch in milliseconds on abnormal order velocity and state mismatch, halting all new orders.",
               "return_pct": -2.0,
               "drawdown_pct": 2.0,
               "feedback": "Shut the valve, then find the leak."
@@ -602,16 +602,16 @@
               "id": "B",
               "style": "barbell",
               "label": "Stop, cancel all, reconcile",
-              "detail": "Stop, cancel all, reconcile",
+              "detail": "Stop new orders, cancel all cancellable quotes, and reconcile every broker fill to contain the glitch tightly.",
               "return_pct": -1.0,
               "drawdown_pct": 2.0,
-              "feedback": "Loss stays contained."
+              "feedback": "Exposure stays tightly contained inside pre-trade guardrails."
             },
             {
               "id": "C",
               "style": "degen",
               "label": "Watch a few more minutes",
-              "detail": "Watch a few more minutes",
+              "detail": "Wait a few minutes to watch while a runaway machine loop sends thousands of erroneous fills per second.",
               "return_pct": -40.0,
               "drawdown_pct": 45.0,
               "feedback": "Machines do not stop themselves."
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Verify every version before restart",
-              "detail": "Verify every version before restart",
+              "detail": "Audit every server version hash, idempotency key, and broker reconciliation to zero diff with two-person signoff before restart.",
               "return_pct": 2.0,
               "drawdown_pct": 1.0,
               "feedback": "One missed machine floods the house."
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Restart small and gradual",
-              "detail": "Restart small and gradual",
+              "detail": "Restart through a <=1%-of-net-worth canary budget first, verifying fill states before staged scaling.",
               "return_pct": 5.0,
               "drawdown_pct": 2.0,
               "feedback": "Test the valve at low flow."
@@ -662,10 +662,10 @@
               "id": "C",
               "style": "degen",
               "label": "Restore full trading at once",
-              "detail": "Restore full trading at once",
+              "detail": "Restore full trading immediately without checking every node, triggering the exact same failure a second time.",
               "return_pct": -25.0,
               "drawdown_pct": 30.0,
-              "feedback": "Same pit, second fall."
+              "feedback": "Rushing back online repeats the exact same execution failure."
             }
           ]
         },
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Install all three valves",
-              "detail": "Install all three valves",
+              "detail": "Install all four fail-closed gateway layers (2% order cap, 1% price collar, 3% daily kill line, 3-second heartbeat cancel).",
               "return_pct": 4.0,
               "drawdown_pct": 1.0,
               "feedback": "A system you can sleep on."
@@ -704,16 +704,16 @@
               "id": "B",
               "style": "barbell",
               "label": "Valves plus gradual rollout",
-              "detail": "Valves plus gradual rollout",
+              "detail": "Combine independent gateway valves, chaos testing, and 1% canary rollouts to protect both compounding and survival.",
               "return_pct": 7.0,
               "drawdown_pct": 2.0,
-              "feedback": "Profit and survival both."
+              "feedback": "Capital stays protected and the system returns cleanly after verification."
             },
             {
               "id": "C",
               "style": "degen",
               "label": "Stay direct for speed",
-              "detail": "Stay direct for speed",
+              "detail": "Bypass the gateway for raw speed, leaving a ticking time bomb wired directly to the exchange.",
               "return_pct": -35.0,
               "drawdown_pct": 40.0,
               "feedback": "Next burst will be worse."
@@ -730,20 +730,20 @@
         "what_actually_happened": "Valves and kill switches shrink disasters into incidents.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+            "title": "Risk-Gateway Gatekeeper",
+            "diagnosis": "You fired the kill switch immediately, verified every server hash before restarting, and installed all four fail-closed gateway layers."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Instant cancel-all containment, 1% canary rollouts, and chaos-tested pre-trade valves protected both speed and survival."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+            "title": "Direct-Access Gambler",
+            "diagnosis": "Waiting minutes during an order loop, restarting unverified nodes, and removing gateways for speed recreated Knight Capital."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+            "title": "Developing Live-Systems Engineer",
+            "diagnosis": "You built kill switches well, though rollout discipline hurried; require zero reconciliation diff and two-person restart signoff."
           }
         }
       }
@@ -775,7 +775,7 @@
       },
       {
         "id": "m10_l04_q3",
-        "scenario": "Daily drawdown breaches the line. Do what?",
+        "scenario": "Daily drawdown breaches your automated risk limit. What must the system do?",
         "options": [
           "Add to recover",
           "Kill switch: stop and cancel",
@@ -789,7 +789,7 @@
     "flashcards": [
       {
         "id": "m10_l04_fc1",
-        "front": "Orders looping abnormally. First move?",
+        "front": "Automated orders start looping abnormally in production. What is your first action?",
         "back_answer": "Kill switch now; investigate after.",
         "back_mnemonic": "Kill switch on, losses fade",
         "back_action": "Stop and cancel; cap the loss"

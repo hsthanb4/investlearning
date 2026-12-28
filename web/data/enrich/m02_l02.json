@@ -10,7 +10,7 @@
       {
         "plain": "每个交易日降价有上限",
         "term": "涨跌停板",
-        "role": "每项规则须记录交易所、规则名称、生效日、版本和核对日；本课于2026年12月27日核对：通常主板普通股票为正负10%、主板ST股票为正负5%，创业板和科创板为正负20%，北交所为正负30%；创业板、科创板和北交所风险警示股票通常不另设主板式5%限制。主板、创业板和科创板新股上市前5个交易日通常不设涨跌幅限制，北交所新股上市首日通常不设限制，之后恢复各板块限制。规则版本变化时旧参数停用并复核"
+        "role": "通常主板普通股票为正负10%、主板ST股票为正负5%，创业板和科创板为正负20%，北交所为正负30%；新股上市初期（主板/创业板/科创板前5个交易日、北交所首日）通常不设涨跌幅限制。一旦跌停封死买盘归零，流动性会瞬间蒸发，交易前务必按交易所最新现行规则核对。"
       },
       {
         "plain": "没人接手，铁门堵死",
@@ -70,7 +70,12 @@
         },
         "note": "单股严守20%上限并预置股指期货/期权对冲，极端封板也能稳住净值生命线"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "单股重仓暴露",
+      "middle": "对冲缓冲保护",
+      "right": "极端回撤净冲击"
+    }
   },
   "tldr_a9": {
     "hook": "跌停不是止损线，是锁死你的铁门。",
@@ -81,11 +86,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "仓位上限按核心仓与投机仓合并计算：单只股票不超过总净值20%，单一行业不超过总净值25%，底仓分散至少5个行业；旧仓与当日T+1新仓分别记录可卖数量。跌停占比09:25冻结分母：沪深北全部A股中已有有效昨收、开盘前未全天停牌且处于涨跌幅限制期者，含ST和各板块，剔除无限制新股窗口及无有效昨收退市整理股。盘中新停牌仍留分母且分子记0，开盘前停牌后复牌次日才纳入，无成交股留分母。分子只认交易所官方跌停价且卖一封单大于0；除息、配股、送转先形成除权除息参考价。队列模型：前方队列A只包括本人卖单提交前已排队的他人卖单，不含本人订单Q及提交后新增卖单；提交后跌停价累计成交量为V，超出量为max(V-A,0)。50%与25%仅为待验证规划上限：须用带时间戳逐笔委托和成交历史，按板块、A除以Q的排位、打开时长、撤单率和封单变化分层回测，报告样本量、实际成交比例及95%置信区间；规划折扣取置信区间下界且分别不超过50%和25%，任一分层样本少于100个事件或区间无法估计时按0%成交规划。V未超过A或队列无法确认时预计成交量为0",
-        "贝塔回归口径固定：以最近120个共同交易日15:00同步收盘价计算组合股票袖套与候选指数日收益。组合按每日开盘前持仓权重计算并含当日买卖和现金拖累；指数用全收益口径；个股和指数均做分红、送转和配股复权。现金利率用当日可得7天逆回购年化利率除以252，组合与指数收益均扣同一日现金利率。停牌、缺价或全天封死且无成交时不前向填充，该日标记不可用并剔除配对样本；有效样本少于100日不得估计。重叠持仓只按实际市值计一次。收益在正负5个标准差截尾，原始贝塔按三分之二原始值加三分之一的1收缩并限制在0至2。目标贝塔为组合贝塔乘覆盖率，黄灯25%、红灯50%、跌停占比超过5%最高75%；选残差跟踪误差最低指数，单指数残差超过8%或指数间贝塔差超过0.20时拆至两个指数，权重各0至100%且合计100%，加权贝塔误差不超过0.03，残差预算不超过8%。实际覆盖率偏离目标超过5个百分点、组合贝塔变化超过0.05或名义本金偏离超过5%时再平衡。截至2026年12月27日核对，中金所股指期货开盘集合竞价为09:25至09:30，其中09:25至09:29申报、09:29至09:30撮合，连续竞价为09:30至11:30和13:00至15:00，无夜盘；须记录合约规则版本、保证金标准生效日和核对日。长假前须按反向跳涨10%预存保证金并确认节后资金划转截止时间，不依赖卖股补保证金；节后期货集合竞价偏离可比现货指示超过1.5%、接近期货涨跌停或深度不足时不用市价单追赶，改用限价分批并保留预建对冲。红灯在封板后出现时限价分三批、间隔至少5分钟，贴水超过1.5%暂停；现金储备不低于期货名义本金20%",
-        "期权下单前逐指数核验上市状态、合约乘数、行权方式、结算方式、持仓限额、开仓限制、到期日和规则版本，并记录核对日；未完成核验时95%行权价和流动性门槛不视为可执行。沪深300与中证1000股指期权通常为欧式、现金结算、每点100元；中证500通常经ETF期权表达，通常为美式、实物交割、每张对应10000份ETF，须另计ETF跟踪误差和交割资金。账户持仓限额、单日开仓限制和适当性权限以交易所及开户机构当期核定为准。只买限定亏损看跌期权，指数与期货对冲指数一致；不同指数须计算新增残差，合计预算不超过8%且权利金上限减半。单次权利金不超过总净值0.75%，12个月累计不超过1.5%，到期30至60天；95%行权价以入场现货指数为基准，ETF期权须先换算标的比例。合约未平仓量至少1000张、前一交易日成交量至少500张、买卖价差不超过中间价5%且不超过2个最小价位、报价延迟不超过1分钟"
+        "硬限单股与行业集中度：核心与投机合并单股≤总净值20%、单行业≤25%、底仓分散≥5个行业；T+1新旧仓分开记账，跌停封死且卖一排队未消化前，预计成交率按保守下界（无验证按0%）规划，不幻想涨停打开必能卖出。",
+        "用股指期货动态对冲贝塔：按近120日同步收益回归组合贝塔（收缩截断至0–2），全市场跌停占比1%–5%预建25%贝塔覆盖，>5%或持仓封死补至50%（最高75%）；期货保证金现金储备≥名义本金20%，贴水超1.5%暂停追空，长假前预留10%反向跳涨保证金。",
+        "用限定亏损指数看跌护尾部：优先选与组合匹配度最高的欧式现金结算指数期权（或换算ETF期权），单次权利金≤净值0.75%、12个月累计≤1.5%，选30–60天到期、约95%虚值行权价，要求未平仓≥1000张、日量≥500张、价差≤5%。"
       ],
-      "metrics_threshold": "绿灯：单股不超过20%、冻结池跌停占比低于1%且旧仓可成交。黄灯：占比1%至5%或队列增厚，停止补仓并预建25%贝塔覆盖。红灯：持仓封死或占比超过5%连续3分钟，补至50%覆盖，最高75%。合成压力情景：100元连续7个交易日跌停至约47.8元，跌52.2%；20%仓位损失10.4个百分点，50%仓位损失26.1个百分点。历史案例为2020年2月3日春节假期后首个交易日。来源注：路透2020年2月3日报道超过2500只中国上市股票触及10%跌停，上证指数收于2746.61点、跌7.72%，转载链接为https://www.nasdaq.com/articles/china-shares-plunge-nearly-8-as-coronavirus-fears-grow-2020-02-03；该报道未公布冻结分母和逐股筛选口径，因此只作广度背景，不冒充本课09:25冻结池占比。沪深300当日跌约7.9%。教学组合假设核心股票敞口占总净值64%、贝塔1.0、封死持仓成交率0%，未对冲损失约5.06个百分点；节前预建50%贝塔覆盖对应期货名义本金约32%总净值，对冲收益约2.53个百分点，净损失约2.53个百分点，20%保证金储备为6.4%总净值。基差、滑点和个股残差未计入。板块涨跌幅、ST处理、新股窗口、期货时段和保证金规则均须保存生效日、规则版本与核对日；版本变化即触发复核。"
+      "metrics_threshold": "绿灯：单股≤20%、全市场跌停占比<1%且持仓流动正常。黄灯：跌停占比1%–5%，停补仓并预建25%贝塔对冲。红灯：持仓封跌停或跌停占比>5%持续3分钟，补至50%–75%对冲；保证金现金低于期货名义20%立即降敞口。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +177,7 @@
             "id": "A",
             "style": "core",
             "label": "减仓至单股20%内并对冲",
-            "detail": "减仓至单股20%内并对冲",
+            "detail": "封板前果断减至单股≤20%铁律并启动25%–50%股指期货贝塔对冲，不赌收盘反抽。",
             "return_pct": -2.0,
             "drawdown_pct": 3.0,
             "feedback": "先保流动性，底仓不被锁死。"
@@ -181,7 +186,7 @@
             "id": "B",
             "style": "barbell",
             "label": "买看跌期权保险护底仓",
-            "detail": "买看跌期权保险护底仓",
+            "detail": "趁流动性尚未冰冻用≤0.75%净值买限定亏损看跌期权，锁住隔夜连续跌停尾部。",
             "return_pct": 3.0,
             "drawdown_pct": 2.0,
             "feedback": "小保费换尾部保护，赔率极佳。"
@@ -190,7 +195,7 @@
             "id": "C",
             "style": "degen",
             "label": "跌停附近补仓摊成本",
-            "detail": "跌停附近补仓摊成本",
+            "detail": "在跌停板上方盲目补仓摊平，把单股暴露推过红线且受T+1锁死无法脱身。",
             "return_pct": -10.0,
             "drawdown_pct": 15.0,
             "feedback": "补进去的钱明天一起被锁死。"
@@ -223,7 +228,7 @@
             "id": "A",
             "style": "core",
             "label": "期货做空对冲系统风险",
-            "detail": "期货做空对冲系统风险",
+            "detail": "现货封死卖不出时用股指期货补足50%–75%贝塔对冲，留足≥20%名义现金防追保。",
             "return_pct": 1.0,
             "drawdown_pct": 4.0,
             "feedback": "现货锁死时用衍生品替换流动性。"
@@ -232,7 +237,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓空期货博恐慌延续",
-            "detail": "小仓空期货博恐慌延续",
+            "detail": "用小额投机仓做空对应指数期货对冲恐慌蔓延，贴水超1.5%立即停追防基差反咬。",
             "return_pct": 8.0,
             "drawdown_pct": 3.0,
             "feedback": "对冲仓同时成为非对称收益来源。"
@@ -241,7 +246,7 @@
             "id": "C",
             "style": "degen",
             "label": "砸未跌停白马补保证金",
-            "detail": "砸未跌停白马补保证金",
+            "detail": "被迫贱卖账上尚有流动性的优质白马补保证金，陷入踩踏式流动性螺旋。",
             "return_pct": -14.0,
             "drawdown_pct": 20.0,
             "feedback": "被迫贱卖好资产，恐慌自我传染。"
@@ -274,7 +279,7 @@
             "id": "A",
             "style": "core",
             "label": "分批恢复底仓严控单股",
-            "detail": "分批恢复底仓严控单股",
+            "detail": "确认开板30分钟不回封、封单降≥70%且放量换手后，分批回补并死守单股≤20%。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "流动性回来才谈价值，仓位仍守铁律。"
@@ -283,7 +288,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓博超跌反弹设止损",
-            "detail": "小仓博超跌反弹设止损",
+            "detail": "仅用≤5%投机仓分两批博超跌反弹，止损紧贴开板最低价下方防二次封板。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "打开跌停后的赔率远好于封板补仓。"
@@ -292,7 +297,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓抄底想一次回本",
-            "detail": "满仓抄底想一次回本",
+            "detail": "刚开板便满仓一把梭想一次回本，忽视二次回封风险再吃连续无量跌停。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "二次封板风险未除，满仓再被锁。"
@@ -309,20 +314,20 @@
       "what_actually_happened": "哑铃纪律靠仓位上限与对冲活过锁死期，情绪补仓把回撤变成灭顶之灾。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "流动性风控守门人",
+          "diagnosis": "你死守单股≤20%铁律，封跌停时用股指期货替代流动对冲系统风险，开板放量后才从容重建底仓。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "冰冻对冲哑铃猎手",
+          "diagnosis": "跌停前你提前买看跌保险、封板中用期货对冲恐慌、开板换手后小仓博反弹，把流动性黑洞化险为夷。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "跌停飞刀赌徒",
+          "diagnosis": "跌停附近逆势摊平又砸白马补保证金，刚开板便满仓想翻本；永远先锁单股≤20%与期货保证金20%现金垫。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "极端风控进阶者",
+          "diagnosis": "你明白跌停板流动性枯竭的危险，但对冲时机略晚一步；在跌停占比1%–5%黄灯期即预建25%对冲更从容。"
         }
       }
     }
@@ -431,7 +436,7 @@
         {
           "plain": "A daily cap on price cuts",
           "term": "Daily price limit",
-          "role": "Record the exchange, rule name, effective date, version, and verification date for every limit. Checked on December 27, 2026: normal main-board shares are usually limited to plus or minus 10% and main-board ST shares to 5%, while ChiNext and STAR Market shares are usually 20% and Beijing Stock Exchange shares 30%. Risk-warning shares on ChiNext, STAR, and Beijing usually do not receive a separate main-board-style 5% limit. New listings on the main board, ChiNext, and STAR usually have no price limit for the first five trading sessions, while Beijing new listings usually have no limit on the first session, after which board limits apply. Any rule-version change retires old parameters pending recheck"
+          "role": "Main-board shares generally face +/-10% daily limits (+/-5% for ST shares), ChiNext and STAR Market +/-20%, and the Beijing Stock Exchange +/-30%, with no limits during initial IPO sessions (first 5 sessions on Main/ChiNext/STAR; day 1 on Beijing). Once a stock locks limit-down, bids vanish—always verify current exchange limits before trading."
         },
         {
           "plain": "No takers and a jammed gate",
@@ -491,7 +496,12 @@
           },
           "note": "Holding every name under 20% with pre-positioned index hedges preserves equity even in locked selloffs"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Single-Stock Weight",
+        "middle": "Hedge Cushion",
+        "right": "Net Drawdown Hit"
+      }
     },
     "tldr_a9": {
       "hook": "A limit-down is not a stop-loss. It is a locked iron door.",
@@ -502,11 +512,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Apply caps across core and tactical sleeves combined: one stock at most 20% of net worth, one sector at most 25%, at least five sectors, with sellable older shares recorded separately from T+1-locked shares bought today. Freeze breadth denominator at 09:25 across Shanghai, Shenzhen, and Beijing A-shares with valid prior close, not suspended before the open, and subject to price limits, including ST shares; exclude no-limit listing windows and delisting shares without valid prior close. Intraday suspensions stay in the denominator with numerator zero, pre-open suspensions resumed intraday enter next session, and no-trade shares remain in the denominator. Numerator shares must trade at the exchange-published limit-down price with positive sealed sell queue; dividends, rights issues, and splits first create an ex-rights reference price. Queue ahead A includes only sell orders queued before your order Q, excluding Q and later sell orders; V is cumulative traded volume at the limit price after submission and excess volume is max(V-A, 0). The 50% and 25% haircuts are unvalidated planning caps: backtest them on timestamped order and trade history stratified by board, A divided by Q queue position, opening duration, cancellation rate, and seal change, reporting sample size, realized fill fraction, and 95% confidence interval. Use the interval lower bound, capped at 50% or 25% respectively; plan on 0% fill when a stratum has fewer than 100 events or no estimable interval. Estimated fill is zero when V does not exceed A or queue position cannot be confirmed",
-          "Fix the beta regression exactly: use the latest 120 common trading days and synchronized 15:00 closes for the portfolio equity sleeve and each candidate index. Portfolio return uses start-of-day holdings weights and includes intraday trades and cash drag; index return is total return; stocks and indices are adjusted for dividends, splits, and rights issues. Subtract the same daily cash rate, the annualized seven-day reverse-repo rate divided by 252, from both returns. Do not forward-fill suspended, missing, or all-day sealed no-trade prices; mark that portfolio day unusable and drop the paired observation, and do not estimate beta with fewer than 100 valid days. Overlapping index membership never double-counts a holding; count actual market value once. Winsorize returns at five standard deviations, shrink raw beta as two-thirds raw plus one-third of 1.0, and cap between 0 and 2. Target beta equals portfolio beta times coverage: 25% on yellow, 50% on red, and at most 75% when breadth exceeds 5%. Choose the lowest residual-tracking-error index; split across two indices when one exceeds 8% or index betas differ by more than 0.20, with weights each 0% to 100%, summing to 100%, weighted beta within 0.03 of target, and residual budget at most 8%. Rebalance when coverage drifts more than five percentage points, beta changes by more than 0.05, or notional drifts by more than 5%. Checked on December 27, 2026, CFFEX index futures use an opening call auction from 09:25 to 09:30, with order entry from 09:25 to 09:29 and matching from 09:29 to 09:30, continuous trading from 09:30 to 11:30 and 13:00 to 15:00, and no night session; record contract-rule version, margin-standard effective date, and verification date. Before a long holiday, prefund margin for an adverse 10% futures gap and confirm the post-holiday funding deadline; never rely on selling shares to meet a margin call. If post-holiday futures auction pricing deviates more than 1.5% from a comparable spot indication, approaches the futures limit, or lacks depth, retain the pre-positioned hedge and use staged limit orders rather than market orders. If red appears after sealing, use three limit tranches at least five minutes apart and pause above 1.5% discount. Hold cash of at least 20% of futures notional",
-          "Before ordering puts, verify for each permitted index the listed status, contract multiplier, exercise style, settlement method, position limits, opening restrictions, expiry, and rule version, and record the verification date; until then, the 95% strike and liquidity gates are not executable assumptions. CSI 300 and CSI 1000 index options are usually European-style, cash-settled, and 100 yuan per point; CSI 500 exposure is usually expressed through ETF options, usually American-style and physically settled at 10,000 ETF units per contract, requiring separate tracking-error and delivery-cash accounting. Account position limits, daily opening limits, and suitability permissions follow current exchange and broker determinations. Buy defined-loss puts on the same index selected for futures hedging. For a mismatched index, count added residual risk inside the 8% budget and halve the premium cap or abstain. Premium is at most 0.75% of net worth per episode and 1.5% over 12 months, expiry 30 to 60 days, strike nearest 95% of spot index, with ETF options converted to index-equivalent exposure first. Require open interest at least 1,000 contracts, prior-session volume at least 500, spread no wider than 5% of midpoint or two ticks, and quote delay no greater than one minute"
+          "Cap concentration across core and speculative sleeves: max 20% of net worth per stock, 25% per sector, and at least 5 sectors; track T+1 sellable shares separately. When locked limit-down, budget zero fill until queue clearance is verified.",
+          "Hedge portfolio beta with index futures: estimate shrunk beta over 120 synced sessions (clipped 0–2), pre-hedging 25% beta when limit-downs hit 1%–5% of the market and 50%–75% above 5% or on a locked holding. Hold >=20% of futures notional in cash buffer and pause chasing when basis discount exceeds 1.5%.",
+          "Guard crash tails with defined-loss index puts: match the hedged index (or adjusted ETF option), capping premium at 0.75% per roll and 1.5% over 12 months. Target 30–60 DTE near 95% moneyness with open interest >=1,000, daily volume >=500, and bid-ask spread <=5%."
         ],
-        "metrics_threshold": "Green: one stock at most 20%, frozen-universe breadth below 1%, and older holdings tradable. Yellow: breadth 1% to 5% or thickening queue, stop averaging down and pre-position 25% beta coverage. Red: a holding is sealed or breadth exceeds 5% for three consecutive minutes, complete 50% coverage and at most 75% if breadth expands. Synthetic stress: 100 falls through seven limit-down sessions to about 47.8, down 52.2%; a 20% position costs 10.4 percentage points and a 50% position costs 26.1 points. Historical case, February 3, 2020, the first session after the Lunar New Year holiday. Source note: Reuters reported that day that more than 2,500 Chinese listed stocks hit the 10% daily limit and the Shanghai Composite closed at 2,746.61, down 7.72%; republication: https://www.nasdaq.com/articles/china-shares-plunge-nearly-8-as-coronavirus-fears-grow-2020-02-03. Reuters did not publish the frozen denominator or stock-by-stock screening universe, so the count is breadth background rather than the 09:25 frozen-universe ratio in this lesson. CSI 300 fell about 7.9%. A teaching portfolio with 64% core equity exposure, beta 1.0, and 0% assumed fill on sealed holdings loses about 5.06 percentage points unhedged. Pre-positioned 50% beta coverage implies futures notional near 32% of net worth, hedge gain near 2.53 points, net loss near 2.53 points, and a 20% margin reserve equal to 6.4% of net worth, excluding basis, slippage, and residual losses. Store effective dates, rule versions, and verification dates for board limits, ST treatment, new-listing windows, futures sessions, and margin rules; any version change triggers recheck."
+        "metrics_threshold": "Green: single stock <=20%, market limit-downs <1%, normal liquidity. Yellow: 1%–5% limit-downs—stop adding and stage 25% beta hedge. Red: holding locked limit-down or >5% market limit-downs for 3 minutes—scale hedge to 50%–75%; cut exposure if margin cash falls below 20% of futures notional."
       },
       "spec_20": {
         "title": "The 20% Controlled High-Payoff Speculative Sleeve",
@@ -593,7 +603,7 @@
               "id": "A",
               "style": "core",
               "label": "Trim to 20% per name and hedge",
-              "detail": "Trim to 20% per name and hedge",
+              "detail": "Trim every name back inside the 20% single-stock cap before lock-in and stage a 25%–50% index-futures hedge.",
               "return_pct": -2.0,
               "drawdown_pct": 3.0,
               "feedback": "Liquidity first; the core never gets locked in."
@@ -602,7 +612,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Buy put insurance for the core",
-              "detail": "Buy put insurance for the core",
+              "detail": "Buy defined-loss index puts (<=0.75% net worth) while liquidity remains open to cap multi-day limit-down tails.",
               "return_pct": 3.0,
               "drawdown_pct": 2.0,
               "feedback": "A small premium buys tail protection at excellent odds."
@@ -611,7 +621,7 @@
               "id": "C",
               "style": "degen",
               "label": "Average down near limit-down",
-              "detail": "Average down near limit-down",
+              "detail": "Average down near limit-down, breaching concentration limits and getting trapped under T+1 rules.",
               "return_pct": -10.0,
               "drawdown_pct": 15.0,
               "feedback": "Tomorrow, the new money gets locked in too."
@@ -644,7 +654,7 @@
               "id": "A",
               "style": "core",
               "label": "Short futures to hedge systemic risk",
-              "detail": "Short futures to hedge systemic risk",
+              "detail": "Substitute liquidity with index futures up to 50%–75% beta coverage while keeping >=20% notional cash buffer.",
               "return_pct": 1.0,
               "drawdown_pct": 4.0,
               "feedback": "When cash is frozen, derivatives replace its liquidity."
@@ -653,7 +663,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small futures short on panic continuation",
-              "detail": "Small futures short on panic continuation",
+              "detail": "Run a small speculative index-futures short for panic continuation, pausing if basis discount exceeds 1.5%.",
               "return_pct": 8.0,
               "drawdown_pct": 3.0,
               "feedback": "The hedge sleeve becomes an asymmetric return source."
@@ -662,7 +672,7 @@
               "id": "C",
               "style": "degen",
               "label": "Dump unlocked blue chips for margin",
-              "detail": "Dump unlocked blue chips for margin",
+              "detail": "Dump unlocked quality blue chips at fire-sale prices to meet margin, feeding a forced-liquidation spiral.",
               "return_pct": -14.0,
               "drawdown_pct": 20.0,
               "feedback": "Forced sales of good assets spread your own panic."
@@ -695,7 +705,7 @@
               "id": "A",
               "style": "core",
               "label": "Rebuild core in clips, cap single names",
-              "detail": "Rebuild core in clips, cap single names",
+              "detail": "Rebuild core in tranches only after 30 minutes unlocked with queue down >=70%, enforcing the 20% single-stock cap.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Value only matters once liquidity returns; caps still rule."
@@ -704,7 +714,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small oversold-rebound trade with a stop",
-              "detail": "Small oversold-rebound trade with a stop",
+              "detail": "Test the oversold bounce in two slices (<=5% net worth) with a hard stop below the unlock low.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Odds after an open are far better than averaging into a seal."
@@ -713,7 +723,7 @@
               "id": "C",
               "style": "degen",
               "label": "Full-size bottom-fish to win it all back",
-              "detail": "Full-size bottom-fish to win it all back",
+              "detail": "Go all-in at the first open to get even fast, risking a re-lock that traps capital all over again.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "A second seal is still possible; full size gets locked again."
@@ -730,20 +740,20 @@
         "what_actually_happened": "Barbell discipline survived the lock-in with caps and hedges; emotional averaging turned drawdown into ruin.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+            "title": "Liquidity-Risk Gatekeeper",
+            "diagnosis": "You enforced the 20% single-stock cap, hedged locked limit-downs with index futures, and waited for confirmed unlock turnover."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Pre-bought puts, futures liquidity substitution, and a disciplined post-unlock bounce trade turned a liquidity freeze into survival."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+            "title": "Falling-Knife Gambler",
+            "diagnosis": "Averaging down into limit-downs and dumping blue chips for margin created a liquidation spiral; lock the 20% cap first."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+            "title": "Developing Tail-Risk Manager",
+            "diagnosis": "You recognized locked-board danger, though hedges arrived slightly late; pre-stage 25% coverage at the 1%–5% yellow zone."
           }
         }
       }
@@ -789,14 +799,14 @@
     "flashcards": [
       {
         "id": "m02_l02_fc1",
-        "front": "Your stock is in a locked limit-down with zero bids. Now what?",
+        "front": "Your stock locks limit-down with zero bids. What is the disciplined move?",
         "back_answer": "You cannot sell; hedge with futures or options at once.",
         "back_mnemonic": "Limit-down locks the door",
         "back_action": "Start the hedge; no averaging down"
       },
       {
         "id": "m02_l02_fc2",
-        "front": "One stock is already 35% of your portfolio. Now what?",
+        "front": "A single stock has grown to 35% of your portfolio. How do you fix it?",
         "back_answer": "It breaks the 20% iron rule; trim back under 20% now.",
         "back_mnemonic": "Cap one stock at twenty percent",
         "back_action": "Trim in clips and diversify across sectors"

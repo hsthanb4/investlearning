@@ -81,11 +81,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "双语逐项一致、先分清结构再过门槛：中文与英文底仓和投机仓的标题、3条底仓行动、绿灯门槛、2类投机设置、风险上限与失效触发逐项对应，数字和结论一致；冲突时以更严格版本为准。现金要约收购须核查最低交存条件、要约期与后续要约期、撤回权截止时点、第二步合并价格与时间；一步现金合并须核查股东批准门槛、不可撤销投票锁定与评估诉讼现金流出。评估权按注册地与步骤分开：以特拉华州为例，已交存并被收购方接受的股份已出售，不再对要约本身主张评估权；未交存股份进入第二步合并时，只有在适用合并类型保留评估权且股东完成法定通知、未投赞成票并持续持有等程序时才可主张，简式合并另有例外。一步现金合并中，异议股东须在投票前提出书面要求、未投赞成票并持续持有至合并生效；上市股份的市场例外通常不适用于现金对价情形，但零碎股现金等例外仍须核对。其他注册地必须查当地公司法、章程与合并协议，不得套用特拉华规则。Twitter为一步合并协议，不是现金要约。底仓还须无融资条件，承诺资金覆盖对价、再融资和费用至少100%且到期日晚于外部截止日30天；关键监管已获批或救济不改变对价与核心资产；投票锁定达到门槛加5个百分点或最低交存已满足；外部截止日至少晚于预计交割90天；反向终止费至少为股权价值3%且保留实际履行救济。任一不满足只能进投机仓或放弃",
-        "按写死公式定仓：同业调整锚价=未受干扰锚价×(1+同业贝塔×锚定日以来同业指数收益)，同业指数上涨时调整项封顶为零；有效折价乘数=max(0.75，(1-基本面折价)×(1-市场压力折价))，压力价=同业调整锚价×有效乘数。两项折价各15%时乘数由0.7225抬回0.75，合并折价恰为25%；只有证据支持的更低压力价可覆盖公式，且不得入核心仓。未受干扰锚价取泄漏或持股披露前最后收盘价，基本面折价0%至15%，市场压力折价5%至15%。同业贝塔用锚定日前2年周五至周五原始总收益，股息再投资并拆股复权，不减无风险利率；同业指数为同全球行业分类标准子行业、市值介于目标公司20%至500%的上市公司等权指数，剔除目标、收购方、已宣布或传闻并购标的与停牌超过四周者，成分锚定日冻结。缺失周整对删除，有效配对少于80周贝塔取1.0；带截距普通最小二乘回归，贝塔截断0.5至1.5。最大股数=总净值1.5%÷(含成本入场价-压力价)，相关交易合计压力损失不超过净值3%",
-        "隐含概率只报区间：交割、加价、降价重谈和破裂设为互斥结果，分别折现并扣除股息、成本、机会成本和税后影响，再做压力价与交割日敏感性。要约收购另设最低交存失败、延长要约期和后续要约期路径；一步合并另设投票失败、评估权诉讼和法院阻止交割路径。单一二元公式不得冒充真实完成概率；入场前写好融资、监管、投票或交存、诉讼、外部截止日和收购方信用退出触发"
+        "先辨交易结构再过底仓硬门槛：现金要约查最低交存、后续要约期与撤回截止；一步现金合并（如Twitter）查股东投票锁定与注册地异议评估权。底仓必须无融资条件（资金覆盖≥100%且晚于外部截止日30天）、关键监管明朗、投票超门槛+5%、外部截止日缓冲≥90天且反向终止费≥3%。",
+        "按同业调整压力价反推最大股数：压力价=未受干扰锚价×(1+同业β×同业跌幅，上涨封顶0)×max(0.75, (1-基本面折价)×(1-市场压力折价))，β按前2年周五总收益回归截断于0.5–1.5；最大股数=净值1.5%÷(含成本入场价-压力价)，相关监管组别合计≤3%。",
+        "用多情景区间替代二元隐含概率：将交割、加价、降价重谈与破裂设为互斥情景，扣股息、交易成本、资金机会成本与税费并做交割延期敏感性；入场前写死融资、监管、投票/交存、诉讼与买方信用退出触发。"
       ],
-      "metrics_threshold": "绿灯：中英文逐项一致、结构确认且底仓门槛全过、单案压力损失≤净值1.5%、相关组别≤3%、扣成本后简单年化利差≥12%。Twitter盲测：2022年4月25日签署54.20美元现金一步合并协议，不是现金要约；4月1日未受干扰价39.31美元，假设4月26日49.68美元成交加0.05美元成本，入场49.73美元，10月27日交割，184天税前净收益4.47美元、收益8.99%、简单年化17.8%，2%机会成本下经济收益3.97美元，24%税率假设下税后约3.40美元；该案不满足底仓门槛。敏感性表固定锚价39.31美元、基本面与市场折价各10%、有效乘数0.81、入场49.73美元、净值100万美元及1.5%损失预算15000美元：同业收益0%时，贝塔0.5、1.0、1.5的压力价均为31.84美元、最多838股；同业收益-4%时压力价依次31.20、30.57、29.93美元，最多809、782、757股；同业收益-8%时压力价依次30.57、29.29、28.02美元，最多782、733、690股。隐含概率敏感性：折现率4%、184天、入场49.73美元，压力价32、36、39.31、42美元对应约84.3%、80.9%、76.6%、71.4%；延迟至364天且未受干扰价39.31美元时约83.3%。"
+      "metrics_threshold": "绿灯：结构核清且底仓融资/监管/投票/外部截止日门槛全过、单案压力损失≤总净值1.5%、相关监管组别≤3%、扣成本简单年化利差≥12%。红灯：融资附条件、反垄断救济不明、反向终止费<3%、外部截止日缓冲<90天或单案压力损失超1.5%，仅限小仓投机或直接放弃。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "小仓买入并分散多案",
-            "detail": "小仓买入并分散多案",
+            "detail": "核清无融资条件、低反垄断阻力与压力破裂价，按单案破裂损≤净值1.5%小仓分散多案。",
             "return_pct": 4.7,
             "drawdown_pct": 2.0,
             "feedback": "赚等待费，仓位与破裂风险匹配。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "适度加仓但设总风险上限",
-            "detail": "适度加仓但设总风险上限",
+            "detail": "在总并购组别压力损≤3%红线内适度提高确定性高案权重，赚取年化约18%等待费。",
             "return_pct": 7.0,
             "drawdown_pct": 5.0,
             "feedback": "赔率可控时才放大。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓杠杆赌必交割",
-            "detail": "满仓杠杆赌必交割",
+            "detail": "只见20元明码要约就满仓加杠杆赌必交割，忽视小赚0.9元、破裂亏5.1元的负偏风险。",
             "return_pct": -26.0,
             "drawdown_pct": 30.0,
             "feedback": "小赚大亏结构下重仓最危险。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "复核风险后持有不加仓",
-            "detail": "复核风险后持有不加仓",
+            "detail": "监管要求补材料致交割延期两个月，先重算年化与同业调整压力价，持仓不盲加。",
             "return_pct": 3.0,
             "drawdown_pct": 4.0,
             "feedback": "延期降低年化，先重算再决定。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "确认无否决信号后小幅加仓",
-            "detail": "确认无否决信号后小幅加仓",
+            "detail": "确认仅为流程延期而非反垄断否决、且压力损失仍在1.5%内后，才小幅加仓扩利差。",
             "return_pct": 8.0,
             "drawdown_pct": 6.0,
             "feedback": "利差扩大来自时间而非破裂才可加。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "越跌越满仓摊低成本",
-            "detail": "越跌越满仓摊低成本",
+            "detail": "把监管审查拖延误当降价大甩卖，越跌越满仓摊平，一旦否决直接重创净值。",
             "return_pct": -18.0,
             "drawdown_pct": 25.0,
             "feedback": "把风险信号误读成便宜。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "完成预受申报等待划转",
-            "detail": "完成预受申报等待划转",
+            "detail": "监管与股东双通过后提前核对券商预受要约截止日，按时完成申报稳收最后1%利差。",
             "return_pct": 1.0,
             "drawdown_pct": 0.5,
             "feedback": "最后一步是流程纪律。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "卖出锁定利润转下一案",
-            "detail": "卖出锁定利润转下一案",
+            "detail": "剩余1%利差不值得继续占用资金与承担交割尾巴风险，直接市价卖出转战下一案。",
             "return_pct": 0.8,
             "drawdown_pct": 0.3,
             "feedback": "剩余收益不值得占用资金。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "忘记申报错过要约价",
-            "detail": "忘记申报错过要约价",
+            "detail": "前面尽调全对却忘记在截止日前申报预受要约，错过20元现金交割白丢全部利差。",
             "return_pct": -5.0,
             "drawdown_pct": 8.0,
             "feedback": "流程失误能吞掉全部利差。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "确定性小利差靠分散与纪律复利，重仓单案会被一次破裂抹掉多年收益。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "并购利差守门人",
+          "diagnosis": "你按破裂损失≤1.5%小仓分散多案，审查延期先复核不盲加，交割前按时完成预受申报稳收确定性利差。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "特殊情况哑铃猎手",
+          "diagnosis": "你在确认无否决信号时小幅捕捉延期扩大的利差，尾声剩余1%果断变现转下一案，资金效率与风控俱佳。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "单案杠杆/漏报赌徒",
+          "diagnosis": "你满仓杠杆赌必交割、监管拖延越跌越摊平，临门一脚还忘申报预受要约；先算破裂亏多少再看利差有多香。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "并购套利进阶者",
+          "diagnosis": "你懂得分散与核查融资，但对延期扩差和尾声换仓节奏略显生疏；严守单案1.5%、同组3%与年化≥12%门槛即可。"
         }
       }
     }
@@ -502,11 +502,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Bilingual parity and structure-first gates: the Chinese and English core and speculative titles, three core actions, green threshold, two speculative setups, risk caps, and invalidation triggers match item by item, with identical numbers and conclusions; if they conflict, apply the stricter version. For a cash tender offer, verify the minimum-tender condition, offering and subsequent offering periods, withdrawal deadline, and second-step merger price and timing; for a one-step cash merger, verify the approval threshold, irrevocable vote lockups, and appraisal-litigation cash exposure. Separate appraisal by jurisdiction and step. In Delaware, shares tendered and accepted have been sold and carry no appraisal claim against the tender itself; non-tendered shares entering a second-step merger may claim appraisal only when that merger type preserves the right and the holder completes statutory demand, does not vote in favor, and holds continuously, with short-form mergers subject to separate exceptions. In a one-step cash merger, dissenters must demand appraisal before the vote, not vote in favor, and hold through effectiveness; the listed-stock market-out exception generally does not remove appraisal when holders must accept cash, although fractional-share and other exceptions require checking. Outside Delaware, apply the incorporation statute, charter, and merger agreement rather than importing Delaware rules. Twitter was a one-step merger agreement, not a cash tender offer. Core exposure also requires no financing condition, committed funds covering at least 100% of consideration, refinancing, and fees and expiring at least 30 days after the outside date, key approvals or remedies that cannot change consideration or core assets, vote lockups five percentage points above the threshold or a satisfied minimum-tender condition, an outside date at least 90 days after expected closing, and a reverse termination fee of at least 3% of equity value with specific performance preserved. Any failure means speculative-only exposure or no trade",
-          "Size from a fixed formula: peer-adjusted anchor price equals unaffected anchor price times one plus peer beta times peer-index return since the anchor date, capped at no positive adjustment when the peer index has risen. Effective haircut multiplier equals max(0.75, (1 - fundamental haircut) x (1 - market-stress haircut)), and stressed price equals peer-adjusted anchor price times that multiplier. Two 15% haircuts move the multiplier from 0.7225 back to 0.75, for exactly a 25% combined haircut; only an evidence-based lower stressed price may override the formula, and that deal is barred from the core. Anchor unaffected price to the last close before leakage or stake disclosure, with fundamental haircut from 0% to 15% and market-stress haircut from 5% to 15%. Estimate peer beta from raw Friday-to-Friday total returns over the two years before the anchor date, adjusted for reinvested dividends and splits and not converted to excess returns. The peer index is equal-weighted across listed companies in the same Global Industry Classification Standard sub-industry with market capitalization between 20% and 500% of the target, excluding the target, acquirer, announced or rumored targets, and stocks suspended over four weeks, frozen at the anchor date. Drop missing weeks as complete pairs, set beta to 1.0 below 80 pairs, estimate by ordinary least squares with an intercept, and clip beta between 0.5 and 1.5. Maximum shares equal 1.5% of net worth divided by all-in entry minus stressed price, with correlated deals capped at 3% stressed loss",
-          "Report implied probability only as a range across closing, topping bid, renegotiation, and break outcomes, discounted and net of dividends, costs, opportunity cost, and taxes, with stressed-price and closing-date sensitivities. Tender offers add failed minimum-tender, extension, and subsequent-offering paths; one-step mergers add failed vote, appraisal litigation, and court-blocked closing. A binary formula is never the true completion probability. Preset financing, regulatory, vote or tender, litigation, outside-date, and acquirer-credit exits before entry"
+          "Verify deal structure before clearing core gates: check minimum tender, withdrawal deadlines, and subsequent periods for tender offers, or vote lockups and jurisdiction-specific appraisal rights for one-step mergers (such as Twitter). Core deals require committed financing (>=100% coverage, 30 days past outside date), clear regulatory path, vote lockups +5% over threshold, >=90-day outside-date buffer, and >=3% reverse fee.",
+          "Size shares from peer-adjusted break price: Stressed Price = Unaffected Anchor x (1 + Peer Beta x min(0, Peer Return)) x max(0.75, (1 - Fundamental Haircut) x (1 - Market Haircut)), with 2-year weekly beta clipped to 0.5–1.5. Max Shares = 1.5% Net Worth / (All-in Entry - Stressed Price); cap correlated regulatory groups at 3%.",
+          "Replace binary implied odds with scenario ranges: discount closing, bump, recut, and break outcomes net of dividends, costs, opportunity cost, and taxes across delay sensitivities. Prewrite hard exits for financing, regulatory, vote/tender, litigation, and acquirer-credit deterioration."
         ],
-        "metrics_threshold": "Green: Chinese and English match item by item, structure is confirmed, every core gate passes, single-deal stressed loss is no higher than 1.5% of net worth, correlated-group loss is no higher than 3%, and after-cost simple annualized spread is at least 12%. Twitter blind case: a 54.20-dollar one-step cash merger agreement signed on 2022-04-25, not a cash tender offer; unaffected price was 39.31 dollars on April 1, assumed entry was 49.68 dollars plus 0.05 dollars of costs on April 26, and closing on October 27 after 184 days produced 4.47 dollars pre-tax gain, 8.99% return, about 17.8% simple annualized, 3.97 dollars after a 2% annual opportunity cost, and about 3.40 dollars under an illustrative 24% tax rate. It failed core eligibility. Sensitivity table with anchor price 39.31 dollars, fundamental and market haircuts of 10% each, effective multiplier 0.81, entry 49.73 dollars, net worth 1,000,000 dollars, and a 15,000-dollar loss budget: at 0% peer return, beta 0.5, 1.0, and 1.5 all give a 31.84-dollar stressed price and at most 838 shares; at -4% peer return, stressed prices are 31.20, 30.57, and 29.93 dollars with at most 809, 782, and 757 shares; at -8% peer return, stressed prices are 30.57, 29.29, and 28.02 dollars with at most 782, 733, and 690 shares. At a 4% discount rate and 184-day closing, stressed prices of 32, 36, 39.31, and 42 dollars imply binary completion probabilities near 84.3%, 80.9%, 76.6%, and 71.4%; delay to 364 days at 39.31 dollars gives about 83.3%."
+        "metrics_threshold": "Green: structure confirmed, all core financing/regulatory/vote/outside-date gates pass, single-deal stressed loss <=1.5% of net worth, correlated group <=3%, and after-cost simple annualized spread >=12%. Red: conditional financing, unresolved antitrust remedies, reverse fee <3%, buffer <90 days, or single-deal loss >1.5%."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy small, diversify across deals",
-              "detail": "Buy small, diversify across deals",
+              "detail": "Verify financing, antitrust path, and break price first; size small across diversified deals capping break loss <=1.5% each.",
               "return_pct": 4.7,
               "drawdown_pct": 2.0,
               "feedback": "Earn the waiting fee with size matched to break risk."
@@ -602,7 +602,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Size up moderately with a total risk cap",
-              "detail": "Size up moderately with a total risk cap",
+              "detail": "Scale modestly within the 3% correlated-group stress limit to earn ~18% annualized waiting spread safely.",
               "return_pct": 7.0,
               "drawdown_pct": 5.0,
               "feedback": "Scale only when the payoff stays controlled."
@@ -611,7 +611,7 @@
               "id": "C",
               "style": "degen",
               "label": "Full leverage betting on a certain close",
-              "detail": "Full leverage betting on a certain close",
+              "detail": "Lever up full size betting on a sure close, ignoring the asymmetric +$0.90 win vs -$5.10 break payoff.",
               "return_pct": -26.0,
               "drawdown_pct": 30.0,
               "feedback": "Win-small, lose-big structures punish maximum size."
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Recheck risk, hold without adding",
-              "detail": "Recheck risk, hold without adding",
+              "detail": "Recalculate annualized spread and peer-adjusted break price on a two-month review delay; hold without adding.",
               "return_pct": 3.0,
               "drawdown_pct": 4.0,
               "feedback": "Delay cuts annualized return; recalculate before deciding."
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add a little after confirming no veto signal",
-              "detail": "Add a little after confirming no veto signal",
+              "detail": "Add a tiny slice only after confirming routine delay rather than a veto signal while break loss stays <=1.5%.",
               "return_pct": 8.0,
               "drawdown_pct": 6.0,
               "feedback": "Add only if widening is time, not break risk."
@@ -662,7 +662,7 @@
               "id": "C",
               "style": "degen",
               "label": "Average down to full size as it falls",
-              "detail": "Average down to full size as it falls",
+              "detail": "Treat regulatory pushback as a bargain and average down to full size right before a potential deal block.",
               "return_pct": -18.0,
               "drawdown_pct": 25.0,
               "feedback": "Mistaking a risk signal for a bargain."
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Submit tender and wait for settlement",
-              "detail": "Submit tender and wait for settlement",
+              "detail": "Verify broker tender deadlines early and submit shares on time to collect the final 1% cleanly.",
               "return_pct": 1.0,
               "drawdown_pct": 0.5,
               "feedback": "The last step is process discipline."
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Sell, lock profit, move to the next deal",
-              "detail": "Sell, lock profit, move to the next deal",
+              "detail": "Sell at $19.80 to lock gains and redeploy capital rather than tying up cash for the last 1% tail.",
               "return_pct": 0.8,
               "drawdown_pct": 0.3,
               "feedback": "The remaining spread is not worth tying up capital."
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Forget to tender and miss the offer price",
-              "detail": "Forget to tender and miss the offer price",
+              "detail": "Nail the entire analysis yet miss the tender deadline, forfeiting the $20 cash payout through process error.",
               "return_pct": -5.0,
               "drawdown_pct": 8.0,
               "feedback": "A process error can swallow the entire spread."
@@ -730,20 +730,20 @@
         "what_actually_happened": "Small certain spreads compound through diversification and discipline; one concentrated break erases years of gains.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+            "title": "Merger-Arb Gatekeeper",
+            "diagnosis": "You diversified deals within 1.5% break-loss caps, rechecked delays calmly, and nailed tender submission for steady spreads."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "You scaled modestly into delay-widened spreads after confirming no veto and rotated capital once only 1% remained."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+            "title": "Concentrated Deal Gambler",
+            "diagnosis": "Levering one buyout, averaging down into regulatory pushback, and missing tender deadlines turned thin spreads into ruin."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+            "title": "Developing Event-Arb Trader",
+            "diagnosis": "You respected deal diversification, though delay sizing and late exits wavered; enforce 1.5% single-deal and 12% annualized floors."
           }
         }
       }
@@ -789,14 +789,14 @@
     "flashcards": [
       {
         "id": "m09_l01_fc1",
-        "front": "Market sits $1 below the offer. First move?",
+        "front": "Target shares trade $1 below the announced cash offer. What is your first check?",
         "back_answer": "Compute annualized return and break loss before ordering.",
         "back_mnemonic": "Posted price, patient wait",
         "back_action": "Pass if after-cost annualized under 12% or break loss exceeds cap"
       },
       {
         "id": "m09_l01_fc2",
-        "front": "Spread suddenly widens. Check what first?",
+        "front": "A merger-arbitrage spread suddenly blows out. What should you verify first?",
         "back_answer": "Whether regulators, financing, or the vote deteriorated.",
         "back_mnemonic": "Small spread, fear the break",
         "back_action": "Exit at once on veto or financing failure"

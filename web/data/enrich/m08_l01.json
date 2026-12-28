@@ -72,7 +72,13 @@
         },
         "note": "基底2.9%加权后保费约6.3%，贵到离谱"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "标的涨跌幅",
+      "right": "恐慌隐含波动率",
+      "normal": "保险凸性护盾",
+      "inverted": "保费溢价过载"
+    }
   },
   "tldr_a9": {
     "hook": "期权价不是猜的，是复制成本算的。",
@@ -83,20 +89,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "偏斜定价与保费预算耗尽路径：教学例采用Actual/365、T=0.25年、S=100、K=90、r=4%、q=1.5%，90行权价看跌隐含波动率18.7%、价格约0.50点，波动率升至24%时约1.07点。合约乘数100，100张合约覆盖名义本金100万元；组合贝塔1.0、股票敞口100万元时覆盖率100%，相当于总净值125万元的80%。保费5000元，加价差1000元与佣金130元，全成本6130元，占净值0.4904%，低于单次0.50%上限6250元；四季滚动24520元，占1.9616%，低于全年2%上限25000元。两季偏斜重定价时每季11830元，两季加两季基准共35920元，预算提前耗尽。滚动频率按52周日历精确年化：每季一次价差佣金4520元；每6周一次为52/6=8.6667次/年，价差佣金9793元。税费按税前口径预算。预算耗尽后只能降低覆盖、拉远行权价、削减敞口或明确接受无保险状态",
-        "归因勾稽与冻结滚动测试状态：合成归因中指数30天由100跌至95，90行权价看跌隐含波动率由18.7%升至24%，期权价由0.5003升至1.5437，实际变动1.0434；Delta +0.5350、Gamma +0.2462、Theta -0.2594、Vega +0.4880、融资 -0.0100、股息 +0.0200、交易成本 -0.0150、残差 +0.0386，八项合计1.0434。冻结测试期为2019-01-02至2019-12-31平静期与2020-01-02至2020-03-31崩盘期；完成标准是逐次滚动保存合约代码、行权价、到期日、原始可成交买价与卖价、报价时间、成交数量、佣金、税费、组合贝塔、指数与组合收益，并报告保费拖累、崩盘赔付、偏斜变化、贝塔误差、残差波动、基差损失、价差、佣金和税费。截至本版，原始可成交买卖报价尚未齐备，测试状态为未完成，因此不报告历史保费拖累或崩盘赔付，也不把合成归因当历史证据",
-        "美式估值审计与具名到期核验日志状态：CRR二叉树1000步，收敛容差0.005点；K=90、T=0.25年、波动率18.7%、第0.125年离散股息1.00，股息采用托管股息近似。S=90时500步值3.4561、1000步值3.4547，差0.0014点。r=4%时S=70、90、100、110的美式值依次为20.5475、3.4547、0.5799、0.0515，欧式托管股息BSM值依次为20.1064、3.3706、0.5709、0.0510，提前行权溢价依次为0.4411、0.0841、0.0090、0.0005。除息前等待股息使本例无提前行权区；除息后剩余期限0.125年时行权边界约80.76，剩余0.0625年时约82.74，到期时为90。2026-03-20 SPX与SPY到期例的核验日志仍未完成：必须逐项填写核验日期、交易所规则版本、OCC清算与行权规则、结算价形成、自动行权阈值、券商相反指令截止、钉住风险处理、现金到账日与交付资金，日志补齐前两例只是教学规格，不是操作指令"
+        "按偏斜定价锁死保险预算：买入3个月到期、90%虚值看跌护盘，把权利金、价差与佣金全部按税前口径计入，单次全成本≤总净值0.50%、全年≤2%；若高波动偏斜重定价使预算提前耗尽，必须降覆盖、拉远行权价或减仓股票，绝不超预算硬追。",
+        "用Greeks八项归因复核对冲效果：逐月把期权盈亏拆解为Delta、Gamma、Theta、Vega、融资、股息、交易成本与残差八项，区分保费拖累、偏斜变化与个股相对指数的基差误差，不把短期账面波动误判为保险失效。",
+        "区分欧式与美式到期执行规则：欧式指数期权（如SPX）现金结算无提前指派；美式ETF期权（如SPY）须用≥1000步二叉树核对除息前后的提前行权边界，并在到期前确认自动行权阈值、相反指令截止时间、钉住风险与交割资金。"
       ],
-      "metrics_threshold": "绿灯：中英文底仓与投机仓逐项一致，对应行权价偏斜定价，单次全成本≤净值0.50%、全年≤2%，归因八项逐分勾稽，美式树步数、容差、股息表、行权边界及欧式BSM对照完整，且历史滚动测试与SPX/SPY核验日志均已完成。红灯：预算耗尽仍维持原覆盖，税后假设放大名义，未完成2019与2020测试被当作历史证据，归因差额隐藏，或核验日志未完成便把到期例当操作指令。"
+      "metrics_threshold": "绿灯：按对应行权价偏斜定价、单次全成本≤净值0.50%、全年≤2%、Greeks八项归因闭环，且结算方式、自动行权与交割资金已核对。红灯：预算耗尽仍硬维持原覆盖、恐慌高波追买>4%保费、忽略美式除息指派风险或任何裸卖期权。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
         "平价套利只对同标的、同行权价、同到期日欧式合约直接套用平价公式；美式期权须用至少1000步二叉树计入提前行权、指派、离散股息、借券与实物交付，并报告提前行权溢价和行权边界。转换与反转组合只有可成交价扣除全部成本后仍锁定正收益才执行",
-        "低波动跨式读取对应行权价与到期日隐含波动率，把价差、佣金、按52周日历年化的滚动次数与税费计入税前预算；到期前以已完成的具名合约核验日志确认结算、自动行权、相反指令、钉住风险、现金到账与交付资金。仅当隐含波动率低于三年20分位、事件明确、预期跳空覆盖双边全成本且赔率至少3比1时考虑"
+        "低波动跨式按对应行权价与到期日隐波定价，将价差、佣金、52周年化滚动次数与税费全额计入预算，并提前核对合约交割、自动行权与钉住风险。仅在隐波低于三年20分位、催化明确且赔率>=3:1时介入。"
       ],
       "risk_cap": "单笔权利金不超过总净值1.5%，组合热度不超过6%；保证金与借券额度计入风险，禁止裸卖期权和无借券卖空。",
-      "invalidation": "偏斜重定价、滚动加密或税费使保费超预算，平价偏离扣成本后不为正，借券召回，提前指派或交付风险无法覆盖，核验日志失效，或归因残差持续扩大时立即平仓。"
+      "invalidation": "偏斜重定价、滚动加密或税费使保费超预算，平价偏离扣成本后转负，借券召回，或交割/提前指派风险无法覆盖时立即平仓。"
     }
   },
   "war_story": {
@@ -174,7 +180,7 @@
             "id": "A",
             "style": "core",
             "label": "买1%看跌保险护底仓",
-            "detail": "买1%看跌保险护底仓",
+            "detail": "趁天晴低波、虚值看跌保费仅1%时买入保护底仓，按预算锁死全年尾部跌幅下限。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "低价锁定跌幅，底仓安心持有"
@@ -183,7 +189,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓做平价转换套利",
-            "detail": "小仓做平价转换套利",
+            "detail": "核清价差、借券、融资与费用后平价偏离仍为正，用小仓锁定欧式转换/反转套利。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "偏离扣费后仍有空间，非对称"
@@ -192,7 +198,7 @@
             "id": "C",
             "style": "degen",
             "label": "裸卖看跌赚保费重仓",
-            "detail": "裸卖看跌赚保费重仓",
+            "detail": "贪图1%微薄保费重仓裸卖看跌，平时赚小钱却把整个账户暴露在股灾无限尾部下。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "赚小钱扛尾部，股灾一击致命"
@@ -225,7 +231,7 @@
             "id": "A",
             "style": "core",
             "label": "持有保险不追高加仓",
-            "detail": "持有保险不追高加仓",
+            "detail": "低价买的保险已开始发威，稳守底仓与既有保单，绝不在波动升至3%时恐慌追高加保。",
             "return_pct": 4.0,
             "drawdown_pct": 4.0,
             "feedback": "保险已生效，不恐慌割肉"
@@ -234,7 +240,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓买跨式等跳空",
-            "detail": "小仓买跨式等跳空",
+            "detail": "确认隐波仍未过热且事件明确，在投机袖套小仓买跨式博弈大跳空（风险锁≤1.5%）。",
             "return_pct": 11.0,
             "drawdown_pct": 6.0,
             "feedback": "赔率够才出手，仓位受控"
@@ -243,7 +249,7 @@
             "id": "C",
             "style": "degen",
             "label": "恐慌清仓底仓并追保险",
-            "detail": "恐慌清仓底仓并追保险",
+            "detail": "情绪崩盘一边在低位割光底仓、一边高价追买3%贵保险，两头割肉双输。",
             "return_pct": -10.0,
             "drawdown_pct": 16.0,
             "feedback": "高价买保又割肉，双输"
@@ -276,7 +282,7 @@
             "id": "A",
             "style": "core",
             "label": "行权对冲后分批抄底",
-            "detail": "行权对冲后分批抄底",
+            "detail": "暴跌50%看跌深度实值，行权或平仓对冲兑现下限保护，用留存现金分批抄底优质股。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
             "feedback": "跌幅锁定，现金抄底优质资产"
@@ -285,7 +291,7 @@
             "id": "B",
             "style": "barbell",
             "label": "止盈期权转买低估股票",
-            "detail": "止盈期权转买低估股票",
+            "detail": "趁隐波爆表分批止盈看跌期权落袋，把保险利润转化为低估现货子弹形成反脆弱闭环。",
             "return_pct": 16.0,
             "drawdown_pct": 7.0,
             "feedback": "保险变子弹，非对称闭环"
@@ -294,7 +300,7 @@
             "id": "C",
             "style": "degen",
             "label": "贪心持有到期赌反弹",
-            "detail": "贪心持有到期赌反弹",
+            "detail": "深度实值却贪心死拿到期赌更大跌幅，任由时间价值与反弹吞噬原本丰厚的对冲收益。",
             "return_pct": -9.0,
             "drawdown_pct": 20.0,
             "feedback": "时间价值流失，利润回吐"
@@ -311,20 +317,20 @@
       "what_actually_happened": "哑铃纪律低价买保险护底仓、小仓抓平价偏离，胜过裸卖与恐慌追保。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "期权保险守门人",
+          "diagnosis": "你在天晴低波时花1%买好虚值看跌护底仓，风暴来袭安稳持仓，股灾暴跌50%从容行权抄底优质股。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "复制定价哑铃猎手",
+          "diagnosis": "底仓低价买伞锁死尾部，投机袖套抓扣费后平价套利与低波跨式，并在暴跌顶点将保险变现为抄底子弹。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "裸卖追保双输赌徒",
+          "diagnosis": "天晴裸卖看跌赚微利、风暴追高买贵保又割底仓、深实值还贪心不走；记住低波买伞≤2%，永不裸卖尾部。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "期权定价进阶者",
+          "diagnosis": "你用对了低波买保险原则，但在暴跌兑现与平价套利衔接上还能更果断；核清Greeks八项归因即可更稳。"
         }
       }
     }
@@ -495,7 +501,13 @@
           },
           "note": "With 2.9% base, premium is about 6.3%, absurdly dear"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Underlying Move",
+        "right": "Implied Volatility",
+        "normal": "CONVEX PROTECTION",
+        "inverted": "PREMIUM OVERLOAD"
+      }
     },
     "tldr_a9": {
       "hook": "Option prices are not guessed; they are replication costs.",
@@ -506,20 +518,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Skew pricing and premium-budget exhaustion: the teaching case uses Actual/365, T = 0.25 years, S = 100, K = 90, r = 4%, and q = 1.5%. The 90-strike put has 18.7% implied volatility and costs about 0.50 points, rising to about 1.07 points at 24% volatility. With a 100 multiplier, 100 contracts cover 1,000,000 notional; at portfolio beta 1.0 and equity exposure of 1,000,000, coverage is 100%, equal to 80% of 1,250,000 net worth. Premium is 5,000 plus 1,000 spread cost and 130 commissions, for 6,130 all-in or 0.4904% of net worth, below the 0.50% per-roll cap of 6,250. Four quarterly rolls cost 24,520, or 1.9616%, below the 2% annual cap of 25,000. Two skew-repriced quarters cost 11,830 each; two such quarters plus two base quarters total 35,920 and exhaust the budget early. Annualize roll frequency on a 52-week calendar: quarterly spread plus commissions are 4,520, while every six weeks means 52/6 = 8.6667 rolls per year and spread plus commissions of 9,793. Budget pre-tax. Once exhausted, reduce coverage, move the strike farther away, cut exposure, or explicitly accept an uninsured state",
-          "Attribution reconciliation and frozen roll-test status: in the synthetic attribution case, the index falls from 100 to 95 over 30 days, 90-strike put implied volatility rises from 18.7% to 24%, and option value rises from 0.5003 to 1.5437, an actual change of 1.0434. Delta +0.5350, gamma +0.2462, theta -0.2594, vega +0.4880, financing -0.0100, dividends +0.0200, transaction costs -0.0150, and residual +0.0386 total 1.0434. The frozen test periods are the calm period from 2019-01-02 to 2019-12-31 and the crash period from 2020-01-02 to 2020-03-31. Completion requires every roll to preserve contract code, strike, expiry, original executable bid and ask, quote timestamp, traded quantity, commissions, taxes, portfolio beta, and index and portfolio returns, then report premium drag, crash payoff, skew changes, beta error, residual volatility, basis loss, spreads, commissions, and taxes. Original executable quotes are not yet complete in this edition, so the test remains incomplete, no historical premium drag or crash payoff is reported, and synthetic attribution is not historical evidence",
-          "American valuation audit and named-expiry verification status: use a 1,000-step Cox-Ross-Rubinstein tree with 0.005-point convergence tolerance, K = 90, T = 0.25 years, volatility 18.7%, and a discrete dividend of 1.00 at year 0.125 under the escrowed-dividend approximation. At S = 90, the 500-step value is 3.4561 and the 1,000-step value is 3.4547, a difference of 0.0014 points. At r = 4%, American values for S = 70, 90, 100, and 110 are 20.5475, 3.4547, 0.5799, and 0.0515; European escrowed-dividend BSM values are 20.1064, 3.3706, 0.5709, and 0.0510; early-exercise premiums are 0.4411, 0.0841, 0.0090, and 0.0005. Waiting for the dividend removes the early-exercise region before the ex-dividend date in this case. After the dividend, the exercise boundary is about 80.76 with 0.125 years remaining, about 82.74 with 0.0625 years remaining, and 90 at expiry. Verification logs for the SPX and SPY examples expiring 2026-03-20 remain incomplete: each must record verification date, exchange rule version, OCC clearing and exercise rules, settlement-price formation, automatic-exercise threshold, broker contrary-instruction deadline, pin-risk handling, cash-arrival date, and delivery funding. Until those logs are complete, both examples are teaching specifications rather than operational instructions"
+          "Price protective puts on the exact strike skew and cap pre-tax budget: target 3-month ~90% OTM puts with all-in cost (premium + spread + commissions) <=0.50% of net worth per roll and <=2% annually. If skew repricing exhausts the budget early, lower coverage, widen the strike, or trim equity—never breach the cap.",
+          "Reconcile hedge P&L across eight attribution components: Delta, Gamma, Theta, Vega, financing, dividends, transaction costs, and residual. Separate premium drag, skew shifts, and portfolio-to-index basis error so routine noise is never misread as hedge failure.",
+          "Separate European and American expiry mechanics: European index options (e.g., SPX) settle in cash with no early assignment, while American ETF options (e.g., SPY) require checking ex-dividend early-exercise boundaries, automatic-exercise thresholds, contrary-instruction deadlines, pin risk, and delivery funding."
         ],
-        "metrics_threshold": "Green: Chinese and English core and speculative barbells match item by item, exact-strike skew pricing is used, all-in cost is no higher than 0.50% of net worth per roll and 2% annually, all eight attribution components reconcile exactly, the American tree step count, tolerance, dividend schedule, exercise boundary, and European BSM comparison are complete, and both the historical roll test and SPX/SPY verification logs are complete. Red: coverage stays unchanged after budget exhaustion, assumed tax benefits enlarge notional, incomplete 2019 and 2020 tests are treated as historical evidence, attribution gaps are hidden, or expiry examples are treated as operational before verification logs are complete."
+        "metrics_threshold": "Green: exact-strike skew pricing, all-in cost <=0.50% per roll and <=2% per year, reconciled eight-part attribution, and verified settlement/delivery rules. Red: exceeding budget after skew spikes, chasing >4% panic premiums, ignoring American dividend assignment, or naked shorting options."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
           "Apply put-call parity directly only to European options with the same underlying, strike, and expiry. American options require at least a 1,000-step binomial tree for early exercise, assignment, discrete dividends, borrow, and physical delivery, with early-exercise premium and exercise boundary reported. Execute conversions or reversals only when executable prices lock positive profit after all costs",
-          "Price low-volatility straddles from exact strike-and-expiry implied volatility and include spreads, commissions, roll count annualized on a 52-week calendar, and taxes in the pre-tax budget. Before expiry, confirm settlement, automatic exercise, contrary instructions, pin risk, cash arrival, and delivery funding from a completed named-contract verification log. Consider the trade only when implied volatility is below its three-year 20th percentile, the event is known, expected jump covers both legs all-in, and payoff is at least 3 to 1"
+          "Price low-volatility straddles from exact strike-and-expiry IV, baking spreads, commissions, annualized roll frequency, and taxes into the budget while confirming settlement, auto-exercise, and pin-risk rules beforehand. Enter only when IV sits below its 3-year 20th percentile with a clear catalyst and >=3:1 payoff."
         ],
         "risk_cap": "Premium per trade is capped at 1.5% of net worth and portfolio heat at 6%. Margin and borrow usage count toward risk. Naked option selling and shorting without confirmed borrow are prohibited.",
-        "invalidation": "Exit immediately when skew repricing, more frequent rolls, or taxes push premium over budget, parity deviation is no longer positive after costs, borrow is recalled, early-assignment or delivery risk cannot be covered, the verification log is stale, or attribution residual keeps expanding."
+        "invalidation": "Exit immediately if skew repricing, faster rolls, or taxes push premium over budget, post-cost parity edge turns negative, borrow is recalled, or assignment and delivery risk cannot be covered."
       }
     },
     "war_story": {
@@ -597,7 +609,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy 1% put insurance for core",
-              "detail": "Buy 1% put insurance for core",
+              "detail": "Buy 1% OTM protective puts while skies are calm and volatility is cheap, locking a defined floor under the core.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Cheap downside cap; hold core in peace",
@@ -607,7 +619,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small parity conversion arbitrage",
-              "detail": "Small parity conversion arbitrage",
+              "detail": "Lock a small European conversion/reversal arbitrage only after verifying positive net spread past fees, borrow, and financing.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Deviation survives fees; asymmetric edge",
@@ -617,7 +629,7 @@
               "id": "C",
               "style": "degen",
               "label": "Naked sell puts heavy for premium",
-              "detail": "Naked sell puts heavy for premium",
+              "detail": "Naked-sell puts heavily for a 1% fee, collecting pennies in front of a 50% crash steamroller.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Small gains, tail risk; one crash kills",
@@ -651,7 +663,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold insurance, do not chase",
-              "detail": "Hold insurance, do not chase",
+              "detail": "Hold your existing core and pre-bought puts calmly without chasing 3% premiums as bearish rumors spread.",
               "return_pct": 4.0,
               "drawdown_pct": 4.0,
               "feedback": "Insurance is working; no panic selling",
@@ -661,7 +673,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small straddle for a jump",
-              "detail": "Small straddle for a jump",
+              "detail": "Buy a small defined-risk straddle (<=1.5% risk) only if event jump odds beat all-in two-leg cost by 3:1.",
               "return_pct": 11.0,
               "drawdown_pct": 6.0,
               "feedback": "Payoff justifies it; size controlled",
@@ -671,7 +683,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-sell core and chase insurance",
-              "detail": "Panic-sell core and chase insurance",
+              "detail": "Panic-sell core equities while chasing pricey crash puts, locking in losses on both sides.",
               "return_pct": -10.0,
               "drawdown_pct": 16.0,
               "feedback": "Dear insurance plus capitulation: lose twice",
@@ -705,7 +717,7 @@
               "id": "A",
               "style": "core",
               "label": "Exercise hedge, buy dip in tranches",
-              "detail": "Exercise hedge, buy dip in tranches",
+              "detail": "Exercise or close deep-in-the-money puts to lock the floor, then deploy preserved cash into quality dips.",
               "return_pct": 8.0,
               "drawdown_pct": 5.0,
               "feedback": "Loss capped; cash buys quality assets",
@@ -715,7 +727,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Take option profit, buy cheap stocks",
-              "detail": "Take option profit, buy cheap stocks",
+              "detail": "Take staged profits on surging puts and rotate the windfall into deeply discounted stocks.",
               "return_pct": 16.0,
               "drawdown_pct": 7.0,
               "feedback": "Insurance becomes ammunition; asymmetric loop",
@@ -725,7 +737,7 @@
               "id": "C",
               "style": "degen",
               "label": "Greedily hold to expiry for rebound",
-              "detail": "Greedily hold to expiry for rebound",
+              "detail": "Hold deep ITM puts greedily into expiry hoping for more, letting time decay and bounces erode the payout.",
               "return_pct": -9.0,
               "drawdown_pct": 20.0,
               "feedback": "Time value bleeds; profits round-trip",
@@ -743,20 +755,20 @@
         "what_actually_happened": "Barbell discipline buys cheap insurance for the core and small parity trades, beating naked selling and panic chasing.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+            "title": "Protective-Put Gatekeeper",
+            "diagnosis": "You bought 1% puts in calm skies, held steady as volatility climbed, and exercised crash protection to buy quality dips."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Cheap core puts capped crash risk while speculative parity trades and crash monetization turned defense into offense."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+            "title": "Naked-Put Gambler",
+            "diagnosis": "Naked-selling puts in sunshine, panic-chasing 3% insurance, and holding ITM puts too long lost at every stage."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+            "title": "Developing Options Strategist",
+            "diagnosis": "Your low-vol hedging instinct is sharp, though crash profit-taking lagged; track the eight-part Greeks attribution monthly."
           }
         }
       }

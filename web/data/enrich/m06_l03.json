@@ -70,11 +70,17 @@
         },
         "note": "高估胜率再满仓不打折，实际仓位跨过2倍凯利悬崖，长期复利转负"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "胜率高估误差",
+      "right": "分数凯利折扣",
+      "normal": "安全复利区 (<=0.5x)",
+      "inverted": "过压凯利 / 破产斜坡"
+    }
   },
   "tldr_a9": {
     "hook": "仓位超最优两倍，优势也变破产。",
-    "plain_intuition": "凯利公式按胜率赔率给出增长最快仓位，但曲线右侧陡峭，超两倍长期必亏。实盘用半凯利或单笔2%风险，速度换生存。",
+    "plain_intuition": "凯利公式按胜率赔率给出增长最快仓位，但曲线右侧陡峭，超两倍长期必亏。实盘先将胜率向盈亏平衡收缩50%，再取半凯利与单笔1.5%风险上限的较小值，以速度换生存。",
     "metaphor": "占上风的牌局，输家死于押太重。"
   },
   "barbell_playbook": {
@@ -85,7 +91,7 @@
         "同时持有多笔交易时做组合凯利而非逐笔相加：在只做多或预先批准的方向约束、总敞口不超过100%、组合热度不超过6%、单笔压力损失不超过1.5%下，最大化一加组合收益的对数期望。相关系数高于0.50的交易合并为同一风险簇；用隔夜跳空10%、价差扩大5倍、20%持仓停牌3日做压力测试，压力损失超过6%先降仓。出现借券召回或盈亏明显非二元时改用四分之一凯利",
         "连亏5笔或滚动100笔实际胜率低于估计胜率10个百分点时，仓位减半并冻结放大；只有重新完成样本外验证且胜率置信区间下限仍高于盈亏平衡胜率，才恢复原仓位"
       ],
-      "metrics_threshold": "绿灯：单笔风险不超过1.5%、实际仓位不超过半凯利、相关风险簇合并后不超限。红灯：单笔风险超过2%、仓位超过全凯利，或胜率估计来自样本内回测。可复现盲测模拟：Python随机种子7，每个真实胜率情景重置发生器；按路径顺序生成10000条路径，每条依次抽取1000个均匀随机数，随机数小于真实胜率记为赢，同一情景内全凯利、半凯利、四分之一凯利共用同一组抽签。估计胜率55%，净赔率1比1，三种仓位分别为10%、5%、2.5%，每笔成本为下注额0.10%。真实胜率55%时，期末财富中位数分别为初始资金135.4倍、40.6倍、8.7倍；最大回撤中位数分别为89.6%、61.4%、35.8%；1000笔内曾跌至初始资金50%或以下的概率分别为47.6%、12.1%、0.8%；曾跌至1%或以下这一破产门槛的概率分别为0.79%、0%、0%。无杠杆且仓位低于100%时财富不会字面归零。真实胜率只有50%而仍按55%定仓时，期末财富中位数降至0.006倍、0.272倍、0.713倍，曾腰斩概率升至98.3%、86.0%、51.8%。这是教学模拟，不是收益承诺。"
+      "metrics_threshold": "绿灯：单笔计划风险≤总净值1.5%（绝对红线2%）、实际仓位≤半凯利、相关风险簇合并后热度≤6%。红灯：单笔风险超1.5%常规上限或触2%红线、仓位超全凯利，或用样本内回测高估胜率（真实胜率低估5%时全凯利腰斩概率飙升至98%以上）。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -118,7 +124,7 @@
     {
       "id": "m06_l03_c3",
       "item": "胜率估计打折",
-      "threshold": "按八折计算"
+      "threshold": "向盈亏平衡收缩50%"
     },
     {
       "id": "m06_l03_c4",
@@ -133,7 +139,7 @@
     },
     {
       "retail_trap": "高估胜率算出大仓位",
-      "a9_lens": "胜率打八折，仓位再减半"
+      "a9_lens": "胜率向盈亏平衡收缩50%，仓位再取半凯利"
     },
     {
       "retail_trap": "亏了加倍押注想回本",
@@ -163,7 +169,7 @@
           },
           {
             "label": "单笔风险",
-            "value": "2%",
+            "value": "1.5%",
             "tone": "bull"
           }
         ],
@@ -171,8 +177,8 @@
           {
             "id": "A",
             "style": "core",
-            "label": "守半凯利单笔风险2%",
-            "detail": "守半凯利单笔风险2%",
+            "label": "守半凯利单笔风险1.5%",
+            "detail": "按半凯利与总净值1.5%单笔风险上限取较小值建仓，拒绝借连赢放大敞口。",
             "return_pct": 4.0,
             "drawdown_pct": 3.0,
             "feedback": "速度慢一点，活得久得多。"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "底仓不变投机仓小注试错",
-            "detail": "底仓不变投机仓小注试错",
+            "detail": "保持80%复利底仓纹丝不动，只在投机袖套用≤四分之一凯利小注试错新机会。",
             "return_pct": 7.0,
             "drawdown_pct": 4.0,
             "feedback": "投机有上限，底仓不受伤。"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "仓位翻三倍冲业绩",
-            "detail": "仓位翻三倍冲业绩",
+            "detail": "连赢五笔信心爆棚把仓位翻三倍冲业绩，跨过2倍凯利悬崖让正优势反成破产毒药。",
             "return_pct": -9.0,
             "drawdown_pct": 20.0,
             "feedback": "超两倍最优，优势开始变毒药。"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "降仓一半复核胜率",
-            "detail": "降仓一半复核胜率",
+            "detail": "连亏触发纪律立即将仓位减半，暂停放大并核查滚动100笔胜率是否偏离先验。",
             "return_pct": -2.0,
             "drawdown_pct": 5.0,
             "feedback": "连亏是概率常态，降仓保命。"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓反向对冲尾部",
-            "detail": "小仓反向对冲尾部",
+            "detail": "用权利金≤1%净值的限定亏损反向期权小仓护尾，不赌方向反转也不摊平。",
             "return_pct": 3.0,
             "drawdown_pct": 4.0,
             "feedback": "对冲有上限，不赌方向反转。"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "加倍下注摊低成本",
-            "detail": "加倍下注摊低成本",
+            "detail": "采用马丁格尔式加倍下注想一把扳本，把正常概率连亏硬生生放大成爆仓危机。",
             "return_pct": -18.0,
             "drawdown_pct": 32.0,
             "feedback": "马丁格尔式加倍，破产悬崖临近。"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "继续半凯利滚动复利",
-            "detail": "继续半凯利滚动复利",
+            "detail": "策略大样本验证稳定后继续按半凯利滚动复利，以长寿命换取指数级财富积累。",
             "return_pct": 9.0,
             "drawdown_pct": 4.0,
             "feedback": "活得久，复利自己会长大。"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "利润小部分试新策略",
-            "detail": "利润小部分试新策略",
+            "detail": "只拨出已实现利润的一小部分在投机袖套测试新策略，绝不动摇本金安全垫。",
             "return_pct": 12.0,
             "drawdown_pct": 6.0,
             "feedback": "用利润试错，本金安全垫不动。"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "募资放大杠杆冲规模",
-            "detail": "募资放大杠杆冲规模",
+            "detail": "赚顺一年便对外募资并叠加高杠杆冲规模，把自己重新推回破产悬崖边缘。",
             "return_pct": -14.0,
             "drawdown_pct": 28.0,
             "feedback": "规模与杠杆双放大，悬崖就在脚下。"
@@ -309,20 +315,20 @@
       "what_actually_happened": "哑铃纪律半凯利活得久，情绪重仓死在破产悬崖。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "半凯利长寿守门人",
+          "diagnosis": "你在连赢诱惑前死守半凯利与1.5%单笔红线，连亏四笔果断减半复核，活过方差最终收获稳健复利。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "凯利缩放哑铃猎手",
+          "diagnosis": "核心仓按收缩胜率与半凯利稳定滚雪球，仅用小额利润在投机袖套试错新策略，永远远离2倍凯利悬崖。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "马丁格尔悬崖赌徒",
+          "diagnosis": "连赢时翻三倍冲业绩、连亏时加倍摊平、赚顺一年又募资加杠杆，步步踩在2倍凯利破产悬崖上；先锁1.5%硬上限。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "仓位管理进阶者",
+          "diagnosis": "你明白不能全仓梭哈，但在连赢与连亏的情绪切换期仓位略飘；固化“胜率向盈亏平衡收缩50%+半凯利”即可。"
         }
       }
     }
@@ -371,14 +377,14 @@
       "front": "觉得稳赢想全仓，怎么办？",
       "back_answer": "连输永远可能，半凯利封顶。",
       "back_mnemonic": "押一半",
-      "back_action": "单笔风险压到净值2%以内"
+      "back_action": "仓位取半凯利与单笔总净值1.5%风险上限的较小值"
     },
     {
       "id": "m06_l03_fc2",
       "front": "胜率估计很乐观可信吗？",
-      "back_answer": "先打八折，再取一半仓位。",
+      "back_answer": "先把胜率向盈亏平衡收缩50%，再取半凯利仓位。",
       "back_mnemonic": "活久赚钱",
-      "back_action": "按保守胜率重算仓位"
+      "back_action": "按收缩后的保守胜率与赔率分布重算仓位"
     },
     {
       "id": "m06_l03_fc3",
@@ -491,11 +497,17 @@
           },
           "note": "Overstating win rate with zero haircut pushes actual sizing past 2x Kelly into negative compounding"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Win-Rate Bias",
+        "right": "Kelly Haircut",
+        "normal": "SAFE COMPOUNDING",
+        "inverted": "OVER-KELLY RUIN"
+      }
     },
     "tldr_a9": {
       "hook": "Beyond twice optimal size, even an edge becomes ruin.",
-      "plain_intuition": "Kelly gives the fastest-growth size from win rate and payoff, but the curve's right side is steep: beyond twice optimal, long-run losses are certain. Trade half-Kelly or 2% risk per trade, trading speed for survival.",
+      "plain_intuition": "Kelly gives the fastest-growth size from win rate and payoff, but the right side is steep: beyond twice optimal, long-run growth turns negative. Shrink win rate 50% toward break-even and cap live size at the smaller of half-Kelly or 1.5% risk per trade.",
       "metaphor": "In a favorable game, losers die from betting too much."
     },
     "barbell_playbook": {
@@ -506,7 +518,7 @@
           "Use portfolio Kelly for simultaneous trades rather than adding single-trade fractions. Maximize expected log of one plus portfolio return subject to approved direction constraints, gross exposure no higher than 100%, portfolio heat no higher than 6%, and single-trade stress loss no higher than 1.5%. Aggregate trades with correlation above 0.50 into one risk cluster. Stress a 10% overnight gap, fivefold spread widening, and 20% of holdings halted for three sessions; cut size first if stress loss exceeds 6%. Use quarter-Kelly when borrow recall or clearly non-binary payoffs dominate",
           "Halve size and freeze scaling after five consecutive losses or when realized win rate over the latest 100 trades runs 10 percentage points below estimate. Restore size only after fresh out-of-sample validation shows the lower confidence bound for win rate still above break-even"
         ],
-        "metrics_threshold": "Green: single-trade risk no higher than 1.5%, actual size no higher than half-Kelly, and correlated risk clusters within combined caps. Red: single-trade risk above 2%, size above full Kelly, or win-rate estimates taken from in-sample backtests. Reproducible blind simulation: Python random seed 7, resetting the generator for each true-win-rate scenario. Generate 10,000 paths in path order; within each path draw 1,000 uniform random numbers in sequence and record a win when the draw is below the true win rate. Full Kelly, half-Kelly, and quarter-Kelly share the same draws within a scenario. Estimated win rate is 55%, net payoff odds are 1 to 1, fractions are 10%, 5%, and 2.5%, and cost is 0.10% of stake per bet. At a true 55% win rate, median terminal wealth was 135.4 times, 40.6 times, and 8.7 times starting capital; median maximum drawdown was 89.6%, 61.4%, and 35.8%; probability of ever touching 50% or less of starting capital within 1,000 bets was 47.6%, 12.1%, and 0.8%; probability of touching the 1% ruin barrier was 0.79%, 0%, and 0%. Without leverage and with fractions below 100%, wealth never literally reaches zero. When the true win rate was only 50% but sizing assumed 55%, median terminal wealth fell to 0.006 times, 0.272 times, and 0.713 times starting capital, while ever-halving probability rose to 98.3%, 86.0%, and 51.8%. This is a teaching simulation, not a return promise."
+        "metrics_threshold": "Green: planned single-trade risk <=1.5% of net worth (hard ceiling 2%), live size <= half-Kelly, and correlated clusters within 6% portfolio heat. Red: risk above 1.5% cap (or 2% ceiling), size above full Kelly, or win rate taken from in-sample backtests (overstating win rate by 5% pushes full-Kelly halving odds above 98%)."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -539,7 +551,7 @@
       {
         "id": "m06_l03_c3",
         "item": "Haircut win-rate estimates",
-        "threshold": "Compute at 80% of estimate"
+        "threshold": "Shrink 50% toward break-even"
       },
       {
         "id": "m06_l03_c4",
@@ -554,7 +566,7 @@
       },
       {
         "retail_trap": "Overestimating win rate into oversized bets",
-        "a9_lens": "Haircut win rate 20%, then halve size again"
+        "a9_lens": "Shrink win rate 50% toward break-even, then cap at half-Kelly"
       },
       {
         "retail_trap": "Doubling bets after losses to get even",
@@ -584,7 +596,7 @@
             },
             {
               "label": "Single-trade risk",
-              "value": "2%",
+              "value": "1.5%",
               "tone": "bull"
             }
           ],
@@ -592,8 +604,8 @@
             {
               "id": "A",
               "style": "core",
-              "label": "Hold half-Kelly, 2% single-trade risk",
-              "detail": "Hold half-Kelly, 2% single-trade risk",
+              "label": "Hold half-Kelly, 1.5% single-trade risk",
+              "detail": "Size at the smaller of half-Kelly and 1.5% of net worth per trade rather than scaling up on a hot streak.",
               "return_pct": 4.0,
               "drawdown_pct": 3.0,
               "feedback": "Slightly slower, alive far longer"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Core unchanged, small speculation experiments",
-              "detail": "Core unchanged, small speculation experiments",
+              "detail": "Keep the 80% core untouched and test new setups with quarter-Kelly sizing inside the speculative sleeve.",
               "return_pct": 7.0,
               "drawdown_pct": 4.0,
               "feedback": "Speculation capped; core unharmed"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Triple size to chase performance",
-              "detail": "Triple size to chase performance",
+              "detail": "Triple position size after five wins, crossing the 2x Kelly cliff where even a real edge turns negative.",
               "return_pct": -9.0,
               "drawdown_pct": 20.0,
               "feedback": "Beyond twice optimal, edge turned to poison"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Halve size, review win rate",
-              "detail": "Halve size, review win rate",
+              "detail": "Halve position size immediately on a losing streak and audit rolling 100-trade win rate before resuming.",
               "return_pct": -2.0,
               "drawdown_pct": 5.0,
               "feedback": "Streaks are normal probability; cutting size saves you"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small reverse tail hedge",
-              "detail": "Small reverse tail hedge",
+              "detail": "Add a small defined-loss tail hedge (<=1% premium) without betting on reversal or averaging down.",
               "return_pct": 3.0,
               "drawdown_pct": 4.0,
               "feedback": "Hedge capped; no bet on reversal"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Double down to average cost",
-              "detail": "Double down to average cost",
+              "detail": "Double down martingale-style to get even, transforming normal variance into existential ruin risk.",
               "return_pct": -18.0,
               "drawdown_pct": 32.0,
               "feedback": "Martingale doubling; ruin cliff approaching"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Continue half-Kelly rolling compounding",
-              "detail": "Continue half-Kelly rolling compounding",
+              "detail": "Keep compounding via half-Kelly once large samples hold up, letting longevity drive exponential growth.",
               "return_pct": 9.0,
               "drawdown_pct": 4.0,
               "feedback": "Live long; compounding grows itself"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Test new strategies with small profit slice",
-              "detail": "Test new strategies with small profit slice",
+              "detail": "Fund new strategy trials strictly from a small slice of realized profits, leaving principal untouched.",
               "return_pct": 12.0,
               "drawdown_pct": 6.0,
               "feedback": "Experiment with profits; principal cushion untouched"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Raise capital, lever up for scale",
-              "detail": "Raise capital, lever up for scale",
+              "detail": "Raise outside capital and stack leverage after one good year, stepping right back onto the ruin cliff.",
               "return_pct": -14.0,
               "drawdown_pct": 28.0,
               "feedback": "Scale plus leverage amplified; cliff underfoot"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Barbell half-Kelly discipline lived long; emotional heavy bets died at the ruin cliff.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Half-Kelly Gatekeeper",
+            "diagnosis": "You held the 1.5% risk cap through winning streaks, halved size during drawdowns, and let longevity compound your edge."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "Shrunk-win-rate half-Kelly compounded the core while a small profit slice funded new speculative trials far from the 2x ruin cliff."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Over-Kelly Cliff Gambler",
+            "diagnosis": "Tripling size on streaks, doubling down on losses, and stacking leverage turned a real edge into ruin; lock the 1.5% risk cap first."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Position Sizer",
+            "diagnosis": "You avoided all-in ruin, though sizing drifted on streaks; apply 50% shrinkage toward break-even and half-Kelly mechanically."
           }
         }
       }
@@ -751,7 +763,7 @@
     "quiz": [
       {
         "id": "m06_l03_q1",
-        "scenario": "Size beyond twice optimal causes what?",
+        "scenario": "What happens to long-run compound growth when position sizing exceeds twice the Kelly optimum?",
         "options": [
           "Faster earnings",
           "Long-run growth turns negative",
@@ -775,7 +787,7 @@
       },
       {
         "id": "m06_l03_q3",
-        "scenario": "After four straight losses, correct action?",
+        "scenario": "After four consecutive losing trades, what is the disciplined sizing adjustment?",
         "options": [
           "Double to recover",
           "Cut size and review",
@@ -789,17 +801,17 @@
     "flashcards": [
       {
         "id": "m06_l03_fc1",
-        "front": "Feeling certain, want all-in. Now what?",
+        "front": "You feel 100% certain about a trade and want to go all-in. What rule stops you?",
         "back_answer": "Losing streaks are always possible; cap at half-Kelly.",
         "back_mnemonic": "Bet half, live long",
-        "back_action": "Cap single-trade risk within 2% of net worth"
+        "back_action": "Cap single-trade risk at the smaller of half-Kelly or 1.5% of net worth"
       },
       {
         "id": "m06_l03_fc2",
-        "front": "Optimistic win-rate estimate: trust it?",
-        "back_answer": "Haircut it 20% first, then take half size.",
+        "front": "Should you size positions using an optimistic backtest win rate?",
+        "back_answer": "Shrink your win-rate estimate 50% toward break-even, then take half-Kelly.",
         "back_mnemonic": "Bet half, live long",
-        "back_action": "Recompute size on conservative win rate"
+        "back_action": "Recompute position size from the shrunk win-rate and payoff distribution"
       },
       {
         "id": "m06_l03_fc3",

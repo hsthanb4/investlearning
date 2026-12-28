@@ -81,11 +81,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓按百分比风险贡献配置，单资产风险贡献不超过40%，股票、债券、商品与现金的目标风险贡献预先写明。协方差使用截至调仓日前一交易日的过去36个月月度对数总收益，Ledoit-Wolf收缩目标为缩放单位矩阵；任一资产缺失的月份整行删除，至少保留30个月，价格陈旧超过5个交易日的资产当期剔除。优化器为只做多、权重和为100%、单资产资金权重5%至60%，目标是最小化实际与目标风险份额差的平方和；若等风险在边界内不可行，选择偏差最小的可行解并报告剩余偏差，绝不突破权重边界或临时加杠杆强行等险",
-        "无杠杆版本只持有现货或全额付款基金，接受较低波动与较低预期收益，现金按实际短期国债收益计入并单列现金拖累。杠杆版本与无杠杆版本分开记账：总敞口不超过净值1.5倍，融资成本按借款余额乘隔夜担保融资利率加合同利差逐日计提，利差、初始保证金、维持保证金和追缴时限以经纪商或交易对手书面条款为准；期货按季度展期并计入买卖价差、佣金与基差，互换计入重置融资利差和抵押品收益，抵押现金收益不得重复计算。预留至少20%净值现金或短债。组合自高水位回撤达到10%时，依次取消新增风险、按风险贡献比例把总敞口降至1.0倍以内、把波动目标降至7.5%，完成降杠杆后才允许再平衡；回撤收窄至5%以内且保证金缓冲恢复后才分两步恢复",
-        "每季度重算波动、相关性与风险贡献；任一资产百分比风险贡献偏离目标超过5个百分点，或资金权重偏离目标超过5个百分点时再平衡。股债60日相关性连续20个交易日高于0.50且通胀上升时，主动降低总风险预算，不假设债券必然对冲股票"
+        "按等风险贡献分配底仓：用过去36个月对数总收益经Ledoit-Wolf收缩估计协方差，纯多头约束单资产资金权重5%–60%、单资产风险贡献≤40%；若等风险在边界内不可行，取偏差最小可行解，绝不突破边界或临时加杠杆硬凑。",
+        "严格隔离无杠杆与杠杆账本：无杠杆版接受较低波动与现金拖累；杠杆版总敞口≤1.5倍净值，逐日计提融资利差与期货展期基差并常备≥20%现金缓冲；自高水位回撤达10%时先停新增、将总敞口压回≤1.0倍、波动目标降至7.5%，回撤收窄至5%内再分两步恢复。",
+        "按季度动态再平衡与相关性过滤：任一资产风险贡献或资金权重偏离目标>5个百分点即再平衡；若股债60日相关性连续20日>0.50且通胀上行，主动收缩总风险预算，不盲信债券必然对冲股票。"
       ],
-      "metrics_threshold": "绿灯：单资产风险贡献不超过40%、组合年化波动不超过10%、总敞口不超过1.5倍。黄灯：单资产风险贡献40%至55%或股债相关性持续高于0.50。红灯：单资产风险贡献超过70%、组合波动超过14%、保证金缓冲低于20%净值。盲测历史案例：2021年12月31日收盘设定无杠杆教学组合为20%美元标普500指数基金SPY、60%美元7至10年期美国国债基金IEF、20%美元黄金信托GLD，2022年不调仓、无融资、年内换手为0；三者均用复权收盘价，股息和票息按基金总回报口径再投资，基金费用已反映在净值中，IEF久期约7年而非单只10年期国债。截至2022年12月30日收盘，SPY约跌18.2%、IEF约跌15.2%、GLD约跌0.8%，组合约跌12.9%；同口径60% SPY加40% IEF约跌17.0%。年度收益不能推出年内最大回撤和实现波动，实盘评估必须用月度或日度净值另行计算。"
+      "metrics_threshold": "绿灯：单资产风险贡献≤40%、组合年化波动≤10%、总敞口≤1.5倍且现金缓冲≥20%。黄灯：风险贡献40%–55%或股债60日相关性>0.50。红灯：单资产风险贡献>70%、波动>14%、回撤触10%或缓冲低于20%，立即降杠杆至≤1.0倍。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "改风险平价股两成债六成",
-            "detail": "改风险平价股两成债六成",
+            "detail": "按等风险贡献把资金配成约20%股、60%债加商品，打破60/40组合90%风险被股票劫持的假象。",
             "return_pct": 3.0,
             "drawdown_pct": 2.0,
             "feedback": "先拆穿假平衡，风险真正对半。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "平价底仓加小仓尾部对冲",
-            "detail": "平价底仓加小仓尾部对冲",
+            "detail": "以风险平价作80%核心底座，在投机袖套搭配≤2%/年预算的小额尾部对冲防极端冲击。",
             "return_pct": 5.0,
             "drawdown_pct": 3.0,
             "feedback": "底仓平衡，投机仓保尾部。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "照宣传册六四满仓",
-            "detail": "照宣传册六四满仓",
+            "detail": "照宣传册满仓60/40却不知股票波动是债券四倍，实质把九成风险全押在股市涨跌上。",
             "return_pct": -4.0,
             "drawdown_pct": 10.0,
             "feedback": "九成风险在股票，防御是假象。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "守平价组合按纪律再平衡",
-            "detail": "守平价组合按纪律再平衡",
+            "detail": "股市暴跌四成时凭高权重国债对冲稳住净值，按季度偏离>5%规则机械再平衡。",
             "return_pct": -3.0,
             "drawdown_pct": 6.0,
             "feedback": "回撤被钉住，还能低吸股票。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "尾部对冲兑现后加仓",
-            "detail": "尾部对冲兑现后加仓",
+            "detail": "股灾中兑现尾部对冲盈利，分批增配被砸出深坑的权益资产，反脆弱修复净值。",
             "return_pct": 7.0,
             "drawdown_pct": 5.0,
             "feedback": "对冲赚钱，逆势布局赔率。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "恐慌清仓股票债券",
-            "detail": "恐慌清仓股票债券",
+            "detail": "在剧烈波动中恐慌清仓股债全部出局，亲手破坏风险平价的自动对冲机制。",
             "return_pct": -18.0,
             "drawdown_pct": 25.0,
             "feedback": "假平衡先亏大钱，恐慌再锁亏损。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "重算风险贡献降债券杠杆",
-            "detail": "重算风险贡献降债券杠杆",
+            "detail": "债券波动翻倍且股债相关性>0.50，按规则立即重算风险贡献并将杠杆降至≤1.0倍。",
             "return_pct": -1.0,
             "drawdown_pct": 4.0,
             "feedback": "风险预算随波动调整，不恋旧配比。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "加商品与通胀对冲小仓",
-            "detail": "加商品与通胀对冲小仓",
+            "detail": "在投机袖套小仓增配商品与通胀对冲工具，缓解股债同跌期的组合相关性冲击。",
             "return_pct": 6.0,
             "drawdown_pct": 5.0,
             "feedback": "新分散源补上债券失效的缺口。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "杠杆债券死扛等降息",
-            "detail": "杠杆债券死扛等降息",
+            "detail": "无视低波假设已破灭，仍扛着杠杆债券死等降息，在加息周期吃满双杀回撤。",
             "return_pct": -16.0,
             "drawdown_pct": 22.0,
             "feedback": "低波动假设破裂，杠杆放大亏损。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "哑铃纪律按风险配仓并随波动调整，情绪重仓死在假平衡。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "风险平价守门人",
+          "diagnosis": "你按风险贡献而非资金金额配平底仓，扛住了四成股灾，并在债券波动翻倍时果断降杠杆保命。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "等风险贡献哑铃猎手",
+          "diagnosis": "平价底仓稳住波动，尾部对冲在股灾兑现反哺低吸，通胀来袭时灵活加配商品对冲，穿越完整周期。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "伪均衡杠杆赌徒",
+          "diagnosis": "你照搬60/40让股票劫持九成风险，危机时恐慌清仓、加息期还死扛杠杆债券；记住债券波动翻倍必须立刻降敞口。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "风险预算进阶者",
+          "diagnosis": "你理解了等风险贡献的威力，但在通胀相关性转正期降杠杆偏慢；严守10%回撤压回1.0倍敞口即可。"
         }
       }
     }
@@ -502,11 +502,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Allocate by percentage risk contribution, cap any one asset at 40% of portfolio risk, and state target risk contributions in advance. Estimate covariance from 36 monthly log total returns ending the session before rebalancing, using Ledoit-Wolf shrinkage toward a scaled identity matrix. Delete any month missing an asset, require at least 30 aligned months, and exclude assets with prices stale for more than five sessions. The optimizer is long-only, weights sum to 100%, each capital weight stays between 5% and 60%, and the objective minimizes squared deviations between actual and target risk shares. If equal risk is infeasible inside the bounds, choose the feasible solution with the smallest deviation and report the residual gap; never breach bounds or add leverage merely to force equality",
-          "Keep unlevered and levered implementations in separate ledgers. The unlevered version holds fully paid securities or funds, accepts lower volatility and expected return, credits cash at its actual Treasury-bill yield, and reports cash drag separately. The levered version caps gross exposure at 1.5 times net worth. Financing accrues daily on borrowed balance at the overnight secured funding rate plus the contractual spread; spread, initial margin, maintenance margin, and call deadlines follow written broker or counterparty terms. Quarterly futures rolls include bid-ask spread, commissions, and basis; swaps include reset financing spread and collateral yield without double counting. Hold at least 20% of net worth in cash or short-term bonds. At a 10% drawdown from the high-water mark, first cancel new risk, then reduce gross exposure to no more than 1.0 times net worth in proportion to risk contribution, then lower the volatility target to 7.5%; rebalance only after deleveraging. Restore exposure in two steps only after drawdown narrows inside 5% and the margin buffer is rebuilt",
-          "Recalculate volatility, correlation, and risk contributions quarterly. Rebalance when percentage risk contribution drifts more than 5 percentage points from target or capital weight drifts more than 5 percentage points. When 60-day stock-bond correlation stays above 0.50 for 20 consecutive sessions while inflation rises, cut the total risk budget instead of assuming bonds must hedge equities"
+          "Allocate core by equal risk contribution: estimate covariance over 36 monthly log total returns with Ledoit-Wolf shrinkage, bounding long-only asset weights to 5%–60% and each asset's risk share to <=40%. If exact parity is infeasible inside bounds, accept the minimum-error feasible mix without breaking limits.",
+          "Keep unlevered and levered books strictly separate: cap levered gross exposure at 1.5x net worth, accrue daily financing spread and roll basis, and hold >=20% cash buffer. At a 10% high-water drawdown, halt new risk, cut gross exposure to <=1.0x, and lower vol target to 7.5% until drawdown narrows inside 5%.",
+          "Rebalance quarterly and monitor correlation shifts: rebalance whenever any asset's risk share or capital weight drifts >5 percentage points. When 60-day stock-bond correlation stays >0.50 for 20 days amid rising inflation, cut total risk budget instead of assuming bonds will hedge equities."
         ],
-        "metrics_threshold": "Green: single-asset risk contribution no higher than 40%, annualized portfolio volatility no higher than 10%, and gross exposure no higher than 1.5 times net worth. Yellow: single-asset risk contribution between 40% and 55%, or persistent stock-bond correlation above 0.50. Red: single-asset risk contribution above 70%, portfolio volatility above 14%, or margin buffer below 20% of net worth. Blind historical case: at the December 31, 2021 close, set an unlevered teaching portfolio at 20% SPY, a United States dollar S&P 500 fund; 60% IEF, a United States dollar 7-to-10-year Treasury fund; and 20% GLD, a United States dollar gold trust. Hold through 2022 with no rebalancing, financing, or intra-year turnover. Use adjusted closing prices with dividends and coupons reinvested under each fund total-return convention and fund fees already reflected in net asset value; IEF duration is about seven years, not a single 10-year Treasury. Through the December 30, 2022 close, SPY fell about 18.2%, IEF about 15.2%, and GLD about 0.8%, giving a portfolio loss near 12.9%, versus about 17.0% for 60% SPY and 40% IEF on the same basis. Annual returns cannot establish intra-year maximum drawdown or realized volatility; live evaluation must calculate both from monthly or daily net asset values."
+        "metrics_threshold": "Green: each asset risk share <=40%, portfolio vol <=10%, gross exposure <=1.5x, cash buffer >=20%. Yellow: risk share 40%–55% or stock-bond correlation >0.50. Red: risk share >70%, vol >14%, drawdown >=10%, or buffer <20%—deleverage immediately to <=1.0x."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Switch to risk parity: 20% stocks, 60% bonds",
-              "detail": "Switch to risk parity: 20% stocks, 60% bonds",
+              "detail": "Allocate by equal risk contribution (~20% equities, ~60% bonds, plus commodities) so stocks stop hijacking 90% of risk.",
               "return_pct": 3.0,
               "drawdown_pct": 2.0,
               "feedback": "You exposed fake balance; risk truly split evenly"
@@ -602,7 +602,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Parity core plus small tail hedge",
-              "detail": "Parity core plus small tail hedge",
+              "detail": "Pair a risk-parity core with a small, budget-capped tail hedge inside the speculative sleeve.",
               "return_pct": 5.0,
               "drawdown_pct": 3.0,
               "feedback": "Balanced core, speculation covered the tail"
@@ -611,7 +611,7 @@
               "id": "C",
               "style": "degen",
               "label": "Follow brochure: full 60/40",
-              "detail": "Follow brochure: full 60/40",
+              "detail": "Buy 60/40 off the brochure without realizing 4x equity volatility leaves 90% of risk exposed to stocks.",
               "return_pct": -4.0,
               "drawdown_pct": 10.0,
               "feedback": "Ninety percent of risk in stocks; defense was illusion"
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold parity mix, rebalance by rule",
-              "detail": "Hold parity mix, rebalance by rule",
+              "detail": "Let the heavy bond allocation cushion a 40% equity crash and rebalance mechanically once drift exceeds 5%.",
               "return_pct": -3.0,
               "drawdown_pct": 6.0,
               "feedback": "Drawdown pinned down; you could buy stocks cheap"
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Cash in tail hedge, then add",
-              "detail": "Cash in tail hedge, then add",
+              "detail": "Monetize tail hedges into the panic and scale into discounted equities to accelerate recovery.",
               "return_pct": 7.0,
               "drawdown_pct": 5.0,
               "feedback": "Hedge paid; contrarian odds deployed"
@@ -662,7 +662,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-sell stocks and bonds",
-              "detail": "Panic-sell stocks and bonds",
+              "detail": "Panic-liquidate both stocks and bonds at once, breaking the parity mechanism at the worst moment.",
               "return_pct": -18.0,
               "drawdown_pct": 25.0,
               "feedback": "Fake balance lost big first; panic locked it in"
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Recalculate risk, cut bond leverage",
-              "detail": "Recalculate risk, cut bond leverage",
+              "detail": "Recalculate risk shares immediately as bond volatility doubles and cut gross exposure back inside 1.0x.",
               "return_pct": -1.0,
               "drawdown_pct": 4.0,
               "feedback": "Risk budget followed volatility, not old weights"
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add small commodity and inflation hedges",
-              "detail": "Add small commodity and inflation hedges",
+              "detail": "Add a small speculative sleeve of commodities and inflation hedges to offset positive stock-bond correlation.",
               "return_pct": 6.0,
               "drawdown_pct": 5.0,
               "feedback": "New diversifiers filled the bond-failure gap"
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Levered bonds, hold on for rate cuts",
-              "detail": "Levered bonds, hold on for rate cuts",
+              "detail": "Hold levered bonds waiting for rate cuts after the low-volatility premise broke, absorbing dual-asset losses.",
               "return_pct": -16.0,
               "drawdown_pct": 22.0,
               "feedback": "Low-volatility assumption broke; leverage amplified losses"
@@ -730,20 +730,20 @@
         "what_actually_happened": "Barbell discipline allocating by risk and adjusting with volatility beat emotional sizing dying in fake balance.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Risk-Parity Gatekeeper",
+            "diagnosis": "You allocated risk rather than dollars, survived a 40% equity crash, and delevered fast when bond volatility doubled."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "A risk-parity core stabilized volatility while tail hedges funded dip buys and commodity sleeves buffered inflation shocks."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Unbalanced-Risk Gambler",
+            "diagnosis": "Letting stocks hijack 90% of risk in 60/40 and holding levered bonds into rate hikes hurt twice; delever immediately when bond vol doubles."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Risk Allocator",
+            "diagnosis": "You mastered equal risk contribution, though inflation deleveraging lagged; enforce the 10% drawdown cut to <=1.0x gross exposure."
           }
         }
       }
@@ -751,7 +751,7 @@
     "quiz": [
       {
         "id": "m06_l02_q1",
-        "scenario": "In 60/40, equity risk share is about what?",
+        "scenario": "In a classic 60/40 stock-bond portfolio, roughly what share of total risk comes from equities?",
         "options": [
           "60%",
           "40%",
@@ -763,7 +763,7 @@
       },
       {
         "id": "m06_l02_q2",
-        "scenario": "Risk parity equalizes what?",
+        "scenario": "What does a Risk Parity portfolio equalize across asset classes?",
         "options": [
           "Capital weights",
           "Risk contributions",

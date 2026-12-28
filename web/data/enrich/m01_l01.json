@@ -70,7 +70,12 @@
         },
         "note": "缩表喊紧，逆回购钱泄回市场，股市暴力反弹"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "央行总资产投放",
+      "middle": "TGA+RRP 蓄水抽离",
+      "right": "市场活钱净水位"
+    }
   },
   "tldr_a9": {
     "hook": "扩表不等于放水，净活钱才推资产",
@@ -172,7 +177,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓70%持有不动",
-            "detail": "底仓70%持有不动",
+            "detail": "按净流动性四周脉冲未转负规则守住70%底仓，不因媒体缩表标题恐慌砍仓。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "守住底仓吃到反弹，纪律执行"
@@ -181,7 +186,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小仓博成长反弹",
-            "detail": "投机仓小仓博成长反弹",
+            "detail": "用≤20%投机袖套分批布局成长弹性，单笔止损锁死在总净值1.5%以内。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "活钱转正+情绪悲观，赔率占优"
@@ -190,7 +195,7 @@
             "id": "C",
             "style": "degen",
             "label": "听信缩表口号重仓做空纳指",
-            "detail": "听信缩表口号重仓做空纳指",
+            "detail": "只看联储总资产缩表口号忽视逆回购泄洪，满仓逆势做空被活钱轧空。",
             "return_pct": -11.0,
             "drawdown_pct": 16.0,
             "feedback": "被缩表口号误导，在逆回购泄洪期被轧空"
@@ -223,7 +228,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓维持并分批止盈",
-            "detail": "底仓维持并分批止盈",
+            "detail": "保持核心复利敞口同时逢高分批兑现部分浮盈，避免追高抬高持仓成本。",
             "return_pct": 8.0,
             "drawdown_pct": 4.0,
             "feedback": "顺活钱持有，高位不贪"
@@ -232,7 +237,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓加码但止损贴身",
-            "detail": "投机仓加码但止损贴身",
+            "detail": "顺着活钱脉冲在投机袖套小幅加码，同步上移止损将回吐锁在规则内。",
             "return_pct": 16.0,
             "drawdown_pct": 7.0,
             "feedback": "趋势与活钱共振，赔率仍可控"
@@ -241,7 +246,7 @@
             "id": "C",
             "style": "degen",
             "label": "全仓梭哈追最高点",
-            "detail": "全仓梭哈追最高点",
+            "detail": "在脉冲高位情绪上头全仓满配追涨，一旦财政发债抽水即全额吃回撤。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "估值高位重仓，回撤无缓冲"
@@ -274,7 +279,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓降至60%防守",
-            "detail": "底仓降至60%防守",
+            "detail": "净流动性四周脉冲转负亮红灯，按纪律将核心权益降至60%并提升现金垫。",
             "return_pct": 2.0,
             "drawdown_pct": 3.0,
             "feedback": "活钱转负先降风险，保住利润"
@@ -283,7 +288,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓离场观望",
-            "detail": "投机仓离场观望",
+            "detail": "清空高弹性投机敞口退回现金观望，等待下次四周脉冲转正再出手。",
             "return_pct": 4.0,
             "drawdown_pct": 2.0,
             "feedback": "证伪即走，不恋战"
@@ -292,7 +297,7 @@
             "id": "C",
             "style": "degen",
             "label": "逆势补仓摊成本",
-            "detail": "逆势补仓摊成本",
+            "detail": "无视TGA发债抽水硬扛补仓摊平，在活钱收缩期反复放大净值回撤。",
             "return_pct": -15.0,
             "drawdown_pct": 22.0,
             "feedback": "活钱退潮补仓，越补越套"
@@ -309,20 +314,20 @@
       "what_actually_happened": "盯净活钱脉冲的哑铃纪律，赢过听口号的情绪重仓。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "净流动性守门人",
+          "diagnosis": "你紧盯WALCL-TGA-RRP活钱脉冲而非媒体缩表标题，在脉冲转负时果断降仓至60%，保住了底仓复利。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "活钱周期哑铃猎手",
+          "diagnosis": "80%底仓随净流动性脉冲稳健进退，20%投机袖套精准吃到逆回购泄洪红利且严控1.5%止损。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "标题党逆势赌徒",
+          "diagnosis": "你被“缩表”口号和追高情绪牵着走，在活钱回流时做空、财政抽水时补仓，需先建立每周净流动性复核纪律。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "流动性进阶观察者",
+          "diagnosis": "你能看懂逆回购泄洪逻辑，但调仓节奏略摇摆；把四周脉冲±750亿美元红绿灯写进周度清单会更稳。"
         }
       }
     }
@@ -497,7 +502,12 @@
           },
           "note": "QT sounded tight, but parked cash flooded back into stocks"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Fed Gross Assets",
+        "middle": "TGA + RRP Drain",
+        "right": "Net Liquidity Pool"
+      }
     },
     "tldr_a9": {
       "hook": "Balance-sheet growth is not liquidity. Net live cash lifts assets.",
@@ -599,7 +609,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold a 70% core position",
-              "detail": "Hold a 70% core position",
+              "detail": "Keep the 70% core intact because 4-week net liquidity impulse has not turned negative, ignoring QT headlines.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Discipline kept you invested for the rebound"
@@ -608,7 +618,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculative growth long",
-              "detail": "Small speculative growth long",
+              "detail": "Deploy a small slice of the 20% sleeve into growth beta with a hard 1.5%-of-net-worth stop.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Positive live cash plus bearish sentiment meant favorable odds"
@@ -617,7 +627,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy Nasdaq short on QT headlines",
-              "detail": "Heavy Nasdaq short on QT headlines",
+              "detail": "Short the Nasdaq heavily off headline QT while ignoring ON RRP drainage, getting squeezed by live cash.",
               "return_pct": -11.0,
               "drawdown_pct": 16.0,
               "feedback": "Trading the QT slogan got you squeezed by reverse-repo drainage"
@@ -650,7 +660,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold core, take profits in tranches",
-              "detail": "Hold core, take profits in tranches",
+              "detail": "Maintain compounding exposure while trimming incremental gains into strength rather than chasing.",
               "return_pct": 8.0,
               "drawdown_pct": 4.0,
               "feedback": "You rode live liquidity without getting greedy"
@@ -659,7 +669,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add speculation with a tight stop",
-              "detail": "Add speculation with a tight stop",
+              "detail": "Add modestly inside the speculative sleeve while trailing stops tighter to protect unrealized gains.",
               "return_pct": 16.0,
               "drawdown_pct": 7.0,
               "feedback": "Trend and liquidity aligned with controlled risk"
@@ -668,7 +678,7 @@
               "id": "C",
               "style": "degen",
               "label": "Go all-in at the highs",
-              "detail": "Go all-in at the highs",
+              "detail": "Chase the highs at full size just as liquidity momentum peaks, leaving zero buffer for Treasury drains.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Heavy size at rich valuations left no buffer"
@@ -701,7 +711,7 @@
               "id": "A",
               "style": "core",
               "label": "Cut core to 60% and defend",
-              "detail": "Cut core to 60% and defend",
+              "detail": "Respect the red-light negative 4-week impulse by cutting core equities to 60% and raising cash.",
               "return_pct": 2.0,
               "drawdown_pct": 3.0,
               "feedback": "Negative live cash means cut risk and protect gains"
@@ -710,7 +720,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Exit speculation and wait",
-              "detail": "Exit speculation and wait",
+              "detail": "Close high-beta speculative trades and wait in cash until the next positive net-liquidity turn.",
               "return_pct": 4.0,
               "drawdown_pct": 2.0,
               "feedback": "Thesis invalidated, so you left without arguing"
@@ -719,7 +729,7 @@
               "id": "C",
               "style": "degen",
               "label": "Average down against the tide",
-              "detail": "Average down against the tide",
+              "detail": "Average down into rising TGA issuance, compounding losses while bank reserves drain.",
               "return_pct": -15.0,
               "drawdown_pct": 22.0,
               "feedback": "Buying into draining liquidity trapped more capital"
@@ -736,20 +746,20 @@
         "what_actually_happened": "Barbell discipline tracking net-cash impulse beat emotional sizing based on headlines.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Net-Liquidity Gatekeeper",
+            "diagnosis": "You tracked the WALCL-TGA-RRP impulse instead of QT headlines, cutting core to 60% when live cash turned negative."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "Your 80% core moved with the 4-week liquidity tide while the 20% sleeve harvested ON RRP drainage behind a 1.5% stop."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Headline-Driven Gambler",
+            "diagnosis": "QT slogans and peak-chasing whipsawed your book; anchor sizing to weekly net-liquidity readings before taking directional bets."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Macro Tracker",
+            "diagnosis": "You grasped reverse-repo drainage but hesitated on sizing; hard-coding the +/-$75B four-week impulse triggers will steady execution."
           }
         }
       }

@@ -70,7 +70,13 @@
         },
         "note": "跌破均线切国债，回撤压到约9%"
       }
-    ]
+    ],
+    "axis_labels": {
+      "top_left": "平稳市+强过滤 · 磨损低",
+      "top_right": "熊市风暴+离场过滤 · 护住本金",
+      "bottom_left": "平静市裸持 · 吃满贝塔",
+      "bottom_right": "风暴裸扛 · 深幅回撤"
+    }
   },
   "tldr_a9": {
     "hook": "先看天，再押领跑。",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓持有领跑资产",
-            "detail": "底仓持有领跑资产",
+            "detail": "大盘站上200日均线绿灯，按12-1截面动量每月机械轮动并持有最强领跑资产。",
             "return_pct": 10.0,
             "drawdown_pct": 4.0,
             "feedback": "天晴押领跑，顺势复利。"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓加注龙头",
-            "detail": "投机仓加注龙头",
+            "detail": "在投机袖套小幅加注领跑龙头吃趋势主升，同步锚定均线与1.5%单笔止损。",
             "return_pct": 15.0,
             "drawdown_pct": 6.0,
             "feedback": "趋势内加码，风险受控。"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "逆势抄底最弱资产",
-            "detail": "逆势抄底最弱资产",
+            "detail": "手痒逆势抄底过去一年最弱的垫底资产，在下跌惯性中反复接飞刀。",
             "return_pct": -10.0,
             "drawdown_pct": 15.0,
             "feedback": "弱者恒弱，逆势接刀。"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "清仓切短期国债",
-            "detail": "清仓切短期国债",
+            "detail": "大盘跌破200日均线亮红灯，时序绝对动量触发无条件清仓并切入短期国债避险。",
             "return_pct": 2.0,
             "drawdown_pct": 3.0,
             "feedback": "暴雨先离场，保命吃息。"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "离场保留小仓观察",
-            "detail": "离场保留小仓观察",
+            "detail": "按纪律清出大半权益仓位避险，仅留极小观察仓确认趋势是否假破位。",
             "return_pct": 3.0,
             "drawdown_pct": 4.0,
             "feedback": "先避雨，等天晴再战。"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "死扛领跑股等反弹",
-            "detail": "死扛领跑股等反弹",
+            "detail": "不舍得卖掉前期领跑牛股在熊市死扛等反弹，硬吃45%级别系统性股灾回撤。",
             "return_pct": -35.0,
             "drawdown_pct": 45.0,
             "feedback": "动量崩溃，领跌最惨。"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "轮动回新领跑资产",
-            "detail": "轮动回新领跑资产",
+            "detail": "大盘重站200日均线上方恢复绿灯，按月度规则机械轮动切回新一轮领跑资产。",
             "return_pct": 12.0,
             "drawdown_pct": 4.0,
             "feedback": "天晴再押新领跑。"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓跟随主升",
-            "detail": "投机仓跟随主升",
+            "detail": "在投机袖套顺势跟进新领跑龙头主升浪，单笔最大亏损锁死总净值1.5%。",
             "return_pct": 18.0,
             "drawdown_pct": 6.0,
             "feedback": "捕获主升，止损明确。"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "不信牛市重启，重仓做空新领跑龙头",
-            "detail": "不信牛市重启，重仓做空新领跑龙头",
+            "detail": "固执怀疑牛市重启并重仓做空新领跑龙头，在动量重启与反弹中惨遭轧空。",
             "return_pct": -18.0,
             "drawdown_pct": 24.0,
             "feedback": "趋势翻多还逆势做空领跑者，被主升浪狠狠轧空。"
@@ -309,20 +315,20 @@
       "what_actually_happened": "先看天再押领跑，双过滤让回撤收窄一半以上。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "双动量趋势守门人",
+          "diagnosis": "晴天持有12-1截面领跑者，大盘跌破200日线无条件切短期国债躲过股灾，站回均线即机械回归新龙头。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "双动量哑铃猎手",
+          "diagnosis": "核心仓靠绝对动量过滤吃透牛熊切换，投机袖套在趋势绿灯期加注领跑龙头，攻防转化丝滑无比。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "逆势抄底/死扛赌徒",
+          "diagnosis": "牛市抄底最弱股、熊市破均线死扛领跑股、新牛市启动反而做空龙头；把200日线设为无条件避险开关才能翻身。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "动量策略进阶者",
+          "diagnosis": "你认可相对与绝对动量结合，但在破位离场和重回均线时容易犹豫；按月末收盘机械调仓可彻底消除人性干扰。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Below the moving average into Treasuries: drawdown near 9%"
         }
-      ]
+      ],
+      "axis_labels": {
+        "top_left": "Calm + Filter · Low Drag",
+        "top_right": "Storm + Exit Filter · Safe",
+        "bottom_left": "Calm Buy & Hold",
+        "bottom_right": "Storm Unhedged · Crash"
+      }
     },
     "tldr_a9": {
       "hook": "Read the weather, then back the leader.",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Core holds the leading assets",
-              "detail": "Core holds the leading assets",
+              "detail": "With the market above its 200-day average, rotate core monthly into the 12-1 cross-sectional momentum leader.",
               "return_pct": 10.0,
               "drawdown_pct": 4.0,
               "feedback": "Sunshine plus leader equals compounding.",
@@ -603,7 +615,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Speculation sleeve adds to leaders",
-              "detail": "Speculation sleeve adds to leaders",
+              "detail": "Add a capped speculative slice in top leaders while keeping the 200-day filter and 1.5% risk cap active.",
               "return_pct": 15.0,
               "drawdown_pct": 6.0,
               "feedback": "Adding inside the trend, risk controlled.",
@@ -613,7 +625,7 @@
               "id": "C",
               "style": "degen",
               "label": "Bottom-fish the weakest assets",
-              "detail": "Bottom-fish the weakest assets",
+              "detail": "Bottom-fish the weakest trailing losers against the trend, catching falling knives instead of momentum.",
               "return_pct": -10.0,
               "drawdown_pct": 15.0,
               "feedback": "Weak stays weak; catching knives hurts.",
@@ -647,7 +659,7 @@
               "id": "A",
               "style": "core",
               "label": "Exit into short Treasuries",
-              "detail": "Exit into short Treasuries",
+              "detail": "Obey the time-series red light below the 200-day average: exit equities unconditionally into short Treasuries.",
               "return_pct": 2.0,
               "drawdown_pct": 3.0,
               "feedback": "Leave before the storm, earn interest alive.",
@@ -657,7 +669,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Exit, keep a small watch position",
-              "detail": "Exit, keep a small watch position",
+              "detail": "Move the bulk to Treasury safety and keep only a tiny watch position to monitor for a fast reclaim.",
               "return_pct": 3.0,
               "drawdown_pct": 4.0,
               "feedback": "Shelter first, race again in sunshine.",
@@ -667,7 +679,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold leaders and wait for rebound",
-              "detail": "Hold leaders and wait for rebound",
+              "detail": "Cling to former leaders through a bear-market breakdown, eating a 45% crash drawdown.",
               "return_pct": -35.0,
               "drawdown_pct": 45.0,
               "feedback": "Momentum crashes hit leaders hardest.",
@@ -701,7 +713,7 @@
               "id": "A",
               "style": "core",
               "label": "Rotate back into new leaders",
-              "detail": "Rotate back into new leaders",
+              "detail": "Rotate mechanically back into fresh 12-1 leaders once the broad index reclaims its 200-day average.",
               "return_pct": 12.0,
               "drawdown_pct": 4.0,
               "feedback": "Sunshine again; back the new leader.",
@@ -711,7 +723,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Speculation sleeve rides the advance",
-              "detail": "Speculation sleeve rides the advance",
+              "detail": "Ride the emerging advance inside the speculative sleeve with single-trade risk capped at 1.5%.",
               "return_pct": 18.0,
               "drawdown_pct": 6.0,
               "feedback": "Capture the advance with a clear stop.",
@@ -721,7 +733,7 @@
               "id": "C",
               "style": "degen",
               "label": "Doubt the bull restart and heavily short new leaders",
-              "detail": "Doubt the bull restart and heavily short new leaders",
+              "detail": "Distrust the bull restart and short new market leaders heavily, getting squeezed on the breakout.",
               "return_pct": -18.0,
               "drawdown_pct": 24.0,
               "feedback": "Shorting fresh leaders after trend turns positive gets violently squeezed.",
@@ -739,20 +751,20 @@
         "what_actually_happened": "Read the weather before backing leaders; two filters cut drawdowns by more than half.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+            "title": "Dual-Momentum Gatekeeper",
+            "diagnosis": "You held 12-1 leaders above the 200-day line, sheltered in short Treasuries on breakdown, and rotated back on reclaim."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "Your core dodged bear crashes via time-series filtering while your speculative sleeve rode top-ranked leaders in green regimes."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+            "title": "Counter-Trend Gambler",
+            "diagnosis": "Bottom-fishing laggards in bulls, holding through bear breaks, and shorting new leaders fought momentum at every turn."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+            "title": "Developing Momentum Trader",
+            "diagnosis": "You value dual momentum yet hesitated at regime flips; enforcing monthly close-only mechanical switches removes emotion."
           }
         }
       }
@@ -760,7 +772,7 @@
     "quiz": [
       {
         "id": "m05_l05_q1",
-        "scenario": "Market breaks its 200-day average. Now what?",
+        "scenario": "The benchmark index breaks below its 200-day moving average. How does trend-following risk control respond?",
         "options": [
           "Add more",
           "Exit into Treasuries",

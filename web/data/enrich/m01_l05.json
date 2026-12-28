@@ -175,7 +175,7 @@
             "id": "A",
             "style": "core",
             "label": "四箱均衡配置守纪律",
-            "detail": "四箱均衡配置守纪律",
+            "detail": "坚守股30/债25/金商15/现10的四箱目标配比，用风险平衡扛住未知周期切换。",
             "return_pct": 7.0,
             "drawdown_pct": 3.0,
             "feedback": "晴天慢一点，风暴活下来"
@@ -184,7 +184,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓增股票弹性",
-            "detail": "小仓增股票弹性",
+            "detail": "在扩张低波期仅用投机袖套≤10%适度增配股票弹性，不动摇80%全天候底仓。",
             "return_pct": 12.0,
             "drawdown_pct": 5.0,
             "feedback": "扩张期适度进攻"
@@ -193,7 +193,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓股票押注晴天",
-            "detail": "满仓股票押注晴天",
+            "detail": "嫌分散跑得慢而满仓单押股票，把全部净值暴露在单一晴天经济增长剧本下。",
             "return_pct": 18.0,
             "drawdown_pct": 8.0,
             "feedback": "单一剧本，风暴必翻船"
@@ -226,7 +226,7 @@
             "id": "A",
             "style": "core",
             "label": "四箱对冲守方舟",
-            "detail": "四箱对冲守方舟",
+            "detail": "VIX连三日≥40触发危机覆盖，借长债、黄金与现金缓冲将股票压至20%稳住净值。",
             "return_pct": 2.0,
             "drawdown_pct": 6.0,
             "feedback": "互补资产托住组合"
@@ -235,7 +235,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓承接折价资产",
-            "detail": "小仓承接折价资产",
+            "detail": "保留80%底仓不动，仅用投机袖套分批承接回撤≥20%后的错杀优质资产。",
             "return_pct": 9.0,
             "drawdown_pct": 7.0,
             "feedback": "危机折价赔率占优"
@@ -244,7 +244,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓死扛等回本",
-            "detail": "满仓死扛等回本",
+            "detail": "危机降临时满仓股票无对冲硬扛，在流动性踩踏中吃满40%级别剧烈回撤。",
             "return_pct": -28.0,
             "drawdown_pct": 40.0,
             "feedback": "单一押注灭顶之灾"
@@ -277,7 +277,7 @@
             "id": "A",
             "style": "core",
             "label": "机械再平衡卖高买低",
-            "detail": "机械再平衡卖高买低",
+            "detail": "在年度或超5%偏离节点机械再平衡，卖掉大涨防御箱并低吸便宜权益箱。",
             "return_pct": 10.0,
             "drawdown_pct": 4.0,
             "feedback": "纪律自动低买高卖"
@@ -286,7 +286,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓增股票博修复",
-            "detail": "小仓增股票博修复",
+            "detail": "待VIX自40上方回落至30以下后，用≤10%投机仓顺势博弈估值修复弹性。",
             "return_pct": 15.0,
             "drawdown_pct": 6.0,
             "feedback": "扩张重启适度进攻"
@@ -295,7 +295,7 @@
             "id": "C",
             "style": "degen",
             "label": "底部恐慌割肉并反手做空反弹",
-            "detail": "底部恐慌割肉并反手做空反弹",
+            "detail": "在恐慌最深处割光底仓并反手做空政策放水反弹，低卖高空两头挨打。",
             "return_pct": -12.0,
             "drawdown_pct": 17.0,
             "feedback": "黎明前割肉又逆势做空，两头挨打"
@@ -312,20 +312,20 @@
       "what_actually_happened": "四箱互补加再平衡的哑铃纪律赢过单一剧本重仓。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "全天候方舟守门人",
+          "diagnosis": "你拒绝追逐晴天单一重仓，用四箱均衡与机械再平衡扛过危机风暴，并在修复期自动低买高卖。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "全天候哑铃猎手",
+          "diagnosis": "80%四箱底仓抵御剧烈回撤，20%投机袖套在扩张加弹性、危机捡折价，把反脆弱复利发挥到极致。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "晴天单押赌徒",
+          "diagnosis": "顺风期你满仓股票看似风光，危机一来毫无缓冲吃满暴跌，又在底部恐慌割肉反手做空；先配齐四箱再谈进攻。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "平衡配置进阶者",
+          "diagnosis": "你认同多元分散却容易受短期业绩攀比干扰；坚持年度机械再平衡与VIX≥40危机覆盖规则即可平滑曲线。"
         }
       }
     }
@@ -599,7 +599,7 @@
               "id": "A",
               "style": "core",
               "label": "Balanced four-box allocation, keep discipline",
-              "detail": "Balanced four-box allocation, keep discipline",
+              "detail": "Hold the 30/25/15/10 four-box core weights so no single macro surprise can sink the portfolio.",
               "return_pct": 7.0,
               "drawdown_pct": 3.0,
               "feedback": "Slower in sunshine, alive in the storm"
@@ -608,7 +608,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small equity add for elasticity",
-              "detail": "Small equity add for elasticity",
+              "detail": "Add up to 10% equity beta strictly inside the speculative sleeve while keeping the 80% core intact.",
               "return_pct": 12.0,
               "drawdown_pct": 5.0,
               "feedback": "Measured offense during expansion"
@@ -617,7 +617,7 @@
               "id": "C",
               "style": "degen",
               "label": "All-in equities betting on sunshine",
-              "detail": "All-in equities betting on sunshine",
+              "detail": "Abandon balance to go all-in equities during calm skies, betting 100% of wealth on one macro script.",
               "return_pct": 18.0,
               "drawdown_pct": 8.0,
               "feedback": "Single scenario: one storm capsizes you"
@@ -650,7 +650,7 @@
               "id": "A",
               "style": "core",
               "label": "Four-box hedge, stay defensive",
-              "detail": "Four-box hedge, stay defensive",
+              "detail": "Trigger the crisis overlay (VIX >=40 for 3 days): cut equities to 20% and let bonds, gold, and cash absorb shock.",
               "return_pct": 2.0,
               "drawdown_pct": 6.0,
               "feedback": "Complementary assets held the portfolio up"
@@ -659,7 +659,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small buying of discounted assets",
-              "detail": "Small buying of discounted assets",
+              "detail": "Keep the 80% core untouched and deploy speculative dry powder in tranches into >=20% discounted quality.",
               "return_pct": 9.0,
               "drawdown_pct": 7.0,
               "feedback": "Crisis discounts offered favorable odds"
@@ -668,7 +668,7 @@
               "id": "C",
               "style": "degen",
               "label": "All-in, hold on for breakeven",
-              "detail": "All-in, hold on for breakeven",
+              "detail": "Hold an unhedged all-equity book straight through a panic stampede, absorbing a ~40% drawdown.",
               "return_pct": -28.0,
               "drawdown_pct": 40.0,
               "feedback": "Single-scenario bet, devastating loss"
@@ -701,7 +701,7 @@
               "id": "A",
               "style": "core",
               "label": "Mechanical rebalance, sell high buy low",
-              "detail": "Mechanical rebalance, sell high buy low",
+              "detail": "Execute mechanical rebalancing at annual or >5% drift triggers, trimming defensive winners to buy cheap equities.",
               "return_pct": 10.0,
               "drawdown_pct": 4.0,
               "feedback": "Discipline automatically bought low and sold high"
@@ -710,7 +710,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small equity add betting on repair",
-              "detail": "Small equity add betting on repair",
+              "detail": "Once VIX drops below 30 from above 40, deploy up to 10% speculative weight into recovery elasticity.",
               "return_pct": 15.0,
               "drawdown_pct": 6.0,
               "feedback": "Measured offense as expansion restarts"
@@ -719,7 +719,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-sell the trough and short the bounce",
-              "detail": "Panic-sell the trough and short the bounce",
+              "detail": "Capitulate at the trough and short the policy-easing rebound, losing on both the crash and the bounce.",
               "return_pct": -12.0,
               "drawdown_pct": 17.0,
               "feedback": "Capitulating at the bottom and shorting policy easing whipsawed you both ways"
@@ -736,20 +736,20 @@
         "what_actually_happened": "Four-box complementarity plus rebalancing barbell discipline beat single-scenario heavy bets.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "All-Weather Gatekeeper",
+            "diagnosis": "You resisted single-scenario equity chasing, letting four-box balance and mechanical rebalancing carry you through crisis and recovery."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "An 80% four-box core absorbed the storm while your 20% sleeve captured upside in expansion and discounted assets in panic."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Fair-Weather Gambler",
+            "diagnosis": "All-in equities shined in calm skies before crashing 40% and forcing capitulation at the trough; build four-box balance first."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Allocator",
+            "diagnosis": "You value diversification but waver under peer-return envy; locking in annual rebalancing and the VIX >=40 overlay stabilizes performance."
           }
         }
       }
@@ -795,21 +795,21 @@
     "flashcards": [
       {
         "id": "m01_l05_fc1",
-        "front": "Panic is extreme and crisis hits. Now what?",
+        "front": "Panic peaks and a liquidity crisis hits. What is your immediate playbook?",
         "back_answer": "Cut equities to a 20% defensive weight.",
         "back_mnemonic": "Pack for all weather; no storm sinks you",
         "back_action": "Switch to cash and gold; stay defensive and ride it out"
       },
       {
         "id": "m01_l05_fc2",
-        "front": "One asset rallied to 65% weight. Now what?",
+        "front": "One winning asset class rallies to 65% of your portfolio. What should you do?",
         "back_answer": "Above the red line; mechanically rebalance it back.",
         "back_mnemonic": "Pack for all weather",
         "back_action": "Sell high, buy low, restore target weights"
       },
       {
         "id": "m01_l05_fc3",
-        "front": "Everyone heavy in stocks making fast money. Follow?",
+        "front": "Everyone around you is all-in on equities and making quick gains. Should you chase?",
         "back_answer": "Single-scenario danger. Hold four-box balance.",
         "back_mnemonic": "Pack for all weather",
         "back_action": "Risk-balance core across stocks, bonds, gold, commodities"

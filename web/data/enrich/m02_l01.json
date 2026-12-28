@@ -70,7 +70,11 @@
         },
         "note": "厚盘口挂限价做提供者，价差反而补贴你"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "下单急迫程度",
+      "right": "盘口薄弱冲击"
+    }
   },
   "tldr_a9": {
     "hook": "最新价不是成交价，盘口深度才是真价格。",
@@ -81,17 +85,17 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "先量深度再下单：单个子单不超过相关一侧五档总深度的20%，每个15分钟窗口参与率不超过该窗口实际成交量的10%，全天不超过20日平均日成交量ADV的2%；任一上限更低者为准，超限必须拆单、延时或跨日。下单前核对最小价位、整手数量、价格笼子、涨跌停、停牌、订单有效期、行情交易所时间戳、接收时间戳和序列号。教学风控阈值须按场所与品种在交易前登记：高流动性股票连续竞价的交易所时间戳至本地接收延迟超过500毫秒暂停新增自动单，超过2秒判定陈旧；股指期货超过250毫秒暂停，超过1秒判定陈旧；低流动性股票超过2秒暂停，超过5秒判定陈旧。阈值是内部风控默认值，不是交易所保证，须用本账户实测延迟分布校准。任一序列跳号、快照校验失败或盘口锁定、交叉，立即冻结自动下单、请求增量重传或全量快照并重建盘口；恢复须同时满足序列连续、快照与增量一致、延迟连续10秒低于暂停阈值且无锁定或交叉盘口。开盘和收盘集合竞价按单一清算价与竞价优先规则处理，波动中断期间按交易所暂停、竞价或限价规则处理，不得套用连续竞价队列模型。部分成交后只管理剩余量，不把未成交部分记为持仓",
-        "底仓只用限价或可成交限价：买入价格上限取到达时最低卖价加2个最小价位与中间价加20个基点中的较低者，卖出对称设置；被动单不主动穿价。每5分钟或中间价移动达到10个基点时复核一次，改价通常放弃原时间优先，最多改价3次，仍未成交则暂停并重新评估。被动单前方队列以提交瞬间同价显示量为初始估计，之后扣减该价位成交量和可确认属于前方订单的撤单；隐藏量、冰山补量、按比例分配和自成交防范会使估计失真，无法确认时按前方队列未减少处理。成交概率模型须同时估计前方队列量、对手方市价单到达率和前方订单撤单风险率，并用带日期的时间戳订单簿回放校准：冻结回放日期、品种、交易阶段、订单有效期和参数估计窗，逐单记录提交时前方队列、对手方到达量、确认属于前方订单的撤单量、预测成交概率、实际成交比例及1秒、10秒和60秒标记收益；按预测概率0%至20%、20%至40%、40%至60%、60%至80%、80%至100%分箱比较实际成交率，报告样本数、Brier分数和校准误差。无原始时间戳回放数据时只写协议，不编造校准结果。标记收益买入为未来中间价减成交价，卖出为成交价减未来中间价；持续为负说明逆向选择，应降仓、改价或停用被动单",
-        "价差超过20个基点、五档深度低于拟下子单5倍、盘口延迟超过登记阈值、锁定或交叉盘口、集合竞价和波动中断期间禁止用连续竞价市价单逻辑，只允许按对应交易阶段规则下单或停手；不得把排队可能获得的价格改善或微观价格偏移写成确定收益。执行短缺统一以成本为正、收益为负，方向符号买入为正1、卖出为负1，并按母单总数量加权。先定义参考价：主动单参考价为到达时可成交价，买入用最低卖价、卖出用最高买价；被动单参考价为订单限价。延迟成本等于方向符号乘到达中间价减决策中间价，再除以决策中间价；价差或排队组件等于已成交比例乘方向符号乘参考价减到达中间价，再除以决策中间价，主动买入通常为正、被动买入在限价低于中间价时为负；市场冲击等于已成交比例乘方向符号乘实际成交均价减参考价，再除以决策中间价；费用为佣金、税费和过户费除以决策名义金额；未成交机会成本等于未成交比例乘方向符号乘评估终点中间价减决策中间价，再除以决策中间价。五项相加并注明评估终点，禁止把被动单限价冒充到达时可成交价，也禁止重复计算价差与冲击。总成本以账户与交易所当期规则为准"
+        "先量深度再下单：单笔子单≤单侧五档总深度20%，每15分钟参与率≤10%，全天≤20日均量2%；行情延迟超500ms（低流动股2s）或盘口锁定/交叉时立即暂停自动单。",
+        "底仓只用限价单：买入上限取卖一加2跳与中间价加20bp较低者，卖出对称；每5分钟或中间价移10bp复核一次，最多改价3次，不追价扫盘；集合竞价与波动中断不套用连续竞价排队模型。",
+        "按五项拆解执行短缺：延迟、价差/排队、市场冲击、显性费用与未成交机会成本按母单加权核算；若被动成交后10秒/60秒标记收益持续为负，说明逆向选择严重，应改价或停用被动挂单。"
       ],
-      "metrics_threshold": "绿灯：价差不超过10个基点、子单不超过五档深度20%、延迟低于登记暂停阈值且序列完整；黄灯：价差10至20个基点或参与率接近10%，只用限价并缩小子单；红灯：价差超过20个基点、深度不足子单5倍、盘口锁定或交叉、延迟超过陈旧阈值、序列跳号未修复，或处于集合竞价与波动中断，停用连续竞价模型。盲测订单簿：最高买价9.99元乘3000股；卖盘10.00元乘2000股、10.01元乘3000股、10.02元乘5000股、10.03元乘15000股、10.04元乘25000股，五档卖盘总深度50000股，ADV为100万股，最小价位0.01元，买入整手100股。中间价9.995元，微观价格9.996元，队首失衡0.20，决策中间价与到达中间价相同，评估终点统一为决策后60秒且终点中间价10.005元。市价买入10000股为被动参考价定义下的主动单，参考价为到达最低卖价10.00元，成交额100130元，VWAP为10.013元；执行短缺为延迟0、价差约5.0个基点、冲击约13.0个基点、费用约2.6个基点、未成交机会成本0，总计约20.6个基点。10.00元立即成交否则取消限价单成交2000股、未成交8000股，参考价为到达最低卖价10.00元，佣金5.00元、过户费0.20元；按母单加权，延迟0、价差约1.0个基点、冲击0、费用约0.5个基点、未成交机会成本约8.0个基点，总计约9.5个基点。挂9.99元被动单排在3000股之后，参考价按定义为限价9.99元而非到达最低卖价；假设10000股在终点前全部成交，成交额99900元，佣金24.98元、过户费1.00元；延迟0、排队价格改善约负5.0个基点、冲击0、费用约2.6个基点、未成交机会成本0，总计约负2.4个基点。若被动单未成交，须按实际成交比例重算排队组件、费用与机会成本，不能沿用全成交结果。成交概率校准须由带日期回放报告前方队列、对手方到达、确认撤单、预测分箱、实际成交率、Brier分数及1秒、10秒和60秒标记收益。"
+      "metrics_threshold": "绿灯：价差≤10bp、子单≤五档深度20%、行情延迟达标且序列连续。黄灯：价差10–20bp，仅挂限价并缩单。红灯：价差>20bp、深度不足子单5倍、盘口锁定/交叉或延迟超限，停用市价与连续竞价模型。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
         "冰山单只作可观察假设：同一价位显示量被吃掉至少80%后，在10分钟内以相同或接近数量补量至少3次，累计真实成交量达到初始显示量3倍且价格未跌破该档，才确认存在持续承接或压制；只有该档最终被完全吃穿、随后5分钟回测不重新站回且成交量放大时，才小仓跟随突破。补量后的队列位置按交易所规则重新估计，不假设原时间优先保留；微观价格和队首失衡只能作辅助，不得单独触发突破",
-        "疑似幌骗或托单撤单不得单独作为做空信号：须在10分钟内出现至少3次大额买单显示后2秒内或成交前撤销80%以上、撤销量占显示量比例超过90%，且价格随后跌破前低并伴随真实卖出成交量放大，才可降低多头或买入限定亏损看跌期权；直接做空还必须事先确认可借券源、融券成本与召回风险、保证金、交易所卖空价格限制和足够流动性，无券或受限时禁止做空，所谓下方真空区只是待验证假设。锁定或交叉盘口、集合竞价、波动中断、序列跳号或延迟超过登记阈值期间不得把撤单或失衡解释为幌骗信号"
+        "疑似幌骗或撤单仅作过滤：10分钟内至少3次大买单2秒内撤单≥80%且跌破前低放量，才可减多或买限定亏损看跌期权；直接做空须先确认借券、费率与卖空规则，行情异常期间禁用该信号。"
       ],
       "risk_cap": "单笔最大损失不超过总净值1.5%，仓位按入场价与失效价距离反推；现货分批限价，期权只买限定亏损合约且权利金计入同一风险上限。部分成交只按实际成交量计风险，剩余订单须单独设定取消条件；执行短缺五项分解、成交概率校准和被动成交标记收益须计入复盘",
       "invalidation": "冰山档位第4次补量、价格重新站回突破档、疑似托单转为真实成交承接、撤销比例降至90%以下、借券被召回、卖空限制触发、盘口锁定或交叉、延迟超过登记阈值、序列跳号未修复、进入集合竞价或波动中断时立即退出或暂停；任一确认条件消失，不得继续用原信号加仓"
@@ -172,7 +176,7 @@
             "id": "A",
             "style": "core",
             "label": "限价分拆小批试探",
-            "detail": "限价分拆小批试探",
+            "detail": "单笔子单严控在五档卖盘深度20%以内，用限价单分批排队把滑点锁在预算内。",
             "return_pct": 2.0,
             "drawdown_pct": 1.0,
             "feedback": "排队拿到好价，滑点几乎为零。"
@@ -181,7 +185,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓限价跟突破",
-            "detail": "小仓限价跟突破",
+            "detail": "在投机袖套用可成交限价小仓跟随突破，价格上限锁在卖一加2跳防穿档。",
             "return_pct": 5.0,
             "drawdown_pct": 2.0,
             "feedback": "用小仓换赔率，进出都守限价。"
@@ -190,7 +194,7 @@
             "id": "C",
             "style": "degen",
             "label": "市价全仓立刻买入",
-            "detail": "市价全仓立刻买入",
+            "detail": "无视稀薄盘口直接下全仓市价单，一口气吃穿五档挂单平白多付数个百分点冲击。",
             "return_pct": -3.0,
             "drawdown_pct": 6.0,
             "feedback": "吃穿十档，均价高出屏幕价近3%。"
@@ -223,7 +227,7 @@
             "id": "A",
             "style": "core",
             "label": "暂停加仓观察承接",
-            "detail": "暂停加仓观察承接",
+            "detail": "检测到买一巨单反复撤单，立即暂停被动或主动加仓，等真实成交消化验证。",
             "return_pct": 1.0,
             "drawdown_pct": 0.5,
             "feedback": "不被假托单牵着走，保住底仓节奏。"
@@ -232,7 +236,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓反手博撤单下跌",
-            "detail": "小仓反手博撤单下跌",
+            "detail": "确认大买单多次2秒内撤单≥80%且跌破前低放量，用小仓限定亏损方式试空。",
             "return_pct": 6.0,
             "drawdown_pct": 2.5,
             "feedback": "诱多识破后赔率站在你这边。"
@@ -241,7 +245,7 @@
             "id": "C",
             "style": "degen",
             "label": "见托底重仓追买",
-            "detail": "见托底重仓追买",
+            "detail": "把虚假托单误当机构铁底重仓追入，主力撤单砸盘瞬间沦为接盘侠。",
             "return_pct": -8.0,
             "drawdown_pct": 12.0,
             "feedback": "托单瞬间消失，价格真空下坠。"
@@ -274,7 +278,7 @@
             "id": "A",
             "style": "core",
             "label": "限价分批跟随建仓",
-            "detail": "限价分批跟随建仓",
+            "detail": "卖一冰山被吃穿且盘口深度增厚，按限价拆单节奏分批建立核心底仓。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "真突破加厚盘口，限价也能从容上车。"
@@ -283,7 +287,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓限价加码突破",
-            "detail": "投机仓限价加码突破",
+            "detail": "回测原压单价位守住后在投机袖套限价加码，止损紧贴该档位下方。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "冰山出货结束，赔率与流动性同时改善。"
@@ -292,7 +296,7 @@
             "id": "C",
             "style": "degen",
             "label": "市价满仓追最高价",
-            "detail": "市价满仓追最高价",
+            "detail": "看到突破兴奋上头直接市价满仓追最高价，把突破盈利全送给滑点与回撤。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "突破回踩加滑点，满仓瞬间被套。"
@@ -309,20 +313,20 @@
       "what_actually_happened": "哑铃纪律用限价和分仓躲开滑点与假托单，情绪重仓把价差税一次交满。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "盘口深度守门人",
+          "diagnosis": "你先量五档深度再限价拆单，识别假托单撤单陷阱后耐心等待真冰山吃穿，滑点成本控制极佳。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "微观撮合哑铃猎手",
+          "diagnosis": "底仓全程限价排队省滑点，投机仓精准博弈假托单回落与冰山突破，把盘口微观结构变成实打实优势。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "市价穿档赌徒",
+          "diagnosis": "你屡次在薄盘口下全仓市价单、轻信假托单追高，利润全被滑点与扫盘收割；以后单笔子单先锁死≤五档深度20%。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "盘口进阶交易员",
+          "diagnosis": "你开始警惕市价冲击与假托单，但切入节奏仍偶有急躁；把20%五档深度上限与撤单过滤写进下单习惯即可。"
         }
       }
     }
@@ -491,7 +495,11 @@
           },
           "note": "Post a limit order in a deep book and the spread pays you"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Order Urgency",
+        "right": "Thin-Book Impact"
+      }
     },
     "tldr_a9": {
       "hook": "The last price is not your price. Depth is the real price.",
@@ -502,17 +510,17 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Measure depth before trading: each child order is at most 20% of five-level depth on the relevant side, participation is at most 10% of actual volume in each 15-minute window, and total daily trading is at most 2% of 20-day average daily volume; the lowest cap governs, so split, delay, or spread larger orders across days. Before ordering, verify tick size, lot size, price collar, daily limits, halts, order validity, exchange timestamp, receipt timestamp, and sequence number. Register teaching risk thresholds by venue and instrument before trading: for liquid equities in continuous trading, pause new automated orders when exchange-to-receipt delay exceeds 500 milliseconds and mark the feed stale above 2 seconds; for equity index futures, pause above 250 milliseconds and mark stale above 1 second; for illiquid equities, pause above 2 seconds and mark stale above 5 seconds. These are internal risk defaults, not exchange guarantees, and must be calibrated from the account latency distribution. Any sequence gap, failed snapshot checksum, or locked or crossed book immediately freezes automated ordering, requests incremental retransmission or a full snapshot, and rebuilds the book. Resume only when sequence numbers are continuous, snapshot and increments agree, delay stays below the pause threshold for 10 consecutive seconds, and the book is neither locked nor crossed. Opening and closing auctions use a single clearing price and auction priority rules, while volatility interruptions follow exchange pause, auction, or limit rules; never apply the continuous-auction queue model outside its regime. After a partial fill, manage only the remainder and never record unfilled quantity as a position",
-          "Use limit or marketable-limit orders only: a buy cap is the lower of the arrival best ask plus two ticks and the midpoint plus 20 basis points, with the mirror rule for sells; passive orders do not cross the spread. Review every five minutes or when the midpoint moves at least 10 basis points; repricing usually surrenders time priority, allow at most three reprices, then pause and reassess. Estimate queue ahead from displayed size at the same price when the passive order is submitted, then subtract trades at that price and cancellations confirmed to belong to orders ahead. Hidden size, iceberg replenishment, pro-rata allocation, and self-trade prevention can invalidate the estimate; when confirmation is unavailable, assume the queue ahead has not shrunk. A fill-probability model must jointly estimate queue ahead, opposing market-order arrival rate, and cancellation hazard for orders ahead, then calibrate it on a dated timestamped order-book replay: freeze replay dates, instruments, trading phase, order validity, and parameter-estimation window; record queue ahead at submission, opposing arrivals, cancellations confirmed to belong to orders ahead, predicted fill probability, realized fill fraction, and markouts at 1 second, 10 seconds, and 60 seconds for every order. Compare realized fill rates in predicted-probability bins of 0% to 20%, 20% to 40%, 40% to 60%, 60% to 80%, and 80% to 100%, and report sample size, Brier score, and calibration error. Without raw timestamped replay data, state the protocol only and do not invent calibration results. Markouts for buys equal future midpoint minus fill price and for sells equal fill price minus future midpoint; persistently negative markouts require smaller size, repricing, or stopping passive orders",
-          "Ban continuous-auction market-order logic when the spread exceeds 20 basis points, five-level depth is below five times the proposed child order, delay exceeds the registered threshold, the book is locked or crossed, or trading is in an opening or closing auction or volatility interruption; follow the rules of that regime or stop. Never present possible queue price improvement or micro-price displacement as certain profit. Report implementation shortfall with costs positive and gains negative, using side sign plus 1 for buys and minus 1 for sells and weighting by total parent quantity. First define the reference price: for aggressive orders it is the arrival executable price, best ask for buys and best bid for sells; for passive orders it is the order limit price. Delay cost equals side sign times arrival midpoint minus decision midpoint, divided by decision midpoint. Spread or queue component equals filled fraction times side sign times reference price minus arrival midpoint, divided by decision midpoint; it is normally positive for an aggressive buy and negative for a passive buy whose limit is below midpoint. Market impact equals filled fraction times side sign times average fill price minus reference price, divided by decision midpoint. Fees equal commissions, taxes, and transfer fees divided by decision notional. Opportunity cost equals unfilled fraction times side sign times evaluation-end midpoint minus decision midpoint, divided by decision midpoint. Sum the five components, state the evaluation endpoint, never present a passive limit price as the arrival executable price, and never double-count spread and impact. Verify current account and exchange fee schedules before trading"
+          "Measure book depth before ordering: cap each child order at 20% of top-5 depth, 15-minute participation at 10%, and daily volume at 2% of 20-day ADV. Pause automated orders if feed latency exceeds 500 ms (2 s for illiquid names) or the book locks/crosses.",
+          "Use limit orders for core fills: cap buys at the lower of best ask + 2 ticks or mid + 20 bps (symmetric for sells). Re-check every 5 minutes or 10 bps mid move, repricing at most 3 times; never apply continuous-book queue models during auctions or halts.",
+          "Audit implementation shortfall across five terms: delay, spread/queue, market impact, fees, and unfilled opportunity cost weighted by parent size. Persistent negative 10 s/60 s markouts signal adverse selection—adjust price or disable passive posting."
         ],
-        "metrics_threshold": "Green: spread at most 10 basis points, child order at most 20% of five-level depth, delay below the registered pause threshold, and complete sequence numbers. Yellow: spread from 10 to 20 basis points or participation near 10%, so use limits and smaller clips. Red: spread above 20 basis points, depth below five times the clip, locked or crossed book, delay above the stale threshold, unrepaired sequence gap, auction phase, or volatility interruption, so stop using the continuous-auction model. Blind order-book case: best bid 9.99 for 3,000 shares; asks 10.00 for 2,000, 10.01 for 3,000, 10.02 for 5,000, 10.03 for 15,000, and 10.04 for 25,000; total five-level ask depth is 50,000 shares, average daily volume is 1,000,000 shares, tick size is 0.01, and the buy lot is 100 shares. Midpoint is 9.995, micro-price is 9.996, top-of-book imbalance is 0.20, decision and arrival midpoints are identical, and the common evaluation endpoint is 60 seconds after decision with endpoint midpoint 10.005. The 10,000-share market buy is aggressive, so its reference price is the arrival best ask of 10.00; it costs 100,130 before fees for a VWAP of 10.013, with implementation shortfall of delay 0, spread about 5.0 basis points, impact about 13.0 basis points, fees about 2.6 basis points, and unfilled opportunity cost 0, for about 20.6 basis points in total. The 10.00 immediate-or-cancel limit fills 2,000 shares and leaves 8,000 unfilled, with reference price equal to the arrival best ask of 10.00, 5.00 commission, and 0.20 transfer fee; parent-weighted shortfall is delay 0, spread about 1.0 basis point, impact 0, fees about 0.5 basis point, and unfilled opportunity cost about 8.0 basis points, for about 9.5 basis points in total. A passive 9.99 order queues behind 3,000 shares, and its reference price is by definition the 9.99 limit price, not the arrival best ask; if all 10,000 fill before the endpoint, trade value is 99,900 with 24.98 commission and 1.00 transfer fee, and shortfall is delay 0, queue price improvement about negative 5.0 basis points, impact 0, fees about 2.6 basis points, and unfilled opportunity cost 0, for about negative 2.4 basis points in total. If the passive order does not fully fill, recalculate the queue component, fees, and opportunity cost from the realized filled fraction rather than reusing the full-fill result. Fill-probability calibration must report queue ahead, opposing arrivals, confirmed cancellations, predicted-probability bins, realized fill rates, Brier score, and markouts at 1 second, 10 seconds, and 60 seconds from the dated replay."
+        "metrics_threshold": "Green: spread <= 10 bps, child order <= 20% of top-5 depth, clean feed latency and sequence. Yellow: spread 10–20 bps—use passive limits and shrink slices. Red: spread > 20 bps, depth < 5x order size, locked/crossed book, or stale feed—halt market orders."
       },
       "spec_20": {
         "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
           "Treat an iceberg as an observable hypothesis: after at least 80% of displayed size at one price trades, similar displayed size must replenish at least three times within 10 minutes, cumulative traded volume must reach three times the initial display, and price must hold the level. Follow a breakout in small size only after the level is fully cleared, a five-minute retest fails to reclaim it, and traded volume expands. Re-estimate queue position after each replenishment under venue rules rather than assuming original time priority survives; micro-price and top-of-book imbalance are supporting evidence only and never trigger a breakout alone",
-          "Never use suspected spoofing or a vanishing support wall as a standalone short signal: require at least three episodes in 10 minutes where over 80% of a large displayed bid cancels within two seconds or before trading, a cancellation ratio above 90% of displayed size, then a break below the prior low on expanding real sell volume. Even then, prefer reducing longs or buying defined-loss puts; short directly only with a confirmed borrow locate, known borrow cost and recall risk, sufficient margin, compliance with exchange short-sale price restrictions, and adequate liquidity. If borrow is unavailable or restricted, do not short, and treat any supposed air pocket below as an unproven hypothesis. Do not interpret cancellations or imbalance as spoofing during locked or crossed books, auctions, volatility interruptions, sequence gaps, or delay above the registered threshold"
+          "Treat suspected spoofing as a filter, not a standalone short: require at least 3 large bids canceled >=80% within 2 seconds over 10 minutes plus a high-volume break of prior lows before trimming longs or buying defined-risk puts. Shorting requires confirmed borrow and valid feed integrity."
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade, with size derived from entry-to-invalidation distance; use split limit orders for spot and defined-loss options only, counting premium inside the same cap. Count risk only on quantity actually filled after a partial fill, give the remainder its own cancellation rule, and include five-part implementation-shortfall decomposition, fill-probability calibration, and passive-fill markouts in review",
         "invalidation": "Exit or pause immediately if the iceberg replenishes a fourth time, price reclaims the breakout level, suspected support converts into real absorbing trades, the cancellation ratio falls to 90% or below, borrow is recalled, a short-sale restriction is triggered, the book locks or crosses, delay exceeds the registered threshold, a sequence gap remains unrepaired, or trading enters an auction or volatility interruption; do not add when any confirmation condition disappears"
@@ -593,7 +601,7 @@
               "id": "A",
               "style": "core",
               "label": "Probe with split limit orders",
-              "detail": "Probe with split limit orders",
+              "detail": "Cap every child order within 20% of top-5 ask depth and queue with limit orders to protect average fill price.",
               "return_pct": 2.0,
               "drawdown_pct": 1.0,
               "feedback": "You queued into a good price with almost no slippage."
@@ -602,7 +610,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small limit-order breakout sleeve",
-              "detail": "Small limit-order breakout sleeve",
+              "detail": "Follow the breakout with a small speculative limit order capped at ask + 2 ticks to prevent book sweeps.",
               "return_pct": 5.0,
               "drawdown_pct": 2.0,
               "feedback": "Small size buys the payoff; limits guard both entry and exit."
@@ -611,7 +619,7 @@
               "id": "C",
               "style": "degen",
               "label": "Market-buy the full position now",
-              "detail": "Market-buy the full position now",
+              "detail": "Send a full-size market order into a paper-thin book, sweeping through levels and paying steep slippage.",
               "return_pct": -3.0,
               "drawdown_pct": 6.0,
               "feedback": "You ate ten levels and paid nearly 3% over the screen price."
@@ -644,7 +652,7 @@
               "id": "A",
               "style": "core",
               "label": "Pause and watch for real absorption",
-              "detail": "Pause and watch for real absorption",
+              "detail": "Pause buying as soon as the giant bid cancels repeatedly, waiting for real executed absorption.",
               "return_pct": 1.0,
               "drawdown_pct": 0.5,
               "feedback": "You refused to be led by a fake wall and kept your core rhythm."
@@ -653,7 +661,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small fade of the vanishing wall",
-              "detail": "Small fade of the vanishing wall",
+              "detail": "Fade the breakdown small with defined risk only after >=80% rapid cancels pair with a high-volume break.",
               "return_pct": 6.0,
               "drawdown_pct": 2.5,
               "feedback": "Once the bait was exposed, the odds moved to your side."
@@ -662,7 +670,7 @@
               "id": "C",
               "style": "degen",
               "label": "Chase hard behind the support",
-              "detail": "Chase hard behind the support",
+              "detail": "Mistake a vanishing bait wall for institutional support and buy big right before the bid pulls.",
               "return_pct": -8.0,
               "drawdown_pct": 12.0,
               "feedback": "The wall vanished instantly and price fell through air."
@@ -695,7 +703,7 @@
               "id": "A",
               "style": "core",
               "label": "Build in split limit clips",
-              "detail": "Build in split limit clips",
+              "detail": "Scale into the core using split limit orders once the refilling ask wall clears and depth rebuilds.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "A real breakout plus a deep book lets limits board calmly."
@@ -704,7 +712,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add speculative sleeve with limits",
-              "detail": "Add speculative sleeve with limits",
+              "detail": "Add inside the speculative sleeve on a holding retest of the cleared wall, stopping tight just below it.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "The iceberg seller is done; payoff and liquidity improve together."
@@ -713,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Market-buy everything at the high",
-              "detail": "Market-buy everything at the high",
+              "detail": "Chase the breakout high with a full-size market order, surrendering the edge to impact and pullback.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "The pullback plus slippage traps a full-size chase instantly."
@@ -730,20 +738,20 @@
         "what_actually_happened": "Barbell discipline used limits and sizing to dodge slippage and fake walls; emotional size paid the spread tax in full.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+            "title": "Order-Book Gatekeeper",
+            "diagnosis": "You measured five-level depth before placing split limits, dodged bait walls, and waited for genuine iceberg absorption."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Passive limit clips protected core fill quality while your speculative sleeve traded vanishing walls and confirmed iceberg breakouts."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+            "title": "Market-Order Chaser",
+            "diagnosis": "Sweeping thin books at market and trusting fake bid walls handed your edge to slippage; cap every child order at 20% of top-5 depth."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+            "title": "Developing Microstructure Trader",
+            "diagnosis": "You spotted book depth and spoofing cues, though urgency occasionally crept in; enforce limit collars on every fill."
           }
         }
       }
@@ -796,14 +804,14 @@
       },
       {
         "id": "m02_l01_fc2",
-        "front": "A huge support wall keeps cancelling without trading. Meaning?",
+        "front": "A massive bid wall keeps canceling before trades hit it. What is happening?",
         "back_answer": "Probably bait; the floor is theatre for chasers.",
         "back_mnemonic": "Rush and pay, queue and save",
         "back_action": "Pause adding and wait for real absorption"
       },
       {
         "id": "m02_l01_fc3",
-        "front": "An ask wall refills repeatedly, then gets eaten. Meaning?",
+        "front": "An offer wall keeps refilling and getting absorbed. What does that imply?",
         "back_answer": "The iceberg seller is finished; breakout odds rise.",
         "back_mnemonic": "Best price first, first in line",
         "back_action": "Follow with speculative limits, stop at the wall price"

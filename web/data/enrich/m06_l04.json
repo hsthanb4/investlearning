@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "先算极端平均亏损再定杠杆",
-            "detail": "先算极端平均亏损再定杠杆",
+            "detail": "抛弃99%正态VaR幻觉，先算最差2.5%/5%极端日平均亏损（ES/CVaR）再反推杠杆上限。",
             "return_pct": 3.0,
             "drawdown_pct": 2.0,
             "feedback": "先量深渊，再决定站多近。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓参与加尾部对冲",
-            "detail": "小仓参与加尾部对冲",
+            "detail": "小仓参与高夏普价差并同步配置≤2%/年预算的尾部保险，防流动性枯竭穿仓。",
             "return_pct": 5.0,
             "drawdown_pct": 3.0,
             "feedback": "参与但买保险，尾部有上限。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "信模型满杠杆放大",
-            "detail": "信模型满杠杆放大",
+            "detail": "迷信“万年一遇”正态模型把杠杆拉满，完全无视肥尾幂律下的极端清算深度。",
             "return_pct": 8.0,
             "drawdown_pct": 6.0,
             "feedback": "平时赚得快，深渊在等你。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "触熔断线机械降仓",
-            "detail": "触熔断线机械降仓",
+            "detail": "组合回撤触及5%/10%高水位阶梯熔断线，无条件机械降仓砍杠杆，绝不幻想反弹。",
             "return_pct": -6.0,
             "drawdown_pct": 10.0,
             "feedback": "疼但活着，阻断穿仓链条。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "尾部对冲兑现补流动性",
-            "detail": "尾部对冲兑现补流动性",
+            "detail": "主权违约引爆踩踏时迅速兑现尾部对冲盈利，为组合注入宝贵现金流动性。",
             "return_pct": 4.0,
             "drawdown_pct": 8.0,
             "feedback": "保险在最需要时赔付。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "相信均值回归死扛加仓",
-            "detail": "相信均值回归死扛加仓",
+            "detail": "在流动性蒸发时仍信均值回归逆势死扛加仓，引发追保强平与穿仓螺旋。",
             "return_pct": -35.0,
             "drawdown_pct": 55.0,
             "feedback": "肥尾里回归等不到，杠杆先杀人。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "已降仓者保留本金离场",
-            "detail": "已降仓者保留本金离场",
+            "detail": "凭借熔断纪律提前降仓保住绝大部分本金，从容撤离风暴中心保留再战资格。",
             "return_pct": -4.0,
             "drawdown_pct": 10.0,
             "feedback": "熔断救命，本金还在牌桌上。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "对冲收益低吸错杀资产",
-            "detail": "对冲收益低吸错杀资产",
+            "detail": "用对冲赚来的充沛现金在监管救市、错杀见底时分批低吸优质折价资产。",
             "return_pct": 10.0,
             "drawdown_pct": 8.0,
             "feedback": "危机中现金与对冲是最强武器。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "穿仓清算血本无归",
-            "detail": "穿仓清算血本无归",
+            "detail": "扛到监管介入清算时净值已穿仓归零，彻底失去市场参与资格。",
             "return_pct": -60.0,
             "drawdown_pct": 90.0,
             "feedback": "万年一遇几个月就到，杠杆清零。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "哑铃纪律算尾部设熔断，情绪重仓死在肥尾深渊。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "尾部熔断守门人",
+          "diagnosis": "你先算CVaR极端平均亏损再定杠杆，回撤触熔断线无条件机械降仓，把LTCM式灭顶危机化成可控小伤。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "CVaR风控哑铃猎手",
+          "diagnosis": "熔断线保住底仓本金，尾部对冲在主权违约挤兑中释放巨额现金，让你在别人清算时从容低吸错杀资产。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "正态VaR杠杆赌徒",
+          "diagnosis": "你轻信“万年一遇”正态模型满杠杆硬扛挤兑，逆势加仓最终穿仓清零；永远用CVaR和5%/10%熔断线取代盲目自信。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "尾部风控进阶者",
+          "diagnosis": "你开始关注肥尾风险，但熔断触发时的执行仍有犹豫；牢记熔断线不讲理由，触发即先砍仓再复盘。"
         }
       }
     }
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Compute extreme average loss before sizing leverage",
-              "detail": "Compute extreme average loss before sizing leverage",
+              "detail": "Ignore thin-tailed 99% VaR comfort and compute worst-2.5%/5% Expected Shortfall (CVaR) before setting leverage.",
               "return_pct": 3.0,
               "drawdown_pct": 2.0,
               "feedback": "Measure the abyss before deciding how close to stand"
@@ -602,7 +602,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small participation plus tail hedge",
-              "detail": "Small participation plus tail hedge",
+              "detail": "Take small spread exposure paired with a <=2%/year tail hedge to guard against liquidity evaporation.",
               "return_pct": 5.0,
               "drawdown_pct": 3.0,
               "feedback": "Participate with insurance; tail capped"
@@ -611,7 +611,7 @@
               "id": "C",
               "style": "degen",
               "label": "Trust model, maximum leverage",
-              "detail": "Trust model, maximum leverage",
+              "detail": "Trust 'ten-thousand-year' Gaussian models and max out leverage, blind to fat-tailed crash depth.",
               "return_pct": 8.0,
               "drawdown_pct": 6.0,
               "feedback": "Fast calm-day profits; abyss waiting"
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Breaker line hit: mechanical de-risking",
-              "detail": "Breaker line hit: mechanical de-risking",
+              "detail": "Execute the 5%/10% high-water-mark circuit breaker mechanically—cutting risk unconditionally with zero hope-holding.",
               "return_pct": -6.0,
               "drawdown_pct": 10.0,
               "feedback": "Painful but alive; wipeout chain broken"
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Cash in tail hedge for liquidity",
-              "detail": "Cash in tail hedge for liquidity",
+              "detail": "Cash in tail hedges as sovereign default freezes liquidity, turning crash insurance into fresh cash.",
               "return_pct": 4.0,
               "drawdown_pct": 8.0,
               "feedback": "Insurance paid exactly when needed most"
@@ -662,7 +662,7 @@
               "id": "C",
               "style": "degen",
               "label": "Trust mean reversion, hold and add",
-              "detail": "Trust mean reversion, hold and add",
+              "detail": "Trust mean reversion and add into a liquidity run, triggering margin calls and a wipeout spiral.",
               "return_pct": -35.0,
               "drawdown_pct": 55.0,
               "feedback": "Fat tails outlast reversion hopes; leverage kills first"
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Early de-riskers exit with principal intact",
-              "detail": "Early de-riskers exit with principal intact",
+              "detail": "Exit the storm with principal largely intact thanks to early breaker cuts, keeping your seat at the table.",
               "return_pct": -4.0,
               "drawdown_pct": 10.0,
               "feedback": "Breaker saved you; principal still at the table"
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Hedge profits buy wrongly-sold assets",
-              "detail": "Hedge profits buy wrongly-sold assets",
+              "detail": "Deploy hedge windfalls in tranches into fire-sale quality assets as rescue talks stabilize markets.",
               "return_pct": 10.0,
               "drawdown_pct": 8.0,
               "feedback": "In crisis, cash and hedges are strongest weapons"
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Wipeout liquidation, total loss",
-              "detail": "Wipeout liquidation, total loss",
+              "detail": "Ride leverage straight into forced liquidation and total wipeout.",
               "return_pct": -60.0,
               "drawdown_pct": 90.0,
               "feedback": "Ten-thousand-year event arrived in months; leverage zeroed you"
@@ -730,20 +730,20 @@
         "what_actually_happened": "Barbell discipline measured tails and set breakers; emotional heavy bets died in the fat-tail abyss.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Tail-Breaker Gatekeeper",
+            "diagnosis": "You sized leverage from CVaR tail depth and fired mechanical breakers on drawdown, turning an LTCM crisis into a survivable scrape."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "Circuit breakers preserved the core while tail hedges generated cash in the liquidity freeze to buy fire-sale assets."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Gaussian-VaR Gambler",
+            "diagnosis": "Trusting thin-tailed models at max leverage and adding into a run led straight to wipeout; enforce CVaR and 5%/10% breakers."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Tail Manager",
+            "diagnosis": "You respect fat tails, though breaker execution hesitated slightly; trigger de-risking automatically before debating the rebound."
           }
         }
       }
@@ -751,7 +751,7 @@
     "quiz": [
       {
         "id": "m06_l04_q1",
-        "scenario": "VaR's biggest blind spot is what?",
+        "scenario": "What is the single biggest blind spot of standard Value at Risk (VaR)?",
         "options": [
           "Slow computation",
           "No depth beyond threshold",
@@ -763,7 +763,7 @@
       },
       {
         "id": "m06_l04_q2",
-        "scenario": "Real market return distribution is what?",
+        "scenario": "How do real-world market return distributions differ from a normal bell curve?",
         "options": [
           "Normal thin tails",
           "Fat-tailed power law",
@@ -775,7 +775,7 @@
       },
       {
         "id": "m06_l04_q3",
-        "scenario": "Drawdown hits breaker line. Do what?",
+        "scenario": "Portfolio drawdown breaches your circuit-breaker threshold. What must happen immediately?",
         "options": [
           "Wait for rebound",
           "Mechanical de-risking",

@@ -70,7 +70,12 @@
         },
         "note": "美联储零利率叠加美元走弱、本币稳健，全球外资加速流入新兴市场核心资产"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "美元利率引力",
+      "middle": "本币汇率稳度",
+      "right": "跨境资金净友好度"
+    }
   },
   "tldr_a9": {
     "hook": "利差倒挂加贬值，外资必提款",
@@ -172,7 +177,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓切高股息防御",
-            "detail": "底仓切高股息防御",
+            "detail": "利差<-150bp亮红灯，按纪律将外资重仓股切往低外资占比高股息防御资产。",
             "return_pct": 4.0,
             "drawdown_pct": 3.0,
             "feedback": "躲提款机，守现金流资产"
@@ -181,7 +186,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓博防御板块补涨",
-            "detail": "小仓博防御板块补涨",
+            "detail": "用小额投机仓顺势布局现金流稳健的高息防御板块，控制单笔止损在1.5%内。",
             "return_pct": 10.0,
             "drawdown_pct": 5.0,
             "feedback": "资金避险流向明确"
@@ -190,7 +195,7 @@
             "id": "C",
             "style": "degen",
             "label": "重仓抄底外资白马",
-            "detail": "重仓抄底外资白马",
+            "detail": "忽视美元5%无风险虹吸与汇率折算损，重仓逆势接外资被动砍仓的白马股。",
             "return_pct": -11.0,
             "drawdown_pct": 16.0,
             "feedback": "提款机未停，越抄越套"
@@ -223,7 +228,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓降敞口留现金",
-            "detail": "底仓降敞口留现金",
+            "detail": "汇率加速贬值、离岸价差走阔，按红灯规则压低权益总敞口并持有现金等待。",
             "return_pct": 2.0,
             "drawdown_pct": 3.0,
             "feedback": "双压期保本金优先"
@@ -232,7 +237,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓高股息等折价",
-            "detail": "小仓高股息等折价",
+            "detail": "只留小仓高股息防御底盘并盯紧离岸在岸价差，等待汇率企稳后的错杀折价。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
             "feedback": "低外资占比抗杀跌"
@@ -241,7 +246,7 @@
             "id": "C",
             "style": "degen",
             "label": "补仓摊成本死扛",
-            "detail": "补仓摊成本死扛",
+            "detail": "在利差与汇率均未见底时连续补仓摊平，把单边资本外流扛成深度套牢。",
             "return_pct": -14.0,
             "drawdown_pct": 22.0,
             "feedback": "折算亏损逼砍仓未结束"
@@ -274,7 +279,7 @@
             "id": "A",
             "style": "core",
             "label": "分批回核心资产",
-            "detail": "分批回核心资产",
+            "detail": "利差收窄且汇率连稳10日，按绿灯节奏分批将防御仓位轮回核心优质资产。",
             "return_pct": 9.0,
             "drawdown_pct": 4.0,
             "feedback": "虹吸逆转，纪律回补"
@@ -283,7 +288,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓博外资回流反弹",
-            "detail": "小仓博外资回流反弹",
+            "detail": "用≤10%投机仓博弈外资回流带来的流动性修复，汇率再破7.35立即止损。",
             "return_pct": 16.0,
             "drawdown_pct": 6.0,
             "feedback": "折价修复赔率占优"
@@ -292,7 +297,7 @@
             "id": "C",
             "style": "degen",
             "label": "逆势加杠杆做空本币与白马",
-            "detail": "逆势加杠杆做空本币与白马",
+            "detail": "在海外降息预期升温、资金回流拐点加杠杆做空本币与核心白马遭轧空。",
             "return_pct": -13.0,
             "drawdown_pct": 19.0,
             "feedback": "利差拐点已现，逆势做空被外资回流轧空"
@@ -309,20 +314,20 @@
       "what_actually_happened": "躲提款机守防御、利差见顶再进攻的哑铃纪律赢过情绪抄底。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "跨境利差守门人",
+          "diagnosis": "中美利差倒挂走阔时你果断切向高股息防御并降敞口，待汇率企稳才分批回补核心资产。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "汇率周期哑铃猎手",
+          "diagnosis": "你在美元虹吸期借高股息稳住底仓，在利差收窄、外资回流拐点精准释放投机弹性，风控与赔率兼得。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "逆汇率接盘赌徒",
+          "diagnosis": "你在美元5%虹吸期重仓接外资砍仓的白马，又在回流拐点逆势空本币；先盯中美10Y利差与离岸价差再下单。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "跨境资金进阶观察者",
+          "diagnosis": "你能察觉汇率对外资的传导，但避险与回补节奏略有脱节；严守-150bp红灯与连稳10日绿灯会更从容。"
         }
       }
     }
@@ -491,7 +496,12 @@
           },
           "note": "Zero Fed rates, softer dollar, and steady local FX draw global inflows back into core assets"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "USD Yield Pull",
+        "middle": "Local FX Stability",
+        "right": "Foreign Flow Tone"
+      }
     },
     "tldr_a9": {
       "hook": "Inverted differentials plus depreciation mean foreigners withdraw",
@@ -593,7 +603,7 @@
               "id": "A",
               "style": "core",
               "label": "Switch core to high-dividend defensives",
-              "detail": "Switch core to high-dividend defensives",
+              "detail": "Respect the red-light <-150 bps rate gap by rotating from foreign-crowded blue chips into high-dividend defensives.",
               "return_pct": 4.0,
               "drawdown_pct": 3.0,
               "feedback": "You avoided foreign cash-raising sales and held cash-flow assets"
@@ -602,7 +612,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small long betting on defensive catch-up",
-              "detail": "Small long betting on defensive catch-up",
+              "detail": "Take a capped speculative slice in cash-rich defensives while keeping single-trade risk within 1.5%.",
               "return_pct": 10.0,
               "drawdown_pct": 5.0,
               "feedback": "Safe-haven flows were clearly directed"
@@ -611,7 +621,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy dip-buy in foreign blue chips",
-              "detail": "Heavy dip-buy in foreign blue chips",
+              "detail": "Catch falling foreign-owned blue chips heavily while dollar carry and FX losses force global funds to sell.",
               "return_pct": -11.0,
               "drawdown_pct": 16.0,
               "feedback": "Foreign selling had not stopped; dips kept trapping you"
@@ -644,7 +654,7 @@
               "id": "A",
               "style": "core",
               "label": "Cut core exposure, hold cash",
-              "detail": "Cut core exposure, hold cash",
+              "detail": "Cut total equity exposure and hold cash as FX depreciation and offshore-onshore spreads widen past red lines.",
               "return_pct": 2.0,
               "drawdown_pct": 3.0,
               "feedback": "Under double pressure, capital preservation came first"
@@ -653,7 +663,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small high-dividend position awaiting discounts",
-              "detail": "Small high-dividend position awaiting discounts",
+              "detail": "Keep only a small defensive dividend anchor while waiting for FX stabilization to create true discounts.",
               "return_pct": 8.0,
               "drawdown_pct": 5.0,
               "feedback": "Low foreign ownership resisted indiscriminate selling"
@@ -662,7 +672,7 @@
               "id": "C",
               "style": "degen",
               "label": "Average down and hold on",
-              "detail": "Average down and hold on",
+              "detail": "Average down repeatedly before rates or FX bottom, turning a macro outflow into deep drawdown.",
               "return_pct": -14.0,
               "drawdown_pct": 22.0,
               "feedback": "Translation-loss selling was not finished"
@@ -695,7 +705,7 @@
               "id": "A",
               "style": "core",
               "label": "Scale back into core assets",
-              "detail": "Scale back into core assets",
+              "detail": "Scale gradually back into core equities once the rate gap narrows and FX holds steady for 10 sessions.",
               "return_pct": 9.0,
               "drawdown_pct": 4.0,
               "feedback": "Siphon reversed; you rebuilt with discipline"
@@ -704,7 +714,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small long on foreign-return rebound",
-              "detail": "Small long on foreign-return rebound",
+              "detail": "Deploy up to 10% of the speculative sleeve for foreign-inflow repair, exiting immediately if USD/CNY breaks 7.35.",
               "return_pct": 16.0,
               "drawdown_pct": 6.0,
               "feedback": "Discount repair offered favorable odds"
@@ -713,7 +723,7 @@
               "id": "C",
               "style": "degen",
               "label": "Levered short against local FX and core equities",
-              "detail": "Levered short against local FX and core equities",
+              "detail": "Lever up short against local currency and core equities right as overseas cut expectations reverse the carry.",
               "return_pct": -13.0,
               "drawdown_pct": 19.0,
               "feedback": "The rate-gap inflection arrived and return inflows squeezed your short"
@@ -730,20 +740,20 @@
         "what_actually_happened": "Barbell discipline avoiding foreign selling, defending, then attacking at the gap peak beat emotional dip-buying.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Cross-Border Flow Gatekeeper",
+            "diagnosis": "You shifted to high-dividend defensives during deep rate inversion and scaled back into core assets only after FX stabilized."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You shielded the core from foreign outflows and deployed speculative size right as narrowing rate gaps invited capital back."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Carry-Blind Gambler",
+            "diagnosis": "Buying foreign-sold blue chips into a 5% dollar siphon and shorting the reversal fought global capital gravity."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing FX Strategist",
+            "diagnosis": "You spotted the currency channel but hesitated at turns; hard-coding the -150 bps red light and 10-day FX stability gate helps."
           }
         }
       }
@@ -751,7 +761,7 @@
     "quiz": [
       {
         "id": "m01_l04_q1",
-        "scenario": "Rate inversion plus depreciation: foreigners will do what?",
+        "scenario": "When domestic rates sit below U.S. yields and the local currency weakens, how do foreign flows respond?",
         "options": [
           "Add to core assets",
           "Cut holdings for dollars",
@@ -763,7 +773,7 @@
       },
       {
         "id": "m01_l04_q2",
-        "scenario": "During depreciation, the core should switch toward what?",
+        "scenario": "During a sustained currency depreciation cycle, where should the 80% core rotate?",
         "options": [
           "Foreign-crowded blue chips",
           "Low-foreign-ownership high-dividend defensives",
@@ -789,14 +799,14 @@
     "flashcards": [
       {
         "id": "m01_l04_fc1",
-        "front": "CNH-CNY spread widens >300 pips and blue chips slide. Now what?",
+        "front": "The CNH-CNY spread widens past 300 pips and blue chips slide. How do you respond?",
         "back_answer": "Foreigners are selling for cash. Dodge high-foreign-ownership stocks.",
         "back_mnemonic": "Do not catch foreign selling",
         "back_action": "Switch core to high-dividend defensives"
       },
       {
         "id": "m01_l04_fc2",
-        "front": "Gap narrows and FX stabilizes. Meaning?",
+        "front": "The rate gap narrows and FX stabilizes. What does that signal for flows?",
         "back_answer": "Siphon reversing; foreigners may return.",
         "back_mnemonic": "When dollar rates win, foreign money leaves",
         "back_action": "Scale back into discounted core assets"

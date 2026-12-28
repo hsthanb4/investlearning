@@ -5,7 +5,7 @@
   "title_zh": "相对估值法与周期股博弈",
   "feynman": {
     "hook_question": "最便宜的时候，为何可能恰恰是山顶？",
-    "everyday_scene": "卖西瓜的摊子夏天一天赚平时十倍，旁人按夏天收入算这摊子便宜极了，抢着买。聪明人先算账：若旺季利润是正常年份的十倍，摊子按旺季利润三倍卖出，其实等于按正常利润三十倍卖出。冬天一到收入雪崩，买家才发现便宜是旺季制造的假象。",
+    "everyday_scene": "海滨度假民宿旺季一天赚平时十倍，旁人按暑期收入算这店便宜极了，抢着接盘。聪明人先算账：若旺季利润是正常年份的十倍，按旺季利润三倍买下，其实等于按正常利润三十倍接手。淡季一到入住率雪崩，买家才发现便宜是旺季制造的假象。",
     "jargon_bridge": [
       {
         "plain": "按旺季收入算便宜",
@@ -13,7 +13,7 @@
         "role": "高峰利润为正常利润十倍时，3倍高峰市盈率等于30倍正常化市盈率。正常化利润须覆盖至少一个完整周期，优先用7至10年或峰到峰、谷到谷窗口；分布偏斜时以中位数为主、均值作校验，并同时报告5年与10年窗口的敏感性"
       },
       {
-        "plain": "不同摊子不同尺子",
+        "plain": "不同生意不同尺子",
         "term": "估值乘数决策树",
         "role": "盈利为正且资本结构可比时看市盈率；资本密集、折旧与杠杆差异大时看企业价值倍数；尚未稳定盈利但毛利率高时才看市销率；银行看市净率相对可持续ROE。同业须同产品周期、同资本强度并对齐财年与最近十二个月，低倍数必须先过现金转换与资产质量关"
       },
@@ -70,7 +70,13 @@
         },
         "note": "全行业亏损倍数负，风险约13分"
       }
-    ]
+    ],
+    "axis_labels": {
+      "top_left": "冷门低估 · 潜伏区",
+      "top_right": "景气顶+低PE · 周期陷阱",
+      "bottom_left": "行业寒冬 · 深度排查",
+      "bottom_right": "高景气+高PE · 泡沫戒备"
+    }
   },
   "tldr_a9": {
     "hook": "周期股买巨亏卖狂欢",
@@ -81,9 +87,9 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "成熟消费股用市盈率配可复算的PEG，并先统一同业与会计口径：同业须产品、周期位置、资本强度、增长与利润率相近，财年错位时统一到最近十二个月并披露截止日差异。市盈率分子用摊薄市值口径，分母用归属普通股股东的正常化净利润；非控股权益利润须剔除，股权激励是真实成本不得加回，租赁与养老金按债务处理。PEG=市盈率/未来3至5年正常化EPS复合增速百分点，增速同时列示一致预期与自建保守情景并取较低者；EPS或增速为负、增速低于5%或高于40%、来自近零基数、一次性收益、周期高峰或单纯回购缩股时禁用PEG。EPS增速≥10%且市盈率≤15倍，或PEG≤1.0且自由现金流转换率≥0.8、ROIC>WACC时可入底仓；PEG 1.0-1.5只小仓观察；市盈率>25倍而EPS增速<15%不入底仓",
-        "银行先算合理市净率再做敏感性：合理市净率=(可持续ROE-永续增速)/(股权成本-永续增速)，永续增速须低于股权成本。基准例为股权成本10%、永续增速3%，ROE 15%、12%、10%、8%分别对应约1.71、1.29、1.00、0.71倍；敏感性至少覆盖可持续ROE±2个百分点、股权成本±1个百分点、永续增速±1个百分点。例如ROE 12%时，股权成本升至11%且永续增速降至2%，合理市净率由1.29倍降至约1.11倍。实际市净率须不高于保守情景合理值的八五折；若保守假设下由低估翻为高估，直接排除而非取平均。市净率分母须扣除商誉等无形资产作有形净资产校验，非控股权益与优先股不得混入普通股账面价值。同时须不良率<2%、拨备覆盖率>150%、核心一级资本充足率>10%，且用完整周期平均信用成本校正ROE",
-        "周期股、正常化敏感性与乘数决策树：正常化须覆盖至少一个完整周期，优先7至10年或峰到峰、谷到谷，中位数为主、均值校验，并并列5年与10年窗口；若保守窗口下正常化市盈率由≤15倍翻至>15倍，排除底仓。一次性损益税后对称剔除，反复发生的重组与减值不得自动加回，减值若削减产能须同步下调未来利润；正常化每股收益=正常化净利润/当前摊薄股数，并计入期权、可转债与低谷增发的潜在稀释。资源品正常化价格、销量与利润率，航运正常化运价与利用率，半导体正常化收入与毛利率，汽车正常化销量与单车利润，地产正常化开工量与毛利率。资本密集或杠杆差异大时用EV/EBITDA，其中EV=市值+有息债务+租赁负债+税后养老金缺口+非控股权益+优先股-超额现金；EBITDA须扣除股权激励、经常性重组与维持性资本开支后再校验，EBITDA为负或接近零时记为不适用。未稳定盈利时才用市销率，并改看EV/销售额与EV/毛利润：毛利率≥60%且现金转换路径清晰，低市销率才有意义；毛利率30%-60%须更低倍数补偿；毛利率<20%时低市销率通常只是低毛利，不入底仓"
+        "成熟消费股用统一口径PE与PEG：剔除非控股权益、不加回股权激励，PEG取未来3–5年保守EPS增速；仅当增速5%–40%、PEG≤1.0（或增速≥10%且PE≤15倍）且现金转换≥0.8、ROIC>WACC时入底仓，负/近零基数禁用PEG。",
+        "银行股用可持续ROE定合理市净率：合理PB=(可持续ROE-g)/(股权成本-g)，做ROE±2%、股权成本±1%敏感性测试；仅在实际PB≤保守合理PB八五折、不良率<2%、拨备>150%且核心一级资本>10%时入底仓。",
+        "周期股用7–10年完整周期正常化利润：同时校验5年与10年中位数，保守窗口正常化PE>15倍直接排除；重资产比EV/EBITDA（扣维持性开支与SBC），未盈利比EV/毛利且要求毛利率≥60%，低毛利低PS多为陷阱。"
       ],
       "metrics_threshold": "绿灯：消费股PEG≤1.0且现金转换率≥0.8，或银行实际市净率≤保守情景合理市净率八五折且资产质量达标。黄灯：PEG 1.0-1.5，或银行市净率接近合理值，只观察。红灯：高峰利润算出低市盈率但正常化市盈率>20倍，保守周期窗口或保守银行假设下估值结论翻转，PEG靠负基数、近零基数或一次性增速支撑，或低EV/EBITDA、低市销率被维持性资本开支、低毛利与弱现金流证伪。负分母乘数一律不参与排名。"
     },
@@ -91,7 +97,7 @@
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
         "周期低谷埋伏须同时满足：正常化市盈率≤10倍且保守周期窗口下仍≤12倍、按中周期EBITDA算净债务/EBITDA≤3.0且EV已计入租赁、养老金缺口与非控股权益并扣除超额现金、现金与授信可覆盖至少24个月低谷支出、预计股本稀释≤10%，且行业产能出清或价格已见底信号；满足后分批，单股≤总净值5%",
-        "盲测周期案例，决策日为2018年5月29日收盘，只用当日已公开数据：一家存储芯片制造商股价62.62美元，最近四季GAAP稀释EPS合计8.25美元，高峰市盈率约7.6倍。正常化EPS敏感性为近5个完整财年中位数2.47美元、近10个完整财年中位数0.65美元、近10年均值约0.81美元，对应正常化市盈率约25倍、96倍与77倍，保守口径下结论均为不便宜。最近已披露季度末现金、市场投资与受限现金86.8亿美元，债务面值约95亿美元，流动性强但尚未净现金，且资本开支强度高。先写回避或对冲决定，再揭晓后续GAAP稀释EPS路径：2018财年11.51美元、2019财年5.51美元、2020财年2.37美元；股价至2018年12月31日为31.73美元，期间无股息，价格总回报约-49.3%，按往返交易成本0.2%估算约-49.4%。景气顶对冲仍须正常化市盈率≥25倍、价格或利润率拐点与明确催化剂同时成立，才考虑买入看跌期权；行权价选现价下方10%-20%，到期6-12个月，隐含波动率分位<70，权利金≤总净值0.5%"
+        "周期景气顶证伪与对冲（存储/航运顶峰镜鉴）：当高峰动态PE看似7–8倍、但5–10年正常化PE高达25倍以上且产品价格现拐点时，清仓回避；仅在拐点与催化剂共振、IV分位<70时买6–12个月虚值10%–20%看跌期权，权利金≤净值0.5%。"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%。看跌期权只买限定亏损合约，权利金≤总净值0.5%，避免临近到期与隐含波动率分位≥70时追买；裸空须先确认借券、费率、召回条款与回补流动性，仓位≤总净值2.5%，股价逆行15%立即离场。",
       "invalidation": "产品价格继续新高、正常化利润被上修且现金流兑现，或催化剂到期未兑现、隐含波动率骤降侵蚀期权价值时，空头与看跌期权离场；周期低谷仓若流动性跑道跌破12个月或被迫大额增发，立即退出。"
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "周期股不入底仓",
-            "detail": "周期股不入底仓",
+            "detail": "7–10年正常化PE高达25倍以上，识别3倍高峰PE陷阱并将强周期股排除底仓。",
             "return_pct": 0.0,
             "drawdown_pct": 0.0,
             "feedback": "顶峰利润不可持续"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓看跌期权",
-            "detail": "小仓看跌期权",
+            "detail": "产品价格现拐点且IV分位<70时，用≤0.5%净值买6–12个月虚值看跌对冲见顶。",
             "return_pct": 8.0,
             "drawdown_pct": 3.0,
             "feedback": "限定亏损博运价雪崩"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "便宜倾家冲入接盘",
-            "detail": "便宜倾家冲入接盘",
+            "detail": "把旺季3倍动态PE误当价值投资大便宜，满仓接盘站在周期利润悬崖边缘。",
             "return_pct": -16.0,
             "drawdown_pct": 22.0,
             "feedback": "旺季算便宜正中陷阱"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "持有现金等待大底",
-            "detail": "持有现金等待大底",
+            "detail": "运价/产品价拐头向下，继续持现静待全行业亏损出清产能，不半山腰接飞刀。",
             "return_pct": 1.0,
             "drawdown_pct": 0.0,
             "feedback": "周期下行不接飞刀"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "看跌兑现等待埋伏",
-            "detail": "看跌兑现等待埋伏",
+            "detail": "盈利断崖兑现后及时止盈看跌期权，留足现金等待周期真正的悲观大底。",
             "return_pct": 15.0,
             "drawdown_pct": 3.0,
             "feedback": "绞肉机反向赚钱"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "倍数更低了加仓",
-            "detail": "倍数更低了加仓",
+            "detail": "因PE看似更低便在周期下行中段不断加仓，利润雪崩瞬间把低PE变成高PE。",
             "return_pct": -22.0,
             "drawdown_pct": 30.0,
             "feedback": "利润跌得比股价快"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "观察等待景气拐点",
-            "detail": "观察等待景气拐点",
+            "detail": "行业全线亏损进入底部观察区，等待产能出清与价格企稳信号再评估配置。",
             "return_pct": 3.0,
             "drawdown_pct": 1.0,
             "feedback": "大底区域备战"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "分批埋伏周期股",
-            "detail": "分批埋伏周期股",
+            "detail": "确认正常化PE≤10倍且现金跑道≥24个月后，用投机仓≤5%单股分批左侧埋伏。",
             "return_pct": 18.0,
             "drawdown_pct": 5.0,
             "feedback": "巨亏大底赔率最佳"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "亏损底部重仓追空周期股",
-            "detail": "亏损底部重仓追空周期股",
+            "detail": "在全行业巨亏、供给加速出清的周期大底反手重仓追空，被景气反转暴力轧空。",
             "return_pct": -18.0,
             "drawdown_pct": 24.0,
             "feedback": "产能出清拐点追空，惨遭景气反转轧空"
@@ -309,20 +315,20 @@
       "what_actually_happened": "买巨亏卖狂欢，赢过低倍数价值陷阱。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "周期反转守门人",
+          "diagnosis": "你识破旺季3倍低PE致命假象，在人声鼎沸处保持现金远离，耐心等到全行业亏损大底才启动观察。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "周期博弈哑铃猎手",
+          "diagnosis": "你在高峰低PE用限定亏损看跌对冲利润断崖，又在全行业亏损出清时分批埋伏龙头，完整吃透周期反人性红利。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "低PE接盘/底部追空赌徒",
+          "diagnosis": "你在盈利顶峰贪3倍PE接盘、中段补仓、全行业亏损底部却反手追空；记住强周期股必须用7–10年正常化利润估值。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "周期进阶交易员",
+          "diagnosis": "你避开了最高点陷阱，但底部左侧出手的耐心和仓位控制还能更稳；严守正常化PE≤10倍且现金跑道≥24个月。"
         }
       }
     }
@@ -389,7 +395,7 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：旺季西瓜摊",
+    "title": "一图秒懂：旺季民宿陷阱",
     "caption": "高峰利润十倍于正常年份时，3倍高峰市盈率等于30倍正常化市盈率",
     "left_label": "旺季低倍数",
     "right_label": "正常化倍数",
@@ -426,7 +432,7 @@
     "title": "Relative Multiples & Cyclical Stock Inversion",
     "feynman": {
       "hook_question": "When it looks cheapest, why might that be the peak?",
-      "everyday_scene": "A watermelon stall earns ten times its normal income in summer. Bystanders value it on summer earnings, call it dirt cheap, and rush to buy. A careful buyer does the arithmetic first: if peak profit is ten times normal profit, a price of 3 times peak earnings is really 30 times normalized earnings. Winter arrives, income collapses, and buyers discover that cheapness was a peak-season illusion.",
+      "everyday_scene": "A beachfront resort lodge earns ten times its normal income during peak summer. Bystanders value it on peak-season earnings, call it dirt cheap, and rush to buy. A careful buyer does the arithmetic first: if peak profit is ten times normal profit, paying 3 times peak earnings really means paying 30 times normalized earnings. Off-season arrives, occupancy collapses, and buyers learn that cheapness was a peak-season illusion.",
       "jargon_bridge": [
         {
           "plain": "Cheap on peak-season earnings",
@@ -434,7 +440,7 @@
           "role": "When peak earnings are ten times normal earnings, 3 times peak earnings equals 30 times normalized earnings. Normalized earnings must span at least one full cycle, preferably seven to ten years or peak to peak and trough to trough, using the median as the primary estimate, the mean as a cross-check, and five-year versus ten-year windows as an explicit sensitivity"
         },
         {
-          "plain": "Different stalls, different rulers",
+          "plain": "Different businesses, different rulers",
           "term": "Valuation multiple decision tree",
           "role": "Use P/E when earnings are positive and capital structures are comparable, enterprise-value multiples when capital intensity, depreciation, and leverage differ, sales multiples only before stable profits when gross margin is high, and price-to-book for banks against sustainable ROE. Peers must share product cycle, capital intensity, growth, and margin structure, with fiscal periods aligned to trailing twelve months; every low multiple must first pass cash-conversion and asset-quality checks"
         },
@@ -491,7 +497,13 @@
           },
           "note": "Whole industry losing, negative multiples, risk near 13"
         }
-      ]
+      ],
+      "axis_labels": {
+        "top_left": "Unloved Value · Watch",
+        "top_right": "Peak + Low P/E · Trap",
+        "bottom_left": "Cycle Trough · Screen",
+        "bottom_right": "Euphoria + Rich P/E"
+      }
     },
     "tldr_a9": {
       "hook": "Buy cyclicals in huge losses. Sell them in euphoria.",
@@ -502,9 +514,9 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Band mature consumer stocks by P/E and reproducible PEG only after peer and accounting comparability are fixed: peers must share product, cycle position, capital intensity, growth, and margin structure, and mismatched fiscal years must be aligned to trailing twelve months with period-end differences disclosed. P/E uses diluted market value over normalized net income attributable to common shareholders; remove noncontrolling-interest profit, treat stock compensation as a real cost rather than adding it back, and treat leases and pension deficits as debt. PEG = P/E divided by three-to-five-year normalized EPS compound growth in percentage points, showing consensus and a self-built downside case and using the lower growth rate. Do not use PEG when EPS or growth is negative, growth is below 5% or above 40%, or growth comes from a near-zero base, one-off gains, cyclical peak earnings, or buyback shrinkage alone. Core eligibility requires EPS growth of at least 10% with P/E no more than 15 times, or PEG no more than 1.0 with free-cash-flow conversion at least 0.8 and ROIC above WACC; PEG of 1.0-1.5 is watch-only or small, and P/E above 25 times with EPS growth below 15% is excluded",
-          "Value banks from justified price-to-book with sensitivity before checking asset quality: justified P/B = (sustainable ROE - terminal growth) / (cost of equity - terminal growth), with terminal growth below cost of equity. In the base case of 10% cost of equity and 3% terminal growth, ROE of 15%, 12%, 10%, and 8% justifies about 1.71, 1.29, 1.00, and 0.71 times book respectively. Stress sustainable ROE by plus and minus 2 percentage points, cost of equity by plus and minus 1 point, and terminal growth by plus and minus 1 point; for example, at 12% ROE, raising cost of equity to 11% and cutting terminal growth to 2% lowers justified P/B from about 1.29 to about 1.11 times. Require market P/B no higher than 85% of the conservative-scenario justified value, and exclude the bank outright when conservative assumptions flip it from undervalued to overvalued rather than averaging the scenarios. Cross-check tangible book value after goodwill and other intangibles, and keep noncontrolling interests and preferred stock out of common book value. Also require non-performing loans below 2%, provision coverage above 150%, core tier 1 capital above 10%, and ROE adjusted for through-cycle average credit costs",
-          "Apply cyclical normalization sensitivity and the multiple decision tree: normalization spans at least one full cycle, preferably seven to ten years or peak to peak and trough to trough, with median primary, mean as cross-check, and five-year and ten-year windows shown side by side; exclude the stock from the core when the conservative window flips normalized P/E from no more than 15 times to above 15 times. Remove one-off gains and losses symmetrically after tax, never automatically add back recurring restructuring or impairments, and cut future earnings when an impairment removes productive capacity. Normalized EPS = normalized net income / current diluted shares, including options, convertibles, and likely trough equity-raise dilution. Normalize price, volume, and margin for resources; freight rates and utilization for shipping; revenue and gross margin for semiconductors; unit volume and profit per vehicle for autos; and housing starts and gross margin for homebuilders. Use EV/EBITDA when capital intensity or leverage differs, where EV = market capitalization + interest-bearing debt + lease liabilities + after-tax pension deficits + noncontrolling interests + preferred stock - excess cash; deduct stock compensation, recurring restructuring, and maintenance capital expenditure in EBITDA quality checks, and mark EV/EBITDA not applicable when EBITDA is negative or near zero. Use sales multiples only before stable profitability and restate them as EV/sales and EV/gross profit: a low P/S is meaningful mainly at gross margin of at least 60% with a clear cash-conversion path, requires a much lower multiple at 30%-60% gross margin, and below 20% gross margin usually signals low margin rather than value, so it is excluded from the core"
+          "Value mature compounders with clean P/E and PEG: strip minority earnings, treat SBC as real expense, and use conservative 3–5 year EPS growth. Admit to core only at growth 5%–40%, PEG <=1.0 (or growth >=10% at P/E <=15x), FCF conversion >=0.80, and ROIC > WACC.",
+          "Price banks from sustainable ROE: Fair P/B = (ROE - g) / (Ke - g), stress-tested across ROE +/-2% and Ke +/-1%. Buy only at <=0.85x conservative Fair P/B with NPL <2%, provision coverage >150%, and CET1 >10%.",
+          "Normalize cyclicals over a full 7–10 year cycle (cross-checking 5-year and 10-year medians): exclude if conservative normalized P/E exceeds 15x. Use EV/EBITDA net of maintenance capex and SBC for capital-heavy peers; for unprofitable firms, require gross margin >=60% before trusting low P/S."
         ],
         "metrics_threshold": "Green: consumer PEG no more than 1.0 with cash conversion at least 0.8, or bank market P/B no higher than 85% of conservative-scenario justified P/B with asset-quality gates passed. Amber: PEG of 1.0-1.5, or bank P/B near justified value; watch only. Red: low peak-earnings P/E but normalized P/E above 20 times, a valuation conclusion that flips under the conservative cycle window or conservative bank assumptions, PEG supported by a negative or near-zero base or one-off growth, or low EV/EBITDA and P/S falsified by maintenance capital expenditure, low gross margin, and weak cash flow. Negative-denominator multiples never enter the ranking."
       },
@@ -512,7 +524,7 @@
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
           "Buy cyclical troughs only when all gates pass: normalized P/E no more than 10 times and no more than 12 times under the conservative cycle window, net debt / mid-cycle EBITDA no more than 3.0 with leases, pension deficits, and noncontrolling interests included in enterprise value and excess cash deducted, cash plus committed facilities cover at least 24 months of trough spending, expected share dilution no more than 10%, and industry capacity exit or price-bottoming evidence is visible; then scale in with one stock capped at 5% of net worth",
-          "Blind cyclical case with decision point after the close on 2018-05-29, using only data public that day: a memory-chip maker traded at 62.62 dollars with trailing four-quarter GAAP diluted EPS of 8.25 dollars, or about 7.6 times peak earnings. Normalized EPS sensitivity was 2.47 dollars on the prior five complete fiscal years' median, 0.65 dollars on the prior ten years' median, and about 0.81 dollars on the ten-year mean, implying normalized P/E of about 25, 96, and 77 times respectively, so every conservative basis said not cheap. At the latest disclosed quarter-end it held 8.68 billion dollars of cash, marketable investments, and restricted cash against about 9.5 billion dollars face value of debt: strong liquidity, but not yet net cash, with heavy capital-spending needs. Record an avoid or hedge decision before revealing the later GAAP diluted EPS path of 11.51 dollars in fiscal 2018, 5.51 dollars in fiscal 2019, and 2.37 dollars in fiscal 2020. The share price reached 31.73 dollars on 2018-12-31 with no dividend paid, for a total return of about -49.3%, or about -49.4% after an assumed 0.2% round-trip trading cost. Hedge a cycle peak only when normalized P/E is at least 25 times with a visible price or margin turn and a defined catalyst, using puts struck 10%-20% below spot with 6-12 months to expiry, implied-volatility percentile below 70, and premium no more than 0.5% of net worth"
+          "Avoid and hedge cyclical peaks (memory/shipping lesson): when peak trailing P/E looks cheap at 7–8x but 5–10 year normalized P/E exceeds 25x as product prices roll over, exit the core. Buy 6–12 month 10%–20% OTM puts (<=0.5% net worth) only when IV rank <70 and a clear downturn catalyst aligns."
         ],
         "risk_cap": "Maximum loss per trade is 1.5% of net worth. Use only defined-loss long puts with premium no more than 0.5% of net worth, avoiding near-expiry contracts and implied-volatility percentiles at or above 70. Any naked short requires confirmed borrow, fee, recall terms, and cover liquidity, is capped at 2.5% of net worth, and exits immediately on a 15% adverse move.",
         "invalidation": "Exit shorts and puts if product prices make new highs, normalized earnings are revised upward with cash flow delivering, the catalyst window expires unconfirmed, or collapsing implied volatility destroys option value. Exit cyclical trough positions immediately if liquidity runway falls below 12 months or a large dilutive equity raise becomes necessary."
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Cyclicals excluded from core",
-              "detail": "Cyclicals excluded from core",
+              "detail": "Exclude peak cyclicals from the core once 7–10 year normalized P/E exceeds 25x despite a 3x trailing print.",
               "return_pct": 0.0,
               "drawdown_pct": 0.0,
               "feedback": "Peak profits are unsustainable"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small put options",
-              "detail": "Small put options",
+              "detail": "Buy 6–12 month OTM puts (<=0.5% net worth) once product prices roll over and IV rank stays below 70.",
               "return_pct": 8.0,
               "drawdown_pct": 3.0,
               "feedback": "Defined loss betting on freight collapse"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Cheap: pile in with everything",
-              "detail": "Cheap: pile in with everything",
+              "detail": "Mistake a 3x peak-earnings P/E for a deep value bargain and pile in right at the cyclical cliff.",
               "return_pct": -16.0,
               "drawdown_pct": 22.0,
               "feedback": "Peak-season cheapness sprang the trap"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold cash, wait for major bottom",
-              "detail": "Hold cash, wait for major bottom",
+              "detail": "Stay in cash as product prices break down and wait for industry-wide losses to clear excess supply.",
               "return_pct": 1.0,
               "drawdown_pct": 0.0,
               "feedback": "Never catch falling knives in cycle downtrends"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Cash in puts, wait to position",
-              "detail": "Cash in puts, wait to position",
+              "detail": "Take profit on puts as earnings fall off a cliff, preserving dry powder for the true cyclical trough.",
               "return_pct": 15.0,
               "drawdown_pct": 3.0,
               "feedback": "Meat grinder profited in reverse"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Multiple even lower, add position",
-              "detail": "Multiple even lower, add position",
+              "detail": "Add halfway down because trailing multiples still look low, watching collapsing profits explode the P/E.",
               "return_pct": -22.0,
               "drawdown_pct": 30.0,
               "feedback": "Profits fell faster than share price"
@@ -672,11 +684,11 @@
         {
           "round": 3,
           "phase_label": "Round 3 - Huge-loss bottom",
-          "situation": "Whole industry huge losses, negative multiples, nobody interested",
+          "situation": "Industry-wide losses leave earnings negative and multiples meaningless while investors capitulate.",
           "signals": [
             {
               "label": "Industry",
-              "value": "Whole industry huge losses",
+              "value": "Industry-wide losses",
               "tone": "bear"
             },
             {
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Watch, wait for cycle inflection",
-              "detail": "Watch, wait for cycle inflection",
+              "detail": "Move the beaten-down sector onto your watchlist and wait for supply exits and price stabilization.",
               "return_pct": 3.0,
               "drawdown_pct": 1.0,
               "feedback": "Preparing in bottom territory"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Scale into cyclicals",
-              "detail": "Scale into cyclicals",
+              "detail": "Scale into survivors via the speculative sleeve (<=5% per name) once normalized P/E <=10x and cash runway >=24 months.",
               "return_pct": 18.0,
               "drawdown_pct": 5.0,
               "feedback": "Huge-loss bottoms offer best odds"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy short at the industry-wide loss trough",
-              "detail": "Heavy short at the industry-wide loss trough",
+              "detail": "Short aggressively at the industry-wide loss bottom right before supply contraction triggers a violent cyclical rally.",
               "return_pct": -18.0,
               "drawdown_pct": 24.0,
               "feedback": "Shorting right as capacity clears gets squeezed by the cycle turn"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Buying huge losses and selling euphoria beat low-multiple value traps.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Cycle-Inversion Gatekeeper",
+            "diagnosis": "You saw through the 3x peak-earnings P/E mirage, stayed in cash through the crash, and waited for industry-wide losses to signal the floor."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You hedged peak cyclical euphoria with defined-loss puts and scaled into survivors once trough losses forced excess supply out."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Peak-P/E Chaser",
+            "diagnosis": "Buying 3x peak earnings and shorting the loss-making trough inverted the cyclical playbook; always value cyclicals on 7–10 year normalized profit."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Cyclical Trader",
+            "diagnosis": "You dodged the top, though trough sizing still wavers; require normalized P/E <=10x and >=24 months of cash runway."
           }
         }
       }
@@ -751,7 +763,7 @@
     "quiz": [
       {
         "id": "m03_l05_q1",
-        "scenario": "Best cyclical buy point is what?",
+        "scenario": "When is the highest-odds entry window for deep cyclical stocks?",
         "options": [
           "3x multiple euphoria peak",
           "Whole-industry huge-loss bottom",
@@ -763,7 +775,7 @@
       },
       {
         "id": "m03_l05_q2",
-        "scenario": "Bank valuation should examine what?",
+        "scenario": "Which core metrics matter most when valuing commercial banks?",
         "options": [
           "Price-to-sales (P/S)",
           "Price-to-book (P/B) against sustainable ROE",
@@ -775,7 +787,7 @@
       },
       {
         "id": "m03_l05_q3",
-        "scenario": "Growth-stock PEG below 1 means what?",
+        "scenario": "What does a growth stock trading at a PEG ratio below 1 imply?",
         "options": [
           "Expensive",
           "Cheap with matching growth",
@@ -796,7 +808,7 @@
       },
       {
         "id": "m03_l05_fc2",
-        "front": "Whole industry huge losses, negative multiples. Now what?",
+        "front": "An entire cyclical industry posts deep losses with negative P/E ratios. How should you evaluate it?",
         "back_answer": "Cycle bottom. Start scaling in.",
         "back_mnemonic": "Buy the losses",
         "back_action": "Scale in through speculation sleeve"
@@ -805,12 +817,12 @@
         "id": "m03_l05_fc3",
         "front": "One valuation ruler for every company?",
         "back_answer": "No. Choose by business model.",
-        "back_mnemonic": "Different stalls, different rulers",
+        "back_mnemonic": "Different businesses, different rulers",
         "back_action": "Classify first, then choose multiple"
       }
     ],
     "comic_panel": {
-      "title": "One Picture: Peak-Season Watermelon Stall",
+      "title": "One Picture: Peak-Season Beach Lodge",
       "caption": "When peak earnings are ten times normal, 3 times peak earnings equals 30 times normalized earnings",
       "left_label": "Peak-season multiple",
       "right_label": "Normalized multiple",
