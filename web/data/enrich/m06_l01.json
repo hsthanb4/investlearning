@@ -10,7 +10,7 @@
       {
         "plain": "晴雨正好反过来",
         "term": "负相关",
-        "role": "两项资产倾向反向波动时，组合波动可能低于各自波动；相关性不是固定属性，通胀冲击时股票、债券和商品也可能一起下跌"
+        "role": "两项资产倾向反向波动时，组合波动可能低于各自波动；相关性不是固定属性，通胀冲击时股票、债券和商品也可能一起下跌。相关性须注明收益频率、回望窗口和是否重叠计算"
       },
       {
         "plain": "两摊一起摆",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓可搭配股票、债券、商品与现金，但不得假设它们可靠负相关：相关性随宏观状态变化，通胀冲击时股债相关性可转正并同跌；每月用过去36个月收益检查滚动相关性，股债60日相关性连续20个交易日高于0.50时降低组合风险预算",
-        "防估计误差：预期收益向跨资产共同均值收缩至少50%，协方差用Ledoit-Wolf方法向缩放单位阵或常相关目标收缩；单资产权重限制在5%至40%，股票总权重不超过65%，债券不超过60%，商品不超过20%，现金至少5%，禁止优化器给出全仓单一资产的极端解",
-        "每季度检查再平衡，任一资产偏离目标权重超过5个百分点才交易；组合年化波动目标不超过10%，高于14%时降风险，高于18%时暂停新增风险资产。教学例：两资产年化波动分别为20%与10%，各占50%，相关性为-0.50时组合波动约8.7%；相关性升至0.80时组合波动约14.3%，资产没变，联动变了"
+        "收益与相关性口径固定：使用同步收盘价计算日度总收益，含分红、票息和再投资；协方差回望过去36个月，至少500个共同交易日，年化波动等于日收益标准差乘以252的平方根。缺失收益不前向填充，任一资产对共同观测少于55日时该60日相关性标记不可用。60日相关性为每个交易日用此前60个交易日重叠窗口计算的Pearson相关系数，因此连续20日高于0.50不是20个独立样本。股债60日相关性连续20个交易日高于0.50时降低组合风险预算；通胀冲击时不得假设股债可靠负相关",
+        "预期收益不用跨资产共同均值：现金先验为当前短端收益率，债券先验为到期收益率减预期信用损失并按久期调整利率情景，股票先验为股息率加可持续每股收益增速加回购收益率减估值变化，商品先验为展期收益加明确标注的现货价格假设。样本均值只向各自资产类别先验收缩，收缩强度在0.50、0.65、0.80、0.90网格中用此前36个月滚动样本外验证选择，并记录实际选中的强度、验证期和目标函数；不得只写至少50%。协方差用Ledoit-Wolf方法向缩放单位阵或常相关目标收缩，并报告收缩系数。单资产权重为0%至40%，不设普遍5%最低仓位，受损或流动性不足资产可降至0；股票总权重不超过65%，债券不超过60%，商品不超过20%，现金至少5%，禁止优化器给出全仓单一资产的极端解",
+        "每季度检查再平衡，任一资产偏离目标权重超过5个百分点才交易；组合年化波动目标不超过10%，高于14%时降风险，高于18%时暂停新增风险资产。教学例：两资产年化波动分别为20%与10%，各占50%，相关性为-0.50时组合波动约8.7%；相关性升至0.80时组合波动约14.3%，资产没变，联动变了。盲测采用滚动向前检验：每月仅用此前36个月数据估计，比较样本均值方差优化、Ledoit-Wolf协方差加资产类别先验收缩、等权组合和受约束哑铃组合；统一计入换手、佣金、买卖价差、滑点、税费和现金拖累，并按股债相关性低于0、0至0.50、高于0.50分层报告净收益、波动、最大回撤、换手率和权重稳定性。未完成该检验前不得宣称优化组合胜出"
       ],
-      "metrics_threshold": "绿灯：组合年化波动≤10%、单资产权重≤40%、偏离目标≤5个百分点。黄灯：波动10%至14%或股债60日相关性高于0.50。红灯：波动>18%、优化结果触及多项权重上限，或通胀上升且股债持续同跌。"
+      "metrics_threshold": "绿灯：组合年化波动不超过10%、单资产权重不超过40%、偏离目标不超过5个百分点，且相关性样本完整。黄灯：波动10%至14%或股债60日重叠窗口相关性高于0.50。红灯：波动超过18%、优化结果触及多项权重上限、关键资产相关性不可用，或通胀上升且股债持续同跌。滚动向前盲测须同时报告样本优化、Ledoit-Wolf收缩、等权和受约束哑铃四种方法在成本与税费后的结果，并单列相关性状态切换期表现。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "相关性回归：以过去60个交易日收益计算股债相关性，并与过去3年60日相关性分布比较；当相关性高于0.80且处于95分位以上、通胀同比连续2个月回落、债券价格不再创新低时，才分批恢复债券对冲或买入限定亏损看涨期权，预期赔率至少3比1",
-        "负相关资产错杀：目标资产相对组合的60日相关性低于0、价格较60日高点回撤至少15%、流动性未恶化且基本面无结构破坏时分批低吸，预期赔率至少3比1；不得仅因历史负相关就假设它下一次必然对冲"
+        "相关性回归：以此前60个交易日同步日度总收益计算股债Pearson相关性，并与过去3年逐日重叠60日相关性分布比较；共同观测少于55日不得触发。当相关性高于0.80且处于95分位以上、通胀同比连续2个月回落、债券价格不再创新低时，才分批恢复债券对冲或买入限定亏损看涨期权，预期赔率至少3比1",
+        "负相关资产错杀：目标资产相对组合的60日重叠窗口相关性低于0、价格较60日高点回撤至少15%、流动性未恶化且基本面无结构破坏时分批低吸，预期赔率至少3比1；不得仅因历史负相关就假设它下一次必然对冲，也不得因最低仓位规则被迫持有受损资产"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，投机仓单一资产≤总净值5%；期权权利金预付且不加杠杆。",
-      "invalidation": "相关性回归交易在入场后60个交易日内未降至0.40以下、通胀重新加速、股债相关性维持0.80以上，或组合年化波动突破18%时退出并降仓。"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%，投机仓单一资产不超过总净值5%；期权权利金预付且不加杠杆。",
+      "invalidation": "相关性回归交易在入场后60个交易日内未降至0.40以下、通胀重新加速、股债相关性维持0.80以上、相关性样本变为不可用，或组合年化波动突破18%时退出并降仓。"
     }
   },
   "war_story": {
@@ -431,7 +431,7 @@
         {
           "plain": "Sun and rain flip the winners",
           "term": "Negative correlation",
-          "role": "When assets tend to move in opposite directions, portfolio volatility can fall below each asset's own volatility. Correlation is not a fixed property: during inflation shocks, stocks, bonds, and commodities can fall together"
+          "role": "When assets tend to move in opposite directions, portfolio volatility can fall below each asset volatility. Correlation is not a fixed property: during inflation shocks, stocks, bonds, and commodities can fall together. Every correlation must state return frequency, lookback, and whether windows overlap"
         },
         {
           "plain": "Running both stalls together",
@@ -444,7 +444,7 @@
           "role": "The set of portfolios with the lowest volatility for a given expected return, or the highest expected return for a given volatility. It depends on return and covariance estimates, so estimation error moves the frontier"
         }
       ],
-      "mnemonic": "Don't fear one stall's fall — fear them falling all; sun and rain apart keep income smart."
+      "mnemonic": "Do not fear one stall falling; fear them falling together"
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Blend stocks, bonds, commodities, and cash without assuming reliable negative correlation: correlations are regime-dependent, and stock-bond correlation can turn positive during inflation shocks so both fall together. Check rolling correlations monthly over 36 months, and cut the risk budget when 60-day stock-bond correlation stays above 0.50 for 20 consecutive sessions",
-          "Guard against estimation error: shrink expected returns at least 50% toward a common cross-asset mean, and shrink covariance with a Ledoit-Wolf estimator toward a scaled-identity or constant-correlation target. Bound each asset between 5% and 40%, cap equities at 65%, bonds at 60%, and commodities at 20%, keep at least 5% cash, and reject optimizer solutions that put everything into one asset",
-          "Check rebalancing quarterly and trade only when an asset drifts more than 5 percentage points from target. Target annualized portfolio volatility no higher than 10%, reduce risk above 14%, and pause new risk above 18%. Worked example: two assets with 20% and 10% annualized volatility, held 50-50, produce about 8.7% portfolio volatility at -0.50 correlation, but about 14.3% at 0.80 correlation. The assets did not change; their co-movement did"
+          "Fix the return and correlation method: use synchronized closes to calculate daily total returns including dividends, coupons, and reinvestment. Estimate covariance over the prior 36 months with at least 500 common trading days, and annualize volatility as daily standard deviation times the square root of 252. Never forward-fill missing returns; mark a 60-day correlation unavailable when a pair has fewer than 55 common observations. Each 60-day correlation is a Pearson correlation over the prior 60 trading days, recalculated daily with overlapping windows, so 20 consecutive readings above 0.50 are not 20 independent samples. Cut the risk budget when 60-day stock-bond correlation stays above 0.50 for 20 consecutive sessions, and never assume reliable negative stock-bond correlation during inflation shocks",
+          "Do not shrink expected returns toward one cross-asset mean. Use asset-class priors: cash from the current short rate; bonds from yield to maturity minus expected credit loss with duration-based rate scenarios; equities from dividend yield plus sustainable earnings-per-share growth plus buyback yield minus valuation change; commodities from roll yield plus an explicitly labeled spot-price assumption. Shrink sample means only toward their own asset-class priors, select intensity from 0.50, 0.65, 0.80, and 0.90 by rolling out-of-sample validation over the prior 36 months, and record the intensity actually selected, validation period, and objective. Shrink covariance with a Ledoit-Wolf estimator toward a scaled-identity or constant-correlation target and report the shrinkage coefficient. Bound each asset from 0% to 40% with no universal 5% minimum, so impaired or illiquid assets can go to zero; cap equities at 65%, bonds at 60%, and commodities at 20%, keep at least 5% cash, and reject optimizer solutions that put everything into one asset",
+          "Check rebalancing quarterly and trade only when an asset drifts more than 5 percentage points from target. Target annualized portfolio volatility no higher than 10%, reduce risk above 14%, and pause new risk above 18%. Worked example: two assets with 20% and 10% annualized volatility, held 50-50, produce about 8.7% portfolio volatility at -0.50 correlation, but about 14.3% at 0.80 correlation. The assets did not change; their co-movement did. Blind walk-forward test: each month estimate only from the prior 36 months and compare sample mean-variance optimization, Ledoit-Wolf covariance with asset-class prior shrinkage, equal weight, and the constrained barbell. Charge every method for turnover, commissions, bid-ask spread, slippage, taxes, and cash drag, and report net return, volatility, maximum drawdown, turnover, and weight stability separately for stock-bond correlation below 0, from 0 to 0.50, and above 0.50. Do not claim an optimizer victory before that test is completed"
         ],
-        "metrics_threshold": "Green: annualized portfolio volatility no higher than 10%, no asset above 40%, and drift within 5 percentage points of target. Yellow: volatility between 10% and 14%, or 60-day stock-bond correlation above 0.50. Red: volatility above 18%, optimizer solutions hitting several weight bounds, or rising inflation with stocks and bonds falling together."
+        "metrics_threshold": "Green: annualized portfolio volatility no higher than 10%, no asset above 40%, drift within 5 percentage points of target, and complete correlation samples. Yellow: volatility between 10% and 14%, or overlapping 60-day stock-bond correlation above 0.50. Red: volatility above 18%, optimizer solutions hitting several weight bounds, unavailable correlations for key assets, or rising inflation with stocks and bonds falling together. The blind walk-forward report must show sample optimization, Ledoit-Wolf shrinkage, equal weight, and constrained barbell results after costs and taxes, with correlation-regime transition periods reported separately."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Correlation mean reversion: calculate stock-bond correlation from the prior 60 trading days and compare it with the prior three years of 60-day correlations. Restore bond hedges in tranches or buy defined-loss calls only when correlation exceeds 0.80 and sits above its 95th percentile, year-over-year inflation has fallen for two consecutive months, and bond prices have stopped making new lows. Require expected payoff of at least 3 to 1",
-          "Oversold diversifier: scale in only when the target asset's 60-day correlation with the portfolio is below zero, price is at least 15% below its 60-day high, liquidity has not deteriorated, and fundamentals show no structural break. Require expected payoff of at least 3 to 1, and never assume historical negative correlation guarantees the next hedge"
+          "Correlation mean reversion: calculate stock-bond Pearson correlation from synchronized daily total returns over the prior 60 trading days and compare it with the prior three years of daily overlapping 60-day correlations; do not trigger with fewer than 55 common observations. Restore bond hedges in tranches or buy defined-loss calls only when correlation exceeds 0.80 and sits above its 95th percentile, year-over-year inflation has fallen for two consecutive months, and bond prices have stopped making new lows. Require expected payoff of at least 3 to 1",
+          "Oversold diversifier: scale in only when the target asset overlapping 60-day correlation with the portfolio is below zero, price is at least 15% below its 60-day high, liquidity has not deteriorated, and fundamentals show no structural break. Require expected payoff of at least 3 to 1, never assume historical negative correlation guarantees the next hedge, and never let a minimum-weight rule force exposure to an impaired asset"
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and any one speculative asset is capped at 5% of net worth. Option premium is paid upfront with no leverage.",
-        "invalidation": "Exit and reduce exposure if correlation has not fallen below 0.40 within 60 trading days after entry, inflation reaccelerates, stock-bond correlation remains above 0.80, or annualized portfolio volatility breaks above 18%."
+        "invalidation": "Exit and reduce exposure if correlation has not fallen below 0.40 within 60 trading days after entry, inflation reaccelerates, stock-bond correlation remains above 0.80, the correlation sample becomes unavailable, or annualized portfolio volatility breaks above 18%."
       }
     },
     "war_story": {
