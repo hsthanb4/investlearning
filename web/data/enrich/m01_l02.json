@@ -23,7 +23,7 @@
         "role": "牛市陡峭化是短期收益率下降快于长期收益率，常见于降息预期升温；熊市陡峭化是长期收益率上升快于短期收益率，常见于通胀、供给或期限溢价上升。利差转正只改变风险状态，不证明衰退或暴跌已经到来"
       }
     ],
-    "mnemonic": "倒挂是警告，转正看失业"
+    "mnemonic": "倒挂先降仓不空仓，转正看失业再设防"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -63,18 +63,18 @@
         "note": "激进加息拉爆短端，倒挂创数十年最深"
       },
       {
-        "label": "2007转正暴跌",
+        "label": "2009健康陡峭复苏",
         "values": {
-          "s1": -80,
-          "s2": 30
+          "s1": -75,
+          "s2": 40
         },
-        "note": "利差转正伴随紧急降息，危机全面爆发"
+        "note": "危机后零利率叠加强复苏，曲线健康陡峭步入牛市；对比2007年则是倒挂后失业率飙升叠加紧急降息的牛陡杀机"
       }
     ]
   },
   "tldr_a9": {
-    "hook": "倒挂是预警，转正才是发令枪",
-    "plain_intuition": "倒挂后6到18个月衰退概率极高，但股市常先走末日逼空。真正暴跌多在利差转正、央行被迫降息时。",
+    "hook": "倒挂是预警，转正叠加失业抬升才是发令枪",
+    "plain_intuition": "倒挂后6到24个月衰退风险显著升高，但股市常先走末日逼空。真正暴跌多在利差由倒挂转正、且失业率抬升迫使央行降息时。",
     "metaphor": "倒挂是乌云压境，转正是暴雨倾盆。"
   },
   "barbell_playbook": {
@@ -133,7 +133,7 @@
     },
     {
       "retail_trap": "利差转正以为警报解除",
-      "a9_lens": "转正才是暴跌发令枪，加速防守"
+      "a9_lens": "转正叠加失业抬升才是高危发令枪，需立刻核查就业与信贷"
     },
     {
       "retail_trap": "只看单日利差噪音",
@@ -305,7 +305,7 @@
       "lesson_summary": "倒挂降仓不空仓、转正真防守的哑铃纪律赢过情绪重仓。",
       "historical_event": "2006至2008年倒挂、转正与次贷危机暴跌",
       "period": "2007",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "权益核心仓、长久期国债对冲与尾部看跌期权",
       "what_actually_happened": "倒挂降仓不空仓、转正真防守的哑铃纪律赢过情绪重仓。",
       "archetypes": {
         "core": {
@@ -362,7 +362,7 @@
         "没人借钱"
       ],
       "correct_index": 1,
-      "explanation": "存款利息高于贷款收益，放贷亏钱。"
+      "explanation": "短端融资成本高于长端放贷收益，银行净息差压缩甚至倒挂。"
     }
   ],
   "flashcards": [
@@ -376,7 +376,7 @@
     {
       "id": "m01_l02_fc2",
       "front": "利差转正且开始降息，意味着？",
-      "back_answer": "衰退发令枪，暴跌概率大增。",
+      "back_answer": "若伴随失业率抬头，则是衰退高危发令枪。",
       "back_mnemonic": "牛陡杀机最致命",
       "back_action": "底仓降至50%，加对冲"
     },
@@ -444,7 +444,7 @@
           "role": "Bull steepening means short yields fall faster than long yields, often as rate-cut expectations rise. Bear steepening means long yields rise faster than short yields, often through inflation, bond supply, or higher term premium. A spread turning positive changes the risk state; it does not prove recession or a crash has arrived"
         }
       ],
-      "mnemonic": "Inversion warns; re-steepening checks jobs."
+      "mnemonic": "Inversion warns to trim; re-steepening with job losses signals defense."
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -484,18 +484,18 @@
           "note": "Aggressive hikes crushed the front end into a decades-deep inversion"
         },
         {
-          "label": "2007 re-steepening crash",
+          "label": "2009 healthy steep recovery",
           "values": {
-            "s1": -80,
-            "s2": 30
+            "s1": -75,
+            "s2": 40
           },
-          "note": "Spread turned positive amid emergency cuts as crisis erupted"
+          "note": "Post-crisis zero rates plus recovery create a healthy steep bull curve; by contrast, 2007 re-steepened alongside surging unemployment and emergency cuts"
         }
       ]
     },
     "tldr_a9": {
-      "hook": "Inversion is the warning. Re-steepening is the starting gun.",
-      "plain_intuition": "Recession odds rise sharply 6 to 18 months after inversion, yet stocks often stage a final melt-up first. The real crash usually comes when the spread turns positive and the central bank is forced to cut.",
+      "hook": "Inversion is the warning; re-steepening with rising joblessness is the trigger.",
+      "plain_intuition": "Recession odds rise 6 to 24 months after persistent inversion, yet stocks often stage a final melt-up first. Real drawdowns tend to hit when the spread turns positive alongside rising unemployment and forced rate cuts.",
       "metaphor": "Inversion is storm clouds gathering. Re-steepening is the downpour."
     },
     "barbell_playbook": {
@@ -554,7 +554,7 @@
       },
       {
         "retail_trap": "Treating a positive spread as all-clear",
-        "a9_lens": "Re-steepening is the crash starting gun; defend faster"
+        "a9_lens": "Re-steepening alongside rising joblessness is the real hazard; verify labor and credit"
       },
       {
         "retail_trap": "Reacting to one noisy day of spread data",
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline that trimmed on inversion and defended on re-steepening beat emotional sizing.",
         "historical_event": "The 2006 to 2008 inversion, re-steepening, and subprime crisis crash",
         "period": "2007",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Core equities, long-duration Treasuries, and defined-risk tail puts",
         "what_actually_happened": "Barbell discipline that trimmed on inversion and defended on re-steepening beat emotional sizing.",
         "archetypes": {
           "core": {
@@ -783,7 +783,7 @@
           "Nobody wants loans"
         ],
         "correct_index": 1,
-        "explanation": "Deposit costs exceed loan yields, so lending loses money."
+        "explanation": "Short-term funding costs exceed long-term lending yields, squeezing net interest margins."
       }
     ],
     "flashcards": [

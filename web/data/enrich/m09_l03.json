@@ -27,7 +27,7 @@
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
-    "title": "刚性买盘抬轿秤",
+    "title": "被动调仓抬轿秤",
     "subtitle": "拖动被动买盘与已涨幅度，看剩余空间",
     "output_label": "剩余抬轿空间",
     "output_unit": "%",
@@ -60,7 +60,7 @@
           "s1": 90,
           "s2": 4
         },
-        "note": "刚性买盘大、提前涨幅小，剩余空间足"
+        "note": "被动调仓需求大、提前涨幅小，剩余空间足"
       },
       {
         "label": "公告后追高末班车",
@@ -73,8 +73,8 @@
     ]
   },
   "tldr_a9": {
-    "hook": "赚被动资金必须买的钱。",
-    "plain_intuition": "指数调仓名单与日期明牌，被动基金生效日必须买；提前潜伏、生效前一两天卖出。",
+    "hook": "赚被动指数调仓的流动性溢价。",
+    "plain_intuition": "指数调仓名单与时间表公开，被动基金会在生效日前后分批调仓控跟踪误差；提前潜伏、生效前分批兑现。",
     "metaphor": "像提前知道大队人马必经之路，在路口摆摊。"
   },
   "barbell_playbook": {
@@ -122,8 +122,8 @@
     },
     {
       "id": "m09_l03_c4",
-      "item": "生效日前1至2天卖出",
-      "threshold": "尾盘不留恋"
+      "item": "生效日前1至2天分批卖出",
+      "threshold": "提前兑现≥50%"
     }
   ],
   "pitfalls": [
@@ -251,7 +251,7 @@
       {
         "round": 3,
         "phase_label": "第三轮 · 生效前夕",
-        "situation": "明天生效，被动基金尾盘必须买入，股价冲高。",
+        "situation": "明天生效，被动资金在生效日前后集中调仓，股价冲高。",
         "signals": [
           {
             "label": "生效日",
@@ -305,7 +305,7 @@
       "lesson_summary": "明牌调仓靠提前潜伏与生效前兑现赢，公告追高与生效后恋战最亏。",
       "historical_event": "沪深300与中证500每年六月十二月定期调仓",
       "period": "近二十年",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "沪深300与中证500成分股定期调整事件",
       "what_actually_happened": "明牌调仓靠提前潜伏与生效前兑现赢，公告追高与生效后恋战最亏。",
       "archetypes": {
         "core": {
@@ -426,7 +426,7 @@
     "title": "Index Reconstitution & Passive-Flow Arbitrage",
     "feynman": {
       "hook_question": "Who buys heavily on a set date, yet still cares about price?",
-      "everyday_scene": "The school cafeteria publishes next month's menu, and many classes must buy the same dish around the changeover. You infer likely dishes from the menu rules, prepare early at lower prices, and sell in tranches as classes queue. The classes do not buy at any price; they spread purchases and control cost. Guess the wrong dish, overpay, or sell too late, and the trade loses money.",
+      "everyday_scene": "The school cafeteria publishes next month's menu, and many classes must buy the same dish around the changeover. You infer likely dishes from the menu rules, prepare early at lower prices, and sell in tranches as classes queue. The classes do not buy at any price; they split orders across days and watch cost. Guess the wrong dish, overpay, or sell too late, and the trade loses money.",
       "jargon_bridge": [
         {
           "plain": "Publishing next month's menu",
@@ -448,7 +448,7 @@
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
-      "title": "Forced-Buyer Lift Scale",
+      "title": "Passive Rebalance Lift Scale",
       "subtitle": "Drag passive buying and prior run-up; see remaining room",
       "output_label": "Remaining lift",
       "output_unit": "%",
@@ -481,7 +481,7 @@
             "s1": 90,
             "s2": 4
           },
-          "note": "Huge forced buying, small prior run-up; plenty of room remains"
+          "note": "Strong passive rebalance demand, small prior run-up; plenty of room"
         },
         {
           "label": "Chasing after announcement",
@@ -494,8 +494,8 @@
       ]
     },
     "tldr_a9": {
-      "hook": "Earn from money that must buy.",
-      "plain_intuition": "Reconstitution lists and dates are public; passive funds must buy on the effective date. Position early, sell one or two days before.",
+      "hook": "Earn the liquidity premium around passive index rebalancing.",
+      "plain_intuition": "Reconstitution rules and calendars are public; passive funds rebalance in tranches around the effective date to control tracking error. Position early, scale out before effectiveness.",
       "metaphor": "Like setting up a stall on a road you know a parade must march down."
     },
     "barbell_playbook": {
@@ -543,8 +543,8 @@
       },
       {
         "id": "m09_l03_c4",
-        "item": "Sell one to two days before effectiveness",
-        "threshold": "No lingering at the close"
+        "item": "Scale out one to two days before effectiveness",
+        "threshold": "Exit at least 50% early"
       }
     ],
     "pitfalls": [
@@ -672,7 +672,7 @@
         {
           "round": 3,
           "phase_label": "Round 3 - Eve of Effectiveness",
-          "situation": "Effective tomorrow; passive funds must buy at the close and price surges.",
+          "situation": "Effective tomorrow; passive funds rebalance heavily around the date and price surges.",
           "signals": [
             {
               "label": "Effective date",
@@ -726,7 +726,7 @@
         "lesson_summary": "Public reconstitutions reward early positioning and pre-effective exits; chasing announcements and lingering after effectiveness lose most.",
         "historical_event": "CSI 300 and CSI 500 reconstitute every June and December",
         "period": "Past two decades",
-        "asset_focus": "Multi-asset portfolio with core risk controls",
+        "asset_focus": "CSI 300 & CSI 500 scheduled index reconstitutions",
         "what_actually_happened": "Public reconstitutions reward early positioning and pre-effective exits; chasing announcements and lingering after effectiveness lose most.",
         "archetypes": {
           "core": {

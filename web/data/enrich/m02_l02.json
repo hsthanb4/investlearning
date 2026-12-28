@@ -63,12 +63,12 @@
         "note": "一字跌停买盘归零，杠杆盘无法斩仓只能砸白马"
       },
       {
-        "label": "1987黑色星期一",
+        "label": "限仓20%+对冲护体",
         "values": {
-          "s1": 50,
-          "s2": 10
+          "s1": 20,
+          "s2": 80
         },
-        "note": "单日暴跌22.61%催生全市场熔断断路器"
+        "note": "单股严守20%上限并预置股指期货/期权对冲，极端封板也能稳住净值生命线"
       }
     ]
   },
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律靠仓位上限与对冲活过锁死期，情绪补仓把回撤变成灭顶之灾。",
       "historical_event": "2015年A股杠杆去化千股一字跌停危机",
       "period": "2015",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "A股权益底仓、股指期货对冲与限定亏损看跌期权",
       "what_actually_happened": "哑铃纪律靠仓位上限与对冲活过锁死期，情绪补仓把回撤变成灭顶之灾。",
       "archetypes": {
         "core": {
@@ -444,7 +444,7 @@
           "role": "As price approaches limit-down, sell orders accelerate, bids withdraw, and the seal becomes harder to break; fill haircuts must be estimated separately by board, queue position, opening duration, and cancellation behavior"
         }
       ],
-      "mnemonic": "Seven locked sessions, gate stays shut; twenty percent caps the cut"
+      "mnemonic": "A limit-down is not a safety net—it is a locked iron door; cap every stock at 20%."
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -484,12 +484,12 @@
           "note": "Bids hit zero; leveraged accounts dumped blue chips to survive"
         },
         {
-          "label": "1987 Black Monday",
+          "label": "20% cap + hedge shield",
           "values": {
-            "s1": 50,
-            "s2": 10
+            "s1": 20,
+            "s2": 80
           },
-          "note": "A 22.61% one-day crash created market-wide circuit breakers"
+          "note": "Holding every name under 20% with pre-positioned index hedges preserves equity even in locked selloffs"
         }
       ]
     },
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline survived the lock-in with caps and hedges; emotional averaging turned drawdown into ruin.",
         "historical_event": "The 2015 A-share deleveraging crisis of a thousand locked limit-downs",
         "period": "2015",
-        "asset_focus": "Multi-asset portfolios and core risk names",
+        "asset_focus": "A-share core equities, index futures hedges, and defined-loss puts",
         "what_actually_happened": "Barbell discipline survived the lock-in with caps and hedges; emotional averaging turned drawdown into ruin.",
         "archetypes": {
           "core": {

@@ -305,7 +305,7 @@
       "lesson_summary": "确定性小利差靠分散与纪律复利，重仓单案会被一次破裂抹掉多年收益。",
       "historical_event": "巴菲特合伙企业年代的现金要约套利实践",
       "period": "1950-1960年代",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "现金要约收购与一步现金合并事件",
       "what_actually_happened": "确定性小利差靠分散与纪律复利，重仓单案会被一次破裂抹掉多年收益。",
       "archetypes": {
         "core": {
@@ -371,7 +371,7 @@
       "front": "市价比要约价低一块，第一反应做什么？",
       "back_answer": "先算年化与破裂亏损，再决定下单。",
       "back_mnemonic": "明码收菜等交割",
-      "back_action": "年化低于8%或破裂亏超限直接放弃"
+      "back_action": "扣成本年化低于12%或破裂亏超限直接放弃"
     },
     {
       "id": "m09_l01_fc2",
@@ -726,7 +726,7 @@
         "lesson_summary": "Small certain spreads compound through diversification and discipline; one concentrated break erases years of gains.",
         "historical_event": "Cash merger arbitrage in the Buffett partnership era",
         "period": "1950s-1960s",
-        "asset_focus": "Diversified deal portfolio with core risk controls",
+        "asset_focus": "Cash tender offers & one-step merger arbitrage",
         "what_actually_happened": "Small certain spreads compound through diversification and discipline; one concentrated break erases years of gains.",
         "archetypes": {
           "core": {
@@ -792,7 +792,7 @@
         "front": "Market sits $1 below the offer. First move?",
         "back_answer": "Compute annualized return and break loss before ordering.",
         "back_mnemonic": "Posted price, patient wait",
-        "back_action": "Pass if annualized under 8% or break loss exceeds cap"
+        "back_action": "Pass if after-cost annualized under 12% or break loss exceeds cap"
       },
       {
         "id": "m09_l01_fc2",

@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "资产负债是底子，现金流是命根子",
     "plain_intuition": "杜邦把回报拆成净利率乘周转率乘权益乘数。靠高杠杆单轮驱动的高回报是陷阱，利润没有经营现金流支撑是纸面富贵，三表勾稽一眼识破。",
-    "metaphor": "小店老板吹嘘今年卖货赚了大钱，抽屉里却全是客人打的白条，银行卡里没进几分钱，房租到期拿不出。隔壁店赚得少些，但每单都收现钱，底子越攒越厚。"
+    "metaphor": "利润表是化妆，现金流才是心跳。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -100,7 +100,7 @@
   "war_story": {
     "title": "雷曼死于现金流枯竭",
     "year": "2008",
-    "signal_on_tape": "倒闭前季报仍账面盈利数亿，经营现金流已被坏账抽干",
+    "signal_on_tape": "2007财年仍录得42亿美元账面盈利，经营现金流却连续大额流出、杠杆逼近30倍",
     "turning_point": "无法兑付隔夜拆借，72小时内轰然破产",
     "a9_takeaway": "先看现金流，再看利润表"
   },
@@ -305,7 +305,7 @@
       "lesson_summary": "看现金流命根子，赢过看利润表面子。",
       "historical_event": "2008年雷曼兄弟破产",
       "period": "2008",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "高杠杆金融机构、应收异常企业与现金奶牛核心底仓",
       "what_actually_happened": "看现金流命根子，赢过看利润表面子。",
       "archetypes": {
         "core": {
@@ -350,7 +350,7 @@
         "应收下降"
       ],
       "correct_index": 1,
-      "explanation": "利润没收现支撑最危险。 实战中优先用量化阈值验证再行动。"
+      "explanation": "净利润为正但经营现金流长期为负，说明利润缺乏真实现金回款支撑，极易资金链断裂。"
     },
     {
       "id": "m03_l01_q3",
@@ -527,7 +527,7 @@
     "war_story": {
       "title": "Lehman Died of Cash-Flow Drought",
       "year": "2008",
-      "signal_on_tape": "Its final quarterly report still showed hundreds of millions in paper profit while bad loans had drained operating cash flow",
+      "signal_on_tape": "Its fiscal 2007 annual report still posted $4.2B in paper net income while operating cash flow bled heavily at nearly 30x leverage",
       "turning_point": "Unable to repay overnight funding, it collapsed into bankruptcy within 72 hours",
       "a9_takeaway": "Read cash flow first, the income statement second"
     },
@@ -732,7 +732,7 @@
         "lesson_summary": "Watching the cash-flow lifeline beat watching income-statement makeup.",
         "historical_event": "The bankruptcy of Lehman Brothers in 2008",
         "period": "2008",
-        "asset_focus": "Multi-asset portfolios and core risk-control holdings",
+        "asset_focus": "Corporate cash flow statements & balance-sheet leverage",
         "what_actually_happened": "Watching the cash-flow lifeline beat watching income-statement makeup.",
         "archetypes": {
           "core": {
@@ -777,7 +777,7 @@
           "Falling receivables"
         ],
         "correct_index": 1,
-        "explanation": "Profit without cash collection is the most dangerous pattern. Verify with quantified thresholds before acting."
+        "explanation": "Positive profit with persistently negative operating cash flow signals uncollected IOUs and acute liquidity risk."
       },
       {
         "id": "m03_l01_q3",

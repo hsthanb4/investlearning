@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "配对先验绳子，再等价差回归。",
     "plain_intuition": "相关高不算数，价差残差须通过平稳检验确认均值回归，拉开时做空贵做多便宜。",
-    "metaphor": "两条狗拴在同一根弹簧绳上，一条跑远，绳子就把它拽回来。路边两棵树看着一起晃，其实没绳子，风一停各走各的。配对要找有绳子的，不找一起晃的。"
+    "metaphor": "协整是拴在两条狗之间的弹簧绳，伪相关只是迎风一起晃的两棵树。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -113,12 +113,12 @@
     {
       "id": "m05_l03_c2",
       "item": "入场偏离是否足够大",
-      "threshold": "≥2倍标准差"
+      "threshold": "≥2.5倍标准差"
     },
     {
       "id": "m05_l03_c3",
       "item": "硬止损线是否设好",
-      "threshold": "3.5倍标准差"
+      "threshold": "3.0倍标准差"
     },
     {
       "id": "m05_l03_c4",
@@ -133,7 +133,7 @@
     },
     {
       "retail_trap": "价差越拉越加仓扛",
-      "a9_lens": "破3.5倍标准差硬止损"
+      "a9_lens": "破3.0倍标准差硬止损，绝不摊平"
     },
     {
       "retail_trap": "冰淇淋溺水式伪相关",
@@ -305,7 +305,7 @@
       "lesson_summary": "有绳才配对、破线就止损，哑铃纪律赢过扛单。",
       "historical_event": "1980年代大摩配对交易与协整理论",
       "period": "1980年代",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "同行业协整双子配对、OU半衰期回归与融券跳空风控",
       "what_actually_happened": "有绳才配对、破线就止损，哑铃纪律赢过扛单。",
       "archetypes": {
         "core": {
@@ -342,7 +342,7 @@
     },
     {
       "id": "m05_l03_q2",
-      "scenario": "价差破3.5倍标准差怎么办？",
+      "scenario": "价差破3.0倍标准差怎么办？",
       "options": [
         "加仓",
         "硬止损离场",
@@ -350,19 +350,19 @@
         "装没看见"
       ],
       "correct_index": 1,
-      "explanation": "结构可能断裂，必须砍。 实战中优先用量化阈值验证再行动。"
+      "explanation": "价差突破3.0倍标准差提示协整结构可能断裂，必须严格执行硬止损离场。"
     },
     {
       "id": "m05_l03_q3",
-      "scenario": "配对入场偏离门槛约？",
+      "scenario": "兼顾3:1赔付几何的配对入场偏离门槛约？",
       "options": [
         "0倍",
-        "2倍标准差",
+        "2.5倍标准差",
         "10倍",
         "随意"
       ],
       "correct_index": 1,
-      "explanation": "拉开足够才有回归空间。 实战中优先用量化阈值验证再行动。"
+      "explanation": "2.5倍标准差入场、0.5倍退出、3.0倍止损，才能在扣成本后留足非对称赔付空间。"
     }
   ],
   "flashcards": [
@@ -375,14 +375,14 @@
     },
     {
       "id": "m05_l03_fc2",
-      "front": "价差偏离2倍且检验通过？",
+      "front": "价差偏离2.5倍且检验通过？",
       "back_answer": "可小仓配对等回归。",
       "back_mnemonic": "无绳莫乱配",
       "back_action": "做空贵做多便宜，设止损"
     },
     {
       "id": "m05_l03_fc3",
-      "front": "价差破3.5倍还扛吗？",
+      "front": "价差破3.0倍还扛吗？",
       "back_answer": "不扛，硬止损离场。",
       "back_mnemonic": "有绳才配对",
       "back_action": "立刻砍仓保命"
@@ -534,12 +534,12 @@
       {
         "id": "m05_l03_c2",
         "item": "Entry stretch wide enough?",
-        "threshold": ">= 2 standard deviations"
+        "threshold": ">= 2.5 standard deviations"
       },
       {
         "id": "m05_l03_c3",
         "item": "Hard stop line set?",
-        "threshold": "3.5 standard deviations"
+        "threshold": "3.0 standard deviations"
       },
       {
         "id": "m05_l03_c4",
@@ -554,7 +554,7 @@
       },
       {
         "retail_trap": "Adding as the spread stretches",
-        "a9_lens": "Hard stop beyond 3.5 standard deviations"
+        "a9_lens": "Hard stop beyond 3.0 standard deviations; never average down"
       },
       {
         "retail_trap": "Ice-cream-and-drowning fake correlation",
@@ -735,7 +735,7 @@
         "lesson_summary": "Pair only with a leash, stop when it snaps: barbell discipline beats holding losers.",
         "historical_event": "1980s Morgan Stanley pairs trading and cointegration theory",
         "period": "1980s",
-        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "asset_focus": "Same-industry cointegrated pairs, OU half-life reversion, and borrow-gap risk",
         "what_actually_happened": "Pair only with a leash, stop when it snaps: barbell discipline beats holding losers.",
         "archetypes": {
           "core": {
@@ -772,7 +772,7 @@
       },
       {
         "id": "m05_l03_q2",
-        "scenario": "Spread breaks 3.5 standard deviations. Now what?",
+        "scenario": "Spread breaks 3.0 standard deviations. Now what?",
         "options": [
           "Add more",
           "Hard stop and exit",
@@ -780,19 +780,19 @@
           "Pretend not to see"
         ],
         "correct_index": 1,
-        "explanation": "The structure may be broken; cut it. In live trading, verify with quantitative thresholds before acting."
+        "explanation": "Breaking 3.0 sigma signals a potential structural break in the cointegrated relationship; exit immediately."
       },
       {
         "id": "m05_l03_q3",
-        "scenario": "Rough entry stretch for a pair?",
+        "scenario": "What entry stretch supports 3:1 payoff geometry?",
         "options": [
           "0x",
-          "2 standard deviations",
+          "2.5 standard deviations",
           "10x",
           "Whenever"
         ],
         "correct_index": 1,
-        "explanation": "Enough stretch creates snap-back room. In live trading, verify with quantitative thresholds before acting."
+        "explanation": "Entering at 2.5 sigma, targeting 0.5 sigma, and stopping at 3.0 sigma preserves 3:1 net payoff after costs."
       }
     ],
     "flashcards": [

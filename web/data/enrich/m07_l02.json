@@ -46,8 +46,8 @@
         "id": "s2",
         "label": "单日亏损",
         "min": 0,
-        "max": 5,
-        "step": 1,
+        "max": 4.5,
+        "step": 0.5,
         "default": 0,
         "unit": "%",
         "weight": 12
@@ -66,15 +66,15 @@
         "label": "连亏熔断已锁死",
         "values": {
           "s1": 2,
-          "s2": 5
+          "s2": 4.5
         },
-        "note": "100分已锁死：连亏2笔停3周期，日亏5%全天熔断"
+        "note": "100分已锁死：连亏2笔停3日，组合日亏4.5%全天熔断"
       }
     ]
   },
   "tldr_a9": {
     "hook": "不是不会交易，是上头时大脑被劫持",
-    "plain_intuition": "连亏后情绪上头，人会报复性高频下单想翻本。清单和状态机提前锁死：连亏2笔停3周期，日亏5%全天熔断。",
+    "plain_intuition": "连亏后情绪上头，人会报复性高频下单想翻本。清单和状态机提前锁死：连亏2笔停3交易日，组合日亏4.5%全天熔断。",
     "metaphor": "清单是飞行员的卡片，状态机是自动刹车"
   },
   "barbell_playbook": {
@@ -118,7 +118,7 @@
     {
       "id": "m07_l02_c3",
       "item": "单日亏损触发硬熔断",
-      "threshold": "日亏5%全天停"
+      "threshold": "组合日亏4.5%全天停"
     },
     {
       "id": "m07_l02_c4",
@@ -200,16 +200,16 @@
       {
         "round": 2,
         "phase_label": "第二轮 · 熔断边缘",
-        "situation": "单日已亏4.5%，再亏一笔就到5%硬熔断线，机会看似诱人。",
+        "situation": "单日已亏4.0%，再亏一笔就触及4.5%合并硬熔断线，机会看似诱人。",
         "signals": [
           {
             "label": "单日亏损",
-            "value": "4.5%",
+            "value": "4.0%",
             "tone": "bear"
           },
           {
             "label": "熔断线",
-            "value": "5%",
+            "value": "4.5%",
             "tone": "warn"
           },
           {
@@ -224,8 +224,8 @@
             "style": "core",
             "label": "提前停手，明日再战",
             "detail": "提前停手，明日再战",
-            "return_pct": -4.5,
-            "drawdown_pct": 4.5,
+            "return_pct": -4.0,
+            "drawdown_pct": 4.0,
             "feedback": "保住本金，明天状态重置"
           },
           {
@@ -233,8 +233,8 @@
             "style": "barbell",
             "label": "只观察记录，不下新单",
             "detail": "只观察记录，不下新单",
-            "return_pct": -4.5,
-            "drawdown_pct": 4.5,
+            "return_pct": -4.0,
+            "drawdown_pct": 4.0,
             "feedback": "把机会写进清单明日评估"
           },
           {
@@ -305,7 +305,7 @@
       "lesson_summary": "清单加状态机锁死上头时刻，哑铃纪律赢过报复性重仓",
       "historical_event": "1935年B-17试飞坠毁与飞行清单诞生",
       "period": "1935",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "开仓检查清单与合并净值熔断风控",
       "what_actually_happened": "清单加状态机锁死上头时刻，哑铃纪律赢过报复性重仓",
       "archetypes": {
         "core": {
@@ -342,15 +342,15 @@
     },
     {
       "id": "m07_l02_q2",
-      "scenario": "单日亏损达到多少触发全天熔断？",
+      "scenario": "组合合并单日亏损达到多少触发全天熔断？",
       "options": [
         "2%",
         "3%",
-        "5%",
+        "4.5%",
         "10%"
       ],
       "correct_index": 2,
-      "explanation": "日亏5%硬熔断，全天停止交易"
+      "explanation": "组合合并日亏4.5%触发硬熔断，全天停止新开仓"
     },
     {
       "id": "m07_l02_q3",
@@ -375,7 +375,7 @@
     },
     {
       "id": "m07_l02_fc2",
-      "front": "日亏接近5%还有诱人机会？",
+      "front": "组合日亏接近4.5%还有诱人机会？",
       "back_answer": "熔断线前不梭哈保本金",
       "back_mnemonic": "清单不过关，双手离键盘",
       "back_action": "提前停手，明日状态重置"
@@ -467,8 +467,8 @@
           "id": "s2",
           "label": "Daily loss",
           "min": 0,
-          "max": 5,
-          "step": 1,
+          "max": 4.5,
+          "step": 0.5,
           "default": 0,
           "unit": "%",
           "weight": 12
@@ -487,15 +487,15 @@
           "label": "Streak breaker locked out",
           "values": {
             "s1": 2,
-            "s2": 5
+            "s2": 4.5
           },
-          "note": "100 and locked: two losses stop three cycles, 5% daily loss stops the day"
+          "note": "100 and locked: two losses stop three sessions, 4.5% combined daily loss stops the day"
         }
       ]
     },
     "tldr_a9": {
       "hook": "It is not trading skill. Tilt hijacks the brain.",
-      "plain_intuition": "After consecutive losses, emotion surges and people revenge-trade at high frequency to get even. Checklist and state machine lock you out in advance: two losses stop three cycles, 5% daily loss stops the whole day.",
+      "plain_intuition": "After consecutive losses, emotion surges and people revenge-trade at high frequency to get even. Checklist and state machine lock you out in advance: two losses stop three sessions, 4.5% combined daily loss stops the whole day.",
       "metaphor": "The checklist is the pilot card; the state machine is automatic brakes."
     },
     "barbell_playbook": {
@@ -539,7 +539,7 @@
       {
         "id": "m07_l02_c3",
         "item": "Daily loss triggers hard breaker",
-        "threshold": "Down 5%: stop all day"
+        "threshold": "Combined -4.5%: stop all day"
       },
       {
         "id": "m07_l02_c4",
@@ -621,16 +621,16 @@
         {
           "round": 2,
           "phase_label": "Round 2 - Breaker edge",
-          "situation": "Down 4.5% today; one more loss hits the 5% hard breaker, and an opportunity looks tempting",
+          "situation": "Down 4.0% today; one more loss hits the 4.5% combined hard breaker, and an opportunity looks tempting",
           "signals": [
             {
               "label": "Daily loss",
-              "value": "4.5%",
+              "value": "4.0%",
               "tone": "bear"
             },
             {
               "label": "Breaker line",
-              "value": "5%",
+              "value": "4.5%",
               "tone": "warn"
             },
             {
@@ -645,8 +645,8 @@
               "style": "core",
               "label": "Stop early, fight again tomorrow",
               "detail": "Stop early, fight again tomorrow",
-              "return_pct": -4.5,
-              "drawdown_pct": 4.5,
+              "return_pct": -4.0,
+              "drawdown_pct": 4.0,
               "feedback": "Capital preserved; state resets tomorrow"
             },
             {
@@ -654,8 +654,8 @@
               "style": "barbell",
               "label": "Observe and log only, no new orders",
               "detail": "Observe and log only, no new orders",
-              "return_pct": -4.5,
-              "drawdown_pct": 4.5,
+              "return_pct": -4.0,
+              "drawdown_pct": 4.0,
               "feedback": "Write the opportunity into tomorrow's checklist review"
             },
             {
@@ -726,7 +726,7 @@
         "lesson_summary": "Checklist plus state machine locked the tilt moment; barbell discipline beat revenge heavy bets.",
         "historical_event": "1935 B-17 test crash and the birth of flight checklists",
         "period": "1935",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Pre-trade checklists & consolidated daily circuit breakers",
         "what_actually_happened": "Checklist plus state machine locked the tilt moment; barbell discipline beat revenge heavy bets.",
         "archetypes": {
           "core": {
@@ -763,15 +763,15 @@
       },
       {
         "id": "m07_l02_q2",
-        "scenario": "Daily loss triggering all-day breaker is what?",
+        "scenario": "Combined daily loss triggering the all-day breaker is what?",
         "options": [
           "2%",
           "3%",
-          "5%",
+          "4.5%",
           "10%"
         ],
         "correct_index": 2,
-        "explanation": "Down 5% is the hard breaker; stop trading all day."
+        "explanation": "Combined daily loss of 4.5% triggers the hard breaker; no new entries all day."
       },
       {
         "id": "m07_l02_q3",
@@ -796,7 +796,7 @@
       },
       {
         "id": "m07_l02_fc2",
-        "front": "Daily loss near 5%, tempting opportunity appears?",
+        "front": "Combined daily loss near 4.5%, tempting setup appears?",
         "back_answer": "No all-in before the breaker; preserve capital.",
         "back_mnemonic": "Checklist fails, hands off keys",
         "back_action": "Stop early; state resets tomorrow"

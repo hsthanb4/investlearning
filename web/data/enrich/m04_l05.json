@@ -74,7 +74,7 @@
   },
   "tldr_a9": {
     "hook": "筹码堆在哪，主力就在哪",
-    "plain_intuition": "POC是成交最密集的公允中枢，70%价值区上下沿是多空边界。底部单峰密集是吸筹完毕，高位筹码下移是派发完毕，脱离价值区破位不逆势抄底。",
+    "plain_intuition": "POC是成交最密集的换手中枢，70%价值区上下沿是多空边界。低位单峰叠加放量突破与正向主动成交差才确认吸筹启动，高位筹码下移破位则是派发警示，脱离价值区不逆势抄底。",
     "metaphor": "时间量柱是日记，筹码分布是核磁共振。"
   },
   "barbell_playbook": {
@@ -189,11 +189,11 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "嫌横盘无聊离场",
-            "detail": "嫌横盘无聊离场",
-            "return_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "feedback": "错过吸筹完毕的启动前夜"
+            "label": "价值区内频繁高买低卖追涨杀跌",
+            "detail": "价值区内频繁高买低卖追涨杀跌",
+            "return_pct": -8.0,
+            "drawdown_pct": 11.0,
+            "feedback": "无方向区间反复追涨杀跌，本金被双向磨损"
           }
         ]
       },
@@ -305,7 +305,7 @@
       "lesson_summary": "看懂筹码位置进退，赢过只看量柱猜测。",
       "historical_event": "底部单峰吸筹到高位派发完整周期",
       "period": "1985",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "横向筹码分布(Volume Profile)、70%价值区与锚定VWAP核心标的",
       "what_actually_happened": "看懂筹码位置进退，赢过只看量柱猜测。",
       "archetypes": {
         "core": {
@@ -350,7 +350,7 @@
         "即将退市"
       ],
       "correct_index": 1,
-      "explanation": "低位筹码锁定，等待突破启动。"
+      "explanation": "低位单峰密集叠加放量向上突破价值区与正向主动成交差，才确认筹码锁定与吸筹启动。"
     },
     {
       "id": "m04_l05_q3",
@@ -495,7 +495,7 @@
     },
     "tldr_a9": {
       "hook": "Where the volume piles up is where the big money is",
-      "plain_intuition": "The POC is the fair-value center where trading was densest, and the edges of the 70% value area are the bull-bear boundary. A single peak locked in at the lows means accumulation is complete; volume migrating down from the highs means distribution is complete. When price breaks out of the value area, never fight it by catching the fall.",
+      "plain_intuition": "The POC marks the densest turnover hub and the 70% value area frames the bull-bear boundary. A low-level peak confirms accumulation only alongside a value-area breakout and positive aggressor flow, while downward migration below value signals distribution—never catch that fall.",
       "metaphor": "Daily volume bars are a diary; the volume profile is an MRI scan."
     },
     "barbell_playbook": {
@@ -610,11 +610,11 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Bored by the sideways drift; leave",
-              "detail": "Bored by the sideways drift; leave",
-              "return_pct": 0.0,
-              "drawdown_pct": 0.0,
-              "feedback": "You miss the eve of the launch after completed accumulation"
+              "label": "Overtrade whipsaws inside the flat value area",
+              "detail": "Overtrade whipsaws inside the flat value area",
+              "return_pct": -8.0,
+              "drawdown_pct": 11.0,
+              "feedback": "Chasing noise inside a directionless value box bleeds capital both ways"
             }
           ]
         },
@@ -726,7 +726,7 @@
         "lesson_summary": "Read where volume sits and enter or exit accordingly; you beat guessing from volume bars.",
         "historical_event": "The full cycle from single-peak accumulation to high-level distribution",
         "period": "1985",
-        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "asset_focus": "Volume profile value areas, frozen POC levels, and anchored VWAP setups",
         "what_actually_happened": "Read where volume sits and enter or exit accordingly; you beat guessing from volume bars.",
         "archetypes": {
           "core": {
@@ -771,7 +771,7 @@
           "Delisting is imminent"
         ],
         "correct_index": 1,
-        "explanation": "Shares are locked in low, waiting for the breakout launch."
+        "explanation": "A low-level peak paired with an upside value-area breakout and positive delta confirms accumulation."
       },
       {
         "id": "m04_l05_q3",

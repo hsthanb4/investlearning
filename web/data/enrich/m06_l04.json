@@ -107,13 +107,13 @@
   "a9_checklist": [
     {
       "id": "m06_l04_c1",
-      "item": "算最惨5%平均亏损",
-      "threshold": "≤净值15%"
+      "item": "算10日97.5%预期短缺ES",
+      "threshold": "≤净值3%"
     },
     {
       "id": "m06_l04_c2",
-      "item": "回撤熔断线预设",
-      "threshold": "8%降仓三分之一"
+      "item": "回撤熔断档位预设",
+      "threshold": "5%减半、10%退投机"
     },
     {
       "id": "m06_l04_c3",
@@ -122,8 +122,8 @@
     },
     {
       "id": "m06_l04_c4",
-      "item": "尾部对冲常备",
-      "threshold": "权利金≤净值1%"
+      "item": "尾部看跌期权预算",
+      "threshold": "全年≤净值2%"
     }
   ],
   "pitfalls": [
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律算尾部设熔断，情绪重仓死在肥尾深渊。",
       "historical_event": "1998年长期资本管理公司崩塌，美联储协调救市",
       "period": "1998",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "高杠杆套利组合、10日97.5%预期短缺(ES)与5%/10%回撤熔断",
       "what_actually_happened": "哑铃纪律算尾部设熔断，情绪重仓死在肥尾深渊。",
       "archetypes": {
         "core": {
@@ -385,7 +385,7 @@
       "front": "回撤触熔断线等反弹吗？",
       "back_answer": "不等，机械降仓保命。",
       "back_mnemonic": "要问多惨烈",
-      "back_action": "立刻降仓三分之一"
+      "back_action": "回撤5%减半敞口，10%退出投机仓"
     }
   ],
   "comic_panel": {
@@ -528,13 +528,13 @@
     "a9_checklist": [
       {
         "id": "m06_l04_c1",
-        "item": "Compute worst-5% average loss",
-        "threshold": "At or below 15% of net worth"
+        "item": "Compute 10-day 97.5% Expected Shortfall",
+        "threshold": "At or below 3% of net worth"
       },
       {
         "id": "m06_l04_c2",
-        "item": "Preset drawdown breaker lines",
-        "threshold": "8% drawdown cuts one-third"
+        "item": "Preset drawdown breaker tiers",
+        "threshold": "Halve at 5%; exit spec at 10%"
       },
       {
         "id": "m06_l04_c3",
@@ -543,8 +543,8 @@
       },
       {
         "id": "m06_l04_c4",
-        "item": "Tail hedges always on",
-        "threshold": "Premium at most 1% of net worth"
+        "item": "Tail put-option budget",
+        "threshold": "Annual premium <= 2% of net worth"
       }
     ],
     "pitfalls": [
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline measured tails and set breakers; emotional heavy bets died in the fat-tail abyss.",
         "historical_event": "1998 Long-Term Capital Management collapse, Federal Reserve coordinated rescue",
         "period": "1998",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Levered relative-value books, 10-day 97.5% ES sizing, and 5%/10% breakers",
         "what_actually_happened": "Barbell discipline measured tails and set breakers; emotional heavy bets died in the fat-tail abyss.",
         "archetypes": {
           "core": {

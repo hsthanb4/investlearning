@@ -143,7 +143,7 @@
   "playable_case": {
     "title": "泡沫顶部的生死线",
     "codename": "破线之夜",
-    "briefing": "某热门指数连涨数年，高点屡创新高，散户指标全线飘红，但最近一次回落的低点被一根大阴线收盘砸穿。",
+    "briefing": "某热门指数连涨数年，高点屡创新高，散户指标全线看多，但最近一次回落的低点被一根大阴线收盘砸穿。",
     "initial_capital": 1000000,
     "rounds": [
       {
@@ -163,7 +163,7 @@
           },
           {
             "label": "指标",
-            "value": "全线飘红",
+            "value": "全线看多",
             "tone": "bull"
           }
         ],
@@ -189,8 +189,8 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "指标全绿，重仓追涨",
-            "detail": "指标全绿，重仓追涨",
+            "label": "指标全线看多，重仓追涨",
+            "detail": "指标全线看多，重仓追涨",
             "return_pct": -8.0,
             "drawdown_pct": 12.0,
             "feedback": "用滞后指标代替结构，迟早被反转埋"
@@ -305,7 +305,7 @@
       "lesson_summary": "认结构离场的人保住利润，扛单抄底的人被趋势碾过。",
       "historical_event": "2000年纳斯达克泡沫破裂",
       "period": "2000",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "高贝塔成长指数、权益核心趋势仓与周线阶段过滤标的",
       "what_actually_happened": "认结构离场的人保住利润，扛单抄底的人被趋势碾过。",
       "archetypes": {
         "core": {
@@ -450,7 +450,7 @@
           "role": "An uptrend sequence of high 100, pullback low 92, high 108, and pullback low 99 produces continuation BOS on a close above 108; a later close below 99 is CHoCH, a weakening warning. A downtrend sequence of low 80, rebound high 88, low 74, and rebound high 82 produces continuation BOS below 74; a close above 82 is CHoCH"
         }
       ],
-      "mnemonic": "Higher highs and higher lows; break the low, reduce and confirm."
+      "mnemonic": "Indicators are late shadows; higher lows keep you in, a broken low gets you out."
     },
     "interactive_toy": {
       "archetype": "quadrant_clock",
@@ -732,7 +732,7 @@
         "lesson_summary": "Those who read structure and exited kept their profits; dip-buyers who held on were run over by trend.",
         "historical_event": "The 2000 Nasdaq bubble collapse",
         "period": "2000",
-        "asset_focus": "Multi-asset portfolios and core risk names",
+        "asset_focus": "High-beta growth indices, trend-following equity core, and weekly stage filters",
         "what_actually_happened": "Those who read structure and exited kept their profits; dip-buyers who held on were run over by trend.",
         "archetypes": {
           "core": {

@@ -117,8 +117,8 @@
     },
     {
       "id": "m08_l02_c3",
-      "item": "看剩余天数与Theta",
-      "threshold": "20-40天收租"
+      "item": "看剩余天数与滚动节点",
+      "threshold": "30-45天开仓、21天滚动"
     },
     {
       "id": "m08_l02_c4",
@@ -305,7 +305,7 @@
       "lesson_summary": "有现货备兑收租稳赚时间钱，裸卖与追高终被尾部吞没。",
       "historical_event": "1993年巴菲特卖可口可乐认沽收750万美元权利金",
       "period": "1993",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "现货覆盖备兑认购与现金担保认沽",
       "what_actually_happened": "有现货备兑收租稳赚时间钱，裸卖与追高终被尾部吞没。",
       "archetypes": {
         "core": {
@@ -538,8 +538,8 @@
       },
       {
         "id": "m08_l02_c3",
-        "item": "Check days left and Theta",
-        "threshold": "20-40 days to collect"
+        "item": "Check days left and roll trigger",
+        "threshold": "Open 30-45 DTE, roll at 21"
       },
       {
         "id": "m08_l02_c4",
@@ -735,7 +735,7 @@
         "lesson_summary": "Stock-backed covered rent earns time money; naked selling and chasing get swallowed by tails.",
         "historical_event": "1993 Buffett sold Coca-Cola puts, collected $7.5 million premium",
         "period": "1993",
-        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "asset_focus": "Stock-covered calls & cash-secured puts",
         "what_actually_happened": "Stock-backed covered rent earns time money; naked selling and chasing get swallowed by tails.",
         "archetypes": {
           "core": {

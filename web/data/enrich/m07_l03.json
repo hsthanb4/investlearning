@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "赚钱不等于做对，亏钱不等于做错",
     "plain_intuition": "把每笔交易按过程好坏与结果好坏分四象限记日志。最毒的是坏过程赚大钱，它让你误以为违规是捷径，下次加杠杆全军覆没。",
-    "metaphor": "打牌时新手乱出牌却连赢三把，拍桌子说自己是高手；老手按牌理打输一把，却默默记下每手牌。赢一把靠运气，记一百把才知道谁真会打。"
+    "metaphor": "单把输赢看不出牌技，一百手牌的台账才照出真本事。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -251,11 +251,11 @@
       {
         "round": 3,
         "phase_label": "第三轮 · 大样本真相",
-        "situation": "日志积累50笔，好过程占比85%，真实胜率与赔率清晰。",
+        "situation": "日志积累100笔，好过程占比85%，扣成本期望与后验均值清晰。",
         "signals": [
           {
             "label": "样本量",
-            "value": "50笔",
+            "value": "100笔",
             "tone": "bull"
           },
           {
@@ -305,7 +305,7 @@
       "lesson_summary": "日志分清运气与本事，哑铃纪律放大真能力胜过赌运气",
       "historical_event": "莫布森《实力与运气》四象限矩阵",
       "period": "2012",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "交易日志四象限与贝叶斯胜率归因",
       "what_actually_happened": "日志分清运气与本事，哑铃纪律放大真能力胜过赌运气",
       "archetypes": {
         "core": {
@@ -383,9 +383,9 @@
     {
       "id": "m07_l03_fc3",
       "front": "想判断策略是真本事吗？",
-      "back_answer": "看50笔日志好过程占比",
-      "back_mnemonic": "赢钱先问过程，输钱别怪运气",
-      "back_action": "好过程≥80%才考虑放大"
+      "back_answer": "30笔粗筛，满100笔看后验与好过程占比",
+      "back_mnemonic": "赢了查过程，输了记日志",
+      "back_action": "满100笔且好过程≥80%才谨慎放大"
     }
   ],
   "comic_panel": {
@@ -672,11 +672,11 @@
         {
           "round": 3,
           "phase_label": "Round 3 - Large-sample truth",
-          "situation": "Journal reaches 50 trades, good-process share 85%, true win rate and payoff clear",
+          "situation": "Journal reaches 100 trades, good-process share 85%, after-cost expectancy and posterior mean clear",
           "signals": [
             {
               "label": "Sample size",
-              "value": "50 trades",
+              "value": "100 trades",
               "tone": "bull"
             },
             {
@@ -726,7 +726,7 @@
         "lesson_summary": "Journaling separated luck from skill; barbell discipline amplified true skill over gambling on luck.",
         "historical_event": "Mauboussin, The Success Equation, four-quadrant matrix",
         "period": "2012",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Four-quadrant trade journals & Bayesian attribution",
         "what_actually_happened": "Journaling separated luck from skill; barbell discipline amplified true skill over gambling on luck.",
         "archetypes": {
           "core": {

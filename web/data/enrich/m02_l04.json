@@ -107,8 +107,8 @@
   "a9_checklist": [
     {
       "id": "m02_l04_c1",
-      "item": "单笔量对比当日成交量",
-      "threshold": "不超5%"
+      "item": "母单量对比20日均量ADV",
+      "threshold": "超5%必拆，窗口参与≤15%"
     },
     {
       "id": "m02_l04_c2",
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律用拆单省滑点、用不加仓守底线，情绪硬买把成本与风险一起放大。",
       "historical_event": "2000年Almgren-Chriss最佳执行模型奠定拆单科学",
       "period": "2000",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "中大盘权益建仓与TWAP/VWAP/Almgren-Chriss拆单执行",
       "what_actually_happened": "哑铃纪律用拆单省滑点、用不加仓守底线，情绪硬买把成本与风险一起放大。",
       "archetypes": {
         "core": {
@@ -444,7 +444,7 @@
           "role": "TWAP slices evenly by time, VWAP follows a historical volume profile, and POV targets a fixed participation rate in realized volume; Almgren-Chriss chooses a trajectory minimizing E[implementation shortfall] plus lambda times Var(implementation shortfall), so higher lambda means more timing-risk aversion and more front-loading"
         }
       ],
-      "mnemonic": "Rush and impact bites; wait and timing risks"
+      "mnemonic": "Rush and you pay impact; wait and you pay volatility—split along the volume curve."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -528,8 +528,8 @@
     "a9_checklist": [
       {
         "id": "m02_l04_c1",
-        "item": "Compare order size with daily volume",
-        "threshold": "At most 5%"
+        "item": "Compare parent order with 20-day ADV",
+        "threshold": "Split >5%; cap slice <=15% vol"
       },
       {
         "id": "m02_l04_c2",
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline saved slippage by splitting and held the line by never adding to losers; emotional forcing amplified cost and risk together.",
         "historical_event": "The 2000 Almgren-Chriss optimal execution model founded splitting science",
         "period": "2000",
-        "asset_focus": "Multi-asset portfolios and core risk names",
+        "asset_focus": "Mid/large-cap equity builds and TWAP/VWAP/Almgren-Chriss execution",
         "what_actually_happened": "Barbell discipline saved slippage by splitting and held the line by never adding to losers; emotional forcing amplified cost and risk together.",
         "archetypes": {
           "core": {

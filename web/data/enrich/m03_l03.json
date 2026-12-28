@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "宁要合理价买卓越，不要便宜买平庸",
     "plain_intuition": "ROIC持续跑赢资本成本，扩张才创造价值；跑不赢则越扩张越毁价值。高ROIC低资本开支才是现金奶牛，定价权护城河让利润免再投入增长。",
-    "metaphor": "两家小店：纺织铺年年花大钱换新机器，布价还被同行压着打，赚的钱全填回机器；糖果铺不用添设备，年年涨价客人还排队，赚的钱大半能揣进口袋。"
+    "metaphor": "糖果铺把利润揣进口袋，纺织铺把利润全填回机器。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -101,7 +101,7 @@
     "title": "喜诗糖果的顿悟",
     "year": "1972",
     "signal_on_tape": "2500万美元买净资产800万糖果商，年年提价客人排队",
-    "turning_point": "半世纪贡献超20亿利润，再投入仅几千万",
+    "turning_point": "至2007年累计税前利润已达13.5亿美元（至2015年近20亿美元），累计追加投入仅约四千万美元",
     "a9_takeaway": "合理价买卓越，胜过便宜买平庸"
   },
   "a9_checklist": [
@@ -305,7 +305,7 @@
       "lesson_summary": "合理价买卓越，赢过便宜买平庸。",
       "historical_event": "1972年喜诗糖果收购",
       "period": "1972",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "高ROIC品牌护城河复利股与低回报重资产价值陷阱",
       "what_actually_happened": "合理价买卓越，赢过便宜买平庸。",
       "archetypes": {
         "core": {
@@ -522,7 +522,7 @@
       "title": "The See's Candies epiphany",
       "year": "1972",
       "signal_on_tape": "25 million dollars bought a candy maker with 8 million net assets; yearly price hikes, customers queueing",
-      "turning_point": "Over half a century it contributed over 2 billion in profit on only tens of millions reinvested",
+      "turning_point": "Generated $1.35B in cumulative pre-tax profit by 2007 (approaching $2B by 2015) on only ~$40M of added capital",
       "a9_takeaway": "Fair price for excellence beats cheap price for mediocrity."
     },
     "a9_checklist": [
@@ -726,7 +726,7 @@
         "lesson_summary": "Fair price for excellence beat cheap price for mediocrity.",
         "historical_event": "1972 See's Candies acquisition",
         "period": "1972",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "High-ROIC moat compounders vs capital-hungry value traps",
         "what_actually_happened": "Fair price for excellence beat cheap price for mediocrity.",
         "archetypes": {
           "core": {

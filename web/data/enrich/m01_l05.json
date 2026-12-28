@@ -63,7 +63,7 @@
           "s1": 95,
           "s2": 90
         },
-        "note": "年内最大回撤约11%，全年仍正收益"
+        "note": "2008年标普500暴跌37%，简化全天候四箱组合全年仅回撤约4%，远胜单押股票"
       },
       {
         "label": "六四组合假分散",
@@ -78,7 +78,7 @@
   "tldr_a9": {
     "hook": "不预测，靠互补资产穿越牛熊",
     "plain_intuition": "增长通胀四象限各有赢家，股债金商风险平衡配置，年度机械再平衡。单一剧本必翻船，方舟不沉靠互补。",
-    "metaphor": "渔民出海不猜晴雨，船上常备风帆、船锚、救生衣和干粮。晴天靠帆跑快，风暴靠锚稳住，落水靠救生衣保命。押注单一天气的人，一次风暴就翻船。"
+    "metaphor": "晴天靠帆、风暴靠锚、落水靠救生衣，不猜天气备齐四宝。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -96,15 +96,15 @@
         "景气扩张且净流动性4周变化>750亿美元、VIX<20时，投机仓最多10个百分点增配股票弹性",
         "标普500自52周高点回撤≥20%且VIX由40上方回落至30以下时，投机仓最多10个百分点分批承接优质资产"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
+      "risk_cap": "20%投机仓单笔最大亏损≤总净值1.5%，组合总风险热度≤6%；危机期间严禁挪用80%全天候底仓资金去摊平亏损。",
       "invalidation": "VIX连续3日≥40或净流动性4周变化≤-1500亿美元，投机仓立即降至现金与黄金，并执行核心股票20%的危机覆盖规则"
     }
   },
   "war_story": {
     "title": "雪崩中的全天候方舟",
     "year": "2008",
-    "signal_on_tape": "次贷危机股市暴跌超40%，六四组合回撤超25%",
-    "turning_point": "全天候四箱对冲全年正收益，证明对冲不是预测风向",
+    "signal_on_tape": "2008年次贷危机标普500全年暴跌37%（峰值回撤超50%），传统六四组合全年亏近15%至20%",
+    "turning_point": "简化全天候四箱（股债金商风险均衡）借长债大涨对冲，全年仅微跌约4%，守住本金生命线",
     "a9_takeaway": "真分散是风险平衡，不是股债比例"
   },
   "a9_checklist": [
@@ -294,21 +294,21 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "恐慌清仓永不回场",
-            "detail": "恐慌清仓永不回场",
-            "return_pct": -5.0,
-            "drawdown_pct": 2.0,
-            "feedback": "踏空修复主升段"
+            "label": "底部恐慌割肉并反手做空反弹",
+            "detail": "底部恐慌割肉并反手做空反弹",
+            "return_pct": -12.0,
+            "drawdown_pct": 17.0,
+            "feedback": "黎明前割肉又逆势做空，两头挨打"
           }
         ]
       }
     ],
     "reveal": {
-      "real_event": "2008次贷危机全天候全年正收益与六四组合大回撤",
+      "real_event": "2008次贷危机简化全天候仅回撤约4%对比标普500暴跌37%与六四组合重挫",
       "lesson_summary": "四箱互补加再平衡的哑铃纪律赢过单一剧本重仓。",
-      "historical_event": "2008次贷危机全天候全年正收益与六四组合大回撤",
+      "historical_event": "2008次贷危机简化全天候仅回撤约4%对比标普500暴跌37%与六四组合重挫",
       "period": "2008",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "股票、长短国债、黄金商品与现金四箱风险均衡组合",
       "what_actually_happened": "四箱互补加再平衡的哑铃纪律赢过单一剧本重仓。",
       "archetypes": {
         "core": {
@@ -341,7 +341,7 @@
         "现金太多"
       ],
       "correct_index": 1,
-      "explanation": "风险九成押在增长上。 实战中优先用量化阈值验证再行动。"
+      "explanation": "股票年化波动率约为国债的3至4倍，导致60/40组合约九成风险压在单一增长因子上。"
     },
     {
       "id": "m01_l05_q2",
@@ -353,7 +353,7 @@
         "期货期权"
       ],
       "correct_index": 0,
-      "explanation": "四象限各有互补赢家。 实战中优先用量化阈值验证再行动。"
+      "explanation": "股票、债券、黄金/商品与现金四箱互补，分别承接增长与通胀四象限的不同冲击。"
     },
     {
       "id": "m01_l05_q3",
@@ -365,7 +365,7 @@
         "永不调仓"
       ],
       "correct_index": 1,
-      "explanation": "卖高买低守目标比例。 实战中优先用量化阈值验证再行动。"
+      "explanation": "定期或越带机械调回目标权重，自动实现卖高买低，防止赢家仓位失控。"
     }
   ],
   "flashcards": [
@@ -487,7 +487,7 @@
             "s1": 95,
             "s2": 90
           },
-          "note": "Maximum intra-year drawdown near 11%, still positive for the year"
+          "note": "In 2008 the S&P 500 plunged 37%, while a simplified four-box All-Weather mix dipped only ~4%"
         },
         {
           "label": "60/40 fake diversification",
@@ -520,15 +520,15 @@
           "Allocate at most 10 percentage points of the tactical sleeve to extra equity beta only during expansion when four-week net liquidity rises by more than $75B and VIX is below 20",
           "Allocate at most 10 percentage points to quality assets in tranches only after the S&P 500 has drawn down at least 20% from its 52-week high and VIX has fallen back below 30 after exceeding 40"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
+        "risk_cap": "Cap single-trade loss inside the 20% tactical sleeve at 1.5% of net worth and total heat at 6%; never raid the 80% all-weather core to average down during a crisis.",
         "invalidation": "Cut speculation to cash and gold at once and apply the 20% core-equity crisis override if VIX closes at or above 40 for three consecutive sessions or four-week net liquidity falls by at least $150B"
       }
     },
     "war_story": {
       "title": "The all-weather ark in the avalanche",
       "year": "2008",
-      "signal_on_tape": "Subprime crisis stocks fell over 40%; 60/40 portfolios drew down over 25%",
-      "turning_point": "Four-box all-weather hedging finished the year positive, proving hedging is not wind forecasting",
+      "signal_on_tape": "In 2008 the S&P 500 sank 37% (over 50% peak-to-trough), while a classic 60/40 fell roughly 15%-20%",
+      "turning_point": "A simplified four-box all-weather allocation cushioned the crash with long Treasuries, losing only ~4% and keeping capital intact",
       "a9_takeaway": "True diversification is risk balance, not a stock-bond ratio."
     },
     "a9_checklist": [
@@ -718,21 +718,21 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Panic-sell everything, never return",
-              "detail": "Panic-sell everything, never return",
-              "return_pct": -5.0,
-              "drawdown_pct": 2.0,
-              "feedback": "You missed the repair main leg"
+              "label": "Panic-sell the trough and short the bounce",
+              "detail": "Panic-sell the trough and short the bounce",
+              "return_pct": -12.0,
+              "drawdown_pct": 17.0,
+              "feedback": "Capitulating at the bottom and shorting policy easing whipsawed you both ways"
             }
           ]
         }
       ],
       "reveal": {
-        "real_event": "2008 subprime crisis: all-weather positive for the year versus deep 60/40 drawdown",
+        "real_event": "2008 subprime crisis: simplified all-weather down ~4% vs S&P 500 -37% and heavy 60/40 losses",
         "lesson_summary": "Four-box complementarity plus rebalancing barbell discipline beat single-scenario heavy bets.",
-        "historical_event": "2008 subprime crisis: all-weather positive for the year versus deep 60/40 drawdown",
+        "historical_event": "2008 subprime crisis: simplified all-weather down ~4% vs S&P 500 -37% and heavy 60/40 losses",
         "period": "2008",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Four-box risk-balanced core across equities, bonds, gold/commodities, and cash",
         "what_actually_happened": "Four-box complementarity plus rebalancing barbell discipline beat single-scenario heavy bets.",
         "archetypes": {
           "core": {
@@ -765,7 +765,7 @@
           "Too much cash"
         ],
         "correct_index": 1,
-        "explanation": "Ninety percent of risk is bet on growth. Verify with quantified thresholds before acting."
+        "explanation": "Equities carry 3x-4x the volatility of Treasuries, leaving roughly 90% of a 60/40 portfolio's risk tied to growth."
       },
       {
         "id": "m01_l05_q2",
@@ -777,7 +777,7 @@
           "Futures and options"
         ],
         "correct_index": 0,
-        "explanation": "Each quadrant has a complementary winner. Verify with quantified thresholds before acting."
+        "explanation": "Equities, bonds, gold/commodities, and cash hedge complementary growth and inflation regimes."
       },
       {
         "id": "m01_l05_q3",
@@ -789,7 +789,7 @@
           "Never adjust"
         ],
         "correct_index": 1,
-        "explanation": "Sell high, buy low, hold target weights. Verify with quantified thresholds before acting."
+        "explanation": "Scheduled or threshold rebalancing mechanically trims winners and tops up laggards."
       }
     ],
     "flashcards": [

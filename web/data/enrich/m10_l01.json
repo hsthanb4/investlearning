@@ -29,7 +29,7 @@
     "archetype": "barbell_stress",
     "title": "回测水分压力秤",
     "subtitle": "拖动偷看程度与删输家比例，看水分",
-    "output_label": "回测水分评分",
+    "output_label": "回测虚增偏差风险",
     "output_unit": "分",
     "sliders": [
       {
@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "先审计时间，再信回测。",
     "plain_intuition": "财报期末不是披露日，提前用就是偷看未来；只测活下来的股票会虚增收益，两者都让回测变成纸上富贵。",
-    "metaphor": "打牌时偷看别人底牌，当然把把都赢；复盘时又把输掉的牌局全删掉，只留赢的。真上桌既看不到底牌，输局也躲不掉，立刻原形毕露。"
+    "metaphor": "在家偷看底牌把把都赢，真上牌桌立刻原形毕露。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -255,7 +255,7 @@
         "signals": [
           {
             "label": "审计后年化",
-            "value": " modest",
+            "value": "稳健为正",
             "tone": "bull"
           },
           {
@@ -305,7 +305,7 @@
       "lesson_summary": "不偷看不删输家的回测，才配放大。",
       "historical_event": "2007年八月量化大地震",
       "period": "2007",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "双时态回测管道与样本外验证组合",
       "what_actually_happened": "不偷看不删输家的回测，才配放大。",
       "archetypes": {
         "core": {
@@ -450,7 +450,7 @@
       "archetype": "barbell_stress",
       "title": "Backtest Water Pressure Gauge",
       "subtitle": "Drag peeking and loser-deletion to see the water",
-      "output_label": "Backtest water score",
+      "output_label": "Backtest leakage & bias risk",
       "output_unit": "pts",
       "sliders": [
         {
@@ -726,7 +726,7 @@
         "lesson_summary": "Only backtests without peeking deserve scale.",
         "historical_event": "August 2007 Quant Quake",
         "period": "2007",
-        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "asset_focus": "Bitemporal backtest pipelines & out-of-sample validation",
         "what_actually_happened": "Only backtests without peeking deserve scale.",
         "archetypes": {
           "core": {

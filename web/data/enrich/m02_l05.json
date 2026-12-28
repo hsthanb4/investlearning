@@ -122,8 +122,8 @@
     },
     {
       "id": "m02_l05_c4",
-      "item": "结合北向与两融杠杆变化",
-      "threshold": "双确认才跟随"
+      "item": "核查两融杠杆与定期持仓代理",
+      "threshold": "融资占流通市值<5%"
     }
   ],
   "pitfalls": [
@@ -304,8 +304,8 @@
       "real_event": "A股龙虎榜席位博弈的典型筹码迁移",
       "lesson_summary": "哑铃纪律跟机构背书躲散户接盘，情绪追热搜把筹码接到最高点。",
       "historical_event": "A股龙虎榜席位博弈的典型筹码迁移",
-      "period": "2005",
-      "asset_focus": "多资产组合与核心风控标的",
+      "period": "2020–2023",
+      "asset_focus": "A股异常波动披露标的、机构席位与两融杠杆结构",
       "what_actually_happened": "哑铃纪律跟机构背书躲散户接盘，情绪追热搜把筹码接到最高点。",
       "archetypes": {
         "core": {
@@ -444,7 +444,7 @@
           "role": "Concentrated buying through branches historically associated with retail trading signals crowded chasing and bag-holding risk, but remains a classification proxy rather than account-level identification"
         }
       ],
-      "mnemonic": "Institutions persist, retail crowds take the risk"
+      "mnemonic": "Limit-ups grab headlines; seat disclosures reveal who got handed the bag."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -543,8 +543,8 @@
       },
       {
         "id": "m02_l05_c4",
-        "item": "Cross-check northbound flow and margin leverage",
-        "threshold": "Follow only on double confirmation"
+        "item": "Verify margin leverage & periodic holdings proxies",
+        "threshold": "Margin <5% of free float"
       }
     ],
     "pitfalls": [
@@ -725,8 +725,8 @@
         "real_event": "A classic A-share chip migration in top-trader seat battles",
         "lesson_summary": "Barbell discipline followed institutional endorsement and dodged retail bag-holding; trend-chasers took chips at the very top.",
         "historical_event": "A classic A-share chip migration in top-trader seat battles",
-        "period": "2005",
-        "asset_focus": "Multi-asset portfolios and core risk names",
+        "period": "2020-2023",
+        "asset_focus": "A-share disclosure-list equities, institutional seats, and margin leverage",
         "what_actually_happened": "Barbell discipline followed institutional endorsement and dodged retail bag-holding; trend-chasers took chips at the very top.",
         "archetypes": {
           "core": {

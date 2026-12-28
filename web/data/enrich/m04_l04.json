@@ -5,7 +5,7 @@
   "title_zh": "布林带波动率挤压策略",
   "feynman": {
     "hook_question": "最安静的时候，为何最危险也最赚钱？",
-    "everyday_scene": "水库闸门久关时，堤外看起来风平浪静，但没人能仅凭安静判断开闸后水往哪边冲、冲多远。老农先看闸门憋了多久，再等水真正冲出闸口并守住方向，才决定跟不跟。安静只说明波动被压缩，不保证大行情，更不保证向上。",
+    "everyday_scene": "水库闸门久关时，堤外看起来风平浪静，但没人能仅凭安静判断开闸后水往哪边冲、冲多远。老农先看闸门憋了多久，再等水真正冲出闸口并守住方向，才决定跟不跟。安静只说明水流被闸门憋紧了，既不保证一定会泄洪，也不保证往哪边冲。",
     "jargon_bridge": [
       {
         "plain": "闸门憋压",
@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "极度安静不是安全，是蓄势",
     "plain_intuition": "布林带以20日均线加减2倍标准差自适应张缩。带宽收缩至近一年最低10%分位是挤压引爆点，放量实体大阳打穿上轨、喇叭口撕开即主升浪。强趋势超买钝化不做空。",
-    "metaphor": "水库闸门关得越久水压越大，堤坝看起来风平浪静，一旦开闸洪水比平时猛十倍。老农不看水面平不平，只看闸门憋了多久、开闸时水往哪边冲。"
+    "metaphor": "水库闸门关得越久，一旦开闸水流冲势越猛。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -305,7 +305,7 @@
       "lesson_summary": "顺挤压突破方向，赢过超买逆势做空。",
       "historical_event": "布林带挤压后主升浪经典盘面",
       "period": "1983",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "低带宽挤压权益标的、趋势突破动量与波动率扩张窗口",
       "what_actually_happened": "顺挤压突破方向，赢过超买逆势做空。",
       "archetypes": {
         "core": {
@@ -426,7 +426,7 @@
     "title": "Bollinger Volatility Squeeze & Adaptive Momentum",
     "feynman": {
       "hook_question": "Why is the quietest moment both the most dangerous and the most profitable?",
-      "everyday_scene": "When a reservoir gate stays shut, the surface can look perfectly calm, yet calm alone says neither which way water will rush nor how far it will go. The farmer first notes how long the gate has been shut, then waits for water to break through and hold its direction before following. Quiet means volatility is compressed; it guarantees neither a large move nor an upward one.",
+      "everyday_scene": "When a reservoir gate stays shut, the surface can look perfectly calm, yet calm alone says neither which way water will rush nor how far it will go. The farmer first notes how long the gate has been shut, then waits for water to break through and hold its direction before following. Quiet only means water is pent up behind the gate; it guarantees neither a flood nor which bank it will hit.",
       "jargon_bridge": [
         {
           "plain": "Pressure behind the gate",
@@ -726,7 +726,7 @@
         "lesson_summary": "Trade with the squeeze breakout and you beat countertrend overbought shorts.",
         "historical_event": "The classic post-squeeze main advance",
         "period": "1983",
-        "asset_focus": "Multi-asset portfolios and core risk-managed positions",
+        "asset_focus": "Low-bandwidth squeeze equities, breakout momentum, and volatility expansion regimes",
         "what_actually_happened": "Trade with the squeeze breakout and you beat countertrend overbought shorts.",
         "archetypes": {
           "core": {

@@ -40,7 +40,7 @@
         "step": 1,
         "default": 0,
         "unit": "%",
-        "weight": 2
+        "weight": 1
       },
       {
         "id": "s2",
@@ -50,7 +50,7 @@
         "step": 5,
         "default": 0,
         "unit": "%",
-        "weight": 0.7
+        "weight": 2
       }
     ],
     "presets": [
@@ -136,8 +136,8 @@
       "a9_lens": "先查IV，高位卖方占便宜"
     },
     {
-      "retail_trap": "单腿裸买无亏损上限",
-      "a9_lens": "多腿组合锁定最大亏损再入场"
+      "retail_trap": "财报前单腿裸买硬扛全部恐慌溢价",
+      "a9_lens": "用垂直价差卖腿回收溢价，压低净Vega与最大亏损"
     }
   ],
   "playable_case": {
@@ -305,7 +305,7 @@
       "lesson_summary": "多腿价差锁定亏损收回溢价，胜过财报前裸买高IV单腿。",
       "historical_event": "历年科技巨头财报IV崩塌，股价涨期权腰斩惨剧",
       "period": "2024",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "财报期垂直价差与铁鹰式多腿组合",
       "what_actually_happened": "多腿价差锁定亏损收回溢价，胜过财报前裸买高IV单腿。",
       "archetypes": {
         "core": {
@@ -461,7 +461,7 @@
           "step": 1,
           "default": 0,
           "unit": "%",
-          "weight": 2
+          "weight": 1
         },
         {
           "id": "s2",
@@ -471,7 +471,7 @@
           "step": 5,
           "default": 0,
           "unit": "%",
-          "weight": 0.7
+          "weight": 2
         }
       ],
       "presets": [
@@ -557,8 +557,8 @@
         "a9_lens": "Check IV first; sellers win at highs"
       },
       {
-        "retail_trap": "Naked single-leg with no loss cap",
-        "a9_lens": "Lock max loss with multi-leg spreads before entry"
+        "retail_trap": "Naked high-IV single-leg buyer eats 100% of fear premium",
+        "a9_lens": "Use vertical spreads to offset fear premium, net Vega, and max loss"
       }
     ],
     "playable_case": {
@@ -735,7 +735,7 @@
         "lesson_summary": "Multi-leg spreads lock loss and recover premium, beating naked high-IV single legs pre-earnings.",
         "historical_event": "Repeated tech earnings IV crushes: stock up, options halved",
         "period": "2024",
-        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "asset_focus": "Earnings vertical spreads & iron condor structures",
         "what_actually_happened": "Multi-leg spreads lock loss and recover premium, beating naked high-IV single legs pre-earnings.",
         "archetypes": {
           "core": {

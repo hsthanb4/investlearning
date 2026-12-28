@@ -291,11 +291,11 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "亏损公司坚决不碰",
-            "detail": "亏损公司坚决不碰",
-            "return_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "feedback": "错过周期最佳买点"
+            "label": "亏损底部重仓追空周期股",
+            "detail": "亏损底部重仓追空周期股",
+            "return_pct": -18.0,
+            "drawdown_pct": 24.0,
+            "feedback": "产能出清拐点追空，惨遭景气反转轧空"
           }
         ]
       }
@@ -305,7 +305,7 @@
       "lesson_summary": "买巨亏卖狂欢，赢过低倍数价值陷阱。",
       "historical_event": "2021年航运景气顶后腰斩",
       "period": "2021",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "强周期航运/存储/资源股与跨行业估值乘数体系",
       "what_actually_happened": "买巨亏卖狂欢，赢过低倍数价值陷阱。",
       "archetypes": {
         "core": {
@@ -338,19 +338,19 @@
         "运价顶峰"
       ],
       "correct_index": 1,
-      "explanation": "巨亏大底买，狂欢顶卖。 实战中优先用量化阈值验证再行动。"
+      "explanation": "周期股盈利呈强均值回归，应在全行业亏损、产能出清底部布局，在景气顶低市盈率狂欢期离场。"
     },
     {
       "id": "m03_l05_q2",
       "scenario": "银行估值应看？",
       "options": [
-        "销售额倍数",
-        "净资产配资产回报",
+        "销售额倍数(PS)",
+        "市净率(PB)配可持续ROE",
         "利润增速",
-        "现金流"
+        "经营现金流"
       ],
       "correct_index": 1,
-      "explanation": "重资产银行看净资产与回报。"
+      "explanation": "银行核心资本决定放贷边界，应以PB相对可持续ROE与不良资产质量定价。"
     },
     {
       "id": "m03_l05_q3",
@@ -712,11 +712,11 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Loss-making companies: never touch",
-              "detail": "Loss-making companies: never touch",
-              "return_pct": 0.0,
-              "drawdown_pct": 0.0,
-              "feedback": "You missed the best cyclical buy point"
+              "label": "Heavy short at the industry-wide loss trough",
+              "detail": "Heavy short at the industry-wide loss trough",
+              "return_pct": -18.0,
+              "drawdown_pct": 24.0,
+              "feedback": "Shorting right as capacity clears gets squeezed by the cycle turn"
             }
           ]
         }
@@ -726,7 +726,7 @@
         "lesson_summary": "Buying huge losses and selling euphoria beat low-multiple value traps.",
         "historical_event": "2021 shipping cycle peak, then halving",
         "period": "2021",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "Deep cyclicals (shipping, memory, commodities) and sector multiple frameworks",
         "what_actually_happened": "Buying huge losses and selling euphoria beat low-multiple value traps.",
         "archetypes": {
           "core": {
@@ -759,19 +759,19 @@
           "Peak freight rates"
         ],
         "correct_index": 1,
-        "explanation": "Buy huge-loss bottoms, sell euphoria peaks. Verify with quantified thresholds before acting."
+        "explanation": "Cyclical profits mean-revert sharply: buy when industry losses force supply out, sell when peak profits compress P/E."
       },
       {
         "id": "m03_l05_q2",
         "scenario": "Bank valuation should examine what?",
         "options": [
-          "Sales multiple",
-          "Net assets paired with asset returns",
-          "Profit growth",
-          "Cash flow"
+          "Price-to-sales (P/S)",
+          "Price-to-book (P/B) against sustainable ROE",
+          "Profit growth alone",
+          "Operating cash flow"
         ],
         "correct_index": 1,
-        "explanation": "Asset-heavy banks are judged by net assets and returns."
+        "explanation": "Bank balance sheets are capital-constrained, so justified P/B hinges on sustainable ROE and credit quality."
       },
       {
         "id": "m03_l05_q3",
