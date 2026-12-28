@@ -9,18 +9,18 @@
     "jargon_bridge": [
       {
         "plain": "二十块全收告示",
-        "term": "现金要约价",
-        "role": "交割成功时每股收到的确定现金；本例买入19.10、要约20，毛收益0.90"
+        "term": "现金要约与一步合并",
+        "role": "现金要约是收购方直接向股东发出购买要约，常设最低交存条件，未交存者可在后续要约期按同一价格交存；一步现金合并则由目标公司股东投票批准合并协议，通常没有最低交存条件。Twitter是合并协议而非要约收购。交割成功每股收20，本例买入19.10，毛收益0.90"
       },
       {
         "plain": "只卖十九块一",
         "term": "并购利差",
-        "role": "补偿等待与破裂风险；三个月毛利差收益4.71%，简单年化约18.8%，未扣成本"
+        "role": "补偿等待与破裂风险；三个月毛利差收益4.71%，简单年化约18.8%，未扣成本。要约收购还要查最低交存、后续要约期和第二步合并安排；一步合并则重点查股东投票、监管批准和异议股东评估权是否适用"
       },
       {
         "plain": "老板跑了跌回十四",
         "term": "未受干扰价与隐含概率",
-        "role": "破裂损失5.10；忽略折现、股息和成本时，隐含完成概率=(19.10-14)/(20-14)=85.0%，但这只是模型推导，不是真实完成概率"
+        "role": "破裂损失5.10；忽略折现、股息和成本时，隐含完成概率=(19.10-14)/(20-14)=85.0%，但这只是模型推导，不是真实完成概率。已交存要约股份通常不能再主张评估权，未交存股份在后续合并中是否享有评估权取决于交易结构与适用公司法"
       }
     ],
     "mnemonic": "赚九毛等交割，亏五块一怕反悔"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "底仓资格门槛全部满足才可入核心仓：合并协议无融资条件，承诺债务与股权出资合计覆盖全部对价、再融资和费用至少100%，承诺到期日晚于外部截止日至少30天；关键反垄断与外资审查已获批，或无第二阶段审查且合同救济上限不改变对价与核心资产；股东批准已取得，或不可撤销投票锁定至少达到法定通过门槛加5个百分点；外部截止日至少晚于预计交割日90天；反向终止费至少为股权价值3%且保留实际履行救济，重大不利变化条款有行业、市场和监管行动的明确除外项。任一门槛不满足只能进投机仓或放弃",
-        "按破裂损失定仓：股数乘以含成本入场价减压力未受干扰价，必须不超过总净值1.5%。未受干扰价以消息泄漏或持股披露前最后一个收盘价为锚，再按同业指数、公司基本面和市场下跌做压力下修，不得只用公告前一日价格。同一监管机构、司法辖区、收购方或融资来源的相关交易合计压力破裂损失不超过总净值3%",
-        "隐含概率只报区间：把交割、加价、降价重谈和破裂设为互斥结果，分别折现并扣除股息、交易成本、融资或现金机会成本和税后影响，再对压力未受干扰价与交割日做敏感性。单一二元公式不得冒充真实完成概率；入场前写好融资、监管、投票、诉讼、外部截止日和收购方信用退出触发"
+        "先分清交易结构再过底仓资格门槛：现金要约收购须核查最低交存条件是否达到法定或合同门槛、要约期与后续要约期长度、撤回权截止时点、第二步合并价格与时间，以及未交存股份的评估权；一步现金合并须核查股东批准门槛、不可撤销投票锁定、异议股东评估权与评估诉讼现金流出。Twitter采用一步合并协议并经股东投票批准，不是向股东发出购买要约，因此没有最低交存条件或后续要约期。底仓还须同时满足：合并或要约文件无融资条件，承诺债务与股权出资覆盖全部对价、再融资和费用至少100%，承诺到期日晚于外部截止日至少30天；关键反垄断与外资审查已获批，或无第二阶段审查且救济上限不改变对价与核心资产；股东批准已取得或投票锁定达到通过门槛加5个百分点，要约最低交存条件已满足或有不可撤销交存承诺覆盖门槛；外部截止日至少晚于预计交割90天；反向终止费至少为股权价值3%且保留实际履行救济。任一不满足只能进投机仓或放弃",
+        "按可复现的压力未受干扰价定仓：压力价=未受干扰锚价×(1+同业贝塔×锚定日以来同业指数收益)×(1-基本面折价)×(1-市场压力折价)。未受干扰锚价取消息泄漏或持股披露前最后一个收盘价；同业贝塔用锚定日前2年周收益对同业指数回归并截断在0.5至1.5之间，若同业指数已上涨则同业调整项不得为正，避免把并购溢价环境误当独立价值。基本面折价按盈利下修、客户流失、融资再定价和独立经营计划可信度取0%至15%；市场压力折价取5%至15%。两项折价合并上限为25%，即压力价不得高于同业调整后锚价的75%下限保护之外再人为抬高；若证据显示真实下行超过25%，必须使用更低压力价且不得入核心仓。最大股数=总净值1.5%÷(含成本入场价-压力未受干扰价)，分母小于等于0时仓位为零。同一监管机构、司法辖区、收购方或融资来源的相关交易合计压力破裂损失不超过总净值3%",
+        "隐含概率只报区间：把交割、加价、降价重谈和破裂设为互斥结果，分别折现并扣除股息、交易成本、融资或现金机会成本和税后影响，再对压力未受干扰价与交割日做敏感性。要约收购另设最低交存失败、延长要约期和后续要约期交存三种路径；一步合并另设投票失败、评估权诉讼和法院阻止交割路径。单一二元公式不得冒充真实完成概率；入场前写好融资、监管、投票或交存、诉讼、外部截止日和收购方信用退出触发"
       ],
-      "metrics_threshold": "绿灯：底仓资格门槛全过、单案压力破裂损失不超过净值1.5%、相关组别不超过3%、扣成本后简单年化利差至少12%。真实盲测案例：2022年4月25日宣布以每股54.20美元现金收购Twitter；未受干扰价锚定4月4日大股东持股披露前最后一个交易日4月1日收盘价39.31美元。假设2022年4月26日以收盘价49.68美元可执行成交，另计每股0.05美元成本，含成本入场49.73美元；7月8日买方发出终止通知，9月13日股东批准，10月4日买方恢复原价交割意向，10月27日完成交割，期间无股息。持有184天，税前净收益4.47美元，收益8.99%，简单年化17.8%；若现金机会成本按年化2%计，经济成本约0.50美元，经济收益降至3.97美元。若按24%联邦短期资本利得税率作教学假设且不含州税与净投资收入税，税后收益约3.40美元、简单年化约13.6%。该案因买方履约与融资争议不满足底仓门槛，只能作投机仓案例。隐含概率敏感性：按年折现率4%、184天交割、含成本入场49.73美元计算，压力未受干扰价32、36、39.31、42美元对应的二元隐含完成概率约为84.3%、80.9%、76.6%、71.4%；若交割延迟至364天且未受干扰价39.31美元，隐含概率升至约83.3%。若另设5%概率加价至57.20美元、5%概率降价重谈至49美元，其余为原价交割或跌回39.31美元破裂，则原价交割概率约67.3%，破裂概率约22.7%，说明加价与重谈会使单一概率不可识别。"
+      "metrics_threshold": "绿灯：交易结构已确认且底仓资格门槛全过、单案压力破裂损失不超过净值1.5%、相关组别不超过3%、扣成本后简单年化利差至少12%。真实盲测案例：2022年4月25日Twitter签署每股54.20美元现金一步合并协议；它不是现金要约收购，没有最低交存条件或后续要约期，交割依赖股东投票、融资与合同履约。未受干扰价锚定4月4日大股东持股披露前最后一个交易日4月1日收盘价39.31美元。假设2022年4月26日以收盘价49.68美元可执行成交，另计每股0.05美元成本，含成本入场49.73美元；7月8日买方发出终止通知，9月13日股东批准，10月4日买方恢复原价交割意向，10月27日完成交割，期间无股息。持有184天，税前净收益4.47美元，收益8.99%，简单年化17.8%；现金机会成本按年化2%计时经济收益降至3.97美元；按24%联邦短期资本利得税教学假设，税后收益约3.40美元、简单年化约13.6%。该案因买方履约与融资争议不满足底仓门槛，只能作投机仓案例。压力价复现例：若同业指数自锚定日下跌4%、同业贝塔1.0、基本面折价10%、市场压力折价10%，压力价=39.31×0.96×0.90×0.90=30.57美元，合并折价未超过25%上限；每股压力破裂损失=49.73-30.57=19.16美元，净值100万美元时1.5%限额对应最多782股。隐含概率敏感性：按年折现率4%、184天交割、含成本入场49.73美元，压力未受干扰价32、36、39.31、42美元对应二元隐含完成概率约84.3%、80.9%、76.6%、71.4%；交割延迟至364天且未受干扰价39.31美元时约83.3%。另设5%加价至57.20美元、5%降价重谈至49美元时，原价交割概率约67.3%、破裂概率约22.7%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "未满足底仓门槛但利差足够补偿时只进投机仓：融资承诺不足、投票未锁定、监管救济未定、外部截止日缓冲少于90天、反向终止费低于3%或实际履行救济受限，均须降低仓位并预设诉讼、融资到期和监管里程碑退出点。利差突然扩大时先复核新事实，只有价格变、事实未变且压力破裂损失仍在限额内才小仓试探",
-        "组合压力测试同时假设三大相关监管组别全部破裂、其余并购利差统一扩大300个基点、未受干扰价再下修10%、退出流动性折价2%，且融资成本上升200个基点；压力损失超过总净值6%必须先减仓。同一监管审查、行业救济、收购方或融资来源视为一组，不把表面分散当真实分散"
+        "未满足底仓门槛但利差足够补偿时只进投机仓：要约最低交存未达门槛、后续要约期安排不清、评估权现金流出未量化、融资承诺不足、投票未锁定、监管救济未定、外部截止日缓冲少于90天、反向终止费低于3%或实际履行救济受限，均须降低仓位并预设交存、投票、诉讼、融资到期和监管里程碑退出点。利差突然扩大时先复核新事实，只有价格变、事实未变且按压力价公式计算的破裂损失仍在限额内才小仓试探",
+        "组合压力测试同时假设三大相关监管组别全部破裂、其余并购利差统一扩大300个基点、压力未受干扰价再下修10%、退出流动性折价2%，且融资成本上升200个基点；压力损失超过总净值6%必须先减仓。同一监管审查、行业救济、收购方或融资来源视为一组，不把表面分散当真实分散"
       ],
-      "risk_cap": "单案压力破裂损失不超过总净值1.5%，相关监管组别合计不超过3%，全部并购套利在同时破裂与利差扩大压力下不超过6%；不用杠杆，不用未确认借券做对冲。",
-      "invalidation": "触发任一预设条件即离场或减仓：融资承诺到期、被附加条件或覆盖率跌破100%，监管提出可能改变对价的救济，投票锁定低于通过门槛，收购方援引重大不利变化或试图终止，外部截止日延长，收购方信用恶化，组合压力损失突破6%，或压力未受干扰价下修使单案破裂损失突破1.5%。"
+      "risk_cap": "单案压力破裂损失不超过总净值1.5%，相关监管组别合计不超过3%，全部并购套利在同时破裂与利差扩大压力下不超过6%；不用杠杆，不用未确认借券做对冲。压力价必须按同业贝塔、基本面折价、市场压力折价和25%合并折价上限公式复算，证据显示下行更大时改用更低压力价。",
+      "invalidation": "触发任一预设条件即离场或减仓：要约最低交存失败或被豁免至改变控制权路径，后续要约期或第二步合并价格改变，评估权索赔显著增加现金流出，融资承诺到期、被附加条件或覆盖率跌破100%，监管提出可能改变对价的救济，投票锁定低于通过门槛，收购方援引重大不利变化或试图终止，外部截止日延长，收购方信用恶化，组合压力损失突破6%，或压力未受干扰价下修使单案破裂损失突破1.5%。"
     }
   },
   "war_story": {
@@ -404,7 +404,7 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "先查融资、监管和退出触发。"
+        "bubble": "先分清要约还是合并。"
       },
       {
         "panel": 3,
@@ -430,21 +430,21 @@
       "jargon_bridge": [
         {
           "plain": "$20 buy-all sign",
-          "term": "Cash offer price",
-          "role": "Certain cash per share if the deal closes; here buying at 19.10 for a 20 offer gains 0.90 before costs"
+          "term": "Cash tender offer versus one-step merger",
+          "role": "A cash tender offer is made directly to shareholders and usually has a minimum-tender condition, with a subsequent offering period for holders who did not tender initially. A one-step cash merger is approved by target shareholders under a merger agreement and normally has no minimum-tender condition. Twitter was a merger agreement, not a tender offer. Closing pays 20 per share; buying at 19.10 gains 0.90 before costs"
         },
         {
           "plain": "Selling at $19.10",
           "term": "Merger spread",
-          "role": "Pay for waiting and break risk; the three-month gross spread return is 4.71%, about 18.8% simple annualized before costs"
+          "role": "Pay for waiting and break risk; the three-month gross spread return is 4.71%, about 18.8% simple annualized before costs. In a tender offer, also check the minimum-tender condition, subsequent offering period, and second-step merger. In a one-step merger, focus on the shareholder vote, regulatory approvals, and whether appraisal rights apply"
         },
         {
           "plain": "Boss vanishes, back to $14",
           "term": "Unaffected price and implied probability",
-          "role": "Break loss is 5.10; ignoring discounting, dividends, and costs, implied completion probability is (19.10-14)/(20-14)=85.0%, a model output, not the true completion probability"
+          "role": "Break loss is 5.10; ignoring discounting, dividends, and costs, implied completion probability is (19.10-14)/(20-14)=85.0%, a model output, not the true completion probability. Tendered shares generally cannot later claim appraisal, while appraisal for non-tendered shares in a following merger depends on deal structure and applicable corporate law"
         }
       ],
-      "mnemonic": "Earn ninety cents waiting; fear losing five-ten."
+      "mnemonic": "Ninety-cent gain, five-ten pain."
     },
     "interactive_toy": {
       "archetype": "barbell_stress",
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Core eligibility requires every threshold: no financing condition in the merger agreement; committed debt and equity cover at least 100% of consideration, refinancing, and fees, with commitments expiring at least 30 days after the outside date; key antitrust and foreign-investment approvals are obtained, or no second-stage review is pending and contractual remedy caps cannot change consideration or core assets; shareholder approval is obtained or irrevocable vote lockups exceed the legal approval threshold by at least five percentage points; the outside date is at least 90 days after expected closing; the reverse termination fee is at least 3% of equity value with specific-performance remedies preserved; and the material-adverse-change clause has explicit carve-outs for industry, market, and regulatory effects. Any failed threshold means speculative-only exposure or no trade",
-          "Size from break loss: shares multiplied by all-in entry price minus stressed unaffected price must stay within 1.5% of net worth. Anchor unaffected price to the last close before leakage or stake disclosure, then stress it for peer-index moves, company fundamentals, and market declines rather than using only the pre-announcement close. Deals sharing a regulator, jurisdiction, acquirer, or financing source have a combined stressed break-loss cap of 3% of net worth",
-          "Report implied probability only as a range: model closing, topping bid, renegotiated price, and break as mutually exclusive outcomes, discount each outcome, and deduct dividends, transaction costs, financing or cash opportunity cost, and taxes before sensitizing stressed unaffected price and closing date. A single binary formula must never be presented as the true completion probability. Write financing, regulatory, vote, litigation, outside-date, and acquirer-credit exit triggers before entry"
+          "Identify the deal structure before applying core gates. For a cash tender offer, verify the minimum-tender threshold, offering and subsequent offering periods, withdrawal deadline, second-step merger price and timing, and appraisal rights for non-tendered shares. For a one-step cash merger, verify the shareholder-approval threshold, irrevocable vote lockups, dissenting-shareholder appraisal rights, and appraisal-litigation cash exposure. Twitter used a one-step merger agreement approved by shareholder vote, not a tender offer to shareholders, so it had no minimum-tender condition or subsequent offering period. Core exposure also requires every threshold: no financing condition; committed debt and equity covering at least 100% of consideration, refinancing, and fees, expiring at least 30 days after the outside date; key antitrust and foreign-investment approvals obtained, or no second-stage review and remedy caps that cannot change consideration or core assets; shareholder approval obtained or vote lockups at least five percentage points above the approval threshold, or the minimum-tender condition already satisfied or covered by irrevocable tender commitments; outside date at least 90 days after expected closing; reverse termination fee of at least 3% of equity value with specific-performance remedies preserved. Any failed threshold means speculative-only exposure or no trade",
+          "Size from a reproducible stressed unaffected price: stressed price equals unaffected anchor price times one plus peer beta times peer-index return since the anchor date, times one minus the fundamental haircut, times one minus the market-stress haircut. Anchor unaffected price to the last close before leakage or stake disclosure. Estimate peer beta from two years of weekly returns against a peer index before the anchor date and clip it between 0.5 and 1.5; if the peer index has risen, cap the peer adjustment at zero so a merger-rich market is not mistaken for standalone value. Set the fundamental haircut between 0% and 15% for earnings cuts, customer loss, refinancing repricing, and standalone-plan credibility. Set the market-stress haircut between 5% and 15%. Cap the combined fundamental and market haircut at 25%, so the stressed price may not be lifted above the 75% floor implied by that cap; if evidence shows downside beyond 25%, use the lower stressed price and bar the deal from the core. Maximum shares equal 1.5% of net worth divided by all-in entry price minus stressed unaffected price, and size is zero when that denominator is zero or negative. Deals sharing a regulator, jurisdiction, acquirer, or financing source have a combined stressed break-loss cap of 3% of net worth",
+          "Report implied probability only as a range: model closing, topping bid, renegotiated price, and break as mutually exclusive outcomes, discount each outcome, and deduct dividends, transaction costs, financing or cash opportunity cost, and taxes before sensitizing stressed unaffected price and closing date. For tender offers, add failed minimum-tender, offer-extension, and subsequent-offering-period tender paths. For one-step mergers, add failed vote, appraisal litigation, and court-blocked closing paths. A single binary formula must never be presented as the true completion probability. Write financing, regulatory, vote or tender, litigation, outside-date, and acquirer-credit exit triggers before entry"
         ],
-        "metrics_threshold": "Green: every core-eligibility threshold passes, single-deal stressed break loss is no higher than 1.5% of net worth, correlated-group loss is no higher than 3%, and after-cost simple annualized spread is at least 12%. Real blind case: Twitter agreed on 2022-04-25 to a 54.20-dollar cash acquisition. Anchor unaffected price to the 39.31-dollar close on 2022-04-01, the last session before the April 4 stake disclosure. Assume an executable fill at the 49.68-dollar close on 2022-04-26 plus 0.05 dollars per share of costs, for an all-in entry of 49.73 dollars. The buyer sent a termination notice on July 8, shareholders approved on September 13, the buyer revived closing at the original price on October 4, and the deal closed on October 27, with no dividends during the holding period. Over 184 days, pre-tax net gain was 4.47 dollars, an 8.99% return and about 17.8% simple annualized. At a 2% annual cash opportunity cost, economic cost was about 0.50 dollars and economic gain fell to 3.97 dollars. Under an illustrative 24% federal short-term capital-gains tax, excluding state tax and net investment income tax, after-tax gain was about 3.40 dollars, or about 13.6% simple annualized. Buyer-performance and financing disputes meant this case failed core eligibility and belonged only in the speculative sleeve. Implied-probability sensitivity at a 4% discount rate, 184-day closing, and 49.73-dollar all-in entry gives binary completion probabilities of about 84.3%, 80.9%, 76.6%, and 71.4% at stressed unaffected prices of 32, 36, 39.31, and 42 dollars. Delaying closing to 364 days at a 39.31-dollar unaffected price raises the implied probability to about 83.3%. If a 5% topping bid at 57.20 dollars and a 5% renegotiation at 49 dollars are added, with the remainder split between original-price closing and a break to 39.31 dollars, original-price closing probability falls to about 67.3% and break probability is about 22.7%, showing that bump and renegotiation outcomes make a single probability unidentifiable."
+        "metrics_threshold": "Green: deal structure is confirmed, every core gate passes, single-deal stressed break loss is no higher than 1.5% of net worth, correlated-group loss is no higher than 3%, and after-cost simple annualized spread is at least 12%. Real blind case: Twitter signed a one-step cash merger agreement at 54.20 dollars per share on 2022-04-25. It was not a cash tender offer, had no minimum-tender condition or subsequent offering period, and depended on shareholder vote, financing, and contractual performance. Anchor unaffected price to the 39.31-dollar close on 2022-04-01, the last session before the April 4 stake disclosure. Assume an executable fill at the 49.68-dollar close on 2022-04-26 plus 0.05 dollars per share of costs, for an all-in entry of 49.73 dollars. The buyer sent a termination notice on July 8, shareholders approved on September 13, the buyer revived closing at the original price on October 4, and the deal closed on October 27, with no dividends during the holding period. Over 184 days, pre-tax net gain was 4.47 dollars, an 8.99% return and about 17.8% simple annualized. At a 2% annual cash opportunity cost, economic gain fell to 3.97 dollars. Under an illustrative 24% federal short-term capital-gains tax, after-tax gain was about 3.40 dollars, or about 13.6% simple annualized. Buyer-performance and financing disputes meant this case failed core eligibility and belonged only in the speculative sleeve. Reproducible stressed-price example: if the peer index fell 4% since the anchor date, peer beta is 1.0, fundamental haircut is 10%, and market-stress haircut is 10%, stressed price equals 39.31 x 0.96 x 0.90 x 0.90 = 30.57 dollars, inside the 25% combined-haircut cap. Stressed break loss per share is 49.73 - 30.57 = 19.16 dollars, so a 1.5% limit on 1,000,000 dollars of net worth allows at most 782 shares. Implied-probability sensitivity at a 4% discount rate, 184-day closing, and 49.73-dollar all-in entry gives binary completion probabilities of about 84.3%, 80.9%, 76.6%, and 71.4% at stressed unaffected prices of 32, 36, 39.31, and 42 dollars. Delaying closing to 364 days at a 39.31-dollar unaffected price raises the implied probability to about 83.3%. Adding a 5% topping bid at 57.20 dollars and a 5% renegotiation at 49 dollars leaves original-price closing probability near 67.3% and break probability near 22.7%."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Use speculative-only exposure when core thresholds fail but spread compensation is sufficient: incomplete financing commitments, unlocked votes, unresolved regulatory remedies, less than 90 days of outside-date buffer, reverse termination fee below 3%, or limited specific-performance remedies all require smaller size and preset litigation, financing-expiry, and regulatory-milestone exits. When a spread widens suddenly, recheck new facts and probe small only when price changed but facts did not and stressed break loss remains within limits",
-          "Run a portfolio stress that simultaneously breaks the three largest correlated regulatory groups, widens every remaining merger spread by 300 basis points, cuts unaffected prices by another 10%, applies a 2% exit-liquidity haircut, and raises financing cost by 200 basis points. Cut positions first if stressed loss exceeds 6% of net worth. Deals sharing regulatory review, industry remedies, an acquirer, or financing sources count as one group"
+          "Use speculative-only exposure when core thresholds fail but spread compensation is sufficient: unmet minimum-tender condition, unclear subsequent offering period, unquantified appraisal cash exposure, incomplete financing commitments, unlocked votes, unresolved regulatory remedies, less than 90 days of outside-date buffer, reverse termination fee below 3%, or limited specific-performance remedies all require smaller size and preset tender, vote, litigation, financing-expiry, and regulatory-milestone exits. When a spread widens suddenly, recheck new facts and probe small only when price changed but facts did not and break loss under the stressed-price formula remains within limits",
+          "Run a portfolio stress that simultaneously breaks the three largest correlated regulatory groups, widens every remaining merger spread by 300 basis points, cuts stressed unaffected prices by another 10%, applies a 2% exit-liquidity haircut, and raises financing cost by 200 basis points. Cut positions first if stressed loss exceeds 6% of net worth. Deals sharing regulatory review, industry remedies, an acquirer, or financing sources count as one group"
         ],
-        "risk_cap": "Stressed break loss is capped at 1.5% of net worth per deal, 3% for a correlated regulatory group, and 6% across all merger arbitrage under simultaneous-break and spread-widening stress. No leverage and no hedging with unconfirmed borrow.",
-        "invalidation": "Exit or cut on any preset trigger: financing commitments expire, gain conditions, or fall below 100% coverage; regulators demand remedies that may change consideration; vote lockups fall below the approval threshold; the acquirer invokes material adverse change or attempts termination; the outside date is extended; acquirer credit deteriorates; portfolio stress loss exceeds 6%; or a lower stressed unaffected price pushes single-deal break loss beyond 1.5%."
+        "risk_cap": "Stressed break loss is capped at 1.5% of net worth per deal, 3% for a correlated regulatory group, and 6% across all merger arbitrage under simultaneous-break and spread-widening stress. No leverage and no hedging with unconfirmed borrow. Recompute stressed price with peer beta, fundamental haircut, market-stress haircut, and the 25% combined-haircut cap, using a lower stressed price whenever evidence shows greater downside.",
+        "invalidation": "Exit or cut on any preset trigger: minimum-tender failure or waiver that changes the control path, changed subsequent-offering-period or second-step merger price, appraisal claims materially increasing cash exposure, financing commitments expiring, gaining conditions, or falling below 100% coverage, regulators demanding remedies that may change consideration, vote lockups falling below the approval threshold, the acquirer invoking material adverse change or attempting termination, outside-date extension, acquirer-credit deterioration, portfolio stress loss above 6%, or a lower stressed unaffected price pushing single-deal break loss beyond 1.5%."
       }
     },
     "war_story": {
@@ -825,7 +825,7 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Check financing, approvals, votes, and exit triggers first."
+          "bubble": "First separate tender offers from mergers."
         },
         {
           "panel": 3,
