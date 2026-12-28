@@ -519,7 +519,7 @@
           "Price low-volatility straddles from exact strike-and-expiry implied volatility and include spreads, commissions, roll count annualized on a 52-week calendar, and taxes in the pre-tax budget. Before expiry, confirm settlement, automatic exercise, contrary instructions, pin risk, cash arrival, and delivery funding from a completed named-contract verification log. Consider the trade only when implied volatility is below its three-year 20th percentile, the event is known, expected jump covers both legs all-in, and payoff is at least 3 to 1"
         ],
         "risk_cap": "Premium per trade is capped at 1.5% of net worth and portfolio heat at 6%. Margin and borrow usage count toward risk. Naked option selling and shorting without confirmed borrow are prohibited.",
-        "invalidation": "Close immediately when skew repricing, more frequent rolls, or taxes push premium over budget, parity deviation is no longer positive after costs, borrow is recalled, early-assignment or delivery risk cannot be covered, the verification log is stale, or attribution residual keeps expanding."
+        "invalidation": "Exit immediately when skew repricing, more frequent rolls, or taxes push premium over budget, parity deviation is no longer positive after costs, borrow is recalled, early-assignment or delivery risk cannot be covered, the verification log is stale, or attribution residual keeps expanding."
       }
     },
     "war_story": {
