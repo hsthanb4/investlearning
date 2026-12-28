@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/">
   <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
   <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/">
+  <link rel="alternate" hreflang="x-default" href="https://hsthanb4.github.io/investlearning/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
@@ -16,15 +18,19 @@
   <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InvestLearning Open-Source Quantitative Finance Curriculum">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
+  <meta name="twitter:description" content="10 modules, 46 lessons, browser Pyodide Python lab, live FRED macro feed, and deterministic Quant MCP server.">
   <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="twitter:image:alt" content="InvestLearning Open-Source Quantitative Finance Curriculum">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <script defer src="../js/funnel-telemetry.js?v=20261226_v44"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum", "description": "Open-source 10-module, 46-lesson quantitative finance curriculum with Pyodide browser Python execution and deterministic Quant MCP server for humans and AI Agents.", "url": "https://hsthanb4.github.io/investlearning/en/", "inLanguage": ["en", "zh-CN"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
+  <script defer src="../js/funnel-telemetry.js?v=20261228_v45"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum", "description": "Open-source 10-module, 46-lesson quantitative finance curriculum with Pyodide browser Python execution and deterministic Quant MCP server for humans and AI Agents.", "url": "https://hsthanb4.github.io/investlearning/en/", "inLanguage": ["en", "zh-CN"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can engineers and AI agents use InvestLearning?", "acceptedAnswer": {"@type": "Answer", "text": "Engineers can study 46 interactive lessons with browser Pyodide Python execution and a 20-year FRED Quant Lab; AI agents can connect to six deterministic Quant MCP tools via npx -y investlearning-mcp."}}, {"@type": "Question", "name": "Are the curriculum and local Quant MCP server free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 10 modules, 46 lessons, browser Pyodide sandboxes, FRED Quant Lab, and local stdio Quant MCP server are permanently open-source under the MIT License."}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -75,6 +81,16 @@
           <a class="ed-btn ed-btn-primary" href="../lab/index.html">Open Quant &amp; Crisis Lab</a>
           <a class="ed-btn" href="#deepdives">Read 10 English Deep Dives</a>
           <a class="ed-btn" href="#mcp">Connect Quant MCP</a>
+        </div>
+        <div class="ed-utility-strip">
+          <a class="ed-utility-btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Star on GitHub</span>
+          </a>
+          <button type="button" class="ed-utility-btn" id="enCopyShareBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Copy Share Link</span>
+          </button>
         </div>
       </div>
 
@@ -401,6 +417,17 @@
               window.investTrack('mcp_snippet_copied', { tab: activeSnippet });
             }
             setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1800);
+          }).catch(function() {});
+        });
+      }
+
+      var enShareBtn = document.getElementById('enCopyShareBtn');
+      if (enShareBtn) {
+        enShareBtn.addEventListener('click', function() {
+          var lbl = enShareBtn.querySelector('span');
+          navigator.clipboard.writeText(window.location.href).then(function() {
+            if (lbl) lbl.textContent = 'Link Copied';
+            setTimeout(function() { if (lbl) lbl.textContent = 'Copy Share Link'; }, 1600);
           }).catch(function() {});
         });
       }

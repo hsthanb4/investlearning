@@ -50,6 +50,13 @@
     },
   ];
 
+  const ICON_BOLT =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+  const ICON_FLASK =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>';
+  const ICON_POSTER =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+
   function esc(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
@@ -473,7 +480,9 @@
         this.saveState();
         const isPrac = mode === "practical";
         switcherMount.querySelectorAll(".dojo-mode-btn").forEach((b) => {
-          b.classList.toggle("active", b.getAttribute("data-dojo-mode") === mode);
+          const isMatch = b.getAttribute("data-dojo-mode") === mode;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", isMatch ? "true" : "false");
         });
         practicalMount.classList.toggle("dojo-is-hidden", !isPrac);
         academicElements.forEach((el) => {
@@ -485,8 +494,8 @@
       switcherMount.innerHTML = `
         <div class="dojo-mode-bar" role="region" aria-label="${t("课程学习模式切换", "Lesson mode switcher")}">
           <div class="dojo-mode-switch" role="tablist">
-            <button type="button" class="dojo-mode-btn ${activeMode === "practical" ? "active" : ""}" role="tab" data-dojo-mode="practical" id="dojoModePracticalBtn">${t("⚡ A9 实战干货模式", "⚡ Practical Dojo Mode")}</button>
-            <button type="button" class="dojo-mode-btn ${activeMode === "academic" ? "active" : ""}" role="tab" data-dojo-mode="academic" id="dojoModeAcademicBtn">${t("🔬 学术硬核模式", "🔬 Academic & Python Mode")}</button>
+            <button type="button" class="dojo-mode-btn ${activeMode === "practical" ? "active" : ""}" role="tab" aria-selected="${activeMode === "practical"}" data-dojo-mode="practical" id="dojoModePracticalBtn">${ICON_BOLT}<span>${t("A9 实战干货模式", "Practical Dojo Mode")}</span></button>
+            <button type="button" class="dojo-mode-btn ${activeMode === "academic" ? "active" : ""}" role="tab" aria-selected="${activeMode === "academic"}" data-dojo-mode="academic" id="dojoModeAcademicBtn">${ICON_FLASK}<span>${t("学术硬核模式", "Academic & Python Mode")}</span></button>
           </div>
           <div class="dojo-mode-meta">
             <span class="dojo-pill ${cleared ? "dojo-pill-spruce" : "dojo-pill-terracotta"}" id="dojoLessonStatusBadge">${cleared ? t("本课实战已通关", "Lesson Cleared") : t("哑铃实战样板课", "Barbell Practical Lab")}</span>
@@ -574,7 +583,7 @@
           </section>
 
           <!-- 3. Barbell 80/20 Playbook -->
-          <section class="dojo-card">
+          <section class="dojo-card" id="dojo-sec-barbell">
             <div class="dojo-sec-head">
               <div>
                 <div class="dojo-sec-num">${t("实战框架 · A6 → A9 哑铃用法", "PLAYBOOK · A6 → A9 BARBELL EXECUTION")}</div>
@@ -611,7 +620,7 @@
           </section>
 
           <!-- 4. War Story + Comic Diptych -->
-          <section class="dojo-card">
+          <section class="dojo-card" id="dojo-sec-story">
             <div class="dojo-sec-head">
               <div>
                 <div class="dojo-sec-num">${t("历史档案 · 真实金融史大案", "CASE FILE · REAL MARKET HISTORY")}</div>
@@ -651,7 +660,7 @@
           </section>
 
           <!-- 5. Interactive A9 Checklist + 3 Pitfalls -->
-          <section class="dojo-card">
+          <section class="dojo-card" id="dojo-sec-checklist">
             <div class="dojo-sec-head">
               <div>
                 <div class="dojo-sec-num">${t("执行防线 · 实盘清单与致命误区", "EXECUTION · PRE-TRADE CHECKLIST & PITFALLS")}</div>
@@ -686,6 +695,9 @@
           <!-- 7. 3 Situational Quick Quiz Questions -->
           <section class="dojo-card" id="dojoQuizMount"></section>
 
+          <!-- 7.5 V2 SM-2 Flashcards + Knowledge Graph Mounts -->
+          <div id="dojoV2AfterQuizMount"></div>
+
           <!-- 8. Bridge to Academic Mode -->
           <div class="dojo-bridge-footer">
             <div>
@@ -693,7 +705,7 @@
               <div style="font-size:0.83rem; color:var(--dojo-ink-muted); margin-top:3px;">${t("本课完整学术推导、实测数据与浏览器 Pyodide 沙盒零删减保留。", "Full derivations, empirical datasets, and browser Pyodide Python sandbox remain intact.")}</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="dojo-btn dojo-btn-primary" id="dojoJumpAcademicBtn">${t("🔬 切换学术硬核模式", "🔬 Switch to Academic Mode")}</button>
+              <button type="button" class="dojo-btn dojo-btn-primary" id="dojoJumpAcademicBtn">${ICON_FLASK}<span>${t("切换学术硬核模式", "Switch to Academic Mode")}</span></button>
               ${
                 opts.interactiveSpaHref
                   ? `<a class="dojo-btn" href="${esc(opts.interactiveSpaHref)}">${t("打开交互式 Python 沙盒 →", "Open Interactive Python Lab →")}</a>`
@@ -790,49 +802,245 @@
     }
 
     buildEquityChartSvg(points, isEn = false) {
-      const w = 520;
-      const h = 110;
-      const padX = 36;
-      const padY = 18;
+      const w = 560;
+      const h = 152;
+      const padL = 62;
+      const plotStartX = 88;
+      const padR = 30;
+      const padT = 24;
+      const padB = 26;
+      const plotW = w - plotStartX - padR;
+      const plotH = h - padT - padB;
       const vals = points.map((p) => p.capital);
-      const minV = Math.min(...vals, 850000);
-      const maxV = Math.max(...vals, 1150000);
-      const span = Math.max(maxV - minV, 100000);
-      const stepX = (w - padX * 2) / 3;
+      const minV = Math.min(...vals, 880000);
+      const maxV = Math.max(...vals, 1120000);
+      const span = Math.max(maxV - minV, 120000);
+      const stepX = plotW / 3;
+
+      const yFor = (v) => padT + plotH - ((v - minV) / span) * plotH;
+      const fmtAxis = (v) => (isEn ? `$${(v / 1000000).toFixed(2)}M` : `${Math.round(v / 10000)}万`);
 
       const coords = points.map((p, idx) => {
-        const x = padX + idx * stepX;
-        const y = h - padY - ((p.capital - minV) / span) * (h - padY * 2);
+        const x = plotStartX + idx * stepX;
+        const y = yFor(p.capital);
         return { x, y, ...p };
       });
 
-      const baseLineY = h - padY - ((1000000 - minV) / span) * (h - padY * 2);
+      const baseLineY = yFor(1000000);
       const polyPoints = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
-      const bars = coords
-        .map((c) => {
-          const barW = 28;
-          const barH = Math.max(4, h - padY - c.y);
-          const fill = c.capital >= 1000000 ? "var(--dojo-spruce-soft)" : "var(--dojo-crimson-soft)";
-          const stroke = c.capital >= 1000000 ? "var(--dojo-spruce)" : "var(--dojo-crimson)";
-          const valLabel = isEn
-            ? `$${(c.capital / 1000000).toFixed(2)}M`
-            : `${Math.round(c.capital / 10000)}万`;
+      const lastC = coords[coords.length - 1];
+      const firstC = coords[0];
+      const isUp = lastC.capital >= 1000000;
+      const lineColor = isUp ? "var(--dojo-spruce)" : "var(--dojo-crimson)";
+      const areaPath =
+        coords.length > 1
+          ? `M ${firstC.x.toFixed(1)} ${baseLineY.toFixed(1)} ` +
+            coords.map((c) => `L ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ") +
+            ` L ${lastC.x.toFixed(1)} ${baseLineY.toFixed(1)} Z`
+          : "";
+
+      const gridTicks = [maxV, 1000000, minV];
+      const gridHtml = gridTicks
+        .map((tick) => {
+          const ty = yFor(tick);
+          const isBase = Math.abs(tick - 1000000) < 1;
           return `
-            <rect x="${(c.x - barW / 2).toFixed(1)}" y="${c.y.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1"/>
-            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${stroke}"/>
-            <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 6).toFixed(1)}" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--dojo-ink)">${valLabel}</text>
-            <text x="${c.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--dojo-ink-muted)">${esc(c.label)}</text>
+            <line x1="${padL}" y1="${ty.toFixed(1)}" x2="${w - padR}" y2="${ty.toFixed(1)}"
+              stroke="${isBase ? "var(--dojo-border-strong)" : "var(--dojo-border)"}"
+              stroke-dasharray="${isBase ? "4 3" : "2 3"}" stroke-width="${isBase ? "1.2" : "1"}"/>
+            <text x="${padL - 8}" y="${(ty + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5"
+              font-family="var(--font-mono)" fill="var(--dojo-ink-muted)">${fmtAxis(tick)}</text>
+          `;
+        })
+        .join("");
+
+      const nodesHtml = coords
+        .map((c, idx) => {
+          const isPos = c.capital >= 1000000;
+          const stroke = idx === 0 ? "var(--dojo-terracotta)" : isPos ? "var(--dojo-spruce)" : "var(--dojo-crimson)";
+          const fill = idx === 0 ? "var(--dojo-terracotta-soft)" : isPos ? "var(--dojo-spruce-soft)" : "var(--dojo-crimson-soft)";
+          const barW = 24;
+          const barTop = Math.min(c.y, baseLineY);
+          const barH = Math.max(3, Math.abs(c.y - baseLineY));
+          const valLabel = fmtAxis(c.capital);
+          return `
+            <g>
+              <title>${esc(c.label)}: ${fmtMoney(c.capital, isEn)}</title>
+              <rect x="${(c.x - barW / 2).toFixed(1)}" y="${barTop.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1" opacity="0.85"/>
+              <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="var(--dojo-card)" stroke="${stroke}" stroke-width="2.2"/>
+              <text x="${c.x.toFixed(1)}" y="${Math.max(12, c.y - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--dojo-ink)">${valLabel}</text>
+              <text x="${c.x.toFixed(1)}" y="${h - 7}" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--dojo-ink-muted)">${esc(c.label)}</text>
+            </g>
           `;
         })
         .join("");
 
       return `
-        <svg viewBox="0 0 ${w} ${h}" width="100%" height="110" role="img" aria-label="${isEn ? "Simulator equity curve" : "模拟器净值演进曲线"}" style="display:block; max-height:120px;">
-          <line x1="${padX - 10}" y1="${baseLineY.toFixed(1)}" x2="${w - padX + 10}" y2="${baseLineY.toFixed(1)}" stroke="var(--dojo-border-strong)" stroke-dasharray="4 3" stroke-width="1"/>
-          <polyline points="${polyPoints}" fill="none" stroke="var(--dojo-terracotta)" stroke-width="2"/>
-          ${bars}
+        <div class="dojo-equity-legend">
+          <span>${isEn ? "SIMULATED EQUITY TRAJECTORY" : "模拟净值演进曲线"}</span>
+          <span class="dojo-equity-legend-items">
+            <span><i class="dojo-legend-dot" style="background:var(--dojo-spruce)"></i>${isEn ? "Above $1M Par" : "跑赢本金线"}</span>
+            <span><i class="dojo-legend-dot" style="background:var(--dojo-crimson)"></i>${isEn ? "Drawdown" : "回撤区间"}</span>
+          </span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" width="100%" height="148" role="img" aria-label="${isEn ? "Simulator equity curve" : "模拟器净值演进曲线"}" style="display:block; max-height:152px;">
+          ${gridHtml}
+          ${areaPath ? `<path d="${areaPath}" fill="${isUp ? "var(--dojo-spruce-soft)" : "var(--dojo-crimson-soft)"}" opacity="0.55"/>` : ""}
+          <polyline points="${polyPoints}" fill="none" stroke="${lineColor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          ${nodesHtml}
         </svg>
       `;
+    }
+
+    downloadSimBattleCard(opts) {
+      if (typeof document === "undefined") return;
+      const isEn = opts.locale === "en";
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 630;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      // Deep Oxford Slate Editorial Card
+      ctx.fillStyle = "#0F2942";
+      ctx.fillRect(0, 0, 1200, 630);
+      ctx.fillStyle = "#2DD4BF";
+      ctx.fillRect(64, 48, 84, 5);
+
+      ctx.fillStyle = "#93C5FD";
+      ctx.font = "700 18px 'JetBrains Mono', monospace";
+      ctx.fillText(
+        isEn ? "INVESTLEARNING · A9 BLIND CASE BATTLE REPORT" : "INVESTLEARNING · A9 历史盲测实战战绩卡",
+        64,
+        88
+      );
+
+      // Period pill top-right
+      const periodTxt = String(opts.period || "").slice(0, 28);
+      if (periodTxt) {
+        ctx.font = "600 16px 'JetBrains Mono', monospace";
+        const pw = ctx.measureText(periodTxt).width + 32;
+        ctx.fillStyle = "rgba(255,255,255,0.1)";
+        ctx.fillRect(1136 - pw, 58, pw, 36);
+        ctx.fillStyle = "#E2E8F0";
+        ctx.fillText(periodTxt, 1152 - pw, 82);
+      }
+
+      // Event Title & Archetype Rank
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 32px 'Plus Jakarta Sans', 'PingFang SC', sans-serif";
+      ctx.fillText(String(opts.eventTitle || opts.lessonTitle || "").slice(0, 44), 64, 140);
+
+      // Archetype Rank Banner
+      ctx.fillStyle = "rgba(45,212,191,0.16)";
+      ctx.fillRect(64, 162, 1072, 64);
+      ctx.strokeStyle = "rgba(45,212,191,0.5)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(64, 162, 1072, 64);
+      ctx.fillStyle = "#2DD4BF";
+      ctx.font = "700 16px 'JetBrains Mono', monospace";
+      ctx.fillText(isEn ? "DIAGNOSED ARCHETYPE" : "实战段位与风格诊断", 88, 190);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 26px 'Plus Jakarta Sans', 'PingFang SC', sans-serif";
+      ctx.fillText(String(opts.archetypeTitle || "").slice(0, 42), 340, 203);
+
+      // 3 KPI Boxes + Mini Equity Sparkline
+      const retPct = Number(opts.returnPct || 0);
+      const ddPct = Number(opts.maxDrawdownPct || 0);
+      const kpis = [
+        {
+          label: isEn ? "FINAL EQUITY" : "期末模拟净值",
+          val: fmtMoney(opts.finalCapital || 1000000, isEn),
+          color: retPct >= 0 ? "#2DD4BF" : "#F87171",
+        },
+        {
+          label: isEn ? "TOTAL RETURN" : "累计收益率",
+          val: fmtPct(retPct, true),
+          color: retPct >= 0 ? "#2DD4BF" : "#F87171",
+        },
+        {
+          label: isEn ? "MAX DRAWDOWN" : "最大回撤",
+          val: fmtPct(ddPct, false),
+          color: ddPct > 20 ? "#F87171" : "#FBBF24",
+        },
+      ];
+
+      kpis.forEach((k, idx) => {
+        const bx = 64 + idx * 238;
+        ctx.fillStyle = "rgba(255,255,255,0.07)";
+        ctx.fillRect(bx, 248, 222, 122);
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx, 248, 222, 122);
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "600 15px 'JetBrains Mono', monospace";
+        ctx.fillText(k.label, bx + 20, 282);
+        ctx.fillStyle = k.color;
+        ctx.font = "700 32px 'JetBrains Mono', monospace";
+        ctx.fillText(k.val, bx + 20, 336);
+      });
+
+      // Mini Equity Curve Box on right
+      const cx = 778;
+      const cy = 248;
+      const cw = 358;
+      const ch = 122;
+      ctx.fillStyle = "rgba(255,255,255,0.07)";
+      ctx.fillRect(cx, cy, cw, ch);
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.strokeRect(cx, cy, cw, ch);
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "600 13px 'JetBrains Mono', monospace";
+      ctx.fillText(isEn ? "3-ROUND EQUITY PATH" : "3 轮净值曲线", cx + 16, cy + 24);
+
+      const pts = Array.isArray(opts.points) && opts.points.length >= 2
+        ? opts.points
+        : [{ capital: 1000000 }, { capital: opts.finalCapital || 1000000 }];
+      const vals = pts.map((p) => Number(p.capital || 1000000));
+      const minV = Math.min(...vals, 900000);
+      const maxV = Math.max(...vals, 1100000);
+      const span = Math.max(maxV - minV, 80000);
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const px = cx + 22 + (idx / Math.max(1, pts.length - 1)) * (cw - 44);
+        const py = cy + ch - 20 - ((Number(p.capital) - minV) / span) * (ch - 52);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = retPct >= 0 ? "#2DD4BF" : "#F87171";
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+
+      // Diagnosis text wrapped cleanly
+      ctx.fillStyle = "rgba(255,255,255,0.05)";
+      ctx.fillRect(64, 392, 1072, 148);
+      ctx.fillStyle = "#CBD5E1";
+      ctx.font = "500 21px 'Plus Jakarta Sans', 'PingFang SC', sans-serif";
+      const chars = Array.from(String(opts.diagnosis || ""));
+      let line = "";
+      let drawn = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > 1016 && line) {
+          ctx.fillText(line, 92, 434 + drawn * 34);
+          line = chars[i];
+          drawn += 1;
+          if (drawn >= 3) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && drawn < 3) ctx.fillText(line, 92, 434 + drawn * 34);
+
+      // Footer
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "500 17px 'JetBrains Mono', monospace";
+      ctx.fillText("hsthanb4.github.io/investlearning · Open-Source Quantitative Finance Dojo (MIT)", 64, 590);
+
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `investlearning-${opts.lessonId || "case"}-battle-report.png`;
+      a.click();
     }
 
     renderPlayableCase(mountEl, data, locale = "zh") {
@@ -968,7 +1176,8 @@
 
             <ul class="dojo-bullet-list" style="margin-top:2px;">${roundLogHtml}</ul>
 
-            <div style="display:flex; justify-content:flex-end;">
+            <div class="dojo-reveal-actions">
+              <button type="button" class="dojo-btn dojo-btn-primary" id="dojoSimPosterBtn">${ICON_POSTER}<span>${t("生成战绩海报卡 PNG (1200×630)", "Save Battle Report PNG (1200x630)")}</span></button>
               <button type="button" class="dojo-btn" id="dojoSimResetBtn">${t("重新推演本关", "Replay Case")}</button>
             </div>
           </div>
@@ -1064,6 +1273,33 @@
         });
       }
 
+      const posterBtn = mountEl.querySelector("#dojoSimPosterBtn");
+      if (posterBtn) {
+        posterBtn.addEventListener("click", () => {
+          const counts = { core: 0, barbell: 0, degen: 0 };
+          rt.history.forEach((h) => {
+            if (counts[h.choice.style] !== undefined) counts[h.choice.style] += 1;
+          });
+          const domStyle =
+            counts.barbell >= 2 ? "barbell" : counts.core >= 2 ? "core" : counts.degen >= 2 ? "degen" : "mixed";
+          const arch = pc.reveal.archetypes[domStyle] || pc.reveal.archetypes.mixed;
+          this.downloadSimBattleCard({
+            lessonId: lid,
+            lessonTitle: data.title_zh,
+            eventTitle: pc.reveal.historical_event,
+            period: pc.reveal.period,
+            archetypeTitle: arch.title,
+            diagnosis: arch.diagnosis,
+            finalCapital: rt.capital,
+            returnPct: cumRetPct,
+            maxDrawdownPct: rt.maxDrawdownPct,
+            points: chartPoints,
+            locale,
+          });
+          this.notify(t("已生成 1200×630 实战战绩海报卡 PNG", "Saved 1200x630 Battle Report PNG"));
+        });
+      }
+
       const resetBtn = mountEl.querySelector("#dojoSimResetBtn");
       if (resetBtn) {
         resetBtn.addEventListener("click", () => {
@@ -1147,6 +1383,25 @@
             const oIdx = Number(btn.getAttribute("data-o-idx"));
             saved.answers[qIdx] = oIdx;
             this.state.quizzes[lid] = saved;
+            const qItem = data.quiz[qIdx];
+            if (qItem && global.A9DojoV2) {
+              const mid = `${lid}_q${qIdx + 1}`;
+              if (oIdx !== qItem.correct_index && typeof global.A9DojoV2.recordQuizMistakeToStore === "function") {
+                global.A9DojoV2.recordQuizMistakeToStore({
+                  id: mid,
+                  lessonId: lid,
+                  lessonTitle: data.title_zh || lid,
+                  scenario: qItem.scenario,
+                  options: qItem.options,
+                  correctIndex: qItem.correct_index,
+                  pickedIndex: oIdx,
+                  explanation: qItem.explanation,
+                  locale,
+                });
+              } else if (oIdx === qItem.correct_index && typeof global.A9DojoV2.resolveQuizMistakeInStore === "function") {
+                global.A9DojoV2.resolveQuizMistakeInStore(mid);
+              }
+            }
             renderInner();
             this.saveState();
             this.refreshLessonBadge(lid, locale);

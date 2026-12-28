@@ -6,7 +6,10 @@
   <title>Option Greeks, Dynamic Delta Hedging &amp; Covered Calls | 期权希腊字母与备兑收租策略 | InvestLearning</title>
   <meta name="description" content="Option Greeks, Dynamic Delta Hedging &amp; Covered Calls (期权希腊字母与备兑收租策略) — Derivatives &amp; Volatility Hedging: Computes analytical Delta, Gamma, Vega, Theta, and Rho sens…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m08_l02.html">
-  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m08_l02.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/lessons/m08_l02.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://hsthanb4.github.io/investlearning/lessons/m08_l02.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Option Greeks, Dynamic Delta Hedging &amp; Covered Calls | 期权希腊字母与备兑收租策略 | InvestLearning">
@@ -15,17 +18,23 @@
   <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Option Greeks, Dynamic Delta Hedging &amp; Covered Calls — InvestLearning">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Option Greeks, Dynamic Delta Hedging &amp; Covered Calls | InvestLearning">
+  <meta name="twitter:description" content="Option Greeks, Dynamic Delta Hedging &amp; Covered Calls (期权希腊字母与备兑收租策略) — Derivatives &amp; Volatility Hedging: Computes analytical Delta, Gamma, Vega, Theta, and Rho sens…">
   <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="twitter:image:alt" content="Option Greeks, Dynamic Delta Hedging &amp; Covered Calls — InvestLearning">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v258">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v258">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Option Greeks, Dynamic Delta Hedging & Covered Calls (期权希腊字母与备兑收租策略) — Module 08 Lesson 02", "description": "Option Greeks, Dynamic Delta Hedging & Covered Calls (期权希腊字母与备兑收租策略) — Derivatives & Volatility Hedging: Computes analytical Delta, Gamma, Vega, Theta, and Rho sens…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the option Greeks matrix (Delta, Gamma, Vega, Theta, Rho) and the Gamma-Theta P&L trade-off under realized versus implied volatility.", "Mastery Standard: Manage asymmetric buyer/seller risk profiles and execute Covered Call yield-enhancement or delta-hedging rebalance rules.", "核心内容：推导期权希腊字母矩阵（Delta 价格敏感度、Gamma 凸性、Vega 波动率敏感度、Theta 时间价值衰减）。", "掌握标准：深刻理解期权买方与卖方的非对称风险特征"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v259">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v259">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Option Greeks, Dynamic Delta Hedging & Covered Calls (期权希腊字母与备兑收租策略) — Module 08 Lesson 02", "description": "Option Greeks, Dynamic Delta Hedging & Covered Calls (期权希腊字母与备兑收租策略) — Derivatives & Volatility Hedging: Computes analytical Delta, Gamma, Vega, Theta, and Rho sens…", "url": "https://hsthanb4.github.io/investlearning/lessons/m08_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the option Greeks matrix (Delta, Gamma, Vega, Theta, Rho) and the Gamma-Theta P&L trade-off under realized versus implied volatility.", "Mastery Standard: Manage asymmetric buyer/seller risk profiles and execute Covered Call yield-enhancement or delta-hedging rebalance rules.", "核心内容：推导期权希腊字母矩阵（Delta 价格敏感度、Gamma 凸性、Vega 波动率敏感度、Theta 时间价值衰减）。", "掌握标准：深刻理解期权买方与卖方的非对称风险特征"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://hsthanb4.github.io/investlearning/"}, {"@type": "ListItem", "position": 2, "name": "Module 08: Derivatives & Volatility Hedging", "item": "https://hsthanb4.github.io/investlearning/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Option Greeks, Dynamic Delta Hedging & Covered Calls", "item": "https://hsthanb4.github.io/investlearning/lessons/m08_l02.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么期权卖方（Short Gamma / Short Vega）在平稳温和市场中每天稳收 Theta 时间价值，但在突发黑天鹅暴跌时可能瞬间爆仓破产？", "acceptedAnswer": {"@type": "Answer", "text": "[PDE 无套利等式的刚性权衡] ：BSM 偏微分方程确立了 $\\Theta \\approx -\\frac{1}{2} \\sigma^2 S^2 \\Gamma$ 的物理平衡。做空期权以获取正 Theta（时间流逝确定性入账）为诱饵，其代价是必须将自身资产负债表暴露于深度的负 Gamma（$\\Gamma [二次方非线性亏损与恐慌膨胀] ：在平静窄幅震荡市中，$(\\Delta S)^2 \\approx 0$，负 Gamma 损耗微弱，卖方产生“高夏普比率稳健理财”的认知幻觉；但在突发黑天鹅断崖暴跌时，$(\\Delta S)^2$ 剧烈放大，二次方损失呈指数级失控，同时市场恐慌情绪引发隐含波动率 $\\sigma$ 从 15% 垂直拉升至…"}}, {"@type": "Question", "name": "什么是“伽马挤压（Gamma Squeeze）”？2021 年美股 GameStop (GME) 散户轧空事件中，做市商的动态 Delta 对冲如何沦为火上浇油的暴涨推手？", "acceptedAnswer": {"@type": "Answer", "text": "[做市商被动成为期权净空头] ：在 GME 事件中，海量散户集中买入超短期（Weekly）极度深度虚值看涨期权（OTM Call）。做市商作为流动性提供方被迫成为对手盘，被动卖出巨量 Call，账面上沉淀了极度危险的负 Delta 和负 Gamma 敞口。 [动态 Delta 对冲的正反馈螺旋] ：初时虚值 Call 的 Delta 极小（如 0.05），做市商仅需配置少量现货；当散户资金稍稍推高股价时，由于做市商负 Gamma 极大，其 Delta 绝对值迅速激增（从 0.05 跳升至 0.30、0.70）。做市商为了规避裸空穿仓，必须在现货市场上不计成本以市价追高扫荡股票完成 Delta 中性对冲。 [流动性挤兑引发股价垂直发…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -37,14 +46,27 @@
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
         <a href="../index.html#m08_l02" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实验室" data-i18n-en="Quant Lab">量化实验室</a>
         <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
         <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
         <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m08_l02" class="active" data-spa-lesson-link data-i18n-zh="交互式课程与 Python 沙盒" data-i18n-en="Interactive Lesson &amp; Python Lab">交互式课程与 Python 沙盒</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实盘实验室" data-i18n-en="Quant Research Lab">量化实盘实验室</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">
@@ -64,6 +86,16 @@
         <a class="ed-btn ed-btn-primary" href="../index.html#m08_l02" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
+      </div>
+      <div class="ed-utility-strip">
+        <button type="button" class="ed-utility-btn" id="edShareLessonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n-zh="复制分享链接" data-i18n-en="Copy Share Link">复制分享链接</span>
+        </button>
+        <a class="ed-utility-btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n-zh="GitHub Star 开源仓库" data-i18n-en="Star on GitHub">GitHub Star 开源仓库</span>
+        </a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
@@ -135,8 +167,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v258"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v258"></script>
+  <script src="../js/a9-dojo.js?v=20261228_v259"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261228_v259"></script>
   <script>
     (function() {
       var cachedEnrich = null;
@@ -156,6 +188,10 @@
         document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
           a.setAttribute('href', spaHref);
         });
+        var labHref = '../lab/index.html?lang=' + loc;
+        document.querySelectorAll('[data-lab-link]').forEach(function(a) {
+          a.setAttribute('href', labHref);
+        });
       }
       function mountDojo() {
         if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
@@ -172,6 +208,21 @@
         });
       }
       syncStaticI18n();
+      var shareBtn = document.getElementById('edShareLessonBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          var loc = activeLocale();
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', loc);
+          var lbl = shareBtn.querySelector('span');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u.toString()).then(function() {
+              if (lbl) lbl.textContent = loc === 'en' ? 'Link Copied' : '已复制链接';
+              setTimeout(function() { syncStaticI18n(); }, 1600);
+            }).catch(function() {});
+          }
+        });
+      }
       var locBtn = document.getElementById('edLocaleToggle');
       if (locBtn) {
         locBtn.addEventListener('click', function() {

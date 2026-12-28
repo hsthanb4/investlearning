@@ -6,7 +6,10 @@
   <title>Kelly Criterion, Volatility Drag &amp; Risk of Ruin | 凯利公式与破产风险控制 | InvestLearning</title>
   <meta name="description" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory &amp; Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m06_l03.html">
-  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m06_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/lessons/m06_l03.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://hsthanb4.github.io/investlearning/lessons/m06_l03.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin | 凯利公式与破产风险控制 | InvestLearning">
@@ -15,17 +18,23 @@
   <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin — InvestLearning">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin | InvestLearning">
+  <meta name="twitter:description" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory &amp; Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…">
   <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="twitter:image:alt" content="Kelly Criterion, Volatility Drag &amp; Risk of Ruin — InvestLearning">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v258">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v258">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Module 06 Lesson 03", "description": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory & Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f > 2f*.", "Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.", "核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。", "掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v259">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v259">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Module 06 Lesson 03", "description": "Kelly Criterion, Volatility Drag & Risk of Ruin (凯利公式与破产风险控制) — Portfolio Theory & Risk Sizing: Derives discrete and continuous-time Kelly sizing, quantifies volati…", "url": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the discrete and continuous geometric growth rate parabola g(f) and identify the over-betting ruin boundary at f > 2f*.", "Mastery Standard: Enforce fractional half-Kelly (0.5f*) or fixed-risk sizing caps to buffer parameter estimation error and sharply cut drawdown risk.", "核心内容：严格推导连续几何复利增长率 g(f) 抛物线方程。", "掌握标准：在实战中严格遵守“半凯利（0.5 f*）”或“固定 2% 单笔最大风险”黄金纪律，用 25% 的理论速度折让换取长期破产风险下降 95% 以上的安全护城河。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://hsthanb4.github.io/investlearning/"}, {"@type": "ListItem", "position": 2, "name": "Module 06: Portfolio Theory & Risk Sizing", "item": "https://hsthanb4.github.io/investlearning/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Kelly Criterion, Volatility Drag & Risk of Ruin", "item": "https://hsthanb4.github.io/investlearning/lessons/m06_l03.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "算术平均收益（Arithmetic Return） vs 几何平均收益（Geometric Return）：为什么一个胜率 50%、盈利 60%、亏损 40% 的高期望抛硬币博弈（单次算术期望收益率高达 $+10\\%$），若交易者每次满仓下注全部本金，其长期财富必然 100% 破产归零？请推导伯努利对数效用下的复合几何增长率公式。", "acceptedAnswer": {"@type": "Answer", "text": "[单期算术平均期望与多期复利的本质背离] ： 单次博弈的算术期望收益率为： \\mathbb{E}[R] = 0.5 \\times (+60\\%) + 0.5 \\times (-40\\%) = +30\\% - 20\\% = +10\\% 表面上看，这是一个极具吸引力、年化期望极高的“暴利策略”。然而，若每次将全部本金满仓下注（$f = 1.0$），经历一次盈利与一次亏损后，账户总资金的复合乘数为： W_2 / W_0 = (1 + 0.60) \\times (1 - 0.40) = 1.60 \\times 0.60 = 0.96 历经两轮对称博弈后，投资者本金净亏损了 $4\\%$！ [长期大数定律下的几何平均衰减公式] ： 在经历 $…"}}, {"@type": "Question", "name": "全凯利（Full Kelly）的心理折磨与半凯利（Half Kelly）的工程黄金法则：全凯利仓位虽然在数学上渐近最大化长期财富增长率，但其回撤幅度往往超过 80%（有 1/3 的概率发生本金缩水 50% 以上）。为什么系统化量化机构在实盘风控标准中普遍将仓位硬性压缩至“半凯利（$0.5 f^*$）甚至 0.3 凯利”？", "acceptedAnswer": {"@type": "Answer", "text": "[全凯利回撤深度的数学宿命] ：全凯利公式 $f^*$ 最大化的是无限时间下的财富期望对数增长率 $\\mathbb{E}[\\ln W]$。但极值定理决定了：在全凯利峰值点附近，曲线极其陡峭，且伴随着极其恐怖的波动率。理论概率推导表明：采用全凯利下注的投资者，在财富翻倍之前遭遇本金回撤超过 $50\\%$ 的概率恰好等于整整 $\\frac{1}{3} \\approx 33.3\\%$！极少有量化对冲基金的投资人（LP）或基金经理的神经系统能够承受高达 80% 的净值回撤而不发生恐慌赎回或心理崩溃。 [半凯利（Half Kelly）的非对称工程红利] ： 考察几何增长率的二阶泰勒展开：$g(f) \\approx f \\mu - \\frac…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -37,14 +46,27 @@
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
         <a href="../index.html#m06_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实验室" data-i18n-en="Quant Lab">量化实验室</a>
         <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
         <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
         <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m06_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程与 Python 沙盒" data-i18n-en="Interactive Lesson &amp; Python Lab">交互式课程与 Python 沙盒</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实盘实验室" data-i18n-en="Quant Research Lab">量化实盘实验室</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">
@@ -64,6 +86,16 @@
         <a class="ed-btn ed-btn-primary" href="../index.html#m06_l03" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
+      </div>
+      <div class="ed-utility-strip">
+        <button type="button" class="ed-utility-btn" id="edShareLessonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n-zh="复制分享链接" data-i18n-en="Copy Share Link">复制分享链接</span>
+        </button>
+        <a class="ed-utility-btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n-zh="GitHub Star 开源仓库" data-i18n-en="Star on GitHub">GitHub Star 开源仓库</span>
+        </a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
@@ -135,8 +167,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v258"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v258"></script>
+  <script src="../js/a9-dojo.js?v=20261228_v259"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261228_v259"></script>
   <script>
     (function() {
       var cachedEnrich = null;
@@ -156,6 +188,10 @@
         document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
           a.setAttribute('href', spaHref);
         });
+        var labHref = '../lab/index.html?lang=' + loc;
+        document.querySelectorAll('[data-lab-link]').forEach(function(a) {
+          a.setAttribute('href', labHref);
+        });
       }
       function mountDojo() {
         if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
@@ -172,6 +208,21 @@
         });
       }
       syncStaticI18n();
+      var shareBtn = document.getElementById('edShareLessonBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          var loc = activeLocale();
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', loc);
+          var lbl = shareBtn.querySelector('span');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u.toString()).then(function() {
+              if (lbl) lbl.textContent = loc === 'en' ? 'Link Copied' : '已复制链接';
+              setTimeout(function() { syncStaticI18n(); }, 1600);
+            }).catch(function() {});
+          }
+        });
+      }
       var locBtn = document.getElementById('edLocaleToggle');
       if (locBtn) {
         locBtn.addEventListener('click', function() {

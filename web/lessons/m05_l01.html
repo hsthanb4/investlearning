@@ -6,7 +6,10 @@
   <title>Cross-Sectional Single-Factor Testing (Rank IC &amp; IR) | 单因子有效性检验 (Rank IC) | InvestLearning</title>
   <meta name="description" content="Cross-Sectional Single-Factor Testing (Rank IC &amp; IR) (单因子有效性检验 (Rank IC)) — Quantitative Multi-Factor &amp; StatArb: Implements MAD winsorization, cross-sectional Z-sco…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m05_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m05_l01.html">
   <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m05_l01.html">
+  <link rel="alternate" hreflang="x-default" href="https://hsthanb4.github.io/investlearning/lessons/m05_l01.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Cross-Sectional Single-Factor Testing (Rank IC &amp; IR) | 单因子有效性检验 (Rank IC) | InvestLearning">
@@ -15,17 +18,23 @@
   <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/m05_l01.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cross-Sectional Single-Factor Testing (Rank IC &amp; IR) — InvestLearning">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cross-Sectional Single-Factor Testing (Rank IC &amp; IR) | InvestLearning">
+  <meta name="twitter:description" content="Cross-Sectional Single-Factor Testing (Rank IC &amp; IR) (单因子有效性检验 (Rank IC)) — Quantitative Multi-Factor &amp; StatArb: Implements MAD winsorization, cross-sectional Z-sco…">
   <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/m05_l01.png">
+  <meta name="twitter:image:alt" content="Cross-Sectional Single-Factor Testing (Rank IC &amp; IR) — InvestLearning">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v258">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v258">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Module 05 Lesson 01", "description": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Quantitative Multi-Factor & StatArb: Implements MAD winsorization, cross-sectional Z-sco…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the institutional factor preprocessing pipeline: MAD outlier clipping, cross-sectional Z-scoring, and industry/market-cap OLS neutralization.", "Mastery Standard: Build an end-to-end factor evaluation harness enforcing production thresholds (Rank IC > 0.03, ICIR > 0.50, t-stat > 2.0, monotonic quintiles).", "核心内容：掌握单因子检验标准流程（MAD 去极值、截面 Z-Score 标准化、行业市值中性化 OLS 残差提取）。", "掌握标准：达到工业级量化研究员标准：能独立构建单因子回测管道，制定因子入库门槛（Rank IC > 0.03, ICIR > 0.50, t > 2.0 且分组单调）。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v259">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v259">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Module 05 Lesson 01", "description": "Cross-Sectional Single-Factor Testing (Rank IC & IR) (单因子有效性检验 (Rank IC)) — Quantitative Multi-Factor & StatArb: Implements MAD winsorization, cross-sectional Z-sco…", "url": "https://hsthanb4.github.io/investlearning/lessons/m05_l01.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the institutional factor preprocessing pipeline: MAD outlier clipping, cross-sectional Z-scoring, and industry/market-cap OLS neutralization.", "Mastery Standard: Build an end-to-end factor evaluation harness enforcing production thresholds (Rank IC > 0.03, ICIR > 0.50, t-stat > 2.0, monotonic quintiles).", "核心内容：掌握单因子检验标准流程（MAD 去极值、截面 Z-Score 标准化、行业市值中性化 OLS 残差提取）。", "掌握标准：达到工业级量化研究员标准：能独立构建单因子回测管道，制定因子入库门槛（Rank IC > 0.03, ICIR > 0.50, t > 2.0 且分组单调）。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://hsthanb4.github.io/investlearning/"}, {"@type": "ListItem", "position": 2, "name": "Module 05: Quantitative Multi-Factor & StatArb", "item": "https://hsthanb4.github.io/investlearning/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Cross-Sectional Single-Factor Testing (Rank IC & IR)", "item": "https://hsthanb4.github.io/investlearning/lessons/m05_l01.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "普通 IC（Pearson）vs 秩 IC（Rank IC）：为什么在 A 股或美股量化多因子检验中，机构级投研体系几乎只考核 Rank IC 而非传统 Pearson IC？请从资产收益率的非正态分布、极端长尾异常值（Outliers）以及非线性单调映射的鲁棒性角度进行严格数学推导。", "acceptedAnswer": {"@type": "Answer", "text": "[收益率肥尾与皮尔逊相关系数的非稳健性] ：Pearson 相关系数建立在二元正态分布与线性因果假说之上。然而真实金融收益率呈现严重肥尾分布（Kurtosis > 10）。单只出现重大暴雷（-80%）或特大并购重组（+200%）的个股异常值，由于离差平方的敏感性，能瞬间主导整个截面的协方差计算，导致 Pearson IC 产生严重的虚假正向或负向偏倚。 [秩相关（Spearman Rank）对单调关系的非参数不变性] ：Rank IC 将绝对得分映射为均匀离散的次序排名（$1, 2, \\dots, N$）。无论单只股票涨幅是 10% 还是 1000%，其在截面上的排名均为第一位，彻底将离群点影响限制在边界之内。此外，Rank IC…"}}, {"@type": "Question", "name": "因子中性化（Neutralization）与纯 Alpha 提纯：如果一个账面市值比（BP）因子在未经行业和市值中性化时年化多空夏普高达 2.5，但在通过 OLS 残差回归剔除申万一级行业哑变量与对数市值（Log Market Cap）后夏普骤降至 0.3，从投资组合风控视角看，这说明该因子真实赚取的是什么钱？为什么未经中性化的因子在风格剧烈轮动时极易发生致命回撤？", "acceptedAnswer": {"@type": "Answer", "text": "[收益来源穿透：被动风格暴露而非选股能力] ：该现象表明，未经中性化的 BP 因子之所以表现优异，并不是因为它在各行业内部挑出了被低估的优质个股，而是因为高 BP 股票高度集中在周期性重资产行业（如银行、钢铁、煤炭、地产）并且偏向中小市值。该因子的所谓“Alpha 收益”，90% 以上本质是这些传统行业与小市值股票在特定宏观顺周期中的 Beta 贝塔溢价。 [宏观风格反转时的脆弱性崩塌] ：在成长股大牛市或宏观流动性宽松周期中（如 2019~2020 年以白酒、新能源、半导体为主导的行情），周期重资产行业长期跑输，小市值因子遭遇贴水。未经中性化的多头组合由于被动满仓了高 BP 行业，将遭受毁灭性的单边持续回撤，夏普比率直接转负。…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -37,14 +46,27 @@
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
         <a href="../index.html#m05_l01" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实验室" data-i18n-en="Quant Lab">量化实验室</a>
         <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
         <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
         <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m05_l01" class="active" data-spa-lesson-link data-i18n-zh="交互式课程与 Python 沙盒" data-i18n-en="Interactive Lesson &amp; Python Lab">交互式课程与 Python 沙盒</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实盘实验室" data-i18n-en="Quant Research Lab">量化实盘实验室</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">
@@ -64,6 +86,16 @@
         <a class="ed-btn ed-btn-primary" href="../index.html#m05_l01" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         <a class="ed-btn i18n-en-only" href="../en/lessons/m05_l01.html">Read Native English Deep Dive</a>
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
+      </div>
+      <div class="ed-utility-strip">
+        <button type="button" class="ed-utility-btn" id="edShareLessonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n-zh="复制分享链接" data-i18n-en="Copy Share Link">复制分享链接</span>
+        </button>
+        <a class="ed-utility-btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n-zh="GitHub Star 开源仓库" data-i18n-en="Star on GitHub">GitHub Star 开源仓库</span>
+        </a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
@@ -135,8 +167,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v258"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v258"></script>
+  <script src="../js/a9-dojo.js?v=20261228_v259"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261228_v259"></script>
   <script>
     (function() {
       var cachedEnrich = null;
@@ -156,6 +188,10 @@
         document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
           a.setAttribute('href', spaHref);
         });
+        var labHref = '../lab/index.html?lang=' + loc;
+        document.querySelectorAll('[data-lab-link]').forEach(function(a) {
+          a.setAttribute('href', labHref);
+        });
       }
       function mountDojo() {
         if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
@@ -172,6 +208,21 @@
         });
       }
       syncStaticI18n();
+      var shareBtn = document.getElementById('edShareLessonBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          var loc = activeLocale();
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', loc);
+          var lbl = shareBtn.querySelector('span');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u.toString()).then(function() {
+              if (lbl) lbl.textContent = loc === 'en' ? 'Link Copied' : '已复制链接';
+              setTimeout(function() { syncStaticI18n(); }, 1600);
+            }).catch(function() {});
+          }
+        });
+      }
       var locBtn = document.getElementById('edLocaleToggle');
       if (locBtn) {
         locBtn.addEventListener('click', function() {

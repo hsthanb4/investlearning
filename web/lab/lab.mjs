@@ -41,6 +41,10 @@ const I18N = {
     nav_replay: "Crisis Replay",
     nav_backtest: "Pyodide Backtest",
     nav_home: "Curriculum",
+    nav_deepdives: "Deep Dives",
+    nav_pricing: "Pricing",
+    btn_share: "Copy Link",
+    btn_copied: "Copied",
     disc_tag: "Educational Only",
     disc_text:
       "Educational & Historical Reference Only — Not Financial Advice. Powered exclusively by public Federal Reserve (FRED) historical time series.",
@@ -120,6 +124,10 @@ const I18N = {
     nav_replay: "危机盲测演练",
     nav_backtest: "Pyodide 实盘回测",
     nav_home: "课程主站",
+    nav_deepdives: "英文精讲",
+    nav_pricing: "方案",
+    btn_share: "复制链接",
+    btn_copied: "已复制",
     disc_tag: "仅限教学参考",
     disc_text:
       "仅用于量化教学与历史统计研究 — 不构成任何投资建议。全部数据来自公开合法的美联储 FRED 历史序列。",
@@ -1586,6 +1594,21 @@ function bindEvents() {
     renderReplay();
   });
   document.getElementById("resetReplayBtn").addEventListener("click", () => initReplayEpisode(state.episodeId));
+
+  const shareBtn = document.getElementById("labShareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", state.lang);
+        u.hash = "#" + state.tab;
+        navigator.clipboard?.writeText(u.toString()).then(() => {
+          shareBtn.textContent = I18N[state.lang].btn_copied;
+          setTimeout(() => { shareBtn.textContent = I18N[state.lang].btn_share; }, 1600);
+        }).catch(() => {});
+      } catch {}
+    });
+  }
 
   // Tab 3 controls
   document.querySelectorAll("[data-bt-preset]").forEach((btn) => {
