@@ -47,13 +47,20 @@
       }catch(e){}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261226_v44">
-  <link rel="stylesheet" href="css/a9-dojo.css?v=20261226_v258">
-  <link rel="stylesheet" href="css/a9-dojo-v2.css?v=20261226_v258">
+  <link rel="stylesheet" href="css/style.css?v=20261228_v45">
+  <link rel="stylesheet" href="css/a9-dojo.css?v=20261228_v259">
+  <link rel="stylesheet" href="css/a9-dojo-v2.css?v=20261228_v259">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "InvestLearning",
+          "url": "https://hsthanb4.github.io/investlearning/",
+          "inLanguage": ["zh-CN", "en"],
+          "description": "Open-source quantitative finance curriculum (10 modules, 46 lessons), live FRED macro telemetry, browser Pyodide Python sandbox, and deterministic Quant MCP tools."
+        },
         {
           "@type": "Course",
           "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum",
@@ -209,11 +216,22 @@
                   <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
                 <a class="btn-secondary-hairline" href="lab/index.html?lang=zh" id="heroLabCta">
-                  <span data-i18n-zh="打开量化实盘实验室" data-i18n-en="Open Quant &amp; Crisis Lab">打开量化实盘实验室</span>
+                  <span data-i18n-zh="打开量化实验室" data-i18n-en="Open Quant Lab">打开量化实验室</span>
                 </a>
                 <a class="btn-secondary-hairline" href="en/index.html#deepdives">
-                  <span data-i18n-zh="10 篇英文深度精讲" data-i18n-en="10 English Deep Dives">10 篇英文深度精讲</span>
+                  <span data-i18n-zh="10 篇英文精讲" data-i18n-en="English Deep Dives">10 篇英文精讲</span>
                 </a>
+              </div>
+              <div class="hero-utility-strip">
+                <a class="utility-link-btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span data-i18n-zh="GitHub Star 开源仓库" data-i18n-en="Star on GitHub">GitHub Star 开源仓库</span>
+                </a>
+                <button type="button" class="utility-link-btn" id="heroShareLinkBtn" onclick="app.copyShareLink()">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <span data-i18n-zh="复制分享链接" data-i18n-en="Copy Share Link">复制分享链接</span>
+                </button>
+                <span data-i18n-zh="MIT 开源免费 · 100% 浏览器本地隐私保存" data-i18n-en="MIT Open-Source · 100% Local-First Progress">MIT 开源免费 · 100% 浏览器本地隐私保存</span>
               </div>
             </div>
 
@@ -732,12 +750,24 @@
              ========================================================= -->
         <div id="lessonViewContainer" class="is-hidden">
           <div class="lesson-card-header" id="curriculumSection">
-            <div class="lesson-breadcrumbs">
-              <a href="#overviewSection" onclick="app.switchMainView('overview'); return false;" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
-              <span>/</span>
-              <span id="lessonBreadcrumbMod">01 宏观经济与流动性传导</span>
-              <span>/</span>
-              <span id="lessonBreadcrumbLesson" class="lesson-breadcrumb-current">第 01 课</span>
+            <div class="lesson-header-top-row">
+              <div class="lesson-breadcrumbs">
+                <a href="#overviewSection" onclick="app.switchMainView('overview'); return false;" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+                <span>/</span>
+                <span id="lessonBreadcrumbMod">01 宏观经济与流动性传导</span>
+                <span>/</span>
+                <span id="lessonBreadcrumbLesson" class="lesson-breadcrumb-current">第 01 课</span>
+              </div>
+              <div class="lesson-header-actions">
+                <button type="button" class="utility-link-btn" id="lessonBookmarkBtn" onclick="app.toggleLessonBookmark()" aria-pressed="false">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  <span id="lessonBookmarkLabel" data-i18n-zh="收藏本课" data-i18n-en="Bookmark">收藏本课</span>
+                </button>
+                <button type="button" class="utility-link-btn" id="lessonShareBtn" onclick="app.copyShareLink(true)">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <span data-i18n-zh="分享本课链接" data-i18n-en="Copy Lesson Link">分享本课链接</span>
+                </button>
+              </div>
             </div>
             <h1 class="lesson-title-main" id="lessonMainTitle">央行资产负债表与法币流动性净额传导模型</h1>
             <div class="lesson-tags">
@@ -935,8 +965,8 @@
   <script defer src="js/funnel-telemetry.js?v=20261225_v43"></script>
   <script src="js/data-books.js?v=20261225_v41"></script>
   <script src="js/charts.js?v=20261226_v44"></script>
-  <script src="js/a9-dojo.js?v=20261226_v258"></script>
-  <script src="js/a9-dojo-v2.js?v=20261226_v258"></script>
-  <script src="js/app.js?v=20261226_v258"></script>
+  <script src="js/a9-dojo.js?v=20261228_v259"></script>
+  <script src="js/a9-dojo-v2.js?v=20261228_v259"></script>
+  <script src="js/app.js?v=20261228_v259"></script>
 </body>
 </html>

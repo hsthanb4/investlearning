@@ -172,3 +172,106 @@ test("a9-dojo-v2.js pure SM-2 and interactive toy evaluators work in Node", () =
   const evEn = v2.evaluateToy(toy, { a: 50, b: -20 }, "en");
   assert.ok(evEn && !/[\u4e00-\u9fff]/.test(evEn.state), "evaluateToy en state has no CJK");
 });
+
+test("mistake reinforcement queue merges wrong quiz answers and forgotten SM-2 cards and auto-clears", () => {
+  const require = createRequire(import.meta.url);
+  const v2 = require(path.join(WEB_DIR, "js", "a9-dojo-v2.js"));
+  const now = 1798280000000;
+
+  // 1. Record wrong quiz answer twice, then verify count & sorting
+  let mistakes = {};
+  mistakes = v2.recordQuizMistake(
+    mistakes,
+    {
+      id: "m01_l01_q1",
+      lessonId: "m01_l01",
+      lessonTitle: "Net Liquidity",
+      scenario: "TGA rises sharply while WALCL is flat",
+      options: ["Increase leverage", "Trim high-beta exposure", "Ignore"],
+      correctIndex: 1,
+      pickedIndex: 0,
+      explanation: "TGA drains bank reserves.",
+      locale: "en",
+    },
+    now
+  );
+  assert.equal(mistakes.m01_l01_q1.wrongCount, 1);
+
+  // 2. Forgotten SM-2 card enters mistake queue, easy rating removes it
+  const forgotCard = Object.assign({ front: "What drains net liquidity?" }, v2.computeNextSrs(null, "forgot", now));
+  const easyCard = Object.assign({ front: "What is 80/20 barbell?" }, v2.computeNextSrs(null, "easy", now));
+  const q1 = v2.buildMistakeQueue(mistakes, { fc_1: forgotCard, fc_2: easyCard });
+  assert.equal(q1.quizMistakes.length, 1);
+  assert.equal(q1.forgotCards.length, 1);
+  assert.equal(q1.totalCount, 2);
+
+  // 3. Resolving quiz mistake + rating forgot card easy clears the queue
+  mistakes = v2.resolveQuizMistake(mistakes, "m01_l01_q1");
+  const recoveredCard = Object.assign({ front: "What drains net liquidity?" }, v2.computeNextSrs(forgotCard, "easy", now + 86400000));
+  const q2 = v2.buildMistakeQueue(mistakes, { fc_1: recoveredCard, fc_2: easyCard });
+  assert.equal(q2.totalCount, 0);
+});
+
+test("10-module mastery, cross-lesson knowledge graph, and shortcut safety helpers work accurately", () => {
+  const require = createRequire(import.meta.url);
+  const v2 = require(path.join(WEB_DIR, "js", "a9-dojo-v2.js"));
+
+  // Mastery across all 46 lessons
+  const dojoState = {
+    sims: { m01_l01: { returnPct: 14.2 }, m08_l01: { returnPct: 9.5 } },
+    quizzes: { m01_l01: { answeredCount: 3, score: 3 }, m08_l01: { answeredCount: 2, score: 2 } },
+    checklists: { m01_l02: { c1: true } },
+  };
+  const mastery = v2.computeModuleMastery(dojoState, ["m01_l02"]);
+  assert.equal(mastery.totalLessons, 46);
+  assert.equal(mastery.totalCleared, 2); // m01_l01 (sim+quiz) + m01_l02 (completed)
+  assert.equal(mastery.byMod.m01.cleared, 2);
+  assert.equal(mastery.byMod.m01.total, 5);
+  assert.equal(mastery.byMod.m01.pct, 40);
+  assert.equal(mastery.byMod.m08.cleared, 0);
+  assert.equal(mastery.byMod.m08.touched, 1);
+
+  // Knowledge graph boundaries + EN CJK isolation
+  const gStart = v2.getLessonKnowledgeGraph("m01_l01", "zh");
+  assert.equal(gStart.prereq, null);
+  assert.equal(gStart.next.id, "m01_l02");
+  assert.equal(gStart.lab.tab, "radar");
+
+  const gMidEn = v2.getLessonKnowledgeGraph("m08_l01", "en");
+  assert.equal(gMidEn.prereq.id, "m07_l04");
+  assert.equal(gMidEn.next.id, "m08_l02");
+  assert.ok(!/[\u4e00-\u9fff]/.test(JSON.stringify(gMidEn)), "EN knowledge graph must contain zero CJK");
+
+  const gEnd = v2.getLessonKnowledgeGraph("m10_l04", "en");
+  assert.equal(gEnd.next, null);
+  assert.equal(gEnd.lab.tab, "replay");
+
+  // Shortcut guard never hijacks form inputs or modifier keys
+  assert.equal(v2.shouldIgnoreShortcut({ tagName: "INPUT" }, {}), true);
+  assert.equal(v2.shouldIgnoreShortcut({ tagName: "TEXTAREA" }, {}), true);
+  assert.equal(v2.shouldIgnoreShortcut({ tagName: "SELECT" }, {}), true);
+  assert.equal(v2.shouldIgnoreShortcut({ tagName: "DIV", isContentEditable: true }, {}), true);
+  assert.equal(v2.shouldIgnoreShortcut({ tagName: "BODY" }, { metaKey: true }), true);
+  assert.equal(v2.shouldIgnoreShortcut({ tagName: "BODY" }, {}), false);
+});
+
+test("SEO/GEO metadata, JSON-LD, hreflang, and llms.txt contracts hold across all hubs", () => {
+  const pages = [
+    path.join(WEB_DIR, "index.html"),
+    path.join(WEB_DIR, "en", "index.html"),
+    path.join(WEB_DIR, "lab", "index.html"),
+    path.join(WEB_DIR, "lessons", "m01_l01.html"),
+    path.join(WEB_DIR, "lessons", "m08_l01.html"),
+  ];
+  for (const p of pages) {
+    const html = fs.readFileSync(p, "utf8");
+    assert.ok(html.includes('rel="canonical"'), `${path.basename(p)} missing canonical`);
+    assert.ok(html.includes('hreflang="x-default"'), `${path.basename(p)} missing x-default hreflang`);
+    assert.ok(html.includes('property="og:image"'), `${path.basename(p)} missing og:image`);
+    assert.ok(html.includes('name="twitter:card"'), `${path.basename(p)} missing twitter:card`);
+    assert.ok(html.includes('application/ld+json'), `${path.basename(p)} missing JSON-LD`);
+    assert.ok(html.includes('FAQPage'), `${path.basename(p)} missing FAQPage JSON-LD`);
+  }
+  const llmsSize = fs.statSync(path.join(WEB_DIR, "llms.txt")).size;
+  assert.ok(llmsSize > 1000 && llmsSize <= 15000, `llms.txt size ${llmsSize} out of bounds`);
+});

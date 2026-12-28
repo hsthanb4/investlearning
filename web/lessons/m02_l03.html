@@ -6,7 +6,10 @@
   <title>Order Flow Imbalance (OFI) Short-Horizon Prediction | 订单流不平衡 (OFI) 预测 | InvestLearning</title>
   <meta name="description" content="Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure &amp; Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…">
   <link rel="canonical" href="https://hsthanb4.github.io/investlearning/lessons/m02_l03.html">
-  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m02_l03.html">
+  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/lessons/m02_l03.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://hsthanb4.github.io/investlearning/lessons/m02_l03.html">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Order Flow Imbalance (OFI) Short-Horizon Prediction | 订单流不平衡 (OFI) 预测 | InvestLearning">
@@ -15,17 +18,23 @@
   <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Order Flow Imbalance (OFI) Short-Horizon Prediction — InvestLearning">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Order Flow Imbalance (OFI) Short-Horizon Prediction | InvestLearning">
+  <meta name="twitter:description" content="Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure &amp; Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…">
   <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="twitter:image:alt" content="Order Flow Imbalance (OFI) Short-Horizon Prediction — InvestLearning">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261226_v44">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v258">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v258">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Module 02 Lesson 03", "description": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure & Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.", "Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.", "核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。", "掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。"]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v259">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v259">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Module 02 Lesson 03", "description": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure & Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance eq…", "url": "https://hsthanb4.github.io/investlearning/lessons/m02_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.", "Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.", "核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。", "掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://hsthanb4.github.io/investlearning/"}, {"@type": "ListItem", "position": 2, "name": "Module 02: Market Microstructure & Order Flow", "item": "https://hsthanb4.github.io/investlearning/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction", "item": "https://hsthanb4.github.io/investlearning/lessons/m02_l03.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么 OFI 相比于单纯的“主动买入成交量减主动卖出成交量”（净主动买入额 Net Taker Volume），能够提供信噪比更高、更纯净的短期价格预测能力？请从做市商被动撤单与盘口新挂单事件的信息含量角度推导。", "acceptedAnswer": {"@type": "Answer", "text": "[被动挂撤单信息含量与状态完全捕捉] ： [1. Net Taker Volume 的信息截断] ：主动成交量（Net Taker Volume）仅记录了最终撮合落地的历史事实，而忽略了挂单簿供给侧的动态响应。如果一位知情大买家正在进场，敏锐的做市商会立刻在卖方撤单（减少卖盘供给）并在买方主动垫高买价挂单；在这个过程中，即使尚未发生大额主动撮合成交，价格向上的净压力已经形成。 [2. 撤单事件的隐蔽意图] ：被动撤单（Cancellation）蕴含着极其高浓度的私人信息。例如卖一档出现大规模撤单，通常意味着原本提供流动性的空头做市商认输出逃，上方阻力瞬间被抽空。单纯看主动成交量指标对此类“供给消失引发的暴涨”完全无知无觉，而 OF…"}}, {"@type": "Question", "name": "为什么在实盘高频量化交易中，单步 OFI 对价格变化的解释力在毫秒至秒级极强（R^2 常常达到 50%~70%），但随着预测时间窗口拉长（如 5分钟、15分钟），其预测能力呈现指数级衰减？做市商如何利用 OFI 衰减半衰期设定库存管理风控？", "acceptedAnswer": {"@type": "Answer", "text": "[流动性补充动力学与库存半衰期控制] ： [1. 微观机械冲击的局部性] ：单步 OFI 衡量的是瞬时盘口供需失衡对盘口当前挂单深度的机械性消耗。在极短时间尺度（毫秒至 1~2 秒），由于外部补充挂单尚未到达交易所网络队列，盘口被迫发生确定性价格跳跃以吸纳冲击，因此瞬时线性解释力极高。 [2. 做市商回补与均值回归] ：在几秒钟之后，随着跨市场套利算法、统计套利模型与流动性提供者的新挂单迅速回填被吃穿的深度，盘口流动性重新充裕，甚至产生反向弹性均值回归（Mean Reversion）。原本的微观冲击被宏观大单与跨资产关联流稀释，OFI 的预测残差随时间呈指数级发散衰减。 [3. 做市商库存半衰期风控设定] ：做市商在被动吃下客户订…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -37,14 +46,27 @@
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
         <a href="../index.html#m02_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实验室" data-i18n-en="Quant Lab">量化实验室</a>
         <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
         <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
         <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#m02_l03" class="active" data-spa-lesson-link data-i18n-zh="交互式课程与 Python 沙盒" data-i18n-en="Interactive Lesson &amp; Python Lab">交互式课程与 Python 沙盒</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实盘实验室" data-i18n-en="Quant Research Lab">量化实盘实验室</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">
@@ -64,6 +86,16 @@
         <a class="ed-btn ed-btn-primary" href="../index.html#m02_l03" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
+      </div>
+      <div class="ed-utility-strip">
+        <button type="button" class="ed-utility-btn" id="edShareLessonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n-zh="复制分享链接" data-i18n-en="Copy Share Link">复制分享链接</span>
+        </button>
+        <a class="ed-utility-btn" href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n-zh="GitHub Star 开源仓库" data-i18n-en="Star on GitHub">GitHub Star 开源仓库</span>
+        </a>
       </div>
     </article>
     <div id="a9DojoModeSwitcher" class="dojo-is-hidden"></div>
@@ -135,8 +167,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261226_v258"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v258"></script>
+  <script src="../js/a9-dojo.js?v=20261228_v259"></script>
+  <script src="../js/a9-dojo-v2.js?v=20261228_v259"></script>
   <script>
     (function() {
       var cachedEnrich = null;
@@ -156,6 +188,10 @@
         document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {
           a.setAttribute('href', spaHref);
         });
+        var labHref = '../lab/index.html?lang=' + loc;
+        document.querySelectorAll('[data-lab-link]').forEach(function(a) {
+          a.setAttribute('href', labHref);
+        });
       }
       function mountDojo() {
         if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
@@ -172,6 +208,21 @@
         });
       }
       syncStaticI18n();
+      var shareBtn = document.getElementById('edShareLessonBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          var loc = activeLocale();
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', loc);
+          var lbl = shareBtn.querySelector('span');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u.toString()).then(function() {
+              if (lbl) lbl.textContent = loc === 'en' ? 'Link Copied' : '已复制链接';
+              setTimeout(function() { syncStaticI18n(); }, 1600);
+            }).catch(function() {});
+          }
+        });
+      }
       var locBtn = document.getElementById('edLocaleToggle');
       if (locBtn) {
         locBtn.addEventListener('click', function() {

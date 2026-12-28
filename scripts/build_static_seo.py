@@ -26,7 +26,8 @@ CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://hsthanb4.github.io/investlearning"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261226_v44"
+CSS_VERSION = "20261228_v45"
+DOJO_VERSION = "20261228_v259"
 
 FONTS_HEAD = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -182,30 +183,60 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
             else ""
         )
         en_alt_link = (
+            f'  <link rel="alternate" hreflang="zh-CN" href="{canonical}">\n'
             f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/en/lessons/{lid}.html">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{canonical}">\n'
             if has_en_deepdive
-            else f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/en/">\n'
+            else f'  <link rel="alternate" hreflang="zh-CN" href="{canonical}">\n'
+            f'  <link rel="alternate" hreflang="en" href="{canonical}?lang=en">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{canonical}">\n'
         )
 
-        json_ld = {
-            "@context": "https://schema.org",
-            "@type": "LearningResource",
-            "name": f"{title_en} ({title}) — Module {mod['num']} Lesson {lesson['num']}",
-            "description": meta_desc,
-            "url": canonical,
-            "inLanguage": ["en", "zh-CN"],
-            "educationalLevel": "Intermediate to Advanced Quantitative Finance",
-            "learningResourceType": "Lesson",
-            "license": "https://opensource.org/licenses/MIT",
-            "isPartOf": {
-                "@type": "Course",
-                "name": f"InvestLearning: {mod_en}",
-                "description": strip_html(mod.get("desc_en", mod.get("desc", ""))),
-                "url": f"{BASE_URL}/en/",
-                "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": REPO_URL},
+        faq_entities = []
+        for item in lesson.get("qa", [])[:3]:
+            q_txt = strip_html(item.get("q", ""))
+            a_txt = strip_html(item.get("a") or item.get("ans") or item.get("answer") or "")
+            if q_txt and a_txt:
+                faq_entities.append(
+                    {
+                        "@type": "Question",
+                        "name": q_txt,
+                        "acceptedAnswer": {"@type": "Answer", "text": truncate(a_txt, 320)},
+                    }
+                )
+
+        ld_graph: list[dict[str, Any]] = [
+            {
+                "@type": "LearningResource",
+                "name": f"{title_en} ({title}) — Module {mod['num']} Lesson {lesson['num']}",
+                "description": meta_desc,
+                "url": canonical,
+                "inLanguage": ["en", "zh-CN"],
+                "educationalLevel": "Intermediate to Advanced Quantitative Finance",
+                "learningResourceType": "Lesson",
+                "isAccessibleForFree": True,
+                "license": "https://opensource.org/licenses/MIT",
+                "isPartOf": {
+                    "@type": "Course",
+                    "name": f"InvestLearning: {mod_en}",
+                    "description": strip_html(mod.get("desc_en", mod.get("desc", ""))),
+                    "url": f"{BASE_URL}/en/",
+                    "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": REPO_URL},
+                },
+                "teaches": (objectives_en + objectives)[:4],
             },
-            "teaches": (objectives_en + objectives)[:4],
-        }
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": f"{BASE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": f"Module {mod['num']}: {mod_en}", "item": f"{BASE_URL}/en/#curriculum"},
+                    {"@type": "ListItem", "position": 3, "name": title_en, "item": canonical},
+                ],
+            },
+        ]
+        if faq_entities:
+            ld_graph.append({"@type": "FAQPage", "mainEntity": faq_entities})
+        json_ld = {"@context": "https://schema.org", "@graph": ld_graph}
 
         obj_en_html = (
             '<div class="i18n-en-only"><h2>Learning Objectives</h2><ul>' + "".join(f"<li>{esc(o)}</li>" for o in objectives_en) + "</ul></div>"
@@ -231,7 +262,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         og_img = f"{BASE_URL}/assets/og/{lid}.png" if has_en_deepdive else f"{BASE_URL}/assets/og/home-en.png"
         has_enrich = (WEB_DIR / "data" / "enrich" / f"{lid}.json").is_file()
         dojo_css_tag = (
-            f'\n  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261226_v258">\n  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261226_v258">'
+            f'\n  <link rel="stylesheet" href="../css/a9-dojo.css?v={DOJO_VERSION}">\n  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v={DOJO_VERSION}">'
             if has_enrich
             else ""
         )
@@ -244,8 +275,8 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         academic_id_attr = ' id="staticAcademicSection"' if has_enrich else ""
         dojo_boot_script = (
             f"""
-  <script src="../js/a9-dojo.js?v=20261226_v258"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261226_v258"></script>
+  <script src="../js/a9-dojo.js?v={DOJO_VERSION}"></script>
+  <script src="../js/a9-dojo-v2.js?v={DOJO_VERSION}"></script>
   <script>
     (function() {{
       var cachedEnrich = null;
@@ -265,6 +296,10 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         document.querySelectorAll('[data-spa-lesson-link]').forEach(function(a) {{
           a.setAttribute('href', spaHref);
         }});
+        var labHref = '../lab/index.html?lang=' + loc;
+        document.querySelectorAll('[data-lab-link]').forEach(function(a) {{
+          a.setAttribute('href', labHref);
+        }});
       }}
       function mountDojo() {{
         if (!cachedEnrich || typeof window.A9Dojo === 'undefined') return;
@@ -281,6 +316,21 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         }});
       }}
       syncStaticI18n();
+      var shareBtn = document.getElementById('edShareLessonBtn');
+      if (shareBtn) {{
+        shareBtn.addEventListener('click', function() {{
+          var loc = activeLocale();
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', loc);
+          var lbl = shareBtn.querySelector('span');
+          if (navigator.clipboard && navigator.clipboard.writeText) {{
+            navigator.clipboard.writeText(u.toString()).then(function() {{
+              if (lbl) lbl.textContent = loc === 'en' ? 'Link Copied' : '已复制链接';
+              setTimeout(function() {{ syncStaticI18n(); }}, 1600);
+            }}).catch(function() {{}});
+          }}
+        }});
+      }}
       var locBtn = document.getElementById('edLocaleToggle');
       if (locBtn) {{
         locBtn.addEventListener('click', function() {{
@@ -312,7 +362,8 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <title>{esc(title_en)} | {esc(title)} | InvestLearning</title>
   <meta name="description" content="{esc(meta_desc)}">
   <link rel="canonical" href="{canonical}">
-{en_alt_link}  <meta property="og:type" content="article">
+{en_alt_link}  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="{esc(title_en)} | {esc(title)} | InvestLearning">
   <meta property="og:description" content="{esc(meta_desc)}">
@@ -320,8 +371,14 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <meta property="og:image" content="{og_img}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{esc(title_en)} — InvestLearning">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title_en)} | InvestLearning">
+  <meta name="twitter:description" content="{esc(meta_desc)}">
   <meta name="twitter:image" content="{og_img}">
+  <meta name="twitter:image:alt" content="{esc(title_en)} — InvestLearning">
   {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
   {LOCALE_BOOT_SCRIPT}
@@ -338,14 +395,27 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
       <nav class="ed-nav" aria-label="Primary navigation">
         <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
         <a href="../index.html#{esc(lid)}" class="active" data-spa-lesson-link data-i18n-zh="交互式课程" data-i18n-en="Interactive Lesson">交互式课程</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实验室" data-i18n-en="Quant Lab">量化实验室</a>
         <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
         <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
       </nav>
       <div class="ed-header-actions">
         <button type="button" class="ed-pill-link" id="edLocaleToggle" title="切换语言 / Switch Language">中文 / EN</button>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
+        <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
+    <nav class="ed-mobile-drawer" id="edMobileDrawer" aria-label="Mobile navigation">
+      <div class="ed-mobile-drawer-inner">
+        <a href="../index.html" data-i18n-zh="课程总览" data-i18n-en="Overview">课程总览</a>
+        <a href="../index.html#{esc(lid)}" class="active" data-spa-lesson-link data-i18n-zh="交互式课程与 Python 沙盒" data-i18n-en="Interactive Lesson &amp; Python Lab">交互式课程与 Python 沙盒</a>
+        <a href="../lab/index.html" data-lab-link data-i18n-zh="量化实盘实验室" data-i18n-en="Quant Research Lab">量化实盘实验室</a>
+        <a href="../en/index.html" data-i18n-zh="英文精讲" data-i18n-en="English Hub">英文精讲</a>
+        <a href="../legal/disclaimer.html" data-i18n-zh="免责声明" data-i18n-en="Disclaimer">免责声明</a>
+      </div>
+    </nav>
   </header>
 
   <main class="ed-main-narrow">
@@ -365,6 +435,16 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         <a class="ed-btn ed-btn-primary" href="../index.html#{esc(lid)}" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
         {deepdive_cta}
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
+      </div>
+      <div class="ed-utility-strip">
+        <button type="button" class="ed-utility-btn" id="edShareLessonBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span data-i18n-zh="复制分享链接" data-i18n-en="Copy Share Link">复制分享链接</span>
+        </button>
+        <a class="ed-utility-btn" href="{REPO_URL}" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n-zh="GitHub Star 开源仓库" data-i18n-en="Star on GitHub">GitHub Star 开源仓库</span>
+        </a>
       </div>
     </article>{dojo_mount_html}
 
@@ -481,14 +561,39 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
 
     course_ld = {
         "@context": "https://schema.org",
-        "@type": "Course",
-        "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum",
-        "description": f"Open-source 10-module, {total_lessons}-lesson quantitative finance curriculum with Pyodide browser Python execution and deterministic Quant MCP server for humans and AI Agents.",
-        "url": f"{BASE_URL}/en/",
-        "inLanguage": ["en", "zh-CN"],
-        "license": "https://opensource.org/licenses/MIT",
-        "isAccessibleForFree": True,
-        "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": REPO_URL},
+        "@graph": [
+            {
+                "@type": "Course",
+                "name": "InvestLearning: Open-Source Quantitative Finance & Engineering Curriculum",
+                "description": f"Open-source 10-module, {total_lessons}-lesson quantitative finance curriculum with Pyodide browser Python execution and deterministic Quant MCP server for humans and AI Agents.",
+                "url": f"{BASE_URL}/en/",
+                "inLanguage": ["en", "zh-CN"],
+                "license": "https://opensource.org/licenses/MIT",
+                "isAccessibleForFree": True,
+                "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": REPO_URL},
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "How can engineers and AI agents use InvestLearning?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Engineers can study 46 interactive lessons with browser Pyodide Python execution and a 20-year FRED Quant Lab; AI agents can connect to six deterministic Quant MCP tools via npx -y investlearning-mcp."
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Are the curriculum and local Quant MCP server free?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. All 10 modules, 46 lessons, browser Pyodide sandboxes, FRED Quant Lab, and local stdio Quant MCP server are permanently open-source under the MIT License."
+                        },
+                    },
+                ],
+            },
+        ],
     }
 
     page_html = f"""<!DOCTYPE html>
@@ -501,6 +606,8 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <link rel="canonical" href="{BASE_URL}/en/">
   <link rel="alternate" hreflang="en" href="{BASE_URL}/en/">
   <link rel="alternate" hreflang="zh-CN" href="{BASE_URL}/">
+  <link rel="alternate" hreflang="x-default" href="{BASE_URL}/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
@@ -509,8 +616,12 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <meta property="og:image" content="{BASE_URL}/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InvestLearning Open-Source Quantitative Finance Curriculum">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InvestLearning | Quantitative Finance Curriculum &amp; Quant MCP Server">
+  <meta name="twitter:description" content="10 modules, {total_lessons} lessons, browser Pyodide Python lab, live FRED macro feed, and deterministic Quant MCP server.">
   <meta name="twitter:image" content="{BASE_URL}/assets/og/home-en.png">
+  <meta name="twitter:image:alt" content="InvestLearning Open-Source Quantitative Finance Curriculum">
   {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
   <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">
@@ -566,6 +677,16 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
           <a class="ed-btn ed-btn-primary" href="../lab/index.html">Open Quant &amp; Crisis Lab</a>
           <a class="ed-btn" href="#deepdives">Read 10 English Deep Dives</a>
           <a class="ed-btn" href="#mcp">Connect Quant MCP</a>
+        </div>
+        <div class="ed-utility-strip">
+          <a class="ed-utility-btn" href="{REPO_URL}" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Star on GitHub</span>
+          </a>
+          <button type="button" class="ed-utility-btn" id="enCopyShareBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Copy Share Link</span>
+          </button>
         </div>
       </div>
 
@@ -853,6 +974,17 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
               window.investTrack('mcp_snippet_copied', {{ tab: activeSnippet }});
             }}
             setTimeout(function() {{ copyBtn.textContent = 'Copy'; }}, 1800);
+          }}).catch(function() {{}});
+        }});
+      }}
+
+      var enShareBtn = document.getElementById('enCopyShareBtn');
+      if (enShareBtn) {{
+        enShareBtn.addEventListener('click', function() {{
+          var lbl = enShareBtn.querySelector('span');
+          navigator.clipboard.writeText(window.location.href).then(function() {{
+            if (lbl) lbl.textContent = 'Link Copied';
+            setTimeout(function() {{ if (lbl) lbl.textContent = 'Copy Share Link'; }}, 1600);
           }}).catch(function() {{}});
         }});
       }}
