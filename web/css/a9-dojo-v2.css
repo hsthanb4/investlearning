@@ -92,6 +92,8 @@ html[data-locale="zh"] .i18n-en-only {
   font-family: var(--font-sans, "Geist", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .a9v2 *,
