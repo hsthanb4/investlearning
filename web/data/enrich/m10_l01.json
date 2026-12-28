@@ -5,7 +5,7 @@
   "title_zh": "回测前视偏差与幸存者偏差审计",
   "feynman": {
     "hook_question": "回测年化翻倍，为何一实盘就亏？",
-    "everyday_scene": "打牌时偷看别人底牌，当然容易赢；复盘时又删掉输局，只留赢局。真上桌既看不到底牌，输局也躲不掉。这里的翻倍只是修辞例子，不是统计结论；真正要查的是数据当时能不能拿到、样本有没有被挑过。",
+    "everyday_scene": "打牌时偷看别人底牌，当然容易赢；复盘时又删掉输局，只留赢局。真上桌既看不到底牌，输局也躲不掉。这里的翻倍只是修辞例子，不是统计结论，更不是说95%的翻倍回测都会实盘亏损；真正要查的是数据当时能不能拿到、样本有没有被挑过。",
     "jargon_bridge": [
       {
         "plain": "偷看底牌",
@@ -85,7 +85,7 @@
         "成交规则预先声明：信息在盘后公布则最早下一交易日开盘成交；盘中信息须加数据延迟后按下一可成交价或成交量加权均价成交。不得用信号当日收盘价回填盘后才知道的信息",
         "代码扫描只能标记可疑的未来索引、负滞后和全样本标准化，不能证明语义上的时点正确；最终须抽查原始文件时间、数据库版本、指数名单和公司行动记录"
       ],
-      "metrics_threshold": "绿灯：时点审计全过、退市与公司行动完整、成交时点可执行。红灯：任一未来数据、幸存者样本、事后挑参数或无法解释的时间戳。去膨胀夏普比率DSR必须同时报告观测夏普、跨试验夏普估计方差、试验次数、收益频率、样本长度、偏度、峰度和概率门槛。教学例：试验100次、日收益、样本756个交易日、观测日夏普0.12（年化约1.90）、跨试验夏普方差0.0004、偏度-0.5、峰度6（非超额口径），由试验次数与方差推导的零假设基准夏普约0.0506，DSR概率约96.7%；晋升门槛为DSR概率至少95%。"
+      "metrics_threshold": "绿灯：时点审计全过、退市与公司行动完整、成交时点可执行。红灯：任一未来数据、幸存者样本、事后挑参数或无法解释的时间戳。去膨胀夏普比率DSR公式：先算零假设基准夏普SR0=√V×[(1-γ)Φ⁻¹(1-1/N)+γΦ⁻¹(1-1/(Ne))]，其中V为跨试验夏普估计方差，N为试验次数，γ≈0.5772为欧拉常数，Φ为标准正态累积分布；再算DSR=Φ[(SR-SR0)√(T-1)/√(1-偏度×SR+((峰度-1)/4)×SR²)]，其中SR为观测夏普，T为样本观测数，偏度与峰度按同一收益频率计算，峰度须注明非超额口径。教学例：N=100次试验、日收益、T=756个交易日、SR=0.12（年化约1.90）、V=0.0004、偏度=-0.5、非超额峰度=6，得SR0≈0.0506，DSR概率约96.7%；晋升门槛为DSR概率至少95%，且必须同时报告上述全部输入。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -426,7 +426,7 @@
     "title": "Backtest Lookahead & Survivorship Bias Audits",
     "feynman": {
       "hook_question": "Backtest doubles yearly. Why does live trading bleed?",
-      "everyday_scene": "At poker, peeking at everyone else's cards makes winning easy. Then you delete losing hands from review and keep only wins. At a real table, you cannot see the cards and cannot dodge losses. Doubling here is a rhetorical example, not a statistical claim; the real audit asks whether data were available then and whether the sample was cherry-picked.",
+      "everyday_scene": "At poker, peeking at everyone else's cards makes winning easy. Then you delete losing hands from review and keep only wins. At a real table, you cannot see the cards and cannot dodge losses. Doubling here is a rhetorical example, not a statistical claim and not a claim that 95% of doubling backtests lose live; the real audit asks whether data were available then and whether the sample was cherry-picked.",
       "jargon_bridge": [
         {
           "plain": "Peeking at cards",
@@ -506,7 +506,7 @@
           "Declare execution in advance: information released after the close trades no earlier than next session open; intraday information adds data latency and executes at the next tradable price or volume-weighted average price. Never fill after-close information at that day's close",
           "Code scanners can flag suspicious future indexing, negative lags, and full-sample standardization, but cannot prove semantic point-in-time correctness. Final audit samples original filing times, database vintages, index lists, and corporate-action records"
         ],
-        "metrics_threshold": "Green: point-in-time audit passes, delistings and corporate actions are complete, and execution timing is tradable. Red: any future data, survivorship-only sample, after-the-fact parameter selection, or unexplained timestamp. Deflated Sharpe Ratio reporting must state observed Sharpe, cross-trial Sharpe-estimate variance, number of trials, return frequency, sample length, skewness, kurtosis, and probability threshold. Teaching example: 100 trials, daily returns, 756 trading days, observed daily Sharpe 0.12 (about 1.90 annualized), cross-trial Sharpe variance 0.0004, skewness -0.5, kurtosis 6 on a non-excess basis, null benchmark Sharpe about 0.0506 derived from trial count and variance, and DSR probability about 96.7%. Promotion requires DSR probability of at least 95%."
+        "metrics_threshold": "Green: point-in-time audit passes, delistings and corporate actions are complete, and execution timing is tradable. Red: any future data, survivorship-only sample, after-the-fact parameter selection, or unexplained timestamp. Deflated Sharpe Ratio formula: first compute the null benchmark Sharpe SR0 = sqrt(V) x [(1 - gamma) x Phi^-1(1 - 1/N) + gamma x Phi^-1(1 - 1/(N x e))], where V is cross-trial variance of Sharpe estimates, N is the number of trials, gamma is Euler's constant at about 0.5772, and Phi is the standard normal cumulative distribution. Then compute DSR = Phi[(SR - SR0) x sqrt(T - 1) / sqrt(1 - skewness x SR + ((kurtosis - 1)/4) x SR^2)], where SR is observed Sharpe, T is the number of return observations, and skewness and kurtosis use the same return frequency, with kurtosis stated on a non-excess basis. Teaching example: N = 100 trials, daily returns, T = 756 trading days, SR = 0.12 (about 1.90 annualized), V = 0.0004, skewness = -0.5, and non-excess kurtosis = 6, giving SR0 of about 0.0506 and DSR probability of about 96.7%. Promotion requires DSR probability of at least 95%, with every input reported."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
