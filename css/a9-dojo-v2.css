@@ -87,6 +87,8 @@ html[data-locale="zh"] .i18n-en-only {
   box-sizing: border-box;
   max-width: 100%;
   overflow-x: hidden;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   font-family: var(--font-sans, "Geist", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
