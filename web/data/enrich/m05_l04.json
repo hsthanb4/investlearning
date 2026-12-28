@@ -29,7 +29,7 @@
     "archetype": "barbell_stress",
     "title": "拖动看回测如何注水",
     "subtitle": "拖偷看程度与隔离强度，看虚高如何消失",
-    "output_label": "回测虚高程度(下限0)",
+    "output_label": "回测虚增偏差风险",
     "output_unit": "%",
     "sliders": [
       {
@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "回测完美先怀疑偷答案。",
     "plain_intuition": "金融标签时间重叠，随机切分等于偷看。须净化重叠样本、设冷却期，滚动向前验证。",
-    "metaphor": "学生考试前偷看了答案，模拟考满分，真考场换新题立刻现形。更隐蔽的是题目互相重叠，背过周一题，周五题答案也露了。防偷看，要把重叠题全撕掉再隔离。"
+    "metaphor": "过拟合回测就像考前偷看答案的模拟满分，进真考场换新题立刻露馅。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -305,7 +305,7 @@
       "lesson_summary": "先净化偷答案再实盘，哑铃纪律赢过神回测重仓。",
       "historical_event": "2010年代机器学习回测神话破灭",
       "period": "2010年代",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "机器学习多因子模型、三重屏障标签与净化滚动前推验证",
       "what_actually_happened": "先净化偷答案再实盘，哑铃纪律赢过神回测重仓。",
       "archetypes": {
         "core": {
@@ -450,7 +450,7 @@
       "archetype": "barbell_stress",
       "title": "Drag to see backtests get watered down",
       "subtitle": "Drag peeking and quarantine strength to watch inflation vanish",
-      "output_label": "Backtest inflation (floor 0)",
+      "output_label": "Backtest inflation bias risk",
       "output_unit": "%",
       "sliders": [
         {
@@ -735,7 +735,7 @@
         "lesson_summary": "Purge the cheating before going live: barbell discipline beats miracle-backtest bets.",
         "historical_event": "2010s machine-learning backtest myth collapses",
         "period": "2010s",
-        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "asset_focus": "ML multi-factor synthesis, triple-barrier labeling, and purged walk-forward CV",
         "what_actually_happened": "Purge the cheating before going live: barbell discipline beats miracle-backtest bets.",
         "archetypes": {
           "core": {

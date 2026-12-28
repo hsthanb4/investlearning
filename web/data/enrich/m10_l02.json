@@ -29,7 +29,7 @@
     "archetype": "barbell_stress",
     "title": "摩擦吃利润压力秤",
     "subtitle": "剩余本金=(1-单次成本)^换手次数",
-    "output_label": "一年摩擦损耗",
+    "output_label": "年度摩擦成本损耗",
     "output_unit": "%",
     "sliders": [
       {
@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "先扣摩擦，再谈策略收益。",
     "plain_intuition": "回测若假设按屏幕价足额成交且零成本，利润多半是假的；真实成交有税费、滑点、排队和封板买不到。",
-    "metaphor": "你开小店天天进货出货，每过一次桥都交过路费，还总被排队的人挤贵几毛。货没卖错，路费交太多，一年下来利润全喂了桥。"
+    "metaphor": "选股收益是货款，高频换手交的税费滑点是过桥费。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -93,7 +93,7 @@
         "预期收益至少为往返总摩擦3倍才出手；小单先检查最低佣金是否把实际费率推高，涨停封板、停牌或队列位置无法确认时不假设成交",
         "只试流动性充足且价差小的标的，订单不超过20日平均成交量5%、单根K线参与率不超过10%；部分成交后按实际持仓重新计算风险，不追补至原计划仓位"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，不用杠杆，不用未确认借券做空。",
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，单股下单≤20日均量5%且单根K线参与率≤10%，不用杠杆与未确认借券做空。",
       "invalidation": "扣真实费用、价差与冲击后样本外收益转负，或实际滑点连续20笔超过模型预测两倍，立即停用并重新校准。"
     }
   },
@@ -305,7 +305,7 @@
       "lesson_summary": "扣掉摩擦还赚钱的策略，才配谈复利。",
       "historical_event": "A股印花税与五元佣金门槛下的换手账本",
       "period": "2024",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "A股显性税费、冲击滑点与撮合仿真",
       "what_actually_happened": "扣掉摩擦还赚钱的策略，才配谈复利。",
       "archetypes": {
         "core": {
@@ -450,7 +450,7 @@
       "archetype": "barbell_stress",
       "title": "Friction Eats Profit Gauge",
       "subtitle": "Remaining capital = (1 - cost) ^ turnover",
-      "output_label": "One-year friction loss",
+      "output_label": "Annual friction cost loss",
       "output_unit": "%",
       "sliders": [
         {
@@ -514,7 +514,7 @@
           "Act only when expected return is at least three times round-trip total friction. Check whether minimum commission raises the effective rate on small orders, and never assume fills during limit-up locks, halts, or unverifiable queue positions",
           "Trade only liquid, tight-spread names. Cap orders at 5% of 20-day average volume and 10% participation in any single bar; after a partial fill, recalculate risk from the actual position instead of chasing the original target"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. No leverage and no shorting with unconfirmed borrow.",
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth, with orders capped at 5% of 20-day average volume and 10% single-bar participation. No leverage and no shorting with unconfirmed borrow.",
         "invalidation": "Stop and recalibrate if out-of-sample return turns negative after real fees, spread, and impact, or if realized slippage exceeds twice model prediction for 20 consecutive trades."
       }
     },
@@ -726,7 +726,7 @@
         "lesson_summary": "Only strategies profitable after friction deserve compounding.",
         "historical_event": "A-share stamp tax and minimum commission turnover math",
         "period": "2024",
-        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "asset_focus": "Explicit fees, market-impact slippage & fill simulation",
         "what_actually_happened": "Only strategies profitable after friction deserve compounding.",
         "archetypes": {
           "core": {

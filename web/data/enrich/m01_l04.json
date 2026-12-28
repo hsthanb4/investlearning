@@ -63,12 +63,12 @@
         "note": "美元5%无风险收益，外资无差别提款"
       },
       {
-        "label": "1997泰铢风暴",
+        "label": "2020美元走弱回流期",
         "values": {
-          "s1": 80,
-          "s2": -95
+          "s1": -70,
+          "s2": 75
         },
-        "note": "死守固定汇率外债高企，储备耗尽崩盘"
+        "note": "美联储零利率叠加美元走弱、本币稳健，全球外资加速流入新兴市场核心资产"
       }
     ]
   },
@@ -93,7 +93,7 @@
         "红灯末期仅当美元兑人民币连续10个交易日不再创新高、离岸在岸价差收窄至150个基点以内时，用投机仓最多10个百分点分批承接被外资砸出折价的核心资产",
         "利差由<-150bp收窄至>-100bp、DXY跌破103且人民币中间价偏离收窄时，用投机仓最多10个百分点博外资回流反弹"
       ],
-      "risk_cap": "单笔止损不超总净值1.5%，现货分批，期权只买限定亏损",
+      "risk_cap": "单笔跨市场折价承接或回流博弈最大亏损≤总净值1.5%，组合总热度≤6%；汇率未企稳前严禁杠杆抄底。",
       "invalidation": "美元兑人民币突破7.35、DXY突破107、离岸价弱于在岸超过500个基点，或利差重新跌破-200bp，立即退出投机仓并回到红灯权重"
     }
   },
@@ -117,8 +117,8 @@
     },
     {
       "id": "m01_l04_c3",
-      "item": "盯北向资金流向",
-      "threshold": "连5日流出回避"
+      "item": "盯陆股通成交与汇差代理",
+      "threshold": "离岸弱于在岸超300bp警戒"
     },
     {
       "id": "m01_l04_c4",
@@ -291,21 +291,21 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "继续空仓等更低",
-            "detail": "继续空仓等更低",
-            "return_pct": -6.0,
-            "drawdown_pct": 2.0,
-            "feedback": "踏空回流主升段"
+            "label": "逆势加杠杆做空本币与白马",
+            "detail": "逆势加杠杆做空本币与白马",
+            "return_pct": -13.0,
+            "drawdown_pct": 19.0,
+            "feedback": "利差拐点已现，逆势做空被外资回流轧空"
           }
         ]
       }
     ],
     "reveal": {
-      "real_event": "利差倒挂与贬值期外资提款机杀跌及回流反弹",
+      "real_event": "2022至2024年中美利差深度倒挂期外资提款机杀跌与防御轮动",
       "lesson_summary": "躲提款机守防御、利差见顶再进攻的哑铃纪律赢过情绪抄底。",
-      "historical_event": "利差倒挂与贬值期外资提款机杀跌及回流反弹",
-      "period": "1997",
-      "asset_focus": "多资产组合与核心风控标的",
+      "historical_event": "2022至2024年中美利差深度倒挂期外资提款机杀跌与防御轮动",
+      "period": "2022–2024",
+      "asset_focus": "外资重仓核心股、低外资高股息防御资产与汇率利差代理",
       "what_actually_happened": "躲提款机守防御、利差见顶再进攻的哑铃纪律赢过情绪抄底。",
       "archetypes": {
         "core": {
@@ -368,7 +368,7 @@
   "flashcards": [
     {
       "id": "m01_l04_fc1",
-      "front": "北向连日流出白马阴跌，怎么办？",
+      "front": "离岸汇差扩大超300bp且白马阴跌，怎么办？",
       "back_answer": "提款机杀跌，躲高外资占比股。",
       "back_mnemonic": "贬值期躲提款机",
       "back_action": "底仓切高股息防御板块"
@@ -444,7 +444,7 @@
           "role": "Foreigners sell their most liquid core holdings to withdraw dollars, whatever the quality"
         }
       ],
-      "mnemonic": "When dollar yields climb, foreign bids decline"
+      "mnemonic": "Money flows uphill in yield; when carry reverses, liquidity turns into an ATM."
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -484,12 +484,12 @@
           "note": "Five percent risk-free dollars trigger indiscriminate foreign withdrawals"
         },
         {
-          "label": "1997 Thai baht storm",
+          "label": "2020 weak-dollar inflow phase",
           "values": {
-            "s1": 80,
-            "s2": -95
+            "s1": -70,
+            "s2": 75
           },
-          "note": "A defended peg plus heavy foreign debt drained reserves into collapse"
+          "note": "Zero Fed rates, softer dollar, and steady local FX draw global inflows back into core assets"
         }
       ]
     },
@@ -514,7 +514,7 @@
           "Late in a Red regime, allocate at most 10 percentage points of the tactical sleeve to discounted core assets only after USD/CNY makes no new high for 10 consecutive sessions and the offshore-onshore spread narrows inside 150 pips",
           "Allocate at most 10 percentage points to a foreign-return rebound only after the spread narrows from below -150 basis points to above -100 basis points, DXY falls below 103, and the CNY fixing deviation narrows"
         ],
-        "risk_cap": "Max loss 1.5% of net worth per trade; scale spot, buy only defined-loss options",
+        "risk_cap": "Cap max loss at 1.5% of net worth per FX-reversal trade and 6% portfolio heat; never average down with leverage while currency pressure is still accelerating.",
         "invalidation": "Exit tactical positions and return to Red weights if USD/CNY breaks above 7.35, DXY breaks above 107, offshore CNY trades more than 500 pips weaker than onshore CNY, or the spread falls back below -200 basis points"
       }
     },
@@ -538,8 +538,8 @@
       },
       {
         "id": "m01_l04_c3",
-        "item": "Track northbound flows",
-        "threshold": "Avoid after five outflow days"
+        "item": "Track Stock Connect & CNH-CNY proxies",
+        "threshold": "Alert if CNH >300 pips weaker"
       },
       {
         "id": "m01_l04_c4",
@@ -712,21 +712,21 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Stay in cash waiting for lower",
-              "detail": "Stay in cash waiting for lower",
-              "return_pct": -6.0,
-              "drawdown_pct": 2.0,
-              "feedback": "You missed the return-flow main leg"
+              "label": "Levered short against local FX and core equities",
+              "detail": "Levered short against local FX and core equities",
+              "return_pct": -13.0,
+              "drawdown_pct": 19.0,
+              "feedback": "The rate-gap inflection arrived and return inflows squeezed your short"
             }
           ]
         }
       ],
       "reveal": {
-        "real_event": "Foreign cash-raising selling during rate inversion and depreciation, then the return-flow rebound",
+        "real_event": "2022-2024 China-US rate inversion foreign-ATM selloff and defensive rotation",
         "lesson_summary": "Barbell discipline avoiding foreign selling, defending, then attacking at the gap peak beat emotional dip-buying.",
-        "historical_event": "Foreign cash-raising selling during rate inversion and depreciation, then the return-flow rebound",
-        "period": "1997",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "historical_event": "2022-2024 China-US rate inversion foreign-ATM selloff and defensive rotation",
+        "period": "2022-2024",
+        "asset_focus": "Foreign-held core equities, high-dividend defensives, and FX-spread proxies",
         "what_actually_happened": "Barbell discipline avoiding foreign selling, defending, then attacking at the gap peak beat emotional dip-buying.",
         "archetypes": {
           "core": {
@@ -789,7 +789,7 @@
     "flashcards": [
       {
         "id": "m01_l04_fc1",
-        "front": "Northbound outflows for days, blue chips sliding. Now what?",
+        "front": "CNH-CNY spread widens >300 pips and blue chips slide. Now what?",
         "back_answer": "Foreigners are selling for cash. Dodge high-foreign-ownership stocks.",
         "back_mnemonic": "Do not catch foreign selling",
         "back_action": "Switch core to high-dividend defensives"

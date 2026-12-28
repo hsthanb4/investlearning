@@ -23,7 +23,7 @@
         "role": "货币基金等合格对手方把现金隔夜停泊在美联储。ON RRP下降只表示这部分现金离开该工具，可能进入国库券、回购市场或银行存款，不能自动等同于买入股票"
       }
     ],
-    "mnemonic": "总量减两池，活钱看渠里"
+    "mnemonic": "总量减两池，活钱看渠里；口号喊得响，脉冲才是真"
   },
   "interactive_toy": {
     "archetype": "reservoir_flow",
@@ -60,7 +60,7 @@
           "s1": 95,
           "s2": -60
         },
-        "note": "总资产数月4.2万亿冲近9万亿，活钱泛滥推估值"
+        "note": "总资产数月内从4.2万亿跳至7万亿（2022年逼近9万亿），活钱泛滥推高估值"
       },
       {
         "label": "2023逆回购泄洪",
@@ -74,7 +74,7 @@
   },
   "tldr_a9": {
     "hook": "扩表不等于放水，净活钱才推资产",
-    "plain_intuition": "总资产减财政存款、减逆回购，剩下的准备金才是能进市场的真钱。看4周变化速度：脉冲转正可加仓，转负先降风险。",
+    "plain_intuition": "美联储总资产减去财政部TGA与隔夜逆回购ON RRP，得到市场净流动性代理指标，再对照银行准备金看4周变化脉冲：脉冲转正可加仓，转负先降风险。",
     "metaphor": "水库再满，水被两坑截住，田里照样旱。"
   },
   "barbell_playbook": {
@@ -189,11 +189,11 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "清仓等崩盘再抄底",
-            "detail": "清仓等崩盘再抄底",
-            "return_pct": -8.0,
-            "drawdown_pct": 2.0,
-            "feedback": "踏空整段反弹，口号误导判断"
+            "label": "听信缩表口号重仓做空纳指",
+            "detail": "听信缩表口号重仓做空纳指",
+            "return_pct": -11.0,
+            "drawdown_pct": 16.0,
+            "feedback": "被缩表口号误导，在逆回购泄洪期被轧空"
           }
         ]
       },
@@ -305,7 +305,7 @@
       "lesson_summary": "盯净活钱脉冲的哑铃纪律，赢过听口号的情绪重仓。",
       "historical_event": "2023年美联储缩表期逆回购泄洪驱动的股市反弹",
       "period": "2023",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "美股大盘指数、纳斯达克成长股与短债现金缓冲",
       "what_actually_happened": "盯净活钱脉冲的哑铃纪律，赢过听口号的情绪重仓。",
       "archetypes": {
         "core": {
@@ -384,8 +384,8 @@
       "id": "m01_l01_fc3",
       "front": "准备金跌破3万亿意味着？",
       "back_answer": "银行间水位告警，降风险。",
-      "back_mnemonic": "总水减两坑",
-      "back_action": "底仓降至60%，停加仓"
+      "back_mnemonic": "准备金三万亿是红线",
+      "back_action": "底仓降至60%，暂停新加仓"
     }
   ],
   "comic_panel": {
@@ -450,7 +450,7 @@
           "role": "Money funds and other eligible counterparties park cash overnight at the Federal Reserve. Falling ON RRP use means cash left that facility for Treasury bills, repo markets, or bank deposits; it does not automatically mean equities were bought"
         }
       ],
-      "mnemonic": "Total less two pools; watch the canal."
+      "mnemonic": "Balance sheets make headlines; net liquidity moves prices."
     },
     "interactive_toy": {
       "archetype": "reservoir_flow",
@@ -487,7 +487,7 @@
             "s1": 95,
             "s2": -60
           },
-          "note": "Assets surged from $4.2T toward $9T, flooding valuations"
+          "note": "Assets jumped from $4.2T to $7T+ in months (near $9T by 2022), flooding valuations"
         },
         {
           "label": "2023 reverse-repo release",
@@ -501,7 +501,7 @@
     },
     "tldr_a9": {
       "hook": "Balance-sheet growth is not liquidity. Net live cash lifts assets.",
-      "plain_intuition": "Subtract the TGA and ON RRP from total assets. The remaining reserves are the money that can reach markets. Watch the four-week impulse: positive means add risk, negative means cut it.",
+      "plain_intuition": "Subtract TGA and ON RRP from Fed total assets to track the market net-liquidity proxy alongside bank reserves. Watch the four-week impulse: positive tilts offense, negative triggers defense.",
       "metaphor": "A full reservoir means nothing if two dams trap the water."
     },
     "barbell_playbook": {
@@ -616,11 +616,11 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Sell everything and wait for a crash",
-              "detail": "Sell everything and wait for a crash",
-              "return_pct": -8.0,
-              "drawdown_pct": 2.0,
-              "feedback": "You missed the rally by trading the slogan"
+              "label": "Heavy Nasdaq short on QT headlines",
+              "detail": "Heavy Nasdaq short on QT headlines",
+              "return_pct": -11.0,
+              "drawdown_pct": 16.0,
+              "feedback": "Trading the QT slogan got you squeezed by reverse-repo drainage"
             }
           ]
         },
@@ -732,7 +732,7 @@
         "lesson_summary": "Barbell discipline tracking net-cash impulse beat emotional sizing based on headlines.",
         "historical_event": "The 2023 stock rally driven by reverse-repo drainage during Fed QT",
         "period": "2023",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "US broad equities, Nasdaq growth, and T-bill cash buffers",
         "what_actually_happened": "Barbell discipline tracking net-cash impulse beat emotional sizing based on headlines.",
         "archetypes": {
           "core": {

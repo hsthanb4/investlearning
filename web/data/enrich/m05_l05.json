@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "先看天，再押领跑。",
     "plain_intuition": "剔除近1月选12月领跑者，同时大盘跌破200日线就清仓切国债，双过滤防崩。",
-    "metaphor": "赛马时押跑在最前面的马，通常还能领先。但先看天气：暴雨洪水来了，领跑的马也会摔。老手先看天，天晴押领跑，天变立刻离场去棚里避雨。"
+    "metaphor": "双动量就是先看天气、再押领跑马，起风下雨立刻进棚避雨。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -98,10 +98,10 @@
     }
   },
   "war_story": {
-    "title": "2008动量崩溃与双动量",
-    "year": "2008",
-    "signal_on_tape": "领跑龙头领跌补跌，纯动量单月回撤超50%。",
-    "turning_point": "双动量全程空仓持国债避开股灾，牛市再自动捕获主升。",
+    "title": "2008–2009动量崩溃与双动量过滤",
+    "year": "2008–2009",
+    "signal_on_tape": "2008年熊市拖累只做多动量腰斩；2009年3至5月熊市急反弹更让多空动量空头腿遭暴轧、单季重挫超七成。",
+    "turning_point": "只做多双动量借时序过滤在熊市切入短期国债显著控回撤，且无空头腿免遭急反弹挤压。",
     "a9_takeaway": "不看天的动量，熊市必崩。"
   },
   "a9_checklist": [
@@ -291,11 +291,11 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "继续躲国债不敢回",
-            "detail": "继续躲国债不敢回",
-            "return_pct": 1.0,
-            "drawdown_pct": 1.0,
-            "feedback": "避雨太久，错过牛市。"
+            "label": "不信牛市重启，重仓做空新领跑龙头",
+            "detail": "不信牛市重启，重仓做空新领跑龙头",
+            "return_pct": -18.0,
+            "drawdown_pct": 24.0,
+            "feedback": "趋势翻多还逆势做空领跑者，被主升浪狠狠轧空。"
           }
         ]
       }
@@ -305,7 +305,7 @@
       "lesson_summary": "先看天再押领跑，双过滤让回撤收窄一半以上。",
       "historical_event": "2008年大熊市双动量避险",
       "period": "2008",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "跨资产ETF双动量轮动、12-1截面动量与短期国债避险切换",
       "what_actually_happened": "先看天再押领跑，双过滤让回撤收窄一半以上。",
       "archetypes": {
         "core": {
@@ -354,15 +354,15 @@
     },
     {
       "id": "m05_l05_q3",
-      "scenario": "纯动量熊市为何崩？",
+      "scenario": "多空动量策略为何在熊市急反弹时发生剧烈动量崩溃？",
       "options": [
         "运气差",
-        "领跑领跌补跌",
+        "做空落后者遭急反弹暴轧",
         "太分散",
-        "太集中"
+        "持仓成本低"
       ],
       "correct_index": 1,
-      "explanation": "动量崩溃单月可超50%。"
+      "explanation": "熊市见底急反弹时，前期超跌落后者报复性飙升，剧烈挤压纯多空动量的空头腿。"
     }
   ],
   "flashcards": [
@@ -519,10 +519,10 @@
       }
     },
     "war_story": {
-      "title": "2008 momentum crash and dual momentum",
-      "year": "2008",
-      "signal_on_tape": "Former leaders led the decline and caught down hardest; pure momentum drew down over 50% in a month.",
-      "turning_point": "Dual momentum sat in Treasuries through the crash, then automatically captured the next bull market's main advance.",
+      "title": "2008-2009 momentum crash and dual-momentum filter",
+      "year": "2008-2009",
+      "signal_on_tape": "The 2008 bear market halved unfiltered long momentum, and the March-May 2009 rebound squeezed long-short momentum shorts for over 70%.",
+      "turning_point": "Long-only dual momentum rotated into T-bills via time-series filtering in 2008 and carried no short leg to be squeezed in 2009.",
       "a9_takeaway": "Momentum that ignores weather crashes in bear markets."
     },
     "a9_checklist": [
@@ -720,11 +720,11 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Stay hiding in Treasuries",
-              "detail": "Stay hiding in Treasuries",
-              "return_pct": 1.0,
-              "drawdown_pct": 1.0,
-              "feedback": "Sheltering too long misses the bull market.",
+              "label": "Doubt the bull restart and heavily short new leaders",
+              "detail": "Doubt the bull restart and heavily short new leaders",
+              "return_pct": -18.0,
+              "drawdown_pct": 24.0,
+              "feedback": "Shorting fresh leaders after trend turns positive gets violently squeezed.",
               "bias_tag": "Chasing and holding losers"
             }
           ]
@@ -735,7 +735,7 @@
         "lesson_summary": "Read the weather before backing leaders; two filters cut drawdowns by more than half.",
         "historical_event": "2008 bear market dual-momentum defense",
         "period": "2008",
-        "asset_focus": "Multi-asset portfolios and core risk controls",
+        "asset_focus": "Cross-asset ETF dual momentum, 12-1 ranking, and short T-bill shelter",
         "what_actually_happened": "Read the weather before backing leaders; two filters cut drawdowns by more than half.",
         "archetypes": {
           "core": {
@@ -784,15 +784,15 @@
       },
       {
         "id": "m05_l05_q3",
-        "scenario": "Why does pure momentum crash in bear markets?",
+        "scenario": "Why do long-short momentum strategies suffer violent crashes in bear-market rebounds?",
         "options": [
           "Bad luck",
-          "Leaders lead the decline",
+          "Beaten-down losers surge and squeeze the short leg",
           "Too diversified",
-          "Too concentrated"
+          "Low trading fees"
         ],
         "correct_index": 1,
-        "explanation": "Momentum crashes can exceed 50% in a month."
+        "explanation": "In sharp post-crash rebounds (like spring 2009), oversold losers skyrocket and violently squeeze the short leg of WML momentum."
       }
     ],
     "flashcards": [

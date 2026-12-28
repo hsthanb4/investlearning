@@ -73,7 +73,7 @@
     ]
   },
   "tldr_a9": {
-    "hook": "VIX是别人恐惧的量化刻度尺。",
+    "hook": "VIX是市场给未来30天波动开的价码。",
     "plain_intuition": "虚值看跌常年溢价形成偏斜；VIX跌破13警惕贪婪买保险，飙破35-40分批抄底宽基。",
     "metaphor": "VIX像台风警报，警报最响时菜价最离谱、机会最大。"
   },
@@ -137,7 +137,7 @@
     },
     {
       "retail_trap": "把VIX当方向预测工具",
-      "a9_lens": "它是保险价格温度计非预言"
+      "a9_lens": "它是30天隐波定价刻度，非方向预言"
     }
   ],
   "playable_case": {
@@ -305,7 +305,7 @@
       "lesson_summary": "低恐慌买保险、高恐慌分批抄底，胜过贪婪裸奔与恐慌割肉。",
       "historical_event": "1987股灾偏斜诞生与历次VIX破38黄金坑",
       "period": "1987",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "SPX/宽基ETF期权偏斜与VIX周期",
       "what_actually_happened": "低恐慌买保险、高恐慌分批抄底，胜过贪婪裸奔与恐慌割肉。",
       "archetypes": {
         "core": {
@@ -350,7 +350,7 @@
         "无视"
       ],
       "correct_index": 1,
-      "explanation": "恐慌极值黄金坑，历史胜率极高分批买。"
+      "explanation": "极端高波区应按预注册分批与现金纪律评估宽基，而非恐慌割肉或一次梭哈。"
     },
     {
       "id": "m08_l04_q3",
@@ -494,7 +494,7 @@
       ]
     },
     "tldr_a9": {
-      "hook": "VIX is the quantified ruler of other people fear.",
+      "hook": "VIX is the market's priced 30-day volatility ruler.",
       "plain_intuition": "Out-of-the-money puts carry permanent premium, forming skew; VIX below 13 warns of greed, buy insurance; VIX above 35-40, buy broad core in tranches.",
       "metaphor": "VIX is a typhoon alarm: loudest alarm, most absurd prices, biggest opportunity."
     },
@@ -558,7 +558,7 @@
       },
       {
         "retail_trap": "Treating VIX as direction predictor",
-        "a9_lens": "It is an insurance price thermometer, not prophecy"
+        "a9_lens": "It measures 30-day priced volatility, not directional prophecy"
       }
     ],
     "playable_case": {
@@ -735,7 +735,7 @@
         "lesson_summary": "Buy insurance at low panic, buy tranches at high panic; beats naked greed and panic selling.",
         "historical_event": "1987 crash births skew; repeated VIX above 38 panic bottoms",
         "period": "1987",
-        "asset_focus": "Multi-asset portfolio and core risk assets",
+        "asset_focus": "SPX/broad ETF skew & VIX volatility regimes",
         "what_actually_happened": "Buy insurance at low panic, buy tranches at high panic; beats naked greed and panic selling.",
         "archetypes": {
           "core": {
@@ -780,7 +780,7 @@
           "Ignore it"
         ],
         "correct_index": 1,
-        "explanation": "Panic extreme bottom; historically very high win rates buying tranches."
+        "explanation": "Extreme vol calls for pre-tested staged index adds with cash discipline, never panic selling or all-in bets."
       },
       {
         "id": "m08_l04_q3",

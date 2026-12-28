@@ -240,11 +240,11 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "涨一点就全部卖光",
-            "detail": "涨一点就全部卖光",
-            "return_pct": 3.0,
-            "drawdown_pct": 2.0,
-            "feedback": "在回归起点放弃大部分空间。"
+            "label": "清仓其余烟蒂，杠杆单押这一只",
+            "detail": "清仓其余烟蒂，杠杆单押这一只",
+            "return_pct": -14.0,
+            "drawdown_pct": 20.0,
+            "feedback": "烟蒂靠分散赢大数，杠杆单押遇一雷即重创。"
           }
         ]
       },
@@ -305,7 +305,7 @@
       "lesson_summary": "分散捡被迫抛售的净现金烟蒂赢，单只重仓与翻倍追高最亏。",
       "historical_event": "格林布拉特1997年揭示的分拆上市错杀机会",
       "period": "1997年",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "企业分拆错杀标的与NCAV破净烟蒂篮子",
       "what_actually_happened": "分散捡被迫抛售的净现金烟蒂赢，单只重仓与翻倍追高最亏。",
       "archetypes": {
         "core": {
@@ -350,7 +350,7 @@
         "刚涨停的股票"
       ],
       "correct_index": 1,
-      "explanation": "净现金超市值，清算价值都高于买入价。"
+      "explanation": "净现金高于市值且烧钱受控、资产打折后清算价值仍高于市值时，安全边际最高。"
     },
     {
       "id": "m09_l04_q3",
@@ -661,11 +661,11 @@
             {
               "id": "C",
               "style": "degen",
-              "label": "Sell everything on the first uptick",
-              "detail": "Sell everything on the first uptick",
-              "return_pct": 3.0,
-              "drawdown_pct": 2.0,
-              "feedback": "Surrendering most upside at reversion's starting line."
+              "label": "Dump other cigar butts, lever all-in on this one",
+              "detail": "Dump other cigar butts, lever all-in on this one",
+              "return_pct": -14.0,
+              "drawdown_pct": 20.0,
+              "feedback": "Cigar butts win as a basket; leveraged concentration blows up on one shock."
             }
           ]
         },
@@ -726,7 +726,7 @@
         "lesson_summary": "Diversified net-cash cigar butts bought from forced sellers win; concentration and chasing after doubling lose most.",
         "historical_event": "Spinoff mispricing opportunities Greenblatt revealed in 1997",
         "period": "1997",
-        "asset_focus": "Multi-asset portfolio with core risk controls",
+        "asset_focus": "Corporate spinoffs & NCAV net-net deep-value baskets",
         "what_actually_happened": "Diversified net-cash cigar butts bought from forced sellers win; concentration and chasing after doubling lose most.",
         "archetypes": {
           "core": {
@@ -771,7 +771,7 @@
           "Just hit limit-up"
         ],
         "correct_index": 1,
-        "explanation": "Net cash exceeds market cap; even liquidation value beats the price."
+        "explanation": "When net cash exceeds market cap with controlled burn and asset-haircut liquidation value still beats price, margin of safety is highest."
       },
       {
         "id": "m09_l04_q3",

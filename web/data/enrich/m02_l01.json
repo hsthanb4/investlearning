@@ -5,7 +5,7 @@
   "title_zh": "限价订单簿与微观撮合机制",
   "feynman": {
     "hook_question": "市价买一万股，为何均价不是10.00元？",
-    "everyday_scene": "菜摊木板左侧写着最高买价9.99元、排队3000棵，右侧卖盘依次为10.00元2000棵、10.01元3000棵、10.02元5000棵、10.03元15000棵、10.04元25000棵，五档卖盘共50000棵。你一笔市价买10000棵，只扫完前三档，均价10.013元。买卖价差只是最低卖价减最高买价，即10.00-9.99=0.01元；多付部分来自订单大于近档深度。挂9.99元限价排在已有3000棵之后可能少付滑点，但不保证成交。",
+    "everyday_scene": "早市白菜摊木牌左边写着最高出价9.99元、排着3000棵的买队；右边摊主按价码摆了五排白菜：10.00元2000棵、10.01元3000棵、10.02元5000棵、10.03元15000棵、10.04元25000棵。你要立刻抱走10000棵，就得把前三排全扫空，算下来每棵均价10.013元，比牌子上最低卖价多花了一截。想省钱可以挂9.99元排在3000棵后面慢慢等，但未必轮得到你。",
     "jargon_bridge": [
       {
         "plain": "木板左右两侧的排队清单",
@@ -23,7 +23,7 @@
         "role": "本例成交均价10.013元，相对到达时中间价9.995元约为18.0个基点。执行短缺还要拆分决策至到达的延迟成本、价差或排队价格改善、市场冲击、佣金税费和未成交机会成本；主动单的参考价是到达时可成交价，被动单的参考价是其限价，二者不得混用"
       }
     ],
-    "mnemonic": "最高买价队首站，最低卖价队首站；微观价看队厚薄，急扫三档均价攀"
+    "mnemonic": "最新价是历史，五档深才定价；急扫交滑点税，排队赚价差钱"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -112,7 +112,7 @@
     },
     {
       "id": "m02_l01_c2",
-      "item": "单笔量对比买一挂单量",
+      "item": "单笔子单对比五档总深度",
       "threshold": "不超20%"
     },
     {
@@ -305,7 +305,7 @@
       "lesson_summary": "哑铃纪律用限价和分仓躲开滑点与假托单，情绪重仓把价差税一次交满。",
       "historical_event": "电子撮合时代冷门股盘口博弈的典型缩影",
       "period": "1998",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "低流动性小盘盘口与蓝筹限价排队执行",
       "what_actually_happened": "哑铃纪律用限价和分仓躲开滑点与假托单，情绪重仓把价差税一次交满。",
       "archetypes": {
         "core": {
@@ -371,7 +371,7 @@
       "front": "屏幕价便宜但五档卖盘极薄，买吗？",
       "back_answer": "不市价买，均价会被吃穿多档抬高。",
       "back_mnemonic": "排队省钱急单挨宰",
-      "back_action": "改限价分拆，单笔不超买一量20%"
+      "back_action": "改限价分拆，单笔不超五档深度20%"
     },
     {
       "id": "m02_l01_fc2",
@@ -426,7 +426,7 @@
     "title": "Limit Order Book Microstructure & Matching Engine",
     "feynman": {
       "hook_question": "Why does a market buy of 10,000 shares not average 10.00?",
-      "everyday_scene": "A market board shows the highest bid at 9.99 for 3,000 cabbages. Asks are 2,000 at 10.00, 3,000 at 10.01, 5,000 at 10.02, 15,000 at 10.03, and 25,000 at 10.04, for five-level ask depth of 50,000. One market buy for 10,000 sweeps only the first three ask levels and averages 10.013. The bid-ask spread is only the best ask minus the best bid, 10.00 minus 9.99, or 0.01. The extra cost comes from an order larger than nearby depth. A 9.99 limit order behind the existing 3,000 may avoid slippage, but filling is not guaranteed.",
+      "everyday_scene": "At a morning cabbage stall, the left board shows buyers offering 9.99 for 3,000 heads, while the right shelves stack five rows for sale: 2,000 at 10.00, 3,000 at 10.01, 5,000 at 10.02, 15,000 at 10.03, and 25,000 at 10.04. Grabbing 10,000 heads on the spot clears the first three rows and averages 10.013 each—well above the cheapest tag. You can instead join the 9.99 waiting line behind 3,000 heads to save money, though nobody guarantees your turn will arrive.",
       "jargon_bridge": [
         {
           "plain": "Queued orders on both sides of the board",
@@ -444,7 +444,7 @@
           "role": "The 10.013 average is about 18.0 basis points above the 9.995 arrival midpoint. Implementation shortfall must also separate delay cost, spread or queue price improvement, market impact, commissions and taxes, and opportunity cost on unfilled quantity. The reference price is the arrival executable price for aggressive orders and the limit price for passive orders; never mix the two definitions"
         }
       ],
-      "mnemonic": "Highest bid and lowest ask lead the queue; micro-price weighs the line"
+      "mnemonic": "The last print is history; the depth of the book is your real price."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -533,7 +533,7 @@
       },
       {
         "id": "m02_l01_c2",
-        "item": "Compare clip size with best-bid size",
+        "item": "Compare clip size with five-level depth",
         "threshold": "At most 20%"
       },
       {
@@ -726,7 +726,7 @@
         "lesson_summary": "Barbell discipline used limits and sizing to dodge slippage and fake walls; emotional size paid the spread tax in full.",
         "historical_event": "A classic thin-book duel from the electronic matching era",
         "period": "1998",
-        "asset_focus": "Multi-asset portfolios and core risk names",
+        "asset_focus": "Thin small-cap books vs deep blue-chip limit queues",
         "what_actually_happened": "Barbell discipline used limits and sizing to dodge slippage and fake walls; emotional size paid the spread tax in full.",
         "archetypes": {
           "core": {

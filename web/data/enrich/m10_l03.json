@@ -29,7 +29,7 @@
     "archetype": "curve_bend",
     "title": "假暴跌断崖秤",
     "subtitle": "除权价=(昨收-分红)÷(1+送股比)",
-    "output_label": "除权假跌幅",
+    "output_label": "未复权失真偏差",
     "output_unit": "%",
     "sliders": [
       {
@@ -75,7 +75,7 @@
   "tldr_a9": {
     "hook": "先复权对齐，再算信号。",
     "plain_intuition": "分红送股会让股价机械跳空，不复权会砸出假断崖、假死叉，误触发止损；前复权以今日价为锚平滑历史。",
-    "metaphor": "一个大西瓜切成两个小瓜，每半价格自然减半，瓜还是那个瓜。若还拿整瓜旧价比半瓜新价，就会误以为西瓜暴跌，吓得把瓜全扔了。"
+    "metaphor": "大瓜切成两半，先统一按半瓜记账再看涨跌。"
   },
   "barbell_playbook": {
     "core_80": {
@@ -85,7 +85,7 @@
         "日期与税费分开记录：登记日决定谁有权获得分配，除权除息日是价格开始按无权状态交易的日期，派息日是现金到账日。研究收益须声明税前或税后、股息税率、持有期规则和现金再投资假设；价格保留至少6位小数，订单价格再按最小价位取整，现金按分取整并保留尾差记录",
         "研究价与可交易价严格分离：新公司行动会改写前复权历史，因此历史信号只能用当时已经知道的数据版本生成；订单、止损、仓位、保证金和成交回报一律使用未复权真实价格。复权序列只用于收益连续性和指标研究，不得直接生成历史订单价格"
       ],
-      "metrics_threshold": "双时态时点数据库每条记录至少包含证券标识、字段值、有效时间区间、知识时间、原始披露时间、入库时间、版本序号和来源文件哈希。原始财报不可覆盖，修订值新增版本；查询必须同时满足有效时间覆盖目标日期且知识时间不晚于决策时点。验收测试：用修订公布前一秒查询只能得到旧值，公布后才能得到新值；未来公司行动不得改变历史决策时点查询结果；缺失披露时间、版本链断裂或哈希不一致即审计失败。绿灯为全部测试通过，红灯为任一未来版本泄漏。"
+      "metrics_threshold": "双时态时点数据库每条记录至少包含证券标识、字段值、有效时间区间、知识时间、原始披露时间、入库时间、版本序号和来源文件哈希；价格保留≥6位小数。原始财报不可覆盖，修订值新增版本；查询必须同时满足有效时间覆盖目标日期且知识时间不晚于决策时点。验收测试：用修订公布前1秒查询只能得到旧值，公布后才能得到新值；未来公司行动不得改变历史决策时点查询结果，未来版本泄漏=0次；缺失披露时间、版本链断裂或哈希不一致即审计失败。绿灯为全部测试100%通过，红灯为任一未来版本泄漏。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -93,7 +93,7 @@
         "除权假跌引发错杀时，先核对登记日、除权日、派息日和复权因子，再用未复权价格确认真实跌幅与流动性，之后才小仓接",
         "复权后趋势未破而恐慌抛售时，只在真实可交易价格、价差和成交量均可执行时试仓；不得把复权价当作可成交价"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，不用杠杆，不用未确认借券做空。",
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，止损与仓位一律按未复权真实成交价核算，不用杠杆与未确认借券做空。",
       "invalidation": "未复权真实价格跌破预设止损且放量，或公司行动、税务、版本链审计失败，立即离场并停用相关信号。"
     }
   },
@@ -305,7 +305,7 @@
       "lesson_summary": "复权分清假断崖与真破位，纪律才不误杀。",
       "historical_event": "高送转除权参考价折算的经典场景",
       "period": "2024",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "公司行动复权因子与双时态时序管道",
       "what_actually_happened": "复权分清假断崖与真破位，纪律才不误杀。",
       "archetypes": {
         "core": {
@@ -450,7 +450,7 @@
       "archetype": "curve_bend",
       "title": "Fake Crash Cliff Gauge",
       "subtitle": "Ex-rights price = (close - dividend) / (1 + split)",
-      "output_label": "Fake ex-rights drop",
+      "output_label": "Unadjusted ex-rights bias",
       "output_unit": "%",
       "sliders": [
         {
@@ -495,7 +495,7 @@
     },
     "tldr_a9": {
       "hook": "Adjust prices before computing signals.",
-      "plain_intuition": "Dividends and splits mechanically gap prices. Unadjusted series create fake cliffs and death crosses; backward adjustment anchors history to today.",
+      "plain_intuition": "Dividends and splits mechanically gap prices. Unadjusted series create fake cliffs and death crosses; latest-anchored adjustment anchors history to today.",
       "metaphor": "After cutting the melon, keep books by the half."
     },
     "barbell_playbook": {
@@ -506,7 +506,7 @@
           "Record dates and taxes separately: record date determines entitlement, ex-date is when trading begins without entitlement, and payment date is when cash arrives. Research returns must state pre-tax or after-tax treatment, dividend tax rate, holding-period rule, and cash-reinvestment assumption. Keep prices to at least six decimal places, round order prices to tick size only at execution, round cash to cents, and retain rounding residuals",
           "Separate research prices from tradable prices: new corporate actions rewrite latest-anchored history, so historical signals must use only data versions known then. Orders, stops, position sizing, margin, and fill reports always use unadjusted real prices. Adjusted series support return continuity and indicator research only; never derive historical order prices directly from them"
         ],
-        "metrics_threshold": "Each bi-temporal point-in-time record contains security identifier, field value, valid-time interval, knowledge time, original filing timestamp, ingestion timestamp, version number, and source-file hash. Original filings are immutable; restatements create new versions. A query must satisfy both valid time covering the target date and knowledge time no later than decision time. Acceptance tests: one second before a restatement is published, as-of query returns only the old value; after publication it may return the new value; future corporate actions cannot change historical as-of results; missing filing time, broken version chain, or hash mismatch fails audit. Green means every test passes; red means any future-version leakage."
+        "metrics_threshold": "Each bi-temporal point-in-time record contains security identifier, field value, valid-time interval, knowledge time, original filing timestamp, ingestion timestamp, version number, and source-file hash, with prices kept to at least 6 decimal places. Original filings are immutable; restatements create new versions. A query must satisfy both valid time covering the target date and knowledge time no later than decision time. Acceptance tests: 1 second before a restatement is published, as-of query returns only the old value; after publication it may return the new value; future corporate actions cannot change historical as-of results (0 future-version leaks); missing filing time, broken version chain, or hash mismatch fails audit. Green means 100% pass; red means any future-version leakage."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -514,7 +514,7 @@
           "When an ex-date fake drop triggers panic, first verify record date, ex-date, payment date, and adjustment factor, then confirm the real move and liquidity in unadjusted prices before buying small",
           "When the adjusted trend holds amid panic selling, trade only if real tradable price, spread, and volume are executable; never treat an adjusted price as a fill price"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. No leverage and no shorting with unconfirmed borrow.",
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth, with all stops and sizing booked strictly on unadjusted tradable prices. No leverage and no shorting with unconfirmed borrow.",
         "invalidation": "Exit and disable related signals if unadjusted real price breaks the preset stop on volume, or if corporate-action, tax, or version-chain audit fails."
       }
     },
@@ -528,7 +528,7 @@
     "a9_checklist": [
       {
         "id": "m10_l03_c1",
-        "item": "Signals on backward-adjusted prices",
+        "item": "Signals on latest-anchored adjusted prices",
         "threshold": "Anchored to today"
       },
       {
@@ -538,7 +538,7 @@
       },
       {
         "id": "m10_l03_c3",
-        "item": "Long horizon: forward adjustment",
+        "item": "Long horizon: earliest-anchored adjustment",
         "threshold": "Includes reinvested dividends"
       },
       {
@@ -621,7 +621,7 @@
         {
           "round": 2,
           "phase_label": "Round 2 - Adjustment aligns",
-          "situation": "Backward adjustment smooths history; trend is continuous.",
+          "situation": "Latest-anchored adjustment smooths history; trend is continuous.",
           "signals": [
             {
               "label": "Adjusted trend",
@@ -726,7 +726,7 @@
         "lesson_summary": "Adjustment separates fake cliffs from true breakdowns.",
         "historical_event": "Classic ex-rights reference-price reset after bonus shares",
         "period": "2024",
-        "asset_focus": "Multi-asset portfolios and core risk assets",
+        "asset_focus": "Corporate-action adjustment factors & bitemporal data pipelines",
         "what_actually_happened": "Adjustment separates fake cliffs from true breakdowns.",
         "archetypes": {
           "core": {
@@ -766,24 +766,24 @@
         "scenario": "Which prices should generate trading signals?",
         "options": [
           "Unadjusted",
-          "Backward-adjusted",
+          "Latest-anchored adjusted",
           "Raw price",
           "Highest price"
         ],
         "correct_index": 1,
-        "explanation": "Backward adjustment anchors signals to today."
+        "explanation": "Latest-anchored adjustment aligns historical signals with today's price scale."
       },
       {
         "id": "m10_l03_q3",
         "scenario": "Twenty years of reinvested dividends: use which?",
         "options": [
-          "Backward adjustment",
+          "Latest-anchored adjustment",
           "Unadjusted",
-          "Forward adjustment",
+          "Earliest-anchored adjustment",
           "Yesterday close"
         ],
         "correct_index": 2,
-        "explanation": "Forward adjustment compounds reinvested dividends."
+        "explanation": "Earliest-anchored adjustment compounds reinvested dividends forward from the start."
       }
     ],
     "flashcards": [
@@ -797,7 +797,7 @@
       {
         "id": "m10_l03_fc2",
         "front": "Moving averages show a fake death cross?",
-        "back_answer": "Recompute on backward-adjusted prices.",
+        "back_answer": "Recompute on latest-anchored adjusted prices.",
         "back_mnemonic": "Adjust the chart before you sell",
         "back_action": "Trim only if adjusted cross confirms"
       },

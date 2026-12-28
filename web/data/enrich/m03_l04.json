@@ -91,7 +91,7 @@
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
         "隐含预期极低但现金流稳健时埋伏：逆向DCF显示市场只要求低个位数FCFF增速，而公司再投资率与ROIC能支持更高增速，且市价≤保守价值70%、预期赔率≥3:1时分批参与",
-        "可复算盲测（所有每股价格均为决策日股数口径的拆股调整价）：决策日2000-03-27，股价80.06美元/股；基准FCFF为截至1999-07-31的上一完整财年29.5亿美元。取整模型输入为稀释股数76亿股（库存股法计价内期权，并含限制性股票单位及其他稀释索取权）、现金及短期投资135亿美元、有息债务20亿美元、租赁负债10亿美元、少数股东索取权5亿美元，故净现金100亿美元，市价隐含企业价值=80.06×76-100=5984.6亿美元。预测期t=1至10年、年末折现、无年中调整，WACC=10%、永续增速g=3%，方程为5984.6=Σ[t=1..10]29.5×(1+x)^t/1.10^t+[29.5×(1+x)^10×1.03/(0.10-0.03)]/1.10^10，解得x≈39.4%，即约35%-40%。保守情形令x=15%，同一方程得企业价值约1057亿美元，每股价值=(1057+100)/76≈15.22美元，70%买入价约10.65美元。随后2002财年FCFF约54亿美元，但股价至2002年10月低点约8.12美元/股，较80.06美元跌约89.9%"
+        "可复算盲测（所有每股价格均为决策日股数口径的拆股调整价）：决策日2000-03-27，股价80.06美元/股；基准FCFF为截至1999-07-31的上一完整财年29.5亿美元。取整模型输入为稀释股数76亿股（库存股法计价内期权，并含限制性股票单位及其他稀释索取权）、现金及短期投资135亿美元、有息债务20亿美元、租赁负债10亿美元、少数股东索取权5亿美元，故净现金100亿美元，市价隐含企业价值=80.06×76-100=5984.6亿美元。预测期t=1至10年、年末折现、无年中调整，WACC=10%、永续增速g=3%，方程为5984.6=Σ[t=1至10]29.5×(1+x)^t/1.10^t+[29.5×(1+x)^10×1.03/(0.10-0.03)]/1.10^10，解得x≈39.4%，即约35%-40%。保守情形令x=15%，同一方程得企业价值约1057亿美元，每股价值=(1057+100)/76≈15.22美元，70%买入价约10.65美元。随后2002财年FCFF约54亿美元，但股价至2002年10月低点约8.12美元/股，较80.06美元跌约89.9%"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%。泡沫做空必须有明确催化剂与时间窗，并先确认借券可得、费率、召回条款与回补流动性；流通股空头比例>20%或回补天数>5时禁止裸空。优先使用限定亏损的买入看跌期权，权利金≤总净值0.5%；裸空仓位≤总净值2.5%，股价逆行15%、借券被召回或催化剂到期未兑现立即离场。",
       "invalidation": "FCFF连续两季超预期且上修后保守价值覆盖市价、隐含增速回落至可由再投资率×ROIC支持的区间时，空头与看跌期权离场；价格、借券或催化剂期限先触发风控时不等基本面确认。"
@@ -305,7 +305,7 @@
       "lesson_summary": "反推预期加安全边际，赢过水晶球目标价。",
       "historical_event": "2000年互联网泡沫破裂",
       "period": "2000",
-      "asset_focus": "多资产组合与核心风控标的",
+      "asset_focus": "高估值成长股预期反推、自由现金流折现与安全边际标的",
       "what_actually_happened": "反推预期加安全边际，赢过水晶球目标价。",
       "archetypes": {
         "core": {
@@ -362,7 +362,7 @@
         "最高价买入"
       ],
       "correct_index": 1,
-      "explanation": "打七折留容错空间。 实战中优先用量化阈值验证再行动。"
+      "explanation": "保守内在价值打七折买入，可吸收WACC上行或现金流增速不及预期带来的估值误差。"
     }
   ],
   "flashcards": [
@@ -726,7 +726,7 @@
         "lesson_summary": "Reverse expectations plus margin of safety beat crystal-ball target prices.",
         "historical_event": "2000 internet bubble burst",
         "period": "2000",
-        "asset_focus": "Multi-asset portfolio and core risk controls",
+        "asset_focus": "High-multiple growth expectations, FCFF valuation, and margin-of-safety entries",
         "what_actually_happened": "Reverse expectations plus margin of safety beat crystal-ball target prices.",
         "archetypes": {
           "core": {
@@ -783,7 +783,7 @@
           "Buy at highest price"
         ],
         "correct_index": 1,
-        "explanation": "Thirty percent off leaves error room. Verify with quantified thresholds before acting."
+        "explanation": "Buying at a 30% discount to conservative value absorbs WACC hikes and cash-flow forecast misses."
       }
     ],
     "flashcards": [
