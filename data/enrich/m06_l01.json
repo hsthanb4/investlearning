@@ -514,7 +514,7 @@
           "Correlation mean reversion: restore bond hedges in tranches or buy defined-loss calls only when 60-day correlation exceeds 0.80 and its 95th percentile, inflation has fallen for two consecutive months, and bond prices have stopped making new lows. Require payoff of at least 3 to 1 and do not trade when four covariance methods conflict",
           "Oversold diversifier: scale in only when 60-day correlation is below zero, drawdown is at least 15%, liquidity has not deteriorated, and fundamentals show no structural break, with payoff of at least 3 to 1. Never assume historical negative correlation must hedge again"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade, portfolio heat is capped at 6%, and any one asset is capped at 5%. Option premium is paid upfront with no leverage.",
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6%, and any one asset is capped at 5%. Option premium is paid upfront with no leverage.",
         "invalidation": "Exit if correlation has not fallen below 0.40 within 60 trading days, inflation reaccelerates, stock-bond correlation remains above 0.80, condition number breaks above 1,000, covariance weights conflict, or volatility breaks above 18%."
       }
     },
