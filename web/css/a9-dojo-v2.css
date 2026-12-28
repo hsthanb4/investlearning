@@ -107,7 +107,7 @@ html[data-locale="zh"] .i18n-en-only {
 }
 .a9v2 ::selection, .a9v2-lesson-pack ::selection { background: var(--a9v2-accent); color: var(--a9v2-accent-fg); }
 .a9v2 h3, .a9v2 .a9v2-hook p { text-wrap: balance; letter-spacing: -0.01em; }
-.a9v2 p, .a9v2-lesson-pack p { text-wrap: pretty; }
+.a9v2 p, .a9v2-lesson-pack p { text-wrap: pretty; overflow-wrap: anywhere; line-break: strict; }
 .a9v2-toy-readout, .a9v2-slider-meta b { font-variant-numeric: tabular-nums; }
 .a9v2-toy-readout { min-height: 1.5em; }
 @media (max-width: 480px) { .a9v2-card { padding: 16px; margin: 12px 0; border-radius: 10px; } }
