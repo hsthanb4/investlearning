@@ -26,8 +26,8 @@ CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://hsthanb4.github.io/investlearning"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261228_v45"
-DOJO_VERSION = "20261228_v259"
+CSS_VERSION = "20261228_v46"
+DOJO_VERSION = "20261228_v260"
 
 FONTS_HEAD = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -125,7 +125,20 @@ def truncate(text: str, limit: int = 160) -> str:
     clean = strip_html(text)
     if len(clean) <= limit:
         return clean
-    return clean[: limit - 1].rstrip(" ,.;:") + "…"
+    cut = clean[: limit - 1]
+    next_ch = clean[limit - 1 : limit]
+    # Avoid chopping mid-word on ASCII/Latin words
+    if next_ch and (next_ch.isalnum() or next_ch in "_-") and cut and (cut[-1].isalnum() or cut[-1] in "_-"):
+        last_sep = max(cut.rfind(" "), cut.rfind("，"), cut.rfind("。"), cut.rfind("；"))
+        if last_sep >= int(limit * 0.55):
+            cut = cut[:last_sep]
+    # Trim unclosed parenthetical fragment or dangling connector word
+    if cut.count("(") > cut.count(")"):
+        p_idx = cut.rfind("(")
+        if p_idx >= int(limit * 0.55):
+            cut = cut[:p_idx]
+    cut = re.sub(r"\s+(?:and|or|to|of|in|on|by|for|via|with|the|a|an|into|from)$", "", cut.rstrip(" ,.;:-—–，。；：("), flags=re.IGNORECASE)
+    return cut.rstrip(" ,.;:-—–，。；：(") + "…"
 
 
 def esc(val: Any) -> str:
@@ -362,7 +375,8 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <title>{esc(title_en)} | {esc(title)} | InvestLearning</title>
   <meta name="description" content="{esc(meta_desc)}">
   <link rel="canonical" href="{canonical}">
-{en_alt_link}  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+{en_alt_link}  <link rel="icon" href="../favicon.ico" sizes="any">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="{esc(title_en)} | {esc(title)} | InvestLearning">
@@ -607,6 +621,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <link rel="alternate" hreflang="en" href="{BASE_URL}/en/">
   <link rel="alternate" hreflang="zh-CN" href="{BASE_URL}/">
   <link rel="alternate" hreflang="x-default" href="{BASE_URL}/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InvestLearning">
@@ -723,36 +738,36 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       </aside>
     </section>
 
-    <!-- Section 2: Live Macro Telemetry Strip -->
+    <!-- Section 2: Three Core Pillars & Embeddable Telemetry Feeds (Zero Metric Duplication) -->
     <section class="ed-section" id="macro">
       <div class="ed-section-head">
-        <h2>Federal Reserve Liquidity &amp; Regime Feed</h2>
-        <p>Daily structured telemetry fetched from public Federal Reserve H.4.1 and Treasury feeds, served identically to the interactive app and AI Agents.</p>
+        <h2>Interactive Learning Stack &amp; Open Telemetry Feeds</h2>
+        <p>Every concept connects first-principles intuition, 20-year Federal Reserve historical evidence, browser Python execution, and deterministic MCP tools.</p>
       </div>
       <div class="macro-strip">
         <div class="macro-strip-cell">
-          <div class="telemetry-label">Fed Net Liquidity</div>
-          <div class="macro-strip-val" id="enNetLiq">{esc(net_fmt)}</div>
-          <div class="macro-strip-meta" id="enNetLiqSub">As of {esc(fed.get("date", ""))}</div>
+          <div class="telemetry-label">01 · CURRICULUM</div>
+          <div class="macro-strip-val">{total_lessons} Lessons</div>
+          <div class="macro-strip-meta">10 modules · Practical Dojo, Academic derivations &amp; 138 SM-2 flashcards</div>
         </div>
         <div class="macro-strip-cell">
-          <div class="telemetry-label">4-Week Impulse</div>
-          <div class="macro-strip-val" id="enImpulse">{esc(impulse_fmt)}</div>
-          <div class="macro-strip-meta">4W baseline: ${esc(fed.get("net_liq_4w_b", "-"))} B</div>
+          <div class="telemetry-label">02 · QUANT &amp; CRISIS LAB</div>
+          <div class="macro-strip-val">20Y FRED History</div>
+          <div class="macro-strip-meta">Causal regime percentiles, blind crisis replay &amp; anti-lookahead Pyodide backtests</div>
         </div>
         <div class="macro-strip-cell">
-          <div class="telemetry-label">US 10Y − 2Y Spread</div>
-          <div class="macro-strip-val" id="enSpread">{esc(spread_fmt)}</div>
-          <div class="macro-strip-meta" id="enYcSub">10Y {esc(yc.get("us10y", "-"))}% / 2Y {esc(yc.get("us02y", "-"))}% ({esc(yc.get("date", ""))})</div>
+          <div class="telemetry-label">03 · DETERMINISTIC MCP</div>
+          <div class="macro-strip-val">6 Quant Tools</div>
+          <div class="macro-strip-meta">Zero-hallucination Kelly, VaR/CVaR, BSM Greeks &amp; overfitting stress tests</div>
         </div>
         <div class="macro-strip-cell">
-          <div class="telemetry-label">CBOE VIX / USD Broad</div>
-          <div class="macro-strip-val" id="enVixDxy">{esc(vix.get("value", "-"))} / {esc(dxy.get("value", "-"))}</div>
-          <div class="macro-strip-meta">VIX ({esc(vix.get("date", ""))}) · USD Broad DTWEXBGS ({esc(dxy.get("date", ""))})</div>
+          <div class="telemetry-label">04 · LICENSE &amp; PRIVACY</div>
+          <div class="macro-strip-val">$0 · MIT Open Core</div>
+          <div class="macro-strip-meta">100% static client-side execution · Zero login or tracking cookies</div>
         </div>
       </div>
       <div class="macro-feed-foot">
-        <span>Updated: <span class="tabular" id="enUpdatedAt">{esc(updated_at)}</span> · Source: <span id="enSource">{esc(source)}</span></span>
+        <span>Macro Feed Updated: <span class="tabular" id="enUpdatedAt">{esc(updated_at)}</span> · Source: <span id="enSource">{esc(source)}</span></span>
         <div class="ed-cta-row">
           <button class="ed-btn ed-btn-sm" id="openEmbedModalBtn" type="button">Embed Live Widget</button>
           <a class="ed-btn ed-btn-sm" href="../widget/macro-liquidity.html" target="_blank" rel="noopener">Open Standalone Widget</a>

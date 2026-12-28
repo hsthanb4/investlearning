@@ -476,8 +476,9 @@ html[data-locale="zh"] .i18n-en-only {
 
 .dojo-card,
 .dojo-card-white,
-.dojo-sim-card {
-  scroll-margin-top: 132px;
+.dojo-sim-card,
+.dojo-hero-card {
+  scroll-margin-top: 140px;
 }
 
 .dojo-card {
@@ -543,6 +544,31 @@ html[data-locale="zh"] .i18n-en-only {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: filter 0.2s ease;
+}
+
+[data-theme="dark"] .dojo-media-stage img,
+[data-theme="dark"] .dojo-comic-img-wrap img {
+  filter: brightness(0.86) contrast(1.04);
+}
+
+[data-theme="dark"] .dojo-media-card,
+[data-theme="dark"] .dojo-comic-frame {
+  border-color: var(--dojo-border-strong);
+}
+
+.dojo-video-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(9, 9, 11, 0.78);
+  color: #fafafa;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  backdrop-filter: blur(6px);
+  z-index: 4;
 }
 
 .dojo-video-overlay {

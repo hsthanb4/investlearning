@@ -17,6 +17,16 @@ def _esc(val: Any) -> str:
     return html.escape(str(val or ""), quote=True)
 
 
+def _safe_desc(text: str, limit: int = 160) -> str:
+    clean = " ".join(str(text or "").split())
+    if len(clean) <= limit:
+        return clean
+    cut = clean[: limit - 1]
+    if " " in cut and clean[limit - 1 : limit].isalnum():
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,.;:-—–") + "…"
+
+
 PYODIDE_PLAYGROUND_SCRIPT = """
   <script>
     (function() {
@@ -262,14 +272,15 @@ def build_english_deep_dive_pages(
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{_esc(lesson['title'])} | Module {_esc(lesson['module_num'])} | InvestLearning</title>
-  <meta name="description" content="{_esc(lesson['summary'][:165])}">
+  <meta name="description" content="{_esc(_safe_desc(lesson['summary'], 160))}">
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="en" href="{canonical}">
   <link rel="alternate" hreflang="zh-CN" href="{zh_alt}">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="{_esc(lesson['title'])} | InvestLearning">
-  <meta property="og:description" content="{_esc(lesson['summary'][:165])}">
+  <meta property="og:description" content="{_esc(_safe_desc(lesson['summary'], 160))}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{base_url}/assets/og/{_esc(lid)}.png">
   <meta property="og:image:width" content="1200">

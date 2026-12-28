@@ -275,3 +275,47 @@ test("SEO/GEO metadata, JSON-LD, hreflang, and llms.txt contracts hold across al
   const llmsSize = fs.statSync(path.join(WEB_DIR, "llms.txt")).size;
   assert.ok(llmsSize > 1000 && llmsSize <= 15000, `llms.txt size ${llmsSize} out of bounds`);
 });
+
+test("Round-2 physical toy evaluator, dynamic SVG labels, favicon links, and legal OG metadata hold", () => {
+  const require = createRequire(import.meta.url);
+  const v2 = require(path.join(WEB_DIR, "js", "a9-dojo-v2.js"));
+
+  // 1. m08_l01 real physical unit readout (base 2.9%, presets 1.0% and 6.3%)
+  const m08 = JSON.parse(fs.readFileSync(path.join(ENRICH_DIR, "m08_l01.json"), "utf8"));
+  const evCheap = v2.evaluateToy(m08.interactive_toy, { s1: 5, s2: -60 }, "zh");
+  const evCrash = v2.evaluateToy(m08.interactive_toy, { s1: -50, s2: 80 }, "zh");
+  assert.equal(evCheap.hasPhysical, true);
+  assert.equal(evCheap.displayValue, "1.0%");
+  assert.equal(evCrash.displayValue, "6.3%");
+  assert.equal(evCheap.tone, "ok");
+  assert.equal(evCrash.tone, "warn");
+
+  // 2. curve_bend on m08_l01 must NOT render hardcoded yield-curve inversion labels
+  const svgM08 = v2.toyVisual(m08.interactive_toy, evCrash, { s1: -50, s2: 80 }, m08.interactive_toy.sliders, "zh");
+  assert.ok(!svgM08.includes("倒挂"), "m08_l01 curve_bend must not hardcode yield curve inversion");
+  assert.ok(svgM08.includes("股价涨跌") && svgM08.includes("恐慌波动"), "m08_l01 curve_bend must use dynamic slider labels");
+
+  // 3. reservoir_flow on m01_l01 must NOT render misleading minus/equals arithmetic operators
+  const m01 = JSON.parse(fs.readFileSync(path.join(ENRICH_DIR, "m01_l01.json"), "utf8"));
+  const evM01 = v2.evaluateToy(m01.interactive_toy, { s1: 20, s2: -10 }, "zh");
+  const svgM01 = v2.toyVisual(m01.interactive_toy, evM01, { s1: 20, s2: -10 }, m01.interactive_toy.sliders, "zh");
+  assert.ok(!svgM01.includes(">−</text>") && !svgM01.includes(">=</text>"), "reservoir_flow must not show misleading minus/equals operators");
+
+  // 4. Relative favicon.ico & OG metadata across root, EN, Lab, static lessons, and legal pages
+  const faviconPages = [
+    [path.join(WEB_DIR, "index.html"), 'href="./favicon.ico"'],
+    [path.join(WEB_DIR, "en", "index.html"), 'href="../favicon.ico"'],
+    [path.join(WEB_DIR, "lab", "index.html"), 'href="../favicon.ico"'],
+    [path.join(WEB_DIR, "lessons", "m01_l01.html"), 'href="../favicon.ico"'],
+    [path.join(WEB_DIR, "en", "lessons", "m01_l01.html"), 'href="../../favicon.ico"'],
+    [path.join(WEB_DIR, "legal", "disclaimer.html"), 'href="../favicon.ico"'],
+    [path.join(WEB_DIR, "legal", "privacy.html"), 'href="../favicon.ico"'],
+    [path.join(WEB_DIR, "legal", "terms.html"), 'href="../favicon.ico"'],
+  ];
+  for (const [fp, expected] of faviconPages) {
+    const html = fs.readFileSync(fp, "utf8");
+    assert.ok(html.includes(expected), `${path.relative(WEB_DIR, fp)} missing relative favicon link ${expected}`);
+    assert.ok(html.includes('property="og:image"'), `${path.relative(WEB_DIR, fp)} missing og:image`);
+  }
+  assert.ok(fs.existsSync(path.join(WEB_DIR, "assets", "og", "lab.png")), "web/assets/og/lab.png must exist");
+});
