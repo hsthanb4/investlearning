@@ -5,25 +5,25 @@
   "title_zh": "筹码分布与成交量加权均价 (VWAP)",
   "feynman": {
     "hook_question": "同样放量，为何有人吸筹有人出逃？",
-    "everyday_scene": "菜市场里，某个价位成交最多，只能说明买卖双方都在那里大量换手，不能单凭堆货判断大买家收货还是大卖家卸货，因为每笔成交同时有买方和卖方。还要看价格随后往哪边走、主动买入还是主动卖出更强，以及回到该价位时守不守得住。",
+    "everyday_scene": "菜市场里，某个价位成交最多，只能说明买卖双方都在那里大量换手，不能单凭堆货判断大买家收货还是大卖家卸货，因为每笔成交同时有买方和卖方。先在开市前把过去二十天成交最密的价格带画死，接下来十天不挪线，再看价格往哪边走、主动买入还是主动卖出更强，以及回到该价位时守不守得住。",
     "jargon_bridge": [
       {
         "plain": "成交最密集的价位",
         "term": "筹码控制点 POC",
-        "role": "用最近20个交易日常规时段的逐笔成交构建，价格箱宽取最小跳动与0.10倍ATR14中的较大者并按跳动取整；POC是成交量最大的价格箱，只表示成交最密集，不证明主力成本或公允价值。ATR14为最近14日真实波幅简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值"
+        "role": "冻结口径：以评估开始前最后一个交易日收盘为冻结时刻，用此前20个交易日常规时段的逐笔成交构建，价格箱宽取最小跳动与冻结日ATR14的0.10倍中的较大者并按跳动取整；POC是成交量最大的价格箱，只表示成交最密集，不证明主力成本或公允价值。ATR14为冻结日及此前13个交易日共14日真实波幅的简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值。逐笔清洗：拆股与现金分红用同一复权因子调整冻结前价格和成交量，研究价用复权价、执行价用未复权真实成交价；零股成交计入分布但单列敏感性；开盘与收盘集合竞价成交计入分布、不计主动方向；迟报与更正只采用冻结时刻前已公开的版本，冻结后更正不改写信号，取消或作废成交在冻结前已知时剔除；场外与暗池报告按报告价格和时间计入分布，但不直接判定主动方向"
       },
       {
         "plain": "七成成交所在的区间",
         "term": "70%价值区 VAH/VAL",
-        "role": "从POC开始，每次比较上方相邻两个价格箱与下方相邻两个价格箱的总成交量，纳入较大一侧，重复至累计成交量达到总量的70%；VAH与VAL分别为价值区上沿和下沿。脱离价值区本身不等于加速或反转，须用连续收盘与回踩确认接受或拒绝"
+        "role": "从POC开始，每次比较上方相邻两个价格箱与下方相邻两个价格箱的总成交量，纳入较大一侧，重复至累计成交量达到总量的70%；VAH与VAL分别为价值区上沿和下沿。滚动20日分布不是每日重算：POC、VAH、VAL、价格箱宽与ATR14在冻结时刻一次锁定，贯穿3个确认收盘与随后10个交易日回踩窗口全程不变，窗口结束或信号失效后才允许在下一交易日收盘冻结新分布。脱离价值区本身不等于加速或反转，须用连续收盘与回踩确认接受或拒绝"
       },
       {
         "plain": "从某个起点算的平均成交价",
         "term": "锚定成交量加权均价 AVWAP",
-        "role": "AVWAP等于锚点以来每笔价格乘成交量之和除以成交量总和。锚点只能预先选最近一个已确认五日分形摆动低点或高点、财报日、跳空日或突破收盘日，不得事后挑最好看的起点；它只是锚点以来平均成交价，不是已知机构的保本线"
+        "role": "AVWAP等于锚点以来每笔价格乘成交量之和除以成交量总和，逐笔口径与分布清洗规则一致，决策只用前一交易日收盘前已公开成交计算。锚点只能预先选最近一个已确认五日分形摆动低点或高点、财报日、跳空日或突破收盘日，不得事后挑最好看的起点；它只是锚点以来平均成交价，不是已知机构的保本线"
       }
     ],
-    "mnemonic": "量堆只记换手处，方向要看后续步"
+    "mnemonic": "量堆只记换手处，冻线以后看脚步"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "构建口径固定：最近20个交易日常规时段逐笔成交，价格箱宽为最小跳动与0.10倍ATR14的较大者；ATR14为最近14日真实波幅简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值。无逐笔数据时只能称K线估算分布，不得与逐笔分布混用。POC与70%价值区按相邻双箱扩展算法计算",
-        "接受确认后进底仓：连续3个日线收盘高于VAH加0.25倍ATR14，且10日内首次回踩VAH上下0.25倍ATR14区时收盘守住VAH，才分两批进入；单只股票底仓不超过总净值10%。仅有高成交量或单峰密集，不贴吸筹标签",
-        "拒绝与离场：盘中越过VAH但2日内收盘跌回价值区内记拒绝，不进底仓；持仓后连续2个收盘低于VAL减0.25倍ATR14，或收盘跌破AVWAP下方0.5倍ATR14，底仓离场。AVWAP锚点须在交易前按摆动点、财报、跳空或突破规则选定"
+        "构建与冻结口径固定：以评估开始前最后一个交易日收盘为冻结时刻，用此前20个交易日常规时段逐笔成交，价格箱宽为最小跳动与冻结日ATR14的0.10倍的较大者；ATR14为冻结日及此前13个交易日共14日真实波幅的简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值。POC、70%价值区、VAH、VAL与ATR14锁定后不随滚动窗口每日重算，贯穿确认与10日回踩窗口，失效或窗口结束才冻结新分布。清洗规则：公司行动统一复权研究价格与成交量，零股计入分布，集合竞价计入分布但不判方向，迟报更正只用冻结前已公开版本，场外与暗池报告计入分布但不判方向；无逐笔数据时只能称K线估算分布，不得与逐笔分布混用",
+        "接受确认后进底仓：连续3个日线收盘高于冻结VAH加0.25倍冻结ATR14，且其后10个交易日内首次回踩VAH上下0.25倍ATR14区时收盘守住VAH，才在回踩确认后的下一交易日常规时段开盘分两批进入；单只股票底仓不超过总净值10%。仅有高成交量或单峰密集，不贴吸筹标签",
+        "拒绝与离场：盘中越过VAH但2日内收盘跌回价值区内记拒绝，不进底仓；持仓后连续2个收盘低于冻结VAL减0.25倍ATR14，或收盘跌破AVWAP下方0.5倍ATR14，在下一交易日开盘离场，跳空越过离场价时按实际可成交价计。AVWAP锚点须在交易前按摆动点、财报、跳空或突破规则选定"
       ],
-      "metrics_threshold": "绿灯：3个收盘接受于VAH上方且回踩守住。黄灯：价格在价值区内或刚脱离但未满3个收盘，只观察。红灯：2个收盘低于VAL减0.25倍ATR14。主动成交差定义为买方主动成交量减卖方主动成交量：成交价在卖一价记买方主动，成交价在买一价记卖方主动，中间价成交不计入分子但计入总成交量；归一化主动成交差等于主动成交差除以总成交量，正值表示主动买入占优，负值表示主动卖出占优。吸筹或派发标签还须同时有价格响应、主动成交差或订单流方向与后续跟随，三者缺一只能称高换手区。"
+      "metrics_threshold": "绿灯：3个收盘接受于冻结VAH上方且10日内回踩守住。黄灯：价格在价值区内或刚脱离但未满3个收盘，只观察。红灯：2个收盘低于冻结VAL减0.25倍ATR14。主动方向判定：报价同步用成交时刻之前最近一笔全国最优买卖报价，报价时间戳不得晚于成交时间戳且距成交不超过100毫秒，超过则该笔方向记未知；成交价高于或等于卖一价记买方主动，低于或等于买一价记卖方主动，买卖价差内部成交、中间价成交与隐藏流动性价格改善成交一律记未知，不猜方向；报价交叉（买一高于卖一）或锁定（买一等于卖一）期间的成交计入分布但方向记未知；集合竞价、场外与暗池报告方向记未知。主动成交差等于买方主动成交量减卖方主动成交量，归一化主动成交差等于主动成交差除以当日清洗后常规时段总成交量，未知方向成交计入分母不计分子，并同时报告可分类成交量占总成交量比例；报价缺失或可分类比例低于80%时归一化主动成交差记为缺失而非零，依赖该指标的信号不成立。吸筹或派发标签还须同时有价格响应、主动成交差或订单流方向与后续跟随，三者缺一只能称高换手区。盲测协议（未发布结果前不宣称收益）：时点化股票池含退市股，参数在看结果前固定，分布按上述冻结与清洗口径构建，信号在回踩确认日收盘后生成、下一交易日开盘入场，止损与目标盘中触发、跳空越过止损按开盘价成交，第10个交易日收盘仍未离场则按收盘价退出；成本含佣金、买卖价差与滑点，做空另计逐日借券费、分红赔付与召回买入成本，停牌期间无法成交按复牌首个可成交价处理。接受做多与拒绝做空分开报告样本数、胜率、扣成本后期望风险倍数、盈亏比、最大回撤与方向可分类覆盖率，并对价格箱宽、价值区比例、确认收盘数与回踩窗口做敏感性分析"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "价值区接受回踩做多：3个日线收盘高于VAH加0.25倍ATR14后，10日内回踩VAH上下0.25倍ATR14并收盘守住VAH时现货买入；止损放VAH下方0.5倍ATR14，目标至少为入场价加2倍风险距离，单笔仓位不超过总净值5%",
-        "高位拒绝后的反抽做空：价格先连续3个收盘低于VAL减0.25倍ATR14，随后10日内反抽至VAL上下0.25倍ATR14但收盘仍低于VAL，且反抽日归一化主动成交差为负时，才用已确认可借券的融券做空或限定亏损看跌期权；主动成交差等于买方主动成交量减卖方主动成交量，负值表示主动卖出占优。现货账户只能减仓或离场，不能把现货执行写成做空。止损放VAL上方0.5倍ATR14，目标至少2倍风险距离"
+        "价值区接受回踩做多：3个日线收盘高于冻结VAH加0.25倍冻结ATR14后，10个交易日内回踩VAH上下0.25倍ATR14并收盘守住VAH时，下一交易日开盘现货买入；止损放VAH下方0.5倍ATR14，目标至少为入场价加2倍风险距离，单笔仓位不超过总净值5%。VAH与ATR14全程用冻结值，回踩窗口内不重算分布",
+        "高位拒绝后的反抽做空：价格先连续3个收盘低于冻结VAL减0.25倍ATR14，随后10个交易日内反抽至VAL上下0.25倍ATR14但收盘仍低于VAL，且反抽日归一化主动成交差为负、可分类成交量比例不低于80%时，下一交易日开盘才用已确认可借券的融券做空或限定亏损看跌期权；主动成交差等于买方主动成交量减卖方主动成交量，报价同步、中间价与隐藏流动性、交叉或锁定报价、竞价与场外成交的方向判定同底仓口径，报价缺失时指标记缺失、不做空。现货账户只能减仓或离场，不能把现货执行写成做空。止损放VAL上方0.5倍ATR14，目标至少2倍风险距离"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，股数=风险预算/入场价与止损价距离，单笔仓位≤总净值5%，组合热度≤总净值6%；看跌期权权利金计入同一风险上限，融券须预先确认借券、费率与召回条款。",
-      "invalidation": "做多后收盘跌回VAH下方0.25倍ATR14、做空后收盘站回VAL上方0.25倍ATR14，或10日内未达目标且价格重新接受于价值区内时离场。"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，股数=风险预算/入场价与止损价距离，单笔仓位≤总净值5%，组合热度≤总净值6%；看跌期权权利金计入同一风险上限，融券须预先确认借券、费率与召回条款，借券费与分红赔付计入做空成本。",
+      "invalidation": "做多后收盘跌回冻结VAH下方0.25倍ATR14、做空后收盘站回冻结VAL上方0.25倍ATR14，或入场后10个交易日内未达目标且价格重新接受于价值区内时离场；离场信号在收盘后确认的，下一交易日开盘执行，盘中止损触发的按实际可成交价执行。"
     }
   },
   "war_story": {
@@ -390,7 +390,7 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：筹码山峰",
-    "caption": "量柱看天，筹码看价",
+    "caption": "先冻线，再看守不守得住",
     "left_label": "只看放量",
     "right_label": "看价格响应",
     "panels": [
@@ -404,7 +404,7 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "先看守不守价值区。"
+        "bubble": "线已冻，先看守不守。"
       },
       {
         "panel": 3,
@@ -426,25 +426,25 @@
     "title": "Volume Profile, Value Area & Anchored VWAP",
     "feynman": {
       "hook_question": "Same surge in volume: why is one accumulating and the other distributing?",
-      "everyday_scene": "At a farmers market, the price where the most trading occurred only proves that buyers and sellers exchanged heavily there. It cannot by itself show whether a big buyer accumulated or a big seller distributed, because every trade has both sides. You still need to see where price goes next, whether aggressive buying or selling dominates, and whether that level holds when price returns.",
+      "everyday_scene": "At a farmers market, the price where the most trading occurred only proves that buyers and sellers exchanged heavily there. It cannot by itself show whether a big buyer accumulated or a big seller distributed, because every trade has both sides. Draw the densest price band from the prior twenty days before the open, keep those lines fixed for the next ten days, then watch where price goes, whether aggressive buying or selling dominates, and whether the level holds when price returns.",
       "jargon_bridge": [
         {
           "plain": "The price where trading was densest",
           "term": "Point of control",
-          "role": "Build the profile from tick trades over the regular sessions of the latest 20 trading days, with price-bin width equal to the larger of one minimum tick and 0.10 times ATR14, rounded to a tick. The point of control is the highest-volume bin; it marks dense trading, not a known institution cost or proven fair value. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close"
+          "role": "Freeze the profile at the close of the last trading day before evaluation begins, using tick trades from the regular sessions of the prior 20 trading days, with price-bin width equal to the larger of one minimum tick and 0.10 times freeze-day ATR14, rounded to a tick. The point of control is the highest-volume bin; it marks dense trading, not a known institution cost or proven fair value. ATR14 is the simple average of the freeze day and prior 13 daily true ranges, 14 days in total, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close. Clean the ticks as follows: apply one consistent split and dividend adjustment factor to pre-freeze prices and volumes for research, while execution uses unadjusted tradable prices; include odd-lot trades in the profile but report an exclusion sensitivity; include opening and closing auction prints in the profile but never classify their aggressor; use late and corrected trades only as publicly known at the freeze timestamp, so later corrections never rewrite the signal, and drop cancelled or busted trades known before the freeze; include off-exchange and dark-pool reports in the profile at reported price and time, but do not infer their aggressor"
         },
         {
           "plain": "The range containing 70% of trading",
           "term": "70% value area",
-          "role": "Start at the point of control, repeatedly compare the combined volume of the next two bins above with the next two bins below, add the larger side, and stop once cumulative volume reaches 70% of the total. The upper and lower boundaries are the value area high and low. Leaving the value area alone means neither acceleration nor reversal; acceptance or rejection requires consecutive closes and retest behavior"
+          "role": "Start at the point of control, repeatedly compare the combined volume of the next two bins above with the next two bins below, add the larger side, and stop once cumulative volume reaches 70% of the total. The upper and lower boundaries are the value area high and low. The rolling 20-day profile is not recalculated daily: the point of control, value area high and low, bin width, and ATR14 lock at the freeze timestamp and stay fixed through the three confirmation closes and the full 10-trading-day retest window, and a new profile may be frozen only at the next close after expiry or invalidation. Leaving the value area alone means neither acceleration nor reversal; acceptance or rejection requires consecutive closes and retest behavior"
         },
         {
           "plain": "Average transaction price since a chosen start",
           "term": "Anchored VWAP",
-          "role": "Anchored VWAP equals the sum of price times volume divided by total volume since the anchor. Choose the anchor in advance as the most recent confirmed five-day fractal swing low or high, earnings day, gap day, or breakout close; never select it afterward because it looks supportive. It is only the average transaction price since that anchor, not a known institution break-even line"
+          "role": "Anchored VWAP equals the sum of price times volume divided by total volume since the anchor, using the same tick-cleaning rules as the profile and only trades publicly known before the prior close for any decision. Choose the anchor in advance as the most recent confirmed five-day fractal swing low or high, earnings day, gap day, or breakout close; never select it afterward because it looks supportive. It is only the average transaction price since that anchor, not a known institution break-even line"
         }
       ],
-      "mnemonic": "Volume marks the exchange; follow-through shows direction."
+      "mnemonic": "Volume marks the exchange; frozen lines judge the follow-through."
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Fix construction in advance: use tick trades from the regular sessions of the latest 20 trading days and price bins equal to the larger of one minimum tick and 0.10 times ATR14. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close. If only bars are available, label the result a bar-estimated profile and never mix it with tick profiles. Calculate the point of control and 70% value area with the adjacent two-bin expansion algorithm",
-          "Enter the core only after acceptance: require three consecutive daily closes above the value area high plus 0.25 times ATR14, then a first retest within 10 days into the value area high plus or minus 0.25 times ATR14 that closes holding the value area high. Enter in two tranches and cap one core stock at 10% of net worth. Heavy volume or a single peak alone never earns an accumulation label",
-          "Treat an intraday move beyond the value area high that closes back inside the value area within two days as rejection and do not enter. Exit the core after two consecutive closes below the value area low minus 0.25 times ATR14 or a close 0.5 times ATR14 below anchored VWAP. Select the anchored VWAP anchor before trading by the swing, earnings, gap, or breakout rule"
+          "Fix construction and the freeze in advance: freeze at the close of the last trading day before evaluation, use tick trades from the regular sessions of the prior 20 trading days, and set price bins to the larger of one minimum tick and 0.10 times freeze-day ATR14. ATR14 is the simple average of the freeze day and prior 13 daily true ranges, 14 days in total, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close. Once locked, the point of control, 70% value area, value area high and low, and ATR14 are never recalculated on a rolling basis during confirmation and the 10-day retest window; freeze a new profile only after expiry or invalidation. Cleaning rules: adjust research prices and volumes consistently for corporate actions, include odd lots in the profile, include auction prints without aggressor classification, use late and corrected trades only as known at the freeze, and include off-exchange and dark-pool reports without aggressor classification. If only bars are available, label the result a bar-estimated profile and never mix it with tick profiles",
+          "Enter the core only after acceptance: require three consecutive daily closes above the frozen value area high plus 0.25 times frozen ATR14, then a first retest within the next 10 trading days into the value area high plus or minus 0.25 times ATR14 that closes holding the value area high. Enter in two tranches at the next regular-session open after the retest close and cap one core stock at 10% of net worth. Heavy volume or a single peak alone never earns an accumulation label",
+          "Treat an intraday move beyond the value area high that closes back inside the value area within two days as rejection and do not enter. Exit the core at the next open after two consecutive closes below the frozen value area low minus 0.25 times ATR14 or a close 0.5 times ATR14 below anchored VWAP, booking the actual tradable price if the open gaps through the exit level. Select the anchored VWAP anchor before trading by the swing, earnings, gap, or breakout rule"
         ],
-        "metrics_threshold": "Green: three closes accepted above the value area high and a retest holds. Amber: price remains inside the value area or has left without three confirming closes, so observe only. Red: two closes below the value area low minus 0.25 times ATR14. Aggressive-trade delta equals buyer-initiated volume minus seller-initiated volume: trades at the ask count as buyer-initiated, trades at the bid count as seller-initiated, and midpoint trades are excluded from the numerator but included in total volume. Normalized delta equals delta divided by total volume; positive means aggressive buying dominates and negative means aggressive selling dominates. Label accumulation or distribution only when price response, delta or order flow, and follow-through agree; otherwise call it a high-turnover zone."
+        "metrics_threshold": "Green: three closes accepted above the frozen value area high and a retest holds within 10 trading days. Amber: price remains inside the value area or has left without three confirming closes, so observe only. Red: two closes below the frozen value area low minus 0.25 times ATR14. Classify aggressors with synchronized quotes: use the latest national best bid and offer whose timestamp is no later than the trade timestamp and within 100 milliseconds before it, otherwise mark the trade direction unknown. Trades at or above the ask are buyer-initiated, trades at or below the bid are seller-initiated, and trades inside the spread, at the midpoint, or with hidden-liquidity price improvement are unknown rather than guessed. Trades while quotes are crossed, with bid above ask, or locked, with bid equal to ask, enter the profile with unknown direction, as do auction, off-exchange, and dark-pool prints. Delta equals buyer-initiated volume minus seller-initiated volume, and normalized delta equals delta divided by total cleaned regular-session volume, with unknown-direction volume in the denominator but not the numerator; always report classified volume as a share of total volume. If quotes are missing or classified share is below 80%, normalized delta is missing rather than zero and any signal requiring it does not fire. Label accumulation or distribution only when price response, delta or order flow, and follow-through agree; otherwise call it a high-turnover zone. Blind historical test protocol, with no return claimed before results are published: use a point-in-time universe including delisted stocks, fix every parameter before seeing outcomes, build profiles under the freeze and cleaning rules above, generate the signal after the retest-confirmation close, enter at the next regular-session open, trigger stops and targets intraday with gaps through stops filled at the open, and exit at the close of the tenth trading day if still open. Charge commissions, spread, and slippage on every fill; charge shorts daily borrow fees, dividend payments, and recall buy-in costs; treat halts as untradable until the first tradable price after resumption. Report acceptance longs and rejection shorts separately with sample count, win rate, net expectancy in risk units, profit factor, maximum drawdown, and classified-volume coverage, plus sensitivity to bin width, value-area percentage, confirmation closes, and retest window."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Value-area acceptance retest long: after three daily closes above the value area high plus 0.25 times ATR14, buy spot only if price retests the value area high plus or minus 0.25 times ATR14 within 10 days and closes holding that level. Stop 0.5 times ATR14 below the value area high, require a target at least twice the risk distance, and cap the position at 5% of net worth",
-          "High-level rejection retest short: after three consecutive closes below the value area low minus 0.25 times ATR14, require a retest within 10 days into the value area low plus or minus 0.25 times ATR14 that still closes below that level with negative normalized aggressive-trade delta on the retest day. Delta equals buyer-initiated volume minus seller-initiated volume, so negative means aggressive selling dominates. Use only borrow-confirmed short stock or defined-loss puts; a spot account may only reduce or exit and must not label that action a short. Stop 0.5 times ATR14 above the value area low and require a target at least twice the risk distance"
+          "Value-area acceptance retest long: after three daily closes above the frozen value area high plus 0.25 times frozen ATR14, buy spot at the next open only if price retests the value area high plus or minus 0.25 times ATR14 within 10 trading days and closes holding that level. Stop 0.5 times ATR14 below the value area high, require a target at least twice the risk distance, and cap the position at 5% of net worth. The value area high and ATR14 stay at their frozen values; never recalculate the profile inside the retest window",
+          "High-level rejection retest short: after three consecutive closes below the frozen value area low minus 0.25 times ATR14, require a retest within 10 trading days into the value area low plus or minus 0.25 times ATR14 that still closes below that level with negative normalized delta and at least 80% classified-volume coverage on the retest day, then enter at the next open using only borrow-confirmed short stock or defined-loss puts. Delta equals buyer-initiated volume minus seller-initiated volume under the same quote-synchronization, midpoint and hidden-liquidity, crossed or locked quote, auction, and off-exchange rules as the core; missing quotes make delta missing and block the short. A spot account may only reduce or exit and must not label that action a short. Stop 0.5 times ATR14 above the value area low and require a target at least twice the risk distance"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with shares equal to the risk budget divided by entry-to-stop distance, one position capped at 5% of net worth, and total portfolio heat capped at 6% of net worth. Put premium counts inside the same cap, and short stock requires confirmed borrow, fee, and recall terms in advance.",
-        "invalidation": "Exit a long on a close back below the value area high minus 0.25 times ATR14, exit a short on a close back above the value area low plus 0.25 times ATR14, or exit either setup if price is accepted back inside the value area and the target is not reached within 10 days."
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with shares equal to the risk budget divided by entry-to-stop distance, one position capped at 5% of net worth, and total portfolio heat capped at 6% of net worth. Put premium counts inside the same cap, and short stock requires confirmed borrow, fee, and recall terms in advance, with borrow fees and dividend payments charged to the trade.",
+        "invalidation": "Exit a long on a close back below the frozen value area high minus 0.25 times ATR14, exit a short on a close back above the frozen value area low plus 0.25 times ATR14, or exit either setup if price is accepted back inside the value area and the target is not reached within 10 trading days. Close-confirmed exits execute at the next open; intraday stop triggers execute at the actual tradable price."
       }
     },
     "war_story": {
@@ -811,7 +811,7 @@
     ],
     "comic_panel": {
       "title": "One Picture: The Volume Mountain",
-      "caption": "Volume bars show days; the profile shows prices",
+      "caption": "Freeze the lines, then test the hold",
       "left_label": "Sees only volume",
       "right_label": "Checks price response",
       "panels": [
@@ -825,7 +825,7 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "First, does value hold?"
+          "bubble": "Lines are frozen. Does value hold?"
         },
         {
           "panel": 3,
