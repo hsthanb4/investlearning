@@ -5,25 +5,25 @@
   "title_zh": "限价订单簿与微观撮合机制",
   "feynman": {
     "hook_question": "市价买一万股，为何均价不是10.00元？",
-    "everyday_scene": "菜摊木板左侧写着最高买价9.99元、排队3000棵，右侧最低卖价10.00元、只有2000棵，后面依次是10.01元3000棵、10.02元5000棵。你一笔市价买10000棵，会扫完三档卖盘，均价10.013元。买卖价差只是最低卖价减最高买价，即10.00-9.99=0.01元；多付部分来自订单大于近档深度。挂9.99元限价排在已有3000棵之后可能少付滑点，但不保证成交。",
+    "everyday_scene": "菜摊木板左侧写着最高买价9.99元、排队3000棵，右侧卖盘依次为10.00元2000棵、10.01元3000棵、10.02元5000棵、10.03元15000棵、10.04元25000棵，五档卖盘共50000棵。你一笔市价买10000棵，只扫完前三档，均价10.013元。买卖价差只是最低卖价减最高买价，即10.00-9.99=0.01元；多付部分来自订单大于近档深度。挂9.99元限价排在已有3000棵之后可能少付滑点，但不保证成交。",
     "jargon_bridge": [
       {
         "plain": "木板左右两侧的排队清单",
         "term": "限价订单簿",
-        "role": "买单按价格从高到低、卖单按价格从低到高排列，同价按到达时间优先"
+        "role": "连续竞价中通常买单按价格从高到低、卖单按价格从低到高排列；同价优先规则须按交易所、品种和订单类型核对，常见为时间优先，但也存在按比例分配、显示单优先于隐藏单、集合竞价统一撮合、自成交防范和冰山单补量排队等差异"
       },
       {
         "plain": "最低卖价减最高买价",
         "term": "买卖价差",
-        "role": "本例为10.00-9.99=0.01元，约10个基点，不是最高价与最低价之差"
+        "role": "本例为10.00-9.99=0.01元，约10个基点，不是最高价与最低价之差；最小价位为0.01元，买入数量须符合100股整手及交易所零股规则"
       },
       {
         "plain": "扫完三档后的均价损耗",
         "term": "滑点",
-        "role": "本例成交均价10.013元，相对到达时中间价9.995元约为18.0个基点"
+        "role": "本例成交均价10.013元，相对到达时中间价9.995元约为18.0个基点；佣金、过户费、卖出印花税和部分成交未成交部分须另行计入总成本"
       }
     ],
-    "mnemonic": "最高买价队首站，最低卖价队首站；同价先来先成交，急扫三档均价攀"
+    "mnemonic": "最高买价队首站，最低卖价队首站；同价规则看场所，急扫三档均价攀"
   },
   "interactive_toy": {
     "archetype": "orderbook_tape",
@@ -81,19 +81,19 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "先量深度再下单：单个子单不超过相关一侧五档总深度的20%，每个15分钟窗口参与率不超过该窗口实际成交量的10%，全天不超过20日平均日成交量ADV的2%；任一上限更低者为准，超限必须拆单、延时或跨日",
-        "底仓只用限价或可成交限价：买入价格上限取到达时最低卖价加2个最小价位与中间价加20个基点中的较低者，卖出对称设置；被动单不主动穿价。每5分钟或中间价移动达到10个基点时复核一次，改价即放弃原时间优先，最多改价3次，仍未成交则暂停并重新评估",
-        "价差超过20个基点、五档深度低于拟下子单5倍或盘口数据延迟时禁止市价单，只允许被动限价或停手；不得把排队可能获得的价格改善写成确定收益，因为成交取决于前方队列量、后续卖单和逆向选择"
+        "先量深度再下单：单个子单不超过相关一侧五档总深度的20%，每个15分钟窗口参与率不超过该窗口实际成交量的10%，全天不超过20日平均日成交量ADV的2%；任一上限更低者为准，超限必须拆单、延时或跨日。下单前核对最小价位、整手数量、价格笼子、涨跌停、停牌和订单有效期；部分成交后只管理剩余量，不把未成交部分记为持仓",
+        "底仓只用限价或可成交限价：买入价格上限取到达时最低卖价加2个最小价位与中间价加20个基点中的较低者，卖出对称设置；被动单不主动穿价。每5分钟或中间价移动达到10个基点时复核一次，改价通常放弃原时间优先，最多改价3次，仍未成交则暂停并重新评估。被动单前方队列以提交瞬间同价显示量为初始估计，之后扣减该价位成交量和可确认属于前方订单的撤单；隐藏量、冰山补量、按比例分配和自成交防范会使估计失真，无法确认时按前方队列未减少处理",
+        "价差超过20个基点、五档深度低于拟下子单5倍或盘口数据延迟时禁止市价单，只允许被动限价或停手；不得把排队可能获得的价格改善写成确定收益，因为成交取决于前方队列量、后续卖单和逆向选择。总成本须含佣金、过户费、卖出印花税、价差、滑点和未成交的机会成本；费率以账户与交易所当期规则为准"
       ],
-      "metrics_threshold": "绿灯：价差≤10个基点且子单≤五档深度20%；黄灯：价差10-20个基点或参与率接近10%，只用限价并缩小子单；红灯：价差>20个基点或深度不足子单5倍，停手。盲测订单簿：最高买价9.99元×3000股，卖盘10.00元×2000股、10.01元×3000股、10.02元×5000股，五档卖盘总深度50000股，ADV为100万股。10000股等于五档深度20%和ADV的1%；若一笔市价买入，成交额100130元，VWAP为10.013元，相对到达中间价9.995元滑点18.0个基点，相对到达最低卖价滑点13.0个基点。限价替代方案为10.00元上限的立即成交否则取消单：只成交2000股，VWAP为10.00元，8000股未成交；或挂9.99元排在3000股之后，若全部成交可避免上述滑点，但成交概率未定。"
+      "metrics_threshold": "绿灯：价差不超过10个基点且子单不超过五档深度20%；黄灯：价差10至20个基点或参与率接近10%，只用限价并缩小子单；红灯：价差超过20个基点或深度不足子单5倍，停手。盲测订单簿：最高买价9.99元乘3000股；卖盘10.00元乘2000股、10.01元乘3000股、10.02元乘5000股、10.03元乘15000股、10.04元乘25000股，五档卖盘总深度50000股，ADV为100万股，最小价位0.01元，买入整手100股。10000股等于五档深度20%和ADV的1%。一笔市价买入成交额100130元，VWAP为10.013元，相对到达中间价9.995元滑点18.0个基点，相对到达最低卖价滑点13.0个基点。教学费率假设佣金0.025%且最低5元、过户费0.001%、买入无印花税，则佣金25.03元、过户费1.00元，总支出100156.03元。10.00元立即成交否则取消限价单只成交2000股，成交额20000元，佣金5.00元、过户费0.20元，8000股未成交且不形成持仓。挂9.99元排在3000股之后，若10000股全部成交，成交额99900元，佣金24.98元、过户费1.00元，总支出99925.98元；前方队列须先被成交或确认撤单消耗，成交概率未定。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "冰山单只作可观察假设：同一价位显示量被吃掉至少80%后，在10分钟内以相同或接近数量补量至少3次，累计真实成交量达到初始显示量3倍且价格未跌破该档，才确认存在持续承接或压制；只有该档最终被完全吃穿、随后5分钟回测不重新站回且成交量放大时，才小仓跟随突破",
+        "冰山单只作可观察假设：同一价位显示量被吃掉至少80%后，在10分钟内以相同或接近数量补量至少3次，累计真实成交量达到初始显示量3倍且价格未跌破该档，才确认存在持续承接或压制；只有该档最终被完全吃穿、随后5分钟回测不重新站回且成交量放大时，才小仓跟随突破。补量后的队列位置按交易所规则重新估计，不假设原时间优先保留",
         "疑似幌骗或托单撤单不得单独作为做空信号：须在10分钟内出现至少3次大额买单显示后2秒内或成交前撤销80%以上、撤销量占显示量比例超过90%，且价格随后跌破前低并伴随真实卖出成交量放大，才可降低多头或买入限定亏损看跌期权；直接做空还必须事先确认可借券源、融券成本与召回风险、保证金、交易所卖空价格限制和足够流动性，无券或受限时禁止做空，所谓下方真空区只是待验证假设"
       ],
-      "risk_cap": "单笔最大损失不超过总净值1.5%，仓位按入场价与失效价距离反推；现货分批限价，期权只买限定亏损合约且权利金计入同一风险上限",
+      "risk_cap": "单笔最大损失不超过总净值1.5%，仓位按入场价与失效价距离反推；现货分批限价，期权只买限定亏损合约且权利金计入同一风险上限。部分成交只按实际成交量计风险，剩余订单须单独设定取消条件",
       "invalidation": "冰山档位第4次补量、价格重新站回突破档、疑似托单转为真实成交承接、撤销比例降至90%以下、借券被召回或卖空限制触发时立即退出；任一确认条件消失，不得继续用原信号加仓"
     }
   },
@@ -404,7 +404,7 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "三档卖盘太薄，我限价排队。"
+        "bubble": "近档卖盘太薄，我限价排队。"
       },
       {
         "panel": 3,
@@ -426,25 +426,25 @@
     "title": "Limit Order Book Microstructure & Matching Engine",
     "feynman": {
       "hook_question": "Why does a market buy of 10,000 shares not average 10.00?",
-      "everyday_scene": "A market board shows the highest bid at 9.99 for 3,000 cabbages. The lowest ask is 10.00 for only 2,000, followed by 3,000 at 10.01 and 5,000 at 10.02. One market buy for 10,000 sweeps all three ask levels and averages 10.013. The bid-ask spread is only the best ask minus the best bid, 10.00 minus 9.99, or 0.01. The extra cost comes from an order larger than nearby depth. A 9.99 limit order behind the existing 3,000 may avoid slippage, but filling is not guaranteed.",
+      "everyday_scene": "A market board shows the highest bid at 9.99 for 3,000 cabbages. Asks are 2,000 at 10.00, 3,000 at 10.01, 5,000 at 10.02, 15,000 at 10.03, and 25,000 at 10.04, for five-level ask depth of 50,000. One market buy for 10,000 sweeps only the first three ask levels and averages 10.013. The bid-ask spread is only the best ask minus the best bid, 10.00 minus 9.99, or 0.01. The extra cost comes from an order larger than nearby depth. A 9.99 limit order behind the existing 3,000 may avoid slippage, but filling is not guaranteed.",
       "jargon_bridge": [
         {
           "plain": "Queued orders on both sides of the board",
           "term": "Limit order book",
-          "role": "Bids rank from highest to lowest and asks from lowest to highest; equal prices rank by arrival time"
+          "role": "In continuous trading, bids usually rank from highest to lowest and asks from lowest to highest. Same-price priority must be verified by venue, instrument, and order type: time priority is common, but pro-rata allocation, displayed orders ahead of hidden orders, auction matching, self-trade prevention, and iceberg replenishment rules can change queue position"
         },
         {
           "plain": "Best ask minus best bid",
           "term": "Bid-ask spread",
-          "role": "Here 10.00 minus 9.99 equals 0.01, about 10 basis points, not the gap between extreme prices"
+          "role": "Here 10.00 minus 9.99 equals 0.01, about 10 basis points, not the gap between extreme prices. The tick size is 0.01 and buy quantity must follow the 100-share lot and venue odd-lot rules"
         },
         {
           "plain": "Average-price damage from sweeping three levels",
           "term": "Slippage",
-          "role": "The 10.013 average is about 18.0 basis points above the 9.995 arrival midpoint"
+          "role": "The 10.013 average is about 18.0 basis points above the 9.995 arrival midpoint. Commissions, transfer fees, sell-side stamp duty, and the unfilled part of a partial fill must be counted separately in total cost"
         }
       ],
-      "mnemonic": "Highest bid and lowest ask lead the queue; same price, first in gets through"
+      "mnemonic": "Highest bid and lowest ask lead the queue; venue rules decide who gets through"
     },
     "interactive_toy": {
       "archetype": "orderbook_tape",
@@ -502,19 +502,19 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Measure depth before trading: each child order is at most 20% of five-level depth on the relevant side, participation is at most 10% of actual volume in each 15-minute window, and total daily trading is at most 2% of 20-day average daily volume; the lowest cap governs, so split, delay, or spread larger orders across days",
-          "Use limit or marketable-limit orders only: a buy cap is the lower of the arrival best ask plus two ticks and the midpoint plus 20 basis points, with the mirror rule for sells; passive orders do not cross the spread. Review every five minutes or when the midpoint moves at least 10 basis points; repricing surrenders time priority, allow at most three reprices, then pause and reassess",
-          "Ban market orders when the spread exceeds 20 basis points, five-level depth is below five times the proposed child order, or book data is stale; use passive limits or stop. Never present possible queue price improvement as certain profit because fills depend on queue ahead, later sell orders, and adverse selection"
+          "Measure depth before trading: each child order is at most 20% of five-level depth on the relevant side, participation is at most 10% of actual volume in each 15-minute window, and total daily trading is at most 2% of 20-day average daily volume; the lowest cap governs, so split, delay, or spread larger orders across days. Before ordering, verify tick size, lot size, price collar, daily limits, halts, and order validity. After a partial fill, manage only the remainder and never record unfilled quantity as a position",
+          "Use limit or marketable-limit orders only: a buy cap is the lower of the arrival best ask plus two ticks and the midpoint plus 20 basis points, with the mirror rule for sells; passive orders do not cross the spread. Review every five minutes or when the midpoint moves at least 10 basis points; repricing usually surrenders time priority, allow at most three reprices, then pause and reassess. Estimate queue ahead from displayed size at the same price when the passive order is submitted, then subtract trades at that price and cancellations confirmed to belong to orders ahead. Hidden size, iceberg replenishment, pro-rata allocation, and self-trade prevention can invalidate the estimate; when confirmation is unavailable, assume the queue ahead has not shrunk",
+          "Ban market orders when the spread exceeds 20 basis points, five-level depth is below five times the proposed child order, or book data is stale; use passive limits or stop. Never present possible queue price improvement as certain profit because fills depend on queue ahead, later sell orders, and adverse selection. Total cost must include commissions, transfer fees, sell-side stamp duty, spread, slippage, and opportunity cost from unfilled quantity; verify current account and exchange fee schedules before trading"
         ],
-        "metrics_threshold": "Green: spread at most 10 basis points and child order at most 20% of five-level depth. Yellow: spread from 10 to 20 basis points or participation near 10%, so use limits and smaller clips. Red: spread above 20 basis points or depth below five times the clip, so stop. Blind order-book case: best bid 9.99 for 3,000 shares; asks 10.00 for 2,000, 10.01 for 3,000, and 10.02 for 5,000; total five-level ask depth is 50,000 shares and average daily volume is 1,000,000 shares. A 10,000-share order equals 20% of five-level depth and 1% of average daily volume. Sent as one market buy, it costs 100,130 for a VWAP of 10.013, which is 18.0 basis points above the 9.995 arrival midpoint and 13.0 basis points above the arrival best ask. A 10.00 immediate-or-cancel limit alternative fills only 2,000 shares at a VWAP of 10.00 and leaves 8,000 unfilled; a passive 9.99 order queues behind 3,000 shares and avoids that slippage only if it fully fills, with fill probability unspecified."
+        "metrics_threshold": "Green: spread at most 10 basis points and child order at most 20% of five-level depth. Yellow: spread from 10 to 20 basis points or participation near 10%, so use limits and smaller clips. Red: spread above 20 basis points or depth below five times the clip, so stop. Blind order-book case: best bid 9.99 for 3,000 shares; asks 10.00 for 2,000, 10.01 for 3,000, 10.02 for 5,000, 10.03 for 15,000, and 10.04 for 25,000; total five-level ask depth is 50,000 shares, average daily volume is 1,000,000 shares, tick size is 0.01, and the buy lot is 100 shares. A 10,000-share order equals 20% of five-level depth and 1% of average daily volume. Sent as one market buy, it costs 100,130 before fees for a VWAP of 10.013, which is 18.0 basis points above the 9.995 arrival midpoint and 13.0 basis points above the arrival best ask. Under teaching fee assumptions of 0.025% commission with a 5 minimum, 0.001% transfer fee, and no buy-side stamp duty, commission is 25.03, transfer fee is 1.00, and total cash paid is 100,156.03. A 10.00 immediate-or-cancel limit fills only 2,000 shares for 20,000 before fees, with 5.00 commission and 0.20 transfer fee, leaving 8,000 unfilled and no position in that remainder. A passive 9.99 order queues behind 3,000 shares; if all 10,000 fill, trade value is 99,900, commission is 24.98, transfer fee is 1.00, and total cash paid is 99,925.98. Queue ahead must first be consumed by trades or confirmed cancellations, and fill probability remains unspecified."
       },
       "spec_20": {
         "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Treat an iceberg as an observable hypothesis: after at least 80% of displayed size at one price trades, similar displayed size must replenish at least three times within 10 minutes, cumulative traded volume must reach three times the initial display, and price must hold the level. Follow a breakout in small size only after the level is fully cleared, a five-minute retest fails to reclaim it, and traded volume expands",
+          "Treat an iceberg as an observable hypothesis: after at least 80% of displayed size at one price trades, similar displayed size must replenish at least three times within 10 minutes, cumulative traded volume must reach three times the initial display, and price must hold the level. Follow a breakout in small size only after the level is fully cleared, a five-minute retest fails to reclaim it, and traded volume expands. Re-estimate queue position after each replenishment under venue rules rather than assuming original time priority survives",
           "Never use suspected spoofing or a vanishing support wall as a standalone short signal: require at least three episodes in 10 minutes where over 80% of a large displayed bid cancels within two seconds or before trading, a cancellation ratio above 90% of displayed size, then a break below the prior low on expanding real sell volume. Even then, prefer reducing longs or buying defined-loss puts; short directly only with a confirmed borrow locate, known borrow cost and recall risk, sufficient margin, compliance with exchange short-sale price restrictions, and adequate liquidity. If borrow is unavailable or restricted, do not short, and treat any supposed air pocket below as an unproven hypothesis"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with size derived from entry-to-invalidation distance; use split limit orders for spot and defined-loss options only, counting premium inside the same cap",
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, with size derived from entry-to-invalidation distance; use split limit orders for spot and defined-loss options only, counting premium inside the same cap. Count risk only on quantity actually filled after a partial fill, and give the remainder its own cancellation rule",
         "invalidation": "Exit immediately if the iceberg replenishes a fourth time, price reclaims the breakout level, suspected support converts into real absorbing trades, the cancellation ratio falls to 90% or below, borrow is recalled, or a short-sale restriction is triggered; do not add when any confirmation condition disappears"
       }
     },
@@ -825,7 +825,7 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Three ask levels are thin. I queue."
+          "bubble": "Nearby asks are thin. I queue."
         },
         {
           "panel": 3,
