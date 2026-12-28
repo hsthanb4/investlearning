@@ -70,7 +70,13 @@
         },
         "note": "预期保守价格打折，风险约13分"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "隐含增速预期",
+      "right": "折现率压缩度",
+      "normal": "合理估值带",
+      "inverted": "预期透支 / 泡沫区"
+    }
   },
   "tldr_a9": {
     "hook": "估值不是预测未来，是反推预期",
@@ -91,7 +97,7 @@
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
         "隐含预期极低但现金流稳健时埋伏：逆向DCF显示市场只要求低个位数FCFF增速，而公司再投资率与ROIC能支持更高增速，且市价≤保守价值70%、预期赔率≥3:1时分批参与",
-        "可复算盲测（所有每股价格均为决策日股数口径的拆股调整价）：决策日2000-03-27，股价80.06美元/股；基准FCFF为截至1999-07-31的上一完整财年29.5亿美元。取整模型输入为稀释股数76亿股（库存股法计价内期权，并含限制性股票单位及其他稀释索取权）、现金及短期投资135亿美元、有息债务20亿美元、租赁负债10亿美元、少数股东索取权5亿美元，故净现金100亿美元，市价隐含企业价值=80.06×76-100=5984.6亿美元。预测期t=1至10年、年末折现、无年中调整，WACC=10%、永续增速g=3%，方程为5984.6=Σ[t=1至10]29.5×(1+x)^t/1.10^t+[29.5×(1+x)^10×1.03/(0.10-0.03)]/1.10^10，解得x≈39.4%，即约35%-40%。保守情形令x=15%，同一方程得企业价值约1057亿美元，每股价值=(1057+100)/76≈15.22美元，70%买入价约10.65美元。随后2002财年FCFF约54亿美元，但股价至2002年10月低点约8.12美元/股，较80.06美元跌约89.9%"
+        "泡沫逆向DCF证伪（2000年思科镜鉴）：用当前稀释市值反推未来10年隐含FCFF增速——若市场定价隐含35%–40%年复合增速而保守15%增速仅值市价两成，坚决回避底仓；仅在明确催化剂下用≤0.5%净值买限定亏损看跌期权，禁止无保护裸空。"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%。泡沫做空必须有明确催化剂与时间窗，并先确认借券可得、费率、召回条款与回补流动性；流通股空头比例>20%或回补天数>5时禁止裸空。优先使用限定亏损的买入看跌期权，权利金≤总净值0.5%；裸空仓位≤总净值2.5%，股价逆行15%、借券被召回或催化剂到期未兑现立即离场。",
       "invalidation": "FCFF连续两季超预期且上修后保守价值覆盖市价、隐含增速回落至可由再投资率×ROIC支持的区间时，空头与看跌期权离场；价格、借券或催化剂期限先触发风控时不等基本面确认。"
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "反推荒谬不入底仓",
-            "detail": "反推荒谬不入底仓",
+            "detail": "逆向DCF算出市场隐含十年40%不现实复合增速，底仓果断回避拒绝接棒泡沫。",
             "return_pct": 0.0,
             "drawdown_pct": 0.0,
             "feedback": "不为泡沫买单保命"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓看跌期权",
-            "detail": "小仓看跌期权",
+            "detail": "仅在催化剂与赔率≥3:1成立时，用≤0.5%净值买限定亏损看跌对冲泡沫破灭。",
             "return_pct": 7.0,
             "drawdown_pct": 3.0,
             "feedback": "限定亏损博泡沫破裂"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "跟目标价重仓追",
-            "detail": "跟目标价重仓追",
+            "detail": "轻信分析师上调永续增速g造出的天价目标价，重仓高位追捧零现金故事股。",
             "return_pct": -15.0,
             "drawdown_pct": 22.0,
             "feedback": "买的是水晶球不是现金"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "持有现金等七折机会",
-            "detail": "持有现金等七折机会",
+            "detail": "守住现金耐心等待市场杀估值，只在市价≤保守内在价值70%时才启动建仓。",
             "return_pct": 1.0,
             "drawdown_pct": 0.0,
             "feedback": "安全边际不在泡沫里"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "加码看跌限定风险",
-            "detail": "加码看跌限定风险",
+            "detail": "泡沫松动且财务证伪显现时小幅加码限定亏损看跌，严控总风险≤1.5%净值。",
             "return_pct": 14.0,
             "drawdown_pct": 4.0,
             "feedback": "参数骗局终将暴露"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "估值便宜了加仓",
-            "detail": "估值便宜了加仓",
+            "detail": "把分析师调低折现率r包装出的“估值便宜”当真，高位逆势加仓越套越深。",
             "return_pct": -20.0,
             "drawdown_pct": 28.0,
             "feedback": "调出来的便宜是陷阱"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "七折买真现金公司",
-            "detail": "七折买真现金公司",
+            "detail": "泡沫出清后，按七折安全边际分批买入自由现金流扎实的优质企业建底仓。",
             "return_pct": 10.0,
             "drawdown_pct": 2.0,
             "feedback": "泡沫后安全边际出现"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "看跌兑现反手埋伏",
-            "detail": "看跌兑现反手埋伏",
+            "detail": "看跌期权兑现盈利后顺势止盈，将利润转投具备三折安全垫的真现金成长股。",
             "return_pct": 18.0,
             "drawdown_pct": 3.0,
             "feedback": "反推预期双向赚钱"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "跌多了幻想反弹",
-            "detail": "跌多了幻想反弹",
+            "detail": "只因跌幅巨大便幻想回到泡沫顶峰，无视合理估值盲目抄底惨遭腰斩再腰斩。",
             "return_pct": -25.0,
             "drawdown_pct": 35.0,
             "feedback": "无现金公司无底"
@@ -309,20 +315,20 @@
       "what_actually_happened": "反推预期加安全边际，赢过水晶球目标价。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "安全边际守门人",
+          "diagnosis": "你用逆向DCF戳破十年40%增速幻觉，全程持现忍耐，直到泡沫出清以七折安全边际买下真现金资产。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "逆向DCF哑铃猎手",
+          "diagnosis": "底仓远离零现金故事泡沫，投机袖套用限定亏损看跌收割估值坍塌，随后反手在七折安全区布局真价值。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "水晶球目标价赌徒",
+          "diagnosis": "你跟着分析师调高永续增速g编出的目标价高位接盘，暴跌后还幻想回顶；以后只用市价反推隐含增速，严守七折买入。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "估值进阶分析员",
+          "diagnosis": "你明白DCF参数敏感性，但在大跌后容易提前松手安全边际；坚持WACC+1%敏感性下仍打七折才出手。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Conservative expectations, discounted price, risk near 13"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Implied Growth",
+        "right": "Discount Compression",
+        "normal": "FAIR VALUE ZONE",
+        "inverted": "BUBBLE STRETCH"
+      }
     },
     "tldr_a9": {
       "hook": "Valuation is not forecasting the future. It is reverse-engineering expectations.",
@@ -512,7 +524,7 @@
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
           "Position when implied expectations are tiny but cash flow is solid: reverse DCF requires only low-single-digit FCFF growth while reinvestment rate and ROIC can support more, price is at or below 70% of conservative value, and expected payoff is at least 3:1",
-          "Reproducible blind case, with every per-share price split-adjusted to the decision-date share count: on 2000-03-27 the price was $80.06 per share and base FCFF was $2.95 billion for the latest full fiscal year ended 1999-07-31. Rounded model inputs are 7.6 billion diluted shares, using the treasury-stock method for in-the-money options and including restricted stock units and other dilutive claims; $13.5 billion of cash and short-term investments; $2.0 billion of interest-bearing debt; $1.0 billion of lease liabilities; and $0.5 billion of minority claims. Net cash is therefore $10.0 billion and market-implied enterprise value is $80.06 x 7.6 billion - $10.0 billion = $598.46 billion. Forecast t = 1 through 10 years with end-of-year discounting and no mid-year adjustment, WACC = 10%, and terminal growth g = 3%. The reverse-DCF equation is 598.46 = sum from t=1 to 10 of 2.95 x (1 + x)^t / 1.10^t + [2.95 x (1 + x)^10 x 1.03 / (0.10 - 0.03)] / 1.10^10, in billions of dollars, which solves to x of about 39.4%, within the stated 35%-40% range. Setting x = 15% in the same equation gives enterprise value of about $105.7 billion and conservative value of ($105.7 billion + $10.0 billion) / 7.6 billion = about $15.22 per share, so a 70% entry price is about $10.65. Fiscal 2002 FCFF later reached about $5.4 billion, yet the share price fell to about $8.12 in October 2002, down about 89.9% from $80.06"
+          "Falsify bubbles via reverse DCF (2000 Cisco lesson): solve for the 10-year implied FCFF growth embedded in diluted market cap—when price demands 35%–40% annual compounding while a conservative 15% path supports under 20% of price, stay out of the core. Use defined-risk puts (<=0.5% net worth) only with a clear catalyst; never naked short."
         ],
         "risk_cap": "Maximum loss per trade is 1.5% of net worth. Bubble shorts require a defined catalyst and time window plus confirmed borrow availability, fee, recall terms, and cover liquidity; do not short naked when short interest exceeds 20% of float or days to cover exceed 5. Prefer defined-loss long puts with premium no more than 0.5% of net worth; cap any naked short at 2.5% of net worth and exit immediately on a 15% adverse move, a borrow recall, or expiry of the catalyst window without confirmation.",
         "invalidation": "Exit shorts and puts if FCFF beats expectations for two consecutive quarters, revised conservative value covers the market price, and implied growth falls back to a range supported by reinvestment rate x ROIC; if price, borrow, or catalyst-timing triggers fire first, exit without waiting for fundamental confirmation."
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Reverse math absurd: exclude from core",
-              "detail": "Reverse math absurd: exclude from core",
+              "detail": "Exclude the bubble from the core after reverse DCF shows price demands an impossible 40% 10-year CAGR.",
               "return_pct": 0.0,
               "drawdown_pct": 0.0,
               "feedback": "Refusing to pay for bubbles preserves life"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small put options",
-              "detail": "Small put options",
+              "detail": "Deploy <=0.5% of net worth in defined-loss puts only when a catalyst and >=3:1 payoff align.",
               "return_pct": 7.0,
               "drawdown_pct": 3.0,
               "feedback": "Defined loss betting on bubble burst"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy chase following target price",
-              "detail": "Heavy chase following target price",
+              "detail": "Chase sky-high analyst price targets inflated by aggressive terminal growth assumptions on zero-cash stories.",
               "return_pct": -15.0,
               "drawdown_pct": 22.0,
               "feedback": "You bought a crystal ball, not cash"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold cash, wait for thirty-percent-off chances",
-              "detail": "Hold cash, wait for thirty-percent-off chances",
+              "detail": "Hold cash and wait patiently until prices trade at or below 70% of conservative intrinsic value.",
               "return_pct": 1.0,
               "drawdown_pct": 0.0,
               "feedback": "Margin of safety never lives inside bubbles"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add puts with defined risk",
-              "detail": "Add puts with defined risk",
+              "detail": "Add modestly to defined-loss puts as bubble cracks appear while keeping total risk <=1.5% of net worth.",
               "return_pct": 14.0,
               "drawdown_pct": 4.0,
               "feedback": "Parameter cons eventually expose themselves"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Valuation cheaper now, add position",
-              "detail": "Valuation cheaper now, add position",
+              "detail": "Fall for manufactured cheapness from lowered WACC assumptions and add heavily into a peaking bubble.",
               "return_pct": -20.0,
               "drawdown_pct": 28.0,
               "feedback": "Manufactured cheapness is a trap"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy real-cash companies thirty percent off",
-              "detail": "Buy real-cash companies thirty percent off",
+              "detail": "Deploy cash into real free-cash-flow compounders trading at a 30% discount once the bubble clears.",
               "return_pct": 10.0,
               "drawdown_pct": 2.0,
               "feedback": "Post-bubble margin of safety appeared"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Cash in puts, reverse into positioning",
-              "detail": "Cash in puts, reverse into positioning",
+              "detail": "Bank put profits cleanly and rotate proceeds into cash-generative survivors at wide margins of safety.",
               "return_pct": 18.0,
               "drawdown_pct": 3.0,
               "feedback": "Reverse expectations profit both directions"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Down so much, fantasize rebound",
-              "detail": "Down so much, fantasize rebound",
+              "detail": "Buy blindly just because a former high-flyer fell 60%, ignoring that it still trades far above fair value.",
               "return_pct": -25.0,
               "drawdown_pct": 35.0,
               "feedback": "Cashless companies have no floor"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Reverse expectations plus margin of safety beat crystal-ball target prices.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Margin-of-Safety Gatekeeper",
+            "diagnosis": "Reverse DCF exposed the absurd 40% growth baked into price, keeping you in cash until real cash flows traded 30% off."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You refused bubble stories in the core, profited from valuation collapse with defined-loss puts, and rotated into 70-cent dollars."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Price-Target Gambler",
+            "diagnosis": "Chasing analyst targets built on aggressive terminal growth left you buying the top; always reverse-engineer implied growth first."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Valuation Analyst",
+            "diagnosis": "You understand DCF sensitivity but get tempted too early on dips; require a 30% discount even at +1% higher WACC."
           }
         }
       }
@@ -751,7 +763,7 @@
     "quiz": [
       {
         "id": "m03_l04_q1",
-        "scenario": "Intrinsic asset value equals what?",
+        "scenario": "What determines the intrinsic value of any productive financial asset?",
         "options": [
           "Market price",
           "Discounted sum of future free cash flow",
@@ -763,7 +775,7 @@
       },
       {
         "id": "m03_l04_q2",
-        "scenario": "Real use of valuation models is what?",
+        "scenario": "What is the true practical purpose of building a DCF valuation model?",
         "options": [
           "Forecasting ten-year cash",
           "Reverse-engineering implied expectations from price",
@@ -775,7 +787,7 @@
       },
       {
         "id": "m03_l04_q3",
-        "scenario": "Margin-of-safety buying standard is what?",
+        "scenario": "What defines a disciplined margin-of-safety entry threshold?",
         "options": [
           "Buy at market price",
           "Thirty percent below conservative value",

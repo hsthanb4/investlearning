@@ -70,7 +70,13 @@
         },
         "note": "看着同涨同跌没绳子，评分约43分危险"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "价差偏离度 (Z)",
+      "right": "均值回归弹力",
+      "normal": "弹性回归区间",
+      "inverted": "基本面脱轨 / 断簧"
+    }
   },
   "tldr_a9": {
     "hook": "配对先验绳子，再等价差回归。",
@@ -81,9 +87,9 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "参数版本与确定性项固定：每月首个交易日前收盘后，用此前252日形成期估计lnP_A=α+βlnP_B+e_t，协整回归只含截距、不含趋势；残差ADF回归Δe_t=γe_{t-1}+滞后差分项，不加截距与趋势，因为含截距回归的残差样本均值按构造为零。滞后阶数用BIC选择且上限10阶，临界值与p值必须匹配2个变量、截距情形与样本量252的Engle-Granger或MacKinnon响应面；若预先登记趋势情形，必须同时改用对应临界值，禁止事后挑选。价格用时点一致的总回报调整收盘价：拆股与分拆按除权日当时公布的调整因子修正历史价格，现金分红按除息日再投资口径进入调整价，信号日后才公布或修订的公司行动不得回填。价差s_t=lnP_A-α-βlnP_B，冻结α、β、残差均值μ与标准差σ，z_t=(s_t-μ)/σ；月末重估下一月生效，已开仓位保留入场版本。要求p不超过0.01、多对扫描假发现率q不超过0.10、形成期前后两半β同号且相对差异不超过20%",
-        "半衰期与可执行股数同时过关：离散OU回归Δs_t=a+b·s_{t-1}+ε_t用普通最小二乘估计，b<0且1+b介于0与1时半衰期=-ln2/ln(1+b)日；20日圆形区块自助法2000次给出95%区间，只接受点估计5至30日且区间位于3至45日，b大于等于0或区间包含0即拒绝。β必须为正；以A腿计划名义N_A为基准，B腿目标名义N_B=βN_A，股数q_A=N_A/P_A、q_B=βN_A/P_B，按交易所最小交易单位向下取整并受借券额度约束。取整后残差对冲误差绝对值除以两腿总名义不得超过1%，否则调整N_A或放弃；持仓中实际N_B除以βN_A偏离1超过5%才评估再平衡，且预计交易成本低于风险下降收益时才执行。实际盈亏按真实股数与未调整成交价核算：多头收到现金分红，空头支付等额替代分红并承担税费，分拆取得或欠付新股，并购按现金与股票对价结算；调整价只生成信号，禁止与现金分红重复计入收益",
-        "赔付几何与跳空压力：绝对z达到2.5入场、0.5退出、3.0止损，毛距离2.0σ对0.5σ，成本后净赔付比至少3才交易；旧2.0、0.5、3.5组合成本前仅1比1。3.0σ不是损失上限：入场前压力测试任一腿隔夜不利跳空10%与20%、停牌5日后不利重开、借券费升至原费率5倍或年化25%并持续60日、借券召回后以5%额外滑点强制回补。借券费按空头市值乘年化费率除以360逐日计提并盯市。仓位须使20%单腿跳空加召回滑点与60日高借券费的压力损失不超过总净值3%，否则缩小或放弃；持有上限为3个半衰期与60日中较短者"
+        "月度固定协整形成期与检验口径：每月末用前252日总回报复权价估计lnP_A=α+βlnP_B+e_t（仅含截距），残差ADF滞后阶用BIC选（≤10阶）并匹配Engle-Granger临界值；要求p≤0.01、多对假发现率q≤0.10、形成期前后半β同号且差≤20%，已开仓保留入场版本。",
+        "严控半衰期与取整对冲误差：用离散OU回归估计半衰期并做区块自助法，仅接受点估计5–30日且95%区间在3–45日内；按β换算整手股数，取整残差对冲误差≤总名义1%才入场，实盘盈亏按未复权成交价、真实分红与替代分红核算。",
+        "锁死3:1净赔率与20%跳空压力线：|z|≥2.5入场、0.5止盈、3.0止损，扣双边成本与借券费后净赔付比≥3才交易；按单腿隔夜20%不利跳空+借券召回滑点+60日高借券费做压力测试，单对压力损失超净值3%即缩仓或放弃，持有上限取3个半衰期与60日较小者。"
       ],
       "metrics_threshold": "绿灯：确定性项与临界值匹配、p不超过0.01、q不超过0.10、β为正且稳定、半衰期区间合格、取整后残差对冲误差不超过1%、借券与流动性通过、绝对z至少2.5、成本后净赔付比至少3且压力损失不超过净值3%。黄灯：半衰期区间接近边界、借券费上升、对冲漂移接近5%或公司行动临近，只观察。红灯：绝对z达到3.0、任一腿跳空或停牌、借券召回、持有超限、复检失败或公司行动无法可靠结算。样本外报告候选与通过数、交易数、胜率、平均净盈亏、最大回撤、换手、全部成本、实际分红与借券费、跳空损失和参数敏感性。"
     },
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "配对检验通过的双子",
-            "detail": "配对检验通过的双子",
+            "detail": "只交易通过ADF协整检验（p≤0.01）且半衰期在5–30日的同业双子，按β配平名义。",
             "return_pct": 5.0,
             "drawdown_pct": 2.0,
             "feedback": "有绳子才敢等回归。"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小注真双子",
-            "detail": "投机仓小注真双子",
+            "detail": "在投机袖套小注建立真协整配对，严守|z|≥2.5入场、0.5止盈、3.0止损的3:1几何。",
             "return_pct": 8.0,
             "drawdown_pct": 4.0,
             "feedback": "小仓博回归，风险受控。"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "重仓相关0.95假双子",
-            "detail": "重仓相关0.95假双子",
+            "detail": "把0.95高相关性当协整重仓配对，没验平稳绳子一旦发散便一路爆亏。",
             "return_pct": -18.0,
             "drawdown_pct": 22.0,
             "feedback": "没绳子，价差无限发散。"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "守仓等回归不加码",
-            "detail": "守仓等回归不加码",
+            "detail": "价差触及3.0σ边缘时严守不加码纪律，核查有无基本面或借券召回异动再定去留。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "绳子还在，耐心等拽回。"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小幅加注",
-            "detail": "投机仓小幅加注",
+            "detail": "仅在确认无基本面裂变且压力测试≤3%净值内小幅微调，绝不越过3.0σ硬止损。",
             "return_pct": 10.0,
             "drawdown_pct": 5.0,
             "feedback": "止损线内博更大回归。"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "恐慌砍仓真双子",
-            "detail": "恐慌砍仓真双子",
+            "detail": "在正常均值回归前夕因情绪恐慌在底仓胡乱砍单，把原本高胜率配对砍在最差价。",
             "return_pct": -8.0,
             "drawdown_pct": 10.0,
             "feedback": "弹簧最紧时离场最亏。"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "硬止损立刻离场",
-            "detail": "硬止损立刻离场",
+            "detail": "价差击穿3.0σ/3.5σ硬止损线疑似协整断裂，机械平仓离场保住全部复利本金。",
             "return_pct": -3.0,
             "drawdown_pct": 4.0,
             "feedback": "绳子断了，小亏保命。"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "止损后小仓观望",
-            "detail": "止损后小仓观望",
+            "detail": "先按纪律止损退出，仅留观察名单确认新形成期协整恢复后再小仓重评。",
             "return_pct": 2.0,
             "drawdown_pct": 3.0,
             "feedback": "先活下来再找新双子。"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "死扛等价差回来",
-            "detail": "死扛等价差回来",
+            "detail": "迷信“双子必回归”死扛断绳价差，遇到单腿并购或基本面剧变亏损无限扩大。",
             "return_pct": -30.0,
             "drawdown_pct": 35.0,
             "feedback": "结构断裂，扛单必死。"
@@ -309,20 +315,20 @@
       "what_actually_happened": "有绳才配对、破线就止损，哑铃纪律赢过扛单。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "协整配对守门人",
+          "diagnosis": "你只配通过ADF检验且半衰期合格的真双子，偏离扩大不盲目加码，触及3.0σ硬止损线果断离场守本金。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "统计套利哑铃猎手",
+          "diagnosis": "你严守2.5σ入场、0.5σ止盈、3.0σ止损的3:1净赔付几何，躲开伪相关陷阱并在绳断瞬间迅速止血。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "伪相关死扛赌徒",
+          "diagnosis": "你重仓未验协整的0.95假双子、真双子回归前恐慌砍仓、绳断破3.5σ反而死扛；记住没验平稳绳子绝不配对。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "配对交易进阶者",
+          "diagnosis": "你能分清协整与伪相关，但在价差拉大时情绪易波动；入场前用20%单腿跳空压力反推仓位能让你稳如泰山。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Moving together with no leash: score near 43, dangerous"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Spread Stretch (Z)",
+        "right": "Reversion Pull",
+        "normal": "ELASTIC REVERSION",
+        "inverted": "REGIME BREAK"
+      }
     },
     "tldr_a9": {
       "hook": "Check for the leash before trading the pair.",
@@ -502,9 +514,9 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Fix the parameter vintage and deterministic terms: after the close before each trading month, estimate lnP_A = alpha + beta lnP_B + e_t over the prior 252 sessions with an intercept and no trend in the cointegrating regression. Run the residual ADF regression delta e_t = gamma e_{t-1} plus lagged differences with no intercept and no trend, because residuals from an intercept regression have zero sample mean by construction. Select lag length by BIC up to 10 lags, and match critical values and p-values to two variables, the intercept case, and sample size 252 using Engle-Granger or MacKinnon response surfaces. A trend case must be pre-registered with its matching critical values, never selected after seeing results. Build signals from point-in-time total-return adjusted closes: apply split and spin-off factors known on the ex-date, reinvest cash dividends on the ex-dividend date in the adjusted series, and never backfill corporate actions announced or revised after the signal date. Define s_t = lnP_A - alpha - beta lnP_B, freeze alpha, beta, residual mean mu, and residual standard deviation sigma, and set z_t = (s_t - mu) / sigma. Month-end refits take effect next month, while open trades retain their entry vintage. Require p no higher than 0.01, false-discovery q no higher than 0.10 across scanned pairs, and beta estimates from formation halves with the same sign and no more than 20% relative difference",
-          "Pass half-life and executable-share gates together: estimate delta s_t = a + b s_{t-1} + error_t by ordinary least squares; when b is negative and 1 + b lies between 0 and 1, half-life equals -ln2 / ln(1 + b) sessions. Use 2,000 circular block-bootstrap resamples with 20-session blocks for the 95% interval, accepting only a 5-to-30-session point estimate with the interval inside 3 to 45 sessions, and reject when b is zero or positive or its interval includes zero. Beta must be positive. For planned leg-A notional N_A, target leg-B notional is N_B = beta N_A, with shares q_A = N_A / P_A and q_B = beta N_A / P_B rounded down to exchange lots and capped by borrow availability. Residual hedge error after rounding must not exceed 1% of gross leg notional, or resize N_A or abandon the trade. During holding, evaluate rebalancing only when actual N_B divided by beta N_A deviates from 1 by more than 5%, and trade only when expected cost is below the risk-reduction benefit. Realized profit and loss uses actual shares and unadjusted execution prices: the long receives cash dividends, the short pays manufactured dividends plus applicable taxes and fees, spin-off shares are received or owed, and mergers settle in cash and stock consideration. Adjusted prices generate signals only and must never double-count cash dividends",
-          "Apply payoff geometry and gap stress: enter only at absolute z of at least 2.5, exit at 0.5, and stop at 3.0, giving 2.0 sigma versus 0.5 sigma gross distance and requiring an after-cost net payoff ratio of at least 3. The former 2.0, 0.5, and 3.5 levels were only 1-to-1 before costs. A 3.0-sigma stop does not cap loss: before entry, stress adverse overnight gaps of 10% and 20% in either leg, a five-session halt followed by adverse reopening, borrow fees rising to five times the initial rate or 25% annualized for 60 sessions, and borrow recall with 5% extra forced-cover slippage. Accrue borrow fees daily as short market value times annualized rate divided by 360 and mark them to market. Size so the combined 20% single-leg gap, recall slippage, and 60-session high-borrow stress loss does not exceed 3% of net worth, or shrink or abandon the trade. Cap holding at the shorter of three half-lives and 60 sessions"
+          "Lock monthly formation and cointegration testing: each month-end estimate lnP_A = alpha + beta*lnP_B + e_t (intercept only) over 252 total-return sessions, selecting residual ADF lags by BIC (<=10) against Engle-Granger critical values. Require p <= 0.01, FDR q <= 0.10, and split-half beta drift <=20%.",
+          "Gate half-life and share-rounding error: require discrete OU half-life between 5 and 30 days (95% bootstrap interval within 3–45 days). Round leg shares to exchange lots and skip if residual hedge error exceeds 1% of gross notional; book live P&L on unadjusted fills plus cash/in-lieu dividends.",
+          "Enforce 3:1 net payoff and 20% gap stress: enter at |z| >= 2.5, take profit at 0.5, stop at 3.0, requiring >=3:1 net reward-to-risk after costs and borrow. Stress a 20% single-leg overnight gap plus recall slippage—shrink or skip if stressed loss exceeds 3% of net worth; cap holding at min(3 half-lives, 60 days)."
         ],
         "metrics_threshold": "Green: deterministic terms and critical values match, p no higher than 0.01, q no higher than 0.10, beta positive and stable, half-life interval passes, rounded residual hedge error no higher than 1%, borrow and liquidity pass, absolute z at least 2.5, after-cost net payoff ratio at least 3, and stress loss no higher than 3% of net worth. Yellow: half-life interval near a bound, rising borrow fee, hedge drift near 5%, or approaching corporate action, so observe only. Red: absolute z reaches 3.0, either leg gaps or halts, borrow is recalled, holding exceeds its cap, re-test fails, or corporate actions cannot settle reliably. Out-of-sample reporting includes candidates scanned and passed, trades, hit rate, average net profit and loss, maximum drawdown, turnover, all costs, realized dividends and borrow fees, gap losses, and parameter sensitivity."
       },
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Pair the tested twins",
-              "detail": "Pair the tested twins",
+              "detail": "Trade only pairs passing residual ADF cointegration (p <=0.01) with a 5–30 day half-life, beta-matched by notional.",
               "return_pct": 5.0,
               "drawdown_pct": 2.0,
               "feedback": "Only a leash earns the right to wait.",
@@ -603,7 +615,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculation bet on true twins",
-              "detail": "Small speculation bet on true twins",
+              "detail": "Enter a small speculative pair strictly at |z| >=2.5 targeting 0.5 and stopping at 3.0 for 3:1 net payoff.",
               "return_pct": 8.0,
               "drawdown_pct": 4.0,
               "feedback": "Small size, controlled risk, real spring.",
@@ -613,7 +625,7 @@
               "id": "C",
               "style": "degen",
               "label": "Go heavy on the 0.95 fake twins",
-              "detail": "Go heavy on the 0.95 fake twins",
+              "detail": "Bet heavy on a 0.95 correlated pair without testing stationarity, riding a spurious spread that never reverts.",
               "return_pct": -18.0,
               "drawdown_pct": 22.0,
               "feedback": "No leash, and the spread diverges forever.",
@@ -647,7 +659,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold, wait for snap-back, no adding",
-              "detail": "Hold, wait for snap-back, no adding",
+              "detail": "Hold existing size without averaging in as spread nears 3.0 sigma while auditing for news or borrow recalls.",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
               "feedback": "Leash intact; patience gets paid.",
@@ -657,7 +669,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Speculation sleeve adds a little",
-              "detail": "Speculation sleeve adds a little",
+              "detail": "Add only a tiny disciplined adjustment if fundamentals stay intact and 20% gap stress remains <=3% of net worth.",
               "return_pct": 10.0,
               "drawdown_pct": 5.0,
               "feedback": "Inside the stop line, bigger snap-back.",
@@ -667,7 +679,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-sell the true twins",
-              "detail": "Panic-sell the true twins",
+              "detail": "Panic-close a valid cointegrated pair right before mean reversion, crystallizing the worst entry-exit whipsaw.",
               "return_pct": -8.0,
               "drawdown_pct": 10.0,
               "feedback": "Exiting at maximum spring tension costs most.",
@@ -701,7 +713,7 @@
               "id": "A",
               "style": "core",
               "label": "Hard stop, exit immediately",
-              "detail": "Hard stop, exit immediately",
+              "detail": "Execute the hard stop immediately once spread breaches 3.0–3.5 sigma, treating it as a structural break.",
               "return_pct": -3.0,
               "drawdown_pct": 4.0,
               "feedback": "Snapped leash; small loss, life preserved.",
@@ -711,7 +723,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Stop out, watch small",
-              "detail": "Stop out, watch small",
+              "detail": "Stop out cleanly first and watch from the sidelines until a fresh formation window proves cointegration intact.",
               "return_pct": 2.0,
               "drawdown_pct": 3.0,
               "feedback": "Survive first, find new twins later.",
@@ -721,7 +733,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold on and wait for the spread",
-              "detail": "Hold on and wait for the spread",
+              "detail": "Hold a snapped leash waiting for convergence while a takeover or earnings shock blows out one leg.",
               "return_pct": -30.0,
               "drawdown_pct": 35.0,
               "feedback": "Broken structure makes holding fatal.",
@@ -739,20 +751,20 @@
         "what_actually_happened": "Pair only with a leash, stop when it snaps: barbell discipline beats holding losers.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+            "title": "Cointegration Gatekeeper",
+            "diagnosis": "You paired only ADF-verified twins within the 5–30 day half-life band and honored the 3.0-sigma stop when the leash snapped."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "You executed 2.5/0.5/3.0 sigma 3:1 geometry cleanly, avoiding spurious pairs and stepping aside on structural breaks."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+            "title": "Spurious-Spread Gambler",
+            "diagnosis": "Betting heavy on untested 0.95 correlation and clinging past 3.5 sigma turned statistical arbitrage into uncapped loss."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+            "title": "Developing Stat-Arb Trader",
+            "diagnosis": "You separated true cointegration from spurious correlation, though spread stress shook timing; size off 20% gap stress first."
           }
         }
       }
@@ -772,7 +784,7 @@
       },
       {
         "id": "m05_l03_q2",
-        "scenario": "Spread breaks 3.0 standard deviations. Now what?",
+        "scenario": "A pairs-trading spread stretches past 3.0 standard deviations. What is the right risk action?",
         "options": [
           "Add more",
           "Hard stop and exit",

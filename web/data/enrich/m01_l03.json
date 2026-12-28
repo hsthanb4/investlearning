@@ -70,7 +70,13 @@
         },
         "note": "增长下行通胀上行，现金黄金为王"
       }
-    ]
+    ],
+    "axis_labels": {
+      "top_left": "滞胀 · 商品/现金",
+      "top_right": "过热 · 周期/资源",
+      "bottom_left": "衰退 · 长债防御",
+      "bottom_right": "复苏 · 成长/股票"
+    }
   },
   "tldr_a9": {
     "hook": "被动去库存是股票最强黄金买点",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓分批升至80%",
-            "detail": "底仓分批升至80%",
+            "detail": "确认被动去库存拐点后将复苏象限股票底仓分批提至上限，吃盈利与估值双击。",
             "return_pct": 9.0,
             "drawdown_pct": 4.0,
             "feedback": "被动去库黄金买点，纪律进场"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓博周期股反转",
-            "detail": "小仓博周期股反转",
+            "detail": "在投机袖套用≤10%仓位分批埋伏低估周期龙头，新订单减库存转负即止损。",
             "return_pct": 16.0,
             "drawdown_pct": 6.0,
             "feedback": "盈利反转赔率占优"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "悲观追空顺周期板块",
-            "detail": "悲观追空顺周期板块",
+            "detail": "被滞后悲观情绪吓倒，在库存出清、需求回暖底部反手追空顺周期板块。",
             "return_pct": -12.0,
             "drawdown_pct": 17.0,
             "feedback": "倒在被动去库拐点前夜，被盈利反转轧空"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓增商品降长债",
-            "detail": "底仓增商品降长债",
+            "detail": "切换至过热象限权重：增配商品与黄金、清空长债，防通胀抬头吞噬债价。",
             "return_pct": 7.0,
             "drawdown_pct": 4.0,
             "feedback": "顺时钟轮动，过热配商品"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓跟随商品趋势",
-            "detail": "小仓跟随商品趋势",
+            "detail": "商品站上200日均线后用≤10%投机仓顺势跟随，跌破200日均线机械退出。",
             "return_pct": 15.0,
             "drawdown_pct": 7.0,
             "feedback": "过热期商品最优"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓长债吃利息",
-            "detail": "满仓长债吃利息",
+            "detail": "无视通胀升温满仓锁死长久期国债，在利率飙升与通胀上行中惨遭久期杀伤。",
             "return_pct": -9.0,
             "drawdown_pct": 12.0,
             "feedback": "加息压债，逆时钟挨打"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓切现金黄金防守",
-            "detail": "底仓切现金黄金防守",
+            "detail": "增长下行叠加通胀飙升进入滞胀象限，将核心底仓切往现金与黄金双防御。",
             "return_pct": 3.0,
             "drawdown_pct": 3.0,
             "feedback": "滞胀保本金等衰退长债"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓黄金博避险",
-            "detail": "小仓黄金博避险",
+            "detail": "用小额投机仓顺势配置黄金对冲滞胀，单笔最大亏损锁在净值1.5%内。",
             "return_pct": 11.0,
             "drawdown_pct": 5.0,
             "feedback": "滞胀赢家是黄金现金"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "死守股票等反弹",
-            "detail": "死守股票等反弹",
+            "detail": "在滞胀股债双杀阶段死扛高估值股票不调仓，硬吃企业成本飙升与杀估值。",
             "return_pct": -16.0,
             "drawdown_pct": 25.0,
             "feedback": "成本侵蚀估值腰斩"
@@ -309,20 +315,20 @@
       "what_actually_happened": "判阶段判象限再轮动的哑铃纪律赢过情绪重仓。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "投资时钟守门人",
+          "diagnosis": "你精准踩准被动去库存、过热与滞胀切换，用股债商品黄金四象限轮动避开了长债杀伤与滞胀双杀。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "库存周期哑铃猎手",
+          "diagnosis": "底仓严格按美林时钟轮换，投机袖套顺势捕捉周期反转、商品主升与黄金避险，节奏干净利落。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "逆时钟死守赌徒",
+          "diagnosis": "你在去库存底部追空、过热期买长债、滞胀期死扛股票，每一步都站在周期对面；先看PMI新订单减库存再动仓位。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "时钟进阶轮动者",
+          "diagnosis": "你理解库存与通胀轮动，但象限切换时不够果断；按5个交易日调仓纪律执行可显著压低回撤。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Growth down, inflation up: cash and gold rule"
         }
-      ]
+      ],
+      "axis_labels": {
+        "top_left": "Stagflation · Cash/Cmdty",
+        "top_right": "Overheat · Cyclicals",
+        "bottom_left": "Recession · Bonds",
+        "bottom_right": "Recovery · Equities"
+      }
     },
     "tldr_a9": {
       "hook": "Passive destocking is the strongest prime entry point for equities",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Scale core equities up to 80%",
-              "detail": "Scale core equities up to 80%",
+              "detail": "Scale core equities up after passive destocking confirms, capturing both earnings and multiple expansion.",
               "return_pct": 9.0,
               "drawdown_pct": 4.0,
               "feedback": "Passive-destocking prime entry point, entered with discipline"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small cyclical reversal long",
-              "detail": "Small cyclical reversal long",
+              "detail": "Allocate up to 10% in the speculative sleeve to cyclical turnarounds, exiting if orders-minus-inventory turns negative.",
               "return_pct": 16.0,
               "drawdown_pct": 6.0,
               "feedback": "Earnings-reversal odds were in your favor"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-short cyclicals at the trough",
-              "detail": "Panic-short cyclicals at the trough",
+              "detail": "Let backward-looking gloom push you into shorting cyclicals right as inventories bottom and orders rebound.",
               "return_pct": -12.0,
               "drawdown_pct": 17.0,
               "feedback": "Shorting right at the passive-destocking trough got squeezed by earnings recovery"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Add commodities, cut long bonds in core",
-              "detail": "Add commodities, cut long bonds in core",
+              "detail": "Rotate core weights to the overheat box: add commodities and gold while cutting long bonds ahead of inflation.",
               "return_pct": 7.0,
               "drawdown_pct": 4.0,
               "feedback": "You rotated with the clock; overheating favors commodities"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small commodity trend long",
-              "detail": "Small commodity trend long",
+              "detail": "Trend-follow commodities with up to 10% of the speculative sleeve above the 200-day average, stopping below it.",
               "return_pct": 15.0,
               "drawdown_pct": 7.0,
               "feedback": "Commodities are optimal in overheating"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "All-in long bonds for yield",
-              "detail": "All-in long bonds for yield",
+              "detail": "Sit all-in long duration bonds for yield while rising inflation and rates inflict severe duration losses.",
               "return_pct": -9.0,
               "drawdown_pct": 12.0,
               "feedback": "Rate hikes crushed bonds; fighting the clock hurt"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Switch core to cash and gold defense",
-              "detail": "Switch core to cash and gold defense",
+              "detail": "Shift the core into cash and gold defense as slowing growth and hot inflation trigger stagflation.",
               "return_pct": 3.0,
               "drawdown_pct": 3.0,
               "feedback": "Stagflation defense preserved capital for recession bonds"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small gold safe-haven long",
-              "detail": "Small gold safe-haven long",
+              "detail": "Hold a capped speculative gold position (<=1.5% max risk) to hedge purchasing-power stress.",
               "return_pct": 11.0,
               "drawdown_pct": 5.0,
               "feedback": "Gold and cash win stagflation"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Cling to stocks awaiting rebound",
-              "detail": "Cling to stocks awaiting rebound",
+              "detail": "Cling unhedged to equities through stagflation, absorbing margin compression and valuation contraction together.",
               "return_pct": -16.0,
               "drawdown_pct": 25.0,
               "feedback": "Cost erosion halved valuations"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Barbell discipline calling phase and quadrant before rotating beat emotional sizing.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Investment-Clock Gatekeeper",
+            "diagnosis": "You rotated cleanly across passive destocking, overheating, and stagflation, avoiding both bond duration pain and stagflation drag."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "Your core tracked the four-quadrant weights while the speculative sleeve captured cyclicals, commodities, and gold with strict stops."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Counter-Cycle Gambler",
+            "diagnosis": "Shorting the destocking trough, holding long bonds in overheat, and clinging to stocks in stagflation fought every regime."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Regime Rotator",
+            "diagnosis": "Your macro intuition is solid, though transitions lagged; enforcing the 5-day post-switch rebalance rule will tighten results."
           }
         }
       }
@@ -789,14 +801,14 @@
     "flashcards": [
       {
         "id": "m01_l03_fc1",
-        "front": "Inventories bottom, orders recover. Now what?",
+        "front": "Inventories bottom out and new orders rebound. Which asset class leads next?",
         "back_answer": "Passive-destocking prime entry point. Scale in.",
         "back_mnemonic": "Buy the destocking bottom",
         "back_action": "Raise core equities to 80%"
       },
       {
         "id": "m01_l03_fc2",
-        "front": "Weak growth, high inflation. Hold what?",
+        "front": "Growth slows while inflation stays sticky. What belongs in the portfolio?",
         "back_answer": "Stagflation: cash and gold rule. Dodge stocks and bonds.",
         "back_mnemonic": "Let the clock pick your assets",
         "back_action": "Switch core to cash and gold defense"

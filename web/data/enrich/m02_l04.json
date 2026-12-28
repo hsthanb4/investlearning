@@ -70,7 +70,11 @@
         },
         "note": "滑点压向个位数，但要承担战线拉长的踏空风险"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "执行急迫度",
+      "right": "单笔占比冲击"
+    }
   },
   "tldr_a9": {
     "hook": "大单的敌人是自己，拆得越急买得越贵。",
@@ -85,7 +89,7 @@
         "设置限价 collar：买入子单价格不超过到达中间价上方30个基点，卖出对称设置；价差超过10个基点或达到到达价差3倍、30分钟已实现波动率超过预测2倍、价格逆向移动超过50个基点、实际成交量低于预测50%或出现停牌与重大新闻时，撤销未成交子单并暂停复核",
         "把紧迫度写成数字：记录信号预期收益、alpha半衰期和最晚完成时间；半衰期短于2小时或等待的预期alpha衰减超过预计冲击节省时，提高Almgren-Chriss的λ并前置交易，半衰期长且无截止压力时降低λ，禁止只凭感觉催单或无限拖延"
       ],
-      "metrics_threshold": "绿灯：参与率≤15%、价差≤10个基点且实施缺口≤15个基点；黄灯：参与率10%-15%或实施缺口15-25个基点，缩小子单；红灯：参与率>15%、价差>10个基点或波动率超过预测2倍，暂停。教学盲测执行案例（合成情景，非真实收益）：买入200000股，ADV为200万股，母单占ADV的10%，到达中间价50.00元，价差0.02元即4个基点，日波动率2%，4小时分8个30分钟桶，历史量比依次为18%、14%、11%、9%、9%、11%、13%、15%，参与率上限15%。立即执行成交均价50.18元，实施缺口36个基点；TWAP每桶25000股，均价50.07元，缺口14个基点；VWAP子单依次为36000、28000、22000、18000、18000、22000、26000、30000股，均价50.055元，缺口11个基点；POV按实际成交量12.5%执行，均价50.06元，缺口12个基点。Almgren-Chriss低λ=0.01/基点时量比为16%、13%、11%、10%、10%、11%、13%、16%，预期缺口10个基点、标准差18个基点；高λ=0.10/基点时量比为25%、19%、15%、12%、10%、8%、6%、5%，预期缺口16个基点、标准差8个基点。高λ预期成本更高但完成更早、时点风险更低。"
+      "metrics_threshold": "绿灯：单窗参与率≤15%、价差≤10bp、实施缺口≤15bp。黄灯：缺口15–25bp，缩小子单并放慢节奏。红灯：参与率>15%、价差>10bp或波动率超预测2倍，立即撤单暂停；紧迫信号提高Almgren-Chriss的λ以冲击换时点确定性。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +176,7 @@
             "id": "A",
             "style": "core",
             "label": "按量拆单限价分批买",
-            "detail": "按量拆单限价分批买",
+            "detail": "母单超ADV 5%按历史成交量曲线拆单（VWAP），单窗参与率锁死≤15%压低冲击。",
             "return_pct": 2.0,
             "drawdown_pct": 1.0,
             "feedback": "冲击压到最低，均价贴近基准。"
@@ -181,7 +185,7 @@
             "id": "B",
             "style": "barbell",
             "label": "前置加速买入三成仓",
-            "detail": "前置加速买入三成仓",
+            "detail": "评估信号半衰期较短后适度提高λ前置买入三成，其余按限价上限缓慢完成。",
             "return_pct": 5.0,
             "drawdown_pct": 2.5,
             "feedback": "怕踏空时适度前置，平衡两种风险。"
@@ -190,7 +194,7 @@
             "id": "C",
             "style": "degen",
             "label": "一笔市价全部买满",
-            "detail": "一笔市价全部买满",
+            "detail": "一口气市价扫空五档卖盘，把36bp以上临时冲击硬生生砸进自己的建仓成本。",
             "return_pct": -6.0,
             "drawdown_pct": 9.0,
             "feedback": "扫空卖盘拉高均价，自己买贵自己。"
@@ -223,7 +227,7 @@
             "id": "A",
             "style": "core",
             "label": "午盘暂停等尾盘流动性",
-            "detail": "午盘暂停等尾盘流动性",
+            "detail": "午盘量缩价差超10bp触发暂停红灯，撤未成交子单静待尾盘流动性恢复。",
             "return_pct": 1.5,
             "drawdown_pct": 0.5,
             "feedback": "避开清淡时段，冲击成本大降。"
@@ -232,7 +236,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小单试探跟风盘强度",
-            "detail": "小单试探跟风盘强度",
+            "detail": "只发极小限价单试探对手盘真实深度，不暴露母单方向也不追宽价差。",
             "return_pct": 4.0,
             "drawdown_pct": 2.0,
             "feedback": "用小单测意图泄露程度再决策。"
@@ -241,7 +245,7 @@
             "id": "C",
             "style": "degen",
             "label": "午盘继续大单硬买",
-            "detail": "午盘继续大单硬买",
+            "detail": "在午盘流动性最薄时段硬推大单，既放大冲击又引来高频抢跑抬价。",
             "return_pct": -8.0,
             "drawdown_pct": 12.0,
             "feedback": "薄盘口加泄露，永久冲击全面抬价。"
@@ -274,7 +278,7 @@
             "id": "A",
             "style": "core",
             "label": "守计划不加仓复核逻辑",
-            "detail": "守计划不加仓复核逻辑",
+            "detail": "严守“浮亏绝不加仓”铁律，保持既定拆单计划并复核基本面与风控边界。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "浮亏不加仓，纪律保住组合。"
@@ -283,7 +287,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小仓博超跌反弹",
-            "detail": "投机仓小仓博超跌反弹",
+            "detail": "待价差收窄至≤5bp且深度恢复半数后，在投机仓小批承接非基本面错杀。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "用限定风险仓位博赔率，不动底仓纪律。"
@@ -292,7 +296,7 @@
             "id": "C",
             "style": "degen",
             "label": "加倍补仓摊平成本",
-            "detail": "加倍补仓摊平成本",
+            "detail": "因3%浮亏情绪失控加倍补仓摊成本，让单笔仓位与组合回撤失控。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "浮亏加仓把小错放大成大祸。"
@@ -309,20 +313,20 @@
       "what_actually_happened": "哑铃纪律用拆单省滑点、用不加仓守底线，情绪硬买把成本与风险一起放大。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "算法拆单守门人",
+          "diagnosis": "你按VWAP曲线严控参与率≤15%，午盘价差走阔即暂停等待，浮亏时严守绝不加仓铁律。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "最佳执行哑铃猎手",
+          "diagnosis": "你用Almgren-Chriss平衡冲击与时点风险，试探跟风盘并低吸非基本面冲击错杀，执行成本远优于大盘。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "大单扫盘/摊平赌徒",
+          "diagnosis": "你在开盘和午盘薄流动性时硬砸全仓市价单，浮亏后还加倍摊平；任何超ADV 5%的母单必须拆单且浮亏禁加仓。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "执行优化进阶者",
+          "diagnosis": "你懂得拆分大单避开明显冲击，但午盘流动性纪律偶有松懈；设好30bp限价上限与10bp价差暂停开关即可。"
         }
       }
     }
@@ -491,7 +495,11 @@
           },
           "note": "Slippage falls to single digits, but a long campaign risks missing the move"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Execution Urgency",
+        "right": "Slice Impact Cost"
+      }
     },
     "tldr_a9": {
       "hook": "A big order's enemy is itself: the faster it splits, the dearer it buys.",
@@ -506,7 +514,7 @@
           "Set a limit-price collar: buy child orders no higher than 30 basis points above arrival midpoint, with the mirror rule for sells. Cancel unfilled child orders and pause for review if spread exceeds 10 basis points or three times arrival spread, 30-minute realized volatility exceeds twice forecast, price moves adversely by more than 50 basis points, realized volume falls below 50% of forecast, or trading halts or major news arrives",
           "Write urgency as numbers: record expected alpha, alpha half-life, and latest completion time. Raise Almgren-Chriss lambda and front-load when half-life is under two hours or expected alpha decay from waiting exceeds expected impact savings; lower lambda when half-life is long and there is no deadline, rather than rushing or delaying by feel"
         ],
-        "metrics_threshold": "Green: participation at most 15%, spread at most 10 basis points, and implementation shortfall at most 15 basis points. Yellow: participation from 10% to 15% or shortfall from 15 to 25 basis points, so shrink child orders. Red: participation above 15%, spread above 10 basis points, or volatility above twice forecast, so pause. Synthetic blind execution case, not a real return claim: buy 200,000 shares against average daily volume of 2,000,000 shares, so the parent is 10% of average daily volume; arrival midpoint is 50.00, spread is 0.02 or four basis points, daily volatility is 2%, and the four-hour horizon has eight 30-minute buckets with historical volume shares of 18%, 14%, 11%, 9%, 9%, 11%, 13%, and 15%, under a 15% participation cap. Immediate execution averages 50.18 for 36 basis points of implementation shortfall. TWAP trades 25,000 shares per bucket and averages 50.07 for 14 basis points. VWAP child orders are 36,000, 28,000, 22,000, 18,000, 18,000, 22,000, 26,000, and 30,000 shares and average 50.055 for 11 basis points. POV at 12.5% of realized volume averages 50.06 for 12 basis points. Almgren-Chriss with low lambda of 0.01 per basis point uses volume shares of 16%, 13%, 11%, 10%, 10%, 11%, 13%, and 16%, with expected shortfall of 10 basis points and standard deviation of 18 basis points. High lambda of 0.10 per basis point uses 25%, 19%, 15%, 12%, 10%, 8%, 6%, and 5%, with expected shortfall of 16 basis points and standard deviation of eight basis points. Higher lambda costs more in expectation but finishes earlier with lower timing risk."
+        "metrics_threshold": "Green: bar participation <=15%, spread <=10 bps, implementation shortfall <=15 bps. Yellow: shortfall 15–25 bps—shrink slices and slow pace. Red: participation >15%, spread >10 bps, or realized volatility >2x forecast—cancel and pause; raise Almgren-Chriss lambda only when alpha decay exceeds impact savings."
       },
       "spec_20": {
         "title": "The 20% Controlled High-Payoff Speculative Sleeve",
@@ -593,7 +601,7 @@
               "id": "A",
               "style": "core",
               "label": "Split by volume, buy in limit slices",
-              "detail": "Split by volume, buy in limit slices",
+              "detail": "Split orders exceeding 5% of ADV along the VWAP curve, capping every 15-minute slice at <=15% participation.",
               "return_pct": 2.0,
               "drawdown_pct": 1.0,
               "feedback": "Impact pressed to a minimum; average hugs the benchmark."
@@ -602,7 +610,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Front-load 30% of the position",
-              "detail": "Front-load 30% of the position",
+              "detail": "Raise Almgren-Chriss lambda to front-load 30% because alpha decays fast, finishing the rest inside limit collars.",
               "return_pct": 5.0,
               "drawdown_pct": 2.5,
               "feedback": "Moderate front-loading balances both fears when missing out hurts."
@@ -611,7 +619,7 @@
               "id": "C",
               "style": "degen",
               "label": "Market-buy the entire position now",
-              "detail": "Market-buy the entire position now",
+              "detail": "Dump the full order at market into thin opening asks, baking 36+ bps of avoidable impact into entry cost.",
               "return_pct": -6.0,
               "drawdown_pct": 9.0,
               "feedback": "You emptied the asks, lifted the average, and overpaid yourself."
@@ -644,7 +652,7 @@
               "id": "A",
               "style": "core",
               "label": "Pause midday, wait for closing liquidity",
-              "detail": "Pause midday, wait for closing liquidity",
+              "detail": "Respect the red light as midday spreads widen past 10 bps: cancel open slices and wait for closing liquidity.",
               "return_pct": 1.5,
               "drawdown_pct": 0.5,
               "feedback": "Avoiding thin sessions cuts impact cost sharply."
@@ -653,7 +661,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Probe front-runner strength with small orders",
-              "detail": "Probe front-runner strength with small orders",
+              "detail": "Probe real depth with tiny passive limits so front-runners cannot map your parent footprint.",
               "return_pct": 4.0,
               "drawdown_pct": 2.0,
               "feedback": "Small orders measure how much intent has leaked before deciding."
@@ -662,7 +670,7 @@
               "id": "C",
               "style": "degen",
               "label": "Keep forcing big midday orders",
-              "detail": "Keep forcing big midday orders",
+              "detail": "Force large orders through dry midday depth, inflating impact while tipping off high-frequency traders.",
               "return_pct": -8.0,
               "drawdown_pct": 12.0,
               "feedback": "Thin book plus leaked intent: permanent impact reprices everything."
@@ -695,7 +703,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold the plan, add nothing, review thesis",
-              "detail": "Hold the plan, add nothing, review thesis",
+              "detail": "Obey the iron rule against averaging down: keep planned sizing intact and audit the thesis first.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "No adding while underwater; discipline saves the portfolio."
@@ -704,7 +712,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculative oversold-rebound trade",
-              "detail": "Small speculative oversold-rebound trade",
+              "detail": "Deploy a small speculative slice only after spreads tighten <=5 bps and top depth recovers past 50%.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Defined-risk sleeve hunts payoff without breaking core rules."
@@ -713,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Double down to average the cost",
-              "detail": "Double down to average the cost",
+              "detail": "Double down over a 3% dip to chase breakeven, breaching single-trade risk caps.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Adding to losers turns a small mistake into a disaster."
@@ -730,20 +738,20 @@
         "what_actually_happened": "Barbell discipline saved slippage by splitting and held the line by never adding to losers; emotional forcing amplified cost and risk together.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+            "title": "Execution-Discipline Gatekeeper",
+            "diagnosis": "You split orders along VWAP within 15% participation, paused when midday spreads widened, and refused to average down."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "You balanced impact versus timing risk with Almgren-Chriss and harvested non-fundamental dislocations cleanly."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+            "title": "Impact-Blind Chaser",
+            "diagnosis": "Forcing full market orders into thin books and doubling down on dips burned returns; always split orders above 5% ADV."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+            "title": "Developing Execution Trader",
+            "diagnosis": "You avoided opening market sweeps, though midday discipline wobbled; enforce 10 bps spread pauses consistently."
           }
         }
       }
@@ -796,7 +804,7 @@
       },
       {
         "id": "m02_l04_fc2",
-        "front": "Down 3% and tempted to average down. Allowed?",
+        "front": "A trade is down 3% and you feel tempted to average down. Is that allowed?",
         "back_answer": "No. Never adding to losers is an iron rule.",
         "back_mnemonic": "Split it small and buy it slow",
         "back_action": "Stop, review the thesis, hold planned size"

@@ -81,9 +81,9 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "先算清定价再排序。教学例：面值100元、转股价10元、正股价9元时，转股价值为90元；转债价格108元时，转股溢价率为20%，双低值为128。剩余期限3年，未来现金流依次为第1年1元、第2年1.5元、第3年112元，其中第3年含110元到期赎回款；按无风险利率2%加信用利差2%、合计4%折现，纯债价值约101.9元，按108元买入的到期收益率约2.0%。债底只是折现模型结果，信用利差扩大、停牌或违约都会使它下移甚至失效",
-        "每周五收盘后筛双低最低前15只等权持有，但入选须同时满足价格不高于120元、转股溢价率不高于30%、双低值不高于140、评级AA-或以上、剩余期限至少1年、近20日平均成交额至少500万元且未停牌；同一发行人合计不超过底仓7%，单只不超过底仓7%。排名跌出前25、双低值较买入时上升10以上、评级下调、流动性跌破门槛或剩余期限少于6个月时，在下一可交易时段调出；买不到或卖不出时顺延并记录未成交，不用涨停价追单",
-        "逐只核对募集说明书条款，不套用统一触发线：转股期通常在发行结束6个月后开始；下修条款常见条件为正股在连续30个交易日中至少15日低于转股价85%，但是否下修及下修幅度仍须董事会提议和股东大会批准；有条件赎回常见条件为正股在连续30个交易日中至少15日不低于转股价130%，强赎公告后必须在公告规定的最后转股日前比较转股价值、卖出价格与赎回价并完成转股或卖出；回售条款常见于最后两个计息年度且正股连续30日低于转股价70%。评级下调、停牌、退市风险或到期前流动性消失时立即降仓评估"
+        "先算清定价再排序：转股价值=(100÷转股价)×正股价，转股溢价率=转债价÷转股价值-1，双低值=转债价+溢价率百分点；按无风险利率加信用利差折现得纯债价值，但信用恶化、停牌或违约时债底同样会击穿。",
+        "每周五收盘等权轮动双低前15只：入选须同时满足价格≤120元、溢价率≤30%、双低值≤140、评级≥AA-、剩余期限≥1年、20日均成交额≥500万元且未停牌；单只与单发行人各≤底仓7%，跌出前25、双低升超10或期限<6个月即调出。",
+        "逐只核对募集说明书条款日历：常见下修为30日内15日低于转股价85%（须股东大会批准），强赎为30日内15日≥130%，回售为最后两年连30日<70%；强赎公告后须在最后转股日前卖出或转股，评级下调或流动性枯竭立即减仓。"
       ],
       "metrics_threshold": "绿灯：价格≤120元、溢价率≤30%、双低值≤140、评级AA-或以上、剩余期限≥1年、20日平均成交额≥500万元且条款与强赎日历已核对；黄灯：双低靠前但信用利差扩大、成交额下降或临近强赎与回售窗口，只持有不加仓；红灯：高价高溢价、评级下调、停牌、违约风险、强赎公告后仍未处理或把模型债底当保证。不得宣称十年年化超过15%或回撤低于8%，除非盲测预先冻结样本期、全部存续与已退市转债、调仓时点、佣金、滑点、税费、未成交规则、换手率和基准，并报告年化收益、最大回撤及相对等权转债与股票基准的超额收益。"
     },
@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "等权买入双低前十五只",
-            "detail": "等权买入双低前十五只",
+            "detail": "筛出价格≤120元、溢价≤30%、评级≥AA-的双低前15只等权分散，单只≤底仓7%。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "分散加债底，防守中等待修复。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "重仓一只博下修",
-            "detail": "重仓一只博下修",
+            "detail": "在投机袖套小仓博弈条款明确、促转股动机强的下修候选，严守单只压力损≤1.5%。",
             "return_pct": 12.0,
             "drawdown_pct": 8.0,
             "feedback": "下修不确定，单只风险偏高。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "追一百五十元热门转债",
-            "detail": "追一百五十元热门转债",
+            "detail": "抛弃便宜底线去追150元高溢价热门转债，债底早已悬空一旦回调毫无安全垫。",
             "return_pct": -15.0,
             "drawdown_pct": 20.0,
             "feedback": "高价高溢价，跌时没有债底。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "按排名继续轮动持有",
-            "detail": "按排名继续轮动持有",
+            "detail": "正股阴跌触发下修提议，按周五双低排名纪律继续等权轮动持有，静待条款修复。",
             "return_pct": 8.0,
             "drawdown_pct": 4.0,
             "feedback": "让规则捕捉下修修复。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓加码下修候选",
-            "detail": "小仓加码下修候选",
+            "detail": "核实股东大会通过概率与净资产下限后，在投机袖套小仓加码下修候选博非对称修复。",
             "return_pct": 14.0,
             "drawdown_pct": 7.0,
             "feedback": "赔率来自条款变化，仓位受控。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "追高杀进高溢价下修传闻债",
-            "detail": "追高杀进高溢价下修传闻债",
+            "detail": "追高杀进高溢价下修传闻债，一旦股东大会否决或下修不到底瞬间承受高溢价双杀。",
             "return_pct": -12.0,
             "drawdown_pct": 16.0,
             "feedback": "高溢价追传闻，下修被否决或不及预期立刻深亏。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "及时卖出或转股锁定",
-            "detail": "及时卖出或转股锁定",
+            "detail": "强赎公告落地后立即比较转股价值与卖出净价，在最后转股日前果断卖出或转股落袋。",
             "return_pct": 10.0,
             "drawdown_pct": 2.0,
             "feedback": "强赎前处理，避免被低价赎回。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "转股后按计划卖正股",
-            "detail": "转股后按计划卖正股",
+            "detail": "计算折价后按计划转股并分批卖出正股，吃满转股价值同时避免正股隔夜波动失控。",
             "return_pct": 12.0,
             "drawdown_pct": 5.0,
             "feedback": "吃满转股价值但控制波动。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "死拿等更高被强赎",
-            "detail": "死拿等更高被强赎",
+            "detail": "无视强赎最后转股日死拿幻想涨更高，最终被按约103元强赎价低价收走利润蒸发。",
             "return_pct": -28.0,
             "drawdown_pct": 30.0,
             "feedback": "强赎价远低于市价，利润瞬间蒸发。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "双低轮动靠便宜与分散赢过追热门，强赎纪律守住最后利润。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "双低轮动守门人",
+          "diagnosis": "你等权持有价格≤120元、评级≥AA-的双低前15只，下修期坚持按排名轮动，强赎公告前果断卖出或转股落袋。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "可转债条款哑铃猎手",
+          "diagnosis": "底仓靠双低等权稳步穿越牛熊，投机袖套小仓捕捉可验证下修催化并在强赎前干净兑现，攻守兼备。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "高溢价追热/死拿强赎赌徒",
+          "diagnosis": "你追150元无债底热门债、高溢价追下修传闻，强赎临近还死拿被按103元收走；永远先核双低值、信用与强赎日历。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "转债策略进阶者",
+          "diagnosis": "你认同双低便宜防守，但在下修博弈和强赎处理时偶有犹豫；把单只≤7%与强赎最后转股日提醒固化进日历即可。"
         }
       }
     }
@@ -502,9 +502,9 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Price before ranking. Teaching example: par is 100, conversion price is 10, and the share price is 9, so conversion value is 90. At a convertible price of 108, conversion premium is 20% and the double-low score is 128. With three years remaining, cash flows are 1 in year one, 1.5 in year two, and 112 in year three including a 110 maturity redemption payment. Discounting at a 2% risk-free rate plus a 2% credit spread, or 4% total, gives straight-bond value near 101.9; buying at 108 gives yield to maturity near 2.0%. The floor is only a discounted model value and can fall or fail if spreads widen, trading halts, or default occurs",
-          "After each Friday close, hold the 15 lowest double-low bonds equally weighted only if each also has price no higher than 120, conversion premium no higher than 30%, double-low score no higher than 140, rating AA- or above, at least one year remaining, 20-day average turnover of at least 5 million yuan, and no trading halt. Cap each bond and each issuer at 7% of the core. Rotate out at the next tradable session if rank falls below 25, score rises more than 10 from purchase, rating is cut, liquidity breaks the threshold, or remaining maturity falls below six months. Record failed trades and defer them rather than chasing limit-up prices",
-          "Verify every prospectus instead of assuming universal triggers. Conversion commonly begins six months after issuance. A reset clause often requires the share price below 85% of conversion price on at least 15 of 30 consecutive trading days, but any reset still needs board proposal and shareholder approval. Conditional redemption often requires the share price at or above 130% of conversion price on at least 15 of 30 trading days; after notice, compare conversion value, net sale proceeds, and redemption price and convert or sell before the stated final conversion date. Put clauses often apply in the final two interest years after 30 days below 70% of conversion price. Cut exposure immediately for downgrade, halt, delisting risk, or vanishing pre-maturity liquidity"
+          "Price before ranking: Conversion Value = (100 / Conversion Price) x Stock Price, Premium = Bond Price / Conversion Value - 1, and Double-Low = Bond Price + Premium percentage points. Discount coupons and redemption at risk-free plus credit spread for straight-bond value, remembering credit stress or default can pierce the floor.",
+          "Rotate equal-weight into the 15 lowest double-low bonds each Friday close: require price <=120, premium <=30%, score <=140, rating >=AA-, maturity >=1 year, 20-day average turnover >=5M yuan, and no halt. Cap each bond and issuer at 7% of core; rotate out below rank 25, on a +10 score jump, or under 6 months left.",
+          "Audit every prospectus clause calendar: typical triggers are 15/30 days <85% for reset (needs shareholder vote), 15/30 days >=130% for forced redemption, and 30 days <70% in the final 2 years for put. Always sell or convert before the final conversion date after a call notice, and cut immediately on downgrade or vanishing liquidity."
         ],
         "metrics_threshold": "Green: price at most 120, premium at most 30%, double-low score at most 140, rating AA- or above, maturity at least one year, 20-day average turnover at least 5 million yuan, and clauses plus redemption calendar verified. Yellow: low score but widening credit spread, falling turnover, or an approaching redemption or put window; hold without adding. Red: high price and premium, downgrade, halt, default risk, an unhandled redemption notice, or treating the model floor as guaranteed. Do not claim ten-year annualized returns above 15% or drawdown below 8% unless a blind test pre-registers the sample period, all surviving and delisted convertibles, rebalance timing, commissions, slippage, taxes, failed-trade rules, turnover, and benchmarks, then reports annualized return, maximum drawdown, and excess return versus equal-weight convertible and equity benchmarks."
       },
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Equal-weight the double-low top fifteen",
-              "detail": "Equal-weight the double-low top fifteen",
+              "detail": "Equal-weight the 15 lowest double-low bonds passing price <=120, premium <=30%, and rating >=AA- (max 7% each).",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
               "feedback": "Diversification plus bond floor; wait for repair from defense."
@@ -602,7 +602,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Concentrate in one bond, bet on a price cut",
-              "detail": "Concentrate in one bond, bet on a price cut",
+              "detail": "Take a capped speculative slice in verifiable reset candidates while holding single-bond stress loss <=1.5%.",
               "return_pct": 12.0,
               "drawdown_pct": 8.0,
               "feedback": "A cut is uncertain; single-name risk runs high."
@@ -611,7 +611,7 @@
               "id": "C",
               "style": "degen",
               "label": "Chase the hot 150-yuan convertible",
-              "detail": "Chase the hot 150-yuan convertible",
+              "detail": "Chase a hot 150-yuan high-premium convertible where the bond floor sits far below and offers zero cushion.",
               "return_pct": -15.0,
               "drawdown_pct": 20.0,
               "feedback": "High price, high premium; no floor when it falls."
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Keep rotating by rank and hold",
-              "detail": "Keep rotating by rank and hold",
+              "detail": "Keep rotating mechanically by weekly double-low rank so systematic rules harvest reset-driven rebounds.",
               "return_pct": 8.0,
               "drawdown_pct": 4.0,
               "feedback": "Let the rule harvest the repair from the cut."
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add a little to cut candidates",
-              "detail": "Add a little to cut candidates",
+              "detail": "Add modestly in the speculative sleeve only after checking prospectus reset floors and shareholder incentives.",
               "return_pct": 14.0,
               "drawdown_pct": 7.0,
               "feedback": "Payoff comes from term changes; size stays controlled."
@@ -662,7 +662,7 @@
               "id": "C",
               "style": "degen",
               "label": "Chase a high-premium rumored reset bond",
-              "detail": "Chase a high-premium rumored reset bond",
+              "detail": "Pay rich premium chasing a rumored reset bond that plunges immediately if shareholders vote down the cut.",
               "return_pct": -12.0,
               "drawdown_pct": 16.0,
               "feedback": "Paying rich premium on a rumor blows up when shareholders reject the cut."
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Sell or convert promptly to lock in",
-              "detail": "Sell or convert promptly to lock in",
+              "detail": "Compare conversion value versus net sale proceeds immediately after a call notice and sell or convert before cutoff.",
               "return_pct": 10.0,
               "drawdown_pct": 2.0,
               "feedback": "Act before redemption; avoid being called away cheap."
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Convert, then sell stock by plan",
-              "detail": "Convert, then sell stock by plan",
+              "detail": "Convert and sell underlying shares on schedule to capture conversion value while capping equity volatility.",
               "return_pct": 12.0,
               "drawdown_pct": 5.0,
               "feedback": "Capture full conversion value while controlling volatility."
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold stubbornly for more, get redeemed",
-              "detail": "Hold stubbornly for more, get redeemed",
+              "detail": "Ignore the final conversion date hoping for higher highs and get redeemed near 103 yuan, vaporizing profit.",
               "return_pct": -28.0,
               "drawdown_pct": 30.0,
               "feedback": "Redemption far below market vaporizes profit instantly."
@@ -730,20 +730,20 @@
         "what_actually_happened": "Double-low rotation wins through cheapness and diversification; forced-redemption discipline protects the final profit.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+            "title": "Double-Low Gatekeeper",
+            "diagnosis": "You equal-weighted top-15 double-low convertibles (<=120, >=AA-), rotated by rank through resets, and exited ahead of forced calls."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "A diversified double-low core protected downside while capped speculative reset plays and crisp pre-call exits maximized payoff."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+            "title": "High-Premium Chaser",
+            "diagnosis": "Buying 150-yuan hot bonds, chasing rumored resets, and holding into 103-yuan forced calls violated every convertible rule."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+            "title": "Developing Convertible Trader",
+            "diagnosis": "You understand double-low defense, though clause timing wobbled; cap single issuers at 7% and calendar every redemption cutoff."
           }
         }
       }
@@ -789,7 +789,7 @@
     "flashcards": [
       {
         "id": "m09_l02_fc1",
-        "front": "Bond at 105 yuan, 10% premium. First move?",
+        "front": "A convertible bond trades at 105 yuan with a 10% conversion premium. What is your first step?",
         "back_answer": "Compute its double-low rank; only front ranks qualify.",
         "back_mnemonic": "Rotate the cheap double-lows",
         "back_action": "Check rating and maturity, then add equal weight"

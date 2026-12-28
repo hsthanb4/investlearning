@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "分散买入多只错杀烟蒂",
-            "detail": "分散买入多只错杀烟蒂",
+            "detail": "核实指数剔除与授权限制抛售、且股价≤每股NCAV三分之二后，至少分散10只等权分批建仓。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
             "feedback": "安全边际加分散，等待回归。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "分批接抛售最猛一只",
-            "detail": "分批接抛售最猛一只",
+            "detail": "核清现金真伪、烧钱受控与清算折价后，在投机袖套分批低吸错杀最深标的（单只损≤1.5%）。",
             "return_pct": 15.0,
             "drawdown_pct": 10.0,
             "feedback": "错杀最深处赔率最高，仓位受控。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "跟机构一起恐慌抛售",
-            "detail": "跟机构一起恐慌抛售",
+            "detail": "把机构被迫契约抛售误判为基本面暴雷，跟着市场一起恐慌割肉把“打折钱包”扔掉。",
             "return_pct": -20.0,
             "drawdown_pct": 25.0,
             "feedback": "把被迫卖家的价格当真实价值。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "按计划持有等待催化",
-            "detail": "按计划持有等待催化",
+            "detail": "抛售量萎缩叠加管理层增持回购催化落地，稳守分散篮子耐心等待价值回归。",
             "return_pct": 10.0,
             "drawdown_pct": 4.0,
             "feedback": "催化出现，安全边际开始兑现。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "适度加仓回购标的",
-            "detail": "适度加仓回购标的",
+            "detail": "确认管理层利益绑定强化且总压力损仍在6%内，适度加仓具备明确回购催化的标的。",
             "return_pct": 18.0,
             "drawdown_pct": 7.0,
             "feedback": "管理层利益绑定强化赔率。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "清仓其余烟蒂，杠杆单押这一只",
-            "detail": "清仓其余烟蒂，杠杆单押这一只",
+            "detail": "刚见起色便清仓其余烟蒂并加杠杆单押这一只，违背分散铁律遇单只黑天鹅即重创。",
             "return_pct": -14.0,
             "drawdown_pct": 20.0,
             "feedback": "烟蒂靠分散赢大数，杠杆单押遇一雷即重创。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "分批卖出轮换新烟蒂",
-            "detail": "分批卖出轮换新烟蒂",
+            "detail": "股价翻倍站上净资产、净现金安全边际消失，按纪律分批卖出轮换到下一批NCAV烟蒂。",
             "return_pct": 12.0,
             "drawdown_pct": 3.0,
             "feedback": "便宜消失就换下一只便宜货。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "留小仓博业绩爆发",
-            "detail": "留小仓博业绩爆发",
+            "detail": "大仓落袋收回本金与丰厚收益，仅留极小观察仓博弈分拆独立后的业绩二次成长。",
             "return_pct": 8.0,
             "drawdown_pct": 8.0,
             "feedback": "小仓博成长，大仓已落袋。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "翻倍后加满仓追高",
-            "detail": "翻倍后加满仓追高",
+            "detail": "烟蒂翻倍变热门、安全边际转负后反而加满仓追高，把深度价值活生生做成高位接盘。",
             "return_pct": -18.0,
             "drawdown_pct": 22.0,
             "feedback": "烟蒂变热门后安全边际为负。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "分散捡被迫抛售的净现金烟蒂赢，单只重仓与翻倍追高最亏。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "深度烟蒂守门人",
+          "diagnosis": "你核实机构契约抛售与净现金安全边际后分散买足10只以上，催化兑现站上净资产立刻分批轮换新烟蒂。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "分拆错杀哑铃猎手",
+          "diagnosis": "底仓靠分散NCAV篮子吃大数回归，投机袖套分批低吸抛售最猛且管理层增持回购的标的，翻倍果断落袋留小仓。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "跟风割肉/翻倍追高赌徒",
+          "diagnosis": "首周跟着机构恐慌割肉、刚见催化又杠杆单押一只、翻倍失去安全边际反而满仓追高；烟蒂只赢在分散与便宜。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "特殊事件进阶者",
+          "diagnosis": "你能算出净现金与NCAV折价，但在催化兑现后容易恋战；牢记安全边际消失就轮换，不把烟蒂当永恒成长股。"
         }
       }
     }
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy several mispriced cigar butts, diversified",
-              "detail": "Buy several mispriced cigar butts, diversified",
+              "detail": "Verify mandate-driven selling and price <=2/3 NCAV, then scale equal-weight across at least 10 net-net names.",
               "return_pct": 8.0,
               "drawdown_pct": 5.0,
               "feedback": "Margin of safety plus diversification; wait for reversion."
@@ -602,7 +602,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Buy the hardest-dumped name in tranches",
-              "detail": "Buy the hardest-dumped name in tranches",
+              "detail": "After auditing cash authenticity and burn rate, buy the hardest-dumped name in tranches (<=1.5% single-name risk).",
               "return_pct": 15.0,
               "drawdown_pct": 10.0,
               "feedback": "Deepest mispricing pays best; size stays controlled."
@@ -611,7 +611,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-sell alongside institutions",
-              "detail": "Panic-sell alongside institutions",
+              "detail": "Mistake forced institutional dumping for fundamental ruin and panic-sell a discounted wallet at the bottom.",
               "return_pct": -20.0,
               "drawdown_pct": 25.0,
               "feedback": "Mistaking forced-seller prices for real value."
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold by plan, wait for catalysts",
-              "detail": "Hold by plan, wait for catalysts",
+              "detail": "Hold the diversified basket calmly as selling volume fades and insider buying plus buybacks activate catalysts.",
               "return_pct": 10.0,
               "drawdown_pct": 4.0,
               "feedback": "Catalysts arrive; margin of safety starts paying."
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add moderately to buyback names",
-              "detail": "Add moderately to buyback names",
+              "detail": "Add moderately to catalyst-backed buyback names while keeping combined basket stress loss inside 6%.",
               "return_pct": 18.0,
               "drawdown_pct": 7.0,
               "feedback": "Aligned management incentives strengthen the payoff."
@@ -662,7 +662,7 @@
               "id": "C",
               "style": "degen",
               "label": "Dump other cigar butts, lever all-in on this one",
-              "detail": "Dump other cigar butts, lever all-in on this one",
+              "detail": "Dump the rest of the basket to lever all-in on one name, turning statistical net-net edge into blowup risk.",
               "return_pct": -14.0,
               "drawdown_pct": 20.0,
               "feedback": "Cigar butts win as a basket; leveraged concentration blows up on one shock."
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Sell in tranches, rotate into new cigar butts",
-              "detail": "Sell in tranches, rotate into new cigar butts",
+              "detail": "Scale out and rotate into fresh net-nets once price reclaims book value and the net-cash cushion disappears.",
               "return_pct": 12.0,
               "drawdown_pct": 3.0,
               "feedback": "When cheapness vanishes, swap into the next cheap name."
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Keep a small position for earnings upside",
-              "detail": "Keep a small position for earnings upside",
+              "detail": "Bank the bulk of profits and keep only a tiny runner for post-spinoff operational upside.",
               "return_pct": 8.0,
               "drawdown_pct": 8.0,
               "feedback": "Small size plays growth; the bulk is banked."
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Double down full size after doubling",
-              "detail": "Double down full size after doubling",
+              "detail": "Go full size chasing a former cigar butt after it doubles and turns popular with negative margin of safety.",
               "return_pct": -18.0,
               "drawdown_pct": 22.0,
               "feedback": "Once a cigar butt turns hot, margin of safety turns negative."
@@ -730,20 +730,20 @@
         "what_actually_happened": "Diversified net-cash cigar butts bought from forced sellers win; concentration and chasing after doubling lose most.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+            "title": "Net-Net Gatekeeper",
+            "diagnosis": "You verified forced selling and <=2/3 NCAV safety across 10+ equal-weight names and rotated out as soon as price reclaimed book."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "A diversified net-net basket paired with catalyst-backed buyback tranches captured forced-seller mispricing and banked gains on reversion."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+            "title": "Cycle-Wrong Gambler",
+            "diagnosis": "Dumping with forced sellers, levering into one cigar butt, and chasing after doubling broke every deep-value discipline."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+            "title": "Developing Deep-Value Investor",
+            "diagnosis": "You nailed liquidation math, though exiting after reversion lagged; rotate promptly once the net-cash cushion vanishes."
           }
         }
       }
@@ -789,21 +789,21 @@
     "flashcards": [
       {
         "id": "m09_l04_fc1",
-        "front": "Institutions dump a spinoff in week one. Check first?",
+        "front": "Institutions dump a newly spun-off subsidiary in week one. What should you inspect first?",
         "back_answer": "Whether net cash exceeds market cap.",
         "back_mnemonic": "Cash above price, pick it up",
         "back_action": "Only with enough margin, buy diversified in tranches"
       },
       {
         "id": "m09_l04_fc2",
-        "front": "Below-book stock looks cheap. Buy directly?",
+        "front": "A stock trades below book value and looks optically cheap. Should you buy it outright?",
         "back_answer": "No. Check cash and burn rate first.",
         "back_mnemonic": "Cheap without cash is a trap",
         "back_action": "Qualify only if cheap after liquidation haircuts"
       },
       {
         "id": "m09_l04_fc3",
-        "front": "Cigar butt doubled above book value. Now what?",
+        "front": "A cigar-butt position doubles and now trades above book value. What is the disciplined move?",
         "back_answer": "Margin of safety is gone; sell in tranches.",
         "back_mnemonic": "Cheapness gone, rotate on",
         "back_action": "Swap into the next net-cash cigar butt"

@@ -70,7 +70,13 @@
         },
         "note": "股价大动恐慌抬升，期权大赚约34%"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "标的涨跌幅",
+      "right": "财报后隐波变化",
+      "normal": "方向覆盖隐波损耗",
+      "inverted": "IV 崩塌绞杀"
+    }
   },
   "tldr_a9": {
     "hook": "财报前买的是恐慌，不是方向。",
@@ -81,9 +87,9 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "教学合成案例（非真实个股）统一用Black-Scholes-Merton欧式模型完整重定价：无风险利率4%、股息率0%、财报前一交易日股价100、首个财报后到期日距入场7个日历日、IV 80%；次日股价104、剩余6个日历日、IV 45%。历史财报绝对涨跌幅中位数6%、75分位9%，80% IV对应的7天一倍标准差约11.1。110看涨期权由1.27重定价至0.55，每股亏0.72；105/115牛市价差两腿由2.48与0.59变为1.97与0.11，净支出1.89变为1.86，每股亏0.03。先报完整重定价，再做Greeks近似归因",
-        "起始Greeks须同模型披露：110看涨Delta 0.212、Gamma 0.0262、Vega每IV百分点0.0402、Theta每日-0.232，归因约为Delta +0.85、Gamma +0.21、Vega -1.41、Theta -0.23、模型与交叉残差-0.14，合计-0.72。价差多头105腿Delta 0.353、Gamma 0.0335、Vega每点0.0514、Theta每日-0.298；空头115腿Delta -0.115、Gamma -0.0175、Vega每点-0.0269、Theta每日+0.155；净归因约为Delta +0.95、Gamma +0.13、Vega -0.86、Theta -0.14、残差-0.11，合计-0.03。残差单列为近似误差，不冒充真实Greeks",
-        "合约与流动性门槛：合成案例按欧式现金结算指数期权理解；若改用美式ETF期权，空头腿须评估提前指派和除息风险，且到期日须为财报后首个到期日并写明财报后剩余天数。每腿买卖价差不得超过每股0.05或中间价5%中的较大者，组合价差不得超过净支出或净权利金10%且不超过每股0.10；每腿未平仓量至少1000、当日成交量至少500。只用单一组合限价单，禁止逐腿成交；底仓多腿最大亏损不超过净值1%"
+        "财报前先用BSM完整重定价再看方向：当近月IV冲至80%+而历史财报中位振幅仅6%–9%时，财报次日哪怕股价涨4%，IV崩回45%仍可令虚值单腿看涨腰斩；改用垂直价差可借卖腿大幅收回恐慌溢价，但仅部分对冲IV崩塌且同时封顶收益。",
+        "同模型披露起始Greeks与近似残差：入场前同步核对多空两腿的Delta、Gamma、Vega与Theta净暴露，把大幅跳空带来的模型交叉误差单列为残差；单靠一阶Delta估算财报盈亏极易低估Vega暴跌杀伤力。",
+        "死守流动性门槛与单一组合限价单：每腿买卖价差≤max(0.05元, 中间价5%)、组合价差≤净支出10%且≤0.10元，每腿未平仓≥1000张、日量≥500张；只下单一组合限价单、禁止逐腿成交，底仓多腿最大亏损≤总净值1%，美式空头腿须核查除息与提前指派。"
       ],
       "metrics_threshold": "绿灯：模型、利率、股息率、精确到期时间、两腿起始Greeks、完整重定价、合约行权方式、财报后剩余天数和流动性门槛全部披露，最大亏损不超过净值1%。黄灯：IV期限结构倒挂但历史实际波动接近预期波动，只允许定义风险价差并缩小仓位。红灯：裸买单腿、残差未单列、任一腿价差或成交量不达标、逐腿下单、美式空头腿未评估指派与股息风险。牛市看涨价差盈亏平衡点为低行权价加净支出，最大亏损为净支出，最大收益为价差宽度减净支出。"
     },
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓备兑收租不对赌",
-            "detail": "底仓备兑收租不对赌",
+            "detail": "财报前IV冲至150%坚决不对赌方向，用现货底仓卖备兑收割极度膨胀的恐慌溢价。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "收高IV租金不赌方向"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓牛市看涨价差",
-            "detail": "小仓牛市看涨价差",
+            "detail": "用单一组合限价单下小仓牛市看涨价差，靠卖腿回收恐慌溢价并把最大亏损锁在≤1.5%。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "卖腿收溢价锁定亏损"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "重仓裸买看涨赌暴涨",
-            "detail": "重仓裸买看涨赌暴涨",
+            "detail": "听信全网喊单重仓裸买高IV单腿看涨，买进的不是方向弹性而是即将崩塌的恐慌泡沫。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "买的是恐慌泡沫"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "持有底仓收租落袋",
-            "detail": "持有底仓收租落袋",
+            "detail": "财报落地股价涨3.5%、IV崩回30%，底仓既享现货上涨又稳稳吃下卖腿IV崩塌红利。",
             "return_pct": 4.0,
             "drawdown_pct": 4.0,
             "feedback": "底仓涨加租金双收"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "价差组合止盈离场",
-            "detail": "价差组合止盈离场",
+            "detail": "牛市价差卖腿有效对冲了大部分Vega跌幅，按预设规则及时止盈整体组合离场。",
             "return_pct": 11.0,
             "drawdown_pct": 6.0,
             "feedback": "卖腿抵消IV崩塌"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "加仓摊平腰斩期权",
-            "detail": "加仓摊平腰斩期权",
+            "detail": "单腿看涨腰斩45%后不仅不止损反而加仓摊平，在时间价值归零路上越补越亏。",
             "return_pct": -10.0,
             "drawdown_pct": 16.0,
             "feedback": "IV已崩摊平更亏"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "低价买保护性看跌",
-            "detail": "低价买保护性看跌",
+            "detail": "财报后IV回落常态、保费便宜，趁低波窗口为80%底仓买入成本低廉的保护性看跌。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
             "feedback": "便宜保险护底仓"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓买跨式等突破",
-            "detail": "小仓买跨式等突破",
+            "detail": "在低IV分位用小仓买跨式布局下一轮趋势突破，让Vega与Gamma重新站到买方一边。",
             "return_pct": 16.0,
             "drawdown_pct": 7.0,
             "feedback": "低IV买方占便宜"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "报复性重仓赌下次财报",
-            "detail": "报复性重仓赌下次财报",
+            "detail": "不甘心腰斩亏损报复性重仓再赌下季财报，重演高IV买单腿被绞肉的悲剧。",
             "return_pct": -9.0,
             "drawdown_pct": 20.0,
             "feedback": "重蹈IV崩塌覆辙"
@@ -309,20 +315,20 @@
       "what_actually_happened": "多腿价差锁定亏损收回溢价，胜过财报前裸买高IV单腿。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "隐波防御守门人",
+          "diagnosis": "财报前IV飙至150%你拒绝赌方向，靠现货备兑吃透IV崩塌红利，待IV回落常态再低价买保护性看跌。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "多腿价差哑铃猎手",
+          "diagnosis": "你用牛市垂直价差借卖腿收回财报恐慌溢价、靴子落地及时止盈，IV归常后再低价布局跨式，彻底驯服IV Crush。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "高IV裸买绞肉机受害者",
+          "diagnosis": "财报前重仓裸买高IV看涨、腰斩后还加仓摊平，接着再报复性赌下季财报；先查IV分位，高位绝不裸买单腿。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "多腿期权进阶者",
+          "diagnosis": "你避开了最惨烈的裸买陷阱，但财报后低波布局切换略慢；只下单一组合限价单并严守流动性门槛即可。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Stock jumps, panic rises, option gains about 34%"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Underlying Move",
+        "right": "Post-Event IV Shift",
+        "normal": "DELTA COVERS VEGA",
+        "inverted": "IV CRUSH LOSS"
+      }
     },
     "tldr_a9": {
       "hook": "Before earnings you buy panic, not direction.",
@@ -502,9 +514,9 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Synthetic teaching case, not a real stock, fully repriced with one Black-Scholes-Merton European model: risk-free rate 4%, dividend yield 0%, spot 100 one session before earnings, first expiry after the print seven calendar days from entry, and IV 80%. Next session spot is 104, six calendar days remain, and IV is 45%. Historical absolute earnings moves have a 6% median and 9% seventy-fifth percentile, while 80% IV implies a seven-day one-standard-deviation move near 11.1. The 110 call reprices from 1.27 to 0.55, losing 0.72 per share. The 105/115 bull call spread legs move from 2.48 and 0.59 to 1.97 and 0.11, so net debit moves from 1.89 to 1.86 and loses 0.03 per share. Report full repricing before any Greeks approximation",
-          "Disclose starting Greeks from the same model: the 110 call has delta 0.212, gamma 0.0262, vega 0.0402 per IV point, and theta -0.232 per day, giving approximate attribution of delta +0.85, gamma +0.21, vega -1.41, theta -0.23, and model plus cross-effect residual -0.14, totaling -0.72. The long 105 leg has delta 0.353, gamma 0.0335, vega 0.0514 per point, and theta -0.298 per day; the short 115 leg has delta -0.115, gamma -0.0175, vega -0.0269 per point, and theta +0.155 per day. Net spread attribution is approximately delta +0.95, gamma +0.13, vega -0.86, theta -0.14, and residual -0.11, totaling -0.03. Label residuals explicitly as approximation error, never as real Greeks",
-          "Contract and liquidity gates: treat the synthetic case as European cash-settled index options. If American ETF options are used instead, assess early assignment and dividend risk on short legs, require the first expiry after earnings, and state days remaining after the print. Each leg bid-ask spread must be no wider than the greater of 0.05 per share or 5% of mid; combined spread width must be no more than 10% of net debit or credit and no more than 0.10 per share. Each leg needs open interest of at least 1,000 and daily volume of at least 500. Use one complex-order limit price only, never leg in, and cap core multi-leg maximum loss at 1% of net worth"
+          "Reprice earnings trades under BSM before betting direction: when front-month IV hits 80%+ against 6%–9% median historical moves, even a +4% stock jump can halve a naked OTM call as IV crushes to 45%. A vertical spread recovers fear premium via the short leg, partly offsetting IV crush while capping upside.",
+          "Check net starting Greeks and cross-term residuals together: inspect combined Delta, Gamma, Vega, and Theta across both legs before entry, separating large-jump cross-effects as explicit residuals instead of relying on linear Delta alone.",
+          "Enforce liquidity gates and single complex-limit orders: require per-leg spread <=max($0.05, 5% of mid), combo spread <=10% of debit/credit (and <=$0.10), open interest >=1,000, and daily volume >=500. Never leg in; cap core spread max loss at 1% of net worth and audit American short legs for dividends/assignment."
         ],
         "metrics_threshold": "Green: model, rate, dividend yield, exact time to expiry, both legs' starting Greeks, full repricing, exercise style, days remaining after earnings, and liquidity gates are disclosed, with maximum loss no higher than 1% of net worth. Yellow: IV term structure is inverted but historical realized moves are close to the implied move, so use only defined-risk spreads at reduced size. Red: naked single-leg earnings bets, unlabeled residuals, any leg failing spread or volume gates, legging in, or American short legs without assignment and dividend review. A bull call spread breakeven is the lower strike plus net debit, maximum loss is net debit, and maximum gain is spread width minus net debit."
       },
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Covered calls on core, no bet",
-              "detail": "Covered calls on core, no bet",
+              "detail": "Skip directional gambles at 150% pre-earnings IV and sell covered calls on core shares to harvest inflated fear premium.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Collect high IV rent, skip direction bet",
@@ -603,7 +615,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small bull call spread",
-              "detail": "Small bull call spread",
+              "detail": "Enter a small bull call spread via one complex limit order so the short leg offsets fear premium and caps loss <=1.5%.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Short leg recovers premium, locks loss",
@@ -613,7 +625,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy naked calls betting moonshot",
-              "detail": "Heavy naked calls betting moonshot",
+              "detail": "Pile into naked high-IV calls ahead of the print, overpaying for panic premium poised to collapse overnight.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "You bought the panic bubble",
@@ -647,7 +659,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold core, bank the rent",
-              "detail": "Hold core, bank the rent",
+              "detail": "Hold core shares and collect full IV-crush gains on your short calls as the stock rises 3.5% and IV drops to 30%.",
               "return_pct": 4.0,
               "drawdown_pct": 4.0,
               "feedback": "Core gains plus rent, both collected",
@@ -657,7 +669,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Take profit on spread, exit",
-              "detail": "Take profit on spread, exit",
+              "detail": "Close the bull call spread for profit as the short leg cushioned the Vega drop exactly as engineered.",
               "return_pct": 11.0,
               "drawdown_pct": 6.0,
               "feedback": "Short leg offset the IV crush",
@@ -667,7 +679,7 @@
               "id": "C",
               "style": "degen",
               "label": "Average down halved options",
-              "detail": "Average down halved options",
+              "detail": "Average down into halved single-leg calls after IV crushes, feeding shrinking time value until expiry.",
               "return_pct": -10.0,
               "drawdown_pct": 16.0,
               "feedback": "IV already crushed; averaging loses more",
@@ -701,7 +713,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy cheap protective puts",
-              "detail": "Buy cheap protective puts",
+              "detail": "Buy inexpensive protective puts for the core once post-earnings IV normalizes to fair levels.",
               "return_pct": 8.0,
               "drawdown_pct": 5.0,
               "feedback": "Cheap insurance guards the core",
@@ -711,7 +723,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small straddle for breakout",
-              "detail": "Small straddle for breakout",
+              "detail": "Deploy a small low-IV straddle ahead of a breakout so Vega and Gamma work in the buyer's favor.",
               "return_pct": 16.0,
               "drawdown_pct": 7.0,
               "feedback": "Low IV favors buyers",
@@ -721,7 +733,7 @@
               "id": "C",
               "style": "degen",
               "label": "Revenge heavy bet next earnings",
-              "detail": "Revenge heavy bet next earnings",
+              "detail": "Place a revenge oversized bet on next quarter's print, repeating the exact same IV-crush mistake.",
               "return_pct": -9.0,
               "drawdown_pct": 20.0,
               "feedback": "Repeat the IV crush mistake",
@@ -739,20 +751,20 @@
         "what_actually_happened": "Multi-leg spreads lock loss and recover premium, beating naked high-IV single legs pre-earnings.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+            "title": "IV-Crush Gatekeeper",
+            "diagnosis": "At 150% pre-earnings IV you skipped directional bets, collected fear premium via covered calls, and bought cheap puts after IV cooled."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "A bull call spread offset earnings IV crush, banked profit on the print, and pivoted into a cheap low-IV straddle afterward."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+            "title": "High-IV Lottery Chaser",
+            "diagnosis": "Buying naked 150% IV calls, averaging down after crush, and revenge-betting the next print fed the meat grinder."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+            "title": "Developing Spread Trader",
+            "diagnosis": "You avoided naked earnings calls well, though post-crush pivots lagged; execute strictly via single complex limit orders."
           }
         }
       }
@@ -772,7 +784,7 @@
       },
       {
         "id": "m08_l03_q2",
-        "scenario": "Want upside before earnings. Pick what?",
+        "scenario": "You want directional upside ahead of earnings without paying peak IV crush. Which structure fits best?",
         "options": [
           "Naked out-of-the-money buy",
           "Bull call spread",

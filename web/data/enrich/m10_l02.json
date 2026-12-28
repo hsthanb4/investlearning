@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "先扣0.3%成本重测",
-            "detail": "先扣0.3%成本重测",
+            "detail": "把佣金、5元最低门槛、印花税、价差与冲击合并按保守0.3%往返摩擦重测，还原真收益。",
             "return_pct": 3.0,
             "drawdown_pct": 1.0,
             "feedback": "真实收益先露头。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓实盘验证成交",
-            "detail": "小仓实盘验证成交",
+            "detail": "用小额实盘验证真实排队成交率与滑点，拿柜台真实回报校准回测撮合引擎。",
             "return_pct": 5.0,
             "drawdown_pct": 3.0,
             "feedback": "用真成交价说话。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓每天换手上线",
-            "detail": "满仓每天换手上线",
+            "detail": "轻信零成本80%年化幻觉直接满仓天天换手上线，一年单过桥费就能吃掉半数本金。",
             "return_pct": -18.0,
             "drawdown_pct": 22.0,
             "feedback": "过桥费天天收。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "封板日假设不成交",
-            "detail": "封板日假设不成交",
+            "detail": "涨停封板买单与停牌日一律设为不成交，把回测里买不到的纸上暴利彻底剔除。",
             "return_pct": 2.0,
             "drawdown_pct": 1.0,
             "feedback": "买不到就不算利润。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "只做流动性好的标的",
-            "detail": "只做流动性好的标的",
+            "detail": "只选高流动性紧价差标的，单笔不超20日均量5%且单K线参与率≤10%，避开排队陷阱。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "避开排队陷阱。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "继续假设全买到",
-            "detail": "继续假设全买到",
+            "detail": "继续在回测中假设涨停封板照样足额成交，把根本吃不到的虚拟收益当成实盘预期。",
             "return_pct": -14.0,
             "drawdown_pct": 18.0,
             "feedback": "纸上成交最骗人。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "改低频底仓运行",
-            "detail": "改低频底仓运行",
+            "detail": "顺应双倍成本压力测试结果放弃高频换手，切回低频底仓让复利真正留在自己口袋。",
             "return_pct": 5.0,
             "drawdown_pct": 2.0,
             "feedback": "少过桥，利润留下。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "只抓大波动机会",
-            "detail": "只抓大波动机会",
+            "detail": "只在预期波动远超3倍往返摩擦的大机会出手，确保每一趟“过桥”都物超所值。",
             "return_pct": 9.0,
             "drawdown_pct": 4.0,
             "feedback": "涨幅盖过摩擦才出手。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "靠更勤交易扳回",
-            "detail": "靠更勤交易扳回",
+            "detail": "扣完摩擦亏损后反而更勤快地高频交易想扳回，越频繁过桥本金被税费滑点啃得越快。",
             "return_pct": -20.0,
             "drawdown_pct": 25.0,
             "feedback": "越勤，路费交越多。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "扣掉摩擦还赚钱的策略，才配谈复利。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "摩擦仿真守门人",
+          "diagnosis": "你先扣0.3%往返摩擦、把涨停封板设为不成交，果断放弃高频幻觉切回低频底仓，让真实复利留在账面。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "撮合现实哑铃猎手",
+          "diagnosis": "你用小仓实盘校准撮合引擎，只挑高流动性紧价差标的并只在大于3倍摩擦的大机会出手，每一分收益都经得起实战检验。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "零成本高频换手赌徒",
+          "diagnosis": "你迷信零成本80%回测满仓天天换手、假设涨停必买到，亏了还更勤交易；一年240次过桥费足以把本金啃掉一半。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "交易成本进阶者",
+          "diagnosis": "你开始把税费与滑点写进回测，但对涨停排队与小单5元门槛偶有疏漏；每次回测坚持跑双倍成本压力测试即可。"
         }
       }
     }
@@ -593,16 +593,16 @@
               "id": "A",
               "style": "core",
               "label": "Retest charging 0.3% cost",
-              "detail": "Retest charging 0.3% cost",
+              "detail": "Retest charging a conservative 0.3% round-trip friction cap (fees, 5-yuan minimum, stamp duty, spread, and impact).",
               "return_pct": 3.0,
               "drawdown_pct": 1.0,
-              "feedback": "Real returns appear."
+              "feedback": "Realistic net returns emerge once friction is modeled."
             },
             {
               "id": "B",
               "style": "barbell",
               "label": "Validate fills small live",
-              "detail": "Validate fills small live",
+              "detail": "Run a small live fill audit to measure real queue execution and calibrate the matching simulator.",
               "return_pct": 5.0,
               "drawdown_pct": 3.0,
               "feedback": "Trust real fill prices."
@@ -611,10 +611,10 @@
               "id": "C",
               "style": "degen",
               "label": "Launch full daily turnover",
-              "detail": "Launch full daily turnover",
+              "detail": "Launch daily full-size turnover off a zero-cost 80% illusion while round-trip tolls eat half your capital a year.",
               "return_pct": -18.0,
               "drawdown_pct": 22.0,
-              "feedback": "Tolls collected daily."
+              "feedback": "Unmodeled trading tolls silently drain live equity every day."
             }
           ]
         },
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Assume no fill on lock days",
-              "detail": "Assume no fill on lock days",
+              "detail": "Force zero fills on limit-up locks and halts so unachievable paper winners disappear from the backtest.",
               "return_pct": 2.0,
               "drawdown_pct": 1.0,
               "feedback": "Unfilled is not profit."
@@ -653,16 +653,16 @@
               "id": "B",
               "style": "barbell",
               "label": "Trade only liquid names",
-              "detail": "Trade only liquid names",
+              "detail": "Restrict trading to liquid, tight-spread names capped at 5% of 20-day ADV and 10% single-bar participation.",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
-              "feedback": "Avoid queue traps."
+              "feedback": "Realistic limit-lock queuing prevents phantom fills."
             },
             {
               "id": "C",
               "style": "degen",
               "label": "Keep assuming full fills",
-              "detail": "Keep assuming full fills",
+              "detail": "Keep assuming full fills on limit-locked stocks, building live expectations on trades you can never execute.",
               "return_pct": -14.0,
               "drawdown_pct": 18.0,
               "feedback": "Paper fills deceive most."
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Run low-turnover core",
-              "detail": "Run low-turnover core",
+              "detail": "Shift to the low-turnover core version that stays profitable under doubled friction costs.",
               "return_pct": 5.0,
               "drawdown_pct": 2.0,
               "feedback": "Fewer crossings keep profit."
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Take only large moves",
-              "detail": "Take only large moves",
+              "detail": "Deploy speculative trades only when expected moves clear at least 3x round-trip friction.",
               "return_pct": 9.0,
               "drawdown_pct": 4.0,
               "feedback": "Moves must beat friction."
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Trade harder to recover",
-              "detail": "Trade harder to recover",
+              "detail": "Trade even more frantically after costs turn net returns negative, feeding more capital to tolls.",
               "return_pct": -20.0,
               "drawdown_pct": 25.0,
               "feedback": "More trades, more tolls."
@@ -730,20 +730,20 @@
         "what_actually_happened": "Only strategies profitable after friction deserve compounding.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+            "title": "Friction-Audit Gatekeeper",
+            "diagnosis": "You charged 0.3% round-trip costs, disallowed limit-lock fills, and pivoted to low-turnover compounding that survives reality."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Live micro-validation calibrated fills while speculative trades focused strictly on liquid names where moves beat 3x friction."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+            "title": "Zero-Cost Turnover Gambler",
+            "diagnosis": "Running daily turnover off zero-cost backtests and fake limit-up fills fed half your capital to taxes, spreads, and impact."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+            "title": "Developing Execution Engineer",
+            "diagnosis": "You modeled commissions and slippage well, though queue locks occasionally slipped through; always stress-test at 2x costs."
           }
         }
       }
@@ -763,7 +763,7 @@
       },
       {
         "id": "m10_l02_q2",
-        "scenario": "Limit-lock day: backtest should assume what?",
+        "scenario": "On a locked limit-down or limit-up session, what execution rule must your backtest enforce?",
         "options": [
           "Full fill",
           "No fill or queue tail",
@@ -789,7 +789,7 @@
     "flashcards": [
       {
         "id": "m10_l02_fc1",
-        "front": "Zero-cost backtest return is huge. First move?",
+        "front": "A zero-cost backtest looks wildly profitable. What is your first stress test?",
         "back_answer": "Charge taxes and slippage, then look again.",
         "back_mnemonic": "Tolls take their pay",
         "back_action": "Retest at 0.3% per round trip"

@@ -70,7 +70,13 @@
         },
         "note": "100分已锁死：连亏2笔停3日，组合日亏4.5%全天熔断"
       }
-    ]
+    ],
+    "axis_labels": {
+      "top_left": "单日急亏 · 触发暂停",
+      "top_right": "连亏+超限 · 强制锁仓",
+      "bottom_left": "状态平稳 · 正常执行",
+      "bottom_right": "连亏累积 · 减半试探"
+    }
   },
   "tldr_a9": {
     "hook": "不是不会交易，是上头时大脑被劫持",
@@ -81,11 +87,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "六项清单逐项过关：1机会形态符合预设规则且预期赔率至少3比1；2入场触发价、有效期和滑点上限已填写；3止损价、失效条件和跳空压力损失已填写；4仓位由风险预算除以入场至止损距离算出，核心单笔风险不超过净值1%；5未来24小时重大事件、停牌、借券和成交量风险已核对，单日成交不超过20日均量10%；6情绪评分不超过6分且过去24小时无违规。情绪采用0至10分锚定量表：0至2平静专注，3至4轻微紧张但能复述计划，5至6明显急躁或频繁看盘，7至8强烈想翻本、改计划或加仓，9至10失控、无法等待或已违规。开仓前由交易者填写，系统同时用下单频率、撤单率、仓位放大、清单填写耗时和过去24小时违规记录交叉校验；任一行为指标触发7分档规则时，系统评分取自评与行为评分较高者，交易者不得在同一交易时段自行下调。无系统校验时须由预先指定的复核人确认；无人复核则按7分处理并禁止新开仓",
-        "状态机优先级为HALTED高于COOLDOWN高于READY，两者重叠时计时并行、取较晚结束者，不得因HALTED到期而提前结束COOLDOWN。连续亏损按完整策略编号计算：多腿交易合并为一笔，部分平仓在全部腿关闭或剩余风险归零前不计数；扣成本后净盈亏高于正0.05个风险单位为盈利并清零连亏计数，低于负0.05个风险单位为亏损并计数，介于两者之间为保本，不清零也不增加。READY可开仓；连续2笔亏损转入COOLDOWN共3个完整交易日；核心日亏达到3%、投机日亏达到4.5%或组合合并日亏达到4.5%时转入HALTED至下一交易日。到期、复盘完成且经校验的情绪评分回到6分以下后才回READY",
-        "防绕过：状态按个人合并净值计算，切换账户、品种、设备或交易通道不重置计时与连亏计数。任何人工覆盖必须记录时间、理由、批准人和结果，并自动延长冷静期1个交易日；未记录覆盖视为违规，当周禁止新开投机仓"
+        "六项开仓清单逐项填数打钩：1形态合规则且赔率≥3:1；2入场价/滑点上限；3止损与跳空压力；4核心单笔风险≤净值1%；5未来24h事件与流动性（日成交≤20日均量10%）；6情绪评分≤6分（0–10锚定量表）且24h无违规，任一不达标禁开仓。",
+        "严格执行三级自律状态机（优先级HALTED>COOLDOWN>READY）：完整策略连亏2笔（扣成本<-0.05R计亏、>+0.05R清零）进入3个交易日COOLDOWN；核心日亏3%、投机日亏4.5%或组合合并日亏4.5%触发全账户HALTED至次日，重叠时取较晚到期者。",
+        "封死跨账户绕过漏洞：状态按个人合并净值计算，切账户、换品种或换设备不重置计时；任何人工覆盖须留痕并自动延长冷静期1个交易日，未记录覆盖直接冻结当周全部投机新单。"
       ],
-      "metrics_threshold": "绿灯：六项清单全过、状态为READY、核心单笔风险不超过1%、组合合并日亏未达4.5%。红灯：任一项不合格、处于COOLDOWN或HALTED、核心日亏达到3%、投机日亏达到4.5%或组合合并日亏达到4.5%。盲测交易日志案例：20个交易日共60个候选机会，清单先拦截18笔；连亏冷静期后来拦截另外6笔，两组不重叠，合计拦截24笔。清单组扣成本后本会净亏6.0%净值，其中错过赢家2.4%、避开亏损8.4%；冷静组扣成本后本会净亏1.8%，其中错过赢家0.4%、避开亏损2.2%。合并后错过赢家2.8%、避开亏损10.6%，净改善7.8个百分点，无重复计算。清单不是免费午餐，它同时拦住坏交易和一部分好交易。"
+      "metrics_threshold": "绿灯：六项清单全过、状态READY、情绪≤6分、核心单笔风险≤1%且组合日亏<4.5%。红灯：任一清单不通过、处于COOLDOWN/HALTED、核心日亏达3%或组合日亏达4.5%；清单虽会拦截部分好机会，但能显著截断上头期的尾部失控亏损。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "进冷静期，停3周期不看盘",
-            "detail": "进冷静期，停3周期不看盘",
+            "detail": "连亏2笔立即触发3个交易日COOLDOWN状态机，强制离开屏幕切断报复性下单冲动。",
             "return_pct": 0.0,
             "drawdown_pct": 2.0,
             "feedback": "状态机锁死，阻断报复性交易"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "等冷静期后清单全过小仓",
-            "detail": "等冷静期后清单全过小仓",
+            "detail": "严守冷静期不动手，待期满复盘且六项清单与情绪评分≤6分全过后再小仓出手。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "冷静后赔率确认再出手"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "立刻市价重仓追脉冲翻本",
-            "detail": "立刻市价重仓追脉冲翻本",
+            "detail": "忽略清单未过与心跳加速的失控警报，市价重仓追8%脉冲想一把翻本反吃重创。",
             "return_pct": -15.0,
             "drawdown_pct": 20.0,
             "feedback": "情绪上头，报复交易毁本金"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "提前停手，明日再战",
-            "detail": "提前停手，明日再战",
+            "detail": "日亏4.0%逼近4.5%合并硬熔断线，提前收手锁死当日损失并等待次日状态重置。",
             "return_pct": -4.0,
             "drawdown_pct": 4.0,
             "feedback": "保住本金，明天状态重置"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "只观察记录，不下新单",
-            "detail": "只观察记录，不下新单",
+            "detail": "把盘中诱人形态写进观察日志留待明日冷静评估，当日严禁发任何新开仓指令。",
             "return_pct": -4.0,
             "drawdown_pct": 4.0,
             "feedback": "把机会写进清单明日评估"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "最后一把梭哈想回本",
-            "detail": "最后一把梭哈想回本",
+            "detail": "在熔断红线前孤注一掷梭哈最后一把想翻本，一笔直接击穿日亏底线毁掉本金。",
             "return_pct": -18.0,
             "drawdown_pct": 25.0,
             "feedback": "熔断线前梭哈，本金毁灭路径"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "按计划小仓开仓设止损",
-            "detail": "按计划小仓开仓设止损",
+            "detail": "状态机回到READY且六项清单全过，按核心单笔≤1%风险预算小仓入场并挂好止损。",
             "return_pct": 8.0,
             "drawdown_pct": 3.0,
             "feedback": "状态机就绪，纪律内出手"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓按1.5%风险上限开",
-            "detail": "投机仓按1.5%风险上限开",
+            "detail": "在投机袖套按1.5%风险上限精准切入3:1清晰赔率，所有订单字段完整留痕。",
             "return_pct": 14.0,
             "drawdown_pct": 5.0,
             "feedback": "高赔率加风险封顶，非对称"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "觉得稳了直接满仓梭哈",
-            "detail": "觉得稳了直接满仓梭哈",
+            "detail": "清单刚过便觉得十拿九稳直接满仓梭哈，无视单笔风险上限把好机会做成高危赌局。",
             "return_pct": -10.0,
             "drawdown_pct": 18.0,
             "feedback": "清单过了也不能满仓，风险失控"
@@ -309,20 +315,20 @@
       "what_actually_happened": "清单加状态机锁死上头时刻，哑铃纪律赢过报复性重仓",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "状态机自律守门人",
+          "diagnosis": "连亏两笔果断进3日冷静期、日亏4.0%提前停手守住4.5%熔断底线，待清单六项全过才重新出击。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "清单风控哑铃猎手",
+          "diagnosis": "你用冷静期和日志把上头脉冲锁在门外，待情绪回稳、3:1赔率与六项清单全过才按1.5%上限精准出击。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "上头复仇交易赌徒",
+          "diagnosis": "连亏后市价追脉冲、熔断线前梭哈翻本，清单过了还满仓赌；没有飞行清单和硬熔断，技术再好也会一次毁掉。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "自律系统进阶者",
+          "diagnosis": "你懂得连亏后停手，但临近熔断线时仍易受诱惑；把状态机锁死在合并净值上且杜绝未记录覆盖即可。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "100 and locked: two losses stop three sessions, 4.5% combined daily loss stops the day"
         }
-      ]
+      ],
+      "axis_labels": {
+        "top_left": "Daily Limit Hit · Pause",
+        "top_right": "Tilt + Limit · Hard Lock",
+        "bottom_left": "Disciplined · Green",
+        "bottom_right": "Loss Streak · Cut Size"
+      }
     },
     "tldr_a9": {
       "hook": "It is not trading skill. Tilt hijacks the brain.",
@@ -502,11 +514,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Pass all six measurable checks: 1, setup matches predefined rules with expected payoff of at least 3 to 1; 2, entry trigger, expiry, and slippage limit are written; 3, stop, invalidation, and gap stress loss are written; 4, size equals risk budget divided by entry-to-stop distance, with core risk no higher than 1% of net worth; 5, major events in the next 24 hours, halts, borrow, and liquidity are checked, with daily execution no higher than 10% of 20-day average volume; 6, validated emotional score is no higher than 6 out of 10 and no rule violation occurred in the prior 24 hours. The anchored emotion scale is 0 to 2 calm and focused, 3 to 4 mildly tense but able to restate the plan, 5 to 6 visibly impatient or checking prices compulsively, 7 to 8 strongly driven to get even, change the plan, or add size, and 9 to 10 out of control, unable to wait, or already in violation. The trader records the score before entry while the system cross-checks order frequency, cancel rate, size escalation, checklist completion time, and prior-24-hour violations. If any behavioral marker reaches the 7-point band, the binding score is the higher of self-report and behavioral score, and the trader cannot lower it during the same session. Without system validation, a preassigned reviewer must confirm the score; with no reviewer, treat it as 7 and forbid new positions",
-          "State precedence is HALTED above COOLDOWN above READY. When they overlap, timers run in parallel and the later expiry binds; HALTED expiry never ends COOLDOWN early. Count consecutive losses by complete strategy identifier: multi-leg trades count as one, and partial closes do not count until every leg is closed or remaining risk reaches zero. After costs, net profit above positive 0.05 risk units is a win and resets the streak, net loss below negative 0.05 risk units increments it, and results between those bounds are break-even, neither resetting nor incrementing. READY may open trades; two consecutive losses move to COOLDOWN for three full sessions; core daily loss of 3%, speculative daily loss of 4.5%, or combined portfolio daily loss of 4.5% moves to HALTED until the next session. Return to READY only after all timers expire, review is complete, and validated emotional score is at or below 6",
-          "Anti-reset rule: state follows consolidated personal net worth, so switching accounts, instruments, devices, or brokers never resets timers or loss streaks. Every manual override must log time, reason, approver, and outcome, and automatically extends cooldown by one session. An unlogged override is a violation and blocks new speculative trades for the week"
+          "Score all six measurable pre-trade checks: 1 rule-matched setup (>=3:1 payoff); 2 entry trigger and slippage cap; 3 stop and gap stress; 4 core risk <=1% of net worth; 5 24-hour events and liquidity (<=10% of 20-day ADV); 6 anchored emotion score <=6/10 with zero prior-24h violations. Any failure forbids entry.",
+          "Enforce the three-state machine (HALTED > COOLDOWN > READY): two consecutive strategy losses (<-0.05R net; >+0.05R resets) lock COOLDOWN for 3 full sessions; 3% core daily loss, 4.5% speculative loss, or 4.5% combined daily loss triggers account-wide HALTED until next session (later expiry binds on overlap).",
+          "Block workarounds across accounts: track state on consolidated personal net worth so switching brokers, tickers, or devices never resets timers. Every manual override must be logged and adds 1 cooldown session; unlogged overrides ban speculative entries for the week."
         ],
-        "metrics_threshold": "Green: all six checks pass, state is READY, core single-trade risk is no higher than 1%, and combined daily loss has not reached 4.5%. Red: any check fails, state is COOLDOWN or HALTED, core daily loss reaches 3%, speculative daily loss reaches 4.5%, or combined daily loss reaches 4.5%. Blind trading-journal case: over 20 sessions, 60 candidate trades appeared. The checklist blocked the first 18, and losing-streak cooldown later blocked six different trades, with no overlap, for 24 blocked trades in total. After costs, the checklist group would have lost 6.0% of net worth, consisting of 2.4% in missed winners and 8.4% in avoided losses. The cooldown group would have lost 1.8%, consisting of 0.4% in missed winners and 2.2% in avoided losses. Combined missed winners were 2.8%, avoided losses were 10.6%, and net improvement was 7.8 percentage points, with no double counting. A checklist is not a free lunch; it blocks bad trades and some good ones."
+        "metrics_threshold": "Green: all six checks pass, state READY, emotion <=6/10, core risk <=1%, and combined daily loss <4.5%. Red: any failed check, COOLDOWN/HALTED state, 3% core loss, or 4.5% combined daily loss—accepting a few missed winners to cut tilt-driven tail losses."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Enter cooldown, stop three cycles, no screens",
-              "detail": "Enter cooldown, stop three cycles, no screens",
+              "detail": "Trigger the 3-session COOLDOWN state machine after two losses and step away from screens to kill revenge tilt.",
               "return_pct": 0.0,
               "drawdown_pct": 2.0,
               "feedback": "State machine locked out revenge trading"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Wait out cooldown, then small size if checklist passes",
-              "detail": "Wait out cooldown, then small size if checklist passes",
+              "detail": "Wait out cooldown cleanly and take a small position only once all six checklist items and emotion <=6/10 pass.",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
               "feedback": "Act only after calm payoff confirmation"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy market chase the spike to get even",
-              "detail": "Heavy market chase the spike to get even",
+              "detail": "Ignore the failed checklist and elevated pulse, chasing an 8% spike heavy at market to get even.",
               "return_pct": -15.0,
               "drawdown_pct": 20.0,
               "feedback": "Tilt and revenge trading destroyed capital"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Stop early, fight again tomorrow",
-              "detail": "Stop early, fight again tomorrow",
+              "detail": "Stop trading early at -4.0% ahead of the 4.5% combined daily breaker, protecting capital for tomorrow's reset.",
               "return_pct": -4.0,
               "drawdown_pct": 4.0,
               "feedback": "Capital preserved; state resets tomorrow"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Observe and log only, no new orders",
-              "detail": "Observe and log only, no new orders",
+              "detail": "Log the tempting setup for tomorrow's review while placing zero new entries for the rest of the day.",
               "return_pct": -4.0,
               "drawdown_pct": 4.0,
               "feedback": "Write the opportunity into tomorrow's checklist review"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "One last all-in to get even",
-              "detail": "One last all-in to get even",
+              "detail": "Fire one last all-in shot right before the breaker line, blowing past daily risk limits into severe drawdown.",
               "return_pct": -18.0,
               "drawdown_pct": 25.0,
               "feedback": "All-in before the breaker is a capital-destruction path"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Planned small entry with stop-loss",
-              "detail": "Planned small entry with stop-loss",
+              "detail": "With state READY and all six checks passed, enter planned small core size (<=1% risk) with an attached stop.",
               "return_pct": 8.0,
               "drawdown_pct": 3.0,
               "feedback": "State machine ready; act inside discipline"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Speculation at 1.5% risk cap",
-              "detail": "Speculation at 1.5% risk cap",
+              "detail": "Deploy speculative size at the 1.5% risk cap into the clean 3:1 payoff with every order field documented.",
               "return_pct": 14.0,
               "drawdown_pct": 5.0,
               "feedback": "High payoff plus capped risk equals asymmetry"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Feels certain, go all-in",
-              "detail": "Feels certain, go all-in",
+              "detail": "Feel certain after passing the checklist and go all-in, blowing up single-trade risk discipline.",
               "return_pct": -10.0,
               "drawdown_pct": 18.0,
               "feedback": "Passing checklist never justifies all-in; risk uncontrolled"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Checklist plus state machine locked the tilt moment; barbell discipline beat revenge heavy bets.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "State-Machine Gatekeeper",
+            "diagnosis": "You locked into 3-session cooldown after two losses, stopped early ahead of the 4.5% breaker, and traded only when all six checks passed."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "Checklists and cooldowns blocked every tilted impulse until calm returned with a clean 3:1 setup capped at 1.5% risk."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Tilt-Driven Gambler",
+            "diagnosis": "Revenge-chasing spikes after losses and going all-in before the breaker destroyed capital; hands off the keys whenever a check fails."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Disciplined Trader",
+            "diagnosis": "You respected cooldowns well, though near-breaker setups tempted you; enforce consolidated daily limits with zero unlogged overrides."
           }
         }
       }
@@ -763,7 +775,7 @@
       },
       {
         "id": "m07_l02_q2",
-        "scenario": "Combined daily loss triggering the all-day breaker is what?",
+        "scenario": "What combined daily loss threshold triggers the full-day trading circuit breaker?",
         "options": [
           "2%",
           "3%",
@@ -775,7 +787,7 @@
       },
       {
         "id": "m07_l02_q3",
-        "scenario": "One checklist item is a no. Correct action?",
+        "scenario": "One mandatory item on your pre-trade checklist fails. What is the required action?",
         "options": [
           "Try a small position",
           "Hands off the keyboard",

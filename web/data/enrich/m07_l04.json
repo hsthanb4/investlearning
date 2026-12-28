@@ -70,7 +70,13 @@
         },
         "note": "E=0.09-0.10=-0.01R，负期望逆风坚决不做"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "盈利贡献 (胜率×赔率)",
+      "right": "亏损频率 (1−胜率)",
+      "normal": "正期望准入 (E>=0.20)",
+      "inverted": "负期望 / 禁止开仓"
+    }
   },
   "tldr_a9": {
     "hook": "把自己重塑成行走的赌场",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "选B小仓重复，单笔风险1%",
-            "detail": "选B小仓重复，单笔风险1%",
+            "detail": "选期望+0.60R的系统B，锁死核心单笔1%风险重复执行，让大数定律替你收概率税。",
             "return_pct": 10.0,
             "drawdown_pct": 4.0,
             "feedback": "期望为正，大数定律替你收税"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "选B投机仓，风险封顶1.5%",
-            "detail": "选B投机仓，风险封顶1.5%",
+            "detail": "在投机袖套以1.5%风险上限重复执行系统B，靠3:1高赔率把40%胜率转化为稳健复利。",
             "return_pct": 16.0,
             "drawdown_pct": 6.0,
             "feedback": "非对称赔率加风险封顶"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "选A重仓，觉得稳赚不赔",
-            "detail": "选A重仓，觉得稳赚不赔",
+            "detail": "被90%表面高胜率诱惑重仓系统A，忽视0.1倍微赔率导致期望近零，一亏全吐。",
             "return_pct": -14.0,
             "drawdown_pct": 20.0,
             "feedback": "期望近零，一次大亏全吐回"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "坚持系统，样本到30笔再评",
-            "detail": "坚持系统，样本到30笔再评",
+            "detail": "正期望系统连亏4笔仅是12笔小样本的正常方差，坚持原仓位到30–100笔再科学评估。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
             "feedback": "连亏是概率的正常呼吸"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "仓位不变，记录每笔过程",
-            "detail": "仓位不变，记录每笔过程",
+            "detail": "仓位不放大也不放弃，逐笔记录过程与真实滑点成本，验证期望是否依然>0.20R。",
             "return_pct": 12.0,
             "drawdown_pct": 6.0,
             "feedback": "不放大不放弃，重复收税"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "推翻系统，追热点预测涨跌",
-            "detail": "推翻系统，追热点预测涨跌",
+            "detail": "受不了连亏4笔立刻推翻正期望系统，转而追热点猜明天涨跌退回赌徒模式。",
             "return_pct": -16.0,
             "drawdown_pct": 22.0,
             "feedback": "回到赌徒心态猜红黑"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "继续按期望准入重复执行",
-            "detail": "继续按期望准入重复执行",
+            "detail": "100笔样本证实胜率与期望如期兑现，继续像开赌场一样机械重复E≥0.20R准入规则。",
             "return_pct": 18.0,
             "drawdown_pct": 5.0,
             "feedback": "行走的赌场，概率税持续到账"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "验证后适度放大投机仓",
-            "detail": "验证后适度放大投机仓",
+            "detail": "经大样本验证后在投机袖套适度放大仓位，同时仍严守四分之一凯利与1.5%上限。",
             "return_pct": 24.0,
             "drawdown_pct": 7.0,
             "feedback": "大样本验证后放大真优势"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "嫌慢，单笔梭哈预测大涨",
-            "detail": "嫌慢，单笔梭哈预测大涨",
+            "detail": "嫌概率收税太慢而在单笔预测上梭哈全仓，用一次豪赌毁掉百笔积累的正期望。",
             "return_pct": -22.0,
             "drawdown_pct": 30.0,
             "feedback": "抛弃概率税回到单次赌博"
@@ -309,20 +315,20 @@
       "what_actually_happened": "正期望重复一百次，哑铃纪律像赌场收税胜过猜涨跌",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "概率收税守门人",
+          "diagnosis": "你果断舍弃高胜率负期望陷阱，选+0.60R系统按1%单笔风险穿越4连亏，用100笔大数定律稳稳收税。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "行走的赌场哑铃猎手",
+          "diagnosis": "你像赌场老板一样只算E≥0.20R正期望，顶住连亏正常呼吸并在百笔验证后适度放大投机仓，让概率替你复利。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "单把红黑预测赌徒",
+          "diagnosis": "你贪90%高胜率微赔率、受不了4连亏就换玄学、百笔验证后又想单把梭哈；记住单次随机，正期望重复才赚钱。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "期望系统进阶者",
+          "diagnosis": "你算清了正期望门槛，但面对连续4笔正常方差时信心略晃；入场前跑一遍500笔连亏压力测试就能稳住心态。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "E = 0.09 - 0.10 = -0.01R, negative expectancy headwind: skip"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Win Contribution",
+        "right": "Loss Rate (1-p)",
+        "normal": "POSITIVE EDGE (E>=0.20)",
+        "inverted": "NEGATIVE EXPECTANCY"
+      }
     },
     "tldr_a9": {
       "hook": "Rebuild yourself into a walking casino.",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Choose B, repeat small, 1% risk each",
-              "detail": "Choose B, repeat small, 1% risk each",
+              "detail": "Pick +0.60R System B and repeat at a locked 1% core risk per trade so the law of large numbers collects your edge.",
               "return_pct": 10.0,
               "drawdown_pct": 4.0,
               "feedback": "Positive expectancy; large numbers collect your tax"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Choose B in speculation, risk capped 1.5%",
-              "detail": "Choose B in speculation, risk capped 1.5%",
+              "detail": "Run System B in the speculative sleeve capped at 1.5% risk, letting 3:1 payoff turn 40% accuracy into steady growth.",
               "return_pct": 16.0,
               "drawdown_pct": 6.0,
               "feedback": "Asymmetric payoff plus capped risk"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Choose A heavy, feels like sure money",
-              "detail": "Choose A heavy, feels like sure money",
+              "detail": "Go heavy on 90%-win System A despite its 0.1x payoff and near-zero expectancy—one loss erases dozens of tiny wins.",
               "return_pct": -14.0,
               "drawdown_pct": 20.0,
               "feedback": "Expectancy near zero; one big loss gave it all back"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Keep system; judge at 30-trade sample",
-              "detail": "Keep system; judge at 30-trade sample",
+              "detail": "Treat four straight losses in a 12-trade sample as normal variance and hold steady until >=30–100 trades accrue.",
               "return_pct": 8.0,
               "drawdown_pct": 5.0,
               "feedback": "Losing streaks are probability breathing normally"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Size unchanged, journal every process",
-              "detail": "Size unchanged, journal every process",
+              "detail": "Keep sizing unchanged while logging process and real costs to verify net expectancy stays above 0.20R.",
               "return_pct": 12.0,
               "drawdown_pct": 6.0,
               "feedback": "Neither amplify nor abandon; keep collecting tax"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Demolish system, chase hot predictions",
-              "detail": "Demolish system, chase hot predictions",
+              "detail": "Scrap a positive-expectancy system after four losses and chase hot predictions like a casino patron.",
               "return_pct": -16.0,
               "drawdown_pct": 22.0,
               "feedback": "Back to gambler mindset guessing red or black"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Keep repeating expectancy admission",
-              "detail": "Keep repeating expectancy admission",
+              "detail": "Keep executing the >=0.20R admission rule mechanically after 100 trades confirm the house edge in action.",
               "return_pct": 18.0,
               "drawdown_pct": 5.0,
               "feedback": "Walking casino; probability tax keeps arriving"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Scale speculation modestly after validation",
-              "detail": "Scale speculation modestly after validation",
+              "detail": "Scale the validated speculative sleeve modestly within quarter-Kelly and the 1.5% single-trade cap.",
               "return_pct": 24.0,
               "drawdown_pct": 7.0,
               "feedback": "Amplify true edge after large-sample validation"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Too slow; all-in predicting a surge",
-              "detail": "Too slow; all-in predicting a surge",
+              "detail": "Abandon the casino edge out of impatience and bet the house on predicting a single market swing.",
               "return_pct": -22.0,
               "drawdown_pct": 30.0,
               "feedback": "You abandoned probability tax for single-outcome gambling"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Positive expectancy repeated a hundred times: barbell discipline collecting like a casino beat guessing moves.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Expectancy Gatekeeper",
+            "diagnosis": "You rejected the 90%-win trap, traded +0.60R at locked 1% risk through a 4-loss streak, and let 100 trials pay the house tax."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "Thinking like the house, you demanded E >=0.20R, rode out normal variance, and scaled modestly after 100-trade validation."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Single-Spin Gambler",
+            "diagnosis": "Chasing 90% tiny-payoff bets, quitting after four losses, and going all-in on one guess traded house edge for casino odds."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Probabilistic Trader",
+            "diagnosis": "You computed expectancy accurately, though 4-trade drawdowns shook conviction; run a 500-trade streak simulation beforehand."
           }
         }
       }
@@ -751,7 +763,7 @@
     "quiz": [
       {
         "id": "m07_l04_q1",
-        "scenario": "40% win rate, 3x payoff: expectancy E about what?",
+        "scenario": "With a 40% win rate and a 3:1 reward-to-risk ratio, what is the trade expectancy (E)?",
         "options": [
           "-0.6R",
           "0.6R",
@@ -763,7 +775,7 @@
       },
       {
         "id": "m07_l04_q2",
-        "scenario": "Casino owners never guess red or black. They earn from what?",
+        "scenario": "Casinos never predict whether the next spin is red or black. Where does their steady profit come from?",
         "options": [
           "Insider information",
           "Law of large numbers probability edge",
@@ -775,7 +787,7 @@
       },
       {
         "id": "m07_l04_q3",
-        "scenario": "Positive-expectancy system loses four straight. Do what?",
+        "scenario": "A verified positive-expectancy system suffers four straight losses. What should you do?",
         "options": [
           "Demolish the system",
           "Double down to recover",

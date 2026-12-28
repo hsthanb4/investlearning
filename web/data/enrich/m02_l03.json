@@ -70,7 +70,11 @@
         },
         "note": "静态大托单好看，卖盘却在悄悄新增压价"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "主动买单净推力",
+      "right": "新增卖压阻挡"
+    }
   },
   "tldr_a9": {
     "hook": "推动下一秒价格的，是订单净通量不是均线。",
@@ -81,16 +85,16 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "OFI只用于底仓执行择时，不改变80%目标仓位：逐笔计算最优档OFI，按1秒聚合、滚动10秒求和。归一化分母明确为同一10秒窗口内每秒采样一次的平均最优档深度，即10个时点上买一量与卖一量算术平均值的平均；归一化OFI等于滚动10秒OFI除以该分母。分母为0、买卖价交叉或锁定时信号无效；集合竞价、停牌和无连续竞价时段不计算OFI，恢复连续竞价后清空旧窗口重新累计。买入时归一化OFI低于-0.50则最多延迟15分钟，卖出时高于+0.50同理，超时按原计划分批执行",
-        "底仓子单参与率不超过15分钟窗口成交量的10%，单日底仓换手不超过底仓的10%；价差超过2个最小价位或5个基点时只挂限价单，不为追逐60秒信号支付过大价差。同一标的同一时间只保留一个OFI择时状态，重复信号只更新等待截止时间，不叠加子单；底仓订单按净额合并，避免买卖子单互相成交",
-        "信号与下单延迟按250毫秒计入评估，盘口时间戳、委托回报和成交回报必须同源对齐；撤单率定义为60秒内最优档撤销量除以期初显示量与新增显示量之和，撤单率超过70%或报价中位存活时间低于100毫秒时暂停使用OFI择时"
+        "OFI只做执行择时、不改底仓目标：按1秒聚合最优档OFI并滚动10秒求和，除以同期平均最优档深度归一化；买入时归一化OFI<-0.50最多延时15分钟（卖出>+0.50对称），超时仍按原计划分批，集合竞价与锁盘期间清空窗口。",
+        "底仓子单参与率不超过15分钟窗口成交量的10%，单日底仓换手不超过底仓的10%；价差超过2个最小价位或5个基点时只挂限价单，不为追逐60秒信号支付过大价差。同一标的按净额合并，避免买卖子单互打。",
+        "信号与下单延迟按250毫秒评估，行情与回报必须同源对齐；60秒最优档撤单率>70%或报价中位存活<100毫秒时，立即暂停OFI择时以防高频假单误导。"
       ],
-      "metrics_threshold": "绿灯：归一化OFI与交易方向一致、价差≤5个基点、撤单率≤70%；黄灯：归一化OFI在-0.50至+0.50之间，只按原计划限价分批；红灯：归一化OFI反向超过0.50、价差>5个基点、撤单率>70%、延迟超过250毫秒，或出现零深度、交叉盘口、集合竞价与停牌数据混入，暂停主动成交。教学合成盲测样本（非真实收益承诺）：高流动性可日内回转ETF模拟逐笔盘口，前60个交易日训练、后30个交易日样本外测试，1秒采样、60秒预测期、250毫秒延迟。样本外1200个信号按可执行顺序逐笔成交，同一标的持仓期间的新信号忽略，退出后冷却60秒才可再入场，不假设1200笔可同时独立成交；方向命中率54%，60秒平均有利中间价变动2.4个基点，扣除每笔往返价差、费用与滑点合计1.6个基点后平均净收益0.8个基点/笔，投机袖套累计最大回撤18个基点。真实使用前必须用目标品种的样本外数据重测。"
+      "metrics_threshold": "绿灯：归一化OFI顺向、价差≤5bp、撤单率≤70%、延迟≤250ms。黄灯：OFI介于-0.50至+0.50，按原计划限价分批。红灯：OFI反向超0.50、价差>5bp、撤单率>70%或出现锁盘/停牌，暂停主动吃单。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "OFI动量只做60秒且先确认品种可执行性：滚动10秒归一化OFI高于+0.50且价差≤5个基点、撤单率≤70%、报价中位存活时间≥100毫秒时，只在可日内回转的合资格ETF、期货或期权中做多；普通A股当日买入受T+1限制，不能把60秒退出写成可执行计划。归一化OFI低于-0.50时，普通A股只能卖出已有可卖持仓或买限定亏损看跌期权；融券卖空须预先确认借券可得、费率、保证金、召回条款和回补流动性，期货做空须确认保证金与强平规则。同一标的只持有一个信号仓位，持仓期间重复或反向信号不加仓、不自动反手，退出后冷却60秒。OFI回到0、持有满60秒或中间价反向移动8个基点时退出",
+        "60秒OFI动量仅限可日内回转品种（合资格ETF、期货或期权，普通A股受T+1限制不得套用）：归一化OFI>+0.50且价差≤5bp、撤单率≤70%、报价存活≥100ms才小仓做多；持仓不加仓不反手，OFI归零、满60秒或反向8bp立即离场并冷却60秒。",
         "疑似幌骗或闪烁报价只作过滤器，不单独反手：最优档大额显示量超过中位显示量5倍、500毫秒内撤销80%以上且60秒内重复至少3次时，剔除该段信号并等待真实成交确认；只有归一化OFI随后反向越过0.50且价差与撤单率恢复正常，才按第一种设置执行。零深度、交叉或锁定盘口、集合竞价和停牌区间不产生信号，恢复后重新累计完整10秒窗口"
       ],
       "risk_cap": "单笔最大损失不超过总净值1.5%，但单个60秒信号仓位不超过总净值2%，同一标的净仓位不得因重叠信号叠加，单日投机累计亏损达到总净值0.5%立即停手；仓位按8个基点止损距离反推，期权只买限定亏损合约且权利金计入风险上限",
@@ -172,7 +176,7 @@
             "id": "A",
             "style": "core",
             "label": "限价小批提前布局",
-            "detail": "限价小批提前布局",
+            "detail": "利用正向归一化OFI择时，用限价小单分批提前潜伏，不改底仓总目标权重。",
             "return_pct": 3.0,
             "drawdown_pct": 1.0,
             "feedback": "在价格跳动前拿到好位置。"
@@ -181,7 +185,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小仓跟随净买",
-            "detail": "投机仓小仓跟随净买",
+            "detail": "确认价差≤5bp且撤单率≤70%，在可日内回转品种小仓跟随60秒订单流脉冲。",
             "return_pct": 7.0,
             "drawdown_pct": 2.5,
             "feedback": "流量领先价格，赔率站在早到者这边。"
@@ -190,7 +194,7 @@
             "id": "C",
             "style": "degen",
             "label": "等金叉确认再重仓追",
-            "detail": "等金叉确认再重仓追",
+            "detail": "死等滞后日线均线金叉才重仓追入，把最好的一段微观推力拱手让人。",
             "return_pct": -4.0,
             "drawdown_pct": 7.0,
             "feedback": "金叉出现时价格已跳完，追在高位。"
@@ -223,7 +227,7 @@
             "id": "A",
             "style": "core",
             "label": "暂停买入等待净流转正",
-            "detail": "暂停买入等待净流转正",
+            "detail": "识别买盘虚托而净流为负，暂停主动买入并等待真实OFI重新翻正。",
             "return_pct": 1.0,
             "drawdown_pct": 0.5,
             "feedback": "识破假托单，保住底仓节奏。"
@@ -232,7 +236,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓反手博诱多回落",
-            "detail": "小仓反手博诱多回落",
+            "detail": "在假托单反复撤单且净流转负时小仓博弈短线回落，8bp反向即止损。",
             "return_pct": 6.0,
             "drawdown_pct": 2.0,
             "feedback": "流量与托单背离，是高赔率反手点。"
@@ -241,7 +245,7 @@
             "id": "C",
             "style": "degen",
             "label": "见大托单重仓买入",
-            "detail": "见大托单重仓买入",
+            "detail": "只看静态买一挂单厚度便重仓进场，无视卖盘持续施压吃下诱多套牢。",
             "return_pct": -9.0,
             "drawdown_pct": 13.0,
             "feedback": "托单撤走，卖盘新增把价格砸下。"
@@ -274,7 +278,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓限价分批跟随",
-            "detail": "底仓限价分批跟随",
+            "detail": "真扫盘推高OFI且低撤单，按每15分钟≤10%参与率限价分批跟随底仓。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "真实推力确认，稳健跟随不追价。"
@@ -283,7 +287,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓加码突破设止损",
-            "detail": "投机仓加码突破设止损",
+            "detail": "在投机袖套小幅加码突破，同时设好60秒时限与8bp硬止损防脉冲反转。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "流量价格同向，非对称赔率兑现。"
@@ -292,7 +296,7 @@
             "id": "C",
             "style": "degen",
             "label": "市价满仓追最高价",
-            "detail": "市价满仓追最高价",
+            "detail": "盘口加速上跳时情绪追高全仓市价扫货，把短周期信号变成高位套牢单。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "推力衰竭时满仓接棒，回撤惨重。"
@@ -309,20 +313,20 @@
       "what_actually_happened": "哑铃纪律看净通量提前布局并识破假托单，情绪追指标永远慢半拍接盘。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "订单流择时守门人",
+          "diagnosis": "你用归一化OFI优化限价建仓时点，避开静态假托单陷阱，在不改底仓配比前提下省下可观冲击。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "微观通量哑铃猎手",
+          "diagnosis": "底仓靠OFI低成本排队建仓，投机仓在低撤单真扫盘与假托回落间双向收割，严守60秒与8bp纪律。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "滞后均线/托单赌徒",
+          "diagnosis": "你一边等滞后金叉追高、一边轻信巨额静态托单重仓，完美踩中微观陷阱；先查10秒归一化OFI与撤单率再下单。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "订单流进阶交易员",
+          "diagnosis": "你已跳出静态盘口盲区，但在加速扫盘时偶有追价；严守价差≤5bp与撤单率≤70%双门槛即可提纯胜率。"
         }
       }
     }
@@ -491,7 +495,11 @@
           },
           "note": "A pretty static wall, while asks quietly build overhead"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Net Bid Thrust",
+        "right": "Fresh Ask Resistance"
+      }
     },
     "tldr_a9": {
       "hook": "Net order flux moves the next tick, not moving averages.",
@@ -502,16 +510,16 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Use OFI only for core execution timing, never to change the 80% target weight. Compute top-of-book OFI event by event, aggregate every second, and sum over a rolling 10 seconds. The normalization denominator is defined exactly as average top-of-book depth sampled once per second over the same 10-second window: the mean across ten samples of the arithmetic average of best-bid quantity and best-ask quantity. Normalized OFI equals rolling 10-second OFI divided by that denominator. The signal is invalid when the denominator is zero or the book is crossed or locked. Do not compute OFI during auctions, halts, or other non-continuous trading; clear the old window and rebuild it after continuous trading resumes. Delay a buy for at most 15 minutes when normalized OFI is below -0.50, delay a sell symmetrically above +0.50, then execute the original split schedule",
-          "Cap each core child order at 10% of volume in its 15-minute window and daily core turnover at 10% of the core. When the spread exceeds two ticks or five basis points, use limit orders only rather than paying a wide spread for a 60-second signal. Keep only one OFI timing state per instrument at a time; repeated signals may update the waiting deadline but never stack child orders. Net core orders so buy and sell child orders cannot cross each other",
-          "Assume 250 milliseconds from signal to order in every evaluation, with book, order, and fill timestamps aligned from the same source. Define cancellation rate as cancelled top-of-book quantity over 60 seconds divided by initial displayed quantity plus added displayed quantity; suspend OFI timing when that rate exceeds 70% or median quote life falls below 100 milliseconds"
+          "Use OFI for execution timing without changing the 80% core target: sum 1-second top-of-book OFI over a rolling 10-second window normalized by average top depth. Delay buys up to 15 minutes if normalized OFI < -0.50 (symmetric for sells), then resume tranches; reset across auctions or halts.",
+          "Cap core child participation at 10% of 15-minute volume and daily core turnover at 10%. Use limit orders whenever spread exceeds 2 ticks or 5 bps, and net orders per symbol to prevent self-crossing.",
+          "Evaluate signals with a 250 ms latency budget on synced timestamps. Suspend OFI timing if 60-second top-of-book cancel rate exceeds 70% or median quote lifetime drops below 100 ms."
         ],
-        "metrics_threshold": "Green: normalized OFI agrees with trade direction, spread is at most five basis points, and cancellation rate is at most 70%. Yellow: normalized OFI is between -0.50 and +0.50, so follow the original limit-order schedule. Red: normalized OFI opposes the trade by more than 0.50, spread exceeds five basis points, cancellation rate exceeds 70%, latency exceeds 250 milliseconds, or zero-depth, crossed-book, auction, or halted data contaminates the window, so pause aggressive execution. Synthetic teaching blind sample, not a real return claim: simulated tick book for a liquid intraday-round-trip ETF, first 60 trading days for training and next 30 trading days out of sample, one-second sampling, 60-second horizon, and 250-millisecond latency. The 1,200 out-of-sample signals are executed sequentially in tradable order; new signals in the same instrument are ignored while a position is open, followed by a 60-second cooldown after exit, with no assumption that all 1,200 trades can execute independently at once. Directional hit rate is 54%, average favorable midpoint move is 2.4 basis points at 60 seconds, average net return is 0.8 basis points per trade after 1.6 basis points of round-trip spread, fees, and slippage, and maximum cumulative drawdown is 18 basis points on the speculative sleeve. Retest on the target instrument before any real use."
+        "metrics_threshold": "Green: normalized OFI aligned, spread <=5 bps, cancel rate <=70%, latency <=250 ms. Yellow: OFI between -0.50 and +0.50—execute scheduled limit tranches. Red: adverse OFI >0.50, spread >5 bps, cancel rate >70%, or locked/halted book—pause aggressive fills."
       },
       "spec_20": {
         "title": "The 20% Controlled High-Payoff Speculative Sleeve",
         "asymmetric_setups": [
-          "Trade OFI momentum for 60 seconds only after confirming instrument eligibility. Go long only in eligible intraday-round-trip ETFs, futures, or options when rolling 10-second normalized OFI exceeds +0.50 with spread at most five basis points, cancellation rate at most 70%, and median quote life at least 100 milliseconds. Ordinary A-shares bought today cannot be sold until the next trading day under T+1, so a 60-second exit must never be presented as executable there. Below -0.50, ordinary A-share exposure may only sell existing sellable holdings or buy defined-loss puts. Margin shorting requires confirmed borrow availability, fee, margin, recall terms, and cover liquidity in advance; futures shorting requires confirmed margin and liquidation rules. Hold only one signal position per instrument, ignore repeated or opposite signals while it is open without adding or auto-reversing, and cool down for 60 seconds after exit. Exit when OFI returns to zero, after 60 seconds, or after an adverse midpoint move of eight basis points",
+          "Restrict 60-second OFI momentum to intraday-tradable ETFs, futures, or options (never T+1 shares): enter long only when normalized OFI > +0.50, spread <=5 bps, cancel rate <=70%, and quote life >=100 ms. Hold one position per symbol and exit at OFI=0, 60 seconds, or an 8 bps adverse move, followed by a 60-second cooldown.",
           "Treat suspected spoofing or quote flicker only as a filter, never as a standalone fade: exclude the segment when displayed top-of-book size exceeds five times its median, over 80% cancels within 500 milliseconds, and the pattern repeats at least three times in 60 seconds. Trade only after real executions confirm and normalized OFI then crosses 0.50 in the opposite direction with spread and cancellation rate back inside limits. Zero-depth, crossed or locked books, auctions, and halts generate no signal; rebuild a full 10-second window after normal continuous trading resumes"
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade, but one 60-second signal is capped at 2% of net worth, overlapping signals never stack net exposure in one instrument, and trading stops for the day after cumulative speculative losses reach 0.5% of net worth. Size from the eight-basis-point stop distance and count option premium inside the same cap",
@@ -593,7 +601,7 @@
               "id": "A",
               "style": "core",
               "label": "Position early with small limit clips",
-              "detail": "Position early with small limit clips",
+              "detail": "Use positive normalized OFI strictly for execution timing, staging small limit clips without altering core weights.",
               "return_pct": 3.0,
               "drawdown_pct": 1.0,
               "feedback": "You got a good seat before price jumped."
@@ -602,7 +610,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculative follow of net buying",
-              "detail": "Small speculative follow of net buying",
+              "detail": "Follow the 60-second net-buying burst small in an intraday-tradable ETF or future while spread <=5 bps and cancels <=70%.",
               "return_pct": 7.0,
               "drawdown_pct": 2.5,
               "feedback": "Flow leads price; odds favor early arrivals."
@@ -611,7 +619,7 @@
               "id": "C",
               "style": "degen",
               "label": "Wait for the cross, then chase big",
-              "detail": "Wait for the cross, then chase big",
+              "detail": "Wait for lagging moving-average crosses and chase big after the microstructure thrust is already priced in.",
               "return_pct": -4.0,
               "drawdown_pct": 7.0,
               "feedback": "By the cross, the jump is done and you buy the high."
@@ -644,7 +652,7 @@
               "id": "A",
               "style": "core",
               "label": "Pause buying until net flow turns positive",
-              "detail": "Pause buying until net flow turns positive",
+              "detail": "Spot the static bid wall paired with negative net flow; pause buying until normalized OFI turns positive again.",
               "return_pct": 1.0,
               "drawdown_pct": 0.5,
               "feedback": "You saw through the fake wall and kept core rhythm."
@@ -653,7 +661,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small fade of the bait-wall trap",
-              "detail": "Small fade of the bait-wall trap",
+              "detail": "Fade the bait-wall pullback small with an 8 bps stop once rapid cancellations confirm selling dominance.",
               "return_pct": 6.0,
               "drawdown_pct": 2.0,
               "feedback": "Flow diverging from the wall is a high-payoff fade."
@@ -662,7 +670,7 @@
               "id": "C",
               "style": "degen",
               "label": "Buy big behind the giant wall",
-              "detail": "Buy big behind the giant wall",
+              "detail": "Buy heavily off static displayed size while ignoring steady ask arrivals, stepping straight into a bull trap.",
               "return_pct": -9.0,
               "drawdown_pct": 13.0,
               "feedback": "The wall cancels and new asks hammer price down."
@@ -695,7 +703,7 @@
               "id": "A",
               "style": "core",
               "label": "Follow with split core limit orders",
-              "detail": "Follow with split core limit orders",
+              "detail": "Follow genuine low-cancel sweeps with split core limit orders capped at 10% of 15-minute bar volume.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Real thrust confirmed; follow steadily without chasing."
@@ -704,7 +712,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add speculative breakout size with a stop",
-              "detail": "Add speculative breakout size with a stop",
+              "detail": "Add a capped speculative breakout slice bound by a 60-second horizon and 8 bps hard stop.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Flow and price agree; asymmetric payoff cashes in."
@@ -713,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Market-buy everything at the high",
-              "detail": "Market-buy everything at the high",
+              "detail": "Market-buy full size into an accelerating spike, turning a short-horizon flow signal into a top-tick bag.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Full size takes the baton as thrust fades; drawdown is brutal."
@@ -730,20 +738,20 @@
         "what_actually_happened": "Barbell discipline read net flux to position early and dodge fake walls; indicator-chasers arrived half a beat late and bought the top.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+            "title": "Order-Flow Gatekeeper",
+            "diagnosis": "You used normalized OFI to time passive core clips and bypassed static bait walls without altering portfolio targets."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Your core entered cheaply on flow timing while your speculative sleeve traded both genuine sweeps and bait fades behind 8 bps stops."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+            "title": "Lagging-Indicator Chaser",
+            "diagnosis": "Waiting for moving-average crosses and trusting giant static bids put you on the wrong side of every short-horizon move."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+            "title": "Developing Flow Reader",
+            "diagnosis": "You moved beyond static quotes, though urgency crept into sweeps; enforce <=5 bps spread and <=70% cancel gates strictly."
           }
         }
       }
@@ -789,14 +797,14 @@
     "flashcards": [
       {
         "id": "m02_l03_fc1",
-        "front": "Net buying stays positive, cancellations stay low. Meaning?",
+        "front": "Net order-flow buying stays positive while cancellations remain low. What does that indicate?",
         "back_answer": "Real money is sweeping; price tends to jump up.",
         "back_mnemonic": "Net buying makes prices go",
         "back_action": "Follow small with limits, stop at the breakout"
       },
       {
         "id": "m02_l03_fc2",
-        "front": "A pretty support wall, but net flow is negative. Now what?",
+        "front": "A thick bid wall sits on the book, yet net order flow is negative. How should you act?",
         "back_answer": "Suspected bait. Do not chase; wait for a flip.",
         "back_mnemonic": "Skip the tag, watch the flow",
         "back_action": "Pause adding, or fade small for the pullback"
