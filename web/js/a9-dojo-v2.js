@@ -466,7 +466,7 @@
           return (
             '<label class="a9v2-slider-row">' +
             '<span class="a9v2-slider-meta"><span>' + esc(s.label) + '</span><b data-val-for="' + esc(s.id) + '">' + esc(values[s.id]) + esc(s.unit || "") + "</b></span>" +
-            '<input type="range" data-id="' + esc(s.id) + '" min="' + esc(s.min) + '" max="' + esc(s.max) + '" step="' + esc(s.step || 1) + '" value="' + esc(values[s.id]) + '">' +
+            '<input type="range" aria-label="' + esc(s.label) + '" data-id="' + esc(s.id) + '" min="' + esc(s.min) + '" max="' + esc(s.max) + '" step="' + esc(s.step || 1) + '" value="' + esc(values[s.id]) + '">' +
             "</label>"
           );
         })
