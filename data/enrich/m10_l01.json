@@ -10,17 +10,17 @@
       {
         "plain": "偷看底牌",
         "term": "前视偏差",
-        "role": "用了信号时点尚未公布或尚不可交易的数据，例如用财报期末日代替真实披露时间"
+        "role": "用了信号时点尚未公布或尚不可交易的数据，例如用财报期末日代替真实披露时间。每条输入必须同时保存业务发生时间与系统首次知道时间，后来的修订只能形成新版本，不能改写旧时点"
       },
       {
         "plain": "删输局又挑赢家",
         "term": "幸存者、选择与数据窥探偏差",
-        "role": "幸存者偏差是漏掉退市者；选择偏差是事后挑样本或参数；数据窥探是反复试到偶然好看，三者不能混为一谈"
+        "role": "幸存者偏差是漏掉退市者；选择偏差是事后挑样本或参数；数据窥探是反复试到偶然好看，三者不能混为一谈。所有失败试验也要登记，不能只留下胜出版本"
       },
       {
         "plain": "真上桌按时出牌",
         "term": "时点一致审计与实盘验证",
-        "role": "每条数据保留当时已知版本，信号在信息可交易后按下一开盘、收盘或成交量加权均价执行，并预先声明规则"
+        "role": "每条数据保留当时已知版本，信号在信息可交易后按下一开盘、收盘或成交量加权均价执行，并预先声明规则。研究用复权价与真实成交用未复权价、股数和现金收支必须分开记账"
       }
     ],
     "mnemonic": "偷看未来假繁荣，删掉输家更骗人"
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "时点审计逐项过关：财报使用原始披露时间戳，修订值只能在修订公布后使用；指数成分按每个历史日期当时名单；退市收益、并购对价、拆股分红、停牌和流动性不足股票全部保留并按预设规则处理",
-        "成交规则预先声明：信息在盘后公布则最早下一交易日开盘成交；盘中信息须加数据延迟后按下一可成交价或成交量加权均价成交。不得用信号当日收盘价回填盘后才知道的信息",
-        "代码扫描只能标记可疑的未来索引、负滞后和全样本标准化，不能证明语义上的时点正确；最终须抽查原始文件时间、数据库版本、指数名单和公司行动记录"
+        "双时态审计逐项过关：每条输入同时保存业务有效时间和系统首次知道时间，并保留来源、版本、修订链与原始文件哈希；信号在时点t只能读取首次知道时间不晚于t且扣除数据延迟后仍可交易的版本。财报使用原始披露时间戳，修订值只能在修订公布后使用；指数成分按每个历史日期当时名单；退市收益、并购对价、拆股分红、停牌和流动性不足股票全部保留并按预设规则处理。公司行动调整因子也必须带公告时间、除权除息日、支付日和首次知道时间，研究收益可用当时可知的复权口径，成交、持仓股数、现金分红、并购对价和税费必须用未复权价格与真实数量记账；禁止用未来拆股或分红因子回填历史成交价。任一输入缺失双时态字段、版本链断裂或调整因子来源不明，审计直接失败",
+        "成交与验证规则预先声明：信息在盘后公布则最早下一交易日开盘成交；盘中信息须加数据延迟后按下一可成交价或成交量加权均价成交。不得用信号当日收盘价回填盘后才知道的信息。样本外验证采用清除与禁运的滚动向前设计：训练样本中凡标签区间与测试区间重叠者全部清除，测试期之后再设置禁运期，长度至少为最大持有期与5个交易日中的较大者；特征回望、标准化、中性化和参数选择只能在每个训练折内完成。代码扫描只能标记可疑的未来索引、负滞后和全样本标准化，不能证明语义上的时点正确；最终须抽查原始文件时间、数据库版本、指数名单和公司行动记录",
+        "试验登记与过拟合双门槛：建立只追加、不可改写的试验登记册，每次运行记录登记时间、代码哈希、数据快照哈希、股票池、参数变体、随机种子、样本期、成本假设、结果与失败原因，失败运行不得删除。计算DSR前先报告原始试验次数，并用试验收益相关矩阵的特征值或预先冻结的聚类方法估计有效试验次数，有效次数截断在1至原始次数之间；同时报告原始次数与有效次数两套DSR，晋升以更保守者为准。再用组合对称交叉验证估计回测过拟合概率PBO：把样本切成偶数个连续区块，枚举训练与测试的对称组合，记录样本内最优策略在样本外的相对排名与逻辑损失；PBO高于20%直接禁止晋升。DSR概率低于95%、PBO高于20%、清除与禁运未执行、登记册缺失失败试验，任一发生都不得晋升模拟盘或实盘"
       ],
-      "metrics_threshold": "绿灯：时点审计全过、退市与公司行动完整、成交时点可执行。红灯：任一未来数据、幸存者样本、事后挑参数或无法解释的时间戳。去膨胀夏普比率DSR公式：先算零假设基准夏普SR0=√V×[(1-γ)Φ⁻¹(1-1/N)+γΦ⁻¹(1-1/(Ne))]，其中V为跨试验夏普估计方差，N为试验次数，γ≈0.5772为欧拉常数，Φ为标准正态累积分布；再算DSR=Φ[(SR-SR0)√(T-1)/√(1-偏度×SR+((峰度-1)/4)×SR²)]，其中SR为观测夏普，T为样本观测数，偏度与峰度按同一收益频率计算，峰度须注明非超额口径。教学例：N=100次试验、日收益、T=756个交易日、SR=0.12（年化约1.90）、V=0.0004、偏度=-0.5、非超额峰度=6，得SR0≈0.0506，DSR概率约96.7%；晋升门槛为DSR概率至少95%，且必须同时报告上述全部输入。"
+      "metrics_threshold": "绿灯：双时态字段与版本链完整、公司行动调整因子可追溯、研究复权价与可执行未复权记账分离、清除与禁运滚动验证完成、试验登记册包含全部失败运行、DSR概率至少95%且PBO不超过20%。红灯：任一未来数据、幸存者样本、事后挑参数、无法解释的时间戳、调整因子被未来信息回填、登记册被改写，或DSR与PBO任一门槛失败。去膨胀夏普比率DSR公式：先算零假设基准夏普SR0=√V×[(1-γ)Φ⁻¹(1-1/N)+γΦ⁻¹(1-1/(Ne))]，其中V为跨试验夏普估计方差，N为原始或有效试验次数，γ≈0.5772为欧拉常数，Φ为标准正态累积分布；再算DSR=Φ[(SR-SR0)√(T-1)/√(1-偏度×SR+((峰度-1)/4)×SR²)]，其中SR为观测夏普，T为样本观测数，偏度与峰度按同一收益频率计算，峰度须注明非超额口径。教学例：原始试验100次且假设有效试验也为100次、日收益、T=756个交易日、SR=0.12（年化约1.90）、V=0.0004、偏度=-0.5、非超额峰度=6，得SR0≈0.0506，DSR概率约96.7%；真实晋升还必须公布有效试验估计、PBO、清除与禁运长度和全部登记输入。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "晋升模拟盘门槛：样本外至少3年或500笔交易、自由参数不超过5个、DSR概率至少95%、扣双倍预估成本和滑点后仍为正、单股成交不超过20日均量10%，且容量上限已写明",
-        "晋升实盘先小仓：单笔风险≤净值1.5%，策略回撤达到15%自动停机复核；模拟与实盘成交价、成交率和数据延迟偏差超过预设容忍度时降级回模拟盘"
+        "晋升模拟盘门槛：双时态与公司行动审计全过，样本外至少3年或500笔交易，自由参数不超过5个，清除与禁运滚动验证完成，试验登记册含全部失败运行，原始与有效试验两套DSR概率均至少95%，PBO不超过20%，扣双倍预估成本和滑点后仍为正，单股成交不超过20日均量10%，且容量上限已写明；任一门槛失败都禁止晋升",
+        "晋升实盘先小仓：单笔风险≤净值1.5%，策略回撤达到15%自动停机复核；模拟与实盘成交价、成交率和数据延迟偏差超过预设容忍度时降级回模拟盘。实盘期间新数据仍须写入双时态版本链，任何修订、公司行动或指数名单变化都只能从首次知道时间之后生效"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，策略回撤15%停机；不用杠杆，不用未确认借券做空。",
-      "invalidation": "股票池、时间戳或公司行动审计任一失败，立即自动停用策略并冻结新开仓；修复后须从受影响日期重跑完整样本外验证，不得只修最近一段。"
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，策略回撤15%停机；不用杠杆，不用未确认借券做空。DSR、PBO、双时态或登记册任一门槛失败时，新增仓位为零。",
+      "invalidation": "股票池、双时态时间戳、公司行动调整因子、试验登记册、清除与禁运验证任一失败，立即自动停用策略并冻结新开仓；修复后须从受影响日期重跑完整样本外验证并重新登记，不得只修最近一段或删除失败记录。"
     }
   },
   "war_story": {
@@ -431,17 +431,17 @@
         {
           "plain": "Peeking at cards",
           "term": "Lookahead bias",
-          "role": "Using data not yet public or tradable at signal time, such as using fiscal period-end instead of actual filing timestamp"
+          "role": "Using data not yet public or tradable at signal time, such as using fiscal period-end instead of actual filing timestamp. Every input must store both valid time and the time the system first knew it; later corrections create new versions and never rewrite the old point in time"
         },
         {
           "plain": "Deleting losers and picking winners",
           "term": "Survivorship, selection, and data-snooping bias",
-          "role": "Survivorship bias omits delisted names; selection bias cherry-picks samples or parameters afterward; data snooping repeatedly trials until noise looks good. They are distinct failures"
+          "role": "Survivorship bias omits delisted names; selection bias cherry-picks samples or parameters afterward; data snooping repeatedly trials until noise looks good. They are distinct failures, and failed trials must be registered rather than hidden behind the winning version"
         },
         {
           "plain": "Playing on time at a real table",
           "term": "Point-in-time audit and live validation",
-          "role": "Keep the version known at each date, execute after information becomes tradable at the next open, close, or volume-weighted average price, and declare the rule in advance"
+          "role": "Keep the version known at each date, execute after information becomes tradable at the next open, close, or volume-weighted average price, and declare the rule in advance. Research-adjusted prices must stay separate from executable unadjusted prices, share quantities, and cash proceeds"
         }
       ],
       "mnemonic": "No peeking ahead. No burying the dead."
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Pass point-in-time audit item by item: filings use original publication timestamps, restatements enter only after republication, index membership uses the list known on each historical date, and delisting returns, merger consideration, splits, dividends, halts, and illiquid names remain in sample under preset rules",
-          "Declare execution in advance: information released after the close trades no earlier than next session open; intraday information adds data latency and executes at the next tradable price or volume-weighted average price. Never fill after-close information at that day's close",
-          "Code scanners can flag suspicious future indexing, negative lags, and full-sample standardization, but cannot prove semantic point-in-time correctness. Final audit samples original filing times, database vintages, index lists, and corporate-action records"
+          "Pass a bitemporal audit item by item: every input stores valid time, the time the system first knew it, source, version, revision chain, and original-file hash. A signal at time t may read only versions first known no later than t and still tradable after data latency. Filings use original publication timestamps, restatements enter only after republication, index membership uses the list known on each historical date, and delisting returns, merger consideration, splits, dividends, halts, and illiquid names remain in sample under preset rules. Corporate-action adjustment factors must also carry announcement time, ex-date, payment date, and first-known time. Research returns may use adjustment information knowable at the time, while executions, share quantities, cash dividends, merger proceeds, and taxes must be booked from unadjusted prices and real quantities; never backfill historical execution prices with future split or dividend factors. Missing bitemporal fields, a broken version chain, or an unsourced adjustment factor fails the audit outright",
+          "Declare execution and validation in advance: information released after the close trades no earlier than next session open; intraday information adds data latency and executes at the next tradable price or volume-weighted average price. Never fill after-close information at that day's close. Use purged and embargoed walk-forward validation: remove every training observation whose label interval overlaps the test interval, then impose an embargo after each test block lasting at least the longer of maximum holding period and five trading sessions. Feature lookbacks, standardization, neutralization, and parameter selection must occur inside each training fold only. Code scanners can flag suspicious future indexing, negative lags, and full-sample standardization, but cannot prove semantic point-in-time correctness; final audit samples original filing times, database vintages, index lists, and corporate-action records",
+          "Enforce a trial registry and two overfitting gates: maintain an append-only registry recording registration time, code hash, data-snapshot hash, universe, parameter variant, random seed, sample period, cost assumptions, result, and failure reason for every run, with failed runs never deleted. Before DSR, report the raw trial count and estimate effective trials from eigenvalues of the trial-return correlation matrix or a pre-frozen clustering method, clipped between 1 and the raw count; report DSR under both raw and effective counts and use the more conservative result for promotion. Then estimate probability of backtest overfitting with combinatorially symmetric cross-validation: split the sample into an even number of contiguous blocks, enumerate symmetric training and test combinations, and record the out-of-sample relative rank and logit loss of the in-sample winner. PBO above 20% blocks promotion outright. DSR probability below 95%, PBO above 20%, missing purge or embargo, or a registry missing failed trials each independently blocks paper or live promotion"
         ],
-        "metrics_threshold": "Green: point-in-time audit passes, delistings and corporate actions are complete, and execution timing is tradable. Red: any future data, survivorship-only sample, after-the-fact parameter selection, or unexplained timestamp. Deflated Sharpe Ratio formula: first compute the null benchmark Sharpe SR0 = sqrt(V) x [(1 - gamma) x Phi^-1(1 - 1/N) + gamma x Phi^-1(1 - 1/(N x e))], where V is cross-trial variance of Sharpe estimates, N is the number of trials, gamma is Euler's constant at about 0.5772, and Phi is the standard normal cumulative distribution. Then compute DSR = Phi[(SR - SR0) x sqrt(T - 1) / sqrt(1 - skewness x SR + ((kurtosis - 1)/4) x SR^2)], where SR is observed Sharpe, T is the number of return observations, and skewness and kurtosis use the same return frequency, with kurtosis stated on a non-excess basis. Teaching example: N = 100 trials, daily returns, T = 756 trading days, SR = 0.12 (about 1.90 annualized), V = 0.0004, skewness = -0.5, and non-excess kurtosis = 6, giving SR0 of about 0.0506 and DSR probability of about 96.7%. Promotion requires DSR probability of at least 95%, with every input reported."
+        "metrics_threshold": "Green: bitemporal fields and version chains are complete, corporate-action factors are traceable, research-adjusted prices are separate from executable unadjusted accounting, purged and embargoed walk-forward validation is complete, the registry contains every failed run, DSR probability is at least 95%, and PBO is no higher than 20%. Red: any future data, survivorship-only sample, after-the-fact parameter selection, unexplained timestamp, adjustment factor backfilled from future information, rewritten registry, or failure of either DSR or PBO gate. Deflated Sharpe Ratio formula: first compute the null benchmark Sharpe SR0 = sqrt(V) x [(1 - gamma) x Phi^-1(1 - 1/N) + gamma x Phi^-1(1 - 1/(N x e))], where V is cross-trial variance of Sharpe estimates, N is raw or effective trial count, gamma is Euler's constant at about 0.5772, and Phi is the standard normal cumulative distribution. Then compute DSR = Phi[(SR - SR0) x sqrt(T - 1) / sqrt(1 - skewness x SR + ((kurtosis - 1)/4) x SR^2)], where SR is observed Sharpe, T is the number of return observations, and skewness and kurtosis use the same return frequency, with kurtosis stated on a non-excess basis. Teaching example: 100 raw trials with effective trials also assumed to be 100, daily returns, T = 756 trading days, SR = 0.12 (about 1.90 annualized), V = 0.0004, skewness = -0.5, and non-excess kurtosis = 6, giving SR0 of about 0.0506 and DSR probability of about 96.7%. Real promotion must also publish the effective-trials estimate, PBO, purge and embargo lengths, and every registry input."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Paper-trading promotion gate: at least three years or 500 out-of-sample trades, no more than five free parameters, DSR probability at least 95%, positive result after doubled estimated costs and slippage, single-stock execution no higher than 10% of 20-day average volume, and a written capacity limit",
-          "Live promotion starts small: single-trade risk no higher than 1.5% of net worth, automatic shutdown and review at 15% strategy drawdown, and demotion to paper trading when live fills, fill rate, or data latency breach preset tolerance versus simulation"
+          "Paper-trading promotion gate: bitemporal and corporate-action audits pass, at least three years or 500 out-of-sample trades, no more than five free parameters, purged and embargoed walk-forward validation complete, registry contains every failed run, DSR probability at least 95% under both raw and effective trial counts, PBO no higher than 20%, positive result after doubled estimated costs and slippage, single-stock execution no higher than 10% of 20-day average volume, and a written capacity limit. Any failed gate blocks promotion",
+          "Live promotion starts small: single-trade risk no higher than 1.5% of net worth, automatic shutdown and review at 15% strategy drawdown, and demotion to paper trading when live fills, fill rate, or data latency breach preset tolerance versus simulation. During live trading, new data still enter the bitemporal version chain, and revisions, corporate actions, or index changes take effect only after their first-known time"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and strategy drawdown of 15% triggers shutdown. No leverage and no shorting with unconfirmed borrow.",
-        "invalidation": "If universe, timestamp, or corporate-action audit fails, automatically disable the strategy and freeze new positions. After repair, rerun the full affected out-of-sample period; never patch only the latest segment."
+        "risk_cap": "Maximum loss is 1.5% of net worth per trade, total portfolio heat is capped at 6% of net worth, and strategy drawdown of 15% triggers shutdown. No leverage and no shorting with unconfirmed borrow. Add no position when DSR, PBO, bitemporal, or registry gates fail.",
+        "invalidation": "If universe, bitemporal timestamps, corporate-action factors, trial registry, or purged and embargoed validation fails, automatically disable the strategy and freeze new positions. After repair, rerun the full affected out-of-sample period and register the rerun; never patch only the latest segment or delete failure records."
       }
     },
     "war_story": {
