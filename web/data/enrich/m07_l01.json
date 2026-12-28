@@ -5,12 +5,12 @@
   "title_zh": "前景理论与处置效应克服",
   "feynman": {
     "hook_question": "为什么赚5%想跑，亏20%却敢死扛？",
-    "everyday_scene": "摆摊卖西瓜，刚赚五块就怕烂在手里赶紧贱卖；亏了二十却舍不得扔，抱着烂瓜等涨价，最后整车发臭。不是瓜变了，是心把进价当成零点：小赚怕消失，大亏怕认账。先把卖瓜记录摊开数一数，再决定是真判断，还是被盈亏牵着走。",
+    "everyday_scene": "摆摊卖西瓜，刚赚五块就怕烂在手里赶紧贱卖；亏了二十却舍不得扔，抱着烂瓜等涨价，最后整车发臭。不是瓜变了，是心把进价当成零点：小赚怕消失，大亏怕认账。先把每天哪些瓜能卖、实际卖了哪些记清，再决定是真判断，还是被盈亏牵着走。",
     "jargon_bridge": [
       {
         "plain": "刚赚五块就贱卖",
-        "term": "处置效应",
-        "role": "用已实现盈利比例PGR=已实现盈利次数除以已实现加账面盈利次数，与已实现亏损比例PLR=已实现亏损次数除以已实现加账面亏损次数比较；PGR显著高于PLR才支持处置效应。须控制持有期、换手、税费和流动性，并用个人交易日志逐笔审计，不能只靠故事判断"
+        "term": "处置效应与PGR/PLR计数",
+        "role": "主口径用卖出机会日：账户任一交易日卖出任何证券时，前一收盘持有的每个税务批次各计一次机会；当日卖出的份额按股数比例计已实现盈利或亏损，未卖份额按参考成本计账面盈利或亏损，PGR=已实现盈利机会权重除以已实现加账面盈利机会权重，PLR同理。部分卖出不得把整批重复计数；拆股、分拆、并购须调整股数与成本基础并保留批次谱系。若从未卖出，主口径无定义，另报全部持仓日的仓位日口径；从未被考虑出售但在卖出日持有的仓位仍计账面机会，并单列其数量。比较时控制持有期、换手、税费与流动性"
       },
       {
         "plain": "抱着烂瓜等涨价",
@@ -20,10 +20,10 @@
       {
         "plain": "进价那条线",
         "term": "参考点与概率权重",
-        "role": "参考点决定结果被编码为收益还是亏损，常是成本价，也可随预期和财富变化。概率权重w(p)描述人对概率的主观扭曲，常见小概率高估、中高概率低估；它与价值函数曲率是两套机制，不能把怕亏、爱彩票和参考点漂移混为一谈"
+        "role": "参考点决定结果被编码为收益还是亏损，常是经公司行动调整的批次成本，也可随预期和财富变化。概率权重w(p)描述人对概率的主观扭曲，常见小概率高估、中高概率低估；它与价值函数曲率是两套机制，不能把怕亏、爱彩票和参考点漂移混为一谈"
       }
     ],
-    "mnemonic": "小赚别慌跑，大亏别装睡，先数日志"
+    "mnemonic": "小赚别慌跑，大亏别装睡，先数机会"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "入场前写明参考点、失效价和止损价，股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]；单笔计划风险不超过净值1%。全组合唯一绑定总风险敞口上限为净值6%，底仓与投机仓合并计算，任一袖套都不得突破该总上限。止损单须注明触发价、限价保护、有效期和到期替换检查，公司行动或停牌后重新核对数量与价格",
-        "浮盈达到预设里程碑后只上移止损，不因害怕回吐手动清仓；移动止损距离须在入场前按波动或固定百分比冻结。压力测试假设隔夜跳空越过止损且成交价再差2倍正常滑点，若压力损失超过单笔上限或使合并总风险敞口超过净值6%就先减仓，止损单不被当作成交保证",
-        "每月用交易日志审计PGR、PLR、持有期、换手、税费、流动性和未执行止损次数。盲测案例须预先冻结入场样本与规则，比较同一批入场的手动离场和预承诺止损或移动止损，扣除佣金、价差、滑点、跳空与税费后报告净收益、最大回撤、胜率和平均盈亏"
+        "入场前冻结参考点、失效价、止损价与订单规格，股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]；单笔计划风险不超过净值1%，底仓加投机仓合并总风险敞口以净值6%为唯一绑定总上限。把自动化当补救前，须逐交易场所与订单类型核实是否支持OCO二选一和移动止损、触发参考价是最新成交价还是买价卖价或标记价、止损市价与止损限价的限价保护距离、有效期上限、部分成交后另一腿是否取消、到期替换流程及跳空越过触发价和限价时的实际行为；不支持或规则不清时只能用提醒加人工确认，不得宣称已自动化",
+        "浮盈达到预设里程碑后只按冻结规则上移止损，不因害怕回吐手动清仓；移动止损的激活价、回撤距离、触发参考价和限价保护须在入场前写明。压力测试假设隔夜跳空越过止损且成交价再差2倍正常滑点，若压力损失超过单笔上限或使合并总风险敞口超过净值6%就先减仓。OCO任一腿成交、部分成交、过期或被公司行动调整后，须当日核对剩余数量并替换或取消另一腿，止损单不被当作成交保证",
+        "完成盲日志测试：测试开始前冻结入场清单、入场时间、股数、参考成本、手动离场记录规则、预承诺止损与移动止损参数，测试中不得事后改入场或挑样本。同一批冻结入场分别核算手动离场与预承诺订单，扣除佣金、买卖价差、滑点、跳空损失与税费，报告净收益、最大回撤、胜率、平均盈亏、错过赢家金额、止损后迅速收复的打脸次数与损失、未成交和订单过期次数。PGR与PLR按卖出机会日和税务批次股数权重计数，并附全部持仓日的仓位日敏感性口径"
       ],
-      "metrics_threshold": "绿灯：止损覆盖率100%、订单有效期与替换检查无遗漏、单笔压力损失不超过净值1%、底仓加投机仓合并总风险敞口不超过净值6%，且滚动日志的PGR减PLR向0收敛。红灯：任一持仓无有效止损、订单过期未替换、跳空压力损失超限、合并总风险敞口超过6%，或PGR持续显著高于PLR且未用持有期、换手、税费和流动性解释"
+      "metrics_threshold": "绿灯：订单类型与触发规则已按场所核实、止损覆盖率100%、OCO两腿与到期替换无遗漏、单笔压力损失不超过净值1%、合并总风险敞口不超过净值6%，且盲日志完整报告成本后手动与预承诺差异、错过赢家和打脸损失。红灯：场所不支持所声称的OCO或移动止损、触发参考价或限价保护不清、任一持仓无有效止损、订单过期未替换、跳空压力损失超限、合并总风险敞口超过6%，或PGR与PLR计数遗漏部分卖出、公司行动、税务批次和从未出售仓位"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "趋势突破后回踩确认，扣除佣金、价差、滑点和税费后预期赔率至少3比1才入场；股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]，并预写止损触发、订单有效期、到期替换和最多一次再入场条件",
-        "浮盈翻倍后按预设波动距离移动止损锁利，让利润奔跑；止损被跳空越过时按实际可成交价离场，不把限价保护误当保证。止损后只有价格重新站回失效位、形成新确认且合并风险预算仍足时才可再入场"
+        "趋势突破后回踩确认，扣除佣金、价差、滑点和税费后预期赔率至少3比1才入场；股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]。入场前核实该场所是否支持OCO与移动止损、触发参考价、止损限价保护、有效期和部分成交处理，并预写到期替换与最多一次再入场条件；不支持时改用人工提醒，不把提醒写成自动止损",
+        "浮盈翻倍后按预设激活价与回撤距离移动止损；跳空越过触发价或限价时按实际可成交价和订单规则处理，不假设必然成交。止损后只有价格重新站回失效位、形成新确认且合并风险预算仍足时才可再入场；盲日志须把这类止损后收复计为打脸，并把提前离场后继续上涨计为错过赢家"
       ],
-      "risk_cap": "硬上限：投机袖套不超过净值20%、单笔计划及跳空压力损失不超过净值1.5%、投机仓自身风险敞口不超过净值4%，且底仓加投机仓合并总风险敞口以净值6%为唯一绑定总上限；总杠杆不超过1.0倍，禁止裸卖期权，订单过期必须当日替换或取消交易计划",
-      "invalidation": "跌破预设止损、逻辑证伪、订单失效未替换、跳空压力损失突破上限、合并总风险敞口超过净值6%，或再入场条件未重新确认时，当日无条件离场且不摊低成本"
+      "risk_cap": "硬上限：投机袖套不超过净值20%、单笔计划及跳空压力损失不超过净值1.5%、投机仓自身风险敞口不超过净值4%，且底仓加投机仓合并总风险敞口以净值6%为唯一绑定总上限；总杠杆不超过1.0倍，禁止裸卖期权。OCO或移动止损任一腿成交、部分成交或过期后必须当日核对并替换或取消剩余订单",
+      "invalidation": "跌破预设止损、逻辑证伪、订单失效未替换、场所订单规则与预设不一致、跳空压力损失突破上限、合并总风险敞口超过净值6%，或再入场条件未重新确认时，当日无条件离场且不摊低成本"
     }
   },
   "war_story": {
@@ -390,9 +390,9 @@
   ],
   "comic_panel": {
     "title": "一图秒懂：卖盈扛亏的摊主",
-    "caption": "小赚贱卖好瓜，大亏抱紧烂瓜；先数记录，再谈感觉。",
+    "caption": "结果取决于记录中的离场规则，不预设好瓜必涨、烂瓜必臭。",
     "left_label": "处置效应：卖盈扛亏",
-    "right_label": "预承诺：日志加止损",
+    "right_label": "预承诺：按记录规则离场",
     "panels": [
       {
         "panel": 1,
@@ -404,13 +404,13 @@
         "panel": 2,
         "speaker": "职业老手",
         "mood": "冷静洞察",
-        "bubble": "先查日志，再移止损。"
+        "bubble": "先查日志，再核订单。"
       },
       {
         "panel": 3,
         "speaker": "数月后结果",
-        "mood": "真相反转",
-        "bubble": "烂瓜发臭，好瓜翻倍了。"
+        "mood": "条件式复盘",
+        "bubble": "按记录规则离场，再看日志。"
       }
     ]
   },
@@ -426,12 +426,12 @@
     "title": "Prospect Theory & Overcoming the Disposition Effect",
     "feynman": {
       "hook_question": "Why grab a 5% gain but stubbornly hold a 20% loss?",
-      "everyday_scene": "A watermelon vendor makes five dollars and rushes to discount the rest before they spoil. Down twenty, he refuses to throw anything away, hugging rotting melons while waiting for prices to recover until the whole cart stinks. The melons did not change. His mind treats purchase price as zero: small gains feel fragile, while losses feel unbearable to admit. Spread out the sales record and count before calling it judgment.",
+      "everyday_scene": "A watermelon vendor makes five dollars and rushes to discount the rest before they spoil. Down twenty, he refuses to throw anything away, hugging rotting melons while waiting for prices to recover until the whole cart stinks. The melons did not change. His mind treats purchase price as zero: small gains feel fragile, while losses feel unbearable to admit. Record which melons could have sold each day and which actually sold before calling it judgment.",
       "jargon_bridge": [
         {
           "plain": "Discounting after a tiny gain",
-          "term": "Disposition effect",
-          "role": "Compare the proportion of gains realized, PGR equals realized gains divided by realized plus paper gains, with the proportion of losses realized, PLR equals realized losses divided by realized plus paper losses. PGR materially above PLR supports a disposition effect. Control for holding period, turnover, taxes, and liquidity, and audit a personal trade journal instead of relying on anecdotes"
+          "term": "Disposition effect and PGR/PLR counting",
+          "role": "Use sale-opportunity days as the primary denominator: on any day the account sells any security, each tax lot held at the prior close counts as one opportunity. Shares sold that day count by share fraction as realized gains or losses, unsold shares count as paper gains or losses versus reference cost, PGR equals realized-gain opportunity weight divided by realized plus paper gain opportunity weight, and PLR is defined symmetrically. Partial sales must not double-count the whole lot. Splits, spin-offs, and mergers adjust shares and cost basis while preserving lot lineage. If nothing is ever sold, the primary measure is undefined, so also report an all-position-days sensitivity measure. Lots held on a sale day but never considered for sale still count as paper opportunities and are disclosed separately. Control for holding period, turnover, taxes, and liquidity"
         },
         {
           "plain": "Hugging rotting melons for a rebound",
@@ -441,10 +441,10 @@
         {
           "plain": "The purchase-price line",
           "term": "Reference point and probability weighting",
-          "role": "The reference point determines whether an outcome is coded as a gain or loss and may be cost basis, expectations, or current wealth. Probability weighting w(p) describes subjective distortion of probabilities, often overweighting small probabilities and underweighting moderate to high probabilities. It is distinct from value-function curvature and should not be conflated with loss aversion"
+          "role": "The reference point determines whether an outcome is coded as a gain or loss and may be corporate-action-adjusted lot cost, expectations, or current wealth. Probability weighting w(p) describes subjective distortion of probabilities, often overweighting small probabilities and underweighting moderate to high probabilities. It is distinct from value-function curvature and should not be conflated with loss aversion"
         }
       ],
-      "mnemonic": "Do not flee small gains, sleep on losses, or skip the journal"
+      "mnemonic": "Do not flee gains, sleep on losses, or skip opportunities"
     },
     "interactive_toy": {
       "archetype": "curve_bend",
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "80% steady compounding core",
         "actions": [
-          "Before entry, record the reference point, invalidation price, and stop price. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share]; cap planned single-trade risk at 1% of net worth. The one binding total portfolio-heat cap is 6% of net worth across core plus speculative sleeves combined, and neither sleeve may breach that combined total. Specify stop trigger, limit protection, order expiry, replacement checks, and quantity or price adjustments after corporate actions or halts",
-          "After predefined profit milestones, raise the stop instead of manually exiting from fear of giveback; freeze the trailing distance from volatility or a fixed percentage before entry. Stress-test an overnight gap through the stop with execution worse by twice normal slippage, and reduce size first if stressed loss exceeds the single-trade cap or pushes combined portfolio heat above 6% of net worth because a stop is not a fill guarantee",
-          "Audit the trade journal monthly for PGR, PLR, holding period, turnover, taxes, liquidity, and missed stop executions. In a blind case, freeze entries and rules in advance, compare manual exits with precommitted stop or trailing-stop exits on the same entries, and report net return, maximum drawdown, win rate, and average win and loss after commissions, spreads, slippage, gaps, and taxes"
+          "Before entry, freeze the reference point, invalidation price, stop price, and order specification. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share]; cap planned single-trade risk at 1% of net worth and combined core-plus-speculative portfolio heat at the one binding total of 6%. Before presenting automation as a remedy, verify by venue and order type whether one-cancels-the-other and trailing-stop orders exist, whether the trigger reference is last trade, bid, ask, or mark price, the limit-protection distance for stop-limit versus stop-market orders, maximum expiry, sibling-leg cancellation after partial fills, replacement procedure, and actual behavior when price gaps through both trigger and limit. If support or rules are unclear, use alerts plus manual confirmation and do not claim automation",
+          "After predefined profit milestones, raise the stop only under the frozen rule instead of manually exiting from fear of giveback; record trailing-stop activation price, drawdown distance, trigger reference, and limit protection before entry. Stress-test an overnight gap through the stop with execution worse by twice normal slippage, and reduce size first if stressed loss exceeds the single-trade cap or pushes combined heat above 6% of net worth. After either OCO leg fills, partially fills, expires, or is adjusted for a corporate action, verify remaining quantity the same day and replace or cancel the sibling leg; a stop is not a fill guarantee",
+          "Complete a blind journal test: freeze the entry list, entry times, share counts, reference costs, manual-exit recording rule, and precommitted stop and trailing-stop parameters before the test starts, with no later entry changes or sample selection. Apply manual exits and precommitted orders to the same frozen entries and report net return, maximum drawdown, win rate, average win and loss, missed-winner amount, whipsaw count and loss when price quickly reclaims the stop, unfilled orders, and expiries after commissions, bid-ask spread, slippage, gap losses, and taxes. Count PGR and PLR by sale-opportunity day and tax-lot share weight, with an all-position-days sensitivity measure"
         ],
-        "metrics_threshold": "Green: 100% stop coverage, no missed expiry or replacement checks, stressed single-trade loss no higher than 1% of net worth, combined core-plus-speculative portfolio heat no higher than 6% of net worth, and rolling PGR minus PLR converging toward zero. Red: any holding without a valid stop, an expired order left unreplaced, stressed gap loss above cap, combined heat above 6%, or persistently higher PGR than PLR unexplained by holding period, turnover, taxes, and liquidity"
+        "metrics_threshold": "Green: venue order types and trigger rules verified, 100% stop coverage, no missed OCO sibling-leg or expiry replacement checks, stressed single-trade loss no higher than 1% of net worth, combined portfolio heat no higher than 6%, and a complete blind journal reporting after-cost manual versus precommitted results, missed winners, and whipsaw losses. Red: the venue does not support the claimed OCO or trailing stop, trigger reference or limit protection is unclear, any holding lacks a valid stop, an expired order is unreplaced, stressed gap loss breaches its cap, combined heat exceeds 6%, or PGR and PLR counting omits partial sales, corporate actions, tax lots, or never-sold positions"
       },
       "spec_20": {
         "title": "20% controlled high-payoff speculation",
         "asymmetric_setups": [
-          "Enter breakout retests only when expected payoff is at least 3 to 1 after commissions, spreads, slippage, and taxes. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share], and predefine the stop trigger, order expiry, replacement procedure, and at most one re-entry condition",
-          "After gains double, trail the stop by the predefined volatility distance and let profits run. If price gaps through the stop, exit at the actually available price rather than treating limit protection as a guarantee. Re-enter only after price reclaims the invalidation level, forms fresh confirmation, and combined risk budget remains available"
+          "Enter breakout retests only when expected payoff is at least 3 to 1 after commissions, spread, slippage, and taxes. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share]. Before entry, verify venue support for OCO and trailing stops, trigger reference price, stop-limit protection, expiry, and partial-fill handling, and predefine replacement plus at most one re-entry condition; if unsupported, use manual alerts rather than calling them automatic stops",
+          "After gains double, trail the stop using the predefined activation price and drawdown distance. If price gaps through the trigger or limit, follow actual executable prices and venue order rules without assuming a fill. Re-enter only after price reclaims the invalidation level, forms fresh confirmation, and combined risk budget remains available; the blind journal counts stop-then-reclaim episodes as whipsaws and continued advances after early exits as missed winners"
         ],
-        "risk_cap": "Hard caps: speculative sleeve no higher than 20% of net worth, planned and gap-stressed single-trade loss no higher than 1.5%, speculative-sleeve heat no higher than 4%, and combined core-plus-speculative portfolio heat capped at the one binding total of 6% of net worth. Gross leverage is capped at 1.0x, naked short options are prohibited, and expired orders must be replaced the same day or the trade plan cancelled",
-        "invalidation": "Exit the same day without averaging down if the stop breaks, the thesis is falsified, an expired order is not replaced, gap-stressed loss breaches its cap, combined portfolio heat exceeds 6% of net worth, or re-entry confirmation has not formed anew"
+        "risk_cap": "Hard caps: speculative sleeve no higher than 20% of net worth, planned and gap-stressed single-trade loss no higher than 1.5%, speculative-sleeve heat no higher than 4%, and combined core-plus-speculative portfolio heat capped at the one binding total of 6% of net worth. Gross leverage is capped at 1.0x and naked short options are prohibited. After either OCO or trailing-stop leg fills, partially fills, or expires, verify and replace or cancel the remaining order the same day",
+        "invalidation": "Exit the same day without averaging down if the stop breaks, the thesis is falsified, an expired order is not replaced, venue order rules differ from the recorded specification, gap-stressed loss breaches its cap, combined portfolio heat exceeds 6% of net worth, or re-entry confirmation has not formed anew"
       }
     },
     "war_story": {
@@ -811,9 +811,9 @@
     ],
     "comic_panel": {
       "title": "Selling Winners, Hugging Losers",
-      "caption": "Discount good melons early, hug rotting ones late; count the record first.",
+      "caption": "Outcomes depend on the recorded exit rule, not a guaranteed winner or loser.",
       "left_label": "Disposition effect: sell gains, hold losses",
-      "right_label": "Precommitment: journal plus stops",
+      "right_label": "Precommitment: follow the recorded rule",
       "panels": [
         {
           "panel": 1,
@@ -825,13 +825,13 @@
           "panel": 2,
           "speaker": "Seasoned pro",
           "mood": "Calm insight",
-          "bubble": "Check the journal. Raise the stop."
+          "bubble": "Check the journal and order terms."
         },
         {
           "panel": 3,
           "speaker": "Months later",
-          "mood": "Reversal",
-          "bubble": "His melons rotted. Mine doubled."
+          "mood": "Conditional review",
+          "bubble": "Follow the recorded rule; judge the log."
         }
       ]
     }
