@@ -43,6 +43,7 @@ def build_english_pricing_page(
   <title>Pricing | Open Core, Quant Pro &amp; Quant Agent API | InvestLearning</title>
   <meta name="description" content="Transparent global pricing for InvestLearning: MIT Open Core ($0 including all 46 lessons &amp; notebooks), Quant Pro hosted sync &amp; audit packs ($19/mo or $149/yr), and Pay-As-You-Go HTTP 402 Quant Agent API.">
   <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Pricing | Open Core, Quant Pro &amp; Quant Agent API | InvestLearning">

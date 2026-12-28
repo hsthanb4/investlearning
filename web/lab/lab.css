@@ -292,14 +292,16 @@
 
 .gauge-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  min-height: 38px;
 }
 
 .gauge-name {
   font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--ink-secondary);
 }
 

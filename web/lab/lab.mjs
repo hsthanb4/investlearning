@@ -53,6 +53,9 @@ const I18N = {
     hero_sub:
       "Inspect 20 years of Federal Reserve liquidity and credit cycles, stress-test portfolio discipline in blind historical crises, and run anti-lookahead NumPy/Pandas backtests locally in WebAssembly.",
     meta_cost: "$0/mo · 100% Client-Side",
+    kicker_radar: "01 · FRED MACRO",
+    kicker_replay: "02 · BEHAVIORAL SIM",
+    kicker_backtest: "03 · PYODIDE WASM",
     tab_radar: "Macro Regime Percentile & Similarity Radar",
     tab_replay: "Blind Historical Crisis Replay",
     tab_backtest: "Zero-Server Real-Data Backtest Lab",
@@ -84,10 +87,15 @@ const I18N = {
     alloc_full: "Full 100%",
     ctrl_stop: "Trailing Stop",
     stop_off: "Off",
+    stop_10: "10% Equity DD",
+    stop_15: "15% Equity DD",
+    stop_20: "20% Equity DD",
     ctrl_cash_yield: "Cash Yield",
     cash_dgs2: "FRED 2Y Yield",
     cash_zero: "0% Idle Cash",
     ctrl_step: "Step Forward",
+    btn_step1: "+1 Week",
+    btn_step4: "+4 Weeks",
     btn_autoplay: "Auto Play",
     btn_pause: "Pause",
     btn_finish: "Complete & Reveal",
@@ -97,6 +105,7 @@ const I18N = {
       "Your net-of-cost equity path vs 100% Buy & Hold, plus Disposition Effect and Half-Kelly sizing discipline audit.",
     btn_copy_sc: "Copy Scorecard Summary",
     bt_preset: "Preset",
+    bt_cost_bps: "Cost (bps)",
     p_dual_ma: "Dual MA Trend",
     p_macro: "Macro Liquidity Regime",
     p_inv_vol: "Inverse-Vol Target",
@@ -118,6 +127,7 @@ const I18N = {
     footer_en: "English Home",
     footer_zh: "Interactive Curriculum",
     footer_disc: "Disclaimer",
+    footer_fred: "FRED Source",
   },
   zh: {
     nav_radar: "宏观体制雷达",
@@ -136,6 +146,9 @@ const I18N = {
     hero_sub:
       "检视近 20 年美联储净流动性与信用周期，在匿名真实历史危机中训练仓位与心理纪律，并在浏览器 WebAssembly 中直接运行防未来函数 NumPy/Pandas 回测。",
     meta_cost: "$0/月 · 100% 浏览器本地计算",
+    kicker_radar: "01 · 美联储宏观数据",
+    kicker_replay: "02 · 行为危机盲测",
+    kicker_backtest: "03 · 浏览器 PYTHON 回测",
     tab_radar: "宏观体制分位与历史相似雷达",
     tab_replay: "匿名历史危机盲测模拟器",
     tab_backtest: "零服务器 Pyodide 真实数据回测台",
@@ -165,10 +178,15 @@ const I18N = {
     alloc_full: "满仓 100%",
     ctrl_stop: "移动止损线",
     stop_off: "关闭",
+    stop_10: "10% 净值回撤止损",
+    stop_15: "15% 净值回撤止损",
+    stop_20: "20% 净值回撤止损",
     ctrl_cash_yield: "现金收益",
     cash_dgs2: "FRED 2Y 利率",
     cash_zero: "0% 无息现金",
     ctrl_step: "时间推进",
+    btn_step1: "+1 周",
+    btn_step4: "+4 周",
     btn_autoplay: "自动播放",
     btn_pause: "暂停播放",
     btn_finish: "结束并揭晓历史",
@@ -177,6 +195,7 @@ const I18N = {
     sc_sub: "扣除真实交易费用后的净值曲线对比买入持有，附处置效应指数与半凯利仓位偏离度审计。",
     btn_copy_sc: "复制成绩单摘要",
     bt_preset: "策略模板",
+    bt_cost_bps: "交易成本 (bps)",
     p_dual_ma: "双均线趋势",
     p_macro: "宏观流动性体制",
     p_inv_vol: "波动率倒数目标",
@@ -197,6 +216,7 @@ const I18N = {
     footer_en: "英文主页",
     footer_zh: "互动课程平台",
     footer_disc: "免责声明",
+    footer_fred: "FRED 数据源",
   },
 };
 
@@ -317,6 +337,13 @@ function applyTranslations() {
   });
   const langBtn = document.getElementById("langToggleBtn");
   if (langBtn) langBtn.textContent = state.lang === "zh" ? "EN" : "中文";
+  if (state.macro?.meta?.date_range) {
+    const dr = state.macro.meta.date_range;
+    const wkEl = document.getElementById("metaWeeksPill");
+    const latEl = document.getElementById("metaLatestPill");
+    if (wkEl) wkEl.textContent = state.lang === "zh" ? `${dr.weeks} 周历史观测` : `${dr.weeks} weekly obs`;
+    if (latEl) latEl.textContent = state.lang === "zh" ? `最新：${dr.end}` : `Latest: ${dr.end}`;
+  }
   if (state.macro) renderRadar();
   if (state.crisis) {
     renderEpisodeButtons();
@@ -1595,18 +1622,28 @@ function bindEvents() {
   });
   document.getElementById("resetReplayBtn").addEventListener("click", () => initReplayEpisode(state.episodeId));
 
+  const copyLabLink = (btnEl) => {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("lang", state.lang);
+      u.hash = "#" + state.tab;
+      navigator.clipboard?.writeText(u.toString()).then(() => {
+        if (btnEl) {
+          btnEl.textContent = I18N[state.lang].btn_copied;
+          setTimeout(() => { btnEl.textContent = I18N[state.lang].btn_share; }, 1600);
+        }
+      }).catch(() => {});
+    } catch {}
+  };
   const shareBtn = document.getElementById("labShareBtn");
   if (shareBtn) {
-    shareBtn.addEventListener("click", () => {
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set("lang", state.lang);
-        u.hash = "#" + state.tab;
-        navigator.clipboard?.writeText(u.toString()).then(() => {
-          shareBtn.textContent = I18N[state.lang].btn_copied;
-          setTimeout(() => { shareBtn.textContent = I18N[state.lang].btn_share; }, 1600);
-        }).catch(() => {});
-      } catch {}
+    shareBtn.addEventListener("click", () => copyLabLink(shareBtn));
+  }
+  const mobShareBtn = document.getElementById("labMobileShareBtn");
+  if (mobShareBtn) {
+    mobShareBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      copyLabLink(mobShareBtn);
     });
   }
 

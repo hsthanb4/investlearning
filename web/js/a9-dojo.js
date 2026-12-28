@@ -18,6 +18,7 @@
   const STAGES = [
     {
       code: "A6",
+      code_en: "T1",
       name_zh: "生存防爆仓",
       name_en: "Capital Survival",
       desc_zh: "看懂宏观水源与回撤边界，绝不在紧缩期盲目加杠杆，守住本金生命线。",
@@ -26,6 +27,7 @@
     },
     {
       code: "A7",
+      code_en: "T2",
       name_zh: "体系与风控",
       name_en: "Process & Risk Rules",
       desc_zh: "80/20 哑铃成型，用量化清单与 ≤1.5% 单笔止损替代情绪直觉。",
@@ -34,6 +36,7 @@
     },
     {
       code: "A8",
+      code_en: "T3",
       name_zh: "多因子与期权复利",
       name_en: "Multi-Factor Compounding",
       desc_zh: "跨资产低相关底仓复利叠加周期拐点非对称凸性，平滑净值曲线。",
@@ -42,6 +45,7 @@
     },
     {
       code: "A9",
+      code_en: "T4",
       name_zh: "大周期与非对称收割",
       name_en: "Cycle & Asymmetric Capture",
       desc_zh: "识别宏观体制切换，以底仓守江山、用高赔率投机仓捕捉时代级错杀。",
@@ -255,7 +259,7 @@
         return `
           <div class="dojo-stage-card ${cls}">
             <div class="dojo-stage-top">
-              <span class="dojo-stage-code">${st.code}</span>
+              <span class="dojo-stage-code">${isEn ? st.code_en : st.code}</span>
               <span class="dojo-stage-status">${statusText}</span>
             </div>
             <div class="dojo-stage-name">${esc(isEn ? st.name_en : st.name_zh)}</div>
@@ -312,11 +316,11 @@
       const currentStageName = isEn ? stats.currentStage.name_en : stats.currentStage.name_zh;
 
       container.innerHTML = `
-        <section class="dojo-overview-panel" aria-label="${t("A6 至 A9 哑铃复利实战道场", "A6 to A9 Barbell Compounding Dojo")}">
+        <section class="dojo-overview-panel" aria-label="${t("A6 至 A9 哑铃复利实战道场", "Institutional Barbell Compounding Dojo")}">
           <div class="dojo-overview-head">
             <div>
-              <div class="dojo-eyebrow">${t("A6 → A9 哑铃复利实战道场", "A6 → A9 · BARBELL COMPOUNDING DOJO")}</div>
-              <h2 class="dojo-overview-title">${t("A6 → A9 哑铃复利与适量投机成长道场", "A6 → A9 Barbell Compounding & Asymmetric Practice Dojo")}</h2>
+              <div class="dojo-eyebrow">${t("A6 → A9 哑铃复利实战道场", "BARBELL COMPOUNDING DOJO")}</div>
+              <h2 class="dojo-overview-title">${t("A6 → A9 哑铃复利与适量投机成长道场", "Barbell Compounding & Asymmetric Practice Dojo")}</h2>
               <p class="dojo-overview-sub">
                 ${
                   isEn
@@ -352,7 +356,7 @@
             </div>
             <div class="dojo-stat-box">
               <div class="dojo-stat-label">${t("当前成长阶梯", "Current Progression")}</div>
-              <div class="dojo-stat-val" id="dojoStatStage">${stats.currentStage.code} · ${esc(currentStageName)}</div>
+              <div class="dojo-stat-val" id="dojoStatStage">${isEn ? stats.currentStage.code_en : stats.currentStage.code} · ${esc(currentStageName)}</div>
               <div class="dojo-stat-sub">${t("本地持久化 · 随时 JSON 备份", "Saved locally · Portable JSON backup")}</div>
             </div>
           </div>
@@ -408,7 +412,7 @@
               if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
               this.state = { ...defaultState(), ...parsed };
               this.saveState();
-              this.notify(t("已恢复 A6 → A9 道场进度备份", "Restored A6 → A9 Dojo progress backup"));
+              this.notify(t("已恢复 A6 → A9 道场进度备份", "Restored Dojo progress backup"));
             } catch {
               this.notify(t("导入失败：请检查 JSON 备份文件格式", "Import failed: invalid JSON backup file"), "warning");
             }
@@ -586,7 +590,7 @@
           <section class="dojo-card" id="dojo-sec-barbell">
             <div class="dojo-sec-head">
               <div>
-                <div class="dojo-sec-num">${t("实战框架 · A6 → A9 哑铃用法", "PLAYBOOK · A6 → A9 BARBELL EXECUTION")}</div>
+                <div class="dojo-sec-num">${t("实战框架 · A6 → A9 哑铃用法", "PLAYBOOK · INSTITUTIONAL BARBELL EXECUTION")}</div>
                 <h3 class="dojo-sec-title">${t("持续主动现金流的 80% 底仓 + 20% 高赔率投机", "80% Resilient Compounding Core + 20% Asymmetric Tactical Sleeve")}</h3>
               </div>
               <span class="dojo-pill dojo-pill-spruce">${t("80/20 哑铃架构", "80/20 Barbell")}</span>
@@ -725,20 +729,54 @@
             const vidEl = document.createElement("video");
             vidEl.controls = true;
             vidEl.playsInline = true;
-            vidEl.preload = "none";
+            vidEl.preload = "auto";
             vidEl.poster = posterSrc;
             vidEl.src = video.url;
             vidEl.setAttribute("aria-label", heroCaption);
-            vidEl.addEventListener("error", () => {
+
+            const statusBadge = document.createElement("div");
+            statusBadge.className = "dojo-video-status";
+            statusBadge.setAttribute("role", "status");
+            statusBadge.textContent = isEn
+              ? "Buffering 10s mechanism animation…"
+              : "正在缓冲 10 秒机制动画短片…";
+
+            let settled = false;
+            const fallbackToCover = (reasonZh, reasonEn) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(stallTimer);
               stage.innerHTML = `<img src="${esc(coverSrc)}" alt="${esc(heroCaption)}">`;
               if (capText) {
-                capText.textContent = isEn
-                  ? `${heroCaption} (video stream unavailable on current network; showing static cover)`
-                  : `${video.caption}（当前网络无法拉取视频流，已自动降级为高清封面图）`;
+                capText.innerHTML = `${esc(isEn ? `${heroCaption} (${reasonEn})` : `${video.caption}（${reasonZh}）`)} <a href="${esc(video.url)}" target="_blank" rel="noopener" style="margin-left:6px;text-decoration:underline;">${isEn ? "Open MP4 ↗" : "直接打开 MP4 ↗"}</a>`;
               }
+            };
+
+            const clearBuffering = () => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(stallTimer);
+              statusBadge.remove();
+            };
+
+            vidEl.addEventListener("loadeddata", clearBuffering, { once: true });
+            vidEl.addEventListener("playing", clearBuffering, { once: true });
+            vidEl.addEventListener("error", () => {
+              fallbackToCover("当前网络无法直连流媒体，已降级为静态封面图", "video stream unavailable on current network; showing static cover");
             });
+
+            const stallTimer = setTimeout(() => {
+              if (!settled && vidEl.readyState < 2) {
+                statusBadge.innerHTML = isEn
+                  ? `Stream slow on current network · <a href="${esc(video.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Open MP4 ↗</a>`
+                  : `外部视频源缓冲较慢 · <a href="${esc(video.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">直接下载观看 MP4 ↗</a>`;
+              }
+            }, 4500);
+
             stage.innerHTML = "";
             stage.appendChild(vidEl);
+            stage.appendChild(statusBadge);
+            vidEl.load();
             vidEl.play().catch(() => {});
           });
         }
@@ -803,11 +841,11 @@
 
     buildEquityChartSvg(points, isEn = false) {
       const w = 560;
-      const h = 152;
+      const h = 156;
       const padL = 62;
-      const plotStartX = 88;
+      const plotStartX = 104;
       const padR = 30;
-      const padT = 24;
+      const padT = 26;
       const padB = 26;
       const plotW = w - plotStartX - padR;
       const plotH = h - padT - padB;
@@ -910,7 +948,7 @@
       ctx.fillStyle = "#93C5FD";
       ctx.font = "700 18px 'JetBrains Mono', monospace";
       ctx.fillText(
-        isEn ? "INVESTLEARNING · A9 BLIND CASE BATTLE REPORT" : "INVESTLEARNING · A9 历史盲测实战战绩卡",
+        isEn ? "INVESTLEARNING · BLIND CASE BATTLE REPORT" : "INVESTLEARNING · A9 历史盲测实战战绩卡",
         64,
         88
       );
@@ -1092,11 +1130,14 @@
         const choicesHtml = rnd.choices
           .map((ch, idx) => {
             const isPicked = chosenChoice && chosenChoice.id === ch.id;
+            const cleanLabel = String(ch.label || "").trim();
+            const cleanDetail = String(ch.detail || "").trim();
+            const showDetail = Boolean(cleanDetail && cleanDetail !== cleanLabel);
             return `
             <button type="button" class="dojo-choice-btn ${isPicked ? "is-selected" : ""}" data-choice-idx="${idx}" ${rt.awaitingNext ? "disabled" : ""}>
               <div class="dojo-sec-num">${t("决策 ", "Option ")}${esc(ch.id)}</div>
-              <div class="dojo-choice-title">${esc(ch.label)}</div>
-              <div class="dojo-choice-detail">${esc(ch.detail)}</div>
+              <div class="dojo-choice-title">${esc(cleanLabel)}</div>
+              ${showDetail ? `<div class="dojo-choice-detail">${esc(cleanDetail)}</div>` : ""}
             </button>`;
           })
           .join("");
