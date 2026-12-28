@@ -81,11 +81,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "双语逐项一致与双时态审计：中文与英文底仓和投机仓的标题、3条底仓行动、绿红灯门槛、2类投机设置、风险上限与失效触发逐项对应，数字、公式和结论一致；冲突时以更严格版本为准。每条输入同时保存业务有效时间和系统首次知道时间，并保留来源、版本、修订链与原始文件哈希；信号在时点t只能读取首次知道时间不晚于t且扣除数据延迟后仍可交易的版本。财报使用原始披露时间戳，修订值只能在修订公布后使用；指数成分按每个历史日期当时名单；退市收益、并购对价、拆股分红、停牌和流动性不足股票全部保留并按预设规则处理。公司行动调整因子也必须带公告时间、除权除息日、支付日和首次知道时间，研究收益可用当时可知的复权口径，成交、持仓股数、现金分红、并购对价和税费必须用未复权价格与真实数量记账；禁止用未来拆股或分红因子回填历史成交价。带日期教学例：财报业务有效期截至2025-12-31，原始文件于2026-02-13 16:05 ET首次知道，版本1每股收益1.20美元；修订版于2026-03-02 08:00 ET首次知道，版本2改为1.14美元，2月信号只能用1.20。现金股息于2026-02-10公告、2026-02-18除息，调整因子0.9950，首次知道时间为2026-02-10 09:00 ET；2026-02-13未复权收盘价80.00美元，研究复权价可用79.60美元，但成交记账仍用未复权价。财报盘后公布且2026-02-16为市场假日，最早可交易时点为2026-02-17 09:30 ET开盘。任一输入缺失双时态字段、版本链断裂或调整因子来源不明，审计直接失败",
-        "成交、验证与代码扫描分开判定：信息盘后公布则最早下一交易日开盘成交；盘中信息须加数据延迟后按下一可成交价或成交量加权均价成交，不得用信号当日收盘价回填盘后信息。样本外验证采用清除与禁运滚动向前设计：训练样本中标签区间与测试区间重叠者全部清除，测试期后禁运至少为最大持有期与5个交易日中的较大者；特征回望、标准化、中性化和参数选择只能在训练折内完成。抽象语法树扫描真阳性包括特征列使用shift(-1)、rolling(center=True)、merge_asof(direction='forward')把未来记录贴到当前行、全样本均值标准化后再切分；必须逐处改成滞后特征、仅用过去窗口、向后匹配和训练折内拟合。假阳性包括shift(-1)只用于构造未来收益标签且标签区间已清除、未来交易日历和到期日在当时已知、合约条款在信号前已公告；须人工确认这些量没有进入特征、选股或仓位。扫描器看不见的语义前视包括供应商用修订后财报覆盖原始值、用当前指数成分回填历史、用未来拆股分红因子调整历史成交价、分析师预测数据库保存事后修订值；须抽查原始文件时间、数据库版本、指数名单、公司行动记录和供应商修订日志。扫描通过不等于时点正确",
-        "试验登记与过拟合双门槛：建立只追加、不可改写的试验登记册，每次运行记录登记时间、代码哈希、数据快照哈希、股票池、参数变体、随机种子、样本期、成本假设、结果与失败原因，失败运行不得删除。计算DSR前先报告原始试验次数，并用试验收益相关矩阵特征值参与率估计有效试验次数：有效次数=(特征值之和)²/特征值平方和，截断在1至原始次数之间；同时报告原始与有效两套DSR，晋升以更保守者为准。敏感性表须覆盖相关矩阵估计窗252、756个交易日与全样本，收缩强度0、0.10、0.30及Ledoit-Wolf估计值，缺失试验收益用完整案例与成对可用观测，负特征值截断至0、0.000001、0.001；每种口径报告有效次数、跨试验夏普方差和两套DSR，晋升采用最低DSR。组合对称交叉验证估计PBO：样本内最优策略的样本外表现升序排名，1为最差、N为最好；并列取平均名次，ω=平均名次/(N+1)，ω越低越差，ω≤0.50表示不高于中位数；λ=ln(ω/(1-ω))，PBO为λ≤0组合占比。DSR低于95%、PBO高于20%、清除与禁运未执行或登记册缺失失败试验，任一发生都不得晋升"
+        "建立双时态Point-in-Time数据管道：每条财报与指数成分同时存业务有效时间与系统首次知道时间，保留原始版本链与退市股；信号在t时刻只读首次知道时间≤t的原始版本，研究用复权价、成交与分红记账严格用未复权价，禁止用未来修订或拆股因子回填历史。",
+        "用净化禁运验证加语义审查堵漏洞：盘后信息最早次日开盘成交，滚动样本外切分须清除标签重叠期并设禁运期≥max(最大持有期, 5日)；代码扫描清除shift(-1)与全样本标准化，并人工抽查供应商是否悄悄覆盖历史财报或回填当前指数成分。",
+        "运行只追加试验登记册与DSR/PBO双门禁：每次回测（含失败试验）必须留痕，以试验收益相关矩阵特征值参与率估算有效试验次数，同时校验原始与有效口径DSR≥95%及组合对称交叉验证PBO≤20%，任一不达标严禁晋升模拟或实盘。"
       ],
-      "metrics_threshold": "绿灯：中英文逐项一致、双时态字段与版本链完整、带日期时点例可复现、公司行动调整因子可追溯、研究复权价与可执行未复权记账分离、抽象语法树真阳性已修复且假阳性与语义前视完成人工核查、清除与禁运滚动验证完成、试验登记册包含全部失败运行、原始与有效试验两套DSR在敏感性范围内最低值仍至少95%且PBO不超过20%。红灯：双语不一致、任一未来数据、幸存者样本、事后挑参数、无法解释的时间戳、调整因子被未来信息回填、扫描器无法识别的语义前视未抽查、登记册被改写，或DSR与PBO任一门槛失败。DSR公式：SR0=√V×[(1-γ)Φ⁻¹(1-1/N)+γΦ⁻¹(1-1/(Ne))]，DSR=Φ[(SR-SR0)√(T-1)/√(1-偏度×SR+((峰度-1)/4)×SR²)]；V为跨试验夏普估计方差，γ≈0.5772，峰度用非超额口径。教学算例：原始试验100次，特征值之和100、平方和250，有效次数40；日收益T=756、SR=0.12、V=0.0004、偏度=-0.5、非超额峰度=6，N=100时DSR约96.7%，N=40时约97.8%。有效次数在25至70之间时有效口径DSR约98.3%至97.1%；V上下变动25%时原始100次口径DSR约97.8%至95.3%，晋升取原始、有效与全部敏感性口径中的最低DSR。PBO算例：10个区块取5块训练、5块测试，共252个组合；ω≤0.10共18次、0.10至0.30共29次、0.30至0.50共41次、超过0.50共164次，λ≤0共88个，PBO=88/252=34.9%，高于20%上限，即使DSR过关也禁止晋升。"
+      "metrics_threshold": "绿灯：双时态版本链与退市股完整、研究复权与成交未复权分离、净化与禁运滚动验证完成、试验登记册含全部失败运行、保守口径DSR≥95%且PBO≤20%。红灯：任一未来时间戳泄漏、幸存者样本、语义前视未抽查、删除失败试验，或DSR<95%/PBO>20%。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "改到披露日后才用财报",
-            "detail": "改到披露日后才用财报",
+            "detail": "将财报取数严格对齐真实法定披露日后首个可交易开盘，彻底消灭24天前视偷看。",
             "return_pct": 3.0,
             "drawdown_pct": 1.0,
             "feedback": "不偷看，收益才真实。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "审计后小仓样本外验证",
-            "detail": "审计后小仓样本外验证",
+            "detail": "完成双时态时间戳审计后先小仓跑净化样本外验证，确认优势在真实世界成立。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "先验真，再放大。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "直接放大杠杆实盘",
-            "detail": "直接放大杠杆实盘",
+            "detail": "被偷看未来造出的翻倍回测迷惑直接加杠杆实盘，上桌失去底牌优势立刻暴亏。",
             "return_pct": -25.0,
             "drawdown_pct": 30.0,
             "feedback": "偷看的优势上桌消失。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "把退市股加回重测",
-            "detail": "把退市股加回重测",
+            "detail": "把历史上退市、暴雷与并购股票完整加回股票池重测，还原真实幸存者拖累。",
             "return_pct": 2.0,
             "drawdown_pct": 1.0,
             "feedback": "输局躲不掉。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "加回后仍盈利才小仓",
-            "detail": "加回后仍盈利才小仓",
+            "detail": "确认加回全部退市输家且扣完双倍成本后仍保持正收益与DSR≥95%，才允许小仓试跑。",
             "return_pct": 5.0,
             "drawdown_pct": 2.0,
             "feedback": "真本事不怕输家。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "只看活下来的赢家",
-            "detail": "只看活下来的赢家",
+            "detail": "继续只拿今天活下来的赢家做回测自我麻醉，实盘踩中第一只退市雷便全盘溃败。",
             "return_pct": -20.0,
             "drawdown_pct": 25.0,
             "feedback": "实盘会遇到暴雷股。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓小比例长期运行",
-            "detail": "底仓小比例长期运行",
+            "detail": "审计后收益虽缩水但样本外稳健、参数简洁且PBO≤20%，以小比例纳入底仓长期复利。",
             "return_pct": 5.0,
             "drawdown_pct": 2.0,
             "feedback": "小而真，胜过大而假。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓逐步放大验证",
-            "detail": "投机仓逐步放大验证",
+            "detail": "在投机袖套按灰度节奏逐步放大，持续监控实盘成交与回测偏差防隐性衰减。",
             "return_pct": 9.0,
             "drawdown_pct": 4.0,
             "feedback": "用实盘慢慢证明。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "嫌收益小又调参数",
-            "detail": "嫌收益小又调参数",
+            "detail": "嫌真实收益不够炫目又回头猛调参数拟合历史，亲手把过拟合漏洞重新请回系统。",
             "return_pct": -15.0,
             "drawdown_pct": 20.0,
             "feedback": "过拟合又回来了。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "不偷看不删输家的回测，才配放大。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "时点审计守门人",
+          "diagnosis": "你把财报对齐真实披露日、加回全部退市输家，宁要审计后小而真的样本外收益，绝不碰偷看未来假繁荣。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "双时态验证哑铃猎手",
+          "diagnosis": "你用严苛PIT与退市审计筛出真策略，先小仓样本外验证再按实盘表现逐步放大，把科研严谨变成实盘复利。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "回测幻觉赌徒",
+          "diagnosis": "你直接加杠杆上线偷看24天财报与删输家的神回测，嫌真收益小又回头猛调参数；任何策略未过PIT与DSR/PBO门禁零仓位。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "量化工程进阶者",
+          "diagnosis": "你识破了财报前视与幸存者陷阱，但面对缩水后的真实收益仍略显动摇；记住小而真且低参数才配长期复利。"
         }
       }
     }
@@ -502,11 +502,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Bilingual parity and bitemporal audit: the Chinese and English core and speculative titles, three core actions, green and red thresholds, two speculative setups, risk caps, and invalidation triggers match item by item, with identical numbers, formulas, and conclusions; if they conflict, apply the stricter version. Every input stores valid time, the time the system first knew it, source, version, revision chain, and original-file hash. A signal at time t may read only versions first known no later than t and still tradable after data latency. Filings use original publication timestamps, restatements enter only after republication, index membership uses the list known on each historical date, and delisting returns, merger consideration, splits, dividends, halts, and illiquid names remain in sample under preset rules. Corporate-action adjustment factors must carry announcement time, ex-date, payment date, and first-known time. Research returns may use adjustment information knowable at the time, while executions, share quantities, cash dividends, merger proceeds, and taxes must be booked from unadjusted prices and real quantities; never backfill historical execution prices with future split or dividend factors. Dated teaching example: the fiscal period validly ends on 2025-12-31, the original filing is first known at 16:05 ET on 2026-02-13, and version 1 reports earnings per share of 1.20 dollars. A revision first known at 08:00 ET on 2026-03-02 changes version 2 to 1.14 dollars, so February signals may use only 1.20. A cash dividend announced on 2026-02-10 goes ex-dividend on 2026-02-18 with adjustment factor 0.9950 first known at 09:00 ET on 2026-02-10. The unadjusted close on 2026-02-13 is 80.00 dollars; research may use an adjusted 79.60 dollars, but execution accounting remains unadjusted. Because the filing arrives after the close and 2026-02-16 is a market holiday, the first tradable timestamp is the 09:30 ET open on 2026-02-17. Missing bitemporal fields, a broken version chain, or an unsourced adjustment factor fails the audit outright",
-          "Judge execution, validation, and code scanning separately: after-close information trades no earlier than the next session open, and intraday information adds data latency before executing at the next tradable price or volume-weighted average price. Never fill after-close information at that day's close. Use purged and embargoed walk-forward validation: remove training observations whose label intervals overlap the test interval, then embargo each test block for at least the longer of maximum holding period and five trading sessions. Feature lookbacks, standardization, neutralization, and parameter selection occur inside each training fold only. Abstract-syntax-tree scanner true positives include feature columns using shift(-1), rolling(center=True), merge_asof(direction='forward') attaching future records to current rows, and full-sample mean standardization before splitting; each must be changed to lagged features, trailing windows, backward matching, and training-fold fitting. False positives include shift(-1) used only to construct future-return labels with label intervals purged, future trading calendars and expiry dates known at signal time, and contract terms announced before the signal; manually confirm none enters features, selection, or position sizing. Semantic lookahead invisible to the scanner includes vendors overwriting original filings with restated values, current index constituents backfilled into history, future split or dividend factors adjusting historical execution prices, and analyst-estimate databases storing later revisions; sample original filing times, database vintages, index lists, corporate-action records, and vendor revision logs. Passing the scanner does not prove point-in-time correctness",
-          "Enforce a trial registry and two overfitting gates: maintain an append-only registry recording registration time, code hash, data-snapshot hash, universe, parameter variant, random seed, sample period, cost assumptions, result, and failure reason for every run, with failed runs never deleted. Before DSR, report the raw trial count and estimate effective trials from the participation ratio of eigenvalues of the trial-return correlation matrix: effective trials equal squared sum of eigenvalues divided by sum of squared eigenvalues, clipped between 1 and the raw count. Report DSR under both raw and effective counts and use the more conservative result for promotion. The sensitivity table must cover correlation windows of 252 sessions, 756 sessions, and the full sample; shrinkage intensities of 0, 0.10, 0.30, and the Ledoit-Wolf estimate; missing trial returns handled by complete cases and pairwise available observations; and negative eigenvalues clipped at 0, 0.000001, and 0.001. Report effective trials, cross-trial Sharpe variance, and both DSR values for every setting, and promote using the lowest DSR. Estimate PBO with combinatorially symmetric cross-validation: rank the in-sample winner out of sample in ascending order, where rank 1 is worst and rank N is best; assign average ranks to ties and define omega as average rank divided by N + 1. Lower omega is worse, and omega no higher than 0.50 means no better than median. Define lambda as ln(omega / (1 - omega)); PBO is the fraction of combinations with lambda no higher than 0. DSR below 95%, PBO above 20%, missing purge or embargo, or a registry missing failed trials each block promotion"
+          "Build a bitemporal point-in-time pipeline: store both valid time and first-known timestamp for every filing, constituent list, and delisted stock. Signals at time t may read only versions known <=t; separate research-adjusted prices from unadjusted execution/dividend accounting with zero future backfill.",
+          "Combine purged walk-forward validation with semantic audits: fill after-close news no earlier than next open, purge overlapping label windows, and embargo >=max(holding period, 5 sessions). Eliminate shift(-1) and full-sample scaling in code, and spot-check vendors for silent restatement overwrites.",
+          "Enforce an append-only trial registry with DSR and PBO gates: log every run including failures, compute effective trials from correlation eigenvalues, and require both raw and effective DSR >=95% plus CSCV PBO <=20% before promoting any strategy to paper or live trading."
         ],
-        "metrics_threshold": "Green: Chinese and English match item by item, bitemporal fields and version chains are complete, the dated point-in-time example reproduces, corporate-action factors are traceable, research-adjusted prices are separate from executable unadjusted accounting, scanner true positives are fixed and false positives plus semantic lookahead receive manual checks, purged and embargoed walk-forward validation is complete, the registry contains every failed run, the lowest DSR across raw, effective, and sensitivity settings is at least 95%, and PBO is no higher than 20%. Red: bilingual mismatch, any future data, survivorship-only sample, after-the-fact parameter selection, unexplained timestamp, adjustment factor backfilled from future information, unchecked semantic lookahead invisible to the scanner, rewritten registry, or failure of either DSR or PBO gate. DSR formulas: SR0 = sqrt(V) x [(1 - gamma) x Phi^-1(1 - 1/N) + gamma x Phi^-1(1 - 1/(N x e))], and DSR = Phi[(SR - SR0) x sqrt(T - 1) / sqrt(1 - skewness x SR + ((kurtosis - 1)/4) x SR^2)], where V is cross-trial variance of Sharpe estimates, gamma is about 0.5772, and kurtosis is non-excess. Teaching example: 100 raw trials, eigenvalues summing to 100 with squared sum 250, so effective trials equal 40. With daily returns, T = 756, SR = 0.12, V = 0.0004, skewness = -0.5, and non-excess kurtosis = 6, N = 100 gives DSR near 96.7% and N = 40 gives DSR near 97.8%. Effective trials from 25 to 70 imply effective-count DSR from about 98.3% to 97.1%; moving V 25% in either direction implies raw-count DSR from about 97.8% to 95.3%, and promotion uses the lowest DSR across raw, effective, and every sensitivity setting. PBO example: 10 blocks, choose 5 for training and 5 for testing, giving 252 combinations. Omega is no higher than 0.10 in 18 combinations, from 0.10 to 0.30 in 29, from 0.30 to 0.50 in 41, and above 0.50 in 164; lambda is no higher than 0 in 88 combinations, so PBO = 88 / 252 = 34.9%, above the 20% cap. Promotion is blocked even though DSR passes."
+        "metrics_threshold": "Green: complete bitemporal version chains with delistings, adjusted research separated from unadjusted fills, purged/embargoed validation complete, full failure registry logged, conservative DSR >=95%, and PBO <=20%. Red: any future timestamp leak, survivorship bias, unchecked vendor overwrites, deleted trials, DSR <95%, or PBO >20%."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Use earnings after publication",
-              "detail": "Use earnings after publication",
+              "detail": "Align quarterly earnings strictly to the first tradable open after statutory filing, eliminating 24 days of lookahead.",
               "return_pct": 3.0,
               "drawdown_pct": 1.0,
               "feedback": "No peeking; returns become real."
@@ -602,7 +602,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Audit, then small out-of-sample test",
-              "detail": "Audit, then small out-of-sample test",
+              "detail": "Run a small purged out-of-sample test after bitemporal timestamp audits confirm zero future leakage.",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
               "feedback": "Verify first, scale later."
@@ -611,7 +611,7 @@
               "id": "C",
               "style": "degen",
               "label": "Lever up live at once",
-              "detail": "Lever up live at once",
+              "detail": "Deploy leveraged live capital off a peeking backtest whose phantom edge disappears the moment it trades live.",
               "return_pct": -25.0,
               "drawdown_pct": 30.0,
               "feedback": "The peeked edge vanishes live."
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Add delisted stocks and retest",
-              "detail": "Add delisted stocks and retest",
+              "detail": "Restore all delisted, bankrupt, and merged stocks to the universe and retest to expose true survivorship drag.",
               "return_pct": 2.0,
               "drawdown_pct": 1.0,
               "feedback": "Losing hands cannot be dodged."
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small size if still profitable",
-              "detail": "Small size if still profitable",
+              "detail": "Pilot small only if returns stay positive after delistings, doubled costs, and >=95% DSR verification.",
               "return_pct": 5.0,
               "drawdown_pct": 2.0,
               "feedback": "Real skill survives losers."
@@ -662,7 +662,7 @@
               "id": "C",
               "style": "degen",
               "label": "Keep only surviving winners",
-              "detail": "Keep only surviving winners",
+              "detail": "Test only today's surviving winners to flatter the curve, walking blind into live delisting blowups.",
               "return_pct": -20.0,
               "drawdown_pct": 25.0,
               "feedback": "Live trading meets blowups."
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Run small core allocation long term",
-              "detail": "Run small core allocation long term",
+              "detail": "Run a small long-term core allocation once audited, low-parameter returns hold out of sample with PBO <=20%.",
               "return_pct": 5.0,
               "drawdown_pct": 2.0,
               "feedback": "Small and true beats big and fake."
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Scale speculation gradually",
-              "detail": "Scale speculation gradually",
+              "detail": "Scale the speculative sleeve gradually while monitoring live fill slippage against simulated benchmarks.",
               "return_pct": 9.0,
               "drawdown_pct": 4.0,
               "feedback": "Prove it live, slowly."
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Retune parameters for more",
-              "detail": "Retune parameters for more",
+              "detail": "Retune parameters chasing flashier backtest numbers, re-injecting overfitting straight back into the model.",
               "return_pct": -15.0,
               "drawdown_pct": 20.0,
               "feedback": "Overfitting returns."
@@ -730,20 +730,20 @@
         "what_actually_happened": "Only backtests without peeking deserve scale.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+            "title": "Point-in-Time Gatekeeper",
+            "diagnosis": "You aligned filings to publication dates, restored delisted losers, and trusted honest smaller out-of-sample returns over fake doubling."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "You enforced bitemporal audits first, validated live small, and scaled only after real fills confirmed durable alpha."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+            "title": "Lookahead-Illusion Gambler",
+            "diagnosis": "Levering up on 24-day peeking and survivor-only curves—then retuning when real returns shrank—guaranteed live failure."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+            "title": "Developing Quant Engineer",
+            "diagnosis": "You caught lookahead and survivorship bugs, though modest audited returns tempted tweaking; trust simple rules clearing DSR/PBO."
           }
         }
       }
@@ -763,7 +763,7 @@
       },
       {
         "id": "m10_l01_q2",
-        "scenario": "Testing only stocks still listed today is what?",
+        "scenario": "What statistical bias arises when a backtest only includes stocks still listed today?",
         "options": [
           "Lookahead bias",
           "Survivorship bias",
@@ -789,7 +789,7 @@
     "flashcards": [
       {
         "id": "m10_l01_fc1",
-        "front": "Backtest doubles yearly. Check what first?",
+        "front": "A backtest shows 100% annualized returns. What should you audit first?",
         "back_answer": "Check peeking and deleted losers.",
         "back_mnemonic": "Peek ahead, paper riches",
         "back_action": "Move earnings to publication day"

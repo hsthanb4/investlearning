@@ -81,16 +81,16 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "年报后先算Beneish M-Score=-4.84+0.92×DSRI+0.528×GMI+0.404×AQI+0.892×SGI+0.115×DEPI-0.172×SGAI+4.679×TATA-0.327×LVGI。八个变量以t为本年、t-1为上年：DSRI=(应收账款t/营收t)/(应收账款t-1/营收t-1)；GMI=毛利率t-1/毛利率t，毛利率=(营收-营业成本)/营收；AQI=[1-(流动资产t+固定资产净额t+证券投资t)/总资产t]/[1-(流动资产t-1+固定资产净额t-1+证券投资t-1)/总资产t-1]；SGI=营收t/营收t-1；DEPI=折旧率t-1/折旧率t，折旧率=固定资产折旧/(固定资产净额+固定资产折旧)，不得用含无形资产摊销的总折旧摊销代替；SGAI=(销售及管理费用t/营收t)/(销售及管理费用t-1/营收t-1)；TATA=(持续经营利润t-经营活动现金流t)/总资产t，其中持续经营利润不含终止经营损益，但包含归属于非控股权益的份额，以与合并口径经营现金流匹配；LVGI=[(流动负债t+长期债务t)/总资产t]/[(流动负债t-1+长期债务t-1)/总资产t-1]。科目映射有歧义时必须并列替代口径的分数区间，不得只报一个看似精确的数。任一分母为零或为负、上年比率为零或为负、毛利率为零或为负时，该变量与总分一律标记为不可评分，不取绝对值、不用0填补",
-        "先看模型出身、误报漏报与基率，再看分数：Beneish原始研究以1982至1992年美国Compustat公司为样本，74家被认定操纵盈余的公司与按两位数SIC行业匹配的2332家非操纵公司对照，1982至1988年估计、1989至1992年留出检验；估计样本约识别76%操纵者与82.5%非操纵者，即漏报约24%、误报约17.5%，留出样本识别率降至约56.1%与90.9%，即漏报约43.9%、误报约9.1%。这些是原始美国样本的整体表现，不是可移植到各行业与会计制度的固定错误率。金融企业不在可机械套用范围内；原始估计对每个变量在1%与99%分位截尾，AQI分母为零、DEPI或SGAI要素缺失时设为中性值1。把-1.78用于美国样本之外前，必须按行业、会计制度、公司规模与成长阶段分别回测并报告样本量、造假基率、误报率、漏报率和置信区间；没有本地验证时，分数只能作深查线索。基率示例：1000家公司中10家造假、筛查抓到8家、990家未造假中误报10%即99家，则亮灯者中真造假约8/107≈7.5%，这不是阈值的固定造假概率。盲测必须使用决策日已披露版本，重述本身记为红旗",
-        "存贷双高先拆口径再算收益率：平均现金=(期初现金+期末现金)/2，季节性强时改用四个季度末平均，并分别报告含客户存款的账面现金、扣除客户存款与受限或质押存款后的自有现金；平均有息债务=(期初有息债务+期末有息债务)/2，季节性强时同样用季度末平均，债务包括短期与长期借款、租赁负债和可转换债务的负债成分，客户存款单列不得混入公司借款。现金利息收入只取现金、存款与货币市场投资产生的利息，剔除公允价值收益、汇兑收益、证券与贷款收益及其他财务收入；借款利息只取贷款与租赁利息，剔除折现展开、公允价值损失、养老金净利息、对冲成本与汇兑损失，资本化利息须加回分子并披露。隐含现金收益率=现金利息收入/平均自有现金，借款成本=(费用化借款利息+资本化利息)/平均有息债务。现金及等价物/总资产≥20%且有息债务/总资产≥20%，并出现收益率<1%、借款成本>5%或利差>4个百分点时，必须逐项核对受限现金、质押存款、客户存款、债务期限、季节性、收购托管、子公司监管与资本开支承诺，无法解释才剔除"
+        "年报后先算Beneish八因子M-Score：依次核对DSRI（应收扩张）、GMI（毛利恶化）、AQI（资产劣质）、SGI（高增长）、DEPI（慢折旧）、SGAI、TATA（应计项）与LVGI；折旧率仅用固定资产折旧，分母为零或负时标记不可评分，绝不强行补零。",
+        "用基率思维看待-1.78预警线：原始模型基于1982–1992年美国非金融企业，样本外漏报约44%、误报约9%；金融股不适用，跨市场使用前须结合行业误报率判断，把M-Score>-1.78当深查线索而非定罪铁证，且重述财报本身即红旗。",
+        "穿透“存贷双高”与现金真实性：现金/总资产≥20%且有息债/总资产≥20%时，扣除客户存款与受限/质押现金重算隐含现金收益率与借款成本；若收益率<1%、借款成本>5%或利差>4个百分点且无法合理解释，一票否决剔除。"
       ],
       "metrics_threshold": "绿灯：M-Score≤-1.78，且扣除客户存款、受限与质押现金后不存在无法解释的存贷双高。黄灯：M-Score>-1.78但存在高成长、并购、毛利率压缩或会计制度与原始样本差异等误报来源，先深查不入底仓；M-Score≤-1.78也不能证明现金真实存在。红灯：M-Score>-1.78并叠加隐含现金收益率<1%、借款成本>5%、受限或质押现金披露不清，且无合理解释；或现金存在性无法独立确认。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "盲测案例，决策日为2019年4月下旬，只用当时已披露的2018年年报，文件标识DE0007472060-JA-2018-EQ-E-01；金额均为年报披露的百万欧元，2017年比较数是该年报内按IAS 8调整后的版本。原始科目2018/2017：营收2016.2/1488.6，材料成本1090.0/788.8，收单业务应收684.9/442.0，贸易及其他应收357.4/274.7，流动资产3925.5/2751.4，固定资产净额81.5/57.5，固定资产折旧24.5/19.9，非流动金融及其他资产413.6/310.2，流动计息证券与定期存款139.6/109.1，总资产5854.9/4532.8，人事费用234.7/186.0，其他经营费用157.1/160.4，税后利润347.4/256.1，经营活动现金流749.6/563.5，流动负债2339.6/1975.7，非流动计息负债1348.7/754.8，流动计息负债117.4/311.6，现金及等价物2719.8/1901.3，银行客户存款1263.0/973.2。基准映射为应收=收单业务应收+贸易及其他应收、证券=非流动金融及其他资产+流动计息证券与定期存款、销售及管理费用=人事费用+其他经营费用，八个变量为DSRI 1.074、GMI 1.023、AQI 0.768、SGI 1.354、DEPI 1.112、SGAI 0.835、TATA -0.069、LVGI 1.046，M-Score约-2.47。映射敏感性：应收只取贸易及其他应收得-2.58、只取收单业务应收得-2.41；证券只取流动计息证券与定期存款得-2.45、只取非流动金融及其他资产得-2.47、证券取零得-2.45；销售及管理费用只取其他经营费用得-2.45、只取人事费用得-2.49；LVGI改用计息债务/总资产得-2.48、改用总负债/总资产得-2.47；替代口径组合区间约-2.54至-2.41，始终未越过-1.78，说明低分不是单一映射造成的，但经营现金流含银行客户存款流入且模型源于非金融美国样本，低分仍不能洗清现金。账面现金/总资产46.5%，有息债务1466.1/总资产25.0%；扣除客户存款后自有现金1456.8百万欧元，占总资产24.9%。平均账面现金2310.6百万欧元、平均有息债务1266.3百万欧元；年报未拆自有资金与客户存款利息，贷款与租赁利息支出29.4百万欧元亦未拆分，只能给出上限口径现金收益率约1.1%与借款成本约2.3%。揭晓前决策规则：只要自有现金占总资产超过20%且存在性、受限状态或利息归属无法独立核实，底仓一律回避，不因M-Score低而买入；只有出现明确审计或监管催化剂、期权赔率≥3:1且权利金≤总净值0.5%时才允许限定亏损看跌期权；无催化剂、无赔率或借券与流动性不合格时不交易，裸空禁止。按此规则本案结论为回避、不裸空、无催化剂时不下注。揭晓：2020-06-18审计机构无法确认约19亿欧元现金、2020-06-25公司申请破产，股价至2020-06-26较2020-06-17收盘跌约99%；本案证明低M-Score与表面利息匹配都不能替代现金存在性核查",
+        "低M-Score不能替现金背书（瑞幸/Wirecard镜鉴）：即使M-Score低于-1.78（如Wirecard 2018年报约-2.47），只要自有现金占比>20%且存在性、受限状态或利息归属无法独立核实，底仓一律回避；无明确审计/监管催化剂绝不裸空，有催化剂且赔率≥3:1时仅用≤0.5%净值买限定亏损看跌期权。",
         "误杀修复：M-Score>-1.78主要由高成长或并购造成，且现金收益率、受限现金、质押存款与利息支出均能交叉验证时，只在估值已计入极端悲观预期、预期赔率≥3:1后小仓埋伏"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%。投机做空必须先确认借券可得、费率、召回条款与回补流动性，并设定明确催化剂时间窗；流通股空头比例>20%或回补天数>5时禁止裸空。优先使用限定亏损的买入看跌期权，权利金≤总净值0.5%；裸空仓位≤总净值2.5%，股价逆行15%、借券被召回或催化剂到期未兑现立即离场。",
@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "一票否决不入底仓",
-            "detail": "一票否决不入底仓",
+            "detail": "M-Score越过-1.78预警线，底仓立即一票否决剔除，绝不听信明星光环妥协。",
             "return_pct": 0.0,
             "drawdown_pct": 0.0,
             "feedback": "红线优先光环，保命第一"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓看跌期权",
-            "detail": "小仓看跌期权",
+            "detail": "仅在出现明确审计/监管线索时用≤0.5%净值买限定亏损看跌，锁死上方逼空风险。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "限定亏损博暴雷赔率"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "跟分析师重仓买",
-            "detail": "跟分析师重仓买",
+            "detail": "迷信卖方一致看多研报重仓买入，把财务造假红旗当成成长溢价。",
             "return_pct": -14.0,
             "drawdown_pct": 20.0,
             "feedback": "喊单救不了造假公司"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "持有现金远离",
-            "detail": "持有现金远离",
+            "detail": "账面现金占比>20%却借高息短债且无法核实利息归属，坚决空仓远离。",
             "return_pct": 1.0,
             "drawdown_pct": 0.0,
             "feedback": "双高必有妖，不碰"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "加码看跌限定风险",
-            "detail": "加码看跌限定风险",
+            "detail": "审计疑云发酵且赔率≥3:1时加码限定亏损看跌，严守总单笔亏损≤1.5%红线。",
             "return_pct": 14.0,
             "drawdown_pct": 4.0,
             "feedback": "现金虚构证据链闭合"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "现金多便宜抄底",
-            "detail": "现金多便宜抄底",
+            "detail": "被账面虚假现金数字迷惑逆势抄底，不知现金已被质押或根本不存在。",
             "return_pct": -22.0,
             "drawdown_pct": 30.0,
             "feedback": "假现金抄底，本金归零"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "现金完好买干净公司",
-            "detail": "现金完好买干净公司",
+            "detail": "躲过造假归零雷区，用完整本金布局现金可核验且M-Score≤-1.78的干净白马。",
             "return_pct": 5.0,
             "drawdown_pct": 1.0,
             "feedback": "避开归零，复利继续"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "看跌兑现离场",
-            "detail": "看跌兑现离场",
+            "detail": "造假曝光股价崩塌后及时兑现看跌期权盈利，防止停牌前流动性枯竭。",
             "return_pct": 20.0,
             "drawdown_pct": 2.0,
             "feedback": "筛查模型提前两年兑现"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "幻想重组死扛",
-            "detail": "幻想重组死扛",
+            "detail": "退市清盘已成定局仍死扛幻想重组，把最后残值彻底亏光。",
             "return_pct": -35.0,
             "drawdown_pct": 45.0,
             "feedback": "造假公司无重组价值"
@@ -309,20 +309,20 @@
       "what_actually_happened": "八维筛查一票否决，赢过光环与喊单。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "反造假排雷守门人",
+          "diagnosis": "你对M-Score>-1.78与“存贷双高”零容忍，果断一票否决明星光环股，守住全部本金等待干净白马。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "法证会计哑铃猎手",
+          "diagnosis": "底仓彻底排雷，投机袖套只在催化剂明确时用限定亏损看跌兑现造假崩塌，零裸空却拿满非对称收益。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "光环迷信接雷手",
+          "diagnosis": "你轻信卖方研报与账面虚假现金，在造假红旗高挂时不断抄底死扛；永远把现金存在性核查置于估值之前。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "法证进阶排雷手",
+          "diagnosis": "你识别出了M-Score预警，但在“账面现金很多”的假象前差点松动；牢记存贷双高且现金收益率<1%直接淘汰。"
         }
       }
     }
@@ -502,16 +502,16 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "After annual results, compute the Beneish M-Score = -4.84 + 0.92 x DSRI + 0.528 x GMI + 0.404 x AQI + 0.892 x SGI + 0.115 x DEPI - 0.172 x SGAI + 4.679 x TATA - 0.327 x LVGI. With t as the current year and t-1 as the prior year, define DSRI = (receivables t / sales t) / (receivables t-1 / sales t-1); GMI = gross margin t-1 / gross margin t, where gross margin = (sales - cost of goods sold) / sales; AQI = [1 - (current assets t + net property, plant and equipment t + securities t) / total assets t] / [1 - (current assets t-1 + net property, plant and equipment t-1 + securities t-1) / total assets t-1]; SGI = sales t / sales t-1; DEPI = depreciation rate t-1 / depreciation rate t, where depreciation rate = depreciation of property, plant and equipment / (net property, plant and equipment + that depreciation), never total depreciation and amortization including intangible amortization; SGAI = (selling, general and administrative expense t / sales t) / (selling, general and administrative expense t-1 / sales t-1); TATA = (income from continuing operations t - cash flow from operations t) / total assets t, excluding discontinued operations from income but including the share attributable to noncontrolling interests so the numerator matches consolidated operating cash flow; and LVGI = [(current liabilities t + long-term debt t) / total assets t] / [(current liabilities t-1 + long-term debt t-1) / total assets t-1]. When line-item mapping is ambiguous, publish the score range under alternative mappings rather than one spuriously precise number. If any denominator is zero or negative, any prior-year ratio is zero or negative, or gross margin is zero or negative, mark that variable and the total score unavailable; do not take absolute values or impute zero",
-          "Check model origin, error rates, and base rate before the score: Beneish used United States Compustat firms from 1982 to 1992, with 74 earnings manipulators matched against 2,332 non-manipulators by two-digit SIC industry, estimating on 1982-1988 and holding out 1989-1992. The estimation sample identified about 76% of manipulators and 82.5% of non-manipulators, implying false-negative and false-positive rates of about 24% and 17.5%; holdout identification fell to about 56.1% and 90.9%, implying about 43.9% false negatives and 9.1% false positives. Those are aggregate results from the original United States sample, not portable error rates for every sector and accounting regime. Financial companies are outside mechanical application; the original estimation winsorized every variable at the 1st and 99th percentiles and set AQI to the neutral value 1 when its denominator was zero and DEPI or SGAI to 1 when required elements were missing. Before using -1.78 outside the original sample, backtest separately by sector, accounting regime, company size, and growth stage and report sample size, fraud base rate, false-positive rate, false-negative rate, and confidence intervals; without local validation, treat the score only as an investigation lead. Base-rate example: if 10 of 1,000 firms manipulate, the screen catches 8, and it falsely flags 10% of 990 honest firms, or 99 firms, then only about 8 of 107 flagged firms, roughly 7.5%, are true cases, which is not a fixed fraud probability for the threshold. Use originally filed versions available on the decision date for blind tests and treat later restatement as a red flag",
-          "Split the definitions before computing high-cash/high-debt yields: average cash = (opening cash + closing cash) / 2, replaced by the average of four quarter-end balances when seasonality is material, and report both reported cash including customer deposits and own cash after customer deposits and restricted or pledged deposits. Average interest-bearing debt = (opening interest-bearing debt + closing interest-bearing debt) / 2, also using quarter-end balances under material seasonality, including short- and long-term borrowings, lease liabilities, and the liability component of convertible debt, with customer deposits shown separately and never mixed into company borrowing. Cash interest income includes only interest on cash, deposits, and money-market investments, excluding fair-value gains, currency gains, securities and loan income, and other finance income. Borrowing interest includes only loan and lease interest, excluding discount unwinding, fair-value losses, pension net interest, hedging costs, and currency losses, with capitalized interest added back and disclosed. Implied cash yield = cash interest income / average own cash, and borrowing cost = (expensed borrowing interest + capitalized interest) / average interest-bearing debt. When cash and equivalents are at least 20% of assets, interest-bearing debt is at least 20% of assets, and cash yield is below 1%, borrowing cost exceeds 5%, or the spread exceeds 4 percentage points, reconcile restricted cash, pledged deposits, customer deposits, debt maturities, seasonality, acquisition escrow, regulated subsidiaries, and committed capital spending before exclusion"
+          "Compute the 8-variable Beneish M-Score after every annual filing (DSRI, GMI, AQI, SGI, DEPI, SGAI, TATA, LVGI). Use property-plant depreciation only for DEPI, and flag any zero or negative denominator as unscorable rather than forcing zeros.",
+          "Interpret the -1.78 threshold with base-rate discipline: the original non-financial US model had ~44% false negatives and ~9% false positives out of sample. Exclude financials, treat scores above -1.78 as an investigation trigger rather than proof, and flag any restatement immediately.",
+          "Audit high-cash/high-debt anomalies: when both cash and interest-bearing debt exceed 20% of assets, strip customer deposits and restricted/pledged cash to compute implied cash yield versus borrowing cost. Reject if cash yield <1%, borrowing cost >5%, or spread >4% lacks clear proof."
         ],
         "metrics_threshold": "Green: M-Score at or below -1.78 with no unexplained high cash and high debt after deducting customer deposits and restricted or pledged cash. Amber: M-Score above -1.78 but plausibly driven by rapid growth, acquisitions, margin compression, or accounting-regime differences from the original sample; investigate before any core purchase, and remember that a score at or below -1.78 does not prove cash exists. Red: M-Score above -1.78 plus implied cash yield below 1%, borrowing cost above 5%, unclear restricted or pledged cash, and no legitimate explanation, or cash existence that cannot be independently confirmed."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Blind case with decision point in late April 2019, using only the 2018 annual report then available, filing identifier DE0007472060-JA-2018-EQ-E-01. Amounts are EUR millions as filed, and 2017 comparatives are the IAS 8-adjusted version inside that report. Filed line items for 2018/2017: revenue 2,016.2/1,488.6; cost of materials 1,090.0/788.8; acquiring-business receivables 684.9/442.0; trade and other receivables 357.4/274.7; current assets 3,925.5/2,751.4; net property, plant and equipment 81.5/57.5; depreciation of property, plant and equipment 24.5/19.9; non-current financial and other assets 413.6/310.2; current interest-bearing securities and fixed-term deposits 139.6/109.1; total assets 5,854.9/4,532.8; personnel expenses 234.7/186.0; other operating expenses 157.1/160.4; earnings after tax 347.4/256.1; cash flow from operating activities 749.6/563.5; current liabilities 2,339.6/1,975.7; non-current interest-bearing liabilities 1,348.7/754.8; current interest-bearing liabilities 117.4/311.6; cash and cash equivalents 2,719.8/1,901.3; and banking customer deposits 1,263.0/973.2. The base mapping takes receivables as acquiring plus trade and other receivables, securities as non-current financial and other assets plus current interest-bearing securities and fixed-term deposits, and selling, general and administrative expense as personnel plus other operating expenses, giving DSRI 1.074, GMI 1.023, AQI 0.768, SGI 1.354, DEPI 1.112, SGAI 0.835, TATA -0.069, LVGI 1.046, and an M-Score of about -2.47. Mapping sensitivity: trade and other receivables only gives -2.58 and acquiring receivables only gives -2.41; current securities only gives -2.45, non-current financial assets only gives -2.47, and zero securities gives -2.45; other operating expenses only gives -2.45 and personnel expenses only gives -2.49; LVGI from interest-bearing debt to assets gives -2.48 and from total liabilities to assets gives -2.47. Combined alternative mappings span about -2.54 to -2.41 and never cross -1.78, so the low score is not an artifact of one mapping, but operating cash flow includes banking customer-deposit inflows and the model comes from a non-financial United States sample, so it still cannot clear the cash. Reported cash was 46.5% of assets and interest-bearing debt of EUR 1,466.1 million was 25.0% of assets; after customer deposits, own cash was EUR 1,456.8 million, or 24.9% of assets. Average reported cash was EUR 2,310.6 million and average interest-bearing debt was EUR 1,266.3 million, while undisclosed splits between own-fund and customer-deposit interest and between loan and lease interest permit only an upper-bound cash yield of about 1.1% and borrowing cost of about 2.3%. Decision rule stated before the reveal: whenever own cash exceeds 20% of assets and its existence, restrictions, or interest attribution cannot be independently verified, avoid the stock for the core regardless of a low M-Score; allow defined-loss puts only with a defined audit or regulatory catalyst, payoff of at least 3:1, and premium no more than 0.5% of net worth; otherwise take no trade and never short naked without borrow and liquidity checks. Under that rule this case is avoidance, no naked short, and no trade without a catalyst. Reveal: auditors could not confirm about EUR 1.9 billion of cash on 2020-06-18, the company filed for insolvency on 2020-06-25, and the shares had fallen about 99% by 2020-06-26 from the 2020-06-17 close; the case proves that a low M-Score and superficially matching interest cannot replace cash-existence verification",
+          "A clean M-Score never proves cash exists (Wirecard lesson): even with M-Score near -2.47, avoid the core whenever unrestricted cash exceeds 20% of assets yet cannot be independently verified against interest and custody. Never naked short without a catalyst; use defined-risk puts (<=0.5% net worth) only when an audit/regulatory catalyst offers >=3:1 payoff.",
           "False-positive repair: when an M-Score above -1.78 is mainly explained by rapid growth or acquisitions and cash yield, restricted cash, pledged deposits, and interest expense all cross-check, accumulate only small after valuation already discounts an extreme outcome and expected payoff is at least 3:1"
         ],
         "risk_cap": "Maximum loss per trade is 1.5% of net worth. Before any speculative short, confirm borrow availability, fee, recall terms, and cover liquidity, and define a catalyst time window; do not short naked when short interest exceeds 20% of float or days to cover exceed 5. Prefer defined-loss long puts with premium no more than 0.5% of net worth; cap any naked short at 2.5% of net worth and exit immediately on a 15% adverse move, a borrow recall, or expiry of the catalyst window without confirmation.",
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Veto it from the core",
-              "detail": "Veto it from the core",
+              "detail": "Enforce an immediate core veto once Beneish M-Score breaches -1.78, ignoring consensus hype.",
               "return_pct": 0.0,
               "drawdown_pct": 0.0,
               "feedback": "Red line outranks halo; survival first"
@@ -602,7 +602,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small put-option position",
-              "detail": "Small put-option position",
+              "detail": "Allocate <=0.5% of net worth to defined-loss puts only with an audit or regulatory catalyst, avoiding squeeze risk.",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
               "feedback": "Defined loss betting on blowup odds"
@@ -611,7 +611,7 @@
               "id": "C",
               "style": "degen",
               "label": "Follow analysts, buy heavy",
-              "detail": "Follow analysts, buy heavy",
+              "detail": "Follow Wall Street buy ratings into a heavy long while dismissing quantitative earnings-manipulation flags.",
               "return_pct": -14.0,
               "drawdown_pct": 20.0,
               "feedback": "Shouting cannot save a fraudulent company"
@@ -644,7 +644,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold cash, stay away",
-              "detail": "Hold cash, stay away",
+              "detail": "Stay completely away when >20% book cash coexists with expensive short debt and unverifiable interest yield.",
               "return_pct": 1.0,
               "drawdown_pct": 0.0,
               "feedback": "Double-high means trouble; do not touch"
@@ -653,7 +653,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add puts with defined risk",
-              "detail": "Add puts with defined risk",
+              "detail": "Scale defined-loss puts as audit doubts widen, capping total risk strictly at 1.5% of net worth.",
               "return_pct": 14.0,
               "drawdown_pct": 4.0,
               "feedback": "Fake-cash evidence chain closed"
@@ -662,7 +662,7 @@
               "id": "C",
               "style": "degen",
               "label": "Cash-rich and cheap, buy the dip",
-              "detail": "Cash-rich and cheap, buy the dip",
+              "detail": "Buy the dip lured by phantom balance-sheet cash that is pledged, restricted, or fabricated.",
               "return_pct": -22.0,
               "drawdown_pct": 30.0,
               "feedback": "Dip-buying fake cash zeroes capital"
@@ -695,7 +695,7 @@
               "id": "A",
               "style": "core",
               "label": "Cash intact, buy clean companies",
-              "detail": "Cash intact, buy clean companies",
+              "detail": "With capital preserved, rotate into verified cash-generative franchises scoring cleanly below -1.78.",
               "return_pct": 5.0,
               "drawdown_pct": 1.0,
               "feedback": "You avoided zero; compounding continues"
@@ -704,7 +704,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Cash in puts and exit",
-              "detail": "Cash in puts and exit",
+              "detail": "Close puts for profit as fraud breaks, before trading halts or delisting freeze option liquidity.",
               "return_pct": 20.0,
               "drawdown_pct": 2.0,
               "feedback": "Screening model paid off two years early"
@@ -713,7 +713,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold on fantasizing restructuring",
-              "detail": "Hold on fantasizing restructuring",
+              "detail": "Hold through confirmed insolvency fantasizing about a white-knight rescue, absorbing a near-total wipeout.",
               "return_pct": -35.0,
               "drawdown_pct": 45.0,
               "feedback": "Fraudulent companies have no restructuring value"
@@ -730,20 +730,20 @@
         "what_actually_happened": "Eight-factor veto beat halo and shouting.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Forensic Gatekeeper",
+            "diagnosis": "You enforced zero tolerance on M-Score >-1.78 and high-cash/high-debt anomalies, sidestepping a total fraud wipeout."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You kept the core spotless and monetized confirmed accounting collapse via defined-loss puts with zero squeeze exposure."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Halo-Chasing Gambler",
+            "diagnosis": "Trusting sell-side ratings and phantom book cash led straight into insolvency; verify cash yield and custody before valuation."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Forensic Analyst",
+            "diagnosis": "You caught the M-Score warning but hesitated over big book cash; automatically reject unexplained cash yield <1% vs debt >5%."
           }
         }
       }
@@ -763,7 +763,7 @@
       },
       {
         "id": "m03_l02_q2",
-        "scenario": "High cash with high debt means what?",
+        "scenario": "What is the primary red flag behind simultaneous high cash balances and high interest-bearing debt?",
         "options": [
           "Ample cash",
           "Cash is fake or pledged",
@@ -775,7 +775,7 @@
       },
       {
         "id": "m03_l02_q3",
-        "scenario": "Fraud red line triggered. What now?",
+        "scenario": "A company triggers your accounting-fraud red line. What is your immediate action?",
         "options": [
           "Buy the dip",
           "Veto and remove",
@@ -796,7 +796,7 @@
       },
       {
         "id": "m03_l02_fc2",
-        "front": "Screen score above the red line. Now what?",
+        "front": "A holding crosses your Beneish/fraud screening red line. What do you do next?",
         "back_answer": "High fraud probability. Avoid firmly.",
         "back_mnemonic": "Fraud red lines veto all",
         "back_action": "Exit core; speculation buys puts"

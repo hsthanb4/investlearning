@@ -70,7 +70,13 @@
         },
         "note": "小缺口也是分红折算，不是暴跌"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "每十股送转比例",
+      "right": "每股现金分红",
+      "normal": "复权口径平滑",
+      "inverted": "未复权假断崖"
+    }
   },
   "tldr_a9": {
     "hook": "先复权对齐，再算信号。",
@@ -81,9 +87,9 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "乘法复权因子统一定义：每次公司行动因子等于除权参考价除以除权前收盘价。前复权价等于原始价乘其后全部因子，锚定最新价；后复权价等于原始价除其后全部因子，锚定最早价。现金分红例：除息前收盘10元、每股分红1元，参考价9元、因子0.9，前复权把此前10元改写为9元。1拆2例：参考价5元、因子0.5。配股例：10股配2股、配股价6元、除权前10元，理论除权价等于(10×10+2×6)/12=9.333元，因子0.9333。分拆或特殊分配按每股分配资产可核验价值从除权前价格中扣除后计算因子；价值不可核验时标记缺失，不猜测",
-        "日期与税费分开记录：登记日决定谁有权获得分配，除权除息日是价格开始按无权状态交易的日期，派息日是现金到账日。研究收益须声明税前或税后、股息税率、持有期规则和现金再投资假设；价格保留至少6位小数，订单价格再按最小价位取整，现金按分取整并保留尾差记录",
-        "研究价与可交易价严格分离：新公司行动会改写前复权历史，因此历史信号只能用当时已经知道的数据版本生成；订单、止损、仓位、保证金和成交回报一律使用未复权真实价格。复权序列只用于收益连续性和指标研究，不得直接生成历史订单价格"
+        "统一乘法复权因子定义：每次公司行动因子=除权参考价÷除权前收盘价（10元派1元因子0.9，1拆2因子0.5，10配2按理论除权价算）；前复权乘后续全部因子锚定最新价，后复权除后续全部因子锚定最早价，价值难核验的分拆标缺失不硬猜。",
+        "日期与税费分开记录：登记日定归属、除权除息日起无权交易、派息日现金到账；研究收益须声明税前/税后与再投资假设，研究价保留≥6位小数，实盘委托再按最小价位取整并保留尾差。",
+        "研究价与可交易价严格分离：新公司行动会改写前复权历史，历史信号必须按当时已知版本生成；实盘订单、止损、仓位与保证金一律按未复权真实价格核算，绝不直接拿复权价下单。"
       ],
       "metrics_threshold": "双时态时点数据库每条记录至少包含证券标识、字段值、有效时间区间、知识时间、原始披露时间、入库时间、版本序号和来源文件哈希；价格保留≥6位小数。原始财报不可覆盖，修订值新增版本；查询必须同时满足有效时间覆盖目标日期且知识时间不晚于决策时点。验收测试：用修订公布前1秒查询只能得到旧值，公布后才能得到新值；未来公司行动不得改变历史决策时点查询结果，未来版本泄漏=0次；缺失披露时间、版本链断裂或哈希不一致即审计失败。绿灯为全部测试100%通过，红灯为任一未来版本泄漏。"
     },
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "先查除权公告再决定",
-            "detail": "先查除权公告再决定",
+            "detail": "见到一夜腰斩先查交易所除权除息公告，核清十转十派十元机械折算，绝不盲目砍仓。",
             "return_pct": 3.0,
             "drawdown_pct": 1.0,
             "feedback": "瓜切两半，不是暴跌。"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "复权确认趋势后持有",
-            "detail": "复权确认趋势后持有",
+            "detail": "切到前复权序列核对趋势与均线连续性，确认基本面与走势未破后从容继续持有。",
             "return_pct": 6.0,
             "drawdown_pct": 2.0,
             "feedback": "信号没破就不砍。"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "按假暴跌全部止损",
-            "detail": "按假暴跌全部止损",
+            "detail": "未核公告便按不复权假断崖恐慌全仓止损，把好好的上涨趋势亲手砍在除权开盘价。",
             "return_pct": -15.0,
             "drawdown_pct": 20.0,
             "feedback": "被假断崖误杀。"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "按复权信号继续持有",
-            "detail": "按复权信号继续持有",
+            "detail": "统一以前复权（最新价锚定）计算技术信号、以未复权真实价下单和核算止损，继续持有。",
             "return_pct": 4.0,
             "drawdown_pct": 1.0,
             "feedback": "统一记账才看得清。"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "恐慌错杀时小仓加",
-            "detail": "恐慌错杀时小仓加",
+            "detail": "趁市场部分程序因不复权误杀引发短期错杀，核清流动性后在投机袖套小仓低吸。",
             "return_pct": 9.0,
             "drawdown_pct": 4.0,
             "feedback": "别人误砍，你捡便宜。"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "仍用不复权算信号",
-            "detail": "仍用不复权算信号",
+            "detail": "明知除权会制造断崖仍用不复权序列算均线和止损，等着下一次分红送股继续误杀自己。",
             "return_pct": -12.0,
             "drawdown_pct": 16.0,
             "feedback": "假信号还会再砍你。"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "真破位按纪律离场",
-            "detail": "真破位按纪律离场",
+            "detail": "核清无除权公告且复权价放量真破位，按既定风控纪律果断离场守住前期利润。",
             "return_pct": 2.0,
             "drawdown_pct": 2.0,
             "feedback": "假跌不砍，真跌要走。"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "减仓留小仓观察",
-            "detail": "减仓留小仓观察",
+            "detail": "按破位信号先减大半仓位锁定胜果，仅留极小观察仓严守止损防下跌加速。",
             "return_pct": 5.0,
             "drawdown_pct": 4.0,
             "feedback": "先保住利润。"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "以为又是除权死扛",
-            "detail": "以为又是除权死扛",
+            "detail": "把真正的放量破位错当成又一次除权缺口死扛到底，把小回撤拖成深度套牢。",
             "return_pct": -18.0,
             "drawdown_pct": 24.0,
             "feedback": "这次是真跌。"
@@ -309,20 +315,20 @@
       "what_actually_happened": "复权分清假断崖与真破位，纪律才不误杀。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "复权对齐守门人",
+          "diagnosis": "见到一夜腰斩先查除权公告，坚持前复权算信号、未复权真价下单，假断崖不误砍、真放量破位果断离场。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "数据管道哑铃猎手",
+          "diagnosis": "你不仅免遭除权假死叉误杀，还能在别人程序误砍引发错杀时小仓低吸，真破位时迅速减仓落袋，数据素养满分。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "假断崖误杀赌徒",
+          "diagnosis": "除权日按假暴跌恐慌清仓、继续用不复权算信号，真放量破位时反而以为又除权死扛；先分清研究复权价与可交易原价。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "时序数据进阶者",
+          "diagnosis": "你能看懂除权缺口，但在真假破位切换时核查流程略慢；把公司行动日历与双时态版本链固化进数据管线即可。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Small gap is dividend reset, not a crash"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Bonus Split Ratio",
+        "right": "Cash Dividend/Share",
+        "normal": "ADJUSTED CONTINUITY",
+        "inverted": "UNADJUSTED CLIFF"
+      }
     },
     "tldr_a9": {
       "hook": "Adjust prices before computing signals.",
@@ -502,9 +514,9 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Define multiplicative factors consistently: each corporate-action factor equals ex-date reference price divided by prior close. Latest-anchored adjusted price equals raw price times all later factors; earliest-anchored adjusted price equals raw price divided by all later factors. Cash dividend example: prior close 10, dividend 1 per share, reference price 9, factor 0.9, so latest-anchored history rewrites 10 as 9. Two-for-one split example: reference price 5, factor 0.5. Rights example: 2 new shares per 10 held at subscription price 6 with prior price 10 gives theoretical ex-rights price (10 times 10 plus 2 times 6) divided by 12, or 9.333, and factor 0.9333. For spinoffs or special distributions, deduct verifiable distributed value per share from prior price before computing the factor; if value cannot be verified, mark it missing rather than guessing",
-          "Record dates and taxes separately: record date determines entitlement, ex-date is when trading begins without entitlement, and payment date is when cash arrives. Research returns must state pre-tax or after-tax treatment, dividend tax rate, holding-period rule, and cash-reinvestment assumption. Keep prices to at least six decimal places, round order prices to tick size only at execution, round cash to cents, and retain rounding residuals",
-          "Separate research prices from tradable prices: new corporate actions rewrite latest-anchored history, so historical signals must use only data versions known then. Orders, stops, position sizing, margin, and fill reports always use unadjusted real prices. Adjusted series support return continuity and indicator research only; never derive historical order prices directly from them"
+          "Define multiplicative adjustment factors consistently: each factor equals ex-date reference price divided by prior close (0.9 for a 1-yuan dividend on 10, 0.5 for a 2-for-1 split, theoretical ex-rights price for rights). Latest-anchored adjustment multiplies by all later factors; earliest-anchored divides by them; flag unverifiable spinoffs missing.",
+          "Track dates and tax rules separately: record date sets entitlement, ex-date starts ex-entitlement trading, and payment date delivers cash. State pre-/after-tax and reinvestment rules, retain >=6 decimals for research prices, and round only at order execution.",
+          "Separate research prices from tradable prices: new corporate actions rewrite latest-anchored history, so historical signals must use as-of snapshots. Always compute live orders, stops, sizing, and margin strictly from unadjusted executable prices."
         ],
         "metrics_threshold": "Each bi-temporal point-in-time record contains security identifier, field value, valid-time interval, knowledge time, original filing timestamp, ingestion timestamp, version number, and source-file hash, with prices kept to at least 6 decimal places. Original filings are immutable; restatements create new versions. A query must satisfy both valid time covering the target date and knowledge time no later than decision time. Acceptance tests: 1 second before a restatement is published, as-of query returns only the old value; after publication it may return the new value; future corporate actions cannot change historical as-of results (0 future-version leaks); missing filing time, broken version chain, or hash mismatch fails audit. Green means 100% pass; red means any future-version leakage."
       },
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Check ex-rights notice first",
-              "detail": "Check ex-rights notice first",
+              "detail": "Check corporate-action notices before touching a stock that halved overnight—verifying a 10-for-10 split plus dividend.",
               "return_pct": 3.0,
               "drawdown_pct": 1.0,
               "feedback": "Melon cut in two, not a crash."
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Hold after adjusted trend check",
-              "detail": "Hold after adjusted trend check",
+              "detail": "Switch to latest-anchored adjusted prices to confirm the trend is unbroken, then hold calmly.",
               "return_pct": 6.0,
               "drawdown_pct": 2.0,
               "feedback": "Signal intact; do not cut."
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Stop out everything on fake crash",
-              "detail": "Stop out everything on fake crash",
+              "detail": "Stop out everything on an unadjusted cliff, selling an intact uptrend right at the ex-rights open.",
               "return_pct": -15.0,
               "drawdown_pct": 20.0,
               "feedback": "Killed by a fake cliff."
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold on adjusted signal",
-              "detail": "Hold on adjusted signal",
+              "detail": "Generate indicators on latest-anchored adjusted series while executing stops and orders strictly on unadjusted prices.",
               "return_pct": 4.0,
               "drawdown_pct": 1.0,
               "feedback": "One ruler makes it clear."
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add small into panic selling",
-              "detail": "Add small into panic selling",
+              "detail": "Take a small speculative dip-buy if unadjusted-bot panic creates mispricing after verifying real liquidity.",
               "return_pct": 9.0,
               "drawdown_pct": 4.0,
               "feedback": "Others miscut; you buy cheap."
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Keep using unadjusted signals",
-              "detail": "Keep using unadjusted signals",
+              "detail": "Keep running signals on unadjusted prices, guaranteeing fake death crosses on the next split or dividend.",
               "return_pct": -12.0,
               "drawdown_pct": 16.0,
               "feedback": "Fake signals will cut again."
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Exit on true breakdown",
-              "detail": "Exit on true breakdown",
+              "detail": "Verify no corporate action exists and exit cleanly on a confirmed high-volume adjusted breakdown.",
               "return_pct": 2.0,
               "drawdown_pct": 2.0,
               "feedback": "Fake drops hold; true drops go."
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Trim and keep small watch",
-              "detail": "Trim and keep small watch",
+              "detail": "Trim the bulk of the position to lock profits and keep only a tiny watched slice behind a hard stop.",
               "return_pct": 5.0,
               "drawdown_pct": 4.0,
               "feedback": "Protect the profit first."
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Assume ex-rights and hold on",
-              "detail": "Assume ex-rights and hold on",
+              "detail": "Assume a genuine high-volume breakdown is another ex-rights gap and hold straight into a deep drawdown.",
               "return_pct": -18.0,
               "drawdown_pct": 24.0,
               "feedback": "This time it is real."
@@ -730,20 +742,20 @@
         "what_actually_happened": "Adjustment separates fake cliffs from true breakdowns.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline survives chop; add small convex bets at high-confidence turns."
+            "title": "Data-Alignment Gatekeeper",
+            "diagnosis": "You checked ex-rights notices before acting, generated signals on latest-anchored adjusted series, and exited only on genuine breakdowns."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core protects compounding; 20% speculation caps single losses while capturing asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Clean adjustment separation kept you from fake cliff stop-outs, let you buy bot-panic dips small, and locked profits on real breaks."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets lose control; cap single losses at 1.5% before attacking."
+            "title": "Unadjusted-Cliff Victim",
+            "diagnosis": "Stopping out on a split, keeping unadjusted indicators, and holding a real breakdown inverted every data-hygiene rule."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both work; harden entry and exit thresholds to smooth the curve."
+            "title": "Developing Data Engineer",
+            "diagnosis": "You caught ex-rights gaps well, though distinguishing real breaks took extra time; automate corporate-action calendars in your pipeline."
           }
         }
       }
@@ -789,7 +801,7 @@
     "flashcards": [
       {
         "id": "m10_l03_fc1",
-        "front": "Stock halved overnight. Check what first?",
+        "front": "A stock chart shows a sudden 50% overnight drop. What should you verify first?",
         "back_answer": "Check ex-rights notice; do not rush to cut.",
         "back_mnemonic": "Cut in two, price halves too",
         "back_action": "Hold if adjusted trend is intact"

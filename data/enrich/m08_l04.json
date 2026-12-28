@@ -70,7 +70,13 @@
         },
         "note": "机会分93：恐慌破40黄金坑，分批抄底"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "VIX 恐慌水位",
+      "right": "标的回撤幅度",
+      "normal": "恐慌极值 / 左侧窗口",
+      "inverted": "低波自满 / 慎追高"
+    }
   },
   "tldr_a9": {
     "hook": "VIX是市场给未来30天波动开的价码。",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "低价买看跌保险护底仓",
-            "detail": "低价买看跌保险护底仓",
+            "detail": "VIX跌破12且期限结构陡峭、保费极便宜，按季度≤0.5%净值预算为底仓预买虚值看跌。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "便宜保险防黑天鹅"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓买跨式赌跳空",
-            "detail": "小仓买跨式赌跳空",
+            "detail": "在低隐波分位用小仓买45–60天平值跨式博弈大事件跳空，盈亏平衡清晰且风险封顶。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "低IV买方赔率占优"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "加杠杆裸奔追涨",
-            "detail": "加杠杆裸奔追涨",
+            "detail": "看到市场歌舞升平便加杠杆裸奔追涨，把账户赤裸裸推到黑天鹅暴风雨前夜。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "极低恐慌是暴风雨前夕"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "分批抄底宽基底仓",
-            "detail": "分批抄底宽基底仓",
+            "detail": "VIX脉冲飙破42进入极端恐慌区，按预注册分批纪律用≤5%净值/批分三批抄底宽基。",
             "return_pct": 4.0,
             "drawdown_pct": 4.0,
             "feedback": "恐慌黄金坑分批买"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓卖认沽收恐慌租金",
-            "detail": "小仓卖认沽收恐慌租金",
+            "detail": "备足全额行权/结算现金后小仓卖虚值看跌，收取高偏斜恐慌权利金（绝不裸卖）。",
             "return_pct": 11.0,
             "drawdown_pct": 6.0,
             "feedback": "高IV卖方租金最肥"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "恐慌清仓割肉离场",
-            "detail": "恐慌清仓割肉离场",
+            "detail": "被全网踩踏情绪击垮在VIX 42顶点恐慌清仓，把筹码廉价割在极端黄金坑底部。",
             "return_pct": -10.0,
             "drawdown_pct": 16.0,
             "feedback": "卖在恐慌最顶点"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "持有底仓享受修复",
-            "detail": "持有底仓享受修复",
+            "detail": "VIX回落至20、市场修复，坚定持有恐慌期分批买进的宽基底仓享受估值回归。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
             "feedback": "黄金坑买入兑现"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "止盈投机仓转底仓",
-            "detail": "止盈投机仓转底仓",
+            "detail": "卖沽达50%权利金目标或距到期不足21天按规则止盈，将利润转入80%复利底仓。",
             "return_pct": 16.0,
             "drawdown_pct": 7.0,
             "feedback": "恐慌租金落袋为安"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "踏空后追高买回",
-            "detail": "踏空后追高买回",
+            "detail": "恐慌期割肉踏空后见市场大涨又高位追买回来，完美实现低卖高买双倍亏损。",
             "return_pct": -9.0,
             "drawdown_pct": 20.0,
             "feedback": "低卖高买双输"
@@ -309,20 +315,20 @@
       "what_actually_happened": "低恐慌买保险、高恐慌分批抄底，胜过贪婪裸奔与恐慌割肉。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "VIX周期守门人",
+          "diagnosis": "VIX跌破12时提前买便宜看跌保险，飙破42全网踩踏时按计划分批抄底宽基，回落20安享修复红利。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "偏斜周期哑铃猎手",
+          "diagnosis": "低波买保险与跨式、高波分批抄底并全额现金担保卖沽收偏斜高租，把市场恐慌周期变成提款节奏。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "低波裸奔/高波割肉赌徒",
+          "diagnosis": "VIX 12加杠杆追涨、VIX 42恐慌清仓、修复后又追高买回，每一步都踏反节奏；把VIX当30天波动标尺而非情绪跟随。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "波动率体制进阶者",
+          "diagnosis": "你能看懂低波防风险、高波找机会，但分批抄底节奏略急；坚持三批各≤5%且卖沽备全额现金即可。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Score 93: panic past 40, panic bottom, buy in tranches"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "VIX Panic Level",
+        "right": "Equity Drawdown",
+        "normal": "PANIC OPPORTUNITY",
+        "inverted": "COMPLACENT LOW-VOL"
+      }
     },
     "tldr_a9": {
       "hook": "VIX is the market's priced 30-day volatility ruler.",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy cheap put insurance for core",
-              "detail": "Buy cheap put insurance for core",
+              "detail": "Pre-buy OTM index puts inside the <=0.5% quarterly budget while VIX below 12 keeps crash protection cheap.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Cheap insurance against black swans",
@@ -603,7 +615,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small straddle betting jump",
-              "detail": "Small straddle betting jump",
+              "detail": "Allocate a small defined-risk 45–60 DTE straddle at low IV rank when expected jump clears 3:1 payoff.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Low IV favors buyers on payoff",
@@ -613,7 +625,7 @@
               "id": "C",
               "style": "degen",
               "label": "Leverage up, chase naked",
-              "detail": "Leverage up, chase naked",
+              "detail": "Lever up unhedged into complacent VIX 12 skies, leaving the portfolio exposed right before a storm.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Ultra-low panic precedes storms",
@@ -647,7 +659,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy broad core in tranches",
-              "detail": "Buy broad core in tranches",
+              "detail": "Deploy pre-tested staged index buys (<=5% of net worth per tranche across 3 tranches) as VIX spikes past 42.",
               "return_pct": 4.0,
               "drawdown_pct": 4.0,
               "feedback": "Panic bottom, buy in tranches",
@@ -657,7 +669,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small put selling, panic rent",
-              "detail": "Small put selling, panic rent",
+              "detail": "Sell small fully cash-secured OTM puts to harvest rich skew premiums without ever adding margin leverage.",
               "return_pct": 11.0,
               "drawdown_pct": 6.0,
               "feedback": "High IV seller rent is fattest",
@@ -667,7 +679,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-liquidate and exit",
-              "detail": "Panic-liquidate and exit",
+              "detail": "Capitulate and dump core holdings at VIX 42, locking in losses at peak panic.",
               "return_pct": -10.0,
               "drawdown_pct": 16.0,
               "feedback": "Sold at peak panic",
@@ -701,7 +713,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold core through repair",
-              "detail": "Hold core through repair",
+              "detail": "Hold broad-index tranches calmly as VIX cools to 20 and valuations recover from panic discounts.",
               "return_pct": 8.0,
               "drawdown_pct": 5.0,
               "feedback": "Panic bottom buys pay off",
@@ -711,7 +723,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Take speculation profit into core",
-              "detail": "Take speculation profit into core",
+              "detail": "Close short puts at 50% max profit or 21 DTE and sweep realized gains into the 80% core.",
               "return_pct": 16.0,
               "drawdown_pct": 7.0,
               "feedback": "Panic rent banked safely",
@@ -721,7 +733,7 @@
               "id": "C",
               "style": "degen",
               "label": "Chase buying back after missing",
-              "detail": "Chase buying back after missing",
+              "detail": "Chase equities back at higher prices after panic-selling the trough, locking in a classic sell-low buy-high whipsaw.",
               "return_pct": -9.0,
               "drawdown_pct": 20.0,
               "feedback": "Sell low, buy high, lose twice",
@@ -739,20 +751,20 @@
         "what_actually_happened": "Buy insurance at low panic, buy tranches at high panic; beats naked greed and panic selling.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+            "title": "VIX-Regime Gatekeeper",
+            "diagnosis": "You bought cheap puts below VIX 12, staged broad-index adds above VIX 42, and held calmly as volatility cooled to 20."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "You paired low-vol hedges and straddles with high-vol staged index buys and cash-secured puts to harvest the full volatility cycle."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+            "title": "Sentiment-Driven Gambler",
+            "diagnosis": "Levering up at VIX 12, capitulating at VIX 42, and chasing back at VIX 20 inverted every volatility rule."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+            "title": "Developing Vol-Regime Trader",
+            "diagnosis": "Your contrarian instincts are strong, though tranche pacing ran hot; cap each panic add at <=5% across three stages."
           }
         }
       }
@@ -760,7 +772,7 @@
     "quiz": [
       {
         "id": "m08_l04_q1",
-        "scenario": "VIX below 13. What now?",
+        "scenario": "VIX drops below 13 in a complacent rally. How should you position volatility exposure?",
         "options": [
           "Add leverage",
           "Buy insurance early, beware greed",
@@ -772,7 +784,7 @@
       },
       {
         "id": "m08_l04_q2",
-        "scenario": "VIX spikes past 40. What now?",
+        "scenario": "VIX spikes above 40 amid forced liquidation. What is the disciplined barbell move?",
         "options": [
           "Cut losses",
           "Buy broad index in tranches",

@@ -358,18 +358,74 @@
     var sliders = (toy && toy.sliders) || [];
     var score = 0;
     var maxW = 0;
+    var rawLinear = Number(toy && toy.base != null ? toy.base : 0);
+    var minLin = rawLinear;
+    var maxLin = rawLinear;
+
     sliders.forEach(function (sl) {
+      var mn = Number(sl.min);
+      var mx = Number(sl.max);
       var v = values && values[sl.id] != null ? Number(values[sl.id]) : Number(sl.default || 0);
-      var span = (Number(sl.max) - Number(sl.min)) || 1;
-      var norm = clamp((v - Number(sl.min)) / span, 0, 1);
+      var span = (mx - mn) || 1;
+      var norm = clamp((v - mn) / span, 0, 1);
       var w = Number(sl.weight == null ? 1 : sl.weight);
       score += (norm * 2 - 1) * w;
       maxW += Math.abs(w);
+      rawLinear += v * w;
+      var endA = mn * w;
+      var endB = mx * w;
+      minLin += Math.min(endA, endB);
+      maxLin += Math.max(endA, endB);
     });
-    var index = maxW ? clamp(score / maxW, -1, 1) : 0;
-    var percent = Math.round((index + 1) * 50);
+
+    var unit = String((toy && toy.output_unit) || "").trim();
+    var hasPhysical =
+      (toy && toy.base != null) ||
+      (toy && (toy.output_min != null || toy.output_max != null)) ||
+      (unit !== "" && !/^(分|pts?)$/i.test(unit));
+
+    var rawValue = rawLinear;
+    if (toy && toy.output_min != null && !isNaN(Number(toy.output_min))) {
+      rawValue = Math.max(Number(toy.output_min), rawValue);
+      minLin = Math.max(Number(toy.output_min), minLin);
+    }
+    if (toy && toy.output_max != null && !isNaN(Number(toy.output_max))) {
+      rawValue = Math.min(Number(toy.output_max), rawValue);
+      maxLin = Math.min(Number(toy.output_max), maxLin);
+    }
+
+    var index;
+    var percent;
+    if (hasPhysical && maxLin > minLin) {
+      var physFrac = clamp((rawValue - minLin) / (maxLin - minLin), 0, 1);
+      percent = Math.round(physFrac * 100);
+      index = clamp(physFrac * 2 - 1, -1, 1);
+    } else {
+      index = maxW ? clamp(score / maxW, -1, 1) : 0;
+      percent = Math.round((index + 1) * 50);
+    }
+
+    var displayValue;
+    if (hasPhysical) {
+      var showPlus = minLin < 0 && rawValue > 0.05;
+      var prefix = showPlus ? "+" : "";
+      if (/^bps?$/i.test(unit)) {
+        displayValue = prefix + Math.round(rawValue) + " " + unit;
+      } else if (/^R$/i.test(unit)) {
+        displayValue = prefix + rawValue.toFixed(2) + " R";
+      } else if (unit === "%") {
+        var rounded = Number(rawValue.toFixed(1));
+        displayValue = prefix + (Math.abs(rounded) < 10 ? rounded.toFixed(1) : String(rounded)) + "%";
+      } else {
+        var fmtNum = Math.abs(rawValue) < 10 ? rawValue.toFixed(1) : String(Number(rawValue.toFixed(1)));
+        displayValue = prefix + fmtNum + (unit ? " " + unit : "");
+      }
+    } else {
+      displayValue = percent + " / 100";
+    }
+
     var label = String((toy && toy.output_label) || "");
-    var lowerBetter = /回撤|风险|波动|亏损|虚增|滑点|成本|偏差|倒挂|risk|drawdown|volatil|loss|slippage|cost|bias|invers|stress/i.test(label);
+    var lowerBetter = /回撤|风险|波动|亏损|虚增|滑点|成本|偏差|倒挂|保费|失真|risk|drawdown|volatil|loss|slippage|cost|bias|invers|stress|premium|distortion/i.test(label);
     var tone;
     var state;
     if (lowerBetter) {
@@ -395,7 +451,17 @@
         state = isEn ? "Neutral Balance" : "中性拉锯";
       }
     }
-    return { index: index, percent: percent, state: state, tone: tone, lowerBetter: lowerBetter };
+    return {
+      index: index,
+      percent: percent,
+      rawValue: Number(rawValue.toFixed(3)),
+      displayValue: displayValue,
+      hasPhysical: hasPhysical,
+      unit: unit,
+      state: state,
+      tone: tone,
+      lowerBetter: lowerBetter,
+    };
   }
 
   function getDueCards(store, nowMs) {
@@ -459,7 +525,7 @@
 
     ctx.fillStyle = "#93C5FD";
     ctx.font = "700 20px 'JetBrains Mono', monospace";
-    ctx.fillText(isEn ? "INVESTLEARNING · A9 COGNITIVE DOJO" : "INVESTLEARNING · A9 实战认知道场", 64, 100);
+    ctx.fillText(isEn ? "INVESTLEARNING · QUANTITATIVE DOJO" : "INVESTLEARNING · A9 实战认知道场", 64, 100);
 
     ctx.fillStyle = "#FAFAFA";
     ctx.font = "700 34px 'Plus Jakarta Sans', 'PingFang SC', sans-serif";
@@ -560,30 +626,69 @@
     );
   }
 
-  function toyVisual(kind, r, values, sliders, locale) {
+  function shortAxisLabel(str, maxLen) {
+    var clean = String(str || "")
+      .replace(/[（(][^）)]*[）)]/g, "")
+      .trim();
+    if (!clean) return "";
+    return clean.length > maxLen ? clean.slice(0, maxLen - 1) + "…" : clean;
+  }
+
+  function toyVisual(kindOrToy, r, values, sliders, locale) {
     var isEn = locale === "en";
+    var toyObj = typeof kindOrToy === "object" && kindOrToy ? kindOrToy : { archetype: String(kindOrToy || "reservoir_flow") };
+    var kind = toyObj.archetype || "reservoir_flow";
+    var ax = isEn ? (toyObj.axis_labels_en || toyObj.axis_labels || null) : (toyObj.axis_labels || null);
+    function pickAx(val) {
+      if (val == null) return "";
+      var s = String(val).trim();
+      if (!s) return "";
+      if (isEn && /[\u4e00-\u9fff]/.test(s)) return "";
+      return s;
+    }
     var p = r.percent;
     var s0 = sliders[0] ? clamp(((Number(values[sliders[0].id]) - Number(sliders[0].min)) / ((Number(sliders[0].max) - Number(sliders[0].min)) || 1)) * 100, 5, 100) : p;
     var s1 = sliders[1] ? clamp(((Number(values[sliders[1].id]) - Number(sliders[1].min)) / ((Number(sliders[1].max) - Number(sliders[1].min)) || 1)) * 100, 5, 100) : 100 - p;
     var v0Txt = sliders[0] ? String(values[sliders[0].id]) + (sliders[0].unit || "") : Math.round(s0) + "%";
     var v1Txt = sliders[1] ? String(values[sliders[1].id]) + (sliders[1].unit || "") : Math.round(s1) + "%";
+    var s0Lbl = shortAxisLabel(sliders[0] && sliders[0].label, isEn ? 18 : 10) || (isEn ? "Factor A" : "驱动项 A");
+    var s1Lbl = shortAxisLabel(sliders[1] && sliders[1].label, isEn ? 18 : 10) || (isEn ? "Factor B" : "驱动项 B");
+    var outLbl = shortAxisLabel(toyObj.output_label, isEn ? 20 : 10) || (isEn ? "Net Signal" : "综合读数");
+    var readoutTxt = r.displayValue || (p + " / 100");
+    var toneStroke = r.tone === "warn" ? "var(--a9v2-warn)" : r.tone === "ok" ? "var(--a9v2-green)" : "var(--a9v2-accent)";
+    var toneFill = r.tone === "warn" ? "var(--a9v2-warn-soft)" : r.tone === "ok" ? "var(--a9v2-green-soft)" : "var(--a9v2-accent-soft)";
 
     if (kind === "curve_bend") {
       var y1 = Math.round(108 - s0 * 0.78);
-      var y2 = Math.round(86 - p * 0.36);
+      var y2 = Math.round(88 - p * 0.42);
       var y3 = Math.round(106 - s1 * 0.78);
+      var isYieldCurve = /利差|曲线|curve|spread|yield/i.test(String(toyObj.output_label || "") + " " + s0Lbl + " " + s1Lbl);
       var inverted = y3 > y1 + 4;
-      var strokeC = inverted ? "var(--a9v2-warn)" : "var(--a9v2-green)";
-      var fillC = inverted ? "var(--a9v2-warn-soft)" : "var(--a9v2-green-soft)";
+      var strokeC = isYieldCurve ? (inverted ? "var(--a9v2-warn)" : "var(--a9v2-green)") : toneStroke;
+      var fillC = isYieldCurve ? (inverted ? "var(--a9v2-warn-soft)" : "var(--a9v2-green-soft)") : toneFill;
+      var leftLabel = pickAx((Array.isArray(ax) && ax[0]) || (ax && ax.left)) || s0Lbl;
+      var rightLabel = pickAx((Array.isArray(ax) && ax[2]) || (ax && ax.right)) || s1Lbl;
+      var customCenter = pickAx((Array.isArray(ax) && ax[1]) || (ax && ax.center));
+      var customNormal = pickAx(ax && ax.normal);
+      var customInverted = pickAx(ax && ax.inverted);
+      var centerLabel =
+        customCenter ||
+        (isYieldCurve
+          ? (inverted ? (customInverted || (isEn ? "INVERTED SLOPE" : "倒挂 / 负斜率")) : (customNormal || (isEn ? "NORMAL SLOPE" : "常态 / 正斜率")))
+          : (r.tone === "warn" && customInverted
+              ? customInverted
+              : r.tone === "ok" && customNormal
+                ? customNormal
+                : r.state + " · " + readoutTxt));
       return (
         '<svg class="a9v2-svg" viewBox="0 0 420 148" aria-hidden="true">' +
         '<line x1="42" y1="24" x2="396" y2="24" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
         '<line x1="42" y1="70" x2="396" y2="70" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
         '<line x1="42" y1="116" x2="396" y2="116" stroke="var(--a9v2-border-strong)" stroke-width="1.2"/>' +
         '<line x1="42" y1="18" x2="42" y2="116" stroke="var(--a9v2-border-strong)" stroke-width="1.2"/>' +
-        '<text x="34" y="27" text-anchor="end" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">100</text>' +
-        '<text x="34" y="73" text-anchor="end" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">50</text>' +
-        '<text x="34" y="119" text-anchor="end" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">0</text>' +
+        '<text x="34" y="27" text-anchor="end" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "High" : "高") + "</text>" +
+        '<text x="34" y="73" text-anchor="end" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "Mid" : "中") + "</text>" +
+        '<text x="34" y="119" text-anchor="end" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "Low" : "低") + "</text>" +
         '<path d="M54 116 L54 ' + y1 + " Q224 " + y2 + " 386 " + y3 + ' L386 116 Z" fill="' + fillC + '" opacity="0.65"/>' +
         '<path d="M54 ' + y1 + " Q224 " + y2 + " 386 " + y3 + '" fill="none" stroke="' + strokeC + '" stroke-width="3.2" stroke-linecap="round"/>' +
         '<circle cx="54" cy="' + y1 + '" r="5.5" fill="var(--a9v2-card)" stroke="var(--a9v2-accent)" stroke-width="2.5"/>' +
@@ -591,9 +696,9 @@
         '<circle cx="386" cy="' + y3 + '" r="5.5" fill="var(--a9v2-card)" stroke="' + strokeC + '" stroke-width="2.5"/>' +
         '<text x="58" y="' + Math.max(16, y1 - 10) + '" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-text)">' + esc(v0Txt) + "</text>" +
         '<text x="386" y="' + Math.max(16, y3 - 10) + '" text-anchor="end" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="' + strokeC + '">' + esc(v1Txt) + "</text>" +
-        '<text x="54" y="135" font-size="10" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "Short / Near End" : "短端 / 左端") + "</text>" +
-        '<text x="220" y="135" text-anchor="middle" font-size="10" font-weight="600" font-family="var(--font-mono)" fill="' + strokeC + '">' + (inverted ? (isEn ? "INVERTED SLOPE" : "倒挂 / 负斜率") : (isEn ? "NORMAL SLOPE" : "常态 / 正斜率")) + "</text>" +
-        '<text x="386" y="135" text-anchor="end" font-size="10" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "Long / Far End" : "长端 / 右端") + "</text>" +
+        '<text x="54" y="135" font-size="10" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + esc(leftLabel) + "</text>" +
+        '<text x="220" y="135" text-anchor="middle" font-size="10" font-weight="600" font-family="var(--font-mono)" fill="' + strokeC + '">' + esc(centerLabel) + "</text>" +
+        '<text x="386" y="135" text-anchor="end" font-size="10" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + esc(rightLabel) + "</text>" +
         "</svg>"
       );
     }
@@ -603,6 +708,11 @@
       var cy = Math.round(126 - s1 * 1.06);
       var qRight = cx >= 210;
       var qTop = cy < 72;
+      var isMacroClock = /通胀|inflation|经济|growth/i.test(s0Lbl + " " + s1Lbl);
+      var qTL = pickAx((Array.isArray(ax) && ax[0]) || (ax && (ax.top_left || ax.tl))) || (isMacroClock ? (isEn ? "Stagflation / Drag" : "高通胀 / 逆风") : (isEn ? "Low " + shortAxisLabel(s0Lbl, 10) + " · High " + shortAxisLabel(s1Lbl, 10) : "低" + shortAxisLabel(s0Lbl, 5) + " · 高" + shortAxisLabel(s1Lbl, 5)));
+      var qTR = pickAx((Array.isArray(ax) && ax[1]) || (ax && (ax.top_right || ax.tr))) || (isMacroClock ? (isEn ? "Overheat / Cyclical" : "过热 / 顺周期") : (isEn ? "High " + shortAxisLabel(s0Lbl, 10) + " · High " + shortAxisLabel(s1Lbl, 10) : "高" + shortAxisLabel(s0Lbl, 5) + " · 高" + shortAxisLabel(s1Lbl, 5)));
+      var qBL = pickAx((Array.isArray(ax) && ax[2]) || (ax && (ax.bottom_left || ax.bl))) || (isMacroClock ? (isEn ? "Recession / Defense" : "衰退 / 防御") : (isEn ? "Low " + shortAxisLabel(s0Lbl, 10) + " · Low " + shortAxisLabel(s1Lbl, 10) : "低" + shortAxisLabel(s0Lbl, 5) + " · 低" + shortAxisLabel(s1Lbl, 5)));
+      var qBR = pickAx((Array.isArray(ax) && ax[3]) || (ax && (ax.bottom_right || ax.br))) || (isMacroClock ? (isEn ? "Recovery / Growth" : "复苏 / 成长") : (isEn ? "High " + shortAxisLabel(s0Lbl, 10) + " · Low " + shortAxisLabel(s1Lbl, 10) : "高" + shortAxisLabel(s0Lbl, 5) + " · 低" + shortAxisLabel(s1Lbl, 5)));
       return (
         '<svg class="a9v2-svg" viewBox="0 0 420 150" aria-hidden="true">' +
         '<rect x="212" y="10" width="196" height="60" rx="6" fill="var(--a9v2-green-soft)" stroke="' + (qRight && qTop ? "var(--a9v2-green)" : "transparent") + '" stroke-width="1.5"/>' +
@@ -614,25 +724,21 @@
         '<line x1="210" y1="72" x2="' + cx + '" y2="' + cy + '" stroke="var(--a9v2-accent)" stroke-width="2.2"/>' +
         '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="var(--a9v2-accent-soft)"/>' +
         '<circle cx="' + cx + '" cy="' + cy + '" r="6.5" fill="var(--a9v2-accent)" stroke="var(--a9v2-card)" stroke-width="2"/>' +
-        '<text x="22" y="27" font-size="10.5" font-weight="600" fill="var(--a9v2-amber)">' + (isEn ? "Stagflation / Drag" : "高通胀 / 逆风") + "</text>" +
-        '<text x="398" y="27" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--a9v2-green)">' + (isEn ? "Overheat / Cyclical" : "过热 / 顺周期") + "</text>" +
-        '<text x="22" y="125" font-size="10.5" font-weight="600" fill="var(--a9v2-warn)">' + (isEn ? "Recession / Defense" : "衰退 / 防御") + "</text>" +
-        '<text x="398" y="125" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--a9v2-accent)">' + (isEn ? "Recovery / Growth" : "复苏 / 成长") + "</text>" +
-        '<text x="210" y="147" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">X: ' + esc(v0Txt) + " · Y: " + esc(v1Txt) + "</text>" +
+        '<text x="22" y="27" font-size="10" font-weight="600" fill="var(--a9v2-amber)">' + esc(qTL) + "</text>" +
+        '<text x="398" y="27" text-anchor="end" font-size="10" font-weight="600" fill="var(--a9v2-green)">' + esc(qTR) + "</text>" +
+        '<text x="22" y="125" font-size="10" font-weight="600" fill="var(--a9v2-warn)">' + esc(qBL) + "</text>" +
+        '<text x="398" y="125" text-anchor="end" font-size="10" font-weight="600" fill="var(--a9v2-accent)">' + esc(qBR) + "</text>" +
+        '<text x="210" y="147" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + esc(s0Lbl) + ": " + esc(v0Txt) + " · " + esc(s1Lbl) + ": " + esc(v1Txt) + "</text>" +
         "</svg>"
       );
     }
 
     if (kind === "orderbook_tape") {
       var bars = "";
-      var bidSum = 0;
-      var askSum = 0;
       for (var i = 0; i < 6; i++) {
         var isBid = i < 3;
         var base = isBid ? s0 : s1;
         var depthVal = clamp(Math.round(18 + ((base * (isBid ? i + 1 : 6 - i)) / 3.4)), 14, 90);
-        if (isBid) bidSum += depthVal;
-        else askSum += depthVal;
         var bx = 36 + i * 60 + (isBid ? 0 : 12);
         var by = 114 - depthVal;
         bars +=
@@ -640,7 +746,8 @@
           (isBid ? "var(--a9v2-green)" : "var(--a9v2-warn)") + '" opacity="' + (0.62 + (i % 3) * 0.14) + '"/>' +
           '<text x="' + (bx + 21) + '" y="' + (by - 5) + '" text-anchor="middle" font-size="9.5" font-weight="600" font-family="var(--font-mono)" fill="var(--a9v2-text)">' + depthVal + "</text>";
       }
-      var ratio = askSum > 0 ? (bidSum / askSum).toFixed(2) : "1.00";
+      var leftBookLbl = pickAx((Array.isArray(ax) && ax[0]) || (ax && ax.left)) || s0Lbl;
+      var rightBookLbl = pickAx((Array.isArray(ax) && ax[1]) || (ax && ax.right)) || s1Lbl;
       return (
         '<svg class="a9v2-svg" viewBox="0 0 420 144" aria-hidden="true">' +
         '<line x1="20" y1="38" x2="400" y2="38" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
@@ -648,53 +755,56 @@
         '<line x1="20" y1="114" x2="400" y2="114" stroke="var(--a9v2-border-strong)" stroke-width="1.2"/>' +
         bars +
         '<line x1="214" y1="12" x2="214" y2="118" stroke="var(--a9v2-accent)" stroke-dasharray="4 3" stroke-width="1.3"/>' +
-        '<text x="115" y="132" text-anchor="middle" font-size="10" font-weight="600" fill="var(--a9v2-green)">' + (isEn ? "Bid Absorption Depth" : "买盘承接深度") + "</text>" +
-        '<text x="214" y="132" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + ratio + "x</text>" +
-        '<text x="315" y="132" text-anchor="middle" font-size="10" font-weight="600" fill="var(--a9v2-warn)">' + (isEn ? "Ask Impact Pressure" : "卖盘冲击压力") + "</text>" +
+        '<text x="115" y="132" text-anchor="middle" font-size="10" font-weight="600" fill="var(--a9v2-green)">' + esc(leftBookLbl) + "</text>" +
+        '<text x="214" y="132" text-anchor="middle" font-size="9.5" font-weight="700" font-family="var(--font-mono)" fill="' + toneStroke + '">' + esc(readoutTxt) + "</text>" +
+        '<text x="315" y="132" text-anchor="middle" font-size="10" font-weight="600" fill="var(--a9v2-warn)">' + esc(rightBookLbl) + "</text>" +
         "</svg>"
       );
     }
 
     if (kind === "barbell_stress") {
-      var singleW = clamp(Math.round(100 - Math.abs(p - 50) * 1.45), 8, 96);
-      var barbellW = clamp(Math.round(62 + p * 0.34), 38, 98);
+      var singleW = clamp(Math.round(r.lowerBetter ? (100 - p * 0.85) : (100 - Math.abs(p - 50) * 1.45)), 8, 96);
+      var barbellW = clamp(Math.round(r.lowerBetter ? (94 - p * 0.32) : (62 + p * 0.34)), 38, 98);
       var edge = barbellW - singleW;
       var unit = isEn ? " pts" : "分";
       return (
         '<div class="a9v2-stress-bars">' +
-        '<div class="a9v2-stress-row"><span>' + (isEn ? "Concentrated Resilience" : "全仓单押波动承受") + '</span><div class="a9v2-meter"><i style="width:' + singleW + '%;background:var(--a9v2-warn)"></i></div><b>' + singleW + unit + "</b></div>" +
+        '<div class="a9v2-stress-row"><span>' + (isEn ? "Concentrated Exposure" : "全仓单押承受度") + '</span><div class="a9v2-meter"><i style="width:' + singleW + '%;background:var(--a9v2-warn)"></i></div><b>' + singleW + unit + "</b></div>" +
         '<div class="a9v2-stress-row"><span>' + (isEn ? "80/20 Barbell Resilience" : "80/20 哑铃净值韧性") + '</span><div class="a9v2-meter"><i style="width:' + barbellW + '%;background:var(--a9v2-green)"></i></div><b>' + barbellW + unit + "</b></div>" +
-        '<div class="a9v2-toy-legend"><span>' + (isEn ? "Survival Resilience Edge" : "哑铃抗回撤韧性差") + '</span><strong style="color:var(--a9v2-green)">' + (edge >= 0 ? "+" : "") + edge + unit + "</strong></div>" +
+        '<div class="a9v2-toy-legend"><span>' + esc(outLbl) + ' · ' + esc(readoutTxt) + '</span><strong style="color:var(--a9v2-green)">' + (isEn ? "Barbell Edge " : "哑铃韧性差 ") + (edge >= 0 ? "+" : "") + edge + unit + "</strong></div>" +
         "</div>"
       );
     }
 
-    // default: reservoir_flow (Precision Liquidity Tank Visualization with ticks & flow operators)
+    // default: reservoir_flow (Normalized factor gauges -> composite readout; zero misleading arithmetic operators)
     var h1 = Math.round(14 + s0 * 0.78);
     var h2 = Math.round(14 + s1 * 0.78);
     var hNet = Math.round(14 + p * 0.78);
+    var resLbl1 = pickAx((Array.isArray(ax) && ax[0]) || (ax && ax.left)) || s0Lbl;
+    var resLbl2 = pickAx((Array.isArray(ax) && ax[1]) || (ax && (ax.middle || ax.mid))) || s1Lbl;
+    var resLbl3 = pickAx((Array.isArray(ax) && ax[2]) || (ax && ax.right)) || outLbl;
     return (
       '<svg class="a9v2-svg" viewBox="0 0 420 150" aria-hidden="true">' +
       '<line x1="36" y1="22" x2="398" y2="22" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
       '<line x1="36" y1="68" x2="398" y2="68" stroke="var(--a9v2-border)" stroke-dasharray="3 3"/>' +
       '<line x1="36" y1="114" x2="398" y2="114" stroke="var(--a9v2-border-strong)" stroke-width="1.2"/>' +
-      '<text x="30" y="25" text-anchor="end" font-size="9" font-family="var(--font-mono)" fill="var(--a9v2-muted)">100%</text>' +
-      '<text x="30" y="71" text-anchor="end" font-size="9" font-family="var(--font-mono)" fill="var(--a9v2-muted)">50%</text>' +
-      '<text x="30" y="117" text-anchor="end" font-size="9" font-family="var(--font-mono)" fill="var(--a9v2-muted)">0%</text>' +
+      '<text x="30" y="25" text-anchor="end" font-size="9" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "High" : "高") + "</text>" +
+      '<text x="30" y="71" text-anchor="end" font-size="9" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "Mid" : "中") + "</text>" +
+      '<text x="30" y="117" text-anchor="end" font-size="9" font-family="var(--font-mono)" fill="var(--a9v2-muted)">' + (isEn ? "Low" : "低") + "</text>" +
       '<rect x="46" y="20" width="90" height="94" rx="8" fill="var(--a9v2-card)" stroke="var(--a9v2-border-strong)"/>' +
       '<rect x="49" y="' + (112 - h1) + '" width="84" height="' + h1 + '" rx="5" fill="var(--a9v2-accent)" opacity="0.9"/>' +
-      '<text x="91" y="14" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-accent)">' + Math.round(s0) + "%</text>" +
-      '<text x="155" y="72" text-anchor="middle" font-size="16" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-muted)">−</text>' +
+      '<text x="91" y="14" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-accent)">' + esc(v0Txt) + "</text>" +
+      '<path d="M150 62 L159 68 L150 74" fill="none" stroke="var(--a9v2-border-strong)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect x="174" y="20" width="90" height="94" rx="8" fill="var(--a9v2-card)" stroke="var(--a9v2-border-strong)"/>' +
       '<rect x="177" y="' + (112 - h2) + '" width="84" height="' + h2 + '" rx="5" fill="var(--a9v2-warn)" opacity="0.88"/>' +
-      '<text x="219" y="14" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-warn)">' + Math.round(s1) + "%</text>" +
-      '<text x="283" y="72" text-anchor="middle" font-size="16" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-muted)">=</text>' +
-      '<rect x="302" y="20" width="90" height="94" rx="8" fill="var(--a9v2-card)" stroke="var(--a9v2-green)"/>' +
-      '<rect x="305" y="' + (112 - hNet) + '" width="84" height="' + hNet + '" rx="5" fill="var(--a9v2-green)" opacity="0.92"/>' +
-      '<text x="347" y="14" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-green)">' + p + "%</text>" +
-      '<text x="91" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--a9v2-accent)">' + (isEn ? "Gross Supply" : "上游供给") + "</text>" +
-      '<text x="219" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--a9v2-warn)">' + (isEn ? "Drain / Lock" : "截留 / 抽水") + "</text>" +
-      '<text x="347" y="134" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--a9v2-green)">' + (isEn ? "Net Pool" : "市场活钱池") + "</text>" +
+      '<text x="219" y="14" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="var(--a9v2-warn)">' + esc(v1Txt) + "</text>" +
+      '<path d="M278 62 L287 68 L278 74" fill="none" stroke="var(--a9v2-border-strong)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="302" y="20" width="90" height="94" rx="8" fill="var(--a9v2-card)" stroke="' + toneStroke + '"/>' +
+      '<rect x="305" y="' + (112 - hNet) + '" width="84" height="' + hNet + '" rx="5" fill="' + toneStroke + '" opacity="0.92"/>' +
+      '<text x="347" y="14" text-anchor="middle" font-size="10" font-weight="700" font-family="var(--font-mono)" fill="' + toneStroke + '">' + esc(readoutTxt) + "</text>" +
+      '<text x="91" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="var(--a9v2-accent)">' + esc(resLbl1) + "</text>" +
+      '<text x="219" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="var(--a9v2-warn)">' + esc(resLbl2) + "</text>" +
+      '<text x="347" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="' + toneStroke + '">' + esc(resLbl3) + "</text>" +
       "</svg>"
     );
   }
@@ -756,13 +866,14 @@
 
     function updateVisual(noteText) {
       var r = evaluateToy(toy, values, locale);
-      stageEl.innerHTML = toyVisual(toy.archetype, r, values, sliders, locale);
+      stageEl.innerHTML = toyVisual(toy, r, values, sliders, locale);
       var badgeCls = r.tone === "warn" ? "a9v2-badge-warn" : r.tone === "ok" ? "a9v2-badge-ok" : "a9v2-badge-mid";
       var sep = isEn ? ": " : "：";
+      var meterBg = r.tone === "warn" ? "var(--a9v2-warn)" : r.tone === "ok" ? "var(--a9v2-green)" : "var(--a9v2-accent)";
       readoutEl.innerHTML =
-        '<div class="a9v2-readout-line"><strong>' + esc(toy.output_label || (isEn ? "Composite Signal" : "综合信号")) + sep + r.percent + " / 100</strong>" +
+        '<div class="a9v2-readout-line"><strong>' + esc(toy.output_label || (isEn ? "Composite Signal" : "综合信号")) + sep + esc(r.displayValue) + "</strong>" +
         '<span class="a9v2-tag ' + badgeCls + '">' + esc(r.state) + "</span></div>" +
-        '<div class="a9v2-meter"><i style="width:' + r.percent + '%"></i></div>';
+        '<div class="a9v2-meter"><i style="width:' + r.percent + "%;background:" + meterBg + '"></i></div>';
       sliders.forEach(function (s) {
         var b = root.querySelector('[data-val-for="' + s.id + '"]');
         if (b) b.textContent = String(values[s.id]) + (s.unit || "");
@@ -1753,6 +1864,7 @@
   var api = {
     computeNextSrs: computeNextSrs,
     evaluateToy: evaluateToy,
+    toyVisual: toyVisual,
     getDueCards: getDueCards,
     recordQuizMistake: recordQuizMistake,
     resolveQuizMistake: resolveQuizMistake,

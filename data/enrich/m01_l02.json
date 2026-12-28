@@ -70,7 +70,13 @@
         },
         "note": "危机后零利率叠加强复苏，曲线健康陡峭步入牛市；对比2007年则是倒挂后失业率飙升叠加紧急降息的牛陡杀机"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "短端利率 (2Y)",
+      "right": "长端利率 (10Y)",
+      "normal": "正斜率 / 扩张期",
+      "inverted": "倒挂 / 衰退预警"
+    }
   },
   "tldr_a9": {
     "hook": "倒挂是预警，转正叠加失业抬升才是发令枪",
@@ -81,11 +87,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "指标口径固定：10年期减2年期用FRED的T10Y2Y日度收盘，10年期减3个月用T10Y3M日度收盘；持续倒挂要求任一指标月平均低于0且连续至少3个月，并记录最深值。教学逻辑回归以未来12个月衰退概率为因变量、10年期减3个月利差百分点为自变量，概率等于1除以1加自然指数负的括号负0.85减1.01乘利差；训练样本为1960年1月至2019年12月月度数据，2020年以后只作样本外观察。该系数是教学近似，实盘前须用当时可得数据重新估计并公布标准误",
-        "样本外纪律：1966年信用紧缩、2019年短暂倒挂后疫情冲击和2022至2024年长倒挂后24个月内未出现美国衰退，说明误报、外部冲击和超长领先都真实存在；报告时必须分开统计真阳性、误报、漏报、领先月数中位数和四分位区间，不能只展示成功案例。持续倒挂时80%底仓内部股票不超过70%、临时现金至少10%，投机袖单列",
-        "利差由持续倒挂转正后，若3个月平均失业率较此前12个月最低3个月平均值上升至少0.5个百分点，或美联储已开始降息且失业率继续上升，则底仓内部股票降至50%、临时现金升至30%。长债对冲只用久期15至20年的高质量国债，底仓内部上限20%，并计入利率上升时久期乘收益率升幅的近似损失。重新入场要求10年期减2年期利差连续20个交易日高于50个基点且3个月平均失业率连续2个月不上升，随后每次恢复15个百分点；每次调仓成本假设0.10%，滑点假设0.05%"
+        "盯紧10Y-2Y与10Y-3M两条利差：任一指标月均连续3个月<0即判持续倒挂，并记录最深值；不要仅凭单日盘中倒挂或旧模型系数直接清仓。",
+        "样本外纪律：1966、2019与2022–2024的经验表明倒挂可提前1–2年甚至误报；持续倒挂期将80%底仓中股票压至≤70%、现金≥10%，不提前做空。",
+        "牛陡转正才亮红灯：倒挂后转正且3个月均失业率较年内低点升≥0.5个百分点（或降息伴随失业上行），股票降至50%、现金升至30%、长债≤20%；待利差>50bp满20日且失业连稳2月再分批回补。"
       ],
-      "metrics_threshold": "绿灯：10年期减2年期利差连续20个交易日高于50个基点且失业率稳定。黄灯：月平均利差连续3个月低于0。红灯：持续倒挂后转正，同时失业率触发上升0.5个百分点或降息与失业上升并存。盲测案例：2024年10月4日10年期减2年期利差约正5个基点，标普500收盘5751.07点；当时只知道倒挂刚结束、失业率尚未形成衰退确认，因此不把转正本身当崩盘信号。教学看跌期权到期日为2025年3月21日、行权价约5460点，标普500当日收盘5667.56点，高于行权价，期权到期作废；权利金预算上限为净值0.75%，该损失是防守成本而非模型失败的掩盖项。"
+      "metrics_threshold": "绿灯：10Y-2Y连续20日>50bp且失业率稳定。黄灯：月均利差连续3个月<0。红灯：持续倒挂后牛陡转正，叠加失业率升≥0.5%或降息伴失业上行；防守看跌预算单次≤0.75%净值。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓70%持有留现金",
-            "detail": "底仓70%持有留现金",
+            "detail": "倒挂期将核心股票压至70%并保留现金缓冲，既防衰退又不踏空末日逼空。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "不踏空也不满仓，纪律执行"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓跟随强势股",
-            "detail": "小仓跟随强势股",
+            "detail": "在失业率未抬头前用小额投机仓顺势跟随领涨股，紧贴止损且赔率≥3:1。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "逼空期顺势，止损贴身"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "重仓做空等崩盘",
-            "detail": "重仓做空等崩盘",
+            "detail": "看到曲线初倒挂便重仓做空大盘，忽视6–24个月领先滞后惨遭逼空止损。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "倒在黎明前，逼空先杀空头"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓降至60%增现金",
-            "detail": "底仓降至60%增现金",
+            "detail": "利差向零收敛且银行股走弱，提前将底仓降至60%并加厚现金防牛陡突变。",
             "return_pct": 3.0,
             "drawdown_pct": 3.0,
             "feedback": "转正临近先防守"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "买看跌期权保险",
-            "detail": "买看跌期权保险",
+            "detail": "用≤0.75%净值权利金买入虚值看跌期权，在波动仍便宜时提前买好伞。",
             "return_pct": 10.0,
             "drawdown_pct": 4.0,
             "feedback": "小成本博尾部暴跌"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓抄底银行股",
-            "detail": "满仓抄底银行股",
+            "detail": "错把银行净息差受挤压后的下跌当低估，满仓逆势抄底承接信贷收缩。",
             "return_pct": -10.0,
             "drawdown_pct": 15.0,
             "feedback": "息差倒挂引爆前接飞刀"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓50%加长债对冲",
-            "detail": "底仓50%加长债对冲",
+            "detail": "牛陡转正叠加降息与失业攀升，底仓降至50%并配≤20%长久期国债对冲。",
             "return_pct": 2.0,
             "drawdown_pct": 4.0,
             "feedback": "防守保住本金等机会"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "期权保险兑现离场",
-            "detail": "期权保险兑现离场",
+            "detail": "趁崩盘波动飙升分批兑现看跌期权盈利，将防线转化为后续低吸子弹。",
             "return_pct": 18.0,
             "drawdown_pct": 3.0,
             "feedback": "尾部赔率兑现，不恋战"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "逆势补仓摊成本",
-            "detail": "逆势补仓摊成本",
+            "detail": "在衰退正式落地、违约抬头时逆势补仓摊平，放大熊市主跌段净值回撤。",
             "return_pct": -16.0,
             "drawdown_pct": 24.0,
             "feedback": "衰退杀盈利，越补越套"
@@ -309,20 +315,20 @@
       "what_actually_happened": "倒挂降仓不空仓、转正真防守的哑铃纪律赢过情绪重仓。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "曲线周期守门人",
+          "diagnosis": "你在倒挂初现时保留七成底仓不踏空逼空，牛陡转正叠加失业抬头时迅速切向现金与长债防御。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "牛陡预警哑铃猎手",
+          "diagnosis": "你在倒挂期吃透末日轮上涨，并在利差归零前用低价看跌期权锁死衰退暴跌，攻防切换教科书级。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "过早做空/抄底赌徒",
+          "diagnosis": "你在初次倒挂时急于重仓做空遭逼空，又在信贷收紧时抄底银行股；记住倒挂预警、牛陡加失业才扣扳机。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "利差进阶交易员",
+          "diagnosis": "你识别出了收益率曲线信号，但在牛陡转正节点略显迟疑；将0.5%失业率触发线固化进清单可消除犹豫。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Post-crisis zero rates plus recovery create a healthy steep bull curve; by contrast, 2007 re-steepened alongside surging unemployment and emergency cuts"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Short End (2Y)",
+        "right": "Long End (10Y)",
+        "normal": "NORMAL SLOPE",
+        "inverted": "INVERTED WARNING"
+      }
     },
     "tldr_a9": {
       "hook": "Inversion is the warning; re-steepening with rising joblessness is the trigger.",
@@ -502,11 +514,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Fix the measurement rules: use FRED T10Y2Y daily closes for the 10-year minus 2-year spread and T10Y3M daily closes for the 10-year minus 3-month spread. Persistent inversion requires either monthly-average spread below zero for at least three consecutive months, with the deepest value recorded. The teaching logistic model estimates recession probability over the next 12 months from the 10-year minus 3-month spread in percentage points as 1 divided by 1 plus the exponential of minus the quantity negative 0.85 minus 1.01 times spread. Its training sample is monthly data from January 1960 through December 2019, with 2020 onward reserved for out-of-sample observation; coefficients are a teaching approximation and must be re-estimated with data available at decision time, with standard errors disclosed, before live use",
-          "Apply out-of-sample discipline: the 1966 credit crunch, the brief 2019 inversion followed by a pandemic shock, and the long 2022 to 2024 inversion without a United States recession within 24 months show that false positives, external shocks, and very long leads are real. Report true positives, false positives, misses, median lead time, and interquartile lead-time range separately instead of showcasing only successes. During persistent inversion, cap equities at 70% inside the 80% core, hold at least 10% temporary cash, and keep the speculative sleeve separate",
-          "After persistent inversion turns positive, cut equities inside the core to 50% and raise temporary cash to 30% only if the three-month average unemployment rate has risen at least 0.5 percentage point from its lowest prior 12-month three-month average, or the Federal Reserve has begun cutting while unemployment keeps rising. Long-bond hedges use high-quality government bonds with duration of 15 to 20 years, capped at 20% inside the core, with approximate loss equal to duration times yield increase. Re-enter only after the 10-year minus 2-year spread stays above 50 basis points for 20 consecutive sessions and the three-month average unemployment rate does not rise for two consecutive months, restoring 15 percentage points at a time. Assume 0.10% transaction cost and 0.05% slippage per rebalance"
+          "Track both 10Y-2Y and 10Y-3M spreads: classify sustained inversion only when either monthly average stays below 0 for 3 consecutive months; never liquidate on a single intraday dip.",
+          "Respect lead-time variance: episodes in 1966, 2019, and 2022–2024 prove inversions can lead by 12–24 months or false-fire. Cap core equities at 70% with at least 10% cash during inversion; do not short on inversion alone.",
+          "Trigger defense on bull-steepening un-inversion: if spreads turn positive while 3-month unemployment rises at least 0.50% off its 12-month low (or rate cuts coincide with rising unemployment), cut equities to 50%, raise cash to 30%, and cap long bonds at 20%. Scale back only after 10Y-2Y stays above 50 bps for 20 sessions with stable unemployment."
         ],
-        "metrics_threshold": "Green: 10-year minus 2-year spread above 50 basis points for 20 consecutive sessions with stable unemployment. Yellow: monthly-average spread below zero for three consecutive months. Red: re-steepening after persistent inversion together with a 0.5-percentage-point unemployment trigger, or rate cuts alongside rising unemployment. Blind case: on October 4, 2024, the 10-year minus 2-year spread was about plus 5 basis points and the S&P 500 closed at 5,751.07. At that date inversion had only just ended and unemployment had not confirmed recession, so re-steepening alone was not treated as a crash signal. A teaching put expiring March 21, 2025 with strike near 5,460 expired worthless because the S&P 500 closed at 5,667.56 that day; the premium budget cap was 0.75% of net worth, recorded openly as defense cost rather than hidden model failure."
+        "metrics_threshold": "Green: 10Y-2Y > 50 bps for 20 straight sessions with stable unemployment. Yellow: monthly average spread < 0 for 3 months. Red: post-inversion un-inversion plus >=0.50% unemployment rise or cuts with rising unemployment; cap protective put spend at 0.75% of net worth per roll."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold 70% core, keep cash",
-              "detail": "Hold 70% core, keep cash",
+              "detail": "Trim core equities to 70% with cash ready—respecting the inversion warning without missing a late melt-up.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "You stayed invested without going all-in"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small long in market leaders",
-              "detail": "Small long in market leaders",
+              "detail": "Ride leading stocks with a small speculative slice and tight stop while unemployment stays calm.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "You rode the squeeze with a tight stop"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy short waiting for collapse",
-              "detail": "Heavy short waiting for collapse",
+              "detail": "Short aggressively on first inversion, ignoring the 6–24 month lead time and getting squeezed out.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "The squeeze killed shorts before any crash"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Cut core to 60%, raise cash",
-              "detail": "Cut core to 60%, raise cash",
+              "detail": "As the spread climbs toward zero and banks weaken, trim core to 60% and build cash ahead of un-inversion.",
               "return_pct": 3.0,
               "drawdown_pct": 3.0,
               "feedback": "You defended before re-steepening completed"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Buy put-option insurance",
-              "detail": "Buy put-option insurance",
+              "detail": "Spend <=0.75% of net worth on OTM protective puts while volatility is still reasonably priced.",
               "return_pct": 10.0,
               "drawdown_pct": 4.0,
               "feedback": "Cheap tail protection with asymmetric payoff"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "All-in dip-buying bank stocks",
-              "detail": "All-in dip-buying bank stocks",
+              "detail": "Mistake margin-squeezed bank selloffs for bargains and go all-in right before credit tightens.",
               "return_pct": -10.0,
               "drawdown_pct": 15.0,
               "feedback": "You caught the knife as margins inverted"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "50% core plus long-bond hedge",
-              "detail": "50% core plus long-bond hedge",
+              "detail": "With bull-steepening, cuts, and rising joblessness aligned, cut core to 50% and add <=20% long-bond hedge.",
               "return_pct": 2.0,
               "drawdown_pct": 4.0,
               "feedback": "Defense preserved capital for later opportunities"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Cash in put insurance and exit",
-              "detail": "Cash in put insurance and exit",
+              "detail": "Monetize deep-in-the-money puts into the panic spike, converting crash protection into dry powder.",
               "return_pct": 18.0,
               "drawdown_pct": 3.0,
               "feedback": "Tail payoff realized without overstaying"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Average down against recession",
-              "detail": "Average down against recession",
+              "detail": "Average down into an unfolding recession and widening credit defaults, magnifying bear-market drawdown.",
               "return_pct": -16.0,
               "drawdown_pct": 24.0,
               "feedback": "Recession crushed earnings and trapped more capital"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Barbell discipline that trimmed on inversion and defended on re-steepening beat emotional sizing.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Yield-Curve Gatekeeper",
+            "diagnosis": "You stayed 70% invested through the late-cycle melt-up and pivoted into cash and long bonds once bull-steepening met rising unemployment."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You rode late-cycle leaders during inversion, then bought cheap puts ahead of un-inversion to turn crash panic into dry powder."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Premature-Crash Gambler",
+            "diagnosis": "Shorting first inversion got you squeezed and dip-buying banks into tightening hurt; wait for un-inversion plus rising joblessness."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Cycle Trader",
+            "diagnosis": "You read the curve direction well, though timing lagged on un-inversion; pair the spread with the 0.50% unemployment trigger."
           }
         }
       }
@@ -796,14 +808,14 @@
       },
       {
         "id": "m01_l02_fc2",
-        "front": "Spread turns positive and cuts begin. Meaning?",
+        "front": "The 10Y-2Y spread turns positive again as the Fed starts cutting. What does that signal?",
         "back_answer": "Recession starting gun. Crash odds jump.",
         "back_mnemonic": "Inversion warns, re-steepening storms",
         "back_action": "Cut core to 50%, add hedges"
       },
       {
         "id": "m01_l02_fc3",
-        "front": "Inverted for 14 months. Prepare what?",
+        "front": "The yield curve has stayed inverted for 14 months. How should you prepare?",
         "back_answer": "Recession window is near. Raise cash and long bonds.",
         "back_mnemonic": "Inversion warns, re-steepening storms",
         "back_action": "Gradually add long-bond hedge exposure"

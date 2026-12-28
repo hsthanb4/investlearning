@@ -70,7 +70,12 @@
         },
         "note": "利润全填设备，价值力约13分"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "ROIC 赚取效率",
+      "middle": "再投资资本消耗",
+      "right": "自由现金创造力"
+    }
   },
   "tldr_a9": {
     "hook": "宁要合理价买卓越，不要便宜买平庸",
@@ -81,9 +86,9 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "先做投入资本勾稽再算五年15%规则：经营投入资本=含非控股权益的总权益+有息债务+经营与融资租赁负债+税后养老金缺口-超额现金-非经营投资+资本化研发及其他内部无形资产净额；商誉与收购无形资产保留在含商誉口径、单列剔除后的经营口径，收购型公司两口径都看。平均投入资本=(期初+期末)/2，季节性强或年内大额并购时改用季度平均并披露。周期股用完整周期中位数且低谷年ROIC仍须高于WACC；调整后五年ROIC中位数≥15%才入围",
-        "WACC输入必须可复算：无风险利率取本币10年期国债收益率，贝塔取2至5年周度或月度对宽基指数回归并说明是否调整，市场风险溢价基准取4%-6%，税后债务成本=边际税前借款利率×(1-边际税率)，权重用目标市值资本结构，国家与规模调整单列且默认不叠加。敏感性至少重算无风险利率±1个百分点、贝塔±0.2、市场风险溢价±1个百分点、税后债务成本±1个百分点、股权权重±10个百分点。按利差分档：ROIC-WACC<0个百分点剔除或卖出；0-3个百分点只观察、上限2%；3-5个百分点精选入底仓、单股上限5%；>5个百分点且护城河耐久者为核心候选、单股上限10%，仍须通过估值关",
-        "区分平均与增量回报：增量ROIC=(期末NOPAT-期初NOPAT)/(期末投入资本-期初投入资本)，优先看3至5年窗口；再投资率=净投资/NOPAT，可持续增速≈再投资率×增量ROIC。增量ROIC低于WACC时增长毁损价值，即使历史平均ROIC仍高也降权。三年平均资本开支/经营现金流>70%时目标仓位减半，>90%时不入底仓、已有仓位上限2%；自由现金流转换率连续两年≥0.8才恢复正常权重"
+        "先做投入资本勾稽再算五年15%规则：经营投入资本=总权益+有息债务+租赁负债+养老金缺口-超额现金-非经营投资+资本化研发净额；商誉含/剔两口径并看，周期股须看完整周期中位数且低谷年ROIC>WACC，五年中位数≥15%入围。",
+        "按ROIC-WACC价值创造利差分档定仓：WACC以本币10Y国债、2–5年贝塔与4%–6%风险溢价估算，并做±1%敏感性校验；利差<0剔除，0–3%观察（≤2%），3–5%精选（≤5%），>5%且敏感性不反转的核心护城河单股上限10%。",
+        "区分平均与增量回报：增量ROIC=ΔNOPAT÷Δ投入资本（看3–5年窗），若增量ROIC<WACC则扩张毁损价值须立即降权；三年平均资本开支/经营现金流>70%仓位减半、>90%不入底仓，待现金转换率连两年≥0.8再恢复。"
       ],
       "metrics_threshold": "红灯：ROIC-WACC<0个百分点或增量ROIC<WACC，剔除或卖出。黄灯：利差0-3个百分点，观察且上限2%。浅绿：利差3-5个百分点，精选持有且单股上限5%。绿灯：利差>5个百分点、调整后五年ROIC中位数≥15%、低谷年ROIC>WACC且增量ROIC>WACC，核心候选且单股上限10%。所有分档须在WACC敏感性区间内方向不反转，否则降一档。"
     },
@@ -172,7 +177,7 @@
             "id": "A",
             "style": "core",
             "label": "合理价买糖果商",
-            "detail": "合理价买糖果商",
+            "detail": "以合理估值买入ROIC>60%且具提价权的品牌护城河，作为80%核心复利底座。",
             "return_pct": 8.0,
             "drawdown_pct": 2.0,
             "feedback": "卓越生意复利，底仓首选"
@@ -181,7 +186,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓试纺织厂反弹",
-            "detail": "小仓试纺织厂反弹",
+            "detail": "只用极小投机仓博弈低估纺织厂的短期估值修复，严设1.5%止损且绝不恋战。",
             "return_pct": 3.0,
             "drawdown_pct": 5.0,
             "feedback": "烟蒂最后一口，风险自担"
@@ -190,7 +195,7 @@
             "id": "C",
             "style": "degen",
             "label": "重仓便宜纺织厂",
-            "detail": "重仓便宜纺织厂",
+            "detail": "被低市净率诱惑重仓ROIC常年低于WACC的平庸重资产，陷入漫长价值毁灭。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "利润全填机器，越投越亏"
@@ -223,7 +228,7 @@
             "id": "A",
             "style": "core",
             "label": "加仓现金奶牛",
-            "detail": "加仓现金奶牛",
+            "detail": "糖果商增量ROIC持续远超WACC且资本开支极低，按分档上限加码至核心重仓。",
             "return_pct": 12.0,
             "drawdown_pct": 2.0,
             "feedback": "泉眼越涌越旺"
@@ -232,7 +237,7 @@
             "id": "B",
             "style": "barbell",
             "label": "埋伏护城河修复股",
-            "detail": "埋伏护城河修复股",
+            "detail": "在投机袖套筛选护城河未损但短期遇错杀的高ROIC标的，赔率≥3:1才出手。",
             "return_pct": 10.0,
             "drawdown_pct": 4.0,
             "feedback": "效率拐点未定价赔率佳"
@@ -241,7 +246,7 @@
             "id": "C",
             "style": "degen",
             "label": "给纺织厂追加投资",
-            "detail": "给纺织厂追加投资",
+            "detail": "持续向ROIC低于资本成本的旧纺织厂追加资本开支，扩张越猛价值毁灭越快。",
             "return_pct": -15.0,
             "drawdown_pct": 20.0,
             "feedback": "漏桶越填越漏"
@@ -274,7 +279,7 @@
             "id": "A",
             "style": "core",
             "label": "持有奶牛收现金",
-            "detail": "持有奶牛收现金",
+            "detail": "坚定长期持有高ROIC现金奶牛，让低再投资复利滚雪球，不因小幅波动早卖。",
             "return_pct": 15.0,
             "drawdown_pct": 1.0,
             "feedback": "护城河复利半世纪"
@@ -283,7 +288,7 @@
             "id": "B",
             "style": "barbell",
             "label": "用奶牛现金投新机会",
-            "detail": "用奶牛现金投新机会",
+            "detail": "把糖果商源源不断派发的自由现金流，配置到新的高ROIC非对称机会中。",
             "return_pct": 18.0,
             "drawdown_pct": 3.0,
             "feedback": "现金输送弹药"
@@ -292,7 +297,7 @@
             "id": "C",
             "style": "degen",
             "label": "继续捡便宜烟蒂",
-            "detail": "继续捡便宜烟蒂",
+            "detail": "迷恋表面低PB继续捡平庸烟蒂，把时间复利耗死在低效率资本黑洞里。",
             "return_pct": -18.0,
             "drawdown_pct": 25.0,
             "feedback": "便宜烂生意是坑"
@@ -309,20 +314,20 @@
       "what_actually_happened": "合理价买卓越，赢过便宜买平庸。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "护城河复利守门人",
+          "diagnosis": "你拒绝便宜却毁灭价值的纺织厂，以合理价位重仓高ROIC低再投资现金奶牛，让时间替你复利。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "ROIC哑铃猎手",
+          "diagnosis": "核心仓死守提价权与高增量ROIC现金奶牛，再用源源不断现金流布局护城河错杀机会，复利斜率极陡。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "低PB平庸陷阱赌徒",
+          "diagnosis": "你贪图表面便宜重仓ROIC<WACC的重资产还不断追加投入；记住增量ROIC低于资本成本时，扩张越猛亏得越惨。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "价值创造进阶者",
+          "diagnosis": "你看懂了好生意的提价护城河，但偶尔仍被低市净率平庸股吸引；用ROIC-WACC>5%分档规则即可锁死质量。"
         }
       }
     }
@@ -491,7 +496,12 @@
           },
           "note": "Profits all fed equipment, value power near 13"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "ROIC Efficiency",
+        "middle": "Reinvestment Drain",
+        "right": "Value Creation"
+      }
     },
     "tldr_a9": {
       "hook": "Fair price for excellence beats cheap price for mediocrity.",
@@ -502,9 +512,9 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Reconcile invested capital before applying the five-year 15% rule: operating invested capital = total equity including noncontrolling interests + interest-bearing debt + operating and finance lease liabilities + after-tax pension deficits - excess cash - non-operating investments + capitalized research and other internally generated intangibles net of amortization. Keep goodwill and acquired intangibles in the including-goodwill measure and show an excluding-goodwill operating measure separately; review both for acquisitive companies. Average invested capital is beginning plus ending capital divided by two, replaced by a quarterly average and disclosed when seasonality or a large in-year acquisition distorts year-end capital. For cyclicals use the full-cycle median and require trough-year ROIC above WACC; qualify only when adjusted five-year median ROIC is at least 15%",
-          "Make every WACC input reproducible: risk-free rate from the local-currency 10-year government bond yield; beta from two to five years of weekly or monthly returns against a broad index, stating whether it is adjusted; base market risk premium of 4%-6%; after-tax debt cost equal to marginal pre-tax borrowing rate x (1 - marginal tax rate); target market-value capital-structure weights; and country or size adjustments disclosed separately rather than stacked by default. Rerun sensitivity for risk-free rate plus and minus 1 percentage point, beta plus and minus 0.2, market risk premium plus and minus 1 percentage point, after-tax debt cost plus and minus 1 percentage point, and equity weight plus and minus 10 percentage points. Then act on the spread: ROIC minus WACC below 0 percentage points means exclude or sell; 0-3 points means watch only with a 2% cap; 3-5 points means selective core eligibility with a 5% single-stock cap; above 5 points with a durable moat means core candidate with a 10% cap, still subject to valuation",
-          "Separate average from incremental returns: incremental ROIC = (ending NOPAT - beginning NOPAT) / (ending invested capital - beginning invested capital), preferably over three to five years; reinvestment rate = net investment / NOPAT and sustainable growth is approximately reinvestment rate x incremental ROIC. When incremental ROIC is below WACC, growth destroys value and the position is downweighted even if historical average ROIC remains high. When three-year average capital expenditure / operating cash flow exceeds 70%, halve the target weight; above 90%, exclude from the core and cap any existing position at 2%. Restore normal weight only after free-cash-flow conversion reaches at least 0.8 for two consecutive years"
+          "Reconcile invested capital before applying the 5-year 15% ROIC rule: sum equity, debt, leases, and pension deficits, minus excess cash and non-operating investments, plus capitalized R&D. Track both with- and ex-goodwill ROIC; require 5-year median >=15% and trough ROIC > WACC for cyclicals.",
+          "Tier position size by the ROIC-minus-WACC spread after +/-1% WACC sensitivity checks: exclude <0%, watch 0%–3% (max 2%), hold selective 3%–5% (max 5%), and cap durable >5% moat leaders at 10% of net worth—downgrading one tier if sensitivity flips the sign.",
+          "Separate average from incremental ROIC (3–5 year delta NOPAT / delta invested capital): trim whenever incremental ROIC falls below WACC. Halve target weight if 3-year capex/OCF exceeds 70%, and exclude above 90% until FCF conversion holds >=0.80 for two years."
         ],
         "metrics_threshold": "Red: ROIC minus WACC below 0 percentage points or incremental ROIC below WACC; exclude or sell. Amber: spread of 0-3 points; watch only with a 2% cap. Light green: spread of 3-5 points; selective holding with a 5% single-stock cap. Green: spread above 5 points, adjusted five-year median ROIC at least 15%, trough-year ROIC above WACC, and incremental ROIC above WACC; core candidate with a 10% single-stock cap. Downgrade one band whenever the conclusion reverses inside the WACC sensitivity range."
       },
@@ -593,7 +603,7 @@
               "id": "A",
               "style": "core",
               "label": "Buy candy maker at fair price",
-              "detail": "Buy candy maker at fair price",
+              "detail": "Pay a fair price for a >60% ROIC brand moat with proven pricing power as an anchor inside the 80% core.",
               "return_pct": 8.0,
               "drawdown_pct": 2.0,
               "feedback": "Excellent business compounds; core first choice"
@@ -602,7 +612,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small textile rebound try",
-              "detail": "Small textile rebound try",
+              "detail": "Risk only a tiny speculative slice on a short-term textile bounce with a strict 1.5% stop.",
               "return_pct": 3.0,
               "drawdown_pct": 5.0,
               "feedback": "Last puff of cigar butt, risk your own"
@@ -611,7 +621,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy cheap textile mill",
-              "detail": "Heavy cheap textile mill",
+              "detail": "Load up on a cheap-looking textile mill whose ROIC chronically lags WACC, locking in value destruction.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Profits fed machines; more invested, more lost"
@@ -644,7 +654,7 @@
               "id": "A",
               "style": "core",
               "label": "Add to cash cow",
-              "detail": "Add to cash cow",
+              "detail": "Scale the confectionery compounder up toward the 10% core tier as incremental ROIC stays far above WACC.",
               "return_pct": 12.0,
               "drawdown_pct": 2.0,
               "feedback": "Spring flows stronger and stronger"
@@ -653,7 +663,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Position in moat-repair stocks",
-              "detail": "Position in moat-repair stocks",
+              "detail": "Hunt temporarily discounted wide-moat franchises in the speculative sleeve only when payoff clears 3:1.",
               "return_pct": 10.0,
               "drawdown_pct": 4.0,
               "feedback": "Unpriced efficiency inflection, favorable odds"
@@ -662,7 +672,7 @@
               "id": "C",
               "style": "degen",
               "label": "Add investment to textile mill",
-              "detail": "Add investment to textile mill",
+              "detail": "Pour fresh capital into a sub-WACC factory where every dollar reinvested destroys shareholder value.",
               "return_pct": -15.0,
               "drawdown_pct": 20.0,
               "feedback": "Leaky bucket leaks more as you fill"
@@ -695,7 +705,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold cow, collect cash",
-              "detail": "Hold cow, collect cash",
+              "detail": "Hold the low-capex cash cow for decades, letting high incremental returns compound uninterrupted.",
               "return_pct": 15.0,
               "drawdown_pct": 1.0,
               "feedback": "Moat compounding for half a century"
@@ -704,7 +714,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Fund new chances with cow cash",
-              "detail": "Fund new chances with cow cash",
+              "detail": "Redeploy the franchise's surplus free cash flow into new asymmetric, high-ROIC opportunities.",
               "return_pct": 18.0,
               "drawdown_pct": 3.0,
               "feedback": "Cash delivers ammunition"
@@ -713,7 +723,7 @@
               "id": "C",
               "style": "degen",
               "label": "Keep picking cheap cigar butts",
-              "detail": "Keep picking cheap cigar butts",
+              "detail": "Keep chasing low-P/B mediocre businesses, wasting decades of compounding inside capital traps.",
               "return_pct": -18.0,
               "drawdown_pct": 25.0,
               "feedback": "Cheap bad business is a trap"
@@ -730,20 +740,20 @@
         "what_actually_happened": "Fair price for excellence beat cheap price for mediocrity.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Moat-Compounding Gatekeeper",
+            "diagnosis": "You passed on the cheap value-destroying textile mill and anchored your core in a high-ROIC, pricing-power cash cow."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You compounded core wealth inside a durable >60% ROIC franchise while redeploying its surplus cash into moat-repair opportunities."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Cheap-Asset Trap Gambler",
+            "diagnosis": "Loading up on a sub-WACC capital sink and funding more expansion destroyed value; demand ROIC > WACC before buying."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Quality Investor",
+            "diagnosis": "You appreciate pricing power yet still flirt with low-P/B mediocrity; tie core weights strictly to ROIC-minus-WACC tiers."
           }
         }
       }
@@ -751,7 +761,7 @@
     "quiz": [
       {
         "id": "m03_l03_q1",
-        "scenario": "ROIC below capital cost, expansion does what?",
+        "scenario": "When ROIC sits below the cost of capital (WACC), what does aggressive expansion do to shareholders?",
         "options": [
           "Creates value",
           "Destroys value",
@@ -763,7 +773,7 @@
       },
       {
         "id": "m03_l03_q2",
-        "scenario": "Cash cow characteristics are what?",
+        "scenario": "Which financial traits define a genuine cash-cow business?",
         "options": [
           "High spending, low efficiency",
           "High efficiency, low reinvestment",
@@ -775,7 +785,7 @@
       },
       {
         "id": "m03_l03_q3",
-        "scenario": "Volume holding after price hikes signals what?",
+        "scenario": "What does steady unit volume after consecutive price hikes signal?",
         "options": [
           "Good luck",
           "Pricing-power moat",
@@ -789,21 +799,21 @@
     "flashcards": [
       {
         "id": "m03_l03_fc1",
-        "front": "Cheap company, ROIC below interest cost. Pick it?",
+        "front": "A stock looks statistically cheap, but its ROIC sits below its debt cost. Should you buy it?",
         "back_answer": "No. Bad business is a value trap.",
         "back_mnemonic": "Cheap bad business is a trap",
         "back_action": "Exclude ROIC below WACC from core"
       },
       {
         "id": "m03_l03_fc2",
-        "front": "Expensive company raises prices yearly, volume holds. Expensive?",
+        "front": "A high-multiple company raises prices every year without losing volume. Is it necessarily overvalued?",
         "back_answer": "No. Pricing power is the moat.",
         "back_mnemonic": "Fair-priced great business is gold",
         "back_action": "Scale into core at fair valuation"
       },
       {
         "id": "m03_l03_fc3",
-        "front": "Revenue exploding, ROIC below capital cost. Chase?",
+        "front": "Revenue is surging, yet ROIC remains below WACC. Should you chase the growth?",
         "back_answer": "No. Growth is destroying value.",
         "back_mnemonic": "More expansion, more destruction",
         "back_action": "Exclude from core and speculation alike"

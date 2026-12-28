@@ -70,7 +70,13 @@
         },
         "note": "租金归零封顶，收益被行权价锁住不穿仓"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "标的涨跌幅",
+      "right": "剩余到期天数",
+      "normal": "Theta 稳态收租",
+      "inverted": "Gamma 穿透风险"
+    }
   },
   "tldr_a9": {
     "hook": "卖方赚时间的钱，买方赌方向的钱。",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "卖虚值备兑认购收租",
-            "detail": "卖虚值备兑认购收租",
+            "detail": "用100%现货打底卖出30–45天、Delta 0.20–0.30虚值认购，在横盘市稳步增厚权利金缓冲。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "现货打底收时间租金"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓卖认沽等接货",
-            "detail": "小仓卖认沽等接货",
+            "detail": "预留全额行权现金在想买的价位小仓卖现金担保认沽，不跌收租、跌了折价接好股。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "备足现金才敢接货收租"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "裸卖认购加倍收租",
-            "detail": "裸卖认购加倍收租",
+            "detail": "手中无现货却贪心加倍裸卖认购收租，把潜在亏损敞口放大到理论上无上限。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "无现货暴涨即穿仓"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "继续备兑不恐慌平仓",
-            "detail": "继续备兑不恐慌平仓",
+            "detail": "波动跳升推高Vega租金，现货全覆盖下安心持有既有备兑，不因小跌恐慌平仓。",
             "return_pct": 4.0,
             "drawdown_pct": 4.0,
             "feedback": "高租金补偿小跌"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓卖虚值认沽收高租",
-            "detail": "小仓卖虚值认沽收高租",
+            "detail": "恐慌推升IV排名≥50%时，在备足全额现金前提下小仓卖虚值认沽收取更丰厚权利金。",
             "return_pct": 11.0,
             "drawdown_pct": 6.0,
             "feedback": "恐慌时租金最肥"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "重仓买认沽追恐慌",
-            "detail": "重仓买认沽追恐慌",
+            "detail": "在恐慌情绪顶点重仓追买贵认沽，若股价横盘每天都要承受沉重Theta时间价值流血。",
             "return_pct": -10.0,
             "drawdown_pct": 16.0,
             "feedback": "高价买保Theta天天掉血"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "接受行权落袋租金",
-            "detail": "接受行权落袋租金",
+            "detail": "股价暴涨30%冲破行权价，按纪律坦然接受行权，稳稳落袋涨幅加全部权利金。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
             "feedback": "封顶但稳赚租金加涨幅"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "止盈后换低估标的收租",
-            "detail": "止盈后换低估标的收租",
+            "detail": "行权止盈后按规则轮动到估值更便宜、隐波达标的下一个蓝筹标的继续备兑收租。",
             "return_pct": 16.0,
             "drawdown_pct": 7.0,
             "feedback": "轮动收租不停歇"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "追高买回认购赌更高",
-            "detail": "追高买回认购赌更高",
+            "detail": "后悔卖飞情绪化高价买回认购赌更高，不仅吐光租金还可能追在短线最高点。",
             "return_pct": -9.0,
             "drawdown_pct": 20.0,
             "feedback": "情绪追高把租金吐回"
@@ -309,20 +315,20 @@
       "what_actually_happened": "有现货备兑收租稳赚时间钱，裸卖与追高终被尾部吞没。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "备兑收租守门人",
+          "diagnosis": "你坚持100%现货覆盖卖虚值认购，横盘与恐慌期稳收时间租金，暴涨穿行权价坦然接受行权不追高。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "希腊字母哑铃猎手",
+          "diagnosis": "底仓靠现货备兑增厚收益，投机袖套在备足全额现金下逢恐慌卖虚值认沽接货或轮动收租，零裸卖零穿仓。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "裸卖追高爆仓赌徒",
+          "diagnosis": "无现货加倍裸卖认购、恐慌顶点重仓买贵认沽掉Theta血、暴涨还情绪追买认购；永远记住无现货绝不裸卖。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "期权卖方进阶者",
+          "diagnosis": "你懂得备兑收租的护城河，但在滚动节奏与被行权心态上略有波动；严守30–45天开仓、21天滚动或50%止盈。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Rent capped to zero; gains locked at strike, no blowup"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Underlying Move",
+        "right": "Days to Expiry",
+        "normal": "STEADY THETA RENT",
+        "inverted": "GAMMA BREACH"
+      }
     },
     "tldr_a9": {
       "hook": "Sellers earn time money; buyers bet direction money.",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Sell out-of-the-money covered calls",
-              "detail": "Sell out-of-the-money covered calls",
+              "detail": "Sell 30–45 DTE, 0.20–0.30 Delta calls against 100% owned core shares to harvest steady sideways premium.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Stock-backed time rent collected",
@@ -603,7 +615,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small put selling to buy dip",
-              "detail": "Small put selling to buy dip",
+              "detail": "Sell small cash-secured puts at your target entry price with full cash reserved—collect credit or buy shares cheaper.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Full cash ready before collecting rent",
@@ -613,7 +625,7 @@
               "id": "C",
               "style": "degen",
               "label": "Naked sell calls, double rent",
-              "detail": "Naked sell calls, double rent",
+              "detail": "Double down on naked calls without owning shares, exposing the account to uncapped upside blowup.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "No stock; a rally blows you up",
@@ -647,7 +659,7 @@
               "id": "A",
               "style": "core",
               "label": "Keep covered calls, no panic close",
-              "detail": "Keep covered calls, no panic close",
+              "detail": "Hold stock-backed covered calls calmly through a 5% dip as richer panic premiums cushion the core.",
               "return_pct": 4.0,
               "drawdown_pct": 4.0,
               "feedback": "Rich rent offsets the small dip",
@@ -657,7 +669,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small out-of-the-money put selling",
-              "detail": "Small out-of-the-money put selling",
+              "detail": "Sell small cash-secured OTM puts when IV rank exceeds 50% and stress loss stays within 1.5% of net worth.",
               "return_pct": 11.0,
               "drawdown_pct": 6.0,
               "feedback": "Panic rent is fattest",
@@ -667,7 +679,7 @@
               "id": "C",
               "style": "degen",
               "label": "Heavy put buying chasing panic",
-              "detail": "Heavy put buying chasing panic",
+              "detail": "Chase expensive puts heavily at peak panic, bleeding daily Theta decay if the drop stalls.",
               "return_pct": -10.0,
               "drawdown_pct": 16.0,
               "feedback": "Dear insurance; Theta bleeds daily",
@@ -701,7 +713,7 @@
               "id": "A",
               "style": "core",
               "label": "Accept assignment, bank the rent",
-              "detail": "Accept assignment, bank the rent",
+              "detail": "Accept assignment cleanly as shares rally 30% past the strike, banking both the move to strike and all premium.",
               "return_pct": 8.0,
               "drawdown_pct": 5.0,
               "feedback": "Capped, but rent plus gains banked",
@@ -711,7 +723,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Take profit, rotate to cheap names",
-              "detail": "Take profit, rotate to cheap names",
+              "detail": "Rotate proceeds after assignment into the next attractively valued blue chip meeting covered-call gates.",
               "return_pct": 16.0,
               "drawdown_pct": 7.0,
               "feedback": "Rent rotation never stops",
@@ -721,7 +733,7 @@
               "id": "C",
               "style": "degen",
               "label": "Chase buying back calls for more",
-              "detail": "Chase buying back calls for more",
+              "detail": "Buy back short calls emotionally at inflated prices to chase higher, giving back rent and risking a top-tick reversal.",
               "return_pct": -9.0,
               "drawdown_pct": 20.0,
               "feedback": "Emotional chasing returns the rent",
@@ -739,20 +751,20 @@
         "what_actually_happened": "Stock-backed covered rent earns time money; naked selling and chasing get swallowed by tails.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock-steady and core discipline carried you through turbulence; add small convexity at high-conviction turns to steepen compounding."
+            "title": "Covered-Call Gatekeeper",
+            "diagnosis": "You sold OTM calls only against 100% owned stock, harvested time decay calmly, and accepted capped assignment without chasing."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "80% core guards compounding, 20% high-payoff speculation caps single-trade loss; you survived volatility and captured asymmetric payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "Core covered calls paired with fully cash-secured panic puts turned Theta and Vega into disciplined, blowup-free yield."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and heavy sizing blew up drawdown; set a hard single-trade stop of <=1.5% of net value before attacking again."
+            "title": "Naked-Option Gambler",
+            "diagnosis": "Selling naked calls, chasing panic puts into Theta bleed, and buying back breached calls invited uncapped blowup."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense both present but rhythm wavers; hard-code entry and exit thresholds in a quantitative checklist to smooth the equity curve."
+            "title": "Developing Income Strategist",
+            "diagnosis": "You respect full stock coverage, though roll timing wavered; enforce 30–45 DTE entries, 50% profit-takes, and 21 DTE rolls."
           }
         }
       }

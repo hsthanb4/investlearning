@@ -70,7 +70,11 @@
         },
         "note": "缩量回踩不破再起，风险约10分"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "突破后回落强度",
+      "right": "订单块回踩确认"
+    }
   },
   "tldr_a9": {
     "hook": "阻力上方是猎场，不是起跑线",
@@ -85,7 +89,7 @@
         "首次回踩才考虑加仓：20根日线内价格回到订单块实体区间上半部，连续两日收盘不低于区间下沿，且回踩量低于突破日量；订单块下沿为位移前最后一根下跌日线开盘与收盘的较低者，上沿为较高者",
         "收盘跌回摆动高点下方0.25倍ATR14，或收盘跌破订单块下沿减0.10倍ATR14，底仓退出；K线形态不能证明机构意图、未成交订单或止损池，底仓决策仍须服从趋势与基本面规则。0.10、1.5、0.25倍ATR14都只是起始参数，须看敏感性平台而非单点最优"
       ],
-      "metrics_threshold": "绿灯：日线收盘站稳摆动高点加0.25倍ATR14、量能至少1.5倍且首次回踩守住订单块。黄灯：影线扫过前高但2根日线内收回，或回踩量能不降，只观察。红灯：收盘跌回前高下方0.25倍ATR14或跌破订单块下沿减0.10倍ATR14。真实市场样本外验证协议（完成并公布结果前，下方合成盲测仅作代码检查、不是收益证据）：股票池用时点成分且含退市股的流动性股票与ETF，并另测股指期货、外汇与主流加密资产；按牛市、熊市、震荡及高低波动分层，滚动前推验证，训练与测试之间至少隔离20根日线。研究信号用拆股分红调整后的开高低收，成交用当时未调整的可交易价格与次日开盘或成交量加权均价；跳空穿止损按更差的开盘价成交，停牌期间不假设成交、复牌首个可交易价退出，做空逐日确认借券可得并扣除借券费与召回被迫回补成本，另扣半个买卖价差、佣金税费与滑点，并做总成本翻倍压力测试。逐品种与市场状态报告信号数、期望收益倍数、胜率、假阳性率、最大回撤与置信区间。参数敏感性网格：扫荡距离0、0.05、0.10、0.20倍ATR14，位移1.0、1.5、2.0倍ATR14，回踩窗3、5、10、20根日线，量比1.0、1.3、1.5、2.0，止损缓冲0、0.10、0.25倍ATR14；逐格报告上述指标及换手与成本，只接受宽平台、拒绝单点峰值，样本外阶段不得再调参。可复现合成盲测（非真实收益）：Python random种子0至99，每条路径初始价100、初始状态0、生成2520根日线；三状态Markov过程的日漂移与波动率依次为(0.0006,0.011)、(0,0.009)、(-0.0007,0.015)，每日先以1.2%概率在三状态中等概率随机切换，再抽取正态收益，开盘等于前收盘，收盘等于开盘乘以收益指数，高价等于开收盘较大者乘以exp(|N(0,0.5倍波动率)|)，低价等于开收盘较小者乘以exp(-|N(0,0.5倍波动率)|)，成交量等于exp(N(13.8,0.55))乘以(1+8乘以当日收益绝对值)。前1260根预热，后1260根样本外。摆动高点为五日分形，取中心距信号日10至119根日线内最近的已确认者；信号要求影线越过它至少0.10倍ATR14或10个基点中的较大者、当日收回其下、阴线实体至少0.8倍ATR14、收盘位于振幅下四分之一且量能至少为20日均量1.3倍。随后5根日线内首次反抽至摆动高点减0.25倍ATR14以上但收盘仍在其下时，次日开盘减0.10%成本做空；每笔按止损亏损等于当前净值1.5%定仓，止损为扫荡高点加0.10倍信号日ATR14，目标2倍风险，入场日起10根日线内先触止损记假阳性、先触目标离场，否则第10根收盘加0.10%成本离场，同日双触按止损优先。100条路径共296个信号，胜率34.8%，平均盈利为净值1.86%即1.24倍风险，平均亏损为净值1.38%即0.92倍风险，假阳性率53.4%，策略最大回撤中位数1.96%，同路径买入持有最大回撤中位数39.89%。"
+      "metrics_threshold": "绿灯：日线收盘站稳摆动高点+0.25×ATR14、量能≥1.5倍且首次回踩守住订单块。黄灯：影线扫高后2日内收回或回踩不缩量，仅观察。红灯：收盘跌回前高-0.25×ATR14或跌破订单块下沿-0.10×ATR14；任何形态参数只取宽敏感性平台，不追单点峰值。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +176,7 @@
             "id": "A",
             "style": "core",
             "label": "等日线收盘站稳再进",
-            "detail": "等日线收盘站稳再进",
+            "detail": "盘中刺破不算突破，耐心等日线实体收盘站稳前高+0.25×ATR14且放量≥1.5倍再行动。",
             "return_pct": 1.0,
             "drawdown_pct": 1.0,
             "feedback": "不确认不下注，避开猎杀区"
@@ -181,7 +185,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓试多，跌回即走",
-            "detail": "小仓试多，跌回即走",
+            "detail": "在投机袖套仅用极小仓试探，收盘一旦跌回阻力下方立即止损绝不拖延。",
             "return_pct": 3.0,
             "drawdown_pct": 3.0,
             "feedback": "参与但把假突破风险锁死"
@@ -190,7 +194,7 @@
             "id": "C",
             "style": "degen",
             "label": "全仓追涨怕踏空",
-            "detail": "全仓追涨怕踏空",
+            "detail": "被早盘拉升和群聊情绪裹挟全仓追高，恰好帮机构扫荡流动性提供对手盘。",
             "return_pct": -10.0,
             "drawdown_pct": 15.0,
             "feedback": "正中流动性池塘，成为对手盘"
@@ -223,7 +227,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓离场保现金",
-            "detail": "底仓离场保现金",
+            "detail": "收盘跌回阻力下方留长上影确认假突破扫荡，底仓果断离场保住全部现金。",
             "return_pct": 0.0,
             "drawdown_pct": 1.0,
             "feedback": "假突破确认，先保命"
@@ -232,7 +236,7 @@
             "id": "B",
             "style": "barbell",
             "label": "反手小仓做空",
-            "detail": "反手小仓做空",
+            "detail": "等5日内反抽阻力但收盘仍受压时小仓顺势做空，止损锚定扫荡高点+0.10×ATR14。",
             "return_pct": 12.0,
             "drawdown_pct": 3.0,
             "feedback": "扫荡后下行空间大，赔率占优"
@@ -241,7 +245,7 @@
             "id": "C",
             "style": "degen",
             "label": "认定洗盘继续扛",
-            "detail": "认定洗盘继续扛",
+            "detail": "把明显的机构派发扫荡自我安慰成洗盘，死扛亏损单眼看价格一路破位。",
             "return_pct": -16.0,
             "drawdown_pct": 22.0,
             "feedback": "机构已出货，扛单接盘"
@@ -274,7 +278,7 @@
             "id": "A",
             "style": "core",
             "label": "分批低吸建底仓",
-            "detail": "分批低吸建底仓",
+            "detail": "放量位移突破后首次缩量回踩订单块守住两日收盘，分批建立低成本核心底仓。",
             "return_pct": 9.0,
             "drawdown_pct": 2.0,
             "feedback": "机构残单支撑，盈亏比最佳"
@@ -283,7 +287,7 @@
             "id": "B",
             "style": "barbell",
             "label": "订单块低吸止损下沿",
-            "detail": "订单块低吸止损下沿",
+            "detail": "在订单块上半部小仓低吸，止损紧贴该阴线最低价-0.10×ATR14，赔率≥2:1。",
             "return_pct": 14.0,
             "drawdown_pct": 3.0,
             "feedback": "小止损博主升浪，赔率超3比1"
@@ -292,7 +296,7 @@
             "id": "C",
             "style": "degen",
             "label": "怕回踩是崩盘追空",
-            "detail": "怕回踩是崩盘追空",
+            "detail": "把机构健康的缩量回踩误当崩盘信号反手追空，在强支撑位被主升浪轧空。",
             "return_pct": -11.0,
             "drawdown_pct": 14.0,
             "feedback": "在机构餐桌前逆势，必被碾"
@@ -309,20 +313,20 @@
       "what_actually_happened": "认清猎场与餐桌，赢过突破就追的情绪。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "订单块守门人",
+          "diagnosis": "你绝不追盘中刺破，长上影假突破确认后立刻保现金，直到真位移回踩看涨订单块才分批低吸。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "流动性扫荡哑铃猎手",
+          "diagnosis": "假突破收回你果断反手小仓做空，真突破回踩订单块你精准低吸止损下沿，把机构脚印化作高赔率买点。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "早盘追高扫损赌徒",
+          "diagnosis": "你专在早盘假突破满仓追涨、收回时硬扛，真回踩强支撑时反而恐慌追空；以后只认日线收盘站稳前高+0.25×ATR14。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "微观形态进阶者",
+          "diagnosis": "你能分辨大部分上影线陷阱，但面对首次回踩订单块仍易犹豫；确认20日内首踩缩量且两日收盘守住即果断执行。"
         }
       }
     }
@@ -491,7 +495,11 @@
           },
           "note": "Quiet pullback holds and rises again: risk near 10"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Post-Break Fade",
+        "right": "Order-Block Retest"
+      }
     },
     "tldr_a9": {
       "hook": "Above resistance is a hunting ground, not a starting line",
@@ -506,7 +514,7 @@
           "Consider adding only on the first retest: within 20 daily bars price returns to the upper half of the order-block body zone, holds two closes at or above its lower boundary, and retest volume is below breakout-day volume. The lower boundary is the lower of the pre-displacement down day open and close; the upper boundary is the higher",
           "Exit the core on a close back below the swing high minus 0.25 ATR14 or below the order-block lower boundary minus 0.10 ATR14. Candle patterns do not prove institutional intent, unfilled orders, or stop pools, so core decisions still obey trend and fundamental rules. The 0.10, 1.5, and 0.25 ATR14 multiples are starting parameters that must sit on a sensitivity plateau, not a single optimum"
         ],
-        "metrics_threshold": "Green: a daily close holds above the swing high plus 0.25 ATR14 on at least 1.5 times volume and the first retest holds the order block. Amber: a wick sweeps the high but price closes back below within two daily bars, or retest volume does not contract, so observe only. Red: a close below the prior high minus 0.25 ATR14 or below the order-block lower boundary minus 0.10 ATR14. Real-market out-of-sample validation protocol, required before the synthetic test below counts as anything more than a code check: use point-in-time liquid stocks and ETFs including delisted names, and test index futures, foreign exchange, and major crypto assets separately. Stratify by bull, bear, and range regimes and by high versus low volatility, use rolling walk-forward splits with at least 20 daily bars purged between training and test windows, compute signals on split- and dividend-adjusted OHLC, but execute at unadjusted tradable prices using the next open or volume-weighted average price. A gap through a stop fills at the worse open, a halt permits no assumed fill and exits at the first tradable price after reopening, shorts require daily borrow availability with borrow fees and recall-forced covers charged, and every fill pays half the spread plus commissions, taxes, and slippage, with a doubled-cost stress run. Report signal count, expectancy in R, win rate, false-positive rate, maximum drawdown, and confidence intervals by instrument and regime. Sensitivity grid: sweep distance 0, 0.05, 0.10, and 0.20 ATR14; displacement 1.0, 1.5, and 2.0 ATR14; retest window 3, 5, 10, and 20 daily bars; volume multiple 1.0, 1.3, 1.5, and 2.0; stop buffer 0, 0.10, and 0.25 ATR14. Report every cell with turnover and costs, accept only broad plateaus, reject single-cell peaks, and never retune on the out-of-sample window. Reproducible synthetic blind test, not a real return claim: Python random seeds 0 through 99, each path starting at price 100 in state 0 with 2,520 daily bars. The three-state Markov process has daily drift and volatility pairs of (0.0006, 0.011), (0, 0.009), and (-0.0007, 0.015); each day first switches with 1.2% probability to a uniformly chosen state, then draws a normal return. Open equals prior close, close equals open times the exponential of return, high equals the larger of open and close times exp of the absolute value of N(0, 0.5 times volatility), low equals the smaller times exp of minus that absolute draw, and volume equals exp(N(13.8, 0.55)) times one plus eight times absolute daily return. The first 1,260 bars warm up the model and the last 1,260 are out of sample. The swing high is the nearest confirmed five-day fractal whose center is 10 to 119 bars before the signal. A signal requires a wick beyond it by at least the greater of 0.10 ATR14 or 10 basis points, a same-day close back below it, a bearish body of at least 0.8 ATR14 closing in the bottom quartile, and volume at least 1.3 times the 20-day average. On the first retest within five bars that reaches the swing high minus 0.25 ATR14 while still closing below the swing high, short at the next open minus 0.10% cost. Size every trade so stop loss equals 1.5% of current equity, place the stop at the sweep high plus 0.10 times signal-day ATR14, target twice the risk, count a stop hit before target within 10 bars from entry as a false positive, otherwise exit at the tenth bar close plus 0.10% cost, with stop priority on a same-day double touch. Across 100 paths there were 296 signals, a 34.8% win rate, average win of 1.86% of equity or 1.24 times risk, average loss of 1.38% of equity or 0.92 times risk, a 53.4% false-positive rate, median strategy maximum drawdown of 1.96%, and median buy-and-hold maximum drawdown of 39.89% on the same paths."
+        "metrics_threshold": "Green: daily close above swing high + 0.25x ATR14 on >=1.5x volume with first retest holding the order block. Yellow: wick sweep reclaiming within 2 bars or heavy-volume pullback—watch only. Red: close below swing high - 0.25x ATR14 or below order-block low - 0.10x ATR14; trust only broad parameter plateaus."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +601,7 @@
               "id": "A",
               "style": "core",
               "label": "Wait for a daily close that holds",
-              "detail": "Wait for a daily close that holds",
+              "detail": "Ignore intraday pokes; wait for a daily close above resistance + 0.25x ATR14 on >=1.5x volume before committing.",
               "return_pct": 1.0,
               "drawdown_pct": 1.0,
               "feedback": "No confirmation, no bet; you avoid the hunting ground"
@@ -602,7 +610,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small long, out if it falls back",
-              "detail": "Small long, out if it falls back",
+              "detail": "Probe tiny inside the speculative sleeve with a strict rule to exit if the daily close slips back below resistance.",
               "return_pct": 3.0,
               "drawdown_pct": 3.0,
               "feedback": "You participate but cap the fake-breakout risk"
@@ -611,7 +619,7 @@
               "id": "C",
               "style": "degen",
               "label": "All in, afraid of missing out",
-              "detail": "All in, afraid of missing out",
+              "detail": "Chase full size on morning excitement, supplying the exact exit liquidity institutions sought.",
               "return_pct": -10.0,
               "drawdown_pct": 15.0,
               "feedback": "You swim straight into the liquidity pool and become the counterparty"
@@ -644,7 +652,7 @@
               "id": "A",
               "style": "core",
               "label": "Exit the core, keep cash",
-              "detail": "Exit the core, keep cash",
+              "detail": "Exit the core to cash once the close falls back below resistance with a long upper wick confirming a sweep.",
               "return_pct": 0.0,
               "drawdown_pct": 1.0,
               "feedback": "Fake breakout confirmed; survival first"
@@ -653,7 +661,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Flip short with a small position",
-              "detail": "Flip short with a small position",
+              "detail": "Flip small short on a weak retest that closes below resistance, stopping above the sweep high + 0.10x ATR14.",
               "return_pct": 12.0,
               "drawdown_pct": 3.0,
               "feedback": "After a sweep the downside is wide; the payoff favors you"
@@ -662,7 +670,7 @@
               "id": "C",
               "style": "degen",
               "label": "Call it a shakeout and hold",
-              "detail": "Call it a shakeout and hold",
+              "detail": "Rationalize a textbook liquidity sweep as a harmless shakeout and hold straight into a breakdown.",
               "return_pct": -16.0,
               "drawdown_pct": 22.0,
               "feedback": "Institutions have already distributed; you are catching their exit"
@@ -695,7 +703,7 @@
               "id": "A",
               "style": "core",
               "label": "Scale in and build the core",
-              "detail": "Scale in and build the core",
+              "detail": "Scale into the core once a high-volume breakout quietly retests the bullish order block and holds two closes.",
               "return_pct": 9.0,
               "drawdown_pct": 2.0,
               "feedback": "Leftover institutional bids support you; best reward to risk"
@@ -704,7 +712,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Buy the block, stop below it",
-              "detail": "Buy the block, stop below it",
+              "detail": "Enter speculative longs in the upper half of the block with a tight stop below its low - 0.10x ATR14 (>=2:1 payoff).",
               "return_pct": 14.0,
               "drawdown_pct": 3.0,
               "feedback": "A small stop for the main advance; payoff above 3 to 1"
@@ -713,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Short it, fearing a collapse",
-              "detail": "Short it, fearing a collapse",
+              "detail": "Mistake a quiet order-block retest for a crash and short right into institutional demand.",
               "return_pct": -11.0,
               "drawdown_pct": 14.0,
               "feedback": "Fighting the trend where the big buyer waits gets you run over"
@@ -730,20 +738,20 @@
         "what_actually_happened": "Tell the hunting ground from the quiet corner, and you beat the urge to chase every breakout.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+            "title": "Order-Block Gatekeeper",
+            "diagnosis": "You refused to chase intraday wicks, exited cleanly on sweep confirmation, and scaled in only on a quiet order-block retest."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+            "title": "Barbell Strategist",
+            "diagnosis": "You faded confirmed liquidity sweeps and bought first order-block retests behind tight stops for textbook asymmetry."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+            "title": "Breakout-Sweep Victim",
+            "diagnosis": "Chasing morning spikes, holding failed closes, and shorting valid retests supplied liquidity to pros; wait for closing confirmation."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+            "title": "Developing Price-Action Trader",
+            "diagnosis": "You spotted fake breakouts well, though hesitating on first retests cost entries; act when two closes hold the block on lighter volume."
           }
         }
       }

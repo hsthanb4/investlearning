@@ -5,22 +5,22 @@
   "title_zh": "前景理论与处置效应克服",
   "feynman": {
     "hook_question": "为什么赚5%想跑，亏20%却敢死扛？",
-    "everyday_scene": "摆摊卖西瓜，刚赚五块就怕烂在手里赶紧贱卖；亏了二十却舍不得扔，抱着烂瓜等涨价，最后整车发臭。不是瓜变了，是心把进价当成零点：小赚怕消失，大亏怕认账。先把每天哪些瓜能卖、实际卖了哪些记清，再决定是真判断，还是被盈亏牵着走。",
+    "everyday_scene": "开花店进货，刚抢手的鲜花涨五块就怕凋谢赶紧贱卖；滞销进高了亏二十却舍不得清仓，抱着蔫花等涨价，最后整柜枯萎发臭。不是花变了，是心把进价当成零点：小赚怕消失，大亏怕认账。先把每天哪些花能卖、实际卖了哪些记清，再判断是真本事，还是被盈亏牵着走。",
     "jargon_bridge": [
       {
-        "plain": "刚赚五块就贱卖",
+        "plain": "鲜花刚涨五块就贱卖",
         "term": "处置效应与PGR/PLR计数",
-        "role": "主口径用卖出机会日：账户任一交易日卖出任何证券时，前一收盘持有的每个税务批次各计一次机会；当日卖出的份额按股数比例计已实现盈利或亏损，未卖份额按所选参考点计账面盈利或亏损，PGR=已实现盈利机会权重除以已实现加账面盈利机会权重，PLR同理。部分卖出不得把整批重复计数；拆股、分拆、并购须调整股数与成本基础并保留批次谱系。若从未卖出，主口径无定义，另报全部持仓日的仓位日口径；从未被考虑出售但在卖出日持有的仓位仍计账面机会，并单列其数量。比较时控制持有期、换手、税费与流动性。合成日志的120个卖出机会权重在三种参考点下重新分类：成本参考点已实现盈利18、账面盈利42、已实现亏损9、账面亏损51，PGR=0.300、PLR=0.150；入场前预期参考点为12、30、15、63，PGR=0.286、PLR=0.192；近期高点参考点为7、18、20、75，PGR=0.280、PLR=0.211。三种口径总权重均为120，差异只来自盈利与亏损重新分类；这是教学合成敏感性，不是真实账户估计"
+        "role": "衡量投资人“过早止盈、死扛亏损”的行为指标。以账户发生卖出交易的当日为卖出机会日，分别统计已实现盈利/亏损与同期账面盈利/亏损占比：PGR = 已实现盈利机会 / 总盈利机会，PLR = 已实现亏损机会 / 总亏损机会。当 PGR 显著大于 PLR（典型如 0.30 vs 0.15），说明你正在系统性截断利润、放大亏损。"
       },
       {
-        "plain": "抱着烂瓜等涨价",
+        "plain": "抱着蔫花等涨价",
         "term": "损失厌恶、价值函数与参数区间",
-        "role": "相对参考点x，价值函数为x不小于0时v(x)=x的alpha次方，x小于0时v(x)=-lambda乘以负x的beta次方。Tversky与Kahneman（1992）的小样本经典校准为alpha=beta=0.88、lambda=2.25。Brown、Imai、Vieider与Camerer（2024）汇总1992至2017年150篇文章的607个已发表lambda估计，元分析均值为1.955，95%概率区间即贝叶斯可信区间为1.820至2.102。Walasek、Mullett与Stewart（2024）用17篇文章19个数据集的原始个体选择重估累积前景理论，随机效应lambda均值为1.31，95%置信区间为1.10至1.53。Imai、Nunnari、Wu与Vieider（2026年4月14日工作论文）汇总166篇论文、812个参数估计、约52000名受试者与69个国家，用考虑参数相关性并填补缺失标准误的逆方差加权元分析，得到收益曲率0.31（95%可信区间0.28至0.33）与亏损曲率0.27（95%可信区间0.23至0.30）；按alpha=1-收益曲率、beta=1-亏损曲率换算，alpha约0.69（0.67至0.72）、beta约0.73（0.70至0.77）。不同模型与样本不可拼成同一组真参数。lambda敏感性须与参考点一起报告：alpha=beta=0.88时盈利10的价值约7.59，亏损10在lambda为1.31、1.955、2.25时分别约-9.94、-14.83、-17.07；PGR与PLR本身不能识别lambda，真实lambda估计必须另用选择或交易数据并报告模型、样本与区间"
+        "role": "前景理论用非对称价值函数刻画心理痛感：盈利区呈凹形（见好就收），亏损区更陡峭且呈凸形（越亏越爱赌翻本）。Kahneman & Tversky（1992）经典校准为损失厌恶系数 lambda≈2.25，近年大样本元分析（Brown et al. 2024; Walasek et al. 2024）多集中在 1.3–2.0 区间——同额亏损的痛感显著强于同额盈利的快感。"
       },
       {
         "plain": "进价那条线",
         "term": "参考点敏感性与概率权重",
-        "role": "同一现价105、alpha=beta=0.88、lambda=2.25时：以成本100为参考点是盈利5，价值约4.12；以入场前预期110为参考点是亏损5，价值约-9.27；以近期高点120为参考点是亏损15，价值约-24.37。合成日志敏感性同理：成本参考点PGR=0.300、PLR=0.150，预期参考点PGR=0.286、PLR=0.192，近期高点参考点PGR=0.280、PLR=0.211；参考点上移后更多机会被编码为亏损，PLR上升，不能只报告成本口径。概率权重w(p)描述概率的主观扭曲，常见小概率高估、中高概率低估；它与价值函数曲率是两套机制，不能把怕亏、爱彩票和参考点漂移混为一谈"
+        "role": "大脑衡量盈亏依赖心理参考点（成本价、入场预期或近期高点）。同一现价 105 元，以 100 元成本看是盈利，以 120 元前高看却是巨亏，参考点上移会诱发拒绝止损；叠加概率权重对小概率暴富的高估，极易让人死扛烂仓、错把止损当认输。"
       }
     ],
     "mnemonic": "小赚别慌跑，大亏别装睡，先数机会"
@@ -70,27 +70,33 @@
         },
         "note": "条件单自动砍亏、移止损放跑，进入安全区"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "盈利早卖冲动",
+      "right": "浮亏死扛幅度",
+      "normal": "截断亏损 / 让利润奔跑",
+      "inverted": "处置效应陷阱"
+    }
   },
   "tldr_a9": {
     "hook": "大脑天生卖盈扛亏，纪律必须反着来",
     "plain_intuition": "盈利时怕回吐急着卖，亏损时怕认错死扛甚至加仓。把卖出决定提前写成条件单，交给规则执行，不交给当下情绪。",
-    "metaphor": "情绪是烂瓜贩子，条件单是冷库管理员"
+    "metaphor": "情绪是囤蔫花的店主，条件单是冷库管理员"
   },
   "barbell_playbook": {
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "双语逐项一致、场所复核与仓位公式：已逐字段核对中文与英文底仓和投机仓的标题、3条底仓行动、绿红灯门槛、2类投机设置、风险上限与失效触发，场所规格、盲日志数字、成本桥、三种参考点PGR/PLR、硬上限和失效触发一致；冲突时以更严格版本为准。入场前冻结参考点、失效价、止损价与订单规格，股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]；单笔计划风险不超过净值1%，底仓加投机仓合并总风险敞口以净值6%为唯一绑定总上限。场所规格于2026-12-28按所引来源复核：Interactive Brokers的OCA是一组一单成交取消其余订单，ocaType=1为带阻断取消全部剩余订单，2为带阻断按比例缩减剩余订单，3为无阻断按比例缩减；DAY只当日有效，GTC持续至成交或取消但拆股等公司行动可触发自动取消，GTD按指定日期取消；止损触发方法随产品和模拟方式而异，订单记录必须写明触发参考价、限价保护、到期日与替换规则。来源：https://www.interactivebrokers.com/docs/tws-api/ref/order 。Charles Schwab页面更新2025-06-20，称OCO一单成交则另一单取消，止损限价同时设触发价与限价，GTC通常最长不超过90日，条件单各腿有效期应一致，移动止损触发后转市价单且跳空不保证触发价附近成交；thinkorswim页面更新2026-03-12，移动止损可跟随MARK并选DAY或GTC。复核后所引Schwab页面仍未明确部分成交时另一腿取消还是缩减，未取得账户层面确认前不得假设自动保护仍在。来源：https://www.schwab.com/learn/story/how-to-use-advanced-stock-order-types 与 https://www.schwab.com/learn/story/setting-trailing-stops-on-thinkorswim-desktop",
-        "浮盈达到预设里程碑后只按冻结规则上移止损，不因害怕回吐手动清仓；移动止损的激活价、回撤距离、触发参考价、限价保护和到期日须在入场前写明。压力测试假设隔夜跳空越过止损且成交价再差2倍正常滑点，若压力损失超过单笔上限或使合并总风险敞口超过净值6%就先减仓。Interactive Brokers OCA优先带阻断按比例缩减，以保留剩余仓位保护并防超额成交；Charles Schwab OCO各腿使用相同有效期，部分成交处理未确认时当日人工核对剩余数量。任一腿成交、部分成交、过期或被公司行动调整后，须当日替换或取消另一腿；止损限价单跳空未成交时按预写的人工市价退出或继续持有规则处理，止损单不被当作成交保证",
-        "盲日志、成本桥、参考点敏感性与真实日志门槛：教学合成盲日志冻结日2026-12-01，60笔冻结入场，每笔1R等于净值1%，不是实盘收益，也不是真实或模拟交易日志。手动离场25胜35负、胜率41.7%，成本后平均盈利1.10R、平均亏损1.00R，累计25×1.10-35×1.00=-7.5R；成本桥为毛收益-5.9R减佣金0.3R、价差0.4R、滑点0.5R、跳空0.2R、税费0.2R，合计1.6R。预承诺订单26胜34负、胜率43.3%，成本后平均盈利1.35R、平均亏损0.80R，累计26×1.35-34×0.80=7.9R；成本桥为毛收益10.3R减佣金0.3R、价差0.5R、滑点0.7R、跳空0.6R、税费0.3R，合计2.4R。错过赢家手动6.2R、预承诺4.8R，打脸手动3次共-1.8R、预承诺7次共-4.2R，均已包含在累计中。120个卖出机会权重下，成本参考点PGR=18/(18+42)=0.300、PLR=9/(9+51)=0.150；预期参考点PGR=12/(12+30)=0.286、PLR=15/(15+63)=0.192；近期高点参考点PGR=7/(7+18)=0.280、PLR=20/(20+75)=0.211；lambda只报告1.31、1.955、2.25敏感性网格，不由PGR/PLR反推。全部仓位日成本口径PGR=18/(18+612)=0.029、PLR=9/(9+891)=0.010。截至2026-12-28，真实或模拟日志进度为0/60笔，自动化尚未被合成日志之外的证据验证；须先冻结协议与至少60笔入场，逐笔保存场所、订单编号、提交与触发时间、触发参考价、限价、有效期、部分成交、取消、过期、替换、跳空成交价、佣金、价差、滑点与税费，完成并审计后才可声称已验证"
+        "入场前冻结参考点、失效价与条件单：股数=单笔风险预算÷[(入场价-止损价)+预期滑点+跳空缓冲]，核心单笔风险≤净值1%、全组合合并总热度≤6%；挂单前核明触发价、限价保护、有效期（DAY/GTC/GTD）及券商部分成交对OCO/OCA另一腿的影响。",
+        "浮盈只按预写规则上移止损、不手动早卖：入场前写明移动止损激活价与回撤距离；按隔夜跳空穿止损+2倍滑点做压力测试，超单笔或6%总热度先减仓；任一腿成交、部分成交或过期须当日替换，切勿把止损单当必然成交价。",
+        "用三参考点日志量化处置效应：逐笔记录成本价、入场预期与近期高点三种参考点下的PGR（已实现盈利比例）与PLR（已实现亏损比例），同时保留佣金、价差、滑点、跳空与税费成本桥；至少积累60笔实盘/模拟预承诺日志后再评估自动化纪律改进。"
       ],
-      "metrics_threshold": "绿灯：中英文逐项一致，Interactive Brokers与Charles Schwab规格已按来源日期复核，账户部分成交处理已确认，触发参考价、限价保护、到期与替换规则完整，止损覆盖率100%，单笔压力损失不超过净值1%，合并总风险敞口不超过净值6%，成本桥可复算，成本、预期与近期高点三种参考点的PGR、PLR和lambda敏感性完整，且至少60笔预冻结真实或模拟日志已完成审计。红灯：双语不一致、场所规则与记录规格不符、Schwab部分成交处理未确认、触发参考价或限价保护不清、任一持仓无有效止损、订单过期未替换、跳空压力损失超限、合并总风险敞口超过6%、成本桥不平、只报告成本参考点，或真实或模拟日志未满60笔便声称自动化已验证"
+      "metrics_threshold": "绿灯：止损覆盖率100%、单笔压力损失≤净值1%、合并总热度≤6%、订单触发/限价/到期与替换规则清晰，并按成本、预期与近期高点三口径持续追踪PGR/PLR与成本桥。红灯：任一持仓裸奔无止损、订单过期未替换、跳空压力超限、总热度>6%或浮亏加仓摊平。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "趋势突破后回踩确认，扣除佣金、价差、滑点和税费后预期赔率至少3比1才入场；股数=单笔风险预算÷[(入场价-止损价)+每股预期滑点+每股跳空缓冲]。使用Interactive Brokers时预选OCA类型，优先带阻断按比例缩减，并记录DAY、GTC或GTD、触发参考价、限价保护、到期日与替换规则；使用Charles Schwab时OCO各腿有效期一致、GTC按通常不超过90日管理，移动止损记录跟随参考价，且账户部分成交处理未确认前不依赖自动保护。预写到期替换与最多一次再入场条件",
+        "趋势突破回踩仅在扣全成本后预期赔率≥3:1时入场：股数按风险预算÷(止损距+滑点+跳空缓冲)计算，同步挂好OCO/OCA止盈止损组并核对各腿有效期一致；预写到期替换与最多一次再入场条件，绝不凭盘中情绪临时撤单。",
         "浮盈翻倍后按预设激活价与回撤距离移动止损；跳空越过触发价或限价时按实际可成交价和场所规则处理，未成交、部分成交、过期与替换都进入日志。止损后只有价格重新站回失效位、形成新确认且合并风险预算仍足时才可再入场；盲日志把止损后收复计为打脸，把提前离场后继续上涨计为错过赢家，两者都不得从成本桥和成本后结果中删除"
       ],
       "risk_cap": "硬上限：投机袖套不超过净值20%、单笔计划及跳空压力损失不超过净值1.5%、投机仓自身风险敞口不超过净值4%，且底仓加投机仓合并总风险敞口以净值6%为唯一绑定总上限；总杠杆不超过1.0倍，禁止裸卖期权。OCO、OCA或移动止损任一腿成交、部分成交、未成交或过期后必须当日核对并替换或取消剩余订单",
@@ -141,7 +147,7 @@
     }
   ],
   "playable_case": {
-    "title": "烂瓜摊主的抉择",
+    "title": "花店老板的抉择",
     "codename": "处置陷阱",
     "briefing": "你持有两只标的，一只浮盈6%趋势向上，一只浮亏18%基本面转弱，消息面平静。",
     "initial_capital": 1000000,
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "移止损持有，亏仓触发离场",
-            "detail": "移止损持有，亏仓触发离场",
+            "detail": "盈利仓按预写规则上移止损让利润奔跑，亏损仓交由预设条件单自动砍掉烂仓。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "反处置效应：让利润跑，砍掉烂仓"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "盈利仓小幅加仓并锁止损",
-            "detail": "盈利仓小幅加仓并锁止损",
+            "detail": "盈利且趋势强化时在投机袖套小幅顺势加仓，同步将整体止损锁在成本上方。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "顺势加仓且风险封顶，赔率占优"
@@ -190,10 +196,10 @@
             "id": "C",
             "style": "degen",
             "label": "卖掉盈利仓，亏损仓加仓摊平",
-            "detail": "卖掉盈利仓，亏损仓加仓摊平",
+            "detail": "听从人性本能卖掉刚赚6%的强股、却给亏18%的弱股加仓摊平，越陷越深。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
-            "feedback": "经典卖盈扛亏，烂瓜越抱越臭"
+            "feedback": "经典卖盈扛亏，蔫花越抱越烂"
           }
         ]
       },
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "守止损不动，不追反弹",
-            "detail": "守止损不动，不追反弹",
+            "detail": "盈利回调4%未破趋势与止损线，稳守规则不手动干预，也不追亏损股死猫跳。",
             "return_pct": 5.0,
             "drawdown_pct": 4.0,
             "feedback": "回调不是卖出理由，规则说了算"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "回调处限价加仓小仓",
-            "detail": "回调处限价加仓小仓",
+            "detail": "利用强股缩量回调赔率改善之机限价小仓加码，同步上移整体移动止损。",
             "return_pct": 11.0,
             "drawdown_pct": 6.0,
             "feedback": "赔率改善时加仓，止损同步上移"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "清仓盈利仓追亏损反弹",
-            "detail": "清仓盈利仓追亏损反弹",
+            "detail": "被成本参考点牵着鼻子走，清仓强股去追弱股3%反抽，左右两头挨耳光。",
             "return_pct": -9.0,
             "drawdown_pct": 15.0,
             "feedback": "被参考点牵着换仓，两头挨打"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "移动止损跟随，分批锁利",
-            "detail": "移动止损跟随，分批锁利",
+            "detail": "强股再涨25%后由移动止损自动跟随分批锁利，把“截亏放盈”完整落到账面。",
             "return_pct": 18.0,
             "drawdown_pct": 5.0,
             "feedback": "让利润奔跑的回报兑现"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "保留核心仓，止损再上移",
-            "detail": "保留核心仓，止损再上移",
+            "detail": "保留核心赢家仓位继续上移止损保护丰厚浮盈，让非对称大赢家覆盖所有小止损。",
             "return_pct": 24.0,
             "drawdown_pct": 7.0,
             "feedback": "大赚不早跑，非对称收益拉满"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "早已卖盈，亏损仓深套",
-            "detail": "早已卖盈，亏损仓深套",
+            "detail": "因早早卖盈又死扛烂仓，眼看赢家翻倍自己却在弱股再跌30%中深度套牢。",
             "return_pct": -22.0,
             "drawdown_pct": 28.0,
             "feedback": "处置效应的完整悲剧循环"
@@ -309,20 +315,20 @@
       "what_actually_happened": "哑铃纪律让利润跑、自动砍亏，胜过卖盈扛亏的情绪本能",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "反处置纪律守门人",
+          "diagnosis": "你用条件止损单代替脆弱意志力，盈利时上移止损让趋势跑完、亏损时自动砍仓，彻底打破卖盈扛亏魔咒。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "顺势放盈哑铃猎手",
+          "diagnosis": "你不仅砍掉烂仓，更在赢家回调结构未破时限价顺势加仓并锁止损，把非对称大赢家吃满。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "卖盈扛亏情绪赌徒",
+          "diagnosis": "赚6%就慌着落袋、亏18%却死扛摊平，还卖掉强股去追弱股反抽；每笔开仓同步挂好OCO/OCA条件单才能救命。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "行为风控进阶者",
+          "diagnosis": "你能守住大半纪律，但在赢家回调4%时心态易起波澜；把止损移动里程碑提前写死在入场单上即可。"
         }
       }
     }
@@ -389,8 +395,8 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：卖盈扛亏的摊主",
-    "caption": "结果取决于记录中的离场规则，不预设好瓜必涨、烂瓜必臭。",
+    "title": "一图秒懂：卖盈扛亏的店主",
+    "caption": "结果取决于记录中的离场规则，不靠盘中情绪硬扛。",
     "left_label": "处置效应：卖盈扛亏",
     "right_label": "预承诺：按记录规则离场",
     "panels": [
@@ -426,22 +432,22 @@
     "title": "Prospect Theory & Overcoming the Disposition Effect",
     "feynman": {
       "hook_question": "Why grab a 5% gain but stubbornly hold a 20% loss?",
-      "everyday_scene": "A watermelon vendor makes five dollars and rushes to discount the rest before they spoil. Down twenty, he refuses to throw anything away, hugging rotting melons while waiting for prices to recover until the whole cart stinks. The melons did not change. His mind treats purchase price as zero: small gains feel fragile, while losses feel unbearable to admit. Record which melons could have sold each day and which actually sold before calling it judgment.",
+      "everyday_scene": "A flower-shop owner makes five dollars on fresh roses and rushes to discount the rest before gains fade. Down twenty on slow stems, he refuses to clear them out, hugging wilting bouquets hoping prices bounce until the whole cooler rots. The flowers did not change. His mind treats purchase price as zero: small gains feel fragile, while losses feel unbearable to admit. Log every opportunity to sell before calling instinct judgment.",
       "jargon_bridge": [
         {
-          "plain": "Discounting after a tiny gain",
+          "plain": "Discounting fresh blooms after a tiny gain",
           "term": "Disposition effect and PGR/PLR counting",
-          "role": "Use sale-opportunity days as the primary denominator: on any day the account sells any security, each tax lot held at the prior close counts as one opportunity. Shares sold that day count by share fraction as realized gains or losses, unsold shares count as paper gains or losses versus the chosen reference point, PGR equals realized-gain opportunity weight divided by realized plus paper gain opportunity weight, and PLR is defined symmetrically. Partial sales must not double-count the whole lot. Splits, spin-offs, and mergers adjust shares and cost basis while preserving lot lineage. If nothing is ever sold, the primary measure is not defined, so also report an all-position-days sensitivity measure. Lots held on a sale day but never considered for sale still count as paper opportunities and are disclosed separately. Control for holding period, turnover, taxes, and liquidity. The synthetic journal has 120 sale-opportunity weights reclassified under three reference points: cost gives realized gains 18, paper gains 42, realized losses 9, and paper losses 51, so PGR equals 0.300 and PLR equals 0.150; pre-entry expectation gives 12, 30, 15, and 63, so PGR equals 0.286 and PLR equals 0.192; recent high gives 7, 18, 20, and 75, so PGR equals 0.280 and PLR equals 0.211. Total weight is 120 under every reference point; only gain-versus-loss classification changes. This is teaching synthetic sensitivity, not a real-account estimate"
+          "role": "Quantifies selling winners too early and holding losers too long. On each day a sale occurs, compare realized vs. paper opportunities: PGR = realized gains / total gain opportunities, PLR = realized losses / total loss opportunities. A wide PGR > PLR gap (e.g., 0.30 vs. 0.15) proves you systematically cut upside short while letting losses fester."
         },
         {
-          "plain": "Hugging rotting melons for a rebound",
+          "plain": "Hugging wilting bouquets for a rebound",
           "term": "Loss aversion, value function, and parameter intervals",
-          "role": "For outcome x relative to a reference point, the value function is x to the alpha power for nonnegative x and minus lambda times negative x to the beta power for negative x. Tversky and Kahneman (1992) reported the small-sample classic calibration alpha equals beta equals 0.88 and lambda equals 2.25. Brown, Imai, Vieider, and Camerer (2024) pooled 607 published lambda estimates from 150 articles covering 1992 to 2017; their meta-analytic mean was 1.955 with a 95% probability interval, meaning a Bayesian credible interval, from 1.820 to 2.102. Walasek, Mullett, and Stewart (2024) refitted cumulative prospect theory to raw individual choices in 19 data sets from 17 articles; their random-effects lambda mean was 1.31 with a 95% confidence interval from 1.10 to 1.53. Imai, Nunnari, Wu, and Vieider (working paper dated April 14, 2026) pooled 812 parameter estimates from 166 papers, about 52,000 subjects, and 69 countries using inverse-variance weighting that accounts for parameter correlations and imputes missing standard errors. They report gain curvature of 0.31 with a 95% credible interval from 0.28 to 0.33 and loss curvature of 0.27 with a 95% credible interval from 0.23 to 0.30; converting with alpha equals 1 minus gain curvature and beta equals 1 minus loss curvature gives alpha near 0.69, interval 0.67 to 0.72, and beta near 0.73, interval 0.70 to 0.77. Estimates from different models and samples must not be assembled into one supposedly true parameter set. Report lambda sensitivity jointly with the reference point: with alpha equals beta equals 0.88, a gain of 10 has value near 7.59, while a loss of 10 has value near minus 9.94 at lambda 1.31, minus 14.83 at lambda 1.955, and minus 17.07 at lambda 2.25. PGR and PLR alone do not identify lambda; any empirical lambda estimate needs separate choice or trading data with its model, sample, and interval"
+          "role": "Prospect Theory models asymmetric utility: concave over gains (eager to lock small profits) and steeper, convex over losses (willing to gamble to avoid realizing pain). Classic Kahneman & Tversky (1992) calibration puts loss aversion lambda near 2.25, while large modern meta-analyses (Brown et al. 2024; Walasek et al. 2024) cluster around 1.3–2.0."
         },
         {
           "plain": "The purchase-price line",
           "term": "Reference-point sensitivity and probability weighting",
-          "role": "At the same current price of 105, with alpha equals beta equals 0.88 and lambda equals 2.25, a cost reference point of 100 makes the outcome a gain of 5 with value near 4.12; a pre-entry expectation of 110 makes it a loss of 5 with value near minus 9.27; and a recent high of 120 makes it a loss of 15 with value near minus 24.37. The synthetic-journal sensitivity matches that direction: cost gives PGR 0.300 and PLR 0.150, expectation gives PGR 0.286 and PLR 0.192, and recent high gives PGR 0.280 and PLR 0.211. As the reference point rises, more opportunities are coded as losses and PLR rises, so reporting only the cost reference point is incomplete. Probability weighting w(p) describes subjective distortion of probabilities, often overweighting small probabilities and underweighting moderate to high probabilities. It is distinct from value-function curvature and should not be conflated with loss aversion"
+          "role": "Perceived gains and losses hinge on the mental reference point (cost basis, target, or recent peak). At a $105 price, $100 cost feels like a gain while a $120 prior high feels like a painful loss—reference-point drift plus overweighting lottery-like tail odds traps traders in dead losers."
         }
       ],
       "mnemonic": "Don't rush the gain, don't numb the pain; count each chance to sell again."
@@ -491,27 +497,33 @@
           },
           "note": "Preset stops cut losers and trail winners into the Safe Zone"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Early Profit-Taking",
+        "right": "Loss Holding",
+        "normal": "CUT LOSSES / RIDE GAINS",
+        "inverted": "DISPOSITION TRAP"
+      }
     },
     "tldr_a9": {
       "hook": "Your brain sells winners and holds losers. Discipline must reverse it.",
       "plain_intuition": "In gains you fear giving profits back and sell early. In losses you fear admitting error, hold on, and even add. Write exit decisions as conditional orders in advance and let rules execute, not momentary emotion.",
-      "metaphor": "Emotion is the rotting-melon vendor. Conditional orders are the cold-storage manager."
+      "metaphor": "Emotion hoards wilting stems; conditional orders run the cold room."
     },
     "barbell_playbook": {
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Bilingual parity, venue recheck, and sizing: the Chinese and English core and speculative titles, three core actions, green and red thresholds, two speculative setups, risk caps, and invalidation triggers have been verified field by field, including venue specifications, blind-journal numbers, cost bridge, three-reference-point PGR and PLR, hard caps, and invalidation triggers; if they conflict, apply the stricter version. Before entry, freeze the reference point, invalidation price, stop price, and order specification. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share]; cap planned single-trade risk at 1% of net worth and combined core-plus-speculative portfolio heat at the one binding total of 6%. Venue specifications were rechecked on 2026-12-28 against the cited sources: Interactive Brokers OCA links a group so completion of one order cancels the rest, with ocaType 1 cancelling all remaining orders with block, type 2 proportionately reducing remaining orders with block, and type 3 proportionately reducing remaining orders without block. DAY is valid only for the day, GTC continues until execution or cancellation but may be automatically cancelled after corporate actions such as splits, and GTD cancels at the specified date and time. Stop trigger methods vary by product and simulation method, so the order record must state trigger reference, limit protection, expiry, and replacement rule. Source: https://www.interactivebrokers.com/docs/tws-api/ref/order . Charles Schwab guidance updated 2025-06-20 states that an OCO order cancels one order when the other fills, a stop-limit order specifies both trigger and limit prices, GTC typically remains active no more than 90 days, conditional-order legs should use identical time in force, and a trailing stop becomes a market order when triggered with no guarantee near the trigger after a gap. Schwab thinkorswim guidance updated 2026-03-12 allows a trailing stop to trail MARK and use DAY or GTC. After rechecking, the cited Schwab pages still do not specify whether a partial fill cancels or reduces the sibling leg, so do not assume automatic protection remains until account-level confirmation is recorded. Sources: https://www.schwab.com/learn/story/how-to-use-advanced-stock-order-types and https://www.schwab.com/learn/story/setting-trailing-stops-on-thinkorswim-desktop",
-          "After predefined profit milestones, raise the stop only under the frozen rule instead of manually exiting from fear of giveback; record trailing-stop activation price, drawdown distance, trigger reference, limit protection, and expiry before entry. Stress-test an overnight gap through the stop with execution worse by twice normal slippage, and reduce size first if stressed loss exceeds the single-trade cap or pushes combined heat above 6% of net worth. At Interactive Brokers, prefer OCA proportionate reduction with block to retain protection on the remaining position while preventing overfill. At Charles Schwab, use identical time in force on OCO legs and manually verify remaining quantity after partial fills until sibling-leg handling is confirmed. After either leg fills, partially fills, expires, or is adjusted for a corporate action, replace or cancel the sibling leg the same day. If a stop-limit gaps unfilled, follow the prewritten manual market-exit or hold rule; a stop is not a fill guarantee",
-          "Blind journal, cost bridge, reference-point sensitivity, and real-journal gate: the teaching synthetic blind journal was frozen on 2026-12-01 with 60 entries and 1R equal to 1% of net worth; it is not a live return claim and not a real or paper-trading journal. Manual exits had 25 wins and 35 losses, a 41.7% win rate, after-cost average win of 1.10R, and after-cost average loss of 1.00R, so cumulative profit was 25 times 1.10 minus 35 times 1.00, equal to minus 7.5R. The manual cost bridge is gross minus 5.9R minus commissions 0.3R, spread 0.4R, slippage 0.5R, gap cost 0.2R, and tax 0.2R, totaling 1.6R. Precommitted orders had 26 wins and 34 losses, a 43.3% win rate, after-cost average win of 1.35R, and after-cost average loss of 0.80R, so cumulative profit was 26 times 1.35 minus 34 times 0.80, equal to plus 7.9R. The precommitted cost bridge is gross plus 10.3R minus commissions 0.3R, spread 0.5R, slippage 0.7R, gap cost 0.6R, and tax 0.3R, totaling 2.4R. Missed winners totaled 6.2R manually and 4.8R precommitted; whipsaws were 3 episodes totaling minus 1.8R manually and 7 episodes totaling minus 4.2R precommitted, already included in cumulative results. Across 120 sale-opportunity weights, cost gives PGR 18/(18+42)=0.300 and PLR 9/(9+51)=0.150; expectation gives PGR 12/(12+30)=0.286 and PLR 15/(15+63)=0.192; recent high gives PGR 7/(7+18)=0.280 and PLR 20/(20+75)=0.211. Lambda is reported only on the 1.31, 1.955, and 2.25 sensitivity grid and is not inferred from PGR or PLR. The all-position-days cost measure is PGR 18/(18+612)=0.029 and PLR 9/(9+891)=0.010. As of 2026-12-28, real or paper-journal progress is 0 of 60 entries, so automation has not been validated beyond the synthetic log. Freeze the protocol and at least 60 entries in advance, preserve venue, order identifiers, submission and trigger times, trigger reference, limit price, expiry, partial fills, cancellations, expiries, replacements, gap execution prices, commissions, spread, slippage, and taxes for every entry, and claim validation only after completion and audit"
+          "Freeze reference point, invalidation, and conditional orders before entry: Shares = Risk Budget / [(Entry - Stop) + Slippage + Gap Buffer]. Cap core single-trade risk at 1% of net worth and combined portfolio heat at 6%, logging trigger reference, limit protection, TIF, and broker OCO/OCA partial-fill rules.",
+          "Trail winners by rule—never exit early from fear: predefine trailing activation and distance, and stress-test an overnight gap through the stop at 2x slippage (trim if stressed loss breaches single-trade or 6% heat caps). Replace or cancel sibling legs the same day after any fill, partial fill, or expiry.",
+          "Measure disposition bias across three reference points: log PGR and PLR under cost basis, pre-entry target, and recent high alongside a full cost bridge (commissions, spread, slippage, gap, taxes). Review at least 60 precommitted trades before judging your rule-based improvement."
         ],
-        "metrics_threshold": "Green: Chinese and English match field by field, Interactive Brokers and Charles Schwab specifications have been rechecked against source dates, account partial-fill handling is confirmed, trigger reference, limit protection, expiry, and replacement rules are complete, stop coverage is 100%, stressed single-trade loss is no higher than 1% of net worth, combined portfolio heat is no higher than 6%, the cost bridge reconciles, PGR, PLR, and lambda sensitivity is complete under cost, expectation, and recent-high reference points, and at least 60 pre-frozen real or paper entries have been completed and audited. Red: bilingual mismatch, venue rules differing from the recorded specification, unconfirmed Schwab partial-fill handling, unclear trigger reference or limit protection, any holding without a valid stop, an expired order left unreplaced, stressed gap loss above its cap, combined heat above 6%, an unreconciled cost bridge, cost-only reference-point reporting, or any automation-validation claim before the 60-entry real or paper journal is complete"
+        "metrics_threshold": "Green: 100% stop coverage, stressed core loss <=1% of net worth, combined heat <=6%, complete order trigger/expiry rules, and three-reference PGR/PLR plus cost-bridge tracking. Red: any unprotected position, unreplaced expired order, gap-stress breach, heat >6%, or averaging down into losses."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "Enter breakout retests only when expected payoff is at least 3 to 1 after commissions, spread, slippage, and taxes. Size shares = single-trade risk budget / [(entry price - stop price) + expected slippage per share + gap buffer per share]. At Interactive Brokers, preselect the OCA type, prefer proportionate reduction with block, and record DAY, GTC, or GTD plus trigger reference, limit protection, expiry, and replacement rule. At Charles Schwab, use identical time in force on OCO legs, manage GTC within the typical 90-day limit, record the trailing reference, and do not rely on automatic sibling protection until account partial-fill handling is confirmed. Predefine replacement and at most one re-entry condition",
+          "Enter breakout retests only at >=3:1 expected payoff after all costs: size shares from risk budget / (stop distance + slippage + gap buffer), attach matched-TIF OCO/OCA brackets at entry, and prewrite expiry replacement plus at most one re-entry condition.",
           "After gains double, trail the stop using the predefined activation price and drawdown distance. If price gaps through the trigger or limit, follow actual executable prices and venue rules, and record unfilled orders, partial fills, expiries, and replacements in the journal. Re-enter only after price reclaims the invalidation level, forms fresh confirmation, and combined risk budget remains available. The blind journal counts stop-then-reclaim episodes as whipsaws and continued advances after early exits as missed winners; neither may be removed from the cost bridge or after-cost results"
         ],
         "risk_cap": "Hard caps: speculative sleeve no higher than 20% of net worth, planned and gap-stressed single-trade loss no higher than 1.5%, speculative-sleeve heat no higher than 4%, and combined core-plus-speculative portfolio heat capped at the one binding total of 6% of net worth. Gross leverage is capped at 1.0x and naked short options are prohibited. After either OCO, OCA, or trailing-stop leg fills, partially fills, remains unfilled, or expires, verify and replace or cancel the remaining order the same day",
@@ -562,7 +574,7 @@
       }
     ],
     "playable_case": {
-      "title": "The Rotting-Melon Vendor's Choice",
+      "title": "The Florist's Exit Dilemma",
       "codename": "Disposition Trap",
       "briefing": "You hold two positions: one up 6% with trend intact, one down 18% with weakening fundamentals. News is quiet.",
       "initial_capital": 1000000,
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Raise stop on winner; exit loser on trigger",
-              "detail": "Raise stop on winner; exit loser on trigger",
+              "detail": "Trail the stop higher on the trending winner and let the preset conditional stop cut the weakening loser.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "Anti-disposition discipline: let profits run, cut rot"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add slightly to winner with locked stop",
-              "detail": "Add slightly to winner with locked stop",
+              "detail": "Add modestly to the strengthening winner inside the speculative sleeve while locking stops above breakeven.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "Trend add with capped risk meant favorable odds"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Sell winner, average down loser",
-              "detail": "Sell winner, average down loser",
+              "detail": "Obey disposition instinct—selling the +6% winner early and averaging down into the -18% deteriorating loser.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Classic sell-winner hold-loser; rot only got worse"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold stops; do not chase rebound",
-              "detail": "Hold stops; do not chase rebound",
+              "detail": "Hold stops calmly through a normal 4% winner pullback and ignore the loser's dead-cat bounce.",
               "return_pct": 5.0,
               "drawdown_pct": 4.0,
               "feedback": "A pullback is not an exit signal; rules decide"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small limit add on pullback",
-              "detail": "Small limit add on pullback",
+              "detail": "Place a small limit add on the winner's pullback where payoff improves, raising stops in lockstep.",
               "return_pct": 11.0,
               "drawdown_pct": 6.0,
               "feedback": "Better odds on weakness, stop raised in sync"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Exit winner, chase loser rebound",
-              "detail": "Exit winner, chase loser rebound",
+              "detail": "Switch reference points mid-stream—dumping the winner to chase a 3% bounce in the loser and losing both ways.",
               "return_pct": -9.0,
               "drawdown_pct": 15.0,
               "feedback": "Reference-point switching got hit from both sides"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Trail stop and lock profits in tranches",
-              "detail": "Trail stop and lock profits in tranches",
+              "detail": "Let trailing stops lock in tranches as the winner climbs another 25%, harvesting real right-tail payoff.",
               "return_pct": 18.0,
               "drawdown_pct": 5.0,
               "feedback": "Letting profits run finally paid out"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Keep core position, raise stop again",
-              "detail": "Keep core position, raise stop again",
+              "detail": "Keep core winner exposure with raised stops so big asymmetric trends pay for every small stop-out.",
               "return_pct": 24.0,
               "drawdown_pct": 7.0,
               "feedback": "No early exit on a big winner; asymmetry maxed"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Winner long sold, loser deeply trapped",
-              "detail": "Winner long sold, loser deeply trapped",
+              "detail": "Sit trapped in a loser down another 30% while watching the winner you sold at +6% run away.",
               "return_pct": -22.0,
               "drawdown_pct": 28.0,
               "feedback": "The full disposition-effect tragedy, completed"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Barbell discipline letting profits run and auto-cutting losses beat sell-winner hold-loser instinct.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Anti-Disposition Gatekeeper",
+            "diagnosis": "Conditional stop orders replaced fragile willpower—trailing stops let winners run while preset triggers cut rotting losers."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You cut weak positions automatically and added modestly to trending winners on pullbacks behind raised stops."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Disposition-Bias Gambler",
+            "diagnosis": "Taking tiny +6% gains while averaging down -18% losers inverted profitability; attach OCO/OCA brackets at every entry."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Behavioral Trader",
+            "diagnosis": "You kept core exits clean, though 4% winner pullbacks rattled conviction; pre-program trailing milestones before entry."
           }
         }
       }
@@ -751,7 +763,7 @@
     "quiz": [
       {
         "id": "m07_l01_q1",
-        "scenario": "Up 6% with trend intact, you itch to take profit. Correct move?",
+        "scenario": "A position is up 6% with the uptrend intact, yet you itch to lock in the profit. What is the disciplined move?",
         "options": [
           "Exit immediately",
           "Raise stop and keep holding",
@@ -789,7 +801,7 @@
     "flashcards": [
       {
         "id": "m07_l01_fc1",
-        "front": "Up 5% and itching to sell. What now?",
+        "front": "A winning trade is up 5% and you feel the urge to cash out early. How should you act?",
         "back_answer": "Gain-domain risk aversion is talking.",
         "back_mnemonic": "Do not flee small gains",
         "back_action": "Raise stop; no manual exit while trend holds"

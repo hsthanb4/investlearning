@@ -172,7 +172,7 @@
             "id": "A",
             "style": "core",
             "label": "先净化重验再决定",
-            "detail": "先净化重验再决定",
+            "detail": "怀疑夏普4.5存在标签重叠泄露，先执行净化与两周禁运重验再谈实盘配置。",
             "return_pct": 3.0,
             "drawdown_pct": 2.0,
             "feedback": "先查偷答案，再给钱。"
@@ -181,7 +181,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小额试跑",
-            "detail": "投机仓小额试跑",
+            "detail": "未完成全量净化前只在投机袖套极小额试跑，把样本外滑点与衰减暴露在阳光下。",
             "return_pct": 5.0,
             "drawdown_pct": 4.0,
             "feedback": "小钱买实盘真相。"
@@ -190,7 +190,7 @@
             "id": "C",
             "style": "degen",
             "label": "立刻重仓实盘",
-            "detail": "立刻重仓实盘",
+            "detail": "被样本内完美曲线冲昏头脑直接重仓上线，实盘第一月即暴露过拟合崩塌。",
             "return_pct": -25.0,
             "drawdown_pct": 30.0,
             "feedback": "背答案的学生进真考场。"
@@ -223,7 +223,7 @@
             "id": "A",
             "style": "core",
             "label": "小仓纳入观察",
-            "detail": "小仓纳入观察",
+            "detail": "净化禁运后夏普虽腰斩但仍为正，以小仓纳入观察池继续追踪真实样本外表现。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "真本事打折后仍可用。"
@@ -232,7 +232,7 @@
             "id": "B",
             "style": "barbell",
             "label": "试跑三月再放大",
-            "detail": "试跑三月再放大",
+            "detail": "按晋升门槛先小仓实盘试跑三个月，验证实盘与净化回测偏差在容忍度内再放大。",
             "return_pct": 9.0,
             "drawdown_pct": 5.0,
             "feedback": "实盘验证后再加码。"
@@ -241,7 +241,7 @@
             "id": "C",
             "style": "degen",
             "label": "嫌夏普低改回随机切分",
-            "detail": "嫌夏普低改回随机切分",
+            "detail": "嫌真实夏普不够好看又退回随机K折调参，亲手把未来答案重新塞回训练集。",
             "return_pct": -20.0,
             "drawdown_pct": 25.0,
             "feedback": "自欺欺人，雪崩重演。"
@@ -274,7 +274,7 @@
             "id": "A",
             "style": "core",
             "label": "逐步纳入底仓",
-            "detail": "逐步纳入底仓",
+            "detail": "实盘三个月净值与净化回测吻合，按节奏逐步纳入底仓并保持参数冻结不乱改。",
             "return_pct": 8.0,
             "drawdown_pct": 3.0,
             "feedback": "验明真身才配底仓。"
@@ -283,7 +283,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓适度加码",
-            "detail": "投机仓适度加码",
+            "detail": "在投机袖套适度加码至单笔≤1.5%风险上限，持续记录滚动样本外IC防衰减。",
             "return_pct": 12.0,
             "drawdown_pct": 5.0,
             "feedback": "验证后加码，风险受控。"
@@ -292,7 +292,7 @@
             "id": "C",
             "style": "degen",
             "label": "一把梭满仓加杠杆",
-            "detail": "一把梭满仓加杠杆",
+            "detail": "刚跑顺三个月便满仓加杠杆一把梭，一旦市场机制切换模型瞬间回撤失控。",
             "return_pct": -15.0,
             "drawdown_pct": 20.0,
             "feedback": "真模型也扛不住满仓。"
@@ -309,20 +309,20 @@
       "what_actually_happened": "先净化偷答案再实盘，哑铃纪律赢过神回测重仓。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "防过拟合守门人",
+          "diagnosis": "看到夏普4.5先疑泄露，坚持净化重叠与两周禁运重验，实盘三个月吻合后才小步纳入底仓，避开回测幻觉。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "净化验证哑铃猎手",
+          "diagnosis": "你先用小额实盘试跑验证净化后真实衰减，确认样本外稳健再适度放大投机仓，让真实阿尔法稳稳落地。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "回测炼丹赌徒",
+          "diagnosis": "你迷信夏普4.5直接重仓实盘、嫌真实收益低又退回随机切分，顺风三个月就满仓加杠杆；所有模型必过净化禁运关。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "量化建模进阶者",
+          "diagnosis": "你已掌握Purged CV防泄露逻辑，但在实盘放大节奏上偶有急躁；固定三个月样本外核对期与15%策略停机线即可。"
         }
       }
     }
@@ -593,7 +593,7 @@
               "id": "A",
               "style": "core",
               "label": "Purge and revalidate before deciding",
-              "detail": "Purge and revalidate before deciding",
+              "detail": "Treat a 4.5 Sharpe as a leakage red flag and run purged, two-week-embargoed walk-forward validation first.",
               "return_pct": 3.0,
               "drawdown_pct": 2.0,
               "feedback": "Check for cheating before funding it.",
@@ -603,7 +603,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculation-sleeve live trial",
-              "detail": "Small speculation-sleeve live trial",
+              "detail": "Keep any live test tiny inside the speculative sleeve until real out-of-sample slippage and decay are measured.",
               "return_pct": 5.0,
               "drawdown_pct": 4.0,
               "feedback": "Small money buys live truth.",
@@ -613,7 +613,7 @@
               "id": "C",
               "style": "degen",
               "label": "Deploy heavy, live, right now",
-              "detail": "Deploy heavy, live, right now",
+              "detail": "Deploy heavy live capital off a pristine random-split backtest, blowing up as soon as leakage disappears.",
               "return_pct": -25.0,
               "drawdown_pct": 30.0,
               "feedback": "The answer-memorizer meets the real exam.",
@@ -647,7 +647,7 @@
               "id": "A",
               "style": "core",
               "label": "Small position, under observation",
-              "detail": "Small position, under observation",
+              "detail": "Move the strategy into a small watched allocation since post-purge Sharpe remains honestly positive.",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
               "feedback": "Real skill, discounted, still usable.",
@@ -657,7 +657,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Trial three months, then scale",
-              "detail": "Trial three months, then scale",
+              "detail": "Pilot live for three months before scaling, verifying live fills match purged expectations.",
               "return_pct": 9.0,
               "drawdown_pct": 5.0,
               "feedback": "Live proof before bigger size.",
@@ -667,7 +667,7 @@
               "id": "C",
               "style": "degen",
               "label": "Sharpe too low; restore random splits",
-              "detail": "Sharpe too low; restore random splits",
+              "detail": "Revert to random K-fold splits because real Sharpe looks modest, re-injecting lookahead cheating.",
               "return_pct": -20.0,
               "drawdown_pct": 25.0,
               "feedback": "Self-deception reruns the collapse.",
@@ -701,7 +701,7 @@
               "id": "A",
               "style": "core",
               "label": "Gradually admit to the core",
-              "detail": "Gradually admit to the core",
+              "detail": "Gradually admit the strategy into the core with frozen parameters once 3 live months match purged tests.",
               "return_pct": 8.0,
               "drawdown_pct": 3.0,
               "feedback": "Verified identity earns a core slot.",
@@ -711,7 +711,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Speculation sleeve sizes up moderately",
-              "detail": "Speculation sleeve sizes up moderately",
+              "detail": "Scale the speculative sleeve modestly inside the 1.5% single-trade risk cap while tracking rolling decay.",
               "return_pct": 12.0,
               "drawdown_pct": 5.0,
               "feedback": "Proof first, size second, risk controlled.",
@@ -721,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "All in with leverage",
-              "detail": "All in with leverage",
+              "detail": "Lever up all-in after three smooth months, leaving the model defenseless against a regime shift.",
               "return_pct": -15.0,
               "drawdown_pct": 20.0,
               "feedback": "Even real models cannot survive all-in.",
@@ -739,20 +739,20 @@
         "what_actually_happened": "Purge the cheating before going live: barbell discipline beats miracle-backtest bets.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+            "title": "Anti-Overfit Gatekeeper",
+            "diagnosis": "A 4.5 Sharpe triggered immediate leakage audits; you purged overlap, added a two-week embargo, and scaled only after live confirmation."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "You piloted live small to verify purged expectations before moderately scaling within strict drawdown gates."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+            "title": "Backtest-Chasing Gambler",
+            "diagnosis": "Deploying heavy on random-split Sharpe and levering up after three smooth months invited an inevitable live blowup."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+            "title": "Developing ML Quant",
+            "diagnosis": "You grasped purged walk-forward splits well, though scaling patience wavered; lock in a 3-month live check and 15% stop-out."
           }
         }
       }
@@ -805,14 +805,14 @@
       },
       {
         "id": "m05_l04_fc2",
-        "front": "Random-split training: acceptable?",
+        "front": "Is random train/test splitting valid for financial time series?",
         "back_answer": "No. Overlapping labels leak.",
         "back_mnemonic": "Check for cheating",
         "back_action": "Switch to purged walk-forward splits"
       },
       {
         "id": "m05_l04_fc3",
-        "front": "Out-of-sample Sharpe halved. Now what?",
+        "front": "Out-of-sample Sharpe drops by more than half versus in-sample. How do you respond?",
         "back_answer": "Severe inflation; cut size, investigate.",
         "back_mnemonic": "Too perfect?",
         "back_action": "Audit future information; keep test size small"

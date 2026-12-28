@@ -70,7 +70,13 @@
         },
         "note": "能力分46更高：合理代价，过程对就坚持"
       }
-    ]
+    ],
+    "axis_labels": {
+      "top_left": "坏流程盈利 · 危险运气",
+      "top_right": "好流程盈利 · 稳定复利",
+      "bottom_left": "坏流程亏损 · 立即纠偏",
+      "bottom_right": "好流程亏损 · 正常磨损"
+    }
   },
   "tldr_a9": {
     "hook": "赚钱不等于做对，亏钱不等于做错",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "落袋记日志，标有毒运气",
-            "detail": "落袋记日志，标有毒运气",
+            "detail": "果断落袋并把这笔违规+50%标为“坏过程好结果（有毒运气）”，绝不强化坏习惯。",
             "return_pct": 20.0,
             "drawdown_pct": 3.0,
             "feedback": "认清运气，不强化坏习惯"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "利润转底仓，投机仓恢复小仓",
-            "detail": "利润转底仓，投机仓恢复小仓",
+            "detail": "将运气利润转入80%稳健底仓锁死，投机袖套回归合规小仓并复盘违规根源。",
             "return_pct": 25.0,
             "drawdown_pct": 5.0,
             "feedback": "运气钱落袋为安不放大"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "借钱加杠杆再满仓单押",
-            "detail": "借钱加杠杆再满仓单押",
+            "detail": "把闯红灯没撞当高超车技，借钱加杠杆再度满仓单押，一次回调连本带利清零。",
             "return_pct": -30.0,
             "drawdown_pct": 45.0,
             "feedback": "毒药发作，连本带利全军覆没"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "记日志标合理代价，坚持系统",
-            "detail": "记日志标合理代价，坚持系统",
+            "detail": "合规止损亏2%属“好过程坏结果”，记入日志标为正常经营成本并坚定延续系统。",
             "return_pct": 5.0,
             "drawdown_pct": 3.0,
             "feedback": "正常商业成本，不推翻系统"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "复盘样本，微调仓位不改逻辑",
-            "detail": "复盘样本，微调仓位不改逻辑",
+            "detail": "把该笔归入贝叶斯样本库微调仓位敏感性，绝不因单笔黑天鹅推翻经验证的逻辑。",
             "return_pct": 8.0,
             "drawdown_pct": 4.0,
             "feedback": "贝叶斯修正而非情绪推翻"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "怀疑系统，改听消息满仓",
-            "detail": "怀疑系统，改听消息满仓",
+            "detail": "因一笔正常止损便怀疑整套系统，转身听小道消息满仓押注彻底滑回赌徒象限。",
             "return_pct": -18.0,
             "drawdown_pct": 25.0,
             "feedback": "因坏结果抛弃好过程最致命"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "按期望值稳定执行底仓计划",
-            "detail": "按期望值稳定执行底仓计划",
+            "detail": "100笔日志证实好过程≥80%且扣成本期望为正，按大样本验证的底仓计划稳步复利。",
             "return_pct": 12.0,
             "drawdown_pct": 4.0,
             "feedback": "大样本验证的复利底座"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "只放大验证过的策略仓位",
-            "detail": "只放大验证过的策略仓位",
+            "detail": "只在好过程且后验均值高于盈亏平衡的策略上谨慎放大仓位，绝不放大运气样本。",
             "return_pct": 18.0,
             "drawdown_pct": 6.0,
             "feedback": "放大真能力而非运气"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "嫌慢，单押一把想翻倍",
-            "detail": "嫌慢，单押一把想翻倍",
+            "detail": "嫌大样本稳健复利太慢，再次抛弃日志纪律单押一把想翻倍，亲手毁掉净值曲线。",
             "return_pct": -20.0,
             "drawdown_pct": 30.0,
             "feedback": "抛弃大样本回到赌运气"
@@ -309,20 +315,20 @@
       "what_actually_happened": "日志分清运气与本事，哑铃纪律放大真能力胜过赌运气",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "四象限日志守门人",
+          "diagnosis": "你一眼识破违规暴赚的有毒运气，把合规止损记为合理代价，用100笔大样本好过程筑起复利底座。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "贝叶斯归因哑铃猎手",
+          "diagnosis": "你把运气利润锁进底仓、绝不放大坏过程，只在百笔日志验证后验胜率与好过程≥80%后精准加码真本事。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "有毒运气成瘾赌徒",
+          "diagnosis": "你把闯红灯没撞当神技加杠杆押注，又因一笔合规止损推翻系统改听消息；先坚持逐笔标注四象限日志再谈放大。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "复盘归因进阶者",
+          "diagnosis": "你能分辨好过程与坏结果，但在大样本积累期偶有急躁；牢记30笔只做粗筛，100笔以上再谨慎放大。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Skill score 46, higher: reasonable cost, keep good process"
         }
-      ]
+      ],
+      "axis_labels": {
+        "top_left": "Bad Process Win · Luck",
+        "top_right": "Good Process Win · Skill",
+        "bottom_left": "Bad Process Loss · Fix",
+        "bottom_right": "Good Process Loss · Cost"
+      }
     },
     "tldr_a9": {
       "hook": "Making money is not being right. Losing money is not being wrong.",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Take profit, journal it as toxic luck",
-              "detail": "Take profit, journal it as toxic luck",
+              "detail": "Bank the +50% windfall and tag it 'bad process, good outcome (toxic luck)' so rule-breaking is never reinforced.",
               "return_pct": 20.0,
               "drawdown_pct": 3.0,
               "feedback": "You recognized luck and refused to reinforce bad habits"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Move profit to core, restore small speculation",
-              "detail": "Move profit to core, restore small speculation",
+              "detail": "Sweep the lucky profit into the 80% core and reset the speculative sleeve to compliant small sizing.",
               "return_pct": 25.0,
               "drawdown_pct": 5.0,
               "feedback": "Luck money banked, never amplified"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Borrow, lever up, all-in again",
-              "detail": "Borrow, lever up, all-in again",
+              "detail": "Mistake running a red light safely for driving skill—borrowing leverage to go all-in again until ruin hits.",
               "return_pct": -30.0,
               "drawdown_pct": 45.0,
               "feedback": "Poison struck; principal and interest wiped out"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Journal as reasonable cost, keep system",
-              "detail": "Journal as reasonable cost, keep system",
+              "detail": "Log the disciplined -2% stop-out as 'good process, bad outcome'—normal business cost—and keep the system intact.",
               "return_pct": 5.0,
               "drawdown_pct": 3.0,
               "feedback": "Normal business cost; no system rewrite"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Review sample, tweak size not logic",
-              "detail": "Review sample, tweak size not logic",
+              "detail": "Add the trade to your Bayesian ledger and refine sizing calmly without tearing up validated logic.",
               "return_pct": 8.0,
               "drawdown_pct": 4.0,
               "feedback": "Bayesian updating, not emotional demolition"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Doubt system, switch to tip-chasing all-in",
-              "detail": "Doubt system, switch to tip-chasing all-in",
+              "detail": "Abandon a sound process over one black-swan stop and revert to tip-chasing all-in bets.",
               "return_pct": -18.0,
               "drawdown_pct": 25.0,
               "feedback": "Abandoning good process over bad outcome is deadliest"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Execute core plan steadily by expectancy",
-              "detail": "Execute core plan steadily by expectancy",
+              "detail": "Execute the core compounding plan steadily once 100 trades confirm >=80% good process and positive expectancy.",
               "return_pct": 12.0,
               "drawdown_pct": 4.0,
               "feedback": "Large-sample-validated compounding base"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Scale only validated strategies",
-              "detail": "Scale only validated strategies",
+              "detail": "Scale only strategies whose good-process posterior beats break-even, never scaling luck samples.",
               "return_pct": 18.0,
               "drawdown_pct": 6.0,
               "feedback": "Amplify true skill, not luck"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Too slow; single bet to double",
-              "detail": "Too slow; single bet to double",
+              "detail": "Grow impatient with steady compounding and abandon large-sample edge for one double-or-nothing gamble.",
               "return_pct": -20.0,
               "drawdown_pct": 30.0,
               "feedback": "You abandoned large samples and returned to gambling"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Journaling separated luck from skill; barbell discipline amplified true skill over gambling on luck.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Process-Journal Gatekeeper",
+            "diagnosis": "You labeled rule-breaking gains as toxic luck, accepted disciplined stop-outs as business cost, and relied on 100-trade data."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "You banked lucky windfalls into the core without scaling bad habits, amplifying size only on >=80% good-process validated edge."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "Outcome-Bias Gambler",
+            "diagnosis": "Levering up after lucky rule-breaking and scrapping sound systems after one stop guaranteed blowup; score process before P&L."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Bayesian Reviewer",
+            "diagnosis": "You separate luck from skill well, though sample patience wavered; screen at 30 trades and scale only past 100."
           }
         }
       }
@@ -763,7 +775,7 @@
       },
       {
         "id": "m07_l03_q2",
-        "scenario": "Disciplined stop-loss loses 2%. Correct review?",
+        "scenario": "A disciplined trade hits its pre-set stop for a 2% loss. How should you classify it in review?",
         "options": [
           "Demolish the system",
           "Label reasonable cost, keep going",
@@ -804,7 +816,7 @@
       {
         "id": "m07_l03_fc3",
         "front": "Want to know if a strategy is true skill?",
-        "back_answer": "Check good-process share across 50 journal trades.",
+        "back_answer": "Verify >80% disciplined process across a 30-trade screen, and require 100+ logged trades before scaling.",
         "back_mnemonic": "Win: question process. Lose: do not blame luck",
         "back_action": "Consider scaling only above 80% good process"
       }

@@ -70,7 +70,11 @@
         },
         "note": "游资卖出散户霸榜，次日核按钮概率极高"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "机构席位净买力",
+      "right": "散户席位接盘占比"
+    }
   },
   "tldr_a9": {
     "hook": "龙虎榜看的不是涨幅，是筹码交给了谁。",
@@ -81,11 +85,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "先按交易所分别核对披露触发条件，不套用统一龙虎榜门槛。教学口径截至2026年1月1日且实盘前须复核当期规则：上交所常见触发包括单日价格涨跌偏离值达到7%、单日振幅达到15%、单日换手率达到20%，以及连续3个交易日累计价格涨跌偏离值达到20%等情形；深交所常见触发同样包括偏离值7%、振幅15%和换手率20%，连续3个交易日累计偏离值主板通常为20%、创业板通常为30%；北交所使用其自身的价格偏离、振幅、换手率和连续异常波动标准，不得把沪深7%、15%、20%直接移植。连续涨停本身还要结合累计偏离、停牌核查和交易所公告判断，不能只凭涨停天数推断必然上榜。随后逐席位计算买入减卖出的净额，机构席位合计净买入至少达到当日成交额3%且达到流通市值0.3%，至少3家机构席位净买入，最大单一买席不超过买入前五席位总额50%，且最近3次披露中至少2次保持机构净买入；股价5日涨幅超过15%或高于20日均线20%时不追",
-        "席位标签必须可审计：机构席位只包括交易所披露中明确标注的机构专用席位及有公开来源证明主要服务机构客户的通道；游资或热钱席位按过去12个月在异常交易披露中的出现频率、短线反转特征和公开营业部历史记录滚动分类；散户主导席位按过去12个月公开可得的客户结构代理指标分类。每个标签保存来源、生效日期、置信等级和最近复核日。营业部更名用别名表按生效日映射，席位合并或拆分保留前任与继任关系且不得把合并前历史简单相加冒充同一客户；同一席位汇总多名客户时只报告通道净额，不推断最终受益人。北向与融资数据注明日期口径：自2024年8月19日起，沪深股通不再按旧口径披露日度净买入，盘后成交额只是买卖成交总额而非净流入；北向持仓按定期披露口径观察，须注明报告期、发布日期、是否仅覆盖合资格股票及流通股本分母日期。融资余额通常在下一交易日公布，使用时标注数据日期和发布时间，不得把前一交易日余额写成盘中实时杠杆。融资余额占流通市值低于5%为绿灯，5%至8%为黄灯，高于8%或5日增长超过10%为红灯",
-        "执行只在次日集合竞价后确认：记录龙虎榜披露时间戳，竞价涨幅超过3%不追，限价不超过信号日收盘价上方3%，单只试探仓不超过总净值3%；当日买入受T+1限制不能卖出，止损按隔夜跳空压力测算，下一交易日跌破入场价下方5%或机构席位转为合计净卖出时退出。样本外席位信号研究须预先冻结训练期、验证期和最终样本外期，信号只能使用盘后披露后已知信息，入场价用次日集合竞价或开盘后可执行价格，持有期受T+1约束并计入佣金、印花税、价差和滑点；报告次日跳空分布、胜率、中位收益、最差十分位收益、最大单笔损失和样本数，并对成交额门槛2%、3%、4%与流通市值门槛0.2%、0.3%、0.4%做敏感性分析"
+        "先核交易所触发规则再看净额：沪深主板常见偏离7%/振幅15%/换手20%（创业板3日偏离30%，北交所单看本所规则）。机构席位合计净买入须≥当日成交额3%且≥流通市值0.3%，至少3家机构、单席占比≤50%；5日涨幅>15%不追。",
+        "用可审计口径区分席位与杠杆：机构仅认“机构专用”及公开可查机构通道，不把营业部更名或通道汇总误当单一主力。2024年8月起北向不再披露日度净买入，切忌把成交额当净流入；融资余额占比<5%绿灯、5%–8%黄灯、>8%或5日增>10%红灯。",
+        "次日竞价确认后小仓介入：单只试仓≤总净值3%，竞价高开>3%放弃，限价不超前收+3%；因T+1限制当日不可卖，仓位须按8%隔夜跳空压力倒推，次日跌破入场价5%或机构席位转净卖出即在可卖时离场。"
       ],
-      "metrics_threshold": "绿灯：机构净买入≥成交额3%且≥流通市值0.3%、至少3家机构、最大买席集中度≤50%、融资余额占流通市值<5%，且交易所触发原因、席位标签来源和数据时间戳完整；黄灯：任一归一化指标未达标、席位标签置信度低或融资占比5%至8%，只观察；红灯：散户主导席位占买入前五席位60%以上、机构合计净卖出、融资占比>8%，或把北向成交额写成净流入，底仓回避。教学合成盲测案例（非真实个股）：信号日收盘20.00元，机构净买入占成交额4.2%和流通市值0.4%，次日竞价以20.40元成交，上涨2.0%，仓位为总净值3%；因T+1当日不能卖出，下一交易日以21.20元退出，毛收益3.92%，扣除佣金、税费与滑点合计0.15%后单笔净收益3.77%，对组合贡献约0.11个百分点。单个合成案例不能替代上述样本外研究。"
+      "metrics_threshold": "绿灯：≥3家机构净买入达成交额3%与流通市值0.3%、单席≤50%、融资占比<5%。黄灯：指标未齐或融资5%–8%，仅观察。红灯：散户主导席位占买五≥60%、机构净卖出、融资>8%或把北向成交额误当净流入，坚决回避。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +176,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓分批跟随机构",
-            "detail": "底仓分批跟随机构",
+            "detail": "确认≥3家机构净买达成交额3%且流通市值0.3%，次日竞价≤+3%内分批小仓跟随。",
             "return_pct": 4.0,
             "drawdown_pct": 1.5,
             "feedback": "长线资金背书，次日溢价概率高。"
@@ -181,7 +185,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小仓跟共振",
-            "detail": "投机仓小仓跟共振",
+            "detail": "在投机袖套用≤3%仓位博弈机构共振延续，按8%隔夜跳空倒推止损。",
             "return_pct": 8.0,
             "drawdown_pct": 3.0,
             "feedback": "席位与资金同向，非对称赔率。"
@@ -190,7 +194,7 @@
             "id": "C",
             "style": "degen",
             "label": "市价满仓追涨停价",
-            "detail": "市价满仓追涨停价",
+            "detail": "无视次日竞价高开超3%红灯，市价满仓追涨停被T+1锁死吃回撤。",
             "return_pct": -5.0,
             "drawdown_pct": 8.0,
             "feedback": "方向对但价格纪律全无，回撤难受。"
@@ -223,7 +227,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓零参与观望",
-            "detail": "底仓零参与观望",
+            "detail": "散户主导席位占买五≥60%且游资集中出货，触发红灯底仓坚决零参与。",
             "return_pct": 0.5,
             "drawdown_pct": 0.5,
             "feedback": "避开接盘陷阱就是赚钱。"
@@ -232,7 +236,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓博次日核按钮回落",
-            "detail": "小仓博次日核按钮回落",
+            "detail": "仅在确认借券或用≤0.75%净值买限定亏损看跌期权下，小仓博弈次日核按钮。",
             "return_pct": 7.0,
             "drawdown_pct": 2.5,
             "feedback": "筹码发散信号明确，赔率占优。"
@@ -241,7 +245,7 @@
             "id": "C",
             "style": "degen",
             "label": "跟热搜重仓追高",
-            "detail": "跟热搜重仓追高",
+            "detail": "被热搜连板冲昏头脑重仓接游资筹码，次日低开踩踏直接深套。",
             "return_pct": -11.0,
             "drawdown_pct": 16.0,
             "feedback": "次日低开核按钮，接下游资筹码。"
@@ -274,7 +278,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓减仓锁定利润",
-            "detail": "底仓减仓锁定利润",
+            "detail": "融资占比破8%且北向持仓转弱，按规则分批减仓锁利，不赌最后一段情绪。",
             "return_pct": 6.5,
             "drawdown_pct": 3.0,
             "feedback": "长线资金撤退时先保果实。"
@@ -283,7 +287,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓止盈留小仓观察",
-            "detail": "投机仓止盈留小仓观察",
+            "detail": "止盈投机仓大半筹码，仅留极小观察仓并把移动止损贴紧关键支撑。",
             "return_pct": 14.0,
             "drawdown_pct": 5.5,
             "feedback": "吃到主升又避开杠杆踩踏。"
@@ -292,7 +296,7 @@
             "id": "C",
             "style": "degen",
             "label": "借杠杆加仓博连板",
-            "detail": "借杠杆加仓博连板",
+            "detail": "在杠杆狂热顶峰继续加两融追连板，一旦流动性退潮遭遇双倍杠杆杀伤。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "杠杆加追高，踩踏时无路可逃。"
@@ -309,20 +313,20 @@
       "what_actually_happened": "哑铃纪律跟机构背书躲散户接盘，情绪追热搜把筹码接到最高点。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "席位透视守门人",
+          "diagnosis": "你只在多机构合力净买时分批跟随，散户大本营霸榜坚决零参与，融资过热时果断锁利撤退。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "资金结构哑铃猎手",
+          "diagnosis": "你穿透席位属性顺势跟机构、避开散户接盘核按钮并锁定杠杆顶峰利润，吃透筹码结构红利。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "热搜连板接盘侠",
+          "diagnosis": "你追涨停、接游资甩给散户席位的筹码，还在融资高潮加杠杆；下次下单前先查买五机构占比与融资/流通市值。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "筹码进阶分析员",
+          "diagnosis": "你能识别典型散户接盘席位，但在共振跟进和止盈节点上仍有摇摆；严守次日竞价≤+3%与融资>8%红灯即可。"
         }
       }
     }
@@ -491,7 +495,11 @@
           },
           "note": "Hot money sells, retail dominates buying; gap-down dump odds are very high"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Institutional Net Buy",
+        "right": "Retail Seat Share"
+      }
     },
     "tldr_a9": {
       "hook": "The list is not about the gain. It is about who received the chips.",
@@ -502,11 +510,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Check disclosure triggers separately by exchange and never apply one universal Dragon-Tiger threshold. Teaching summary dated 2026-01-01, to be reverified against current rules before trading: Shanghai triggers commonly include one-day price deviation of 7%, one-day amplitude of 15%, one-day turnover of 20%, and cumulative three-session price deviation of 20%. Shenzhen commonly uses 7% deviation, 15% amplitude, and 20% turnover, with three-session cumulative deviation usually 20% on the main board and 30% on ChiNext. Beijing uses its own price-deviation, amplitude, turnover, and consecutive-abnormal-move standards; do not transplant the Shanghai and Shenzhen 7%, 15%, and 20% values. Consecutive limit-ups must be assessed with cumulative deviation, trading halts, inquiries, and exchange notices rather than assumed to guarantee disclosure. Then compute buys minus sells seat by seat and require aggregate institutional net buying of at least 3% of turnover and 0.3% of free-float market value, at least three institutional seats net buying, the largest buy seat at most 50% of top-five buy value, and institutional net buying in at least two of the latest three disclosures. Do not chase if the stock is up more than 15% in five sessions or more than 20% above its 20-day average",
-          "Make seat labels auditable. Institutional seats include exchange-labeled institutional seats and channels with public evidence that they mainly serve institutional clients. Hot-money seats are classified on a rolling 12-month lookback using abnormal-trading disclosure frequency, short-horizon reversal patterns, and public branch history. Retail-dominated seats use publicly available client-mix proxies over the same lookback. Store source, effective date, confidence grade, and last review date for every label. Map renamed branches through an alias table by effective date; preserve predecessor and successor links for merged or split seats and never add pre-merger history as if it were one client. When one seat aggregates many clients, report only channel net flow and do not infer the beneficial owner. Date-stamp northbound and margin data: since 2024-08-19, Stock Connect no longer discloses daily net buying in the old form, and after-close turnover is gross buys plus sells, not net inflow. Periodic northbound holdings must state reporting period, publication date, eligible-stock coverage, and free-float denominator date. Margin balance is normally published on the next trading day, so label its data date and release time rather than calling it intraday leverage. Margin balance below 5% of free-float value is green, 5% to 8% is yellow, and above 8% or five-day growth above 10% is red",
-          "Execute only after next-day auction confirmation and record the disclosure timestamp. Do not chase an auction gain above 3%, cap the limit price at 3% above the signal-day close, and cap one trial position at 3% of net worth. Shares bought that day cannot be sold until the next trading day under T+1, so size for overnight gap risk and exit on the next tradable session if price falls 5% below entry or institutional seats flip to aggregate net selling. An out-of-sample seat-signal study must pre-register training, validation, and final holdout periods; use only information known after disclosure; enter at the next auction or another executable post-open price; respect T+1; and include commissions, stamp duty, spread, and slippage. Report next-session gap distribution, hit rate, median return, worst-decile return, worst trade, sample size, and sensitivity to turnover thresholds of 2%, 3%, and 4% and free-float thresholds of 0.2%, 0.3%, and 0.4%"
+          "Check exchange trigger rules before sizing seat flow: require institutional net buying >=3% of daily turnover and >=0.3% of float across at least 3 institutional seats, with no single seat >50% of top-5 buys. Skip stocks already up >15% in 5 days.",
+          "Audit seat labels and leverage proxies: count only verified institutional seats and never mistake pooled brokerage desks for one actor. Since August 2024, Stock Connect no longer reports daily net buys—never treat turnover as net inflow. Margin/float <5% is green, 5%–8% yellow, and >8% or +10% in 5 days red.",
+          "Confirm at next-day open auction with small size: cap pilot entry at 3% of net worth, skip open gaps >3%, and size for an 8% overnight gap under T+1 rules. Exit when sellable if price falls 5% below entry or institutional seats flip net sellers."
         ],
-        "metrics_threshold": "Green: institutional net buying at least 3% of turnover and 0.3% of free-float value, at least three institutional seats, largest buy-seat concentration at most 50%, margin balance below 5% of free-float value, and complete exchange-trigger, seat-label, and timestamp records. Yellow: any normalized test fails, seat-label confidence is low, or margin ratio is 5% to 8%, so observe only. Red: retail-dominated seats exceed 60% of top-five buying, institutions are aggregate net sellers, margin ratio exceeds 8%, or Stock Connect turnover is presented as net inflow, so the core avoids the name. Synthetic teaching blind case, not a real stock: signal-day close is 20.00, institutional net buying equals 4.2% of turnover and 0.4% of free-float value, next-day auction fills at 20.40 for a 2.0% gap, and position size is 3% of net worth. T+1 prevents a same-day sale; exit next session at 21.20 gives a 3.92% gross gain and 3.77% net gain after 0.15% commissions, taxes, and slippage, contributing about 0.11 percentage points to the portfolio. One synthetic case never replaces the out-of-sample study above."
+        "metrics_threshold": "Green: >=3 institutional seats net buying >=3% turnover and >=0.3% float, max seat <=50%, margin/float <5%. Yellow: partial signals or margin 5%–8%—watch only. Red: retail-dominated seats >=60% of top-5 buys, institutional net selling, margin >8%, or mistaking Stock Connect turnover for net inflow."
       },
       "spec_20": {
         "title": "The 20% Controlled High-Payoff Speculative Sleeve",
@@ -593,7 +601,7 @@
               "id": "A",
               "style": "core",
               "label": "Scale in behind institutions with core orders",
-              "detail": "Scale in behind institutions with core orders",
+              "detail": "With >=3 institutional seats net buying >=3% of turnover and >=0.3% of float, scale in small only if open gap <=3%.",
               "return_pct": 4.0,
               "drawdown_pct": 1.5,
               "feedback": "Long-term money endorses it; next-day premium odds are high."
@@ -602,7 +610,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculative follow of the resonance",
-              "detail": "Small speculative follow of the resonance",
+              "detail": "Take a <=3% speculative pilot on institutional resonance, sized for an 8% overnight gap under T+1.",
               "return_pct": 8.0,
               "drawdown_pct": 3.0,
               "feedback": "Seats and money align; asymmetric payoff."
@@ -611,7 +619,7 @@
               "id": "C",
               "style": "degen",
               "label": "Market-buy full size at limit-up",
-              "detail": "Market-buy full size at limit-up",
+              "detail": "Ignore the >3% open-gap red light and chase limit-up at full size, getting trapped by T+1 reversal.",
               "return_pct": -5.0,
               "drawdown_pct": 8.0,
               "feedback": "Right direction, zero price discipline, painful drawdown."
@@ -644,7 +652,7 @@
               "id": "A",
               "style": "core",
               "label": "Zero core participation; stand aside",
-              "detail": "Zero core participation; stand aside",
+              "detail": "Keep core exposure at zero when retail-dominated seats exceed 60% of top-5 buys while hot money exits.",
               "return_pct": 0.5,
               "drawdown_pct": 0.5,
               "feedback": "Dodging a bag-holding trap is making money."
@@ -653,7 +661,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small fade of tomorrow's gap-down dump",
-              "detail": "Small fade of tomorrow's gap-down dump",
+              "detail": "Express a small fade only via confirmed borrow or <=0.75%-net-worth defined-risk puts ahead of next-day dumping.",
               "return_pct": 7.0,
               "drawdown_pct": 2.5,
               "feedback": "Chip dispersion is clear; odds favor the fade."
@@ -662,7 +670,7 @@
               "id": "C",
               "style": "degen",
               "label": "Chase big with the trending crowd",
-              "detail": "Chase big with the trending crowd",
+              "detail": "Follow social hype into heavy buying right as fast money hands off the bag, eating a gap-down washout.",
               "return_pct": -11.0,
               "drawdown_pct": 16.0,
               "feedback": "Tomorrow gaps down hard; you took hot money's chips."
@@ -695,7 +703,7 @@
               "id": "A",
               "style": "core",
               "label": "Trim the core and lock in profit",
-              "detail": "Trim the core and lock in profit",
+              "detail": "Trim core and lock gains as margin/float breaks above 8% and periodic institutional holdings deteriorate.",
               "return_pct": 6.5,
               "drawdown_pct": 3.0,
               "feedback": "When long-term money retreats, protect the fruit first."
@@ -704,7 +712,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Take speculative profit, keep a small watcher",
-              "detail": "Take speculative profit, keep a small watcher",
+              "detail": "Bank most speculative profits and leave only a tiny runner behind a tight trailing stop.",
               "return_pct": 14.0,
               "drawdown_pct": 5.5,
               "feedback": "You rode the main move and dodged the leverage stampede."
@@ -713,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Borrow leverage to chase more limit-ups",
-              "detail": "Borrow leverage to chase more limit-ups",
+              "detail": "Borrow margin to chase more limit-ups at peak crowding, magnifying the crash when leverage unwinds.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Leverage plus chasing leaves no escape in a stampede."
@@ -730,20 +738,20 @@
         "what_actually_happened": "Barbell discipline followed institutional endorsement and dodged retail bag-holding; trend-chasers took chips at the very top.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is superb and core discipline carried you through the chop. Add a small convex sleeve at high-conviction turns to steepen the compounding slope."
+            "title": "Seat-Flow Gatekeeper",
+            "diagnosis": "You scaled behind verified multi-institution buying, stayed out of retail-crowded dumps, and trimmed when margin overheated."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% asymmetric sleeve caps single-trade loss, so you absorbed volatility and harvested skewed payoff."
+            "title": "Barbell Strategist",
+            "diagnosis": "You read seat structure cleanly—following institutional conviction, fading retail bag-holding, and banking gains before leverage unwound."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing turned direction bets into uncontrolled drawdowns. Install a hard 1.5% net-worth stop before talking about offense."
+            "title": "Headline Bag-Holder",
+            "diagnosis": "Chasing limit-ups and buying what hot money dumped onto retail seats destroyed capital; check institutional share and margin/float first."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but rhythm wobbles. Codify entry and exit thresholds in a checklist to smooth the equity curve."
+            "title": "Developing Flow Analyst",
+            "diagnosis": "You spotted retail crowding well, though entry and profit-taking timing wavered; enforce the 3% open-gap and 8% margin caps."
           }
         }
       }
@@ -789,21 +797,21 @@
     "flashcards": [
       {
         "id": "m02_l05_fc1",
-        "front": "Four institutional seats buying together. Follow?",
+        "front": "Four institutional seats buy together on the top-broker tape. Should you follow immediately?",
         "back_answer": "Bullish endorsement; scale in gradually.",
         "back_mnemonic": "Institutions endorse",
         "back_action": "Scale in with core limit orders, keep stop discipline"
       },
       {
         "id": "m02_l05_fc2",
-        "front": "Retail-dominated seats dominate, hot money sells. Now what?",
+        "front": "Retail-heavy seats dominate buying while fast-money desks sell. How do you respond?",
         "back_answer": "Bag-holding trap; avoid it or fade the pullback.",
         "back_mnemonic": "Retail gets left holding",
         "back_action": "Zero core participation; small speculative stop only"
       },
       {
         "id": "m02_l05_fc3",
-        "front": "Margin surges, northbound money flows out. Meaning?",
+        "front": "Margin borrowing surges while institutional northbound money exits. What does that warn?",
         "back_answer": "Leverage frenzy, long-term money retreating; trim.",
         "back_mnemonic": "Institutions endorse",
         "back_action": "Lock in core profit and cut exposure"

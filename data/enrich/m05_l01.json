@@ -5,20 +5,20 @@
   "title_zh": "单因子有效性检验 (Rank IC)",
   "feynman": {
     "hook_question": "排名只准一点点，为何能堆成大钱？",
-    "everyday_scene": "菜市场选西瓜，老手不猜哪颗最甜，只按敲声排队，月月看排前面的是否真更甜。排得准一点点、又能独立判断很多颗，薄利才可能堆起来；若判断彼此高度相关，或只盯一颗爆甜瓜，优势很快被运气和成本吃掉。",
+    "everyday_scene": "海鲜批发早市上，老行家从不押注哪一箱是最肥的鱼王，只按冰鲜度给上百箱货排队，月月核对排前面的转手是不是真卖得更贵。排序准一点点、又能独立判断足够多箱，薄利才可能堆成复利；若判断彼此高度雷同，或只孤注一掷押一箱奇迹鱼，优势很快被运气和成本吃掉。",
     "jargon_bridge": [
       {
-        "plain": "按敲声排队",
+        "plain": "按冰鲜度给百箱排队",
         "term": "因子排名",
         "role": "在调仓日收盘后，只用当时已公开且带披露时间戳的数据把股票按因子从高到低排序；股票池须为时点成分股并包含后来退市股票，缺失因子值的股票当期剔除且不得用未来数据填补"
       },
       {
-        "plain": "排前是否真甜",
+        "plain": "排前是否真卖得更贵",
         "term": "Rank IC",
         "role": "Rank IC是调仓时因子排名与随后1个月股票收益排名的Spearman相关系数；先做MAD去极值和截面标准化，再用行业哑变量与对数市值做OLS中性化，残差才是被检验因子。平均Rank IC必须同时报告95%置信区间、有效月份数和有效股票数"
       },
       {
-        "plain": "独立判断很多颗",
+        "plain": "独立判断足够多箱",
         "term": "广度与基本定律",
         "role": "近似关系为信息比率约等于IC乘以独立下注数平方根，前提是下注相互独立、技能稳定、无约束且信号能完整转成仓位；相关下注只能计有效广度，不能把股票数量直接当独立下注数"
       }
@@ -70,7 +70,13 @@
         },
         "note": "准度中等但独立广度拉满，评分约88分，月月稳步复利"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "选股准确度 (IC)",
+      "right": "独立押注广度 (N)",
+      "normal": "高 IR 复利斜率",
+      "inverted": "广度不足 / 运气主导"
+    }
   },
   "tldr_a9": {
     "hook": "因子先过排名考试，再谈赚钱。",
@@ -81,19 +87,19 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "审计状态、双语一致性与零仓位规则：截至2026-12-28，下列仍是带日期的教学合成审计，不是真实市场审计，真实仓位为零。中文与英文底仓、投机仓必须逐项一致，包括审计状态、表格结构、单调性定义、Romano-Wolf登记、弱信号经济性、容量、借券、拥挤、门槛和失效触发；任一语言版本缺项或数值冲突时以更严格版本为准且仓位为零。合成审计日为2026-12-27；因子为经MAD去极值、截面标准化，并以行业哑变量和对数市值OLS中性化后的残差信号；市场为500只股票、10个行业的合成股票池；样本共180个月，前60个月训练、后120个月样本外，种子7。样本外五分组月均原始收益由低到高为-0.500%、-0.197%、-0.013%、0.199%、0.320%，最高减最低原始价差0.820%；多空两腿单边月换手各50.6%，每单位换手成本0.10%，两腿成本拖累0.1012%，净价差0.7188%，四舍五入0.719%。合成股票池无退市、无停牌、无缺失值，因此退市收益贡献为0.000%、各类剔除均为0只和0.0%、空头借券可得率按构造为100%、借券费按构造为0；这些零值只证明字段和计算流程完整，绝不能冒充真实市场结果。任何非零仓位之前，合成审计必须被真实时点审计替换，并公布完整逐月五分组表和逐年平均表，同时逐项公布因子定义与版本、市场与时点股票池、样本起止日期、数据披露时间戳、原始与净五分组收益、退市收益贡献、公司行动处理、每类剔除数量与比例、多头和空头可执行权重、借券可得率与费率分布、召回与强平记录、容量曲线、拥挤指标、有效月份数和有效股票数。逐月表每行固定为月份、Q1至Q5原始收益、Q5-Q1原始价差、多头换手、空头换手、两腿交易成本、借券费、净价差、Rank IC、纳入股票数和有效股票数；逐年表每行固定为完整日历年、Q1至Q5平均原始收益、4个相邻增量、Q5-Q1平均价差、平均净价差、是否通过、累计通过年份数、完整年份数和年度通过率。退市股票必须保留至退市日并计入退市收益；停牌、涨跌停、最小交易单位和流动性不足导致未成交的权重必须单列为现金拖累，不得假设按收盘价全部成交。任一字段缺失、任一失败试验未登记或真实审计尚未发布时，审计判定未完成，仓位保持为零",
-        "单调性、有效样本、搜索校正与弱信号算例：绿灯所称至少四组有序，判断对象是完整样本外期间的五分组平均原始收益，不是逐月收益；Q1至Q5的4个相邻增量至少3个为正且Q5高于Q1。逐年用每个完整日历年12个月的五分组平均原始收益重复同一判断，年度通过率等于通过年份数除以完整年份数，绿灯要求至少60%。逐月严格单调Q1<Q2<Q3<Q4<Q5只作噪声诊断；合成样本全样本平均4个增量全部为正，但逐月严格单调仅3.3%，并不矛盾。在完整逐月表和逐年表发布之前，年度通过率、逐月换手、借券费与净价差均不可独立复算，仓位为零。有效月份数固定为T_eff=T÷[1+2Σ(k=1至12)(1-k/(T+1))ρ_k]，其中ρ_k为月Rank IC的k阶自相关，分母下限0.20，T_eff截断在1至T之间。有效股票数逐月计算：用调仓月之前60个月的行业与对数市值中性化后残差收益构造股票相关矩阵，股票至少有36个月非缺失残差收益且方差大于0才纳入，每对股票至少36个共同月份才计算Pearson相关；缺失不填充，超过10%的股票对无法计算时当月有效股票数判定不可用。设纳入股票数为N、相关矩阵特征值为λ_1至λ_N，则N_eff=(Σλ_i)^2÷Σλ_i^2，并截断在1至N之间；报告样本外各月N、N_eff的中位数与四分位距。弱信号算例中80只是教学假设，真实审计必须用该公式实测。搜索登记的唯一主校正为Romano-Wolf逐步向下多重检验：检验族为同一登记期内在同一样本外期间评价过的全部因子×参数×股票池×持有期×预处理组合，含失败和未发布试验；每个组合检验单侧原假设平均Rank IC小于等于0，族错误率控制在5%。使用学生化平均IC统计量和平均区块长度6个月的平稳自助法，联合重抽月份以保留组合间依赖与时间依赖，固定种子并重抽10000次。完整登记表每行必须公布组合编号、因子、参数、股票池、持有期、预处理、样本外月份数、平均Rank IC、原始p值和Romano-Wolf校正p值；表头必须公布检验族大小、5%族错误率、平均区块长度6个月、重抽10000次和固定种子的具体数值。绿灯要求校正p值小于0.05，不得事后改用其他校正挑显著。弱信号算例：120个月平均Rank IC为0.030、月IC标准差0.120，年化ICIR约0.87；若T_eff为72，标准误约0.0141，近似95%置信区间约0.002至0.058。若实测N_eff为80，基本定律年化信息比率上限约0.030×√(80×12)≈0.93。原始五分组价差约0.531%，两腿换手成本0.1012%，净价差约0.430%；空头名义金额等于总净值且年化借券费0.50%时，月借券拖累约0.0417%，扣后约0.388%。真实审计、表格、完整搜索登记、Romano-Wolf校正、容量、借券或拥挤任一未通过，仓位仍为零",
-        "容量、借券与拥挤的精确定义：单股单日交易量不得超过20日平均成交量10%，单边月换手不得超过60%，20日平均成交额至少为计划交易额10倍。市场冲击模型预先冻结为每单位换手成本=0.05%+0.05%×√(参与率/10%)，参与率以单股交易量除以20日平均成交量计；容量曲线报告总净值1%、2%、5%、10%、20%五档资金规模下的平均与第90百分位参与率、冲击成本、未成交权重和扣多空两腿成本后的净价差。容量失败线为任一档净价差小于原始价差50%、平均参与率超过10%，或超过5%的目标仓位无法在参与率上限内完成。借券在调仓前按目标空头名义金额逐股确认locate；不可借股票不得进入可执行空头组合，其目标权重计为未执行权重，不得用未来借券状态回填。借券记录须逐月公布目标空头名义金额、可借名义金额、按金额与股票数计算的可得率、费率中位数与第90和第99百分位、召回次数、强平次数及对应成本。借券门槛为按空头名义金额加权可得率至少95%、按股票数可得率至少90%、年化借券费中位数不超过0.50%、第90百分位不超过2.00%、第99百分位不超过5.00%，借券费按实际持有天数逐日计提，召回后无法续借的仓位按可执行价格平仓并计入成本。拥挤指标固定为四项：第一，空头持仓占流通股比例，分子为调仓日前最近一次已公布结算日的空头股数，分母为同一时点流通股股数，分别在Q5和Q1内计算中位数与第90百分位；第二，估值差等于Q5股票log(企业价值/过去12个月收入)中位数减Q1同一指标中位数，企业价值和收入均使用调仓时已披露的时点数据，企业价值或收入小于等于0的股票剔除并报告剔除率，任一组剔除率超过20%时估值指标判定不可用；第三，持仓重叠率对预先声明的每个同类公开因子组合分别计算，多头腿和空头腿权重各自归一化为1，重叠率=0.5×[Σmin(本组合多头权重,对方多头权重)+Σmin(本组合空头绝对权重,对方空头绝对权重)]，最终取所有同类组合中的最大值；第四，借券费第90百分位。估值差历史百分位使用调仓月之前120个月的月度估值差作为参照分布，至少需要60个月，百分位等于参照期中小于等于当前值的月份数除以参照月份总数，禁止使用当前月之后的数据。标准化拥挤分数由上述四项的稳健z分数等权平均构成：每项先在调仓月之前60个月、至少36个月的参照期计算中位数和MAD，z=(当前值-中位数)/(1.4826×MAD)，并截断在-3至3；MAD为0或任一指标不可用时拥挤分数判定不可用。拥挤失败线为Q5或Q1空头占比中位数超过5%、第90百分位超过15%、估值差历史百分位超过80%、持仓重叠率超过35%，或标准化拥挤分数超过1.5。任一容量、借券或拥挤失败线触发时降仓至通过线以内，无法降仓则淘汰；指标不可用时新增仓位为零"
+        "用时点一致数据严格验证单因子：样本池须含退市股与真实披露时间戳，经MAD去极值、标准化并做行业与对数市值中性化；样本外至少60个月，月均Rank IC≥0.03、年化ICIR≥0.50且95%置信区间下限>0才入围，退市与未成交拖累须完整计入。",
+        "过单调性与多重检验关：全样本外五分组Q1–Q5至少3个相邻增量为正且Q5>Q1，完整日历年年度通过率≥60%；把全部试过的因子与参数变体登记入库，用Romano-Wolf逐步向下校正控制5%族错误率（校正p<0.05），防止数据窥探伪因子上线。",
+        "严守容量、借券与拥挤红线：单股日成交≤20日均量10%、单边月换手≤60%，双边成本与借券费后净价差须保留原始价差≥50%；空头按金额借券可得率≥95%、费率中位数≤0.5%，拥挤指标（空头占比、估值差百分位>80%或持仓重叠>35%）越线即降仓或淘汰。"
       ],
-      "metrics_threshold": "绿灯：真实时点审计完整公布因子、市场、样本日期、披露时间戳、原始与净五分组收益、完整逐月表、逐年平均表、退市贡献、公司行动、剔除、可执行多空权重、逐月借券记录、容量曲线、拥挤、有效月份数和逐月有效股票数，且中英文逐项一致；样本外至少60个月，平均Rank IC至少0.03且95%置信区间下限大于0，年化ICIR至少0.50；完整搜索登记逐项公布检验族大小、原始p值、Romano-Wolf校正p值、平均区块长度6个月、重抽10000次和固定种子具体数值，且校正p值小于0.05；完整样本外平均五分组至少3个相邻增量为正且Q5高于Q1，年度通过率至少60%，扣两腿成本和借券费后价差为正；容量、借券和拥挤均未触失败线。红灯：合成审计替代真实审计、逐月表或年度表缺失、搜索登记不完整、有效股票数不可用、任一字段缺失、双语不一致、幸存者股票池、退市收益缺失、失败试验未登记、Romano-Wolf校正p值不小于0.05、年度通过率未公布或低于60%、净价差转负，或容量、借券、拥挤任一失败。合成复现值：平均Rank IC 0.0463、年化ICIR 3.95、Newey-West滞后3期t值13.02、正IC月份85.0%、逐月严格单调3.3%；弱信号算例平均Rank IC 0.030、T_eff 72、95%置信区间约0.002至0.058、假设N_eff 80、扣换手成本后净价差约0.430%、再扣借券费后约0.388%。真实审计和全部关卡通过前仓位为零。"
+      "metrics_threshold": "绿灯：样本外≥60个月、均Rank IC≥0.03、ICIR≥0.50、Romano-Wolf校正p<0.05、年度五分组通过率≥60%、扣费借券后净价差≥原始50%且拥挤可控。红灯：幸存者样本、失败试验未登记、校正p≥0.05、净价差转负或容量/借券/拥挤任一触红线。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "新因子试跑：真实时点审计、完整逐月表、逐年平均表和完整搜索登记未发布前仓位为零；发布后先用不超过总净值2%样本外试跑6个月，只有平均Rank IC至少0.03、95%置信区间不跨0、Romano-Wolf校正p值小于0.05、完整样本外平均五分组至少3个相邻增量为正且Q5高于Q1、年度通过率至少60%、扣两腿成本和借券费后净价差为正、换手不超过60%，且容量、借券和拥挤均未触失败线，才放大至总净值5%；预期收益风险比至少3比1",
+        "新因子灰度试跑：通过完整时点审计与多重检验后，先以≤总净值2%试跑6个月；仅当实盘Rank IC≥0.03、扣双边成本与借券费后净价差为正、换手≤60%且拥挤度未超限，才可放大至总净值5%（目标赔率≥3:1）。",
         "因子拥挤回撤：仅当因子组合回撤超过历史波动2倍、滚动样本外IC区间仍支持正值、标准化拥挤分数回落至1.5以内、持仓重叠率回落至35%以内、估值差历史百分位回落至80%以内、借券费第90百分位回落至2.00%以内且流动性恢复时分批低吸；用限定亏损期权表达时权利金计入风险上限，预期赔率至少3比1"
       ],
-      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%，新因子试跑仓位不超过总净值2%、验证后不超过5%；期权权利金预付且不加杠杆，融券须确认借券与召回条款。真实审计、逐月表、年度表、搜索登记、有效股票数、容量或拥挤数据不完整，或中英文规则不一致时，新增仓位为零。",
+      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，新因子试跑仓位≤2%、验证后≤5%；期权权利金预付不加杠杆，融券须确认借券与召回条款。",
       "invalidation": "连续3个月Rank IC为负、滚动12个月平均IC区间整体跌破0、扣两腿成本和借券费后净价差转负、完整样本外平均五分组相邻增量为正数少于3个或Q5不高于Q1、年度通过率跌破60%、借券可得率跌破95%金额门槛或90%股票数门槛、借券费或拥挤触及失败线，或容量曲线显示净价差低于原始价差50%时离场并停止放大。"
     }
   },
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "先小仓等月考达标",
-            "detail": "先小仓等月考达标",
+            "detail": "剔除极端妖股与行业市值暴露前不入底仓，保持小仓观察等待月度Rank IC达标。",
             "return_pct": 3.0,
             "drawdown_pct": 2.0,
             "feedback": "先验真假，再放大仓位。"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓小注试跑",
-            "detail": "投机仓小注试跑",
+            "detail": "在投机袖套用≤2%试跑仓位做样本外验证，确认单调性与成本后收益再谈放大。",
             "return_pct": 6.0,
             "drawdown_pct": 4.0,
             "feedback": "用小钱买信息，赔率划算。"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "立刻满仓押神因子",
-            "detail": "立刻满仓押神因子",
+            "detail": "被未去极值的陡峭回测曲线迷惑，直接满仓押注靠几只妖股撑起的伪因子。",
             "return_pct": -15.0,
             "drawdown_pct": 20.0,
             "feedback": "妖股退潮，假优势瞬间消失。"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "纳入底仓分散下注",
-            "detail": "纳入底仓分散下注",
+            "detail": "月均IC≥0.03、ICIR≥0.50且五分组单调，按分散广度纳入底仓放大信息比率。",
             "return_pct": 8.0,
             "drawdown_pct": 3.0,
             "feedback": "广度放大真优势，稳步复利。"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "投机仓适度加码",
-            "detail": "投机仓适度加码",
+            "detail": "在投机袖套适度增配至≤5%上限，仍严守单股日成交≤20日均量10%与拥挤红线。",
             "return_pct": 12.0,
             "drawdown_pct": 5.0,
             "feedback": "达标后加码，风险仍受控。"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "只押排名第一只",
-            "detail": "只押排名第一只",
+            "detail": "拿住好因子却违背广度定律只单押第一名，把稳定统计优势退化成单股赌博。",
             "return_pct": -10.0,
             "drawdown_pct": 16.0,
             "feedback": "放弃广度，优势变赌博。"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "降权淘汰换新因子",
-            "detail": "降权淘汰换新因子",
+            "detail": "连续3个月Rank IC转负且分组失序触发失效线，机械降权淘汰并切向储备因子。",
             "return_pct": 2.0,
             "drawdown_pct": 2.0,
             "feedback": "月考不及格就停发工资。"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓押拥挤修复",
-            "detail": "小仓押拥挤修复",
+            "detail": "仅当拥挤分数回落至≤1.5且滚动IC区间仍为正时，小仓博弈拥挤回撤修复。",
             "return_pct": 5.0,
             "drawdown_pct": 4.0,
             "feedback": "只用投机仓博修复。"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "死扛等回本",
-            "detail": "死扛等回本",
+            "detail": "因子明显失效仍幻想均值回归死扛不换，眼看超额收益持续回吐变负。",
             "return_pct": -18.0,
             "drawdown_pct": 22.0,
             "feedback": "因子失效还扛单，越亏越多。"
@@ -309,20 +315,20 @@
       "what_actually_happened": "先月考验真、再靠广度放大，哑铃纪律赢过重仓神话。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "因子月考守门人",
+          "diagnosis": "你拒绝未去极值的神回测，只在IC≥0.03、ICIR≥0.50且五分组单调时分散纳入底仓，连三月转负即果断淘汰。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "广度复利哑铃猎手",
+          "diagnosis": "你先用2%试跑验真因子、达标后靠广度稳健放大，并能在拥挤回撤时精准博弈修复，深谙基本定律精髓。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "妖股神因子赌徒",
+          "diagnosis": "你满仓押未去极值的假回测、好因子却只单押第一名，失效后还死扛等回本；记住薄利只有乘以独立广度才值钱。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "量化因子进阶者",
+          "diagnosis": "你懂得核查Rank IC与单调性，但面对因子衰减时淘汰略慢；把连续3月IC转负设为硬降权线即可。"
         }
       }
     }
@@ -389,16 +395,16 @@
     }
   ],
   "comic_panel": {
-    "title": "一图秒懂：爆甜瓜与排队瓜",
+    "title": "一图秒懂：赌鱼王与排早市",
     "caption": "真本事是月月排得准。",
-    "left_label": "押一颗瓜",
+    "left_label": "押一箱鱼王",
     "right_label": "月月验排名",
     "panels": [
       {
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目",
-        "bubble": "这瓜爆甜，满仓押它！"
+        "bubble": "这箱鱼王必暴涨，满仓押！"
       },
       {
         "panel": 2,
@@ -426,20 +432,20 @@
     "title": "Cross-Sectional Single-Factor Testing (Rank IC & IR)",
     "feynman": {
       "hook_question": "How can slightly better ranking compound into serious money?",
-      "everyday_scene": "At a melon stall, the veteran never guesses the sweetest melon. He taps each one, sorts them by sound, then checks month after month whether the melons at the front really taste sweeter. Slightly better sorting can compound only across many independent judgments; if those judgments are highly correlated, or he bets everything on one miracle melon, luck and costs quickly erase the edge.",
+      "everyday_scene": "At a morning seafood wholesale auction, the veteran buyer never bets the house on one prize catch. He grades every crate by freshness, sorts them into a ranked line, and checks month after month whether top-ranked crates really resell higher. Slightly better sorting compounds only across many independent judgments; if judgments are highly correlated, or he goes all-in on one miracle fish, luck and costs quickly erase the edge.",
       "jargon_bridge": [
         {
-          "plain": "Sort by the tap test",
+          "plain": "Grade and rank every crate",
           "term": "Factor ranking",
           "role": "After the rebalance-day close, rank stocks by factor value using only data public at that time with disclosure timestamps. The universe must be point-in-time and include stocks that later delist; exclude missing factor values for that period and never fill them with future data"
         },
         {
-          "plain": "Is the front really sweeter?",
+          "plain": "Do top crates really resell higher?",
           "term": "Rank IC",
           "role": "Rank IC is the Spearman correlation between factor ranks at formation and stock return ranks over the following month. First winsorize by median absolute deviation and standardize cross-sectionally, then neutralize with industry dummies and log market capitalization by ordinary least squares; test the residual factor. Report mean Rank IC with a 95% confidence interval, effective months, and effective stock count"
         },
         {
-          "plain": "Many independent judgments",
+          "plain": "Many independent crates",
           "term": "Breadth and the fundamental law",
           "role": "The approximation is information ratio equals IC times the square root of independent bets, assuming independent bets, stable skill, no constraints, and full transfer from signal to positions. Correlated bets count only as effective breadth; the number of stocks is not automatically the number of independent bets"
         }
@@ -491,7 +497,13 @@
           },
           "note": "Modest accuracy multiplied by wide independent breadth lifts score near 88"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Signal Skill (IC)",
+        "right": "Independent Breadth (N)",
+        "normal": "HIGH-IR COMPOUNDING",
+        "inverted": "THIN BREADTH / NOISE"
+      }
     },
     "tldr_a9": {
       "hook": "A factor must pass its ranking exam before it earns money.",
@@ -502,19 +514,19 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Audit status, bilingual parity, and zero-position rule: as of 2026-12-28, the record below remains a dated teaching synthetic audit, not a real-market audit, so the real position is zero. The Chinese and English core and speculative rules must match item by item, including audit status, table schemas, monotonicity definitions, the Romano-Wolf registry, weak-signal economics, capacity, borrow, crowding, thresholds, and invalidation triggers; if either language version omits an item or reports a conflicting number, apply the stricter version and keep position size at zero. The synthetic audit is dated 2026-12-27. The factor is the residual signal after median-absolute-deviation winsorization, cross-sectional standardization, and ordinary-least-squares neutralization with industry dummies and log market capitalization. The market is a synthetic universe of 500 stocks across 10 industries. The sample has 180 months, with 60 training months and 120 out-of-sample months, seed 7. Average monthly raw quintile returns out of sample, from lowest to highest, were -0.500%, -0.197%, -0.013%, 0.199%, and 0.320%; the raw top-minus-bottom spread was 0.820%. Each long and short leg had 50.6% one-way monthly turnover, cost was 0.10% per unit of turnover, two-leg cost drag was 0.1012%, and net spread was 0.7188%, rounded to 0.719%. The synthetic universe has no delistings, halts, or missing values, so delisting contribution is 0.000%, every exclusion category is 0 stocks and 0.0%, short-borrow availability is 100% by construction, and borrow fees are 0 by construction. Those zeros prove only that the fields and calculation pipeline are complete and must never impersonate real-market results. Before any nonzero position, replace the synthetic audit with a real point-in-time audit and publish the complete monthly quintile table and annual-average table, plus factor definition and version, market and point-in-time universe, sample start and end dates, disclosure timestamps, raw and net quintile returns, delisting-return contribution, corporate-action treatment, counts and rates for every exclusion, executable long and short weights, borrow availability and fee distribution, recall and forced-buy-in records, capacity curve, crowding measures, effective months, and effective stock count. Every monthly row must contain month, Q1 through Q5 raw returns, Q5-minus-Q1 raw spread, long-leg turnover, short-leg turnover, two-leg trading cost, borrow fee, net spread, Rank IC, included stock count, and effective stock count. Every annual row must contain complete calendar year, Q1 through Q5 average raw returns, all four adjacent increments, average Q5-minus-Q1 spread, average net spread, pass or fail, cumulative passing years, complete years, and annual pass rate. Delisted stocks must remain in the sample through delisting with delisting returns included. Weight that cannot trade because of halts, price limits, lot size, or insufficient liquidity must be reported as cash drag rather than assumed to fill at the close. Any missing field, any unregistered failed trial, or any unpublished real audit means the audit is incomplete and position size remains zero",
-          "Monotonicity, effective sample size, search correction, and weak-signal example: the green-light requirement for at least four ordered groups applies to average raw quintile returns over the full out-of-sample period, not to each month. At least three of the four adjacent increments from Q1 to Q5 must be positive, and Q5 must exceed Q1. Repeat the same test on average raw quintile returns for each complete calendar year; the annual pass rate is passing years divided by complete years, and green requires at least 60%. Strict monthly monotonicity, Q1<Q2<Q3<Q4<Q5, is only a noise diagnostic. In the synthetic sample all four full-sample average increments were positive while strict monthly monotonicity occurred in only 3.3% of months, which is not a contradiction. Until the complete monthly and annual tables are published, the annual pass rate, monthly turnover, borrow fees, and net spread cannot be independently recomputed and position size is zero. Effective months are fixed as T_eff equals T divided by 1 plus twice the sum from k equals 1 to 12 of (1 minus k divided by (T plus 1)) times rho_k, where rho_k is the lag-k autocorrelation of monthly Rank IC; floor the denominator at 0.20 and clip T_eff between 1 and T. Calculate effective stock count every month from the stock correlation matrix of industry- and log-market-cap-neutralized residual returns over the 60 months before formation. Include a stock only with at least 36 nonmissing residual-return months and positive variance; calculate each pairwise Pearson correlation only with at least 36 common months; never fill missing values; and mark that month unavailable if more than 10% of stock pairs cannot be calculated. With N included stocks and correlation-matrix eigenvalues lambda_1 through lambda_N, effective stock count is (sum lambda_i) squared divided by sum lambda_i squared, clipped between 1 and N. Report the median and interquartile range of N and effective stock count across out-of-sample months. The value 80 in the weak-signal example is only a teaching assumption and must be replaced by this measured formula in a real audit. The sole primary search correction is the Romano-Wolf stepdown multiple-testing procedure. The tested family is every factor by parameter by universe by holding-period by preprocessing combination evaluated on the same out-of-sample period during the same registry window, including failed and unpublished trials. Each combination tests the one-sided zero-mean hypothesis that mean Rank IC is at most zero, with family-wise error rate controlled at 5%. Use studentized mean-IC statistics and a stationary bootstrap with mean block length of 6 months, jointly resampling months to preserve dependence across combinations and through time, with a fixed seed and 10,000 resamples. Every registry row must publish combination identifier, factor, parameters, universe, holding period, preprocessing, out-of-sample months, mean Rank IC, raw p-value, and Romano-Wolf adjusted p-value. The registry header must publish family size, the 5% family-wise error rate, mean block length of 6 months, 10,000 resamples, and the exact fixed bootstrap seed. Green requires adjusted p below 0.05, and no alternative correction may be selected afterward to manufacture significance. Weak-signal example: over 120 months, mean Rank IC is 0.030 and monthly IC standard deviation is 0.120, giving annualized ICIR near 0.87. If effective months equal 72, standard error is about 0.0141 and the approximate 95% confidence interval is 0.002 to 0.058. If measured effective stock count were 80, the fundamental-law annualized information-ratio upper bound would be about 0.030 times the square root of 80 times 12, or 0.93. Gross quintile spread is near 0.531%, two-leg turnover cost is 0.1012%, and net spread is near 0.430%; with short notional equal to net worth and a 0.50% annualized borrow fee, monthly borrow drag is about 0.0417%, leaving about 0.388%. Position size remains zero until the real audit, tables, complete search registry, Romano-Wolf correction, capacity, borrow, and crowding gates all pass",
-          "Exact capacity, borrow, and crowding definitions: trading in one stock may not exceed 10% of 20-day average volume in one day, one-way monthly turnover may not exceed 60%, and 20-day average traded value must be at least 10 times planned trade size. Freeze the market-impact model before testing as cost per unit of turnover equals 0.05% plus 0.05% times the square root of participation divided by 10%, where participation is shares traded divided by 20-day average volume. Report the capacity curve at asset sizes equal to 1%, 2%, 5%, 10%, and 20% of net worth, with mean and 90th-percentile participation, impact cost, unfilled weight, and net spread after long- and short-leg costs at every size. Capacity fails when net spread at any tested size falls below 50% of gross spread, average participation exceeds 10%, or more than 5% of target positions cannot be completed inside the participation cap. Confirm borrow locates stock by stock against target short notional before rebalancing. A stock without borrow may not enter the executable short portfolio; its target weight is unexecuted weight and may not be backfilled with later borrow status. Monthly borrow records must publish target short notional, borrowable notional, availability by notional and by stock count, median and 90th- and 99th-percentile fees, recall count, forced-buy-in count, and associated costs. Borrow gates are at least 95% availability by short notional, at least 90% by stock count, median annualized borrow fee no higher than 0.50%, 90th percentile no higher than 2.00%, and 99th percentile no higher than 5.00%. Accrue borrow fees daily for actual holding days; if recalled stock cannot be reborrowed, close it at an executable price and charge the cost. Crowding has exactly four components. First, short interest as a share of float uses short shares from the latest published settlement date before formation divided by float shares at the same time, reported as median and 90th percentile inside Q5 and Q1. Second, the valuation gap is the Q5 median of log enterprise value divided by trailing-twelve-month revenue minus the Q1 median of the same measure, using point-in-time enterprise value and revenue disclosed by formation; exclude stocks with enterprise value or revenue at or below zero, report exclusion rates, and mark the valuation component unavailable if either quintile excludes more than 20%. Third, holdings overlap is calculated separately against every predeclared comparable public factor portfolio: normalize long-leg weights and short-leg absolute weights each to sum to one, calculate overlap as 0.5 times the sum of minimum long weights plus the sum of minimum short absolute weights, and take the maximum overlap across comparable portfolios. Fourth, use the 90th-percentile borrow fee. The valuation-gap historical percentile uses monthly valuation gaps from the 120 months before the formation month, with at least 60 months required; percentile equals months in the reference window with values at or below the current value divided by total reference months, with no data after formation. The standardized crowding score is the equal-weighted average of robust z-scores for the four components: for each component, calculate median and median absolute deviation over the 60 months before formation, requiring at least 36 months, define z as current value minus median divided by 1.4826 times median absolute deviation, and clip z between -3 and 3. If median absolute deviation is zero or any component is unavailable, the crowding score is unavailable. Crowding fails when median short interest in Q5 or Q1 exceeds 5% of float, the 90th percentile exceeds 15%, valuation-gap historical percentile exceeds 80%, holdings overlap exceeds 35%, or standardized crowding score exceeds 1.5. Any capacity, borrow, or crowding failure requires cutting size back inside the limits or rejecting the factor; unavailable measures block new positions"
+          "Validate every factor on point-in-time data including delistings: apply MAD winsorization, z-scoring, and industry/log-cap neutralization. Require >=60 out-of-sample months, mean Rank IC >=0.03, annualized ICIR >=0.50, and a 95% lower confidence bound above zero after delisting and non-fill drag.",
+          "Enforce monotonicity and multiple-testing control: require at least 3 of 4 positive quintile steps (Q5 > Q1) out of sample and >=60% calendar-year pass rate. Log every tested variant—including failures—and require Romano-Wolf stepdown adjusted p < 0.05 (5% familywise error rate).",
+          "Gate capacity, borrow, and crowding: cap single-stock daily trading at 10% of 20-day ADV and one-way monthly turnover at 60%, requiring net spread >=50% of gross after fees and borrow. Require >=95% short-notional locate, median borrow <=0.50%, and cut size if overlap >35% or valuation-spread percentile >80%."
         ],
-        "metrics_threshold": "Green: a real point-in-time audit publishing factor, market, sample dates, disclosure timestamps, raw and net quintile returns, complete monthly and annual tables, delisting contribution, corporate actions, exclusions, executable long and short weights, monthly borrow records, capacity curve, crowding, effective months, and monthly effective stock count, with Chinese and English versions matching item by item; at least 60 out-of-sample months; mean Rank IC of at least 0.03 with the 95% confidence-interval lower bound above zero; annualized ICIR of at least 0.50; a complete search registry publishing family size, raw p-values, Romano-Wolf adjusted p-values, mean block length of 6 months, 10,000 resamples, and the exact fixed bootstrap seed, with adjusted p below 0.05; at least three of four adjacent increments positive in full out-of-sample average quintile returns with Q5 above Q1; annual pass rate of at least 60%; positive spread after two-leg costs and borrow fees; and no capacity, borrow, or crowding failure. Red: synthetic audit substituted for a real audit, missing monthly or annual tables, incomplete search registry, unavailable effective stock count, any missing field, bilingual inconsistency, survivor-only universe, missing delisting returns, unregistered failed trials, Romano-Wolf adjusted p at or above 0.05, unpublished annual pass rate or annual pass rate below 60%, negative net spread, or any capacity, borrow, or crowding failure. Synthetic reproduction: mean Rank IC 0.0463, annualized ICIR 3.95, Newey-West t-statistic with three lags 13.02, positive IC in 85.0% of months, and strict monthly monotonicity in 3.3% of months. The weak-signal example has mean Rank IC 0.030, 72 effective months, an approximate 95% confidence interval of 0.002 to 0.058, an assumed effective stock count of 80, net spread near 0.430% after turnover cost, and near 0.388% after borrow. Position size remains zero until the real audit and every gate pass."
+        "metrics_threshold": "Green: >=60 OOS months, Rank IC >=0.03, ICIR >=0.50, Romano-Wolf p < 0.05, annual quintile pass >=60%, net spread >=50% of gross, and crowding within caps. Red: survivorship-only sample, unregistered trials, p >= 0.05, negative net spread, or any capacity/borrow/crowding breach."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "New-factor trial: hold zero position until the real point-in-time audit, complete monthly table, annual-average table, and complete search registry are fully published. After publication, run no more than 2% of net worth out of sample for six months and scale to at most 5% only if mean Rank IC is at least 0.03, its 95% confidence interval excludes zero, Romano-Wolf adjusted p is below 0.05, at least three adjacent increments are positive in full out-of-sample average quintile returns with Q5 above Q1, the annual pass rate is at least 60%, net quintile spread after two-leg costs and borrow fees is positive, turnover stays at or below 60%, and capacity, borrow, and crowding stay inside every failure threshold. Require expected payoff of at least 3 to 1",
+          "Pilot validated factors at <=2% of net worth for 6 live months before scaling to 5%. Scale only if live Rank IC holds >=0.03, net spread stays positive after two-way costs and borrow, turnover stays <=60%, and crowding remains below limits (target payoff >=3:1).",
           "Factor-crowding drawdown: buy in tranches only when factor-portfolio drawdown exceeds twice historical volatility, the rolling out-of-sample IC interval still supports a positive value, standardized crowding has fallen back to 1.5 or below, holdings overlap is back at or below 35%, valuation-gap historical percentile is back at or below 80%, the 90th-percentile borrow fee is back at or below 2.00%, and liquidity has recovered. If expressed with defined-loss options, premium counts inside the risk cap and expected payoff must be at least 3 to 1"
         ],
-        "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. New-factor trials are capped at 2% of net worth and validated factors at 5%. Option premium is paid upfront with no leverage, and short stock requires confirmed borrow and recall terms. Add no position when the real audit, monthly or annual tables, search registry, effective stock count, capacity data, or crowding data are incomplete, or when Chinese and English rules conflict.",
+        "risk_cap": "Cap single-trade loss at 1.5% of net worth, portfolio heat at 6%, pilot factor sleeve at 2%, and validated sleeve at 5%. Pay option premiums upfront with zero leverage and confirmed short borrow.",
         "invalidation": "Exit and stop scaling after three consecutive negative Rank IC months, a rolling 12-month mean IC interval entirely below zero, negative net quintile spread after two-leg costs and borrow fees, fewer than three positive adjacent increments in full out-of-sample average quintile returns or Q5 no higher than Q1, annual pass rate below 60%, borrow availability below the 95% notional gate or 90% stock-count gate, any borrow-fee or crowding failure threshold, or a capacity curve showing net spread below 50% of gross spread."
       }
     },
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Stay small until grades pass",
-              "detail": "Stay small until grades pass",
+              "detail": "Keep out of the core until MAD winsorization, neutralization, and >=60-month out-of-sample Rank IC clear the bar.",
               "return_pct": 3.0,
               "drawdown_pct": 2.0,
               "feedback": "Verify first, scale second.",
@@ -603,7 +615,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small speculation-sleeve trial",
-              "detail": "Small speculation-sleeve trial",
+              "detail": "Run a <=2% live pilot in the speculative sleeve for 6 months to confirm monotonicity after costs and borrow.",
               "return_pct": 6.0,
               "drawdown_pct": 4.0,
               "feedback": "Cheap information, good payoff.",
@@ -613,7 +625,7 @@
               "id": "C",
               "style": "degen",
               "label": "Go all in on the miracle",
-              "detail": "Go all in on the miracle",
+              "detail": "Go all-in on a steep raw backtest propped up by a handful of outlier moonshots.",
               "return_pct": -15.0,
               "drawdown_pct": 20.0,
               "feedback": "Moonshots fade, fake edge vanishes.",
@@ -647,7 +659,7 @@
               "id": "A",
               "style": "core",
               "label": "Add to core, bet broadly",
-              "detail": "Add to core, bet broadly",
+              "detail": "Admit the validated factor (IC >=0.03, ICIR >=0.50, monotonic quintiles) into a broad, diversified core sleeve.",
               "return_pct": 8.0,
               "drawdown_pct": 3.0,
               "feedback": "Breadth amplifies a real edge steadily.",
@@ -657,7 +669,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Size up the speculation sleeve",
-              "detail": "Size up the speculation sleeve",
+              "detail": "Scale the speculative sleeve up toward 5% while respecting 10% ADV participation and crowding caps.",
               "return_pct": 12.0,
               "drawdown_pct": 5.0,
               "feedback": "Grades passed; risk stays controlled.",
@@ -667,7 +679,7 @@
               "id": "C",
               "style": "degen",
               "label": "Bet only the top-ranked stock",
-              "detail": "Bet only the top-ranked stock",
+              "detail": "Bet solely on the #1 ranked stock, destroying breadth and turning statistical edge into single-name luck.",
               "return_pct": -10.0,
               "drawdown_pct": 16.0,
               "feedback": "Dropping breadth turns edge into gambling.",
@@ -701,7 +713,7 @@
               "id": "A",
               "style": "core",
               "label": "Cut weight, replace the factor",
-              "detail": "Cut weight, replace the factor",
+              "detail": "Cut weight and retire the factor mechanically once 3 straight negative IC months scramble quintile monotonicity.",
               "return_pct": 2.0,
               "drawdown_pct": 2.0,
               "feedback": "Fail the exam, lose the paycheck.",
@@ -711,7 +723,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small bet on crowding repair",
-              "detail": "Small bet on crowding repair",
+              "detail": "Probe a crowding-reversal bounce small only if crowding score drops <=1.5 and rolling IC stays positive.",
               "return_pct": 5.0,
               "drawdown_pct": 4.0,
               "feedback": "Only the speculation sleeve bets on repair.",
@@ -721,7 +733,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold on and wait to break even",
-              "detail": "Hold on and wait to break even",
+              "detail": "Cling to a decaying factor hoping it snaps back while alpha steadily bleeds negative.",
               "return_pct": -18.0,
               "drawdown_pct": 22.0,
               "feedback": "Holding a dead factor compounds losses.",
@@ -739,20 +751,20 @@
         "what_actually_happened": "Verify monthly, then amplify with breadth: barbell discipline beats miracle-factor bets.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex bets at high-conviction turning points to steepen compounding."
+            "title": "Factor-Quality Gatekeeper",
+            "diagnosis": "You rejected outlier-driven backtests, admitted validated IC >=0.03 factors across broad names, and retired decayed signals fast."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while the 20% high-payoff sleeve caps single-trade stops, surviving volatility and harvesting asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "You piloted at 2%, scaled breadth once monotonicity held, and captured crowding reversals inside tight risk bounds."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets let drawdowns spiral; install a hard single-trade stop of 1.5% of net worth before attacking again."
+            "title": "Miracle-Factor Gambler",
+            "diagnosis": "All-in on raw backtests, concentrating in one stock, and holding dead factors violated every rule of the fundamental law."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Offense and defense both show up, but rhythm wobbles; hard-code entry and exit thresholds with a quantitative checklist to smooth the curve."
+            "title": "Developing Quant Researcher",
+            "diagnosis": "You verified Rank IC and quintiles well, though retiring dying factors lagged; enforce the 3-negative-month exit trigger."
           }
         }
       }
@@ -812,23 +824,23 @@
       },
       {
         "id": "m05_l01_fc3",
-        "front": "Monthly exam negative three months. Now what?",
+        "front": "A factor's monthly Rank IC stays negative for three straight months. What should you do?",
         "back_answer": "Factor is dead. Cut weight now.",
         "back_mnemonic": "Sort it, score it",
         "back_action": "Replace it; never hold and hope"
       }
     ],
     "comic_panel": {
-      "title": "One Picture: Miracle Melon vs Sorted Line",
+      "title": "One Picture: Miracle Catch vs Sorted Auction",
       "caption": "Real skill is sorting right every month.",
-      "left_label": "Bets on one melon",
+      "left_label": "Bets on one catch",
       "right_label": "Tests ranking monthly",
       "panels": [
         {
           "panel": 1,
           "speaker": "Retail crowd",
           "mood": "Blind greed",
-          "bubble": "This melon is perfect. All in!"
+          "bubble": "This prize fish is perfection. All in!"
         },
         {
           "panel": 2,

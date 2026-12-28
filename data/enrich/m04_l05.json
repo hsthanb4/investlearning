@@ -70,7 +70,11 @@
         },
         "note": "筹码下移主力走，可信度约10分"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "低位单峰锁仓度",
+      "right": "高位套牢下移进度"
+    }
   },
   "tldr_a9": {
     "hook": "筹码堆在哪，主力就在哪",
@@ -81,17 +85,17 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "构建与冻结口径固定：以评估开始前最后一个交易日收盘为冻结时刻，用此前20个交易日常规时段逐笔成交，价格箱宽为最小跳动与冻结日ATR14的0.10倍的较大者；ATR14为冻结日及此前13个交易日共14日真实波幅的简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值。POC、70%价值区、VAH、VAL与ATR14锁定后不随滚动窗口每日重算，贯穿确认与10日回踩窗口，失效或窗口结束才冻结新分布。清洗规则：公司行动统一复权研究价格与成交量，零股计入分布，集合竞价计入分布但不判方向，迟报更正只用冻结前已公开版本，场外与暗池报告计入分布但不判方向；无逐笔数据时只能称K线估算分布，不得与逐笔分布混用",
-        "接受确认后进底仓：连续3个日线收盘高于冻结VAH加0.25倍冻结ATR14，且其后10个交易日内首次回踩VAH上下0.25倍ATR14区时收盘守住VAH，才在回踩确认后的下一交易日常规时段开盘分两批进入；单只股票底仓不超过总净值10%。仅有高成交量或单峰密集，不贴吸筹标签",
-        "拒绝与离场：盘中越过VAH但2日内收盘跌回价值区内记拒绝，不进底仓；持仓后连续2个收盘低于冻结VAL减0.25倍ATR14，或收盘跌破AVWAP下方0.5倍ATR14，在下一交易日开盘离场，跳空越过离场价时按实际可成交价计。AVWAP锚点须在交易前按摆动点、财报、跳空或突破规则选定"
+        "冻结筹码分布口径：以评估日前收盘为冻结时刻，取近20日逐笔成交构建分布，箱宽取最小跳动与0.10×ATR14较大者；POC、70%价值区（VAH/VAL）与ATR14在确认及10日回踩期内保持冻结不重算，无逐笔数据时不冒充逐笔分布。",
+        "接受确认后进底仓：连续3个日线收盘高于冻结VAH+0.25×ATR14，且10日内首次回踩VAH±0.25×ATR14守住收盘，次日开盘分两批入场；单股底仓≤总净值10%，仅有高成交量单峰不直接贴吸筹标签。",
+        "拒绝与离场纪律：盘中破VAH但2日内收回价值区记拒绝，不买；持仓后连续2日收低于VAL-0.25×ATR14或跌破事件锚定AVWAP-0.5×ATR14，次日开盘离场，跳空穿止损按实际可成交价执行。"
       ],
-      "metrics_threshold": "绿灯：3个收盘接受于冻结VAH上方且10日内回踩守住。黄灯：价格在价值区内或刚脱离但未满3个收盘，只观察。红灯：2个收盘低于冻结VAL减0.25倍ATR14。主动方向判定：报价同步用成交时刻之前最近一笔全国最优买卖报价，报价时间戳不得晚于成交时间戳且距成交不超过100毫秒，超过则该笔方向记未知；成交价高于或等于卖一价记买方主动，低于或等于买一价记卖方主动，买卖价差内部成交、中间价成交与隐藏流动性价格改善成交一律记未知，不猜方向；报价交叉（买一高于卖一）或锁定（买一等于卖一）期间的成交计入分布但方向记未知；集合竞价、场外与暗池报告方向记未知。主动成交差等于买方主动成交量减卖方主动成交量，归一化主动成交差等于主动成交差除以当日清洗后常规时段总成交量，未知方向成交计入分母不计分子，并同时报告可分类成交量占总成交量比例；报价缺失或可分类比例低于80%时归一化主动成交差记为缺失而非零，依赖该指标的信号不成立。吸筹或派发标签还须同时有价格响应、主动成交差或订单流方向与后续跟随，三者缺一只能称高换手区。盲测协议（未发布结果前不宣称收益）：时点化股票池含退市股，参数在看结果前固定，分布按上述冻结与清洗口径构建，信号在回踩确认日收盘后生成、下一交易日开盘入场，止损与目标盘中触发、跳空越过止损按开盘价成交，第10个交易日收盘仍未离场则按收盘价退出；成本含佣金、买卖价差与滑点，做空另计逐日借券费、分红赔付与召回买入成本，停牌期间无法成交按复牌首个可成交价处理。接受做多与拒绝做空分开报告样本数、胜率、扣成本后期望风险倍数、盈亏比、最大回撤与方向可分类覆盖率，并对价格箱宽、价值区比例、确认收盘数与回踩窗口做敏感性分析"
+      "metrics_threshold": "绿灯：3日收盘接受于冻结VAH+0.25×ATR14上方且10日内回踩守住，叠加正主动成交差（可分类成交量≥80%）。黄灯：价格在价值区内震荡或未满3日确认。红灯：连续2日收低于VAL-0.25×ATR14或主动成交差转负，立即离场。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
         "价值区接受回踩做多：3个日线收盘高于冻结VAH加0.25倍冻结ATR14后，10个交易日内回踩VAH上下0.25倍ATR14并收盘守住VAH时，下一交易日开盘现货买入；止损放VAH下方0.5倍ATR14，目标至少为入场价加2倍风险距离，单笔仓位不超过总净值5%。VAH与ATR14全程用冻结值，回踩窗口内不重算分布",
-        "高位拒绝后的反抽做空：价格先连续3个收盘低于冻结VAL减0.25倍ATR14，随后10个交易日内反抽至VAL上下0.25倍ATR14但收盘仍低于VAL，且反抽日归一化主动成交差为负、可分类成交量比例不低于80%时，下一交易日开盘才用已确认可借券的融券做空或限定亏损看跌期权；主动成交差等于买方主动成交量减卖方主动成交量，报价同步、中间价与隐藏流动性、交叉或锁定报价、竞价与场外成交的方向判定同底仓口径，报价缺失时指标记缺失、不做空。现货账户只能减仓或离场，不能把现货执行写成做空。止损放VAL上方0.5倍ATR14，目标至少2倍风险距离"
+        "高位拒绝反抽做空：连续3日收低于冻结VAL-0.25×ATR14后，10日内反抽VAL±0.25×ATR14收盘未站回且归一化主动成交差为负（可分类量≥80%），才用已确认借券或限定亏损看跌期权做空；止损放VAL+0.5×ATR14，目标≥2倍风险，现货账户只减仓不空。"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%，股数=风险预算/入场价与止损价距离，单笔仓位≤总净值5%，组合热度≤总净值6%；看跌期权权利金计入同一风险上限，融券须预先确认借券、费率与召回条款，借券费与分红赔付计入做空成本。",
       "invalidation": "做多后收盘跌回冻结VAH下方0.25倍ATR14、做空后收盘站回冻结VAL上方0.25倍ATR14，或入场后10个交易日内未达目标且价格重新接受于价值区内时离场；离场信号在收盘后确认的，下一交易日开盘执行，盘中止损触发的按实际可成交价执行。"
@@ -172,7 +176,7 @@
             "id": "A",
             "style": "core",
             "label": "观察等待突破价值区",
-            "detail": "观察等待突破价值区",
+            "detail": "底部单峰筹码未突破价值区前只列观察名单，等连3日收高于冻结VAH确认再进。",
             "return_pct": 1.0,
             "drawdown_pct": 1.0,
             "feedback": "吸筹完毕但未启动，先备战"
@@ -181,7 +185,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓埋伏，破下沿走",
-            "detail": "小仓埋伏，破下沿走",
+            "detail": "投机仓仅小批提前潜伏，把硬止损锁在价值区下沿VAL下方，控制试错成本。",
             "return_pct": 4.0,
             "drawdown_pct": 3.0,
             "feedback": "赔率占优，风险锁死"
@@ -190,7 +194,7 @@
             "id": "C",
             "style": "degen",
             "label": "价值区内频繁高买低卖追涨杀跌",
-            "detail": "价值区内频繁高买低卖追涨杀跌",
+            "detail": "在横盘价值区内情绪化高频追涨杀跌，反复被均值回归锯齿收割手续费与止损。",
             "return_pct": -8.0,
             "drawdown_pct": 11.0,
             "feedback": "无方向区间反复追涨杀跌，本金被双向磨损"
@@ -223,7 +227,7 @@
             "id": "A",
             "style": "core",
             "label": "确认后分批加仓",
-            "detail": "确认后分批加仓",
+            "detail": "连3日站稳冻结VAH+0.25×ATR14且10日内回踩守住，分批进底仓承接主升。",
             "return_pct": 12.0,
             "drawdown_pct": 3.0,
             "feedback": "脱离价值区向上，趋势加速"
@@ -232,7 +236,7 @@
             "id": "B",
             "style": "barbell",
             "label": "回踩锚定均价加码",
-            "detail": "回踩锚定均价加码",
+            "detail": "股价首次缩量回踩事件锚定AVWAP获支撑时小仓加码，止损设在AVWAP-0.5×ATR14。",
             "return_pct": 18.0,
             "drawdown_pct": 4.0,
             "feedback": "主力成本线支撑最强"
@@ -241,7 +245,7 @@
             "id": "C",
             "style": "degen",
             "label": "涨了怕高逆势做空",
-            "detail": "涨了怕高逆势做空",
+            "detail": "突破价值区脱离成本密集带却因恐高逆势做空，硬扛上方无套牢盘的流畅拉升。",
             "return_pct": -14.0,
             "drawdown_pct": 18.0,
             "feedback": "和吸筹完毕的主力对着干"
@@ -274,7 +278,7 @@
             "id": "A",
             "style": "core",
             "label": "底仓离场保利润",
-            "detail": "底仓离场保利润",
+            "detail": "高位筹码下移且连2日跌破冻结VAL-0.25×ATR14，底仓果断离场守住主升利润。",
             "return_pct": 8.0,
             "drawdown_pct": 2.0,
             "feedback": "派发完毕，不恋战"
@@ -283,7 +287,7 @@
             "id": "B",
             "style": "barbell",
             "label": "反抽下沿小仓做空",
-            "detail": "反抽下沿小仓做空",
+            "detail": "10日内反抽VAL收盘仍受压且主动成交差为负，用确认借券或限定亏损看跌小仓做空。",
             "return_pct": 10.0,
             "drawdown_pct": 3.0,
             "feedback": "脱离价值区向下顺势"
@@ -292,7 +296,7 @@
             "id": "C",
             "style": "degen",
             "label": "跌破价值区抄底",
-            "detail": "跌破价值区抄底",
+            "detail": "跌破价值区下沿形成派发破位却逆势抄底，接下高位松动筹码的加速砸盘。",
             "return_pct": -16.0,
             "drawdown_pct": 22.0,
             "feedback": "主力已走，抄底接派发盘"
@@ -309,20 +313,20 @@
       "what_actually_happened": "看懂筹码位置进退，赢过只看量柱猜测。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "筹码价值区守门人",
+          "diagnosis": "你耐心等待连3日站稳冻结VAH才建底仓，高位筹码下移跌破VAL果断落袋，完全避开了价值区锯齿与派发崩盘。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "锚定均价哑铃猎手",
+          "diagnosis": "底仓靠VAH突破确认吃主升，投机仓踩AVWAP精准加码、高位跌破VAL反抽顺势做空，完整掌控筹码迁移节拍。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "价值区锯齿/接盘赌徒",
+          "diagnosis": "你在横盘价值区反复追涨杀跌，突破时恐高做空、派发跌破下沿反而抄底；永远以冻结VAH/VAL作为多空分界线。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "筹码分布进阶者",
+          "diagnosis": "你能看懂底部单峰与高位下移，但AVWAP加仓与离场执行略慢；叠加主动成交差过滤可大幅减少假信号。"
         }
       }
     }
@@ -491,7 +495,11 @@
           },
           "note": "Volume migrates down as the big player leaves: credibility near 10"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Low-End Volume Peak",
+        "right": "Supply Migration"
+      }
     },
     "tldr_a9": {
       "hook": "Where the volume piles up is where the big money is",
@@ -502,17 +510,17 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Fix construction and the freeze in advance: freeze at the close of the last trading day before evaluation, use tick trades from the regular sessions of the prior 20 trading days, and set price bins to the larger of one minimum tick and 0.10 times freeze-day ATR14. ATR14 is the simple average of the freeze day and prior 13 daily true ranges, 14 days in total, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close. Once locked, the point of control, 70% value area, value area high and low, and ATR14 are never recalculated on a rolling basis during confirmation and the 10-day retest window; freeze a new profile only after expiry or invalidation. Cleaning rules: adjust research prices and volumes consistently for corporate actions, include odd lots in the profile, include auction prints without aggressor classification, use late and corrected trades only as known at the freeze, and include off-exchange and dark-pool reports without aggressor classification. If only bars are available, label the result a bar-estimated profile and never mix it with tick profiles",
-          "Enter the core only after acceptance: require three consecutive daily closes above the frozen value area high plus 0.25 times frozen ATR14, then a first retest within the next 10 trading days into the value area high plus or minus 0.25 times ATR14 that closes holding the value area high. Enter in two tranches at the next regular-session open after the retest close and cap one core stock at 10% of net worth. Heavy volume or a single peak alone never earns an accumulation label",
-          "Treat an intraday move beyond the value area high that closes back inside the value area within two days as rejection and do not enter. Exit the core at the next open after two consecutive closes below the frozen value area low minus 0.25 times ATR14 or a close 0.5 times ATR14 below anchored VWAP, booking the actual tradable price if the open gaps through the exit level. Select the anchored VWAP anchor before trading by the swing, earnings, gap, or breakout rule"
+          "Freeze the volume profile before trading: build from the prior 20 regular sessions of ticks with bin width max(tick, 0.10x ATR14). Keep POC, 70% value area (VAH/VAL), and ATR14 frozen through the confirmation and 10-day retest window; never label bar estimates as tick profiles.",
+          "Enter core only on confirmed acceptance: require 3 daily closes above frozen VAH + 0.25x ATR14, then a retest within 10 sessions holding VAH +/- 0.25x ATR14 at close; scale in over two tranches next open (max 10% per stock). A volume peak alone is not accumulation.",
+          "Enforce rejection and exit triggers: a breakout closing back inside value within 2 days is a rejection—skip it. Once long, exit next open after 2 closes below VAL - 0.25x ATR14 or a close below anchored AVWAP - 0.5x ATR14, booking gap exits at executable fills."
         ],
-        "metrics_threshold": "Green: three closes accepted above the frozen value area high and a retest holds within 10 trading days. Amber: price remains inside the value area or has left without three confirming closes, so observe only. Red: two closes below the frozen value area low minus 0.25 times ATR14. Classify aggressors with synchronized quotes: use the latest national best bid and offer whose timestamp is no later than the trade timestamp and within 100 milliseconds before it, otherwise mark the trade direction unknown. Trades at or above the ask are buyer-initiated, trades at or below the bid are seller-initiated, and trades inside the spread, at the midpoint, or with hidden-liquidity price improvement are unknown rather than guessed. Trades while quotes are crossed, with bid above ask, or locked, with bid equal to ask, enter the profile with unknown direction, as do auction, off-exchange, and dark-pool prints. Delta equals buyer-initiated volume minus seller-initiated volume, and normalized delta equals delta divided by total cleaned regular-session volume, with unknown-direction volume in the denominator but not the numerator; always report classified volume as a share of total volume. If quotes are missing or classified share is below 80%, normalized delta is missing rather than zero and any signal requiring it does not fire. Label accumulation or distribution only when price response, delta or order flow, and follow-through agree; otherwise call it a high-turnover zone. Blind historical test protocol, with no return claimed before results are published: use a point-in-time universe including delisted stocks, fix every parameter before seeing outcomes, build profiles under the freeze and cleaning rules above, generate the signal after the retest-confirmation close, enter at the next regular-session open, trigger stops and targets intraday with gaps through stops filled at the open, and exit at the close of the tenth trading day if still open. Charge commissions, spread, and slippage on every fill; charge shorts daily borrow fees, dividend payments, and recall buy-in costs; treat halts as untradable until the first tradable price after resumption. Report acceptance longs and rejection shorts separately with sample count, win rate, net expectancy in risk units, profit factor, maximum drawdown, and classified-volume coverage, plus sensitivity to bin width, value-area percentage, confirmation closes, and retest window."
+        "metrics_threshold": "Green: 3 closes above frozen VAH + 0.25x ATR14, 10-day retest holds, and positive normalized delta (>=80% classifiable volume). Yellow: inside value area or unconfirmed breakout. Red: 2 closes below VAL - 0.25x ATR14 or negative delta—exit promptly."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
           "Value-area acceptance retest long: after three daily closes above the frozen value area high plus 0.25 times frozen ATR14, buy spot at the next open only if price retests the value area high plus or minus 0.25 times ATR14 within 10 trading days and closes holding that level. Stop 0.5 times ATR14 below the value area high, require a target at least twice the risk distance, and cap the position at 5% of net worth. The value area high and ATR14 stay at their frozen values; never recalculate the profile inside the retest window",
-          "High-level rejection retest short: after three consecutive closes below the frozen value area low minus 0.25 times ATR14, require a retest within 10 trading days into the value area low plus or minus 0.25 times ATR14 that still closes below that level with negative normalized delta and at least 80% classified-volume coverage on the retest day, then enter at the next open using only borrow-confirmed short stock or defined-loss puts. Delta equals buyer-initiated volume minus seller-initiated volume under the same quote-synchronization, midpoint and hidden-liquidity, crossed or locked quote, auction, and off-exchange rules as the core; missing quotes make delta missing and block the short. A spot account may only reduce or exit and must not label that action a short. Stop 0.5 times ATR14 above the value area low and require a target at least twice the risk distance"
+          "Short failed retests after breakdown: after 3 closes below frozen VAL - 0.25x ATR14, enter via confirmed borrow or defined-risk puts only if a 10-day rally into VAL +/- 0.25x ATR14 closes below VAL on negative normalized delta (>=80% classifiable volume). Stop at VAL + 0.5x ATR14; target >=2R."
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade, with shares equal to the risk budget divided by entry-to-stop distance, one position capped at 5% of net worth, and total portfolio heat capped at 6% of net worth. Put premium counts inside the same cap, and short stock requires confirmed borrow, fee, and recall terms in advance, with borrow fees and dividend payments charged to the trade.",
         "invalidation": "Exit a long on a close back below the frozen value area high minus 0.25 times ATR14, exit a short on a close back above the frozen value area low plus 0.25 times ATR14, or exit either setup if price is accepted back inside the value area and the target is not reached within 10 trading days. Close-confirmed exits execute at the next open; intraday stop triggers execute at the actual tradable price."
@@ -593,7 +601,7 @@
               "id": "A",
               "style": "core",
               "label": "Watch and wait for a value area breakout",
-              "detail": "Watch and wait for a value area breakout",
+              "detail": "Watch the low-level single peak patiently until 3 daily closes above frozen VAH + 0.25x ATR14 confirm acceptance.",
               "return_pct": 1.0,
               "drawdown_pct": 1.0,
               "feedback": "Accumulation is complete but not launched; prepare first"
@@ -602,7 +610,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small position; out below the value low",
-              "detail": "Small position; out below the value low",
+              "detail": "Keep any early speculative probe small with a hard stop beneath VAL so whipsaws stay cheap.",
               "return_pct": 4.0,
               "drawdown_pct": 3.0,
               "feedback": "The payoff favors you and the risk is capped"
@@ -611,7 +619,7 @@
               "id": "C",
               "style": "degen",
               "label": "Overtrade whipsaws inside the flat value area",
-              "detail": "Overtrade whipsaws inside the flat value area",
+              "detail": "Overtrade breakouts and breakdowns inside the flat value area, bleeding commissions and stop-outs.",
               "return_pct": -8.0,
               "drawdown_pct": 11.0,
               "feedback": "Chasing noise inside a directionless value box bleeds capital both ways"
@@ -644,7 +652,7 @@
               "id": "A",
               "style": "core",
               "label": "Scale in after confirmation",
-              "detail": "Scale in after confirmation",
+              "detail": "Scale into the core after 3 closes above frozen VAH hold a 10-day retest, confirming clean upside transition.",
               "return_pct": 12.0,
               "drawdown_pct": 3.0,
               "feedback": "Leaving the value area upward accelerates the trend"
@@ -653,7 +661,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Add on the anchored VWAP pullback",
-              "detail": "Add on the anchored VWAP pullback",
+              "detail": "Add inside the speculative sleeve on the first quiet pullback to anchored AVWAP, stopping at AVWAP - 0.5x ATR14.",
               "return_pct": 18.0,
               "drawdown_pct": 4.0,
               "feedback": "The big player's cost line is the strongest support"
@@ -662,7 +670,7 @@
               "id": "C",
               "style": "degen",
               "label": "It rose; short against the trend",
-              "detail": "It rose; short against the trend",
+              "detail": "Short a confirmed value-area breakout out of fear of heights, fighting clean air with no overhead supply.",
               "return_pct": -14.0,
               "drawdown_pct": 18.0,
               "feedback": "Fighting a big player who finished accumulating"
@@ -695,7 +703,7 @@
               "id": "A",
               "style": "core",
               "label": "Exit the core; protect profits",
-              "detail": "Exit the core; protect profits",
+              "detail": "Exit the core to lock profits once high volume migrates lower and 2 closes break frozen VAL - 0.25x ATR14.",
               "return_pct": 8.0,
               "drawdown_pct": 2.0,
               "feedback": "Distribution is complete; do not linger"
@@ -704,7 +712,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Short a retest of the value low, small size",
-              "detail": "Short a retest of the value low, small size",
+              "detail": "Short small (via borrow or defined-loss puts) if a 10-day rally back to VAL fails on negative delta.",
               "return_pct": 10.0,
               "drawdown_pct": 3.0,
               "feedback": "With the trend as price leaves the value area downward"
@@ -713,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Buy the dip below the value area",
-              "detail": "Buy the dip below the value area",
+              "detail": "Buy the dip beneath value-area support, catching accelerating distribution after buyers lose control.",
               "return_pct": -16.0,
               "drawdown_pct": 22.0,
               "feedback": "The big player is gone; you are buying what they dumped"
@@ -730,20 +738,20 @@
         "what_actually_happened": "Read where volume sits and enter or exit accordingly; you beat guessing from volume bars.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+            "title": "Value-Area Gatekeeper",
+            "diagnosis": "You waited for 3 closes above frozen VAH to enter and exited promptly when high-level distribution broke VAL."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+            "title": "Barbell Strategist",
+            "diagnosis": "You scaled core into VAH acceptance, added on anchored AVWAP support, and shorted the failed VAL retest with precision."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+            "title": "Chop-and-Catch Gambler",
+            "diagnosis": "Overtrading inside flat value, shorting the breakout, and dip-buying below VAL fought order flow at every turn."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+            "title": "Developing Profile Trader",
+            "diagnosis": "You read volume migration well, though AVWAP timing lagged; adding normalized delta confirmation sharpens entries."
           }
         }
       }
@@ -775,7 +783,7 @@
       },
       {
         "id": "m04_l05_q3",
-        "scenario": "Price breaks below the 70% value area low. What now?",
+        "scenario": "Price breaks decisively below the 70% value area low (VAL). What is the disciplined move?",
         "options": [
           "Catch the fall against the trend",
           "Exit; do not catch falling knives",
@@ -789,7 +797,7 @@
     "flashcards": [
       {
         "id": "m04_l05_fc1",
-        "front": "Single peak at the lows, high-level volume gone. What now?",
+        "front": "Volume forms a single dense peak at the lows while overhead supply dries up. What does that set up?",
         "back_answer": "Accumulation is complete; wait for the value area breakout",
         "back_mnemonic": "Where volume piles, the big money sits",
         "back_action": "Watch and prepare; add above the value high"
@@ -803,7 +811,7 @@
       },
       {
         "id": "m04_l05_fc3",
-        "front": "An anchored VWAP pullback holds. What now?",
+        "front": "Price pulls back to anchored VWAP and holds with firm bids. How do you execute?",
         "back_answer": "Cost-line support from the big player; a buy-the-dip chance",
         "back_mnemonic": "Hold the cost line, buy the dip",
         "back_action": "Scale in; stop if the line breaks"

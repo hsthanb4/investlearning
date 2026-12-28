@@ -15,21 +15,22 @@
   <meta property="og:title" content="InvestLearning | Quantitative Research &amp; Historical Crisis Lab">
   <meta property="og:description" content="Inspect 20 years of Federal Reserve liquidity &amp; credit cycles, stress-test portfolio discipline in blind historical crises, and run anti-lookahead Pyodide Python backtests in the browser.">
   <meta property="og:url" content="https://hsthanb4.github.io/investlearning/lab/">
-  <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/lab.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="InvestLearning Quantitative Research and Historical Crisis Lab">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="InvestLearning | Quantitative Research &amp; Historical Crisis Lab">
   <meta name="twitter:description" content="Zero-server FRED Macro Regime Radar, Blind Crisis Replay Simulator, and browser Pyodide Backtest Lab.">
-  <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/home-en.png">
+  <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/lab.png">
   <meta name="twitter:image:alt" content="InvestLearning Quantitative Research and Historical Crisis Lab">
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v45">
-  <link rel="stylesheet" href="./lab.css?v=20261228_v45">
+  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v46">
+  <link rel="stylesheet" href="./lab.css?v=20261228_v46">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -88,10 +89,10 @@
         <a href="../en/pricing.html" data-i18n="nav_pricing">Pricing</a>
       </nav>
       <div class="ed-header-actions">
-        <button type="button" class="ed-pill-link" id="labShareBtn" data-i18n="btn_share">Copy Link</button>
+        <button type="button" class="ed-pill-link ed-hide-mobile" id="labShareBtn" data-i18n="btn_share">Copy Link</button>
         <button type="button" class="ed-pill-link" id="langToggleBtn" aria-label="Switch language">中文</button>
         <button type="button" class="ed-icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle color theme"></button>
-        <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener" class="ed-icon-btn" aria-label="GitHub Repository" title="GitHub Repository">
+        <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener" class="ed-icon-btn ed-hide-mobile" aria-label="GitHub Repository" title="GitHub Repository">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
         </a>
         <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
@@ -108,6 +109,8 @@
         <a href="../en/index.html#deepdives" data-i18n="nav_deepdives">Deep Dives</a>
         <a href="../en/index.html#mcp">Quant MCP</a>
         <a href="../en/pricing.html" data-i18n="nav_pricing">Pricing</a>
+        <a href="#share" id="labMobileShareBtn" data-i18n="btn_share">Copy Link</a>
+        <a href="https://github.com/hsthanb4/investlearning" target="_blank" rel="noopener">GitHub</a>
       </div>
     </nav>
   </header>
@@ -136,15 +139,15 @@
 
     <div class="lab-tabs" role="tablist" aria-label="Research Lab Modules">
       <button type="button" class="lab-tab-btn active" role="tab" aria-selected="true" data-tab="radar" id="tabBtnRadar">
-        <span class="lab-tab-kicker">01 · FRED MACRO</span>
+        <span class="lab-tab-kicker" data-i18n="kicker_radar">01 · FRED MACRO</span>
         <span class="lab-tab-title" data-i18n="tab_radar">Macro Regime Percentile &amp; Similarity Radar</span>
       </button>
       <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-tab="replay" id="tabBtnReplay">
-        <span class="lab-tab-kicker">02 · BEHAVIORAL SIM</span>
+        <span class="lab-tab-kicker" data-i18n="kicker_replay">02 · BEHAVIORAL SIM</span>
         <span class="lab-tab-title" data-i18n="tab_replay">Blind Historical Crisis Replay</span>
       </button>
       <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-tab="backtest" id="tabBtnBacktest">
-        <span class="lab-tab-kicker">03 · PYODIDE WASM</span>
+        <span class="lab-tab-kicker" data-i18n="kicker_backtest">03 · PYODIDE WASM</span>
         <span class="lab-tab-title" data-i18n="tab_backtest">Zero-Server Real-Data Backtest Lab</span>
       </button>
     </div>
@@ -284,9 +287,9 @@
                 <label class="lab-label" for="trailingStopSelect" data-i18n="ctrl_stop" style="display:block; margin-bottom:6px;">Trailing Stop</label>
                 <select id="trailingStopSelect" class="lab-select" style="width:100%;">
                   <option value="0" data-i18n="stop_off">Off</option>
-                  <option value="0.10">10% Equity DD</option>
-                  <option value="0.15">15% Equity DD</option>
-                  <option value="0.20">20% Equity DD</option>
+                  <option value="0.10" data-i18n="stop_10">10% Equity DD</option>
+                  <option value="0.15" data-i18n="stop_15">15% Equity DD</option>
+                  <option value="0.20" data-i18n="stop_20">20% Equity DD</option>
                 </select>
               </div>
               <div>
@@ -303,8 +306,8 @@
           <div class="control-block">
             <span class="lab-label" data-i18n="ctrl_step" style="display:block;">Step Forward</span>
             <div class="step-btn-row">
-              <button type="button" class="ed-btn ed-btn-primary ed-btn-sm" id="step1Btn">+1 Week</button>
-              <button type="button" class="ed-btn ed-btn-sm" id="step4Btn">+4 Weeks</button>
+              <button type="button" class="ed-btn ed-btn-primary ed-btn-sm" id="step1Btn" data-i18n="btn_step1">+1 Week</button>
+              <button type="button" class="ed-btn ed-btn-sm" id="step4Btn" data-i18n="btn_step4">+4 Weeks</button>
               <button type="button" class="ed-btn ed-btn-sm" id="autoPlayBtn" data-i18n="btn_autoplay">Auto Play</button>
               <button type="button" class="ed-btn ed-btn-sm" id="finishReplayBtn" data-i18n="btn_finish">Complete &amp; Reveal</button>
             </div>
@@ -353,7 +356,7 @@
           </div>
         </div>
         <div class="lab-toolbar-group">
-          <label class="lab-label" for="btCostBps">Cost (bps)</label>
+          <label class="lab-label" for="btCostBps" data-i18n="bt_cost_bps">Cost (bps)</label>
           <input type="number" id="btCostBps" class="lab-input" value="10" min="0" max="100" step="1" style="width:68px;">
           <label class="file-upload-label" for="btCsvInput">
             <span data-i18n="bt_upload_csv">Upload CSV</span>
@@ -436,7 +439,7 @@
         <a href="../en/index.html" data-i18n="footer_en">English Home</a>
         <a href="../index.html" data-i18n="footer_zh">Interactive Curriculum</a>
         <a href="../legal/disclaimer.html" data-i18n="footer_disc">Disclaimer</a>
-        <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED Source</a>
+        <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener" data-i18n="footer_fred">FRED Source</a>
       </div>
     </div>
   </footer>

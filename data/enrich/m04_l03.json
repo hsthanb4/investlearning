@@ -70,7 +70,13 @@
         },
         "note": "右底未成颈线未破，可信度约13分"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "双底对称度",
+      "right": "颈线放量确认",
+      "normal": "右底抬高 / 反转成立",
+      "inverted": "右底破位 / 形态失效"
+    }
   },
   "tldr_a9": {
     "hook": "底不是猜的，是突破颈线确认的",
@@ -85,7 +91,7 @@
         "突破后回踩才进底仓：右底后40根日线内收盘高于颈线加0.25倍ATR14且量能至少1.5倍，随后10根内回踩至颈线加0.25倍ATR14区并收盘守住颈线，次日入场；止损放颈线下方0.5倍ATR14，量度目标为颈线加颈线深度，预期收益风险比低于1.5比1不交易",
         "收盘跌回颈线下方0.25倍ATR14、盘中触及止损或收盘跌破右底时底仓离场；形态与缩量都只是概率线索，不能证明卖家出清或机构吸筹"
       ],
-      "metrics_threshold": "绿灯：合格双底放量突破颈线且回踩守住。黄灯：只有两底与缩量、尚未突破，只观察。红灯：收盘跌回颈线下方0.25倍ATR14或跌破右底。可复现合成盲测（非真实收益）：Python random种子0至99，每条路径初始价100、初始状态0、生成2520根日线；三状态Markov过程的日漂移与波动率依次为(0.0006,0.011)、(0,0.009)、(-0.0007,0.015)，每日先以1.2%概率在三状态中等概率随机切换，再抽取正态收益，开盘等于前收盘，收盘等于开盘乘以收益指数，高价等于开收盘较大者乘以exp(|N(0,0.5倍波动率)|)，低价等于开收盘较小者乘以exp(-|N(0,0.5倍波动率)|)，成交量等于exp(N(13.8,0.55))乘以(1+8乘以当日收益绝对值)。ATR14为最近14根日线真实波幅的简单平均，真实波幅取当日高低差、最高价与前收盘差绝对值、最低价与前收盘差绝对值三者最大值。前1260根预热，后1260根样本外；按本课双底、突破与回踩规则入场，每笔按止损亏损等于当前净值1.5%定仓，入场与离场各计0.10%成本，目标为颈线加深度，持有上限60根日线，入场后10根内跌回颈线下方0.25倍ATR14或先触止损记假突破。两底容差2%时共177个信号，胜率24.9%，平均盈利为净值4.62%，平均亏损为净值1.58%，假突破率75.1%，策略最大回撤中位数1.60%，同路径买入持有最大回撤中位数39.89%。敏感性：容差1%时134个信号、胜率21.6%、假突破率78.4%；容差3%时180个信号、胜率24.4%、假突破率75.6%。"
+      "metrics_threshold": "绿灯：合格双底（两底间隔10–80日、价差≤2%且≤0.75×ATR14、右底量≤左底80%）放量≥1.5倍突破颈线且10日内回踩守住。黄灯：双底缩量但未破颈线，只观察。红灯：收盘跌回颈线-0.25×ATR14或跌破右底，立即离场。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "空仓观察不接飞刀",
-            "detail": "空仓观察不接飞刀",
+            "detail": "左底恐慌暴跌期保持空仓观察，拒绝在下跌动能未竭时徒手接飞刀。",
             "return_pct": 0.0,
             "drawdown_pct": 0.0,
             "feedback": "底未确认，现金最安全"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "极小仓试探止损严格",
-            "detail": "极小仓试探止损严格",
+            "detail": "即便想测盘面承接也仅限极小试错仓且止损严守净值1.5%内，破位秒走。",
             "return_pct": -2.0,
             "drawdown_pct": 3.0,
             "feedback": "试错可，但别把猜测当确认"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "跌多了重仓抄底",
-            "detail": "跌多了重仓抄底",
+            "detail": "仅凭跌幅巨大在左底重仓抄底，毫无几何结构与量能确认直接深套。",
             "return_pct": -18.0,
             "drawdown_pct": 25.0,
             "feedback": "左侧画底，接的是飞刀"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "等突破颈线再进",
-            "detail": "等突破颈线再进",
+            "detail": "左底右底价差≤2%且右底缩量但尚未突破颈线，核心底仓继续等右侧确认。",
             "return_pct": 2.0,
             "drawdown_pct": 1.0,
             "feedback": "形态过关，但确认在颈线"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "弹簧收回小仓低吸",
-            "detail": "弹簧收回小仓低吸",
+            "detail": "右底砸穿1%–2%后3日内放量收回触发威科夫弹簧，投机仓小批低吸止损放极值下。",
             "return_pct": 10.0,
             "drawdown_pct": 3.0,
             "feedback": "止损放右底下，赔率极佳"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "砸穿左底恐慌割肉",
-            "detail": "砸穿左底恐慌割肉",
+            "detail": "在主力故意砸穿左底扫止损的弹簧瞬间恐慌割肉，恰好卖在反转起点。",
             "return_pct": -12.0,
             "drawdown_pct": 12.0,
             "feedback": "正中弹簧诱杀最后一把止损"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "回踩颈线确认加底仓",
-            "detail": "回踩颈线确认加底仓",
+            "detail": "放量≥1.5倍突破颈线后于10日内回踩颈线守住，分批建底仓并锚定颈线-0.5×ATR14止损。",
             "return_pct": 12.0,
             "drawdown_pct": 2.0,
             "feedback": "右侧进场，从容且确定"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "突破颈线追随加码",
-            "detail": "突破颈线追随加码",
+            "detail": "右侧突破确认量度目标打开，在投机袖套顺势加码博取≥1.5:1盈亏比。",
             "return_pct": 16.0,
             "drawdown_pct": 4.0,
             "feedback": "量度目标至少颈线高度"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "涨了怕高逆势做空",
-            "detail": "涨了怕高逆势做空",
+            "detail": "结构已反转向上却因恐高逆势做空，硬扛颈线突破后的主升浪。",
             "return_pct": -14.0,
             "drawdown_pct": 18.0,
             "feedback": "和确认的反转对着干"
@@ -309,20 +315,20 @@
       "what_actually_happened": "等确认坐电梯，赢过左侧接飞刀。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "右侧反转守门人",
+          "diagnosis": "你在左底暴跌时稳坐钓鱼台不接飞刀，直到双底放量突破颈线并回踩守住才分批建底仓，安全垫极厚。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "威科夫弹簧哑铃猎手",
+          "diagnosis": "左底严控试错、右底弹簧收回小仓先手潜伏、放量破颈线顺势加码，以极小止损博取整段量度反转空间。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "左侧接刀/恐高赌徒",
+          "diagnosis": "你在左底暴跌重仓抄底、右底弹簧扫损瞬间割肉、突破颈线后又恐高做空；记住两底价差≤2%加右侧突破才是真底。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "反转形态进阶者",
+          "diagnosis": "你避开了左底飞刀，但在右底弹簧与颈线回踩之间略显犹豫；按1.5:1最低盈亏比与颈线-0.5×ATR14止损执行即可。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "No second low yet, neckline intact: credibility near 13"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Trough Symmetry",
+        "right": "Neckline Confirmation",
+        "normal": "CONFIRMED REVERSAL",
+        "inverted": "FAILED STRUCTURE"
+      }
     },
     "tldr_a9": {
       "hook": "Bottoms are not guessed; a neckline break confirms them",
@@ -506,7 +518,7 @@
           "Enter the core only after breakout and retest: within 40 daily bars after the right low, close above the neckline plus 0.25 times ATR14 on volume at least 1.5 times average; within the next 10 bars, retest the neckline plus 0.25 times ATR14 zone and close at or above the neckline, then enter next day. Place the stop 0.5 times ATR14 below the neckline, target the neckline plus depth, and skip trades with expected reward-to-risk below 1.5 to 1",
           "Exit the core on a close back below the neckline minus 0.25 times ATR14, an intraday stop touch, or a close below the right low. Pattern shape and volume contraction are probabilistic clues, not proof of seller exhaustion or institutional accumulation"
         ],
-        "metrics_threshold": "Green: a qualified double bottom breaks the neckline on volume and holds the retest. Amber: two lows and volume contraction without a breakout, so observe only. Red: a close back below the neckline minus 0.25 times ATR14 or below the right low. Reproducible synthetic blind test, not a real return claim: Python random seeds 0 through 99, each path starting at price 100 in state 0 with 2,520 daily bars. The three-state Markov process has daily drift and volatility pairs of (0.0006, 0.011), (0, 0.009), and (-0.0007, 0.015); each day first switches with 1.2% probability to a uniformly chosen state, then draws a normal return. Open equals prior close, close equals open times the exponential of return, high equals the larger of open and close times exp of the absolute value of N(0, 0.5 times volatility), low equals the smaller times exp of minus that absolute draw, and volume equals exp(N(13.8, 0.55)) times one plus eight times absolute daily return. ATR14 is the simple average of the latest 14 daily true ranges, where true range is the maximum of high minus low, absolute high minus prior close, and absolute low minus prior close. The first 1,260 bars warm up the model and the last 1,260 are out of sample. Entries follow the double-bottom, breakout, and retest rules in this lesson, sized so stop loss equals 1.5% of current equity, with 0.10% cost on entry and exit, target at neckline plus depth, maximum holding period of 60 daily bars, and a false breakout defined as closing below the neckline minus 0.25 times ATR14 within 10 bars after entry or hitting the stop first. At 2% low tolerance there were 177 signals, a 24.9% win rate, average win of 4.62% of equity, average loss of 1.58% of equity, a 75.1% false-breakout rate, median strategy maximum drawdown of 1.60%, and median buy-and-hold maximum drawdown of 39.89% on the same paths. Sensitivity: 1% tolerance produced 134 signals, a 21.6% win rate, and a 78.4% false-breakout rate; 3% tolerance produced 180 signals, a 24.4% win rate, and a 75.6% false-breakout rate."
+        "metrics_threshold": "Green: qualified double bottom (10–80 bars apart, spread <=2% and <=0.75x ATR14, right-bottom volume <=80% of left) breaks neckline on >=1.5x volume and holds a 10-bar retest. Yellow: contraction without breakout—watch only. Red: close below neckline - 0.25x ATR14 or right-bottom low—exit immediately."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Stay in cash; do not catch the knife",
-              "detail": "Stay in cash; do not catch the knife",
+              "detail": "Stay in cash during left-bottom capitulation rather than catching falling knives without structure.",
               "return_pct": 0.0,
               "drawdown_pct": 0.0,
               "feedback": "No confirmed bottom; cash is safest"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Tiny probe with a strict stop",
-              "detail": "Tiny probe with a strict stop",
+              "detail": "If probing at all, use a tiny position with a hard <=1.5% stop and exit immediately on continuation.",
               "return_pct": -2.0,
               "drawdown_pct": 3.0,
               "feedback": "Probing is fine, but never mistake a guess for confirmation"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "It fell enough; buy big",
-              "detail": "It fell enough; buy big",
+              "detail": "Buy big into a vertical decline with no double bottom or volume dry-up, absorbing deep drawdown.",
               "return_pct": -18.0,
               "drawdown_pct": 25.0,
               "feedback": "Drawing bottoms on the left side catches falling knives"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Wait for the neckline break",
-              "detail": "Wait for the neckline break",
+              "detail": "Hold core cash until price breaks the neckline even though the matching right low shows drying volume.",
               "return_pct": 2.0,
               "drawdown_pct": 1.0,
               "feedback": "The pattern passes; confirmation lives at the neckline"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Buy the spring snapback, small size",
-              "detail": "Buy the spring snapback, small size",
+              "detail": "Enter a small speculative long on the Wyckoff spring snapback (1%–2% undercut reclaimed within 3 bars), stopping below the spike.",
               "return_pct": 10.0,
               "drawdown_pct": 3.0,
               "feedback": "Stop below the second low; excellent payoff"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Panic-sell the undercut",
-              "detail": "Panic-sell the undercut",
+              "detail": "Panic-sell the exact 1%–2% stop-hunt undercut at the right bottom, handing shares over at the trough.",
               "return_pct": -12.0,
               "drawdown_pct": 12.0,
               "feedback": "You take the spring's bait and surrender the last stop"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Add to the core on the neckline retest",
-              "detail": "Add to the core on the neckline retest",
+              "detail": "Scale into the core on a confirming neckline retest after a >=1.5x volume breakout, stopping at neckline - 0.5x ATR14.",
               "return_pct": 12.0,
               "drawdown_pct": 2.0,
               "feedback": "Right-side entry: calm and confirmed"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Follow the neckline breakout with size",
-              "detail": "Follow the neckline breakout with size",
+              "detail": "Add speculative trend size once right-side confirmation unlocks the measured neckline-depth target.",
               "return_pct": 16.0,
               "drawdown_pct": 4.0,
               "feedback": "Measured target is at least the neckline height"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Short it; it has risen too much",
-              "detail": "Short it; it has risen too much",
+              "detail": "Short into a confirmed bottom breakout simply because price rose off the lows, getting squeezed hard.",
               "return_pct": -14.0,
               "drawdown_pct": 18.0,
               "feedback": "Fighting a confirmed reversal head-on"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Wait for confirmation and ride the elevator; left-side knife catchers lose.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdown control is rock solid and core discipline carries you through chop; later, add small convex positions at high-win-rate inflections to steepen the compounding curve."
+            "title": "Right-Side Reversal Gatekeeper",
+            "diagnosis": "You avoided left-bottom knives completely and scaled into the core only after volume broke and retested the neckline."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core guards compounding while a 20% high-payoff sleeve caps single-trade loss, so you withstand volatility and still capture asymmetric payoffs."
+            "title": "Barbell Strategist",
+            "diagnosis": "You timed the right-bottom Wyckoff spring small and added on neckline confirmation to capture full measured upside."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets on direction let drawdowns spiral; first install a hard single-trade stop of at most 1.5% of net worth, then talk about offense."
+            "title": "Knife-Catching Gambler",
+            "diagnosis": "Buying the vertical drop, panic-selling the spring undercut, and shorting the breakout inverted every reversal rule."
           },
           "mixed": {
-            "title": "Advancing Balanced Trader",
-            "diagnosis": "Offense and defense are both present but the rhythm wobbles; lock entry and exit thresholds into a quantified checklist to smooth the equity curve further."
+            "title": "Developing Pattern Trader",
+            "diagnosis": "You dodged left-side knives, though timing between spring and neckline lagged; require <=2% low tolerance and >=1.5:1 payoff."
           }
         }
       }
@@ -803,7 +815,7 @@
       },
       {
         "id": "m04_l03_fc3",
-        "front": "The second low undercuts, then snaps back fast. What now?",
+        "front": "The second trough briefly undercuts the prior low, then snaps back on strong volume. How do you trade it?",
         "back_answer": "Sellers just got trapped; a chance to buy the dip",
         "back_mnemonic": "When the spring snaps back, step in",
         "back_action": "Buy small, with a stop below the second low"

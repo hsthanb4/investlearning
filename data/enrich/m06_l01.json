@@ -70,7 +70,13 @@
         },
         "note": "正相关同跌，组合波动升至约12%"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "股债相关性",
+      "right": "股票仓位占比",
+      "normal": "分散降波生效",
+      "inverted": "相关性飙升 / 集中波动"
+    }
   },
   "tldr_a9": {
     "hook": "分散的真谛是反着走，不是买得多。",
@@ -81,11 +87,11 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "双语逐项一致、协方差方法与合成敏感性表：中文与英文底仓和投机仓的标题、3条底仓行动、绿黄红门槛、2类投机设置、风险上限与失效触发逐项对应，数字、日期和结论一致；冲突时以更严格版本为准。日度总收益含分红、票息与再投资，回望36个月、至少500个共同交易日，缺失不前向填充。五因子、岭回归惩罚0.01、特异方差下限0.0004、特征值下限max(0.000001，0.001×矩阵迹/资产数)、压力相关性加0.20并截断-0.95至0.95且波动乘1.25，全部冻结。以下明确为合成教学表，不是历史证据，也不是优化器有效证据：样本协方差权重股42%/债38%/商品15%/现金5%，净预期收益5.23%，波动8.90%，单边换手6%，条件数420，放松0次；Ledoit-Wolf权重40%/40%/15%/5%，净收益5.19%，波动8.71%，换手5%，条件数180，放松0次；五因子权重39%/41%/15%/5%，净收益5.15%，波动8.62%，换手5%，条件数95，放松0次；压力协方差权重35%/45%/15%/5%，净收益4.97%，波动10.40%，换手8%，条件数260，放松0次。跨方法最大权重差7个百分点，超过5个百分点稳定性门槛，按规则判定不稳定，只能退回等权或受约束哑铃，不得采用任一优化权重",
-        "收益先验与约束：截至2026-12-28的5年美元名义教学先验，现金3.0%至4.5%、债券3.5%至5.0%、股票5.0%至8.0%、商品2.0%至6.0%，通胀2.5%并做2.0%至3.5%敏感性。目标函数最大化预期收益减二分之一风险厌恶系数乘方差，再减线性成本、平方冲击与换手惩罚。权重和1、单资产≤40%、股票≤65%、债券≤60%、商品≤20%、现金≥5%、禁杠杆做空。目标不可行时先降目标，再按5个百分点放宽类别上限并记录次数，现金、杠杆、做空与流动性硬门槛永不放松",
-        "带日期嵌套盲测协议与状态：冻结资产池、数据截止日、每月调仓日、36个月估计窗、内层风险厌恶选择与外层评价；六法为样本均值方差、Ledoit-Wolf、因子模型、压力协方差、等权、受约束哑铃；三档为股债60日相关性低于0、0至0.50、高于0.50。每档逐法公布扣除成本、税费与现金拖累后的净收益，以及波动、最大回撤、换手、权重稳定性与约束放松次数。截至2026-12-28该盲测仍未完成，优化器价值未证实，任何语言版本都不得宣称胜出；完成前底仓只用等权或受约束哑铃"
+        "用稳健协方差抑制优化器噪声：按近36个月（≥500共同交易日）总收益并行估算样本协方差、Ledoit-Wolf收缩、五因子与压力协方差（相关性+0.20、波动×1.25）；若跨方法最大权重差>5个百分点或条件数>1000，判定不稳定并退回等权或哑铃。",
+        "硬约束目标函数防极端集中：最大化预期收益减风险厌恶方差项及换手/冲击成本；设单资产≤40%、股票≤65%、债券≤60%、商品≤20%、现金≥5%，严禁杠杆与做空，现金与流动性底线任何时候不得放松。",
+        "按相关性体制动态校核分散效果：将市场划分为股债60日相关性<0、0–0.50、>0.50三档，每季复算扣成本、税费与现金拖累后的组合波动与回撤；若优化权重未能稳定跑赢等权或哑铃基准，底仓优先采用低换手哑铃结构。"
       ],
-      "metrics_threshold": "绿灯：中英文逐项一致、协方差四法敏感性表完整、跨方法权重差≤5个百分点、条件数≤1000、波动≤10%，且三档六法嵌套盲测完成并在成本、税费与现金拖累后优于等权与受约束哑铃。黄灯：波动10%至14%、股债相关性高于0.50或方法权重接近冲突。红灯：双语不一致、波动超过18%、条件数高于1000、放松硬门槛、合成表冒充历史证据，或盲测未完成却宣称有效。截至2026-12-28结论为未证实。"
+      "metrics_threshold": "绿灯：四法协方差跨方法权重差≤5个百分点、条件数≤1000、组合年化波动≤10%。黄灯：波动10%–14%或股债60日相关性>0.50，缩小调仓并观察。红灯：波动>18%、条件数>1000、权重剧烈冲突或突破现金/单资产硬上限，立即退回等权或受约束哑铃。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -172,7 +178,7 @@
             "id": "A",
             "style": "core",
             "label": "改股债商品负相关搭配",
-            "detail": "改股债商品负相关搭配",
+            "detail": "剔除高相关同质股票，用股、债、商品负相关组合把波动率从22%压回稳健区间。",
             "return_pct": 4.0,
             "drawdown_pct": 3.0,
             "feedback": "反着走才稳当，波动腰斩。"
@@ -181,7 +187,7 @@
             "id": "B",
             "style": "barbell",
             "label": "底仓分散加小仓龙头",
-            "detail": "底仓分散加小仓龙头",
+            "detail": "80%底仓做跨资产负相关分散，仅在20%投机袖套保留小额龙头弹性且锁死1.5%止损。",
             "return_pct": 7.0,
             "drawdown_pct": 5.0,
             "feedback": "投机有上限，底仓不陪葬。"
@@ -190,7 +196,7 @@
             "id": "C",
             "style": "degen",
             "label": "照清单十只均分满仓",
-            "detail": "照清单十只均分满仓",
+            "detail": "把十只相关性高达0.9的同行业股均分满仓，看似分散实则等同单押一只股票。",
             "return_pct": -6.0,
             "drawdown_pct": 15.0,
             "feedback": "十只同跌等于一只满仓。"
@@ -223,7 +229,7 @@
             "id": "A",
             "style": "core",
             "label": "守负相关组合再平衡",
-            "detail": "守负相关组合再平衡",
+            "detail": "行业利空爆发时靠国债上涨自动缓冲股票回撤，按纪律再平衡卖涨买跌。",
             "return_pct": -2.0,
             "drawdown_pct": 5.0,
             "feedback": "冰棍化了热汤排队，总账稳住。"
@@ -232,7 +238,7 @@
             "id": "B",
             "style": "barbell",
             "label": "债券收益低吸错杀股",
-            "detail": "债券收益低吸错杀股",
+            "detail": "将逆势大涨的国债浮盈按规则转投被无差别错杀的优质股票，放大再平衡复利。",
             "return_pct": 6.0,
             "drawdown_pct": 5.0,
             "feedback": "负相关资产提供抄底弹药。"
@@ -241,7 +247,7 @@
             "id": "C",
             "style": "degen",
             "label": "十只股票死扛等反弹",
-            "detail": "十只股票死扛等反弹",
+            "detail": "十只同跌股票毫无负相关护垫硬扛，在单一行业风暴中吃满35%同步回撤。",
             "return_pct": -28.0,
             "drawdown_pct": 35.0,
             "feedback": "假分散在崩盘时原形毕露。"
@@ -274,7 +280,7 @@
             "id": "A",
             "style": "core",
             "label": "降股债加商品现金重配",
-            "detail": "降股债加商品现金重配",
+            "detail": "通胀抬头导致股债相关性转正，果断降股债权重并增配商品与现金重建分散。",
             "return_pct": 1.0,
             "drawdown_pct": 4.0,
             "feedback": "相关性变了，配比跟着变。"
@@ -283,7 +289,7 @@
             "id": "B",
             "style": "barbell",
             "label": "小仓押注相关性回归",
-            "detail": "小仓押注相关性回归",
+            "detail": "仅在60日相关性飙过0.80且通胀见顶回落迹象出现时，小仓博弈相关性回归。",
             "return_pct": 8.0,
             "drawdown_pct": 6.0,
             "feedback": "极端相关性终将回归均值。"
@@ -292,7 +298,7 @@
             "id": "C",
             "style": "degen",
             "label": "死守旧配比不调整",
-            "detail": "死守旧配比不调整",
+            "detail": "在股债双杀新体制下死守旧负相关权重不调仓，让组合波动持续失控。",
             "return_pct": -12.0,
             "drawdown_pct": 18.0,
             "feedback": "昨天的免费午餐今天是毒药。"
@@ -309,20 +315,20 @@
       "what_actually_happened": "哑铃纪律按相关性配仓，情绪重仓死在假分散。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "负相关配置守门人",
+          "diagnosis": "你一眼识破十只同跌股票的伪分散，用股债商品负相关大幅降波，并在通胀抬头时果断切换权重。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "均值方差哑铃猎手",
+          "diagnosis": "80%底仓靠稳健协方差与跨资产分散守住净值，20%投机袖套利用债券浮盈低吸错杀股，兼得稳健与弹性。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "同质满仓伪分散赌徒",
+          "diagnosis": "你把十只0.9高相关股票当分散满仓硬扛，又在股债同跌期拒绝调仓；永远先看协方差与相关性而非股票数量。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "组合优化进阶者",
+          "diagnosis": "你懂得搭配负相关资产，但在相关性体制切换时略显迟疑；将60日股债相关性>0.50设为重配警戒线即可。"
         }
       }
     }
@@ -491,7 +497,13 @@
           },
           "note": "Positive correlation meant joint losses; volatility rose near 12%"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Stock-Bond Corr",
+        "right": "Equity Weight",
+        "normal": "VOLATILITY DAMPENED",
+        "inverted": "CONCENTRATED RISK"
+      }
     },
     "tldr_a9": {
       "hook": "Diversification means moving oppositely, not owning more names.",
@@ -502,11 +514,11 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Bilingual item-by-item parity, covariance methods, and synthetic sensitivity table: the Chinese and English core and speculative titles, three core actions, green-yellow-red gates, two speculative setups, risk caps, and invalidation triggers correspond item by item with matching numbers, dates, and conclusions; when they conflict, the stricter version governs. Use daily total returns including dividends, coupons, and reinvestment over 36 months with at least 500 common trading days and no forward-filled missing returns. Freeze the five factors, ridge penalty of 0.01, specific-variance floor of 0.0004, eigenvalue floor of max(0.000001, 0.001 x matrix trace / number of assets), and stressed correlations raised by 0.20, clipped between -0.95 and 0.95, with volatilities multiplied by 1.25. The following is explicitly a synthetic teaching table, not historical evidence and not evidence that the optimizer works. Sample covariance: equities 42%, bonds 38%, commodities 15%, cash 5%, net expected return 5.23%, volatility 8.90%, one-way turnover 6%, condition number 420, zero relaxations. Ledoit-Wolf: 40%, 40%, 15%, 5%, net return 5.19%, volatility 8.71%, turnover 5%, condition number 180, zero relaxations. Five-factor: 39%, 41%, 15%, 5%, net return 5.15%, volatility 8.62%, turnover 5%, condition number 95, zero relaxations. Stressed covariance: 35%, 45%, 15%, 5%, net return 4.97%, volatility 10.40%, turnover 8%, condition number 260, zero relaxations. The largest cross-method weight gap is 7 percentage points, above the 5-point stability limit, so the rule requires fallback to equal weight or the constrained barbell and prohibits adopting any optimized weights",
-          "Return priors and constraints: five-year nominal U.S. dollar teaching priors as of 2026-12-28 are cash 3.0% to 4.5%, bonds 3.5% to 5.0%, equities 5.0% to 8.0%, and commodities 2.0% to 6.0%, with inflation at 2.5% and sensitivity from 2.0% to 3.5%. Maximize expected return minus one-half times risk aversion times variance, minus linear costs, quadratic impact, and turnover penalty. Weights sum to one, each asset is capped at 40%, equities at 65%, bonds at 60%, commodities at 20%, cash has a 5% floor, and leverage and shorting are prohibited. If the target is infeasible, lower it first, then relax class caps in 5-percentage-point steps while recording every relaxation; cash, leverage, shorting, and liquidity hard gates never relax",
-          "Dated nested blind-test protocol and status: freeze the universe, data cutoff, monthly rebalance dates, 36-month estimation windows, inner risk-aversion selection, and outer evaluation. Compare six methods, sample mean-variance, Ledoit-Wolf, factor covariance, stressed covariance, equal weight, and constrained barbell, across three regimes defined by 60-day stock-bond correlation below 0, from 0 to 0.50, and above 0.50. Report net return after costs, taxes, and cash drag, plus volatility, maximum drawdown, turnover, weight stability, and constraint-relaxation count for every method in every regime. As of 2026-12-28 this blind test remains incomplete and optimizer value is unproven; neither language may claim victory, and the core uses only equal weight or the constrained barbell until completion"
+          "Tame optimizer noise with robust covariances: estimate sample, Ledoit-Wolf shrinkage, five-factor, and stressed covariances (+0.20 correlation, 1.25x volatility) over 36 months (>=500 synced days). If max weight divergence across methods exceeds 5 percentage points or condition number >1,000, fall back to equal-weight or barbell.",
+          "Bound weights with hard constraints: maximize expected return minus risk-aversion variance and turnover/impact penalties subject to single asset <=40%, equities <=65%, bonds <=60%, commodities <=20%, cash >=5%, and zero leverage or shorting. Never relax cash or liquidity floors.",
+          "Audit diversification across correlation regimes: evaluate after-cost return, volatility, and drawdown across 60-day stock-bond correlation bands (<0, 0–0.50, >0.50). Prefer a low-turnover constrained barbell whenever optimized weights fail to beat simple benchmarks net of fees."
         ],
-        "metrics_threshold": "Green: Chinese and English agree item by item, the four-method covariance sensitivity table is complete, cross-method weights agree within 5 percentage points, condition number is no higher than 1,000, volatility is no higher than 10%, and the three-regime, six-method nested blind test is complete and beats equal weight and constrained barbell after costs, taxes, and cash drag. Yellow: volatility from 10% to 14%, stock-bond correlation above 0.50, or near-conflicting method weights. Red: bilingual mismatch, volatility above 18%, condition number above 1,000, relaxed hard gates, synthetic tables presented as historical evidence, or effectiveness claimed before blind-test completion. As of 2026-12-28, the conclusion remains unproven."
+        "metrics_threshold": "Green: max cross-method weight gap <=5 percentage points, condition number <=1,000, annualized volatility <=10%. Yellow: volatility 10%–14% or 60-day stock-bond correlation >0.50. Red: volatility >18%, condition number >1,000, unstable weights, or hard cap breach—revert to equal-weight or constrained barbell."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
@@ -593,7 +605,7 @@
               "id": "A",
               "style": "core",
               "label": "Switch to negatively correlated stocks, bonds, commodities",
-              "detail": "Switch to negatively correlated stocks, bonds, commodities",
+              "detail": "Replace ten 0.9-correlated stocks with negatively correlated equities, bonds, and commodities to slash volatility.",
               "return_pct": 4.0,
               "drawdown_pct": 3.0,
               "feedback": "Opposite movers steadied returns and halved volatility"
@@ -602,7 +614,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Diversified core plus small leader position",
-              "detail": "Diversified core plus small leader position",
+              "detail": "Anchor 80% in cross-asset negative correlation while keeping a small capped leader sleeve inside the 20% bucket.",
               "return_pct": 7.0,
               "drawdown_pct": 5.0,
               "feedback": "Speculation stayed capped; the core did not share its fate"
@@ -611,7 +623,7 @@
               "id": "C",
               "style": "degen",
               "label": "Equal-weight all ten at full size",
-              "detail": "Equal-weight all ten at full size",
+              "detail": "Equal-weight ten 0.9-correlated stocks at full size—cosmetic diversification that behaves like a single bet.",
               "return_pct": -6.0,
               "drawdown_pct": 15.0,
               "feedback": "Ten stocks falling together equal one full-size bet"
@@ -644,7 +656,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold the negative-correlation mix and rebalance",
-              "detail": "Hold the negative-correlation mix and rebalance",
+              "detail": "Let rallying Treasuries cushion the sector shock and rebalance mechanically back toward target weights.",
               "return_pct": -2.0,
               "drawdown_pct": 5.0,
               "feedback": "Ice pops melted, soup queued up, total stayed steady"
@@ -653,7 +665,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Use bond gains to buy oversold stocks",
-              "detail": "Use bond gains to buy oversold stocks",
+              "detail": "Harvest bond gains into wrongly oversold quality stocks inside strict risk limits to steepen compounding.",
               "return_pct": 6.0,
               "drawdown_pct": 5.0,
               "feedback": "Negatively correlated assets supplied dip-buying ammunition"
@@ -662,7 +674,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold all ten stocks and wait",
-              "detail": "Hold all ten stocks and wait",
+              "detail": "Hold ten correlated equities with zero negative-correlation buffer, absorbing a synchronized 35% drawdown.",
               "return_pct": -28.0,
               "drawdown_pct": 35.0,
               "feedback": "Fake diversification exposed itself in the crash"
@@ -695,7 +707,7 @@
               "id": "A",
               "style": "core",
               "label": "Cut stocks and bonds, add commodities and cash",
-              "detail": "Cut stocks and bonds, add commodities and cash",
+              "detail": "Trim stocks and bonds while adding commodities and cash as inflation pushes stock-bond correlation positive.",
               "return_pct": 1.0,
               "drawdown_pct": 4.0,
               "feedback": "Correlation changed, so weights changed with it"
@@ -704,7 +716,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Small bet on correlation mean reversion",
-              "detail": "Small bet on correlation mean reversion",
+              "detail": "Take a small capped bet on correlation normalization only once inflation rolls over and bonds stop making lows.",
               "return_pct": 8.0,
               "drawdown_pct": 6.0,
               "feedback": "Extreme correlation eventually reverts toward normal"
@@ -713,7 +725,7 @@
               "id": "C",
               "style": "degen",
               "label": "Cling to old weights unchanged",
-              "detail": "Cling to old weights unchanged",
+              "detail": "Cling unchanged to legacy weights during a stock-bond selloff, letting portfolio volatility spiral.",
               "return_pct": -12.0,
               "drawdown_pct": 18.0,
               "feedback": "Yesterday's free lunch became today's poison"
@@ -730,20 +742,20 @@
         "what_actually_happened": "Barbell discipline sizing by correlation survived; emotional sizing died in fake diversification.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Excellent drawdown control. Core discipline carried you through volatility; add small convex positions at high-probability turning points to steepen compounding."
+            "title": "Diversification Gatekeeper",
+            "diagnosis": "You exposed ten 0.9-correlated stocks as a single bet, cut volatility via cross-asset negative correlation, and adapted to inflation."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% compounding core plus 20% high-payoff speculation with capped single-trade loss captured asymmetry without losing control."
+            "title": "Barbell Strategist",
+            "diagnosis": "Your core stayed steady via robust covariance caps while the speculative sleeve recycled bond gains into oversold stocks."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversized bets caused uncontrolled drawdowns. Install a hard 1.5% net-worth stop before attacking again."
+            "title": "False-Diversification Gambler",
+            "diagnosis": "Equal-weighting ten correlated stocks and clinging to stale weights through stock-bond selloffs multiplied drawdown; diversify risk, not tickers."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Solid offense and defense with some timing wobble. Quantified checklist thresholds can smooth your equity curve further."
+            "title": "Developing Portfolio Optimizer",
+            "diagnosis": "You grasped negative correlation well, though regime shifts took time; watch 60-day stock-bond correlation >0.50 as a rebalance trigger."
           }
         }
       }
@@ -775,7 +787,7 @@
       },
       {
         "id": "m06_l01_q3",
-        "scenario": "Optimizer outputs extreme weights. What now?",
+        "scenario": "A mean-variance optimizer outputs extreme corner weights. How should you handle it?",
         "options": [
           "Follow them exactly",
           "Shrink covariance and cap weights",
@@ -789,7 +801,7 @@
     "flashcards": [
       {
         "id": "m06_l01_fc1",
-        "front": "Ten similar stocks: diversified yet?",
+        "front": "You hold ten stocks in the same sector. Are you genuinely diversified?",
         "back_answer": "No. Falling together means one bet.",
         "back_mnemonic": "Fear falling together",
         "back_action": "Blend negatively correlated assets in the core"

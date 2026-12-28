@@ -70,7 +70,11 @@
         },
         "note": "已大涨透支，生效后买盘消失易回落"
       }
-    ]
+    ],
+    "axis_labels": {
+      "left": "被动调仓买盘力",
+      "right": "公告前抢跑涨幅"
+    }
   },
   "tldr_a9": {
     "hook": "赚被动指数调仓的流动性溢价。",
@@ -81,9 +85,9 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "只做沪深300与中证500定期调整，并以当年官方公告核对公告日、实施日和生效日。教学筛选门槛为：沪深300非成分股综合排名进入前240名才列为高概率纳入候选、现有成分股跌出前360名列为剔除观察；中证500非成分股进入前400名列为纳入候选、现有成分股跌出前600名列为剔除观察。排名须按最新指数编制方案复算市值、成交额、上市时间、停牌和财务异常等资格条件，不能把教学门槛冒充官方保证",
-        "流动性与需求同时过关才建仓：自由流通市值至少50亿元、近20日平均成交额至少1亿元、近20日停牌不超过2个交易日；用跟踪该指数的基金规模乘以预计目标权重估算被动需求，预计需求须达到日均成交额的0.5至3倍。低于0.5倍说明事件流量太小，高于3倍说明退出冲击过大。公告前20个交易日相对所属指数超额涨幅超过10%，或公告后单日涨幅超过7%且换手率超过20日均值3倍时跳过，不追已定价候选",
-        "退出不用口号决定，先做盲测再执行：比较生效日前2日、前1日与生效日收盘竞价三种退出方式的成交量、买卖价差、滑点、公告后收益和生效后5日反转，样本须包含未入选候选与已退市或停牌股票。默认分批退出，生效日前2至1日卖出至少50%，剩余仓位只有在生效日买卖价差不超过20个基点、预计收盘竞价成交量足以覆盖剩余仓位3倍且价格未较公告前高点回落超过5%时才进入收盘竞价；任一条件失败则提前卖完。未入选公告发布后下一可交易时段退出，不把事件仓改成长线持仓"
+        "只做沪深300与中证500定期调整，以当年官方日历核对公告、实施与生效日：教学初筛沪深300非成分进前240纳入/老成分出前360剔除，中证500进前400纳入/出前600剔除，并按最新编制方案逐项复核资格，不把缓冲排名当官方保证。",
+        "流动性与被动需求双向卡关：自由流通市值≥50亿元、20日均成交额≥1亿元、近20日停牌≤2天；预计被动需求须为日均成交额0.5–3倍（过小无弹性、过大难退出），公告前20日超额涨幅>10%或公告后单日涨>7%伴3倍换手一律放弃。",
+        "分批退出不赌单一尾盘：默认在生效日前2至1日卖出至少50%；余仓仅在生效日价差≤20bp、收盘竞价量覆余仓≥3倍且未从高点回撤>5%时留至竞价，否则提前清仓；未入选标的在下一可交易时段果断离场，绝不转为长线持仓。"
       ],
       "metrics_threshold": "绿灯：候选进入上述缓冲排名、自由流通市值≥50亿元、20日平均成交额≥1亿元、预计被动需求为日均成交额0.5至3倍、公告前20日相对指数超额涨幅≤10%，且官方日历与退出流动性已核对；黄灯：排名在缓冲带边缘、需求估算区间跨越门槛或价差扩大，只允许小仓并提前退出；红灯：公告后追高、预计需求超过日均成交额3倍、停牌、资格条件不确定、把被动基金说成不计价刚性买入，或把事件交易称为无风险套利。"
     },
@@ -172,7 +176,7 @@
             "id": "A",
             "style": "core",
             "label": "分散潜伏多只候选股",
-            "detail": "分散潜伏多只候选股",
+            "detail": "按公开编制规则与流动性门槛推算高概率纳入名单，分散潜伏多只候选降低落选风险。",
             "return_pct": 6.0,
             "drawdown_pct": 3.0,
             "feedback": "规则预测加分散，降低猜错风险。"
@@ -181,7 +185,7 @@
             "id": "B",
             "style": "barbell",
             "label": "适度集中最强候选",
-            "detail": "适度集中最强候选",
+            "detail": "在事件总风险≤3%红线内适度侧重排名与被动需求（0.5–3倍日均量）最扎实的候选。",
             "return_pct": 10.0,
             "drawdown_pct": 6.0,
             "feedback": "赔率来自提前量，仓位受控。"
@@ -190,7 +194,7 @@
             "id": "C",
             "style": "degen",
             "label": "满仓一只赌必入选",
-            "detail": "满仓一只赌必入选",
+            "detail": "不顾规则边缘不确定性满仓孤注一掷单押一只，一旦意外落选立刻承受预期崩塌。",
             "return_pct": -14.0,
             "drawdown_pct": 18.0,
             "feedback": "未入选时跌幅会被放大。"
@@ -223,7 +227,7 @@
             "id": "A",
             "style": "core",
             "label": "持有等待生效前兑现",
-            "detail": "持有等待生效前兑现",
+            "detail": "官宣入选后按既定时间表持有底仓，等待生效日前1–2日被动调仓窗口分批兑现。",
             "return_pct": 5.0,
             "drawdown_pct": 4.0,
             "feedback": "按时间表走，不被短期波动带偏。"
@@ -232,7 +236,7 @@
             "id": "B",
             "style": "barbell",
             "label": "分批卖出一半锁定利润",
-            "detail": "分批卖出一半锁定利润",
+            "detail": "两日急涨12%先分批卖出半仓锁定确定收益，余仓博弈生效前被动资金承接流动性。",
             "return_pct": 7.0,
             "drawdown_pct": 3.0,
             "feedback": "提前兑现部分，剩余博刚性买盘。"
@@ -241,7 +245,7 @@
             "id": "C",
             "style": "degen",
             "label": "公告后追高加满仓",
-            "detail": "公告后追高加满仓",
+            "detail": "官宣大涨后情绪化追高加满仓，买在事件抬轿高潮区间，剩余空间薄而反转风险大。",
             "return_pct": -10.0,
             "drawdown_pct": 15.0,
             "feedback": "买在抬轿高潮，剩余空间不足。"
@@ -274,7 +278,7 @@
             "id": "A",
             "style": "core",
             "label": "今天全部卖出锁定收益",
-            "detail": "今天全部卖出锁定收益",
+            "detail": "生效日前夕按规则全部卖出，把筹码顺势交给集中调仓的被动资金，落袋不恋战。",
             "return_pct": 4.0,
             "drawdown_pct": 1.0,
             "feedback": "把筹码倒给刚性买盘，纪律兑现。"
@@ -283,7 +287,7 @@
             "id": "B",
             "style": "barbell",
             "label": "留小仓到生效日尾盘",
-            "detail": "留小仓到生效日尾盘",
+            "detail": "确认价差≤20bp且预计收盘竞价量覆余仓≥3倍，仅留小仓至尾盘博最后冲高。",
             "return_pct": 5.0,
             "drawdown_pct": 4.0,
             "feedback": "小仓博最后冲高，风险可控。"
@@ -292,7 +296,7 @@
             "id": "C",
             "style": "degen",
             "label": "生效后继续死拿等新高",
-            "detail": "生效后继续死拿等新高",
+            "detail": "生效日过后被动调仓需求退潮仍死拿等新高，把整轮事件收益回吐给均值反转。",
             "return_pct": -12.0,
             "drawdown_pct": 16.0,
             "feedback": "买盘消失后均值反转吞利润。"
@@ -309,20 +313,20 @@
       "what_actually_happened": "明牌调仓靠提前潜伏与生效前兑现赢，公告追高与生效后恋战最亏。",
       "archetypes": {
         "core": {
-          "title": "稳健复利守门人",
-          "diagnosis": "回撤控制极稳，底仓纪律帮你活过震荡；后续可在高胜率拐点加配小额凸性仓提升复利斜率。"
+          "title": "指数调仓守门人",
+          "diagnosis": "你按公开编制规则提前分散潜伏候选股，生效日前1–2日果断分批兑现给被动资金，彻底避开生效后回落。"
         },
         "barbell": {
-          "title": "A9 哑铃猎手",
-          "diagnosis": "80%底仓守复利、20%高赔率投机仓控单笔止损，既扛住了波动又吃到了非对称赔率。"
+          "title": "被动流量哑铃猎手",
+          "diagnosis": "你在公告前先手卡位、官宣急涨先锁半仓、生效前夕按流动性门槛精准出货，把制度性流动性溢价收入囊中。"
         },
         "degen": {
-          "title": "高波动情绪赌徒",
-          "diagnosis": "靠情绪与重仓博方向导致回撤失控；先建立单笔<=1.5%净值止损硬上限再谈进攻。"
+          "title": "官宣追高/尾盘恋战赌徒",
+          "diagnosis": "你单押一只赌入选、公告大涨后追满仓、生效日后还死拿等新高；记住规则透明意味着提前进、生效前出。"
         },
         "mixed": {
-          "title": "进阶平衡交易员",
-          "diagnosis": "攻防兼顾但节奏略有摇摆，用量化 Checklist 固化进出场阈值可进一步平滑净值曲线。"
+          "title": "事件交易进阶者",
+          "diagnosis": "你抓住了提前推算的核心，但公告后兑现和尾盘退出节奏还能更干脆；严守公告前涨>10%跳过与生效前卖≥50%。"
         }
       }
     }
@@ -491,7 +495,11 @@
           },
           "note": "Run-up already spent; after effectiveness, buying vanishes and price fades"
         }
-      ]
+      ],
+      "axis_labels": {
+        "left": "Passive Rebalance Bid",
+        "right": "Pre-Event Run-Up"
+      }
     },
     "tldr_a9": {
       "hook": "Earn the liquidity premium around passive index rebalancing.",
@@ -502,9 +510,9 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Trade only CSI 300 and CSI 500 scheduled reviews and verify announcement, implementation, and effective dates against that year's official calendar. Teaching screen: CSI 300 non-constituents ranked in the top 240 are high-probability addition candidates, while incumbents falling outside the top 360 enter deletion watch. CSI 500 non-constituents in the top 400 are addition candidates, while incumbents outside the top 600 enter deletion watch. Recalculate market value, turnover, listing age, halts, and financial-eligibility rules from the current methodology; never present teaching thresholds as an official guarantee",
-          "Require liquidity and demand together: free-float market value of at least 5 billion yuan, 20-day average daily value traded of at least 100 million yuan, and no more than two halted sessions in 20 days. Estimate passive demand as assets tracking the index multiplied by expected target weight, and require demand between 0.5 and 3 times average daily value traded. Below 0.5 times, event flow is too small; above 3 times, exit impact is too large. Skip candidates with more than 10% excess return versus their index in the 20 sessions before announcement, or a post-announcement jump above 7% with turnover above three times its 20-day average",
-          "Resolve exit timing with evidence, not slogans. Blind-test exits two sessions before effectiveness, one session before, and into the effective-date closing auction on volume, bid-ask spread, slippage, post-announcement return, and five-session reversal, including failed candidates and halted or delisted shares. Default to tranches: sell at least 50% one to two sessions before effectiveness. Leave the remainder for the closing auction only when spread is no wider than 20 basis points, expected auction volume covers the remainder at least three times, and price has not fallen more than 5% from its post-announcement high; otherwise finish earlier. If the stock is not added, exit in the next tradable session and never convert an event position into a long-term holding"
+          "Trade only scheduled CSI 300 and CSI 500 reviews verified against official annual calendars: screen CSI 300 non-members inside rank 240 (exits outside 360) and CSI 500 inside 400 (exits outside 600), re-checking current eligibility rules rather than treating buffer ranks as guarantees.",
+          "Require both liquidity and passive demand: free-float cap >=5B yuan, 20-day average turnover >=100M yuan, <=2 halted days in 20, and estimated passive demand 0.5x–3x daily turnover. Skip names up >10% excess return in the 20 pre-announcement days or surging >7% on 3x turnover post-announcement.",
+          "Scale out in tranches rather than gambling on one close: sell at least 50% one to two sessions before effectiveness. Keep the remainder for the closing auction only if spread <=20 bps, expected auction volume >=3x remainder, and pullback <=5% from highs; exit missed candidates next session."
         ],
         "metrics_threshold": "Green: candidate inside the stated buffer rank, free-float value at least 5 billion yuan, 20-day average value traded at least 100 million yuan, estimated passive demand between 0.5 and 3 times daily value traded, pre-announcement 20-session excess return no higher than 10%, and official calendar plus exit liquidity verified. Yellow: borderline buffer rank, demand estimate straddling a threshold, or widening spreads; use small size and exit early. Red: chasing after announcement, demand above three times daily value traded, halts, uncertain eligibility, calling passive funds price-insensitive forced buyers, or calling the event trade riskless arbitrage."
       },
@@ -593,7 +601,7 @@
               "id": "A",
               "style": "core",
               "label": "Position across several candidates",
-              "detail": "Position across several candidates",
+              "detail": "Project high-probability additions from public rules and liquidity gates, diversifying across several names.",
               "return_pct": 6.0,
               "drawdown_pct": 3.0,
               "feedback": "Rule projection plus diversification cuts guessing risk."
@@ -602,7 +610,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Concentrate moderately in the strongest candidate",
-              "detail": "Concentrate moderately in the strongest candidate",
+              "detail": "Tilt moderately inside the 3% event risk cap toward front-ranked candidates with 0.5x–3x ADV passive demand.",
               "return_pct": 10.0,
               "drawdown_pct": 6.0,
               "feedback": "Payoff comes from the head start; size stays controlled."
@@ -611,7 +619,7 @@
               "id": "C",
               "style": "degen",
               "label": "Full size in one name, bet on inclusion",
-              "detail": "Full size in one name, bet on inclusion",
+              "detail": "Bet full size on one guessed inclusion; if it misses the official list, repricing hits hard.",
               "return_pct": -14.0,
               "drawdown_pct": 18.0,
               "feedback": "If it misses the list, the fall gets amplified."
@@ -644,7 +652,7 @@
               "id": "A",
               "style": "core",
               "label": "Hold for the pre-effective exit",
-              "detail": "Hold for the pre-effective exit",
+              "detail": "Follow the preset calendar after confirmation, holding core shares for the T-2 to T-1 scale-out window.",
               "return_pct": 5.0,
               "drawdown_pct": 4.0,
               "feedback": "Follow the timetable; ignore short-term noise."
@@ -653,7 +661,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Sell half in tranches, lock profit",
-              "detail": "Sell half in tranches, lock profit",
+              "detail": "Sell half in tranches after the +12% two-day pop to bank gains while letting the rest ride into rebalance flows.",
               "return_pct": 7.0,
               "drawdown_pct": 3.0,
               "feedback": "Bank part early; keep some for forced buying."
@@ -662,7 +670,7 @@
               "id": "C",
               "style": "degen",
               "label": "Chase after announcement, go full size",
-              "detail": "Chase after announcement, go full size",
+              "detail": "Chase full size after the post-announcement spike, buying at peak lift with thin upside and reversal risk.",
               "return_pct": -10.0,
               "drawdown_pct": 15.0,
               "feedback": "Buying at the lift's climax leaves little room."
@@ -695,7 +703,7 @@
               "id": "A",
               "style": "core",
               "label": "Sell everything today, lock gains",
-              "detail": "Sell everything today, lock gains",
+              "detail": "Exit completely into pre-effective rebalance demand rather than gambling on post-effective drift.",
               "return_pct": 4.0,
               "drawdown_pct": 1.0,
               "feedback": "Hand shares to forced buyers; discipline cashes out."
@@ -704,7 +712,7 @@
               "id": "B",
               "style": "barbell",
               "label": "Keep a small position into the close",
-              "detail": "Keep a small position into the close",
+              "detail": "Keep a small slice into the closing auction only if spread <=20 bps and expected auction volume >=3x your size.",
               "return_pct": 5.0,
               "drawdown_pct": 4.0,
               "feedback": "Small size plays the final surge at controlled risk."
@@ -713,7 +721,7 @@
               "id": "C",
               "style": "degen",
               "label": "Hold after effectiveness for new highs",
-              "detail": "Hold after effectiveness for new highs",
+              "detail": "Hold past the effective date hoping for new highs as passive demand vanishes and mean reversion bites.",
               "return_pct": -12.0,
               "drawdown_pct": 16.0,
               "feedback": "Buying vanishes; mean reversion eats the profit."
@@ -730,20 +738,20 @@
         "what_actually_happened": "Public reconstitutions reward early positioning and pre-effective exits; chasing announcements and lingering after effectiveness lose most.",
         "archetypes": {
           "core": {
-            "title": "Steady Compounding Gatekeeper",
-            "diagnosis": "Drawdowns stay controlled and core discipline carries you through turbulence; add small convex sizing at high-conviction turning points to steepen compounding."
+            "title": "Reconstitution Gatekeeper",
+            "diagnosis": "You projected additions early from public rules across multiple names and exited 1–2 days before effectiveness."
           },
           "barbell": {
-            "title": "A9 Barbell Hunter",
-            "diagnosis": "An 80% core protects compounding while a 20% high-payoff sleeve caps single-trade loss, absorbing volatility and capturing asymmetry."
+            "title": "Barbell Strategist",
+            "diagnosis": "Early diversified positioning, partial post-announcement profit-taking, and liquidity-gated exits harvested the rebalance premium cleanly."
           },
           "degen": {
-            "title": "High-Volatility Emotional Gambler",
-            "diagnosis": "Emotion and oversizing let drawdowns spiral; install a hard 1.5% of net worth single-trade stop before attacking again."
+            "title": "Announcement Chaser",
+            "diagnosis": "Concentrating in one guess, chasing post-announcement jumps, and lingering past effectiveness handed profits to mean reversion."
           },
           "mixed": {
-            "title": "Advanced Balanced Trader",
-            "diagnosis": "Attack and defense are balanced but rhythm wavers; lock entry and exit thresholds into a quantitative checklist to smooth the equity curve."
+            "title": "Developing Index-Event Trader",
+            "diagnosis": "You mastered early projection, though exit discipline varied; skip >10% pre-announcement movers and sell >=50% before the date."
           }
         }
       }
@@ -759,7 +767,7 @@
           "Hold forever"
         ],
         "correct_index": 1,
-        "explanation": "Sell into forced buying before effectiveness; afterward demand vanishes and price fades."
+        "explanation": "Scale out into passive index-fund rebalance demand before the effective date; once buying finishes, price typically fades."
       },
       {
         "id": "m09_l03_q2",
@@ -775,7 +783,7 @@
       },
       {
         "id": "m09_l03_q3",
-        "scenario": "Already up 25% after announcement. What now?",
+        "scenario": "An index-addition stock has already surged 25% after the announcement. How should you respond?",
         "options": [
           "Chase full size",
           "Pass or take profit",
@@ -789,22 +797,22 @@
     "flashcards": [
       {
         "id": "m09_l03_fc1",
-        "front": "Candidate ranks high, barely moved. First move?",
+        "front": "A likely index-addition candidate ranks high but has barely rallied. What is your first move?",
         "back_answer": "Position diversified and mark the effective date.",
         "back_mnemonic": "Menu public, stock up early",
         "back_action": "Cap single-name size and set the sell date"
       },
       {
         "id": "m09_l03_fc2",
-        "front": "Price already surged after announcement. Chase?",
+        "front": "The stock already jumped sharply after the inclusion announcement. Should you chase?",
         "back_answer": "No. Early positioners took the profit.",
         "back_mnemonic": "Chasing announcements is the last train",
         "back_action": "Take profit in tranches on existing positions"
       },
       {
         "id": "m09_l03_fc3",
-        "front": "Effective date is tomorrow. Do what today?",
-        "back_answer": "Sell everything into forced buying.",
+        "front": "The index effective date is tomorrow. How should you manage your position today?",
+        "back_answer": "Exit into passive index-fund rebalance demand before the closing auction.",
         "back_mnemonic": "Sell before the date",
         "back_action": "No lingering at the close; lock gains"
       }
