@@ -111,6 +111,7 @@ html[data-locale="zh"] .i18n-en-only {
 .a9v2-toy-readout, .a9v2-slider-meta b { font-variant-numeric: tabular-nums; }
 .a9v2-toy-readout { min-height: 1.5em; }
 @media (max-width: 480px) { .a9v2-card { padding: 16px; margin: 12px 0; border-radius: 10px; } }
+.a9v2 button, .a9v2-lesson-pack button { min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .a9v2 :focus-visible, .a9v2-lesson-pack :focus-visible { outline: 2px solid var(--a9v2-accent); outline-offset: 2px; border-radius: 8px; }
 .a9v2 input[type="range"], .a9v2-lesson-pack input[type="range"] { min-height: 44px; accent-color: var(--a9v2-accent); touch-action: pan-y; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .a9v2 *, .a9v2-lesson-pack * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
