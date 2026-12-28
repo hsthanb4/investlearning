@@ -81,20 +81,20 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "因子入库门槛：样本外至少60个月，平均Rank IC至少0.03，年化ICIR至少0.50，Newey-West滞后3期t值至少2，且多因子筛选时用Bonferroni或错误发现率校正；ICIR年化等于月均IC除以月IC标准差再乘以12的平方根",
-        "预处理顺序固定：时点股票池含退市股，缺失值当期剔除；MAD三倍去极值，截面标准化，再对行业哑变量与对数市值OLS中性化。调仓日收盘后形成信号，次日交易，收益窗口为随后1个月，禁止前视",
-        "五分组检验：最高组减最低组收益扣除换手成本后为正，至少4组呈递增顺序且最高组高于最低组；单边月换手率不超过60%，单股交易量不超过其20日平均成交量10%，容量不足或借券不可得时降仓或淘汰"
+        "真实时点样本外案例协议：预先登记一个公开可审计因子、目标市场与至少60个月样本外期，信号只能使用调仓时已披露且带披露时间戳的数据，财报按实际披露日而非报告期生效，修订值不得回填历史。股票池按每个调仓日的时点成分构建，保留后来退市股票并计入退市收益；拆股、分红、分拆与并购按当时公司行动调整，现金分红计入总收益。入场前执行可交易过滤：停牌、涨跌停无法成交、上市未满60日、20日平均成交额不足计划交易额10倍、借券不可得或借券费过高者剔除或降仓，并记录剔除比例。案例报告必须同时给出原始IC、扣佣金价差滑点借券费后的五分组价差、换手、容量与拥挤指标；没有完成这套真实审计时，不得用合成结果替代真实因子结论",
+        "推断必须报告不确定性：平均Rank IC给出95%置信区间，区间用按月移动区块自助法或Newey-West标准误计算；持有期重叠H个月时滞后阶数至少H-1，并按IC自相关报告有效月份数T_eff=T除以1加2倍各阶自相关之和。截面股票相关时，用行业与共同因子聚类或截面相关矩阵特征值估计有效股票数，禁止把500只相关股票当500个独立样本。所有试过的因子、参数与股票池都要登记试验次数，多重搜索用Romano-Wolf、White现实检验或Benjamini-Hochberg假发现率校正，并报告校正前后p值；只展示胜出因子而隐藏失败试验视为无效",
+        "五分组单调性口径统一：严格单调指某个月五组收益全部递增，合成案例中仅3.3%月份满足，它只是噪声诊断，不是入库门槛。入库看整个样本外期五组平均收益：至少4组按因子方向递增、最高组高于最低组、组序号与平均收益的Spearman相关至少0.90，且逐年平均价差不得由单一年份独占；扣成本最高减最低价差为正。单边月换手不超过60%，单股交易量不超过20日平均成交量10%，容量或借券不足时降仓或淘汰"
       ],
-      "metrics_threshold": "绿灯：样本外平均Rank IC至少0.03、年化ICIR至少0.50、Newey-West t值至少2、扣成本五分组价差为正。红灯：任一核心门槛失败、分组不单调或成本后价差转负。可复现合成盲测（非真实收益）：Python random种子7，500只股票、10个行业、180个月，行业编号为股票序号对10取余。抽样顺序固定：先抽500个标准正态对数市值，再抽500个标准正态潜在信号初值，随后逐月以0.9倍旧值加根号下0.19倍标准正态创新演化潜在信号；生成全部潜在信号后逐月依次抽10个标准差0.01的行业效应、1个标准差0.005的市值效应、500个标准差0.7的观测噪声、500个标准差0.06的收益噪声。观测因子等于潜在信号加0.8倍对数市值加0.5乘以股票序号对3取余再减1加观测噪声；月收益等于信号强度乘潜在信号加所属行业效应加市值效应乘对数市值加收益噪声。前60个月训练，后120个月样本外；每月以中位数加减3乘1.4826乘MAD去极值、总体标准差标准化、行业去均值，再回归对数市值并取残差中性化。信号强度0.004时，平均Rank IC为0.0463，年化ICIR为3.95，Newey-West滞后3期t值为13.02，正IC月份占85.0%，严格五分组单调月份占3.3%，月均单边换手率50.6%，五分组月均收益由低到高依次为-0.500%、-0.197%、-0.013%、0.199%、0.320%，按每单位换手0.10%成本计最高组减最低组月均净价差0.719%。信号衰减：1个月平均Rank IC为0.0463，3个月累计为0.0774，6个月累计为0.1022。敏感性：信号强度0时平均Rank IC为-0.0044，五分组月均收益依次为-0.048%、-0.023%、-0.012%、0.021%、-0.140%，净价差为-0.193%；信号强度0.008时平均Rank IC为0.0967，五分组月均收益依次为-0.953%、-0.370%、-0.014%、0.377%、0.780%，净价差为1.632%。合成信号偏强，真实因子须在目标股票池样本外复验。"
+      "metrics_threshold": "绿灯：真实时点样本外至少60个月、平均Rank IC至少0.03且95%置信区间下限大于0、年化ICIR至少0.50、多重搜索校正后仍显著、全样本平均五分组至少4组递增且扣成本价差为正。红灯：使用修订后财报或幸存者股票池、退市收益缺失、有效样本量未报告、校正后不显著、平均分组不单调或成本后价差转负。可复现合成练习（种子7，明确不是真实收益）：500只股票、10个行业、180个月，前60个月训练、后120个月样本外；信号强度0.004时平均Rank IC为0.0463，年化ICIR为3.95，Newey-West滞后3期t值为13.02，正IC月份占85.0%，严格五分组单调月份占3.3%，月均单边换手50.6%，五分组月均收益由低到高为-0.500%、-0.197%、-0.013%、0.199%、0.320%，按每单位换手0.10%成本计净价差0.719%。信号强度0时平均Rank IC为-0.0044、净价差-0.193%；信号强度0.008时平均Rank IC为0.0967、净价差1.632%。合成信号偏强，只用于复现计算流程，真实因子必须完成上述时点审计。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "新因子试跑：先用不超过总净值2%的仓位样本外试跑6个月，平均Rank IC至少0.03、扣成本五分组价差为正且换手率不超过60%才放大至总净值5%；预期收益风险比至少3比1",
-        "因子拥挤回撤：仅当因子组合回撤超过其历史波动2倍、样本外IC未转负且流动性恢复时分批低吸；用限定亏损期权表达时权利金计入风险上限，预期赔率至少3比1"
+        "新因子试跑：先用不超过总净值2%的仓位样本外试跑6个月，只有真实时点数据下平均Rank IC至少0.03、95%置信区间不跨越0、扣成本五分组价差为正、换手不超过60%且容量与借券通过，才放大至总净值5%；预期收益风险比至少3比1",
+        "因子拥挤回撤：仅当因子组合回撤超过其历史波动2倍、滚动样本外IC置信区间仍支持正值、拥挤与借券费回落且流动性恢复时分批低吸；用限定亏损期权表达时权利金计入风险上限，预期赔率至少3比1"
       ],
-      "risk_cap": "单笔最大亏损≤总净值1.5%，组合热度≤总净值6%，新因子试跑仓位≤总净值2%、验证后≤总净值5%；期权权利金预付且不加杠杆，融券须确认借券与召回条款。",
-      "invalidation": "连续3个月Rank IC为负、滚动12个月平均IC跌破0、扣成本五分组价差转负或分组单调性消失时离场并停止放大。"
+      "risk_cap": "单笔最大亏损不超过总净值1.5%，组合热度不超过总净值6%，新因子试跑仓位不超过总净值2%、验证后不超过5%；期权权利金预付且不加杠杆，融券须确认借券与召回条款。",
+      "invalidation": "连续3个月Rank IC为负、滚动12个月平均IC置信区间整体跌破0、扣成本五分组价差转负、全样本平均分组单调性消失，或容量与拥挤使净收益转负时离场并停止放大。"
     }
   },
   "war_story": {
@@ -410,7 +410,7 @@
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "满仓的翻了，排队的成山了。"
+        "bubble": "IC持续为正，薄利才累积。"
       }
     ]
   },
@@ -502,20 +502,20 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Admission gate: at least 60 out-of-sample months, mean Rank IC of at least 0.03, annualized ICIR of at least 0.50, Newey-West t-statistic with three lags of at least 2, and Bonferroni or false-discovery-rate control when screening many factors. Annualized ICIR equals monthly mean IC divided by monthly IC standard deviation, times the square root of 12",
-          "Fix preprocessing order: point-in-time universe including delisted stocks, missing values excluded for that period, three-MAD winsorization, cross-sectional standardization, then ordinary-least-squares neutralization on industry dummies and log market capitalization. Form signals after the rebalance-day close, trade next day, and measure the following month with no lookahead",
-          "Require the top-minus-bottom quintile spread to stay positive after turnover costs, at least four quintiles in increasing order with the top above the bottom, one-way monthly turnover no higher than 60%, and trading in one stock no higher than 10% of its 20-day average volume. Reduce size or reject the factor when capacity or borrow is unavailable"
+          "Real point-in-time out-of-sample case protocol: pre-register one publicly auditable factor, target market, and at least 60 out-of-sample months. Signals may use only data disclosed by rebalance time with disclosure timestamps; financial statements become effective on actual filing dates, not period-end dates, and later revisions never backfill history. Build the universe from point-in-time constituents at each rebalance, retain stocks that later delist, and include delisting returns. Adjust splits, dividends, spin-offs, and mergers from corporate actions known at the time, with cash dividends in total return. Apply tradability filters before entry: remove or downsize halted names, limit-locked names that cannot trade, stocks listed for under 60 sessions, names whose 20-day average traded value is below 10 times planned trade size, and shorts without available or affordable borrow; report exclusion rates. The case must report raw IC, quintile spread after commissions, spread, slippage, and borrow fees, turnover, capacity, and crowding. Until that real audit is complete, synthetic results must never substitute for a real factor conclusion",
+          "Report uncertainty explicitly: give a 95% confidence interval for mean Rank IC using monthly moving-block bootstrap or Newey-West standard errors. With H-month overlapping horizons, use at least H minus 1 lags and report effective months as T divided by 1 plus twice the sum of IC autocorrelations. When stocks are cross-sectionally correlated, estimate effective stock count from industry and common-factor clustering or eigenvalues of the cross-sectional correlation matrix; never treat 500 correlated stocks as 500 independent observations. Log every factor, parameter, and universe tried, adjust repeated searches with Romano-Wolf, White Reality Check, or Benjamini-Hochberg false-discovery control, and report p-values before and after adjustment. Showing only the winning factor while hiding failed trials invalidates the test",
+          "Use one monotonicity definition: strict monotonicity means all five quintile returns rise in a single month. It occurred in only 3.3% of synthetic months and is a noise diagnostic, not an admission gate. Admission uses full out-of-sample average quintile returns: at least four groups ordered in the factor direction, top above bottom, Spearman correlation between group rank and average return of at least 0.90, no single year dominating the annual spread, and positive top-minus-bottom spread after costs. Cap one-way monthly turnover at 60% and trading in one stock at 10% of 20-day average volume; reduce size or reject when capacity or borrow is insufficient"
         ],
-        "metrics_threshold": "Green: out-of-sample mean Rank IC of at least 0.03, annualized ICIR of at least 0.50, Newey-West t-statistic of at least 2, and positive quintile spread after costs. Red: any core gate fails, quintiles are not monotonic, or the net spread turns negative. Reproducible synthetic blind test, not a real return claim: Python random seed 7, 500 stocks, 10 industries, and 180 months, with industry equal to stock index modulo 10. Draw order is fixed: first draw 500 standard-normal log sizes, then 500 standard-normal initial latent signals, then evolve every latent signal month by month as 0.9 times its prior value plus the square root of 0.19 times a standard-normal innovation. After generating all latent signals, for each month draw in order 10 industry effects with standard deviation 0.01, one size effect with standard deviation 0.005, 500 observation noises with standard deviation 0.7, and 500 return noises with standard deviation 0.06. Observed factor equals latent signal plus 0.8 times log size plus 0.5 times stock index modulo 3 minus 1 plus observation noise. Monthly return equals signal strength times latent signal plus its industry effect plus size effect times log size plus return noise. The first 60 months train and the last 120 are out of sample. Each month winsorizes at the median plus or minus 3 times 1.4826 times median absolute deviation, standardizes by population standard deviation, demeans by industry, and residualizes against log size. At signal strength 0.004, mean Rank IC was 0.0463, annualized ICIR was 3.95, Newey-West t-statistic with three lags was 13.02, 85.0% of months had positive IC, strict quintile monotonicity occurred in 3.3% of months, average one-way monthly turnover was 50.6%, average monthly quintile returns from lowest to highest were -0.500%, -0.197%, -0.013%, 0.199%, and 0.320%, and the top-minus-bottom spread averaged 0.719% per month after 0.10% cost per unit of turnover. Signal decay: mean Rank IC was 0.0463 over one month, 0.0774 over cumulative three months, and 0.1022 over cumulative six months. Sensitivity: signal strength 0 produced mean Rank IC of -0.0044, quintile returns of -0.048%, -0.023%, -0.012%, 0.021%, and -0.140%, and net spread of -0.193%; signal strength 0.008 produced mean Rank IC of 0.0967, quintile returns of -0.953%, -0.370%, -0.014%, 0.377%, and 0.780%, and net spread of 1.632%. The synthetic signal is intentionally strong; retest any real factor out of sample on its target universe."
+        "metrics_threshold": "Green: at least 60 real point-in-time out-of-sample months, mean Rank IC of at least 0.03 with the 95% confidence-interval lower bound above zero, annualized ICIR of at least 0.50, significance after repeated-search adjustment, at least four full-sample average quintiles ordered, and positive spread after costs. Red: revised financials or survivor-only universe, missing delisting returns, unreported effective sample size, insignificance after adjustment, non-monotonic average quintiles, or negative net spread. Reproducible synthetic exercise with seed 7, explicitly not a real return claim: 500 stocks, 10 industries, and 180 months, with 60 training months and 120 out-of-sample months. At signal strength 0.004, mean Rank IC was 0.0463, annualized ICIR was 3.95, Newey-West t-statistic with three lags was 13.02, 85.0% of months had positive IC, strict quintile monotonicity occurred in 3.3% of months, average one-way monthly turnover was 50.6%, average monthly quintile returns from lowest to highest were -0.500%, -0.197%, -0.013%, 0.199%, and 0.320%, and net spread was 0.719% after 0.10% cost per unit of turnover. Signal strength 0 produced mean Rank IC of -0.0044 and net spread of -0.193%; signal strength 0.008 produced mean Rank IC of 0.0967 and net spread of 1.632%. The synthetic signal is intentionally strong and only verifies the calculation pipeline; any real factor must pass the point-in-time audit above."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculative Sleeve",
         "asymmetric_setups": [
-          "New-factor trial: run no more than 2% of net worth out of sample for six months and scale to at most 5% only if mean Rank IC is at least 0.03, quintile spread stays positive after costs, and turnover stays at or below 60%. Require expected payoff of at least 3 to 1",
-          "Factor-crowding drawdown: buy in tranches only when the factor portfolio drawdown exceeds twice its historical volatility, out-of-sample IC has not turned negative, and liquidity has recovered. If expressed with defined-loss options, premium counts inside the risk cap and expected payoff must be at least 3 to 1"
+          "New-factor trial: run no more than 2% of net worth out of sample for six months and scale to at most 5% only if point-in-time mean Rank IC is at least 0.03, its 95% confidence interval excludes zero, quintile spread stays positive after costs, turnover stays at or below 60%, and capacity and borrow gates pass. Require expected payoff of at least 3 to 1",
+          "Factor-crowding drawdown: buy in tranches only when factor-portfolio drawdown exceeds twice historical volatility, the rolling out-of-sample IC interval still supports a positive value, crowding and borrow fees have receded, and liquidity has recovered. If expressed with defined-loss options, premium counts inside the risk cap and expected payoff must be at least 3 to 1"
         ],
         "risk_cap": "Maximum loss is 1.5% of net worth per trade and total portfolio heat is capped at 6% of net worth. New-factor trials are capped at 2% of net worth and validated factors at 5%. Option premium is paid upfront with no leverage, and short stock requires confirmed borrow and recall terms.",
-        "invalidation": "Exit and stop scaling after three consecutive negative Rank IC months, rolling 12-month mean IC below zero, negative quintile spread after costs, or loss of quintile monotonicity."
+        "invalidation": "Exit and stop scaling after three consecutive negative Rank IC months, a rolling 12-month mean IC interval entirely below zero, negative quintile spread after costs, loss of full-sample average quintile monotonicity, or capacity and crowding turning net return negative."
       }
     },
     "war_story": {
@@ -840,7 +840,7 @@
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "His miracle rotted. My stall got rich."
+          "bubble": "If IC persists after costs, edges compound."
         }
       ]
     }
