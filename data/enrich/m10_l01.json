@@ -5,7 +5,7 @@
   "title_zh": "回测前视偏差与幸存者偏差审计",
   "feynman": {
     "hook_question": "回测年化翻倍，为何一实盘就亏？",
-    "everyday_scene": "打牌时偷看别人底牌，当然容易赢；复盘时又删掉输局，只留赢局。真上桌既看不到底牌，输局也躲不掉。这里的翻倍只是修辞例子，不是统计结论；真正要查的是数据当时能不能拿到、样本有没有被挑过。",
+    "everyday_scene": "打牌时偷看别人底牌，当然容易赢；复盘时又删掉输局，只留赢局。真上桌既看不到底牌，输局也躲不掉。这里的翻倍只是修辞例子，不是统计结论，更不是说95%的翻倍回测都会实盘亏损；真正要查的是数据当时能不能拿到、样本有没有被挑过。",
     "jargon_bridge": [
       {
         "plain": "偷看底牌",
@@ -426,7 +426,7 @@
     "title": "Backtest Lookahead & Survivorship Bias Audits",
     "feynman": {
       "hook_question": "Backtest doubles yearly. Why does live trading bleed?",
-      "everyday_scene": "At poker, peeking at everyone else's cards makes winning easy. Then you delete losing hands from review and keep only wins. At a real table, you cannot see the cards and cannot dodge losses. Doubling here is a rhetorical example, not a statistical claim; the real audit asks whether data were available then and whether the sample was cherry-picked.",
+      "everyday_scene": "At poker, peeking at everyone else's cards makes winning easy. Then you delete losing hands from review and keep only wins. At a real table, you cannot see the cards and cannot dodge losses. Doubling here is a rhetorical example, not a statistical claim and not a claim that 95% of doubling backtests lose live; the real audit asks whether data were available then and whether the sample was cherry-picked.",
       "jargon_bridge": [
         {
           "plain": "Peeking at cards",
