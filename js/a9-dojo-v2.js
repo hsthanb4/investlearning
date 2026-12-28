@@ -459,7 +459,7 @@
       esc(toy.subtitle || "") +
       "</p></div>" +
       '<div class="a9v2-toy-stage" data-stage></div>' +
-      '<div class="a9v2-toy-readout" data-readout></div>' +
+      '<div class="a9v2-toy-readout" data-readout aria-live="polite" aria-atomic="true"></div>' +
       '<div class="a9v2-toy-sliders">' +
       sliders
         .map(function (s) {
