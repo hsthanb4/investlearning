@@ -10,17 +10,17 @@
       {
         "plain": "按旺季收入算便宜",
         "term": "周期顶低市盈率陷阱",
-        "role": "高峰利润为正常利润十倍时，3倍高峰市盈率等于30倍正常化市盈率。正常化利润须覆盖至少一个完整周期，优先用7至10年或峰到峰、谷到谷窗口；分布偏斜时以中位数为主、均值作校验"
+        "role": "高峰利润为正常利润十倍时，3倍高峰市盈率等于30倍正常化市盈率。正常化利润须覆盖至少一个完整周期，优先用7至10年或峰到峰、谷到谷窗口；分布偏斜时以中位数为主、均值作校验，并同时报告5年与10年窗口的敏感性"
       },
       {
         "plain": "不同摊子不同尺子",
         "term": "估值乘数决策树",
-        "role": "盈利为正且资本结构可比时看市盈率；资本密集、折旧与杠杆差异大时看企业价值倍数；尚未稳定盈利但毛利率高时才看市销率；银行看市净率相对可持续ROE。低倍数必须先过现金转换与资产质量关"
+        "role": "盈利为正且资本结构可比时看市盈率；资本密集、折旧与杠杆差异大时看企业价值倍数；尚未稳定盈利但毛利率高时才看市销率；银行看市净率相对可持续ROE。同业须同产品周期、同资本强度并对齐财年与最近十二个月，低倍数必须先过现金转换与资产质量关"
       },
       {
         "plain": "便宜还要长得快",
         "term": "PEG",
-        "role": "PEG=市盈率/EPS增速百分点数，如20倍市盈率配20%增速等于1。增速须用未来3至5年正常化EPS复合增速，负增速、近零基数与一次性利润不得计算PEG"
+        "role": "PEG=市盈率/EPS增速百分点数，如20倍市盈率配20%增速等于1。增速须用未来3至5年正常化EPS复合增速，负增速、近零基数与一次性利润不得计算PEG；分母为负或接近零时乘数记为不适用，不得用负市盈率排名"
       }
     ],
     "mnemonic": "旺季三倍别当宝，正常三十价更高"
@@ -81,17 +81,17 @@
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
-        "成熟消费股用市盈率配可复算的PEG分档：PEG=市盈率/未来3至5年正常化EPS复合增速百分点，增速同时列示一致预期与自建保守情景并取较低者；EPS增速为负、低于5%、高于40%、来自近零基数、一次性收益、周期高峰或单纯回购缩股时禁用PEG。EPS增速≥10%且市盈率≤15倍，或PEG≤1.0且自由现金流转换率≥0.8、ROIC>WACC时可入底仓；PEG 1.0-1.5只小仓观察；市盈率>25倍而EPS增速<15%不入底仓",
-        "银行先算合理市净率再查资产质量：合理市净率=(可持续ROE-永续增速)/(股权成本-永续增速)，且永续增速须低于股权成本。例如股权成本10%、永续增速3%时，ROE 15%、12%、10%、8%分别对应约1.71、1.29、1.00、0.71倍；实际市净率不高于合理值的八五折才留安全边际，并对ROE±2个百分点、股权成本±1个百分点做敏感性。同时须不良率<2%、拨备覆盖率>150%、核心一级资本充足率>10%，且用完整周期平均信用成本校正ROE；ROA只作辅助",
-        "周期股与乘数决策树：正常化须覆盖至少一个完整周期，优先7至10年或峰到峰、谷到谷，中位数为主、均值校验；一次性损益税后对称剔除，反复发生的重组与减值不得自动加回，减值若削减产能须同步下调未来利润；正常化每股收益=正常化净利润/当前摊薄股数，并计入期权、可转债与低谷增发的潜在稀释。资源品正常化价格、销量与利润率，航运正常化运价与利用率，半导体正常化收入与毛利率，汽车正常化销量与单车利润，地产正常化开工量与毛利率。资本密集或杠杆差异大时用EV/EBITDA，其中EV=市值+有息债务+租赁负债+税后养老金缺口+非控股权益+优先股-超额现金；EBITDA须扣除股权激励、经常性重组与维持性资本开支后再校验，低EV/EBITDA但维持性资本开支吞噬现金者不算便宜。未稳定盈利时才用市销率，并改看EV/销售额与EV/毛利润：毛利率≥60%且现金转换路径清晰，低市销率才有意义；毛利率30%-60%须更低倍数补偿；毛利率<20%时低市销率通常只是低毛利，不入底仓。周期股正常化市盈率>15倍或低谷需大额增发续命者直接排除"
+        "成熟消费股用市盈率配可复算的PEG，并先统一同业与会计口径：同业须产品、周期位置、资本强度、增长与利润率相近，财年错位时统一到最近十二个月并披露截止日差异。市盈率分子用摊薄市值口径，分母用归属普通股股东的正常化净利润；非控股权益利润须剔除，股权激励是真实成本不得加回，租赁与养老金按债务处理。PEG=市盈率/未来3至5年正常化EPS复合增速百分点，增速同时列示一致预期与自建保守情景并取较低者；EPS或增速为负、增速低于5%或高于40%、来自近零基数、一次性收益、周期高峰或单纯回购缩股时禁用PEG。EPS增速≥10%且市盈率≤15倍，或PEG≤1.0且自由现金流转换率≥0.8、ROIC>WACC时可入底仓；PEG 1.0-1.5只小仓观察；市盈率>25倍而EPS增速<15%不入底仓",
+        "银行先算合理市净率再做敏感性：合理市净率=(可持续ROE-永续增速)/(股权成本-永续增速)，永续增速须低于股权成本。基准例为股权成本10%、永续增速3%，ROE 15%、12%、10%、8%分别对应约1.71、1.29、1.00、0.71倍；敏感性至少覆盖可持续ROE±2个百分点、股权成本±1个百分点、永续增速±1个百分点。例如ROE 12%时，股权成本升至11%且永续增速降至2%，合理市净率由1.29倍降至约1.11倍。实际市净率须不高于保守情景合理值的八五折；若保守假设下由低估翻为高估，直接排除而非取平均。市净率分母须扣除商誉等无形资产作有形净资产校验，非控股权益与优先股不得混入普通股账面价值。同时须不良率<2%、拨备覆盖率>150%、核心一级资本充足率>10%，且用完整周期平均信用成本校正ROE",
+        "周期股、正常化敏感性与乘数决策树：正常化须覆盖至少一个完整周期，优先7至10年或峰到峰、谷到谷，中位数为主、均值校验，并并列5年与10年窗口；若保守窗口下正常化市盈率由≤15倍翻至>15倍，排除底仓。一次性损益税后对称剔除，反复发生的重组与减值不得自动加回，减值若削减产能须同步下调未来利润；正常化每股收益=正常化净利润/当前摊薄股数，并计入期权、可转债与低谷增发的潜在稀释。资源品正常化价格、销量与利润率，航运正常化运价与利用率，半导体正常化收入与毛利率，汽车正常化销量与单车利润，地产正常化开工量与毛利率。资本密集或杠杆差异大时用EV/EBITDA，其中EV=市值+有息债务+租赁负债+税后养老金缺口+非控股权益+优先股-超额现金；EBITDA须扣除股权激励、经常性重组与维持性资本开支后再校验，EBITDA为负或接近零时记为不适用。未稳定盈利时才用市销率，并改看EV/销售额与EV/毛利润：毛利率≥60%且现金转换路径清晰，低市销率才有意义；毛利率30%-60%须更低倍数补偿；毛利率<20%时低市销率通常只是低毛利，不入底仓"
       ],
-      "metrics_threshold": "绿灯：消费股PEG≤1.0且现金转换率≥0.8，或银行实际市净率≤合理市净率八五折且资产质量达标。黄灯：PEG 1.0-1.5，或银行市净率接近合理值，只观察。红灯：高峰利润算出低市盈率但正常化市盈率>20倍，PEG靠负基数、近零基数或一次性增速支撑，或低EV/EBITDA、低市销率被维持性资本开支、低毛利与弱现金流证伪。"
+      "metrics_threshold": "绿灯：消费股PEG≤1.0且现金转换率≥0.8，或银行实际市净率≤保守情景合理市净率八五折且资产质量达标。黄灯：PEG 1.0-1.5，或银行市净率接近合理值，只观察。红灯：高峰利润算出低市盈率但正常化市盈率>20倍，保守周期窗口或保守银行假设下估值结论翻转，PEG靠负基数、近零基数或一次性增速支撑，或低EV/EBITDA、低市销率被维持性资本开支、低毛利与弱现金流证伪。负分母乘数一律不参与排名。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
       "asymmetric_setups": [
-        "周期低谷埋伏须同时满足：正常化市盈率≤10倍、按中周期EBITDA算净债务/EBITDA≤3.0且EV已计入租赁与养老金缺口、现金与授信可覆盖至少24个月低谷支出、预计股本稀释≤10%，且行业产能出清或价格已见底信号；满足后分批，单股≤总净值5%",
-        "景气顶对冲不能只看3倍高峰市盈率：须正常化市盈率≥25倍、产品价格或利润率已现拐点且有明确催化剂，才考虑买入看跌期权；行权价选现价下方10%-20%，到期6-12个月，隐含波动率分位<70，权利金≤总净值0.5%"
+        "周期低谷埋伏须同时满足：正常化市盈率≤10倍且保守周期窗口下仍≤12倍、按中周期EBITDA算净债务/EBITDA≤3.0且EV已计入租赁、养老金缺口与非控股权益并扣除超额现金、现金与授信可覆盖至少24个月低谷支出、预计股本稀释≤10%，且行业产能出清或价格已见底信号；满足后分批，单股≤总净值5%",
+        "盲测周期案例，决策日为2018年5月29日收盘，只用当日已公开数据：一家存储芯片制造商股价62.62美元，最近四季GAAP稀释EPS合计8.25美元，高峰市盈率约7.6倍。正常化EPS敏感性为近5个完整财年中位数2.47美元、近10个完整财年中位数0.65美元、近10年均值约0.81美元，对应正常化市盈率约25倍、96倍与77倍，保守口径下结论均为不便宜。最近已披露季度末现金、市场投资与受限现金86.8亿美元，债务面值约95亿美元，流动性强但尚未净现金，且资本开支强度高。先写回避或对冲决定，再揭晓后续GAAP稀释EPS路径：2018财年11.51美元、2019财年5.51美元、2020财年2.37美元；股价至2018年12月31日为31.73美元，期间无股息，价格总回报约-49.3%，按往返交易成本0.2%估算约-49.4%。景气顶对冲仍须正常化市盈率≥25倍、价格或利润率拐点与明确催化剂同时成立，才考虑买入看跌期权；行权价选现价下方10%-20%，到期6-12个月，隐含波动率分位<70，权利金≤总净值0.5%"
       ],
       "risk_cap": "单笔最大亏损≤总净值1.5%。看跌期权只买限定亏损合约，权利金≤总净值0.5%，避免临近到期与隐含波动率分位≥70时追买；裸空须先确认借券、费率、召回条款与回补流动性，仓位≤总净值2.5%，股价逆行15%立即离场。",
       "invalidation": "产品价格继续新高、正常化利润被上修且现金流兑现，或催化剂到期未兑现、隐含波动率骤降侵蚀期权价值时，空头与看跌期权离场；周期低谷仓若流动性跑道跌破12个月或被迫大额增发，立即退出。"
@@ -410,7 +410,7 @@
         "panel": 3,
         "speaker": "数月后结果",
         "mood": "真相反转",
-        "bubble": "他腰斩，我躲绞肉机。"
+        "bubble": "利润若回落，疼的才是他。"
       }
     ]
   },
@@ -431,17 +431,17 @@
         {
           "plain": "Cheap on peak-season earnings",
           "term": "Low P/E trap at cycle peaks",
-          "role": "When peak earnings are ten times normal earnings, 3 times peak earnings equals 30 times normalized earnings. Normalized earnings must span at least one full cycle, preferably seven to ten years or peak to peak and trough to trough, using the median as the primary estimate and the mean as a cross-check when the distribution is skewed"
+          "role": "When peak earnings are ten times normal earnings, 3 times peak earnings equals 30 times normalized earnings. Normalized earnings must span at least one full cycle, preferably seven to ten years or peak to peak and trough to trough, using the median as the primary estimate, the mean as a cross-check, and five-year versus ten-year windows as an explicit sensitivity"
         },
         {
           "plain": "Different stalls, different rulers",
           "term": "Valuation multiple decision tree",
-          "role": "Use P/E when earnings are positive and capital structures are comparable, enterprise-value multiples when capital intensity, depreciation, and leverage differ, sales multiples only before stable profits when gross margin is high, and price-to-book for banks against sustainable ROE. Every low multiple must first pass cash-conversion and asset-quality checks"
+          "role": "Use P/E when earnings are positive and capital structures are comparable, enterprise-value multiples when capital intensity, depreciation, and leverage differ, sales multiples only before stable profits when gross margin is high, and price-to-book for banks against sustainable ROE. Peers must share product cycle, capital intensity, growth, and margin structure, with fiscal periods aligned to trailing twelve months; every low multiple must first pass cash-conversion and asset-quality checks"
         },
         {
           "plain": "Cheap must also grow fast",
           "term": "PEG ratio",
-          "role": "PEG = P/E divided by EPS growth in percentage points, so a 20 times P/E with 20% growth equals 1. Growth must be a three-to-five-year compound rate in normalized EPS; never calculate PEG from negative growth, a near-zero base, or one-off profit"
+          "role": "PEG = P/E divided by EPS growth in percentage points, so a 20 times P/E with 20% growth equals 1. Growth must be a three-to-five-year compound rate in normalized EPS; never calculate PEG from negative growth, a near-zero base, or one-off profit, and mark any multiple with a negative or near-zero denominator not applicable rather than ranking it"
         }
       ],
       "mnemonic": "Three times peak, thirty in the cold; cheap at the top is dear when sold."
@@ -502,17 +502,17 @@
       "core_80": {
         "title": "The 80% Steady Compounding Core",
         "actions": [
-          "Band mature consumer stocks by P/E and a reproducible PEG: PEG = P/E divided by the three-to-five-year compound growth rate in normalized EPS, in percentage points, showing both consensus forecasts and a self-built downside case and using the lower growth rate. Do not use PEG when EPS growth is negative, below 5%, above 40%, driven by a near-zero base, one-off gains, cyclical peak earnings, or buyback-driven share-count shrinkage alone. Core eligibility requires EPS growth of at least 10% with P/E no more than 15 times, or PEG no more than 1.0 with free-cash-flow conversion at least 0.8 and ROIC above WACC; PEG of 1.0-1.5 is watch-only or small, and P/E above 25 times with EPS growth below 15% is excluded",
-          "Value banks from justified price-to-book before checking asset quality: justified P/B = (sustainable ROE - terminal growth) / (cost of equity - terminal growth), with terminal growth below cost of equity. At a 10% cost of equity and 3% terminal growth, ROE of 15%, 12%, 10%, and 8% justifies about 1.71, 1.29, 1.00, and 0.71 times book respectively; require market P/B no higher than 85% of justified P/B for a margin of safety and stress ROE by plus and minus 2 percentage points and cost of equity by plus and minus 1 point. Also require non-performing loans below 2%, provision coverage above 150%, core tier 1 capital above 10%, and ROE adjusted for through-cycle average credit costs; ROA is only a supporting check",
-          "Apply the cyclical and multiple decision tree: normalization spans at least one full cycle, preferably seven to ten years or peak to peak and trough to trough, with the median primary and mean as cross-check; remove one-off gains and losses symmetrically after tax, never automatically add back recurring restructuring or impairments, and cut future earnings when an impairment removes productive capacity. Normalized EPS = normalized net income / current diluted shares, including options, convertibles, and likely trough equity-raise dilution. Normalize price, volume, and margin for resources; freight rates and utilization for shipping; revenue and gross margin for semiconductors; unit volume and profit per vehicle for autos; and housing starts and gross margin for homebuilders. Use EV/EBITDA when capital intensity or leverage differs, where EV = market capitalization + interest-bearing debt + lease liabilities + after-tax pension deficits + noncontrolling interests + preferred stock - excess cash; then deduct stock compensation, recurring restructuring, and maintenance capital expenditure from EBITDA quality checks, because low EV/EBITDA is not cheap when maintenance spending consumes the cash. Use sales multiples only before stable profitability and restate them as EV/sales and EV/gross profit: a low P/S is meaningful mainly at gross margin of at least 60% with a clear cash-conversion path, requires a much lower multiple at 30%-60% gross margin, and below 20% gross margin usually signals low margin rather than value, so it is excluded from the core. Exclude cyclicals with normalized P/E above 15 times or a likely large trough equity raise"
+          "Band mature consumer stocks by P/E and reproducible PEG only after peer and accounting comparability are fixed: peers must share product, cycle position, capital intensity, growth, and margin structure, and mismatched fiscal years must be aligned to trailing twelve months with period-end differences disclosed. P/E uses diluted market value over normalized net income attributable to common shareholders; remove noncontrolling-interest profit, treat stock compensation as a real cost rather than adding it back, and treat leases and pension deficits as debt. PEG = P/E divided by three-to-five-year normalized EPS compound growth in percentage points, showing consensus and a self-built downside case and using the lower growth rate. Do not use PEG when EPS or growth is negative, growth is below 5% or above 40%, or growth comes from a near-zero base, one-off gains, cyclical peak earnings, or buyback shrinkage alone. Core eligibility requires EPS growth of at least 10% with P/E no more than 15 times, or PEG no more than 1.0 with free-cash-flow conversion at least 0.8 and ROIC above WACC; PEG of 1.0-1.5 is watch-only or small, and P/E above 25 times with EPS growth below 15% is excluded",
+          "Value banks from justified price-to-book with sensitivity before checking asset quality: justified P/B = (sustainable ROE - terminal growth) / (cost of equity - terminal growth), with terminal growth below cost of equity. In the base case of 10% cost of equity and 3% terminal growth, ROE of 15%, 12%, 10%, and 8% justifies about 1.71, 1.29, 1.00, and 0.71 times book respectively. Stress sustainable ROE by plus and minus 2 percentage points, cost of equity by plus and minus 1 point, and terminal growth by plus and minus 1 point; for example, at 12% ROE, raising cost of equity to 11% and cutting terminal growth to 2% lowers justified P/B from about 1.29 to about 1.11 times. Require market P/B no higher than 85% of the conservative-scenario justified value, and exclude the bank outright when conservative assumptions flip it from undervalued to overvalued rather than averaging the scenarios. Cross-check tangible book value after goodwill and other intangibles, and keep noncontrolling interests and preferred stock out of common book value. Also require non-performing loans below 2%, provision coverage above 150%, core tier 1 capital above 10%, and ROE adjusted for through-cycle average credit costs",
+          "Apply cyclical normalization sensitivity and the multiple decision tree: normalization spans at least one full cycle, preferably seven to ten years or peak to peak and trough to trough, with median primary, mean as cross-check, and five-year and ten-year windows shown side by side; exclude the stock from the core when the conservative window flips normalized P/E from no more than 15 times to above 15 times. Remove one-off gains and losses symmetrically after tax, never automatically add back recurring restructuring or impairments, and cut future earnings when an impairment removes productive capacity. Normalized EPS = normalized net income / current diluted shares, including options, convertibles, and likely trough equity-raise dilution. Normalize price, volume, and margin for resources; freight rates and utilization for shipping; revenue and gross margin for semiconductors; unit volume and profit per vehicle for autos; and housing starts and gross margin for homebuilders. Use EV/EBITDA when capital intensity or leverage differs, where EV = market capitalization + interest-bearing debt + lease liabilities + after-tax pension deficits + noncontrolling interests + preferred stock - excess cash; deduct stock compensation, recurring restructuring, and maintenance capital expenditure in EBITDA quality checks, and mark EV/EBITDA not applicable when EBITDA is negative or near zero. Use sales multiples only before stable profitability and restate them as EV/sales and EV/gross profit: a low P/S is meaningful mainly at gross margin of at least 60% with a clear cash-conversion path, requires a much lower multiple at 30%-60% gross margin, and below 20% gross margin usually signals low margin rather than value, so it is excluded from the core"
         ],
-        "metrics_threshold": "Green: consumer PEG no more than 1.0 with cash conversion at least 0.8, or bank market P/B no higher than 85% of justified P/B with asset-quality gates passed. Amber: PEG of 1.0-1.5, or bank P/B near justified value; watch only. Red: low peak-earnings P/E but normalized P/E above 20 times, PEG supported by a negative or near-zero base or one-off growth, or low EV/EBITDA and P/S falsified by maintenance capital expenditure, low gross margin, and weak cash flow."
+        "metrics_threshold": "Green: consumer PEG no more than 1.0 with cash conversion at least 0.8, or bank market P/B no higher than 85% of conservative-scenario justified P/B with asset-quality gates passed. Amber: PEG of 1.0-1.5, or bank P/B near justified value; watch only. Red: low peak-earnings P/E but normalized P/E above 20 times, a valuation conclusion that flips under the conservative cycle window or conservative bank assumptions, PEG supported by a negative or near-zero base or one-off growth, or low EV/EBITDA and P/S falsified by maintenance capital expenditure, low gross margin, and weak cash flow. Negative-denominator multiples never enter the ranking."
       },
       "spec_20": {
         "title": "The 20% Asymmetric Speculation Sleeve",
         "asymmetric_setups": [
-          "Buy cyclical troughs only when all gates pass: normalized P/E no more than 10 times, net debt / mid-cycle EBITDA no more than 3.0 with leases and pension deficits included in enterprise value, cash plus committed facilities cover at least 24 months of trough spending, expected share dilution no more than 10%, and industry capacity exit or price-bottoming evidence is visible; then scale in with one stock capped at 5% of net worth",
-          "Hedge cycle peaks only beyond the headline 3 times peak earnings: require normalized P/E of at least 25 times, a visible turn in product price or margins, and a defined catalyst before buying puts with strikes 10%-20% below spot, expiry of 6-12 months, implied-volatility percentile below 70, and premium no more than 0.5% of net worth"
+          "Buy cyclical troughs only when all gates pass: normalized P/E no more than 10 times and no more than 12 times under the conservative cycle window, net debt / mid-cycle EBITDA no more than 3.0 with leases, pension deficits, and noncontrolling interests included in enterprise value and excess cash deducted, cash plus committed facilities cover at least 24 months of trough spending, expected share dilution no more than 10%, and industry capacity exit or price-bottoming evidence is visible; then scale in with one stock capped at 5% of net worth",
+          "Blind cyclical case with decision point after the close on 2018-05-29, using only data public that day: a memory-chip maker traded at 62.62 dollars with trailing four-quarter GAAP diluted EPS of 8.25 dollars, or about 7.6 times peak earnings. Normalized EPS sensitivity was 2.47 dollars on the prior five complete fiscal years' median, 0.65 dollars on the prior ten years' median, and about 0.81 dollars on the ten-year mean, implying normalized P/E of about 25, 96, and 77 times respectively, so every conservative basis said not cheap. At the latest disclosed quarter-end it held 8.68 billion dollars of cash, marketable investments, and restricted cash against about 9.5 billion dollars face value of debt: strong liquidity, but not yet net cash, with heavy capital-spending needs. Record an avoid or hedge decision before revealing the later GAAP diluted EPS path of 11.51 dollars in fiscal 2018, 5.51 dollars in fiscal 2019, and 2.37 dollars in fiscal 2020. The share price reached 31.73 dollars on 2018-12-31 with no dividend paid, for a total return of about -49.3%, or about -49.4% after an assumed 0.2% round-trip trading cost. Hedge a cycle peak only when normalized P/E is at least 25 times with a visible price or margin turn and a defined catalyst, using puts struck 10%-20% below spot with 6-12 months to expiry, implied-volatility percentile below 70, and premium no more than 0.5% of net worth"
         ],
         "risk_cap": "Maximum loss per trade is 1.5% of net worth. Use only defined-loss long puts with premium no more than 0.5% of net worth, avoiding near-expiry contracts and implied-volatility percentiles at or above 70. Any naked short requires confirmed borrow, fee, recall terms, and cover liquidity, is capped at 2.5% of net worth, and exits immediately on a 15% adverse move.",
         "invalidation": "Exit shorts and puts if product prices make new highs, normalized earnings are revised upward with cash flow delivering, the catalyst window expires unconfirmed, or collapsing implied volatility destroys option value. Exit cyclical trough positions immediately if liquidity runway falls below 12 months or a large dilutive equity raise becomes necessary."
@@ -831,7 +831,7 @@
           "panel": 3,
           "speaker": "Months later",
           "mood": "Reversal",
-          "bubble": "His money halved. I dodged the crash."
+          "bubble": "If earnings normalize, he feels it."
         }
       ]
     }
