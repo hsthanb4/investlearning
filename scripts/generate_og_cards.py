@@ -152,7 +152,7 @@ def render_og_card(
     draw_brand_mark(draw, content_x, pad + 42, size=38)
     draw.text((content_x + 52, pad + 47), "InvestLearning", fill=INK_PRIMARY, font=font_brand)
 
-    url_text = "hsthanb4.github.io/investlearning"
+    url_text = "invest.payai.win"
     url_bbox = draw.textbbox((0, 0), url_text, font=font_mono_xs)
     draw.text((right_edge - (url_bbox[2] - url_bbox[0]), pad + 52), url_text, fill=INK_MUTED, font=font_mono_xs)
 

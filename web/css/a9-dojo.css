@@ -39,7 +39,7 @@
   --dojo-crimson: var(--status-crimson, #b91c1c);
   --dojo-crimson-soft: var(--status-crimson-soft, rgba(185, 28, 28, 0.09));
 
-  --dojo-serif: var(--font-sans, "Geist", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+  --dojo-serif: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
 }
 
 [data-theme="dark"] {
