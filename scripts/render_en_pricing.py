@@ -54,8 +54,7 @@ def build_english_pricing_page(
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{og_image}">
-  {fonts_head}
-  {theme_boot_script}
+  {f"{fonts_head}\n  " if fonts_head else ""}{theme_boot_script}
   <link rel="stylesheet" href="../css/editorial.css?v={css_version}">
   <script defer src="../js/funnel-telemetry.js?v={css_version}"></script>
   <script type="application/ld+json">{json.dumps(offer_ld, ensure_ascii=False)}</script>

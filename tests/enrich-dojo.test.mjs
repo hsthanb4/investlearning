@@ -274,6 +274,35 @@ test("SEO/GEO metadata, JSON-LD, hreflang, and llms.txt contracts hold across al
   }
   const llmsSize = fs.statSync(path.join(WEB_DIR, "llms.txt")).size;
   assert.ok(llmsSize > 1000 && llmsSize <= 15000, `llms.txt size ${llmsSize} out of bounds`);
+
+  // Zero render-blocking Google Fonts & canonical invest.payai.win domain across all web HTML/SEO files
+  const allHtmlFiles = [
+    path.join(WEB_DIR, "index.html"),
+    path.join(WEB_DIR, "404.html"),
+    path.join(WEB_DIR, "en", "index.html"),
+    path.join(WEB_DIR, "en", "pricing.html"),
+    path.join(WEB_DIR, "lab", "index.html"),
+    path.join(WEB_DIR, "widget", "macro-liquidity.html"),
+    path.join(WEB_DIR, "legal", "disclaimer.html"),
+    path.join(WEB_DIR, "legal", "terms.html"),
+    path.join(WEB_DIR, "legal", "privacy.html"),
+    ...fs.readdirSync(path.join(WEB_DIR, "lessons")).filter((f) => f.endsWith(".html")).map((f) => path.join(WEB_DIR, "lessons", f)),
+    ...fs.readdirSync(path.join(WEB_DIR, "en", "lessons")).filter((f) => f.endsWith(".html")).map((f) => path.join(WEB_DIR, "en", "lessons", f)),
+  ];
+  for (const fp of allHtmlFiles) {
+    const content = fs.readFileSync(fp, "utf8");
+    assert.ok(!content.includes("fonts.googleapis.com"), `${path.relative(WEB_DIR, fp)} must not reference fonts.googleapis.com`);
+    assert.ok(!content.includes("fonts.gstatic.com"), `${path.relative(WEB_DIR, fp)} must not reference fonts.gstatic.com`);
+    assert.ok(!content.includes("hsthanb4.github.io"), `${path.relative(WEB_DIR, fp)} must not reference legacy hsthanb4.github.io`);
+    if (path.basename(fp) !== "404.html") {
+      assert.ok(content.includes('rel="canonical" href="https://invest.payai.win/'), `${path.relative(WEB_DIR, fp)} canonical must use https://invest.payai.win/`);
+    }
+  }
+  for (const seoFile of ["robots.txt", "sitemap.xml", "llms.txt", ".well-known/agent-card.json"]) {
+    const content = fs.readFileSync(path.join(WEB_DIR, seoFile), "utf8");
+    assert.ok(content.includes("https://invest.payai.win/"), `${seoFile} must reference https://invest.payai.win/`);
+    assert.ok(!content.includes("hsthanb4.github.io"), `${seoFile} must not reference legacy hsthanb4.github.io`);
+  }
 });
 
 test("Round-2 physical toy evaluator, dynamic SVG labels, favicon links, and legal OG metadata hold", () => {

@@ -184,15 +184,22 @@ PYODIDE_PLAYGROUND_SCRIPT = """
         });
       }
 
+      function renderDeepDiveMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false,
+            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+          });
+        }
+      }
       if (typeof renderMathInElement === 'function') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false,
-          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-        });
+        renderDeepDiveMath();
+      } else {
+        document.addEventListener('DOMContentLoaded', renderDeepDiveMath);
       }
     })();
   </script>
@@ -287,8 +294,7 @@ def build_english_deep_dive_pages(
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{base_url}/assets/og/{_esc(lid)}.png">
-  {fonts_head}
-  {theme_boot_script}
+  {f"{fonts_head}\n  " if fonts_head else ""}{theme_boot_script}
   <link rel="stylesheet" href="../../css/editorial.css?v={css_version}">
   <script defer src="../../js/funnel-telemetry.js?v={css_version}"></script>
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">

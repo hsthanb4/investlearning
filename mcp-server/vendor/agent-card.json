@@ -1,13 +1,13 @@
 {
   "name": "InvestLearning Quant Finance Agent",
-  "description": "Deterministic quantitative finance calculation tools (macro liquidity, Kelly sizing, portfolio risk/VaR/CVaR, Black-Scholes Greeks/IV, anti-lookahead backtest audit with walk-forward/cost/regime diagnostics, and institutional strategy stress testing) and 46-lesson open-source curriculum index. Educational and research purpose only; not investment advice.",
-  "url": "https://hsthanb4.github.io/investlearning/en/",
+  "description": "Deterministic quantitative finance calculation & institutional strategy stress-testing tools (macro liquidity, Kelly sizing, portfolio risk/VaR/CVaR, Black-Scholes Greeks/IV, anti-lookahead walk-forward backtest audit, parameter cliff & Monte Carlo overfitting stress test) plus 46-lesson open-source curriculum index. Educational and research purpose only; not investment advice.",
+  "url": "https://invest.payai.win/en/",
   "version": "1.1.0",
   "provider": {
     "organization": "InvestLearning Open-Source Project",
     "url": "https://github.com/hsthanb4/investlearning"
   },
-  "documentationUrl": "https://hsthanb4.github.io/investlearning/llms.txt",
+  "documentationUrl": "https://invest.payai.win/llms.txt",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
@@ -113,9 +113,9 @@
     }
   ],
   "legal": {
-    "disclaimer": "https://hsthanb4.github.io/investlearning/legal/disclaimer.html",
-    "terms": "https://hsthanb4.github.io/investlearning/legal/terms.html",
-    "privacy": "https://hsthanb4.github.io/investlearning/legal/privacy.html",
+    "disclaimer": "https://invest.payai.win/legal/disclaimer.html",
+    "terms": "https://invest.payai.win/legal/terms.html",
+    "privacy": "https://invest.payai.win/legal/privacy.html",
     "license": "MIT"
   }
 }

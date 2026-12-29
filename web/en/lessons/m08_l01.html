@@ -5,30 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Black-Scholes Greeks, Volatility Surface &amp; Dynamic Delta Hedging | Module 08 | InvestLearning</title>
   <meta name="description" content="Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay…">
-  <link rel="canonical" href="https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html">
-  <link rel="alternate" hreflang="en" href="https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://hsthanb4.github.io/investlearning/lessons/m08_l01.html">
+  <link rel="canonical" href="https://invest.payai.win/en/lessons/m08_l01.html">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/en/lessons/m08_l01.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m08_l01.html">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Black-Scholes Greeks, Volatility Surface &amp; Dynamic Delta Hedging | InvestLearning">
   <meta property="og:description" content="Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay…">
-  <meta property="og:url" content="https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html">
-  <meta property="og:image" content="https://hsthanb4.github.io/investlearning/assets/og/m08_l01.png">
+  <meta property="og:url" content="https://invest.payai.win/en/lessons/m08_l01.html">
+  <meta property="og:image" content="https://invest.payai.win/assets/og/m08_l01.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://hsthanb4.github.io/investlearning/assets/og/m08_l01.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="twitter:image" content="https://invest.payai.win/assets/og/m08_l01.png">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../../css/editorial.css?v=20261228_v46">
-  <script defer src="../../js/funnel-telemetry.js?v=20261228_v46"></script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20261228_v47">
+  <script defer src="../../js/funnel-telemetry.js?v=20261228_v47"></script>
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Black-Scholes Greeks, Volatility Surface & Dynamic Delta Hedging — Module 08 Deep Dive", "description": "Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay (Theta). Understanding exact BSM pricing, Put-Call Parity, and the Gamma-Theta trade-off unlocks disciplined tail hedging and volatility trading.", "url": "https://hsthanb4.github.io/investlearning/en/lessons/m08_l01.html", "inLanguage": "en", "educationalLevel": "Derivatives Quant", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 08: Derivatives & Volatility Hedging", "url": "https://hsthanb4.github.io/investlearning/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Compute exact European Black-Scholes-Merton call/put values and verify Put-Call Parity no-arbitrage identities.", "Derive analytical Delta, Gamma, Vega, Theta, and Rho and explain the Gamma-Theta P&L equation under realized vs. implied volatility.", "Invert market option prices via safeguarded Newton-Raphson to map implied volatility skew and term structure."]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Black-Scholes Greeks, Volatility Surface & Dynamic Delta Hedging — Module 08 Deep Dive", "description": "Options transform one-dimensional directional betting into multi-dimensional exposure across spot (Delta), convexity (Gamma), volatility (Vega), and time decay (Theta). Understanding exact BSM pricing, Put-Call Parity, and the Gamma-Theta trade-off unlocks disciplined tail hedging and volatility trading.", "url": "https://invest.payai.win/en/lessons/m08_l01.html", "inLanguage": "en", "educationalLevel": "Derivatives Quant", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 08: Derivatives & Volatility Hedging", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Compute exact European Black-Scholes-Merton call/put values and verify Put-Call Parity no-arbitrage identities.", "Derive analytical Delta, Gamma, Vega, Theta, and Rho and explain the Gamma-Theta P&L equation under realized vs. implied volatility.", "Invert market option prices via safeguarded Newton-Raphson to map implied volatility skew and term structure."]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -441,15 +438,22 @@ print(&quot;All Black-Scholes Greeks, Put-Call Parity, and IV solver assertions 
         });
       }
 
+      function renderDeepDiveMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false,
+            ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+          });
+        }
+      }
       if (typeof renderMathInElement === 'function') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false,
-          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-        });
+        renderDeepDiveMath();
+      } else {
+        document.addEventListener('DOMContentLoaded', renderDeepDiveMath);
       }
     })();
   </script>

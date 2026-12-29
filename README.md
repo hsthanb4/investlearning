@@ -4,7 +4,7 @@
 
 ## 📖 平台架构与核心模块
 
-- **在线互动课程平台（中文主站）**：[https://hsthanb4.github.io/investlearning/](https://hsthanb4.github.io/investlearning/) 或本地静态服务打开 `web/index.html`（46 节硬核课程，按模块拆分懒加载 `web/data/m01.json`–`m10.json`，含交互图表、计算器与静态 SEO 镜像）。
+- **在线互动课程平台（主站）**：[https://invest.payai.win/](https://invest.payai.win/) 或本地静态服务打开 `web/index.html`（46 节硬核课程，按模块拆分懒加载 `web/data/m01.json`–`m10.json`，含交互图表、计算器与静态 SEO 镜像）。
 - **A6 → A9 哑铃复利实战道场（Phase 1 · Module 01 全升级）**：首页新增「持续主动现金流 / 主业储蓄 → 80% 稳健复利底仓 + 20% 适量高赔率投机（单笔硬止损 ≤ 总净值 1%–2%）」成长阶梯进度看板（支持 `localStorage` 持久化与 JSON 导入导出）；Module 01 全部 5 课（`m01_l01`–`m01_l05`）支持 **「⚡ A9 实战干货模式 / 🔬 学术硬核模式」双轨切换**，内置 30 秒人话直觉、80/20 哑铃实盘卡、真实金融史大案与编辑部对比插画、可交互 Checklist、3 轮防剧透匿名历史关头实盘模拟器、3 道情景快测，以及 `m01_l01` 15 秒机制动画短片（独立托管于 GitHub Release `media-v1`，零大文件污染 Git 历史）。
 - **English Portal & 10 Deep-Dive Flagship Lessons (`web/en/`)**：英文门户首页与 10 篇旗舰深度专题课（`web/en/lessons/m01_l01.html`–`m10_l01.html`），覆盖全部 10 个核心模块的首课深度解析与定价/MCP 接入页。
 - **零服务器量化研究与危机实验室 (`web/lab/`)**：100% 浏览器端运行（`$0/月` 静态托管 + 公开美联储 FRED 周度因果数据集 `web/data/macro-history.json` / `crisis-episodes.json`）：

@@ -24,16 +24,12 @@ from render_en_pricing import build_english_pricing_page
 WEB_DIR = REPO_ROOT / "web"
 CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
-BASE_URL = "https://hsthanb4.github.io/investlearning"
+BASE_URL = "https://invest.payai.win"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261228_v46"
+CSS_VERSION = "20261228_v47"
 DOJO_VERSION = "20261228_v260"
 
-FONTS_HEAD = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    '  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
-)
+FONTS_HEAD = ""
 
 THEME_BOOT_SCRIPT = (
     "<script>"
@@ -393,7 +389,6 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
   <meta name="twitter:description" content="{esc(meta_desc)}">
   <meta name="twitter:image" content="{og_img}">
   <meta name="twitter:image:alt" content="{esc(title_en)} — InvestLearning">
-  {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
   {LOCALE_BOOT_SCRIPT}
   <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">{dojo_css_tag}
@@ -637,7 +632,6 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
   <meta name="twitter:description" content="10 modules, {total_lessons} lessons, browser Pyodide Python lab, live FRED macro feed, and deterministic Quant MCP server.">
   <meta name="twitter:image" content="{BASE_URL}/assets/og/home-en.png">
   <meta name="twitter:image:alt" content="InvestLearning Open-Source Quantitative Finance Curriculum">
-  {FONTS_HEAD}
   {THEME_BOOT_SCRIPT}
   <link rel="stylesheet" href="../css/editorial.css?v={CSS_VERSION}">
   <script defer src="../js/funnel-telemetry.js?v={CSS_VERSION}"></script>
