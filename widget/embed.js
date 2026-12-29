@@ -2,12 +2,12 @@
  * InvestLearning Embeddable Live Macro Net Liquidity Widget Loader
  * Usage:
  *   <div data-investlearning-widget="macro-liquidity" data-theme="light" data-lang="en"></div>
- *   <script src="https://hsthanb4.github.io/investlearning/widget/embed.js" async></script>
+ *   <script src="https://invest.payai.win/widget/embed.js" async></script>
  */
 (function (root) {
   "use strict";
 
-  var DEFAULT_BASE = "https://hsthanb4.github.io/investlearning/widget/";
+  var DEFAULT_BASE = "https://invest.payai.win/widget/";
 
   function resolveWidgetBase() {
     try {

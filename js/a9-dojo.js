@@ -1073,7 +1073,7 @@
       // Footer
       ctx.fillStyle = "#94A3B8";
       ctx.font = "500 17px 'JetBrains Mono', monospace";
-      ctx.fillText("hsthanb4.github.io/investlearning · Open-Source Quantitative Finance Dojo (MIT)", 64, 590);
+      ctx.fillText("invest.payai.win · Open-Source Quantitative Finance Dojo (MIT)", 64, 590);
 
       const a = document.createElement("a");
       a.href = canvas.toDataURL("image/png");

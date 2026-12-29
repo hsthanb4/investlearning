@@ -575,7 +575,7 @@
 
     ctx.fillStyle = "#94A3B8";
     ctx.font = "500 18px 'JetBrains Mono', monospace";
-    ctx.fillText("hsthanb4.github.io/investlearning · MIT Open-Source", 64, 594);
+    ctx.fillText("invest.payai.win · MIT Open-Source", 64, 594);
 
     var a = document.createElement("a");
     a.href = canvas.toDataURL("image/png");
