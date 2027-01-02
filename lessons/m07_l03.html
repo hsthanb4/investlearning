@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Trade Journaling &amp; Bayesian Post-Mortem Attribution — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v50">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v263">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v263">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Trade Journaling & Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Module 07 Lesson 03", "description": "Trade Journaling & Bayesian Post-Mortem Attribution (交易日志与贝叶斯复盘归因) — Behavioral Finance & Psychology: Separates process quality from outcome luck via Mauboussin's…", "url": "https://invest.payai.win/lessons/m07_l03", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Mauboussin's Process-versus-Outcome attribution matrix and Beta-Binomial Bayesian updating to live trade logs.", "Mastery Standard: Distinguish lucky rule-breaking wins from repeatable process skill and detect true strategy edge decay statistically.", "核心内容：掌握莫布森“过程 vs 结果”四象限复盘矩阵。", "掌握标准：能够客观分辨单笔赚钱是靠真实能力还是靠运气"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 07: Behavioral Finance & Psychology", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Trade Journaling & Bayesian Post-Mortem Attribution", "item": "https://invest.payai.win/lessons/m07_l03"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么“坏过程 + 好结果（Dumb Luck / 侥幸获利）”被职业对冲基金经理视为操盘手生涯中最致命的毒药？请结合斯金纳箱（Skinner Box）操作性条件反射解释其机理。", "acceptedAnswer": {"@type": "Answer", "text": "[间歇性强化的神经毒性机制] ：在斯金纳箱行为学实验中，不可预测的随机奖励（Intermittent Reinforcement）是最具成瘾性与习惯固化能力的刺激方式。交易员违规死扛却因外生突发利好侥幸大赚时，大脑多巴胺神经元产生强烈的奖赏峰值，将“违规死扛”这一致命行为错误编码为“高收益法宝”。 [马尔可夫吸收壁破产必然性] ：错误信念一旦建立，交易员在未来面对逆境时将更加变本加厉地撤销止损、追加杠杆。由于金融市场收益分布具有极端肥尾与单边流动性黑洞特征，死扛 9 次即使侥幸成功，第 10 次的黑天鹅踩踏将直接击穿账户净值导致彻底清盘。 [投决会负激励机制] ：顶级机构投决会对“坏过程好结果”的交易实施严厉罚款甚至吊销交易权限…"}}, {"@type": "Question", "name": "当一套新量化策略在回测或小样本实盘中取得 10 战 8 胜（胜率 80%）的亮眼战绩时，贝叶斯推断（以 Beta(2,2) 为先验）如何有效抑制交易团队的过度拟合与过度自信？", "acceptedAnswer": {"@type": "Answer", "text": "[小样本抽样方差的数学欺骗性] ：当样本容量 $N=10$ 时，频率学派点估计 $\\hat{p} = 0.8$ 的标准误高达 $\\sqrt{0.8 \\times 0.2 / 10} \\approx 12.65\\%$。在充满高斯白噪声的随机漫步序列中，纯凭运气跑出 10 战 8 胜的先验概率高达 5.5%，极大概率是过拟合假象。 [贝叶斯共轭收缩（Bayesian Shrinkage）] ：引入 $\\text{Beta}(2,2)$ 相当于引入了 4 次虚拟基准试验（2 胜 2 负，均值 50%）。更新后后验分布为 $\\text{Beta}(10, 4)$，期望胜率自动收缩至 $\\frac{10}{14} \\approx 71.43…"}}]}]}</script>
 </head>
 <body>
@@ -164,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v263"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v263"></script>
   <script>
     (function() {
       var cachedEnrich = null;

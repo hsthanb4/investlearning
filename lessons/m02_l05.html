@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Institutional Seat Flow &amp; Leverage Diagnostics — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v50">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v263">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v263">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Institutional Seat Flow & Leverage Diagnostics (龙虎榜席位与主力资金追踪) — Module 02 Lesson 05", "description": "Institutional Seat Flow & Leverage Diagnostics (龙虎榜席位与主力资金追踪) — Market Microstructure & Order Flow: Evaluates margin-financing ratios, cross-border institutional…", "url": "https://invest.payai.win/lessons/m02_l05", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Build a multi-dimensional flow diagnostic combining cross-border net flows, margin-leverage share, and institutional versus retail brokerage seat footprints.", "Mastery Standard: Identify crowded short-term distribution setups where hot-money desks exit into retail inflows, avoiding next-day gap-down traps.", "核心内容：掌握北向资金、两融杠杆买入占比以及龙虎榜前五席位属性（机构专用席位 vs 东方财富拉萨散户天团）的多维博弈评价体系。", "掌握标准：能够一眼识破知名游资借知名营业部明牌出逃、散户跟风互割的次日核按钮杀跌风险，杜绝跟风追涨被套牢的散户悲剧。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 02: Market Microstructure & Order Flow", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Institutional Seat Flow & Leverage Diagnostics", "item": "https://invest.payai.win/lessons/m02_l05"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么盲目跟风“龙虎榜知名游资席位”（如“作手新一”、“方新侠”）买入往往不仅赚不到钱，反而极易在次日开盘遭遇“核按钮”被深套？请从游资的持仓久期（T+1 极限周期）、抢跑博弈与流动性收割逻辑推导。", "acceptedAnswer": {"@type": "Answer", "text": "[极限久期与博弈抢跑收割链] ： [1. 游资的本质久期是 T+1 超短套利] ：知名短线游资建仓的目的绝非陪伴企业长期成长，而是利用涨停板溢价规则，在封板当日利用资金优势锁定胜局，并在次日开盘冲高时迅速将筹码兑现给市场。 [2. 散户获取信息存在致命时滞] ：交易所龙虎榜数据在每日交易结束后的 17:30 左右披露。散户在当晚看到知名席位进场时，该游资在当日已经完成了买入，且在次日开盘即拥有合法的卖出平仓权（T+0 状态）；而散户在次日开盘追入，买入后在当日无法卖出（处于 T+1 被动挨打状态）。 [3. 流动性收割与博弈反转] ：游资深知散户具有跟风知名席位的心理惯性，因此在次日早盘往往故意利用集合竞价虚高开盘诱骗跟风单进场…"}}, {"@type": "Question", "name": "什么是股票的“筹码集中度（Concentration Ratio）”与“筹码获利比例（Profit Ratio）”？当一只股票处于高位横盘、筹码集中度急剧下降且“拉萨散户席位”连续数日登上龙虎榜买一买二时，微观筹码结构发生了怎样的质变？", "acceptedAnswer": {"@type": "Answer", "text": "[筹码分布质变与高位派发微观病理] ： [1. 筹码分布的核心定义] ：筹码集中度衡量的是所有持仓投资者的成本密集区间宽度（常用 90% 筹码集中度宽度，区间越窄代表控盘度越高度集中）；获利比例则指当前市价高于投资者持仓成本的股份比例。 [2. 高位发散的微观信号] ：当股价历经翻倍上涨后在高位横盘震荡，若筹码集中度大幅发散（筹码峰从单峰密集演变为多峰宽幅分布），且换手率持续高企在 20%~30% 以上，说明原本锁定在主力手中的底仓筹码正在大规模向外部换手转移。 [3. 拉萨天团霸榜确认派发终局] ：东方财富证券拉萨团结路等营业部是境内散户使用东财 App 默认开户的席位聚集地…"}}]}]}</script>
 </head>
 <body>
@@ -164,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v263"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v263"></script>
   <script>
     (function() {
       var cachedEnrich = null;
