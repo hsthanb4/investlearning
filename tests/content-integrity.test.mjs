@@ -37,7 +37,7 @@ function stripTags(html) {
 
 // Explicit negative/refutation context markers that permit citing a forbidden phrase as a warning/counterexample
 const CRITIQUE_CONTEXT_RE =
-  /(绝非|并非|不是|警惕|严禁|禁止|切勿|不要轻信|不要因为|不等于|拒绝|揭穿|误区|伪命题|幻觉|陷阱|反面|骗局|宣称|号称|吹嘘|妄图|不存在|神话|错觉|无法|不能|而非|从来不是|并没有|哪有|幻想|迷信)/;
+  /(绝非|并非|不是|警惕|严禁|禁止|切勿|不要轻信|不要因为|不等于|拒绝|揭穿|误区|伪命题|幻觉|陷阱|反面|骗局|宣称|号称|吹嘘|妄图|不存在|神话|错觉|而非|从来不是|幻想|迷信|摒弃|虚假承诺|不保证)/;
 
 const FORBIDDEN_PHRASES = [
   /无风险套利/g,
@@ -52,6 +52,10 @@ const FORBIDDEN_PHRASES = [
   /年化稳超/g,
   /零违约风险/g,
   /必然盈利/g,
+  /躺赢/g,
+  /黄金坑/g,
+  /完美避开/g,
+  /绝对安全/g,
 ];
 
 test("1. Forbidden promotional phrases gate across all 46 lessons and enrich JSONs", () => {
@@ -199,6 +203,30 @@ test("3. Debunked factual errors, stale snapshots, and fabricated stats gate", (
   assert.ok(!/68\.5%/.test(m07l01), "m07_l01 must fix Odean(1998) PGR/PLR to 14.8%/9.8%");
   const m07l04 = JSON.stringify(byId.m07_l04);
   assert.ok(!/1,060\s*万|1060\s*万/.test(m07l04), "m07_l04 must remove misleading full-capital 10万->1060万 example");
+  const m05l05 = JSON.stringify(byId.m05_l05);
+  assert.ok(!/18\.6%/.test(m05l05), "m05_l05 must remove unsourced 18.6% annualized claim");
+  const m08l02 = JSON.stringify(byId.m08_l02);
+  assert.ok(!/4200\s*\/\s*25000|\+16\.8%\s*的年化/.test(m08l02), "m08_l02 must remove linear annualization +16.8% extrapolation");
+  const m06l05 = JSON.stringify(byId.m06_l05);
+  assert.ok(!/硬性锁定为\s*\$?0\\?%/.test(m06l05) && !/暴增\s*100%/.test(m06l05), "m06_l05 must remove 0%-lock and 100%-300% hype");
+  // Zero leftover batch-replacement artifacts anywhere across all 46 lessons
+  for (const l of lessons) {
+    const rawL = JSON.stringify(l);
+    assert.ok(!rawL.includes("依标的与样本外验证定"), `${l.id} contains leftover batch-replacement artifact`);
+    assert.ok(!rawL.includes("高估收益真钱"), `${l.id} contains broken phrase 高估收益真钱`);
+  }
+  // m10_l02 PDT rule must reflect SEC/FINRA 2026 cancellation & intraday margin replacement
+  const m10l02Txt = stripTags(JSON.stringify(byId.m10_l02));
+  assert.ok(
+    /PDT/.test(m10l02Txt) && /(取消|取代)/.test(m10l02Txt) && /盘中保证金/.test(m10l02Txt),
+    "m10_l02 must state legacy $25,000 PDT rule was replaced by FINRA intraday margin standard (2026)"
+  );
+  // m08_l04 enrich must NOT tell readers to dip-buy at VIX 35-40 or call it golden pit
+  const enrichM08L04 = fs.readFileSync(path.join(ENRICH_DIR, "m08_l04.json"), "utf8");
+  assert.ok(
+    !/飙破\s*35-40\s*分批抄底|破\s*38\s*分批抄底|golden pit/i.test(enrichM08L04),
+    "enrich/m08_l04.json must align with Risk Charter VIX>30 defense and remove 35-40 dip-buy / golden pit"
+  );
 
   // Unsourced "实测" audit: "实测" must not appear in curriculum narrative without explicit empirical/script source
   const unsourcedShice = [];
@@ -209,7 +237,7 @@ test("3. Debunked factual errors, stale snapshots, and fabricated stats gate", (
       const re = /实测/g;
       while ((m = re.exec(txt)) !== null) {
         const snippet = txt.slice(Math.max(0, m.index - 25), Math.min(txt.length, m.index + 30));
-        if (!/(Odean|FRED|脚本|历史实证|Beneish|公开数据|截至|反面|严禁|警惕|虚构|伪造|并非.*实测|非历史实测|包装成.*实测)/.test(snippet)) {
+        if (!/(Odean|FRED|脚本|历史实证|Beneish|公开数据|macro-history|截至|反面|严禁|警惕|虚构|伪造|并非.*实测|非历史实测|包装成.*实测)/.test(snippet)) {
           unsourcedShice.push(`${l.id}.${field}: "...${snippet}..."`);
         }
       }
@@ -268,6 +296,84 @@ test("4. Key quantitative math self-consistency (Kelly, Risk Parity, Barbell, DC
   const m03l04Txt = stripTags(JSON.stringify(byId.m03_l04));
   assert.ok(!m03l04Txt.includes("1,680") && !m03l04Txt.includes("1,176"), "m03_l04 must remove conflicting ¥1,680 / ¥1,176 dashboard values");
   assert.ok(m03l04Txt.includes("1,312") && m03l04Txt.includes("918"), "m03_l04 must unify dashboard and table to ¥1,312 / ¥918");
+
+  // 4e. m01_l01 historical FRED table strictly matches web/data/macro-history.json
+  const macroHistory = JSON.parse(fs.readFileSync(path.join(WEB_DIR, "data", "macro-history.json"), "utf8"));
+  const macroByDate = Object.fromEntries(macroHistory.series.map((r) => [r.d, r]));
+  const m01l01TableRows = [...byId.m01_l01.result_dashboard.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)]
+    .map((m) => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => stripTags(c[1]).trim()))
+    .filter((cells) => cells.length >= 7);
+  assert.ok(m01l01TableRows.length >= 4, "m01_l01 result_dashboard must have >= 4 FRED data rows");
+  for (const cells of m01l01TableRows) {
+    const dm = cells[0].match(/(\d{4}-\d{2}-\d{2})/);
+    assert.ok(dm, `m01_l01 row must specify exact YYYY-MM-DD FRED date: ${cells[0]}`);
+    const ref = macroByDate[dm[1]];
+    assert.ok(ref, `m01_l01 date ${dm[1]} must exist in web/data/macro-history.json`);
+    const parseNum = (s) => Number(s.replace(/[,+%]/g, ""));
+    assert.equal(parseNum(cells[1]), ref.walcl, `m01_l01 ${dm[1]} WALCL mismatch`);
+    assert.equal(parseNum(cells[2]), ref.tga, `m01_l01 ${dm[1]} TGA mismatch`);
+    assert.equal(parseNum(cells[3]), ref.rrp, `m01_l01 ${dm[1]} ON RRP mismatch`);
+    assert.equal(parseNum(cells[4]), ref.nl, `m01_l01 ${dm[1]} Net Liquidity mismatch`);
+    assert.equal(parseNum(cells[5]), ref.nl4w, `m01_l01 ${dm[1]} 4W impulse mismatch`);
+    if (ref.nl4w >= 1.0) assert.ok(cells[6].includes("扩张"), `${dm[1]} regime must be 扩张`);
+    else if (ref.nl4w <= -1.0) assert.ok(cells[6].includes("收缩"), `${dm[1]} regime must be 收缩`);
+    else assert.ok(cells[6].includes("中性"), `${dm[1]} regime must be 中性`);
+  }
+
+  // 4f. m07_l04 exact binomial compounding loss probability verification
+  const comb = (n, k) => {
+    let res = 1;
+    for (let i = 1; i <= Math.min(k, n - k); i++) res = (res * (n - i + 1)) / i;
+    return res;
+  };
+  const binomLossPct = (pWin, gainRet, lossRet, n) => {
+    let prob = 0;
+    for (let k = 0; k <= n; k++) {
+      const eq = Math.pow(1 + gainRet, k) * Math.pow(1 - lossRet, n - k);
+      if (eq < 1 - 1e-12) prob += comb(n, k) * Math.pow(pWin, k) * Math.pow(1 - pWin, n - k);
+    }
+    return (prob * 100).toFixed(2);
+  };
+  const m07l04Rd = stripTags(byId.m07_l04.result_dashboard);
+  assert.ok(m07l04Rd.includes(`${binomLossPct(0.5, 0.03, 0.015, 30)}%`), "m07_l04 50%/2:1 30-trade loss prob mismatch");
+  assert.ok(m07l04Rd.includes(`${binomLossPct(0.5, 0.03, 0.015, 100)}%`), "m07_l04 50%/2:1 100-trade loss prob mismatch");
+  assert.ok(m07l04Rd.includes(`${binomLossPct(0.4, 0.045, 0.015, 30)}%`), "m07_l04 40%/3:1 30-trade loss prob must be 4.35%");
+  assert.ok(m07l04Rd.includes(`${binomLossPct(0.4, 0.045, 0.015, 100)}%`), "m07_l04 40%/3:1 100-trade loss prob must be 0.12%");
+  assert.ok(!m07l04Rd.includes("11.5%"), "m07_l04 must remove wrong 11.5% binomial loss probability");
+});
+
+test("8. Position sizing calculator rejects stopPrice >= entryPrice and invalid numeric inputs", () => {
+  const appSrc = fs.readFileSync(path.join(WEB_DIR, "js", "app.js"), "utf8");
+  const idx = appSrc.indexOf("class InvestLearningApp");
+  const endIdx = appSrc.indexOf("window.addEventListener(\"DOMContentLoaded\"");
+  const classSrc = endIdx > idx ? appSrc.slice(idx, endIdx) : appSrc.slice(idx);
+  const sandbox = { window: { addEventListener: () => {} }, document: { addEventListener: () => {} }, localStorage: {}, Math, Number, console };
+  vm.createContext(sandbox);
+  vm.runInContext(`${classSrc}\nthis.__App = InvestLearningApp;`, sandbox);
+  const AppCls = sandbox.__App;
+  assert.equal(typeof AppCls.computeLongPositionSizing, "function");
+
+  // Default valid long setup: 100k, 1.5%, entry 25, stop 23.5, cap 15%, fee 0.10% -> 600 shares, ¥15,000, ¥915
+  const valid = AppCls.computeLongPositionSizing({ eq: 100000, rPct: 1.5, pEntry: 25, pStop: 23.5, maxSinglePct: 15, feePct: 0.1 });
+  assert.equal(valid.ok, true);
+  assert.equal(valid.shares, 600);
+  assert.equal(valid.notional, 15000);
+  assert.equal(Math.round(valid.actualRiskAmt), 915);
+
+  // Stop price ABOVE entry price (26 > 25) MUST fail validation
+  const badAbove = AppCls.computeLongPositionSizing({ eq: 100000, rPct: 1.5, pEntry: 25, pStop: 26, maxSinglePct: 15, feePct: 0.1 });
+  assert.equal(badAbove.ok, false);
+  assert.ok(badAbove.error.includes("严格低于"));
+
+  // Stop price EQUAL to entry price (25 == 25) MUST fail validation
+  const badEqual = AppCls.computeLongPositionSizing({ eq: 100000, rPct: 1.5, pEntry: 25, pStop: 25, maxSinglePct: 15, feePct: 0.1 });
+  assert.equal(badEqual.ok, false);
+
+  // Non-positive equity or NaN MUST fail validation
+  const badEq = AppCls.computeLongPositionSizing({ eq: 0, rPct: 1.5, pEntry: 25, pStop: 23.5, maxSinglePct: 15, feePct: 0.1 });
+  assert.equal(badEq.ok, false);
+  const badNaN = AppCls.computeLongPositionSizing({ eq: 100000, rPct: 1.5, pEntry: Number.NaN, pStop: 23.5, maxSinglePct: 15, feePct: 0.1 });
+  assert.equal(badNaN.ok, false);
 });
 
 test("5. LimitOrderBookEngine.submitOrder strictly enforces limit prices and rests unfilled remainder", () => {

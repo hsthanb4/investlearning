@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Black-Scholes-Merton Pricing &amp; Protective Puts — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Black-Scholes-Merton Pricing & Protective Puts (期权定价原理与看跌保险策略) — Module 08 Lesson 01", "description": "Black-Scholes-Merton Pricing & Protective Puts (期权定价原理与看跌保险策略) — Derivatives & Volatility Hedging: Derives the Black-Scholes-Merton PDE and Put-Call Parity…", "url": "https://invest.payai.win/lessons/m08_l01", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Derivatives & Volatility Hedging", "description": "Derives Black-Scholes-Merton pricing, dynamic Delta/Gamma/Vega/Theta hedging, multi-leg option structures and earnings IV crush traps, and volatility skew / VIX term-structure diagnostics.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand Ito's Lemma replication behind the Black-Scholes-Merton PDE and exact Put-Call Parity no-arbitrage bounds.", "Mastery Standard: Detect parity conversion/reversal mispricings and structure cost-effective Protective Put insurance for core equity portfolios.", "核心内容：掌握伊藤引理无套利瞬时复制导出 BSM 偏微分方程的过程。", "掌握标准：能在平价公式出现显著偏离时识别无风险转换套利与反转套利机会"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 08: Derivatives & Volatility Hedging", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Black-Scholes-Merton Pricing & Protective Puts", "item": "https://invest.payai.win/lessons/m08_l01"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么当期权处于极度深度虚值（Deep OTM）时，其绝对价格对标的微小变动极其迟钝，但一旦标的资产发生跳空异动，其百分比收益率可达数十倍甚至上百倍？", "acceptedAnswer": {"@type": "Answer", "text": "[绝对敏感度 vs 有效杠杆倍数（Omega / Gearing）] ：欧式期权 Delta $\\Delta = \\frac{\\partial C}{\\partial S} = N(d_1)$。对于深度虚值 Call（如 $S=100, K=150$），$d_1 \\ll 0$，$\\Delta \\to 0$（例如 $\\Delta = 0.02$）。标的股票变动 1 美元，期权绝对价格仅上涨 0.02 美元，绝对价格看似极其迟钝。然而，衍生品有效杠杆比率 $\\Omega = \\frac{\\% \\Delta C}{\\% \\Delta S} = \\Delta \\times \\frac{S}{C}$。因深度虚值期权自身价值极小（如 $C =…"}}, {"@type": "Question", "name": "在实际做市商交易柜台（Market Making Desk）中，当出现 Put-Call Parity 价差偏离时，做市商如何通过“转换套利（Conversion）”与“反转套利（Reversal）”执行平价套利并锁定理论价差？", "acceptedAnswer": {"@type": "Answer", "text": "[转换套利（Conversion Arbitrage）平价套利锁定（扣除融券、资金与冲击成本后）] ：当看涨期权市价过高，即 $C - P > S - K e^{-rT} + \\text{Fee}$ 时触发。做市商卖出高估的 $C$（收权利金）、买入低估的 $P$（付权利金）、在现货买入股票 $S$，并按无风险利率 $r$ 借入资金 $K e^{-rT}$。到期无论股价高于或低于 $K$，做市商均以价格 $K$ 卖出股票偿还本息，开仓瞬间锁死确定性净现金流 $(C - P) - (S - K e^{-rT}) > 0$。 [反转套利（Reversal Arbitrage）反向平衡] ：当看跌期权市价过高或看涨过低时触发。做市商买入…"}}]}]}</script>
 </head>
 <body>
@@ -165,8 +165,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
   <script>
     (function() {
       var cachedEnrich = null;

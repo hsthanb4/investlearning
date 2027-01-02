@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Limit Order Book Microstructure &amp; Matching Engine — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Limit Order Book Microstructure & Matching Engine (限价订单簿与微观撮合机制) — Module 02 Lesson 01", "description": "Limit Order Book Microstructure & Matching Engine (限价订单簿与微观撮合机制) — Market Microstructure & Order Flow: Dissects continuous double-auction price-time priority…", "url": "https://invest.payai.win/lessons/m02_l01", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand limit order book (LOB) continuous matching rules, bid-ask depth ladders, Kyle's Lambda, and volume-weighted Micro-Price.", "Mastery Standard: Detect deceptive depth spoofing and hidden iceberg liquidity in live order books while applying order-splitting discipline to contain slippage.", "核心内容：深入剖析交易所限价订单簿（LOB）连续竞价撮合机制、买卖盘口深度阶梯与加权微观价格（Micro-Price）的物理本质。", "掌握标准：能够在实盘中准确辨别主力“大额买盘托单诱多”与“隐形冰山压单出货”的盘口骗局，熟练掌握大资金分拆委托与滑点控制技巧。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 02: Market Microstructure & Order Flow", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Limit Order Book Microstructure & Matching Engine", "item": "https://invest.payai.win/lessons/m02_l01"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么在流动性匮乏或突发重大外生冲击（如地缘黑天鹅）瞬间，买卖价差（Spread）会急剧放大数十倍甚至发生“盘口闪崩”（Flash Crash）？这对提交市价单（Market Order）的交易者会造成怎样的灾难性后果？", "acceptedAnswer": {"@type": "Answer", "text": "[做市商库存规避与逆向选择模型推导] ： [1. 做市商被动单的期权属性] ：做市商挂在订单簿上的限价单本质上是向全市场免费派发的一张看跌/看涨期权。当外生重大利空爆发时，知情交易者（Informed Traders）会第一时间以极速吃掉做市商的买单挂单，做市商承担巨额逆向选择损失（Adverse Selection Loss）。 [2. 极速撤单与流动性真空] ：为了规避毒性订单流（Toxic Order Flow）的无情收割，做市商算法会依据内生风控在纳秒级时间内撤销所有本方挂单。盘口原本充裕的挂单瞬间蒸发，买一价与卖一价之间的价差（Spread）被动拉大数十倍至数百倍。 [3. 市价单的灾难性滑点]…"}}, {"@type": "Question", "name": "什么是订单簿的“价格优先、时间优先（Price-Time Priority / FIFO）”原则？做市商与高频交易商（HFT）如何利用微波链路（Microwave）、FPGA 硬件网卡以及交易所机房托管（Co-location）抢占队首以规避逆向选择风险？", "acceptedAnswer": {"@type": "Answer", "text": "[物理纳秒竞赛与队列博弈机制] ： [1. 优先原则的物理排队本质] ：价格优先保证了最具竞争力的价格拥有绝对优先撮合权；而在同一价位档位上，严格依据物理数据包到达交易所撮合服务器网络端口的时间戳先后排队（First-In, First-Out）。 [2. 队首做市商的无风险优势] ：在买一档排在队首（Queue Position 1）的挂单拥有最高概率以最优价格被市价单动量吃掉，从而赚取买卖半价差（Half-Spread）；而排在队尾的挂单往往只有在发生大额大单砸盘、价格即将向下破位时才会被成交，面临极高的套牢亏损概率。 [3. 硬件与物理基础设施重构] ：为了争夺毫微秒级的队首排位并抢先撤单： 机房托管（Co-location…"}}]}]}</script>
 </head>
 <body>
@@ -165,8 +165,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
   <script>
     (function() {
       var cachedEnrich = null;

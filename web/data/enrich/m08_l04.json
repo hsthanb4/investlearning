@@ -23,13 +23,13 @@
         "role": "不得宣称VIX高于38胜率极高。须预先冻结样本期、35/38/40三个触发值、分批比例、持有期和交易成本，盲测报告胜率、中位收益、最差回撤与样本数；未通过样本外检验时只作观察信号"
       }
     ],
-    "mnemonic": "恐慌先分批，卖沽备全款"
+    "mnemonic": "VIX破30先防守，连5日下28再恢复"
   },
   "interactive_toy": {
     "archetype": "curve_bend",
     "title": "恐慌温度计实验室",
-    "subtitle": "拖恐慌指数与股价涨跌，看抄底机会分",
-    "output_label": "抄底机会分(满分100)",
+    "subtitle": "拖动 VIX 水位与标的跌幅，观察波动率压力与防守警报",
+    "output_label": "波动率压力警报分(满分100)",
     "output_unit": "分",
     "sliders": [
       {
@@ -60,7 +60,7 @@
           "s1": 12,
           "s2": 10
         },
-        "note": "机会分仅8：恐慌极低人人贪婪，提前买保险"
+        "note": "压力分偏低（VIX=12）：市场自满、保险便宜，严控杠杆并按 ≤0.5%/季预算评估虚值保护"
       },
       {
         "label": "黑天鹅恐慌爆表",
@@ -68,27 +68,27 @@
           "s1": 42,
           "s2": -30
         },
-        "note": "机会分93：恐慌破40黄金坑，分批抄底"
+        "note": "极端压力（VIX=42）：按总纲第一动作是降杠杆至 20%–35% 危机防御区；35/38/40 仅作待盲测观察，严禁未回落前越限抄底"
       }
     ],
     "axis_labels": {
-      "left": "VIX 恐慌水位",
+      "left": "VIX 波动率水位",
       "right": "标的回撤幅度",
-      "normal": "恐慌极值 / 左侧窗口",
-      "inverted": "低波自满 / 慎追高"
+      "normal": "高压防守 / 勿盲目接刀",
+      "inverted": "低波自满 / 慎加杠杆"
     }
   },
   "tldr_a9": {
-    "hook": "VIX是市场给未来30天波动开的价码。",
-    "plain_intuition": "虚值看跌常年溢价形成偏斜；VIX跌破13警惕贪婪买保险，飙破35-40分批抄底宽基。",
-    "metaphor": "VIX像台风警报，警报最响时菜价最离谱、机会最大。"
+    "hook": "VIX 是市场给未来 30 天波动开的价码，不是抄底闹钟。",
+    "plain_intuition": "虚值看跌常年溢价形成偏斜；VIX 低于 13 警惕自满并控制杠杆，VIX > 30（或期限结构倒挂）须优先降杠杆至总纲危机防御区（20%–35%），待连续 5 个交易日 < 28 再右侧分批恢复。",
+    "metaphor": "VIX 像台风风力警报：警报最响时先加固防风保命，等风眼过境、风力回落再出门修缮。"
   },
   "barbell_playbook": {
     "core_80": {
       "title": "80% 稳健复利底仓用法",
       "actions": [
         "VIX低于13不自动买保险；同时检查SPX期权隐含波动率百分位、期限结构与偏斜。需要对冲时优先60至90天到期、虚值5%至10%的看跌期权，季度权利金预算不超过净值0.5%，并预写滚动与止盈规则",
-        "把VIX 35、38、40设为待验证的三个分批触发值，而非已证实的买点；每批宽基加仓不超过净值5%，三批合计不超过15%，且须通过预注册盲测后才可启用。盲测须披露样本期、持有期、成本、胜率、中位收益、最差回撤和样本数",
+        "严格服从全站总纲宏观状态表：一旦 VIX > 30 或期限结构倒挂，优先降杠杆并将权益仓位压至 20%–35% 危机防御区，待 VIX 连续 5 个交易日回落至 < 28 且恢复升水再右侧分批恢复；VIX 35、38、40 仅可作为待预注册盲测的极端观察刻度，严禁在波动未回落前越过权益上限逆势加仓。",
         "执行前核对VIX、期权到期日、行权价、Delta、买卖价差与结算方式，并把股票、买入看跌期权和卖出看跌期权合并计算Delta调整敞口；任一数据过期、价差过宽或合并敞口超限时暂停新增仓位"
       ],
       "metrics_threshold": "绿灯：盲测通过、单批加仓不超过净值5%、三批合计不超过15%、季度对冲权利金不超过净值0.5%，且合并Delta敞口不超限。红灯：把VIX当恐惧本身、无盲测宣称高胜率、单批梭哈，或在数据与流动性未核对时交易"
@@ -113,42 +113,42 @@
   "a9_checklist": [
     {
       "id": "m08_l04_c1",
-      "item": "查VIX所处极端区间",
-      "threshold": "<13或>35"
+      "item": "核对 VIX 所属总纲体制区间",
+      "threshold": "<13防自满 / >30防御"
     },
     {
       "id": "m08_l04_c2",
-      "item": "看期限结构是否倒挂",
-      "threshold": "倒挂抄底更佳"
+      "item": "查波动率期限结构是否倒挂",
+      "threshold": "倒挂即降杠杆防守"
     },
     {
       "id": "m08_l04_c3",
-      "item": "核虚值看跌偏斜溢价",
-      "threshold": "溢价高卖方肥"
+      "item": "核虚值看跌偏斜与季度保费预算",
+      "threshold": "季度保费≤0.5%净值"
     },
     {
       "id": "m08_l04_c4",
-      "item": "定分批抄底仓位计划",
-      "threshold": "分3批不梭哈"
+      "item": "核查危机后恢复入场迟滞条件",
+      "threshold": "连5日VIX<28且升水"
     }
   ],
   "pitfalls": [
     {
-      "retail_trap": "VIX极低时贪婪裸奔加杠杆",
-      "a9_lens": "低恐慌提前买便宜保险"
+      "retail_trap": "VIX 极低时贪婪裸奔加杠杆",
+      "a9_lens": "低波期严控杠杆并评估低成本保险"
     },
     {
-      "retail_trap": "VIX爆表时恐慌割肉清仓",
-      "a9_lens": "破38分批抄底宽基指数"
+      "retail_trap": "迷信 VIX 破 35–40 闭眼满仓接飞刀",
+      "a9_lens": "VIX>30先守20%–35%防御区，防2008式腰斩"
     },
     {
-      "retail_trap": "把VIX当方向预测工具",
-      "a9_lens": "它是30天隐波定价刻度，非方向预言"
+      "retail_trap": "把 VIX 当方向预测或必胜抄底信号",
+      "a9_lens": "它是30天隐波定价刻度，须等连5日<28再右侧恢复"
     }
   ],
   "playable_case": {
     "title": "恐慌温度计推演",
-    "codename": "黄金坑",
+    "codename": "波动率风暴",
     "briefing": "市场歌舞升平恐慌指数跌至极低，人人喊牛市永恒。",
     "initial_capital": 1000000,
     "rounds": [
@@ -228,36 +228,36 @@
           {
             "id": "A",
             "style": "core",
-            "label": "分批抄底宽基底仓",
-            "detail": "VIX脉冲飙破42进入极端恐慌区，按预注册分批纪律用≤5%净值/批分三批抄底宽基。",
-            "return_pct": 4.0,
-            "drawdown_pct": 4.0,
-            "feedback": "恐慌黄金坑分批买"
+            "label": "按总纲守防御区不越限接刀",
+            "detail": "VIX 飙破 42 进入极端压力区，严格执行总纲将权益压在 20%–35% 防御区，拒绝在倒挂未解除前逆势满仓抄底，仅记录 35/38/40 观察刻度。",
+            "return_pct": 2.5,
+            "drawdown_pct": 3.5,
+            "feedback": "VIX>30 先防守保命，彻底躲开 2008 式二次腰斩风险。"
           },
           {
             "id": "B",
             "style": "barbell",
-            "label": "小仓卖认沽收恐慌租金",
-            "detail": "备足全额行权/结算现金后小仓卖虚值看跌，收取高偏斜恐慌权利金（绝不裸卖）。",
-            "return_pct": 11.0,
-            "drawdown_pct": 6.0,
-            "feedback": "高IV卖方租金最肥"
+            "label": "小仓全额担保卖沽严格限额",
+            "detail": "在不突破总纲权益上限前提下，仅用极小仓位备足全额现金卖远虚值看跌并设硬止损（绝不裸卖、绝不越限加仓）。",
+            "return_pct": -2.0,
+            "drawdown_pct": 4.5,
+            "feedback": "极端恐慌延续带来可控浮亏，但严守总纲上限与全额现金担保守住了账户生存线。"
           },
           {
             "id": "C",
             "style": "degen",
-            "label": "恐慌清仓割肉离场",
-            "detail": "被全网踩踏情绪击垮在VIX 42顶点恐慌清仓，把筹码廉价割在极端黄金坑底部。",
-            "return_pct": -10.0,
-            "drawdown_pct": 16.0,
-            "feedback": "卖在恐慌最顶点"
+            "label": "盲信恐慌极限满仓加杠杆抄底",
+            "detail": "以为 VIX 破 40 必是铁底，违背总纲直接满仓加杠杆接飞刀，遭遇流动性踩踏二次腰斩。",
+            "return_pct": -22.0,
+            "drawdown_pct": 28.0,
+            "feedback": "2008 年 VIX 破 40 后股市仍腰斩；未等波动回落即重仓接刀代价惨痛。"
           }
         ]
       },
       {
         "round": 3,
         "phase_label": "第三轮 · 恐慌消退",
-        "situation": "VIX回落至20，股价修复，抄底者浮盈丰厚",
+        "situation": "VIX 连续 5 个交易日回落至 28 下方（现报 20）且期限结构恢复升水，市场进入右侧修复",
         "signals": [
           {
             "label": "VIX",
@@ -279,56 +279,56 @@
           {
             "id": "A",
             "style": "core",
-            "label": "持有底仓享受修复",
-            "detail": "VIX回落至20、市场修复，坚定持有恐慌期分批买进的宽基底仓享受估值回归。",
+            "label": "满足迟滞条件右侧分批恢复底仓",
+            "detail": "确认 VIX 连续 5 日 < 28 且期限结构恢复升水后，按总纲纪律将权益从防御区右侧分批恢复至中性/目标区间。",
             "return_pct": 8.0,
-            "drawdown_pct": 5.0,
-            "feedback": "黄金坑买入兑现"
+            "drawdown_pct": 4.0,
+            "feedback": "等波动率回落确认后右侧分批恢复，稳健把握修复行情。"
           },
           {
             "id": "B",
             "style": "barbell",
-            "label": "止盈投机仓转底仓",
-            "detail": "卖沽达50%权利金目标或距到期不足21天按规则止盈，将利润转入80%复利底仓。",
-            "return_pct": 16.0,
-            "drawdown_pct": 7.0,
-            "feedback": "恐慌租金落袋为安"
+            "label": "获利了结对冲并按计划回补核心",
+            "detail": "波动率回落后按预设规则平掉尾部保护/卖沽头寸，严格在总纲仓位上限内回补核心宽基。",
+            "return_pct": 11.0,
+            "drawdown_pct": 5.0,
+            "feedback": "在风险可控与波动确认回落后再放大敞口，纪律兑现收益。"
           },
           {
             "id": "C",
             "style": "degen",
-            "label": "踏空后追高买回",
-            "detail": "恐慌期割肉踏空后见市场大涨又高位追买回来，完美实现低卖高买双倍亏损。",
+            "label": "前期深套扛不住在低点割肉又追高",
+            "detail": "前期越限重仓被二次探底击穿心态，低位止损后见修复又追高买回，双向挨打。",
             "return_pct": -9.0,
             "drawdown_pct": 20.0,
-            "feedback": "低卖高买双输"
+            "feedback": "违背波动率体制纪律导致低卖高买双输。"
           }
         ]
       }
     ],
     "reveal": {
-      "real_event": "1987股灾偏斜诞生与历次VIX破38黄金坑",
-      "lesson_summary": "低恐慌买保险、高恐慌分批抄底，胜过贪婪裸奔与恐慌割肉。",
-      "historical_event": "1987股灾偏斜诞生与历次VIX破38黄金坑",
+      "real_event": "1987 股灾偏斜诞生与 2008 极端 VIX 波动率防守教训",
+      "lesson_summary": "VIX 低于 13 戒贪评估保险，VIX 破 30 优先压至 20%–35% 防御区，待连续 5 日回落至 28 下方再右侧分批恢复。",
+      "historical_event": "1987 股灾偏斜诞生与 2008 极端 VIX 波动率防守教训",
       "period": "1987",
       "asset_focus": "SPX/宽基ETF期权偏斜与VIX周期",
-      "what_actually_happened": "低恐慌买保险、高恐慌分批抄底，胜过贪婪裸奔与恐慌割肉。",
+      "what_actually_happened": "VIX 低于 13 戒贪评估保险，VIX 破 30 优先压至 20%–35% 防御区，待连续 5 日回落至 28 下方再右侧分批恢复。",
       "archetypes": {
         "core": {
-          "title": "VIX周期守门人",
-          "diagnosis": "VIX跌破12时提前买便宜看跌保险，飙破42全网踩踏时按计划分批抄底宽基，回落20安享修复红利。"
+          "title": "VIX 体制防守守门人",
+          "diagnosis": "VIX 跌破 12 时提前控杠杆并评估便宜保护，VIX 破 30/42 时严守 20%–35% 危机防御区不盲目接刀，待连 5 日 < 28 再右侧分批恢复。"
         },
         "barbell": {
-          "title": "偏斜周期哑铃猎手",
-          "diagnosis": "低波买保险与跨式、高波分批抄底并全额现金担保卖沽收偏斜高租，把市场恐慌周期变成提款节奏。"
+          "title": "波动率纪律哑铃手",
+          "diagnosis": "低波期用限定预算配保护、高压期守住总纲权益上限、波动回落确认后再有序修复敞口，进退皆有据。"
         },
         "degen": {
-          "title": "低波裸奔/高波割肉赌徒",
-          "diagnosis": "VIX 12加杠杆追涨、VIX 42恐慌清仓、修复后又追高买回，每一步都踏反节奏；把VIX当30天波动标尺而非情绪跟随。"
+          "title": "无视波动体制的逆势赌徒",
+          "diagnosis": "VIX 12 加杠杆追涨、VIX 42 越限接飞刀、修复期又追高踏空；牢记 VIX 是 30 天隐波标尺，破 30 先防守而非抄底。"
         },
         "mixed": {
           "title": "波动率体制进阶者",
-          "diagnosis": "你能看懂低波防风险、高波找机会，但分批抄底节奏略急；坚持三批各≤5%且卖沽备全额现金即可。"
+          "diagnosis": "已理解低波防风险与高波控仓位，坚持“VIX>30 守防御区 + 连 5 日 <28 再恢复”即可杜绝过早接刀。"
         }
       }
     }
@@ -374,24 +374,24 @@
   "flashcards": [
     {
       "id": "m08_l04_fc1",
-      "front": "VIX跌破13人人贪婪？",
-      "back_answer": "暴风雨前夕，保险最便宜",
-      "back_mnemonic": "恐慌破四十，黄金坑里拾",
-      "back_action": "提前买看跌保险护底仓"
+      "front": "VIX 跌破 13、市场普遍自满时该怎么做？",
+      "back_answer": "严控杠杆，结合期限结构评估低成本虚值看跌保护（季度预算 ≤0.5% 净值）。",
+      "back_mnemonic": "VIX破30先防守，连5日下28再恢复",
+      "back_action": "不盲目加杠杆，按预算上限评估保护"
     },
     {
       "id": "m08_l04_fc2",
-      "front": "VIX飙破42全网踩踏？",
-      "back_answer": "恐慌黄金坑，别人恐惧我贪婪",
-      "back_mnemonic": "恐慌破四十，黄金坑里拾",
-      "back_action": "分3批抄底宽基不梭哈"
+      "front": "VIX 飙破 30 甚至 40 且期限结构倒挂时能直接满仓抄底吗？",
+      "back_answer": "绝不能。2008 年 10 月 VIX 破 40 后股市仍腰斩；须先压至总纲 20%–35% 防御区，35/38/40 仅作待盲测观察。",
+      "back_mnemonic": "VIX破30先防守，连5日下28再恢复",
+      "back_action": "守住 20%–35% 防御区，等连续 5 日 VIX<28 再右侧分批恢复"
     },
     {
       "id": "m08_l04_fc3",
-      "front": "虚值看跌为何总比看涨贵？",
-      "back_answer": "机构刚性买崩盘保险偏斜",
-      "back_mnemonic": "恐慌破四十，黄金坑里拾",
-      "back_action": "高溢价时卖方收租占便宜"
+      "front": "虚值看跌期权为何常比同距虚值看涨贵？",
+      "back_answer": "机构常年有刚性防暴跌保险需求，在隐含波动率曲面上形成左尾负偏斜（Crash Skew）。",
+      "back_mnemonic": "VIX破30先防守，连5日下28再恢复",
+      "back_action": "买保险优先低波期，卖沽必全额现金担保且不越总纲上限"
     }
   ],
   "comic_panel": {
@@ -422,7 +422,7 @@
   },
   "visual_prompts": {
     "cover_en": "Editorial illustration of a panic thermometer over a stormy market, vegetables priced sky-high before typhoon, warm ivory paper, NO text",
-    "comic_en": "3-panel comic: retail panic selling in storm, calm pro buying golden pit, sun returns and pro profits, NO text or speech bubbles"
+    "comic_en": "3-panel comic: retail panic rushing in storm, calm pro holding defensive cash until storm subsides, sun returns and pro scales back in cleanly, NO text or speech bubbles"
   },
   "media": {
     "cover": "assets/visuals/m08/m08_l04_cover.webp",
@@ -450,13 +450,13 @@
           "role": "Do not claim that VIX above 38 wins at very high rates. Pre-register the sample period, 35, 38, and 40 triggers, tranche sizes, holding horizon, and transaction costs, then report hit rate, median return, worst drawdown, and sample size. Until out-of-sample testing passes, treat the signal as observational only"
         }
       ],
-      "mnemonic": "Stage the fear; cash-secured or steer clear"
+      "mnemonic": "Defend above VIX 30; rebuild after 5 days below 28"
     },
     "interactive_toy": {
       "archetype": "curve_bend",
       "title": "Panic Thermometer Lab",
-      "subtitle": "Drag panic index and stock move to see dip-buying score",
-      "output_label": "Dip-buying opportunity score (100 max)",
+      "subtitle": "Drag VIX and equity move to inspect volatility stress and defense posture",
+      "output_label": "Volatility stress alert score (100 max)",
       "output_unit": "pts",
       "sliders": [
         {
@@ -487,7 +487,7 @@
             "s1": 12,
             "s2": 10
           },
-          "note": "Score only 8: panic ultra-low, everyone greedy, buy insurance early"
+          "note": "Low stress (VIX 12): complacency elevated; curb leverage and evaluate cheap puts within <=0.5%/qtr budget"
         },
         {
           "label": "Black swan panic maxed",
@@ -495,27 +495,27 @@
             "s1": 42,
             "s2": -30
           },
-          "note": "Score 93: panic past 40, panic bottom, buy in tranches"
+          "note": "Extreme stress (VIX 42): hold the 20%-35% defensive equity band per Risk Charter; treat 35/38/40 as observational only"
         }
       ],
       "axis_labels": {
-        "left": "VIX Panic Level",
+        "left": "VIX Level",
         "right": "Equity Drawdown",
-        "normal": "PANIC OPPORTUNITY",
-        "inverted": "COMPLACENT LOW-VOL"
+        "normal": "HIGH STRESS / DEFEND FIRST",
+        "inverted": "LOW-VOL COMPLACENCY"
       }
     },
     "tldr_a9": {
-      "hook": "VIX is the market's priced 30-day volatility ruler.",
-      "plain_intuition": "Out-of-the-money puts carry permanent premium, forming skew; VIX below 13 warns of greed, buy insurance; VIX above 35-40, buy broad core in tranches.",
-      "metaphor": "VIX is a typhoon alarm: loudest alarm, most absurd prices, biggest opportunity."
+      "hook": "VIX is the market's 30-day priced volatility ruler, not a dip-buying alarm.",
+      "plain_intuition": "OTM puts carry structural crash-hedge skew. Below VIX 13, curb leverage and review cheap hedges; above VIX 30 (or in backwardation), cut equity into the 20%-35% defensive band and wait for 5 consecutive trading days below 28 before scaling back in.",
+      "metaphor": "VIX is a typhoon wind warning: reinforce defenses at peak wind and rebuild only after the storm subsides."
     },
     "barbell_playbook": {
       "core_80": {
         "title": "80% Steady Compounding Core",
         "actions": [
           "Do not buy protection automatically below VIX 13; also check SPX implied-volatility percentile, term structure, and skew. When hedging is required, prefer puts expiring in 60 to 90 days and struck 5% to 10% out of the money, cap quarterly premium at 0.5% of net worth, and predefine roll and profit-taking rules",
-          "Treat VIX 35, 38, and 40 as three tranche triggers to be validated, not proven buy points. Cap each broad-market add at 5% of net worth and all three tranches at 15% combined, and enable the rule only after a pre-registered blind test discloses sample period, holding horizon, costs, hit rate, median return, worst drawdown, and sample size",
+          "Follow the sitewide Risk Charter strictly: once VIX > 30 or term structure inverts, de-lever into the 20%-35% defensive equity band and wait for 5 consecutive trading days with VIX < 28 and contango restored before scaling back in. Treat VIX 35, 38, and 40 strictly as observational markers pending out-of-sample tests—never exceed equity caps or add while volatility is still spiking.",
           "Before trading, verify VIX, option expiry, strike, delta, bid-ask spread, and settlement method, and combine equities, long puts, and short puts into one delta-adjusted exposure measure. Pause new positions when data are stale, spreads are too wide, or combined exposure exceeds its cap"
         ],
         "metrics_threshold": "Green: blind test passed, each add no higher than 5% of net worth, three tranches no higher than 15% combined, quarterly hedge premium no higher than 0.5%, and combined delta exposure within cap. Red: treating VIX as fear itself, claiming high win rates without a blind test, going all-in on one tranche, or trading before data and liquidity checks pass"
@@ -540,42 +540,42 @@
     "a9_checklist": [
       {
         "id": "m08_l04_c1",
-        "item": "Check VIX extreme zone",
-        "threshold": "<13 or >35"
+        "item": "Check VIX Risk Charter regime band",
+        "threshold": "<13 curb lev / >30 defend"
       },
       {
         "id": "m08_l04_c2",
-        "item": "Check term structure inversion",
-        "threshold": "Inverted dip-buying better"
+        "item": "Check term-structure inversion",
+        "threshold": "Backwardation = defend"
       },
       {
         "id": "m08_l04_c3",
-        "item": "Check out-of-the-money put skew premium",
-        "threshold": "High premium, rich sellers"
+        "item": "Check OTM put skew and hedge budget",
+        "threshold": "<=0.5% NAV per quarter"
       },
       {
         "id": "m08_l04_c4",
-        "item": "Set tranche dip-buying plan",
-        "threshold": "3 tranches, never all-in"
+        "item": "Verify hysteresis recovery gate",
+        "threshold": "5 straight days VIX < 28"
       }
     ],
     "pitfalls": [
       {
         "retail_trap": "Naked leverage and greed at ultra-low VIX",
-        "a9_lens": "Buy cheap insurance when panic is low"
+        "a9_lens": "Curb leverage and evaluate low-cost hedges"
       },
       {
-        "retail_trap": "Panic-selling everything when VIX maxes",
-        "a9_lens": "Above 38, buy broad index in tranches"
+        "retail_trap": "Blindly catching falling knives at VIX 35-40",
+        "a9_lens": "Hold 20%-35% defensive band above VIX 30; remember 2008"
       },
       {
-        "retail_trap": "Treating VIX as direction predictor",
-        "a9_lens": "It measures 30-day priced volatility, not directional prophecy"
+        "retail_trap": "Treating VIX as a guaranteed bottom signal",
+        "a9_lens": "Wait for 5 consecutive days below 28 before rebuilding"
       }
     ],
     "playable_case": {
       "title": "Panic Thermometer Simulation",
-      "codename": "Panic Bottom",
+      "codename": "Volatility Storm",
       "briefing": "Markets party, panic index sinks to extremes, everyone shouts eternal bull.",
       "initial_capital": 1000000,
       "rounds": [
@@ -658,31 +658,31 @@
             {
               "id": "A",
               "style": "core",
-              "label": "Buy broad core in tranches",
-              "detail": "Deploy pre-tested staged index buys (<=5% of net worth per tranche across 3 tranches) as VIX spikes past 42.",
-              "return_pct": 4.0,
-              "drawdown_pct": 4.0,
-              "feedback": "Panic bottom, buy in tranches",
+              "label": "Hold 20%-35% defensive band",
+              "detail": "With VIX past 42 and term structure inverted, hold the Risk Charter defensive equity band (20%-35%) instead of blindly catching falling knives.",
+              "return_pct": 2.5,
+              "drawdown_pct": 3.5,
+              "feedback": "Defending above VIX 30 avoided a 2008-style secondary crash.",
               "bias_tag": "Discipline"
             },
             {
               "id": "B",
               "style": "barbell",
-              "label": "Small put selling, panic rent",
-              "detail": "Sell small fully cash-secured OTM puts to harvest rich skew premiums without ever adding margin leverage.",
-              "return_pct": 11.0,
-              "drawdown_pct": 6.0,
-              "feedback": "High IV seller rent is fattest",
+              "label": "Tiny cash-secured OTM put within cap",
+              "detail": "Keep total equity exposure strictly inside the defensive cap while sizing a tiny fully cash-secured OTM put with a hard stop.",
+              "return_pct": -2.0,
+              "drawdown_pct": 4.5,
+              "feedback": "Persistent stress caused a small controlled dip, while strict caps preserved survival.",
               "bias_tag": "Asymmetric payoff"
             },
             {
               "id": "C",
               "style": "degen",
-              "label": "Panic-liquidate and exit",
-              "detail": "Capitulate and dump core holdings at VIX 42, locking in losses at peak panic.",
-              "return_pct": -10.0,
-              "drawdown_pct": 16.0,
-              "feedback": "Sold at peak panic",
+              "label": "Leverage up betting VIX 42 is the bottom",
+              "detail": "Break the Risk Charter and go all-in on margin at VIX 42 assuming panic guarantees an instant rebound, getting crushed in a secondary leg down.",
+              "return_pct": -22.0,
+              "drawdown_pct": 28.0,
+              "feedback": "Equities fell nearly 50% more after Oct 2008's VIX > 40; catching knives on margin is fatal.",
               "bias_tag": "Chasing / holding bias"
             }
           ]
@@ -690,7 +690,7 @@
         {
           "round": 3,
           "phase_label": "Round 3 - Panic Fades",
-          "situation": "VIX falls to 20, stocks repair, dip buyers sit on fat gains",
+          "situation": "VIX closes below 28 for 5 consecutive trading days (now 20) with contango restored",
           "signals": [
             {
               "label": "VIX",
@@ -712,59 +712,59 @@
             {
               "id": "A",
               "style": "core",
-              "label": "Hold core through repair",
-              "detail": "Hold broad-index tranches calmly as VIX cools to 20 and valuations recover from panic discounts.",
+              "label": "Scale back in after hysteresis clears",
+              "detail": "Once VIX stays below 28 for 5 straight trading days and contango returns, rebuild core equity in disciplined tranches.",
               "return_pct": 8.0,
-              "drawdown_pct": 5.0,
-              "feedback": "Panic bottom buys pay off",
+              "drawdown_pct": 4.0,
+              "feedback": "Waiting for volatility normalization captured recovery without secondary crash risk.",
               "bias_tag": "Discipline"
             },
             {
               "id": "B",
               "style": "barbell",
-              "label": "Take speculation profit into core",
-              "detail": "Close short puts at 50% max profit or 21 DTE and sweep realized gains into the 80% core.",
-              "return_pct": 16.0,
-              "drawdown_pct": 7.0,
-              "feedback": "Panic rent banked safely",
+              "label": "Bank hedges and rebuild within caps",
+              "detail": "Monetize defensive overlays as volatility cools and rotate proceeds into core broad equity strictly inside Risk Charter caps.",
+              "return_pct": 11.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Risk-gated recovery compounded cleanly once stress subsided.",
               "bias_tag": "Asymmetric payoff"
             },
             {
               "id": "C",
               "style": "degen",
-              "label": "Chase buying back after missing",
-              "detail": "Chase equities back at higher prices after panic-selling the trough, locking in a classic sell-low buy-high whipsaw.",
+              "label": "Dump crashed longs then chase recovery",
+              "detail": "Capitulate after breaching caps in the drawdown, then chase equities back at higher prices once calm returns.",
               "return_pct": -9.0,
               "drawdown_pct": 20.0,
-              "feedback": "Sell low, buy high, lose twice",
+              "feedback": "Ignoring regime rules produced classic sell-low buy-high whipsaw.",
               "bias_tag": "Chasing / holding bias"
             }
           ]
         }
       ],
       "reveal": {
-        "real_event": "1987 crash births skew; repeated VIX above 38 panic bottoms",
-        "lesson_summary": "Buy insurance at low panic, buy tranches at high panic; beats naked greed and panic selling.",
-        "historical_event": "1987 crash births skew; repeated VIX above 38 panic bottoms",
+        "real_event": "1987 Skew Birth & 2008 VIX Defense Discipline",
+        "lesson_summary": "Curb leverage below VIX 13, defend inside 20%-35% equity above VIX 30, and rebuild only after 5 straight days below 28.",
+        "historical_event": "1987 Skew Birth & 2008 VIX Defense Discipline",
         "period": "1987",
         "asset_focus": "SPX/broad ETF skew & VIX volatility regimes",
-        "what_actually_happened": "Buy insurance at low panic, buy tranches at high panic; beats naked greed and panic selling.",
+        "what_actually_happened": "Curb leverage below VIX 13, defend inside 20%-35% equity above VIX 30, and rebuild only after 5 straight days below 28.",
         "archetypes": {
           "core": {
-            "title": "VIX-Regime Gatekeeper",
-            "diagnosis": "You bought cheap puts below VIX 12, staged broad-index adds above VIX 42, and held calmly as volatility cooled to 20."
+            "title": "VIX-Regime Defense Keeper",
+            "diagnosis": "You evaluated hedges below VIX 12, respected the 20%-35% defensive cap above VIX 30/42, and scaled back in only after 5 consecutive days below 28."
           },
           "barbell": {
-            "title": "Barbell Strategist",
-            "diagnosis": "You paired low-vol hedges and straddles with high-vol staged index buys and cash-secured puts to harvest the full volatility cycle."
+            "title": "Disciplined Volatility Barbellist",
+            "diagnosis": "You paired capped low-vol hedges with strict defensive ceilings in extreme stress, expanding risk only once volatility normalized."
           },
           "degen": {
-            "title": "Sentiment-Driven Gambler",
-            "diagnosis": "Levering up at VIX 12, capitulating at VIX 42, and chasing back at VIX 20 inverted every volatility rule."
+            "title": "Regime-Blind Knife Catcher",
+            "diagnosis": "Levering up at VIX 12 and blindly buying on margin at VIX 42 violated every volatility regime safeguard."
           },
           "mixed": {
             "title": "Developing Vol-Regime Trader",
-            "diagnosis": "Your contrarian instincts are strong, though tranche pacing ran hot; cap each panic add at <=5% across three stages."
+            "diagnosis": "You understand volatility cycles; stick consistently to defending above VIX 30 and waiting for 5 consecutive days below 28 before scaling up."
           }
         }
       }
@@ -810,24 +810,24 @@
     "flashcards": [
       {
         "id": "m08_l04_fc1",
-        "front": "VIX below 13, everyone greedy?",
-        "back_answer": "Calm before storm; insurance cheapest",
-        "back_mnemonic": "Panic past forty, buy the bottom in tranches",
-        "back_action": "Buy put insurance early to guard core"
+        "front": "VIX drops below 13 amid wide complacency. What is the disciplined posture?",
+        "back_answer": "Curb leverage and evaluate low-cost OTM put protection within <=0.5% NAV quarterly budget.",
+        "back_mnemonic": "Defend above VIX 30; rebuild after 5 days below 28",
+        "back_action": "Avoid adding leverage; size hedges inside budget"
       },
       {
         "id": "m08_l04_fc2",
-        "front": "VIX spikes past 42, stampede selling?",
-        "back_answer": "Panic bottom; be greedy when others fear",
-        "back_mnemonic": "Panic past forty, buy the bottom in tranches",
-        "back_action": "Buy broad index in 3 tranches, never all-in"
+        "front": "VIX spikes past 30 or 40 in backwardation. Should you buy aggressively?",
+        "back_answer": "No. Equities fell nearly 50% more after Oct 2008's VIX > 40. Hold the 20%-35% defensive band and treat 35/38/40 as observational only.",
+        "back_mnemonic": "Defend above VIX 30; rebuild after 5 days below 28",
+        "back_action": "Defend first; rebuild only after 5 straight days below 28"
       },
       {
         "id": "m08_l04_fc3",
-        "front": "Why are out-of-the-money puts pricier than calls?",
-        "back_answer": "Institutions must buy crash insurance, creating the skew",
-        "back_mnemonic": "Panic past forty, buy the bottom in tranches",
-        "back_action": "At high premium, sellers collect rent with edge"
+        "front": "Why are OTM puts persistently pricier than equidistant OTM calls?",
+        "back_answer": "Structural institutional crash-hedge demand embeds negative crash skew into the volatility surface.",
+        "back_mnemonic": "Defend above VIX 30; rebuild after 5 days below 28",
+        "back_action": "Price hedges in calm regimes; keep any short puts fully cash-secured"
       }
     ],
     "comic_panel": {
