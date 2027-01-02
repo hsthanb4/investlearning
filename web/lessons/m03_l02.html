@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Financial Fraud Detection &amp; Beneish M-Score — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Financial Fraud Detection & Beneish M-Score (财务造假识别与 M-Score 模型) — Module 03 Lesson 02", "description": "Financial Fraud Detection & Beneish M-Score (财务造假识别与 M-Score 模型) — Fundamental Analysis & Valuation: Applies the eight-variable Beneish M-Score forensic accounting…", "url": "https://invest.payai.win/lessons/m03_l02", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Fundamental Analysis & Valuation", "description": "Builds three-statement reconciliation, five-factor DuPont decomposition, Beneish M-Score fraud screening, ROIC-WACC moat economics, two-stage DCF, and relative multiple frameworks.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Master the eight forensic ratios of the Beneish M-Score earnings-manipulation probability model and core balance-sheet red flags.", "Mastery Standard: Execute a rapid post-filing forensic audit and enforce hard veto rules against simultaneous high cash and high debt or abnormal receivables spikes.", "核心内容：掌握 Beneish M-Score 八维法务会计财务舞弊概率选择模型。", "掌握标准：能在企业年报发布后 10 分钟内完成造假风险排查，对触碰任一舞弊红线的上市公司执行一票否决，彻底杜绝本金归零风险。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 03: Fundamental Analysis & Valuation", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Financial Fraud Detection & Beneish M-Score", "item": "https://invest.payai.win/lessons/m03_l02"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么许多 A 股与海外造假公司（如康美药业、康得新）都呈现出“大存大贷”（账面躺着几十亿现金，却同时借入数十亿高息短期借款并承担数亿利息支出）的反常特征？作为法务会计与买方量化研究员，你应设计哪些跨表比率指标来自动化捕捉这种造假嫌疑？", "acceptedAnswer": {"@type": "Answer", "text": "[存贷双高本质悖论与量化监控指标设计] ： [1. 商业常识逻辑悖论] ：正常经营的理性企业追求资本配置效率。若账面真实拥有 100 亿充裕活期存款，断无理由同时向银行借入 80 亿年化利率 5%~7% 的短期借款，并每年白白承受数亿元的刚性财务费用净支出。 [2. 造假资金体外循环本质] ：所谓的“百亿账面存款”本质上是伪造的虚假银行对账单，或者该笔资金早已被控股股东私自作为违规质押担保而处于完全受限冻结状态；企业维持日常运营不得不依赖外部高息短贷续命，最终在债务到期无法偿付时谎言瞬间戳破。 [3. 量化自动化排雷指标设计] ： 利息收入率反常检验 ：$\\text{Implied Cash Return} =…"}}, {"@type": "Question", "name": "研发支出“资本化” vs “费用化”的主观裁量权如何被管理层用来粉饰当期财务报表？在 Beneish M-Score 模型中主要体现在哪个指数（AQI）？在分析现金流量表时，研发支出资本化如何人为美化经营现金流（CFO）而转嫁到投资现金流（CFI）？", "acceptedAnswer": {"@type": "Answer", "text": "[研发操纵会计魔术与现金流转嫁链] ： [1. 利润表层面的虚增利润] ：若将研发投入严格“费用化”，研发支出将全额计入当期研发费用，直接扣减当期营业利润与净利润；管理层通过主观判断技术具备“开发阶段可行性”，将巨额研发支出认定为“开发支出”进行“资本化”，该支出不计入利润表，而是变成资产负债表上的“无形资产”，从而人为虚增了数亿元的账面净利润。 [2. 在 Beneish M-Score 中映射为 AQI 恶化] ：AQI 度量的是企业非流动资产中除硬资产（固定资产净额 PP&E）之外的劣质资产比例： \\text{AQ} = 1 - \\frac{\\text{Current Assets} + \\text{Net PP\\&E}}{…"}}]}]}</script>
 </head>
 <body>
@@ -164,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
   <script>
     (function() {
       var cachedEnrich = null;

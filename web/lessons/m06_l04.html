@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Tail Risk (CVaR) &amp; High-Water-Mark Circuit Breakers — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Tail Risk (CVaR) & High-Water-Mark Circuit Breakers (尾部风险度量 (CVaR) 与回撤熔断) — Module 06 Lesson 04", "description": "Tail Risk (CVaR) & High-Water-Mark Circuit Breakers (尾部风险度量 (CVaR) 与回撤熔断) — Portfolio Theory & Risk Sizing: Contrasts Gaussian VaR against coherent Expected…", "url": "https://invest.payai.win/lessons/m06_l04", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Model power-law fat-tailed return distributions and derive Conditional Value at Risk (CVaR / Expected Shortfall) as a coherent tail measure.", "Mastery Standard: Demonstrate how Gaussian VaR severely understates crash risk and enforce automated tiered drawdown deleveraging thresholds.", "核心内容：掌握金融时序收益率的幂律肥尾分布特质。", "掌握标准：深刻理解正态分布假设在黑天鹅暴跌中低估尾部风险几十倍的致命缺陷；在回撤触及预警线时无条件机械执行压降仓位，阻断穿仓灾难。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 06: Portfolio Theory & Risk Sizing", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Tail Risk (CVaR) & High-Water-Mark Circuit Breakers", "item": "https://invest.payai.win/lessons/m06_l04"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "风险价值（VaR）的“黑天鹅盲区”与次可加性（Sub-additivity）公理失效：为什么阿茨纳（Artzner et al. 1999）将 VaR 斥为“非一致性风险度量指标”？请构造一个期权空头组合或极端肥尾组合，说明为什么在特定情况下两个低风险子组合合并后，整体组合的 VaR 竟然大于子组合 VaR 之和？为什么巴塞尔协议 III 强制采用 CVaR（Expected Shortfall）替代 VaR？", "acceptedAnswer": {"@type": "Answer", "text": "[一致性风险度量的次可加性（Sub-additivity）公理] ：在投资学第一性原理中，分散化投资（Diversification）绝不应该增加总风险：$\\rho(X + Y) \\le \\rho(X) + \\rho(Y)$。然而，VaR 仅仅是一个特定置信水平下的分位数切片（Quantile），不满足次可加性公理。 [期权空头反例推导] ： 假设有两种独立的巨灾债券 A 和 B。每种债券有 96% 的概率正常兑付产生小额收益，有 4% 的独立概率发生毁灭性违约损失 1 亿元。 对于 95% 置信水平的 VaR（$\\alpha = 5\\%$）：由于违约概率仅为 4%（$ 现在将两者等权组合为 $A + B$…"}}, {"@type": "Question", "name": "参数法正态 VaR 在 2008 / 2020 危机中的系统性穿仓：正态分布假设下，收益率偏离均值 6 个标准差（$6\\sigma$）的发生概率为数亿年一次。但在真实金融危机中，为何连续多日出现所谓的 $6\\sigma \\sim 8\\sigma$ 事件？肥尾柯西/帕累托分布如何彻底击穿参数法 VaR 的防线？", "acceptedAnswer": {"@type": "Answer", "text": "[高斯钟形曲线的指数级极速衰减（Thin Tails）] ：正态分布的概率密度函数以 $e^{-x^2 / 2\\sigma^2}$ 的超指数速率极速衰减。偏离均值 4 个标准差（$4\\sigma$）的日概率约为 $3.17 \\times 10^{-5}$（约 125 年一次）；偏离 6 个标准差（$6\\sigma$）的概率约为 $1 \\times 10^{-9}$（约 400 万年一次）；而偏离 8 个标准差的事件在宇宙诞生至今的时间里都不可能发生。 [真实金融市场的幂律肥尾现实（Power-law Fat Tails）] ：曼德博（Mandelbrot）与塔勒布（Taleb）证实，金融资产收益率服从具有长厚尾特性的帕累托或…"}}]}]}</script>
 </head>
 <body>
@@ -164,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
   <script>
     (function() {
       var cachedEnrich = null;

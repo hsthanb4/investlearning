@@ -26,8 +26,8 @@ CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://invest.payai.win"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20270101_v48"
-DOJO_VERSION = "20270101_v261"
+CSS_VERSION = "20270101_v49"
+DOJO_VERSION = "20270101_v262"
 
 # Only English deep-dive pages that are 1:1 topical matches with the same Chinese lesson ID
 # should emit bidirectional hreflang alternates. Module-level EN syntheses (m03_l01, m06_l01)

@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Cross-Sectional &amp; Time-Series Dual Momentum — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Cross-Sectional & Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Module 05 Lesson 05", "description": "Cross-Sectional & Time-Series Dual Momentum (截面动量与时序趋势双动量策略) — Quantitative Multi-Factor & StatArb: Constructs 12-1 cross-sectional momentum portfolios protected…", "url": "https://invest.payai.win/lessons/m05_l05", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Implement 12-1 cross-sectional momentum (CSMOM) excluding short-term reversal and diagnose momentum crash convexity in bear rebounds.", "Mastery Standard: Validate via backtest how pairing cross-sectional selection with an absolute time-series trend filter cuts maximum drawdown substantially.", "核心内容：掌握 12-1 剔除近期微观反转的横截面动量（CSMOM）算法。", "掌握标准：能够回测验证双动量复合轮动策略在大熊市中将最大回撤收窄 50% 以上、在牛市中充分享受领涨龙头复利溢价的平滑净值曲线。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 05: Quantitative Multi-Factor & StatArb", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Cross-Sectional & Time-Series Dual Momentum", "item": "https://invest.payai.win/lessons/m05_l05"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "截面动量（CSMOM）与时间序列动量（TSMOM）的源泉与构造差异：请从投资组合净敞口（Dollar Exposure）、Alpha 来源（相对排名溢价 vs 宏观趋势危机 Alpha）对比两种动量范式。为什么 TSMOM 在历次宏观金融危机中能展现强大的非线性正向对冲收益？", "acceptedAnswer": {"@type": "Answer", "text": "[敞口结构与约束维度的根本差异] ：截面动量（CSMOM，Jegadeesh & Titman）强制要求在每一时间切片上，多头头寸与空头头寸金额完全相等（Net Dollar Neutral = 0）。它剥离了全市场的宏观 Beta，仅押注“相对优胜劣汰”。而时间序列动量（TSMOM，Moskowitz et al.）完全打破了截面约束，对每只资产仅依据其自身的历史时间序列（如过去 12 个月累计回报）独立下注：上涨则做多，下跌则做空。因此 TSMOM 的组合净敞口（Net Beta）是随市场宏观趋势自由浮动的。 [危机 Alpha（Crisis Alpha）的非线性看跌期权保护] ：在宏观暴跌与系统性熊市中（如 2008…"}}, {"@type": "Question", "name": "动量崩盘（Momentum Crash）的期权特征与物理机制：Barroso & Santa-Clara (2015) 发现动量策略呈现显著的负偏度（Negative Skewness）与极端左尾崩盘风险。为什么在熊市触底、市场狂暴反弹阶段，做多前期赢家、做空前期输家的纯动量头寸会遭遇高达 50%~70% 的毁灭性单边回撤？从做空低价垃圾股的隐含空头看涨期权（Short Call Option）结构推导。", "acceptedAnswer": {"@type": "Answer", "text": "[做空低价困境股的隐含空头看涨期权（Short Call）物理剖析] ：在经历过漫长深幅熊市后，前期跌幅最惨烈的败者组合（Losers）通常股价极低（如变成几美元的仙股）、资产负债率爆表、濒临破产边缘。根据默顿（Merton 1974）结构化信用风险模型，高负债困境企业的股权本质是企业总资产价值上的欧式看涨期权（Call Option），行权价为债务面值。在熊市底部，该期权处于深度虚值（Deep OTM），其期权 Delta 极小，但其隐含 Gamma 极其惊人。 [反转时刻的 Gamma 凸性核爆] ：当宏观经济见底、央行启动天量降息与流动性救市时，极度折价的垃圾股破产概率骤降，深度虚值看涨期权瞬间被拉入平值甚至实值…"}}]}]}</script>
 </head>
 <body>
@@ -164,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
   <script>
     (function() {
       var cachedEnrich = null;

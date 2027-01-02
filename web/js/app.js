@@ -189,7 +189,7 @@ class InvestLearningApp {
     if (this._legacyScriptPromise) return this._legacyScriptPromise;
     this._legacyScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "js/data-curriculum.js?v=20270101_v261";
+      s.src = "js/data-curriculum.js?v=20270101_v262";
       s.onload = () => {
         if (typeof CURRICULUM_DATA !== "undefined" && Array.isArray(CURRICULUM_DATA)) {
           this._hydrateFromLegacyGlobal(CURRICULUM_DATA);
@@ -216,7 +216,7 @@ class InvestLearningApp {
       return this.curriculumIndex;
     }
     try {
-      const res = await fetch("data/curriculum-index.json?v=20270101_v261");
+      const res = await fetch("data/curriculum-index.json?v=20270101_v262");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       this.curriculumIndex = await res.json();
       return this.curriculumIndex;
@@ -238,7 +238,7 @@ class InvestLearningApp {
       try {
         const chunkPath = meta.chunk || `data/${meta.id}.json`;
         const sep = chunkPath.includes("?") ? "&" : "?";
-        const res = await fetch(`${chunkPath}${sep}v=20270101_v261`);
+        const res = await fetch(`${chunkPath}${sep}v=20270101_v262`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const fullMod = await res.json();
         this._moduleCache.set(modIdx, fullMod);
@@ -512,79 +512,133 @@ class InvestLearningApp {
   // ==========================================
   // Universal Position Sizing & Real-Time Risk Engine
   // ==========================================
-  calcPositionSizing() {
-    const eq = Math.max(0, parseFloat(document.getElementById("calcAccountEquity")?.value || 100000));
-    const rPct = Math.max(0.1, parseFloat(document.getElementById("calcRiskPct")?.value || 1.5));
-    const pEntry = Math.max(0.01, parseFloat(document.getElementById("calcEntryPrice")?.value || 25.0));
-    const pStop = Math.max(0, parseFloat(document.getElementById("calcStopPrice")?.value || 23.5));
-    const maxSinglePct = Math.max(1, Math.min(100, parseFloat(document.getElementById("calcMaxSinglePct")?.value || 15.0)));
-    const feePct = Math.max(0, parseFloat(document.getElementById("calcFeePct")?.value || 0.10));
+  static computeLongPositionSizing({ eq, rPct, pEntry, pStop, maxSinglePct = 15.0, feePct = 0.10 }) {
+    if (!Number.isFinite(eq) || eq <= 0) {
+      return { ok: false, error: "账户总资金必须大于 0。" };
+    }
+    if (!Number.isFinite(rPct) || rPct <= 0 || rPct > 10) {
+      return { ok: false, error: "单笔风险比例须在 0%–10% 之间（全站总纲建议 ≤ 1.5%）。" };
+    }
+    if (!Number.isFinite(pEntry) || pEntry <= 0) {
+      return { ok: false, error: "计划买入价必须大于 0。" };
+    }
+    if (!Number.isFinite(pStop) || pStop < 0) {
+      return { ok: false, error: "技术止损价不能为负数。" };
+    }
+    if (pStop >= pEntry) {
+      return { ok: false, error: "做多模式下技术止损价必须严格低于计划买入价（当前止损价 ≥ 买入价，已拦截计算）。" };
+    }
+    if (!Number.isFinite(maxSinglePct) || maxSinglePct <= 0 || maxSinglePct > 100) {
+      return { ok: false, error: "单票仓位上限须在 1%–100% 之间（全站总纲默认 ≤ 15%）。" };
+    }
+    if (!Number.isFinite(feePct) || feePct < 0 || feePct > 10) {
+      return { ok: false, error: "双边费率须在 0%–10% 之间。" };
+    }
 
     const riskAmt = eq * (rPct / 100.0);
     const maxSingleAmt = eq * (maxSinglePct / 100.0);
-    const deltaP = Math.abs(pEntry - pStop);
-    const pctLoss = pEntry > 0 ? (deltaP / pEntry) * 100.0 : 0;
-    // Include estimated round-trip friction cost per share when computing risk-constrained shares
+    const deltaP = pEntry - pStop;
+    const pctLoss = (deltaP / pEntry) * 100.0;
     const feePerShare = pEntry * (feePct / 100.0);
     const effRiskPerShare = deltaP + feePerShare;
 
-    let rawSharesByRisk = 0;
-    if (effRiskPerShare > 0.001) {
-      rawSharesByRisk = Math.floor(riskAmt / effRiskPerShare);
-    }
+    const rawSharesByRisk = effRiskPerShare > 1e-9 ? Math.floor(riskAmt / effRiskPerShare) : 0;
     const maxSharesByCap = Math.floor(maxSingleAmt / pEntry);
     const cappedBySingleLimit = rawSharesByRisk > maxSharesByCap;
     const allowedRawShares = Math.min(rawSharesByRisk, maxSharesByCap);
-    // A-share 100-share lot floor rounding
     const lots = Math.floor(allowedRawShares / 100);
     const shares = lots * 100;
     const notional = shares * pEntry;
-    const posRatio = eq > 0 ? (notional / eq) * 100.0 : 0;
+    const posRatio = (notional / eq) * 100.0;
     const estFee = notional * (feePct / 100.0);
     const actualRiskAmt = shares * deltaP + estFee;
-    const actualRiskPct = eq > 0 ? (actualRiskAmt / eq) * 100.0 : 0;
-    // Overnight gap-through stress scenario (e.g., extra -3% gap past stop price)
+    const actualRiskPct = (actualRiskAmt / eq) * 100.0;
     const gapLossAmt = shares * (deltaP + pEntry * 0.03) + estFee;
-    const gapLossPct = eq > 0 ? (gapLossAmt / eq) * 100.0 : 0;
+    const gapLossPct = (gapLossAmt / eq) * 100.0;
 
-    const r1 = pEntry + deltaP;
-    const r2 = pEntry + 2.0 * deltaP;
-    const r3 = pEntry + 3.0 * deltaP;
+    return {
+      ok: true,
+      deltaP,
+      pctLoss,
+      rawSharesByRisk,
+      maxSharesByCap,
+      cappedBySingleLimit,
+      allowedRawShares,
+      lots,
+      shares,
+      notional,
+      posRatio,
+      estFee,
+      actualRiskAmt,
+      actualRiskPct,
+      gapLossAmt,
+      gapLossPct,
+      r1: pEntry + deltaP,
+      r2: pEntry + 2.0 * deltaP,
+      r3: pEntry + 3.0 * deltaP,
+    };
+  }
 
+  calcPositionSizing() {
+    const readNum = (id, fallback) => {
+      const el = document.getElementById(id);
+      if (!el) return fallback;
+      const rawVal = String(el.value ?? "").trim();
+      return rawVal === "" ? Number.NaN : Number(rawVal);
+    };
+    const eq = readNum("calcAccountEquity", 100000);
+    const rPct = readNum("calcRiskPct", 1.5);
+    const pEntry = readNum("calcEntryPrice", 25.0);
+    const pStop = readNum("calcStopPrice", 23.5);
+    const maxSinglePct = readNum("calcMaxSinglePct", 15.0);
+    const feePct = readNum("calcFeePct", 0.10);
+
+    const res = InvestLearningApp.computeLongPositionSizing({ eq, rPct, pEntry, pStop, maxSinglePct, feePct });
     const riskBadge = document.getElementById("sizingRiskBadge");
-    if (riskBadge) {
-      riskBadge.textContent = `实测止损风险: ¥${Math.round(actualRiskAmt).toLocaleString("en-US")} (${actualRiskPct.toFixed(2)}%${cappedBySingleLimit ? ` · 已触单票${maxSinglePct}%封顶` : ""})`;
-    }
-
     const elDeltaP = document.getElementById("sizingDeltaP");
-    if (elDeltaP) elDeltaP.textContent = `¥${deltaP.toFixed(2)}`;
-
     const elDeltaPSub = document.getElementById("sizingDeltaPSub");
-    if (elDeltaPSub) elDeltaPSub.textContent = `止损 -${pctLoss.toFixed(1)}% · 预估双边费 ¥${estFee.toFixed(1)}`;
-
     const elShares = document.getElementById("sizingShares");
-    if (elShares) elShares.textContent = `${shares.toLocaleString()} 股 (${lots.toLocaleString()} 手)`;
-
     const elLotText = document.getElementById("sizingLotText");
-    if (elLotText) {
-      elLotText.textContent = cappedBySingleLimit
-        ? `按单票上限 ≤${maxSinglePct}% 封顶并按 100 股向下取整`
-        : `按 A 股 100 股(1手)向下取整（理论 ${allowedRawShares.toLocaleString()} 股）`;
-    }
-
     const elNotional = document.getElementById("sizingNotional");
-    if (elNotional) elNotional.textContent = `¥${notional.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-
     const elPosRatio = document.getElementById("sizingPosRatio");
-    if (elPosRatio) elPosRatio.textContent = `占净值 ${posRatio.toFixed(1)}%（上限 ${maxSinglePct}%）`;
-
     const elTargets = document.getElementById("sizingTargets");
-    if (elTargets) elTargets.textContent = `¥${r1.toFixed(2)} / ¥${r2.toFixed(2)} / ¥${r3.toFixed(2)}`;
-
     const elGapWarn = document.getElementById("sizingGapWarning");
-    if (elGapWarn) {
-      elGapWarn.textContent = `⚠️ 跳空穿透警示：若次日跳空低开额外跌穿止损 3%（A股 T+1/跌停无法保证按止损价成交），实际亏损将扩大至约 ¥${Math.round(gapLossAmt).toLocaleString("en-US")}（占净值 ${gapLossPct.toFixed(2)}%）。`;
+
+    if (!res.ok) {
+      if (riskBadge) riskBadge.textContent = "❌ 参数校验失败（已拦截）";
+      if (elDeltaP) elDeltaP.textContent = "--";
+      if (elDeltaPSub) elDeltaPSub.textContent = "止损价须严格低于买入价";
+      if (elShares) elShares.textContent = "0 股 (0 手)";
+      if (elLotText) elLotText.textContent = "已拒绝计算，请修正输入参数";
+      if (elNotional) elNotional.textContent = "¥0";
+      if (elPosRatio) elPosRatio.textContent = "--";
+      if (elTargets) elTargets.textContent = "--";
+      if (elGapWarn) {
+        elGapWarn.textContent = `❌ 输入错误：${res.error}`;
+        elGapWarn.style.color = "var(--status-crimson, #b91c1c)";
+      }
+      return res;
     }
+
+    if (riskBadge) {
+      riskBadge.textContent = `预估止损风险: ¥${Math.round(res.actualRiskAmt).toLocaleString("en-US")} (${res.actualRiskPct.toFixed(2)}%${res.cappedBySingleLimit ? ` · 已触单票${maxSinglePct}%封顶` : ""})`;
+    }
+    if (elDeltaP) elDeltaP.textContent = `¥${res.deltaP.toFixed(2)}`;
+    if (elDeltaPSub) elDeltaPSub.textContent = `止损 -${res.pctLoss.toFixed(1)}% · 预估双边费 ¥${res.estFee.toFixed(1)}`;
+    if (elShares) elShares.textContent = `${res.shares.toLocaleString()} 股 (${res.lots.toLocaleString()} 手)`;
+    if (elLotText) {
+      elLotText.textContent = res.cappedBySingleLimit
+        ? `按单票上限 ≤${maxSinglePct}% 封顶并按 100 股向下取整`
+        : `按 A 股 100 股(1手)向下取整（理论 ${res.allowedRawShares.toLocaleString()} 股）`;
+    }
+    if (elNotional) elNotional.textContent = `¥${res.notional.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+    if (elPosRatio) elPosRatio.textContent = `占净值 ${res.posRatio.toFixed(1)}%（上限 ${maxSinglePct}%）`;
+    if (elTargets) elTargets.textContent = `¥${res.r1.toFixed(2)} / ¥${res.r2.toFixed(2)} / ¥${res.r3.toFixed(2)}`;
+    if (elGapWarn) {
+      elGapWarn.style.color = "var(--text-muted)";
+      elGapWarn.textContent = `⚠️ 跳空穿透警示：若次日跳空低开额外跌穿止损 3%（A股 T+1/跌停无法保证按止损价成交），实际亏损将扩大至约 ¥${Math.round(res.gapLossAmt).toLocaleString("en-US")}（占净值 ${res.gapLossPct.toFixed(2)}%）。`;
+    }
+    return res;
   }
 
   injectUniversalSizingTool(containerEl) {
@@ -597,7 +651,7 @@ class InvestLearningApp {
     tool.innerHTML = `
       <div style="font-size:0.8rem; font-weight:700; color:var(--accent); margin-top:14px; margin-bottom:10px; padding-top:12px; border-top:1px solid var(--border-primary); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <span>以损定量仓位计算器（服从全站总纲：单笔风险 + 单票上限 + 费率 + A股按手取整）</span>
-        <span class="live-status-pill" id="sizingRiskBadge">实测止损风险: ¥915</span>
+        <span class="live-status-pill" id="sizingRiskBadge">预估止损风险: ¥915</span>
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(125px, 1fr)); gap:10px; margin-bottom:12px;">
         <div>
