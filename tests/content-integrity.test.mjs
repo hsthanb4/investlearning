@@ -209,6 +209,14 @@ test("3. Debunked factual errors, stale snapshots, and fabricated stats gate", (
   assert.ok(!/4200\s*\/\s*25000|\+16\.8%\s*的年化/.test(m08l02), "m08_l02 must remove linear annualization +16.8% extrapolation");
   const m06l05 = JSON.stringify(byId.m06_l05);
   assert.ok(!/硬性锁定为\s*\$?0\\?%/.test(m06l05) && !/暴增\s*100%/.test(m06l05), "m06_l05 must remove 0%-lock and 100%-300% hype");
+  assert.ok(!m06l05.includes("最多损失一点利息"), "m06_l05 must never claim 90/10 barbell only loses a little interest");
+  assert.ok(!/50x|100x|\+∞%|翻\s*50\s*倍|完美无瑕/.test(m06l05), "m06_l05 must remove 50x/100x/+∞%/翻50倍/完美无瑕 hype");
+  const m02l02Obj = JSON.stringify([byId.m02_l02.objectives, byId.m02_l02.objectives_en]);
+  assert.ok(!/20%/.test(m02l02Obj) && /15%/.test(m02l02Obj), "m02_l02 objectives must align single-stock cap to 15%");
+  const m06l03Obj = JSON.stringify([byId.m06_l03.objectives, byId.m06_l03.objectives_en]);
+  assert.ok(!/固定\s*2%|95%\s*以上/.test(m06l03Obj) && /1\.5%/.test(m06l03Obj), "m06_l03 objectives must align per-trade risk cap to 1.5% and drop unsourced 95%+");
+  const m03l05Pg = JSON.stringify(byId.m03_l05.practical_guide);
+  assert.ok(!/-54\.2%|\+135%/.test(m03l05Pg), "m03_l05 practical_guide must remove unsourced anonymous -54.2%/+135%");
   // Zero leftover batch-replacement artifacts anywhere across all 46 lessons
   for (const l of lessons) {
     const rawL = JSON.stringify(l);

@@ -7,7 +7,7 @@
   "use strict";
 
   const STORAGE_KEY = "investlearning_a9_dojo_v1";
-  const ENRICH_CACHE_V = "20270101_v262";
+  const ENRICH_CACHE_V = "20270101_v263";
   const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
 
   function hashString32(str) {

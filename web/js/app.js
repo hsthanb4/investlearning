@@ -189,7 +189,7 @@ class InvestLearningApp {
     if (this._legacyScriptPromise) return this._legacyScriptPromise;
     this._legacyScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "js/data-curriculum.js?v=20270101_v262";
+      s.src = "js/data-curriculum.js?v=20270101_v263";
       s.onload = () => {
         if (typeof CURRICULUM_DATA !== "undefined" && Array.isArray(CURRICULUM_DATA)) {
           this._hydrateFromLegacyGlobal(CURRICULUM_DATA);
@@ -216,7 +216,7 @@ class InvestLearningApp {
       return this.curriculumIndex;
     }
     try {
-      const res = await fetch("data/curriculum-index.json?v=20270101_v262");
+      const res = await fetch("data/curriculum-index.json?v=20270101_v263");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       this.curriculumIndex = await res.json();
       return this.curriculumIndex;
@@ -238,7 +238,7 @@ class InvestLearningApp {
       try {
         const chunkPath = meta.chunk || `data/${meta.id}.json`;
         const sep = chunkPath.includes("?") ? "&" : "?";
-        const res = await fetch(`${chunkPath}${sep}v=20270101_v262`);
+        const res = await fetch(`${chunkPath}${sep}v=20270101_v263`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const fullMod = await res.json();
         this._moduleCache.set(modIdx, fullMod);
@@ -523,7 +523,7 @@ class InvestLearningApp {
       return { ok: false, error: "计划买入价必须大于 0。" };
     }
     if (!Number.isFinite(pStop) || pStop < 0) {
-      return { ok: false, error: "技术止损价不能为负数。" };
+      return { ok: false, error: "技术止损价须为非负有效数字。" };
     }
     if (pStop >= pEntry) {
       return { ok: false, error: "做多模式下技术止损价必须严格低于计划买入价（当前止损价 ≥ 买入价，已拦截计算）。" };

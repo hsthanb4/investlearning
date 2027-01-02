@@ -29,9 +29,9 @@
   <meta name="twitter:image:alt" content="Backtest Lookahead &amp; Survivorship Bias Audits — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v49">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v262">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v262">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v50">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v263">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v263">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Backtest Lookahead & Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — Module 10 Lesson 01", "description": "Backtest Lookahead & Survivorship Bias Audits (回测前视偏差与幸存者偏差审计) — System Architecture & Execution Engineering: Builds static AST scanners for future-peeking code…", "url": "https://invest.payai.win/lessons/m10_l01", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Identify the three fatal backtesting biases—lookahead bias, survivorship bias, and multiple-testing overfitting (Deflated Sharpe Ratio).", "Mastery Standard: Audit backtest pipelines to guarantee decision timestamps strictly lag publication timestamps and pass automated AST leakage checks.", "核心内容：深刻理解量化回测三大致命陷阱（前视未来函数、幸存者偏差、过拟合 Snooping Bias）。", "掌握标准：能够独立审计策略回测管道的时间戳因果严谨性，确保所有特征信号时间戳 t_decision 严格滞后于数据可获取时间戳 t_publish，杜绝纸上富贵。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 10: System Architecture & Execution Engineering", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Backtest Lookahead & Survivorship Bias Audits", "item": "https://invest.payai.win/lessons/m10_l01"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "某研究员构建了一个双均线策略（MA5 与 MA20），每日收盘后计算金叉并在“当日收盘价”挂单成交。为什么这在真实的交易所交易机制下属于事实上的“前视偏差”？在工程上应如何设计规范的数据时序流？", "acceptedAnswer": {"@type": "Answer", "text": "[收盘价物理生成的时延不可逆性] ：交易所撮合机制中，“当日收盘价（Close）”是在 15:00 收盘集合竞价结束最后一秒由撮合主机产出的确定性结果。策略必须在 15:00 拿到收盘价后才能计算 MA 均线并确认金叉。此时当日连续交易通道已完全关闭，物理上绝不可能以该收盘价挂单成交。 [生产环境工程架构规范] ： 次日开盘撮合架构（T+1 Open） ：每日 15:00 盘后离线计算金叉信号并风控归档，在 T+1 日 09:25 集合竞价或 09:30 开盘以真实滑点撮合成交； 尾盘近收盘切片撮合（MOC / TWAP） ：提前至 14:55:00 截断前 3 小时 55 分钟的行情快照计算信号，并在最后 5…"}}, {"@type": "Question", "name": "为什么直接读取当前最新的“沪深300成分股”对过去10年进行因子回测会产生严重的幸存者偏差？请推导这种偏差对多头超额收益（Alpha）和组合最大回撤（Max Drawdown）的扭曲方向，并说明生产环境中如何构建真正的点截面（Point-in-Time Universe）数据池？", "acceptedAnswer": {"@type": "Answer", "text": "[幸存者偏差的微观机制] ：历史上曾入选沪深 300 但随后因造假暴雷、连续亏损而退市的公司（如乐视网、康得新、康美药业等），在今天已被剔除出成分股。若直接读取今天的成分股列表回测过去 10 年，相当于回溯性赋予历史标的“先验绝对不会暴雷退市”的作弊光环。 [统计指标的系统性扭曲方向] ： 多头 Alpha 虚高 ：那些在真实历史中动辄暴跌 90% 并退市归零的样本被完全蒸发，策略年化收益率通常被人为系统性虚增 3%~8%； 最大回撤严重低估 ：真实持仓遭遇暴雷个股跌停无法出逃的极端回撤在回测中完全隐形，使风险评价严重失真。 [Point-in-Time Universe 生产数据湖架构] ：数据库建立严格的历史成分股进出快照表（…"}}]}]}</script>
 </head>
 <body>
@@ -165,8 +165,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20270101_v262"></script>
-  <script src="../js/a9-dojo-v2.js?v=20270101_v262"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v263"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v263"></script>
   <script>
     (function() {
       var cachedEnrich = null;
