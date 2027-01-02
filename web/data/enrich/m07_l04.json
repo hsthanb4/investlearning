@@ -195,7 +195,7 @@
           {
             "id": "C",
             "style": "degen",
-            "label": "选A重仓，觉得稳赚不赔",
+            "label": "选A重仓，迷信高胜率不会大亏",
             "detail": "被90%表面高胜率诱惑重仓系统A，忽视0.1倍微赔率导致期望近零，一亏全吐。",
             "return_pct": -14.0,
             "drawdown_pct": 20.0,
@@ -338,10 +338,10 @@
       "id": "m07_l04_q1",
       "scenario": "胜率40%赔率3倍，期望E约多少？",
       "options": [
-        "-0.6R",
-        "0.6R",
-        "1.2R",
-        "0R"
+        "胜率不足五成因此期望约为 -0.6R 必亏",
+        "+0.6R",
+        "胜率乘以赔率得到期望约为 +1.2R 暴利",
+        "盈亏概率相互抵消后期望恰好等于 0R"
       ],
       "correct_index": 1,
       "explanation": "E=0.4×3-0.6=0.6R，过0.20门槛"
@@ -350,10 +350,10 @@
       "id": "m07_l04_q2",
       "scenario": "赌场老板不猜红黑靠什么赚钱？",
       "options": [
-        "内幕",
-        "大数定律概率优势",
-        "运气",
-        "预测"
+        "暗箱操控结果",
+        "大数定律下的长期正期望",
+        "依赖高峰期客流集中带来的短期手气波动",
+        "靠高薪分析师精准预测下一把红黑落点"
       ],
       "correct_index": 1,
       "explanation": "微弱优势重复一万次成概率税"
@@ -362,10 +362,10 @@
       "id": "m07_l04_q3",
       "scenario": "正期望系统连亏4笔该怎么做？",
       "options": [
-        "推翻系统",
-        "加倍翻本",
-        "坚持到大样本评估",
-        "换玄学"
+        "立刻推翻换新系统",
+        "立刻翻倍加仓翻本",
+        "维持小仓纪律坚持至大样本统计复核",
+        "改用主观盘感择时"
       ],
       "correct_index": 2,
       "explanation": "连亏是正常方差，样本够再评"
@@ -765,10 +765,10 @@
         "id": "m07_l04_q1",
         "scenario": "With a 40% win rate and a 3:1 reward-to-risk ratio, what is the trade expectancy (E)?",
         "options": [
-          "-0.6R",
-          "0.6R",
-          "1.2R",
-          "0R"
+          "Sub-50% win rate gives roughly -0.6R expectancy",
+          "+0.6R",
+          "Multiplying win rate by payoff gives +1.2R",
+          "Win and loss frequencies offset to exactly 0R"
         ],
         "correct_index": 1,
         "explanation": "E = 0.4 x 3 - 0.6 = 0.6R, clearing the 0.20 threshold."
@@ -777,10 +777,10 @@
         "id": "m07_l04_q2",
         "scenario": "Casinos never predict whether the next spin is red or black. Where does their steady profit come from?",
         "options": [
-          "Insider information",
-          "Law of large numbers probability edge",
-          "Luck",
-          "Prediction"
+          "Rigging each spin",
+          "Positive expectancy under law of large numbers",
+          "Short-run lucky streaks during busy weekend traffic",
+          "Hiring analysts to predict the next roulette color"
         ],
         "correct_index": 1,
         "explanation": "A small edge repeated ten thousand times becomes probability tax."
@@ -789,10 +789,10 @@
         "id": "m07_l04_q3",
         "scenario": "A verified positive-expectancy system suffers four straight losses. What should you do?",
         "options": [
-          "Demolish the system",
-          "Double down to recover",
-          "Persist to large-sample judgment",
-          "Switch to mysticism"
+          "Scrap rules now",
+          "Double bet size",
+          "Hold strict small sizing through large-sample review",
+          "Trade by gut feel"
         ],
         "correct_index": 2,
         "explanation": "Streaks are normal variance; judge with enough samples."

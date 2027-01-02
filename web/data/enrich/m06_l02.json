@@ -233,9 +233,9 @@
             "style": "barbell",
             "label": "尾部对冲兑现后加仓",
             "detail": "股灾中兑现尾部对冲盈利，分批增配被砸出深坑的权益资产，反脆弱修复净值。",
-            "return_pct": 7.0,
-            "drawdown_pct": 5.0,
-            "feedback": "对冲赚钱，逆势布局赔率。"
+            "return_pct": -3.5,
+            "drawdown_pct": 5.8,
+            "feedback": "加息冲击下股债相关性短时转正，风险平价降杠杆后仍回撤 -3.5%；这提醒我们任何策略在体制突变期都会亏损，核心是控住深度。"
           },
           {
             "id": "C",
@@ -332,22 +332,22 @@
       "id": "m06_l02_q1",
       "scenario": "60/40组合中股票风险占比约多少？",
       "options": [
-        "60%",
-        "40%",
-        "约90%",
-        "20%"
+        "约占 60% 风险",
+        "约占 40% 风险",
+        "超过 90%（零相关假设下约 97.8%）",
+        "降至约 20% 风险"
       ],
       "correct_index": 2,
-      "explanation": "股票波动四倍于债券，风险被股票绑架。"
+      "explanation": "由于股票波动率约是国债的 4 倍，在 60/40 组合中股票风险贡献超过 90%（零相关假设下高达约 97.8%），呈现伪分散。"
     },
     {
       "id": "m06_l02_q2",
       "scenario": "风险平价要求相等的是什么？",
       "options": [
-        "资金占比",
-        "风险贡献",
-        "收益率",
-        "持仓数量"
+        "每一类大类资产投入的本金金额严格相等",
+        "各类资产风险贡献相等",
+        "每一类资产的历史年化预期收益率相等",
+        "每个资产篮子内部持有的证券只数相同"
       ],
       "correct_index": 1,
       "explanation": "分配对象是风险，不是资金。"
@@ -356,10 +356,10 @@
       "id": "m06_l02_q3",
       "scenario": "债券波动突然翻倍应如何调整？",
       "options": [
-        "加仓债券",
-        "不变",
-        "降债券风险预算",
-        "清仓股票"
+        "趁机加仓债券",
+        "维持原权重不变避免额外交易滑点与税费",
+        "下调债券权重守住风险预算",
+        "立刻清仓全部股票并将资金全数转入债券"
       ],
       "correct_index": 2,
       "explanation": "波动变了，风险贡献须重算配平。"
@@ -654,9 +654,9 @@
               "style": "barbell",
               "label": "Cash in tail hedge, then add",
               "detail": "Monetize tail hedges into the panic and scale into discounted equities to accelerate recovery.",
-              "return_pct": 7.0,
-              "drawdown_pct": 5.0,
-              "feedback": "Hedge paid; contrarian odds deployed"
+              "return_pct": -3.5,
+              "drawdown_pct": 5.8,
+              "feedback": "Rate shocks briefly pushed stock-bond correlation positive, causing a -3.5% dip even after de-risking—no model is immune to regime shifts."
             },
             {
               "id": "C",
@@ -753,22 +753,22 @@
         "id": "m06_l02_q1",
         "scenario": "In a classic 60/40 stock-bond portfolio, roughly what share of total risk comes from equities?",
         "options": [
-          "60%",
-          "40%",
-          "About 90%",
-          "20%"
+          "Roughly 60% risk",
+          "Roughly 40% risk",
+          "Over 90% (~97.8% under zero correlation)",
+          "Around 20% risk"
         ],
         "correct_index": 2,
-        "explanation": "Stocks swing four times bonds, so stocks hijack risk."
+        "explanation": "Because equity volatility is roughly 4x sovereign bonds, equities drive over 90% of 60/40 portfolio risk (~97.8% under zero correlation)."
       },
       {
         "id": "m06_l02_q2",
         "scenario": "What does a Risk Parity portfolio equalize across asset classes?",
         "options": [
-          "Capital weights",
-          "Risk contributions",
-          "Returns",
-          "Number of holdings"
+          "Equal dollar capital allocated to each asset class",
+          "Equal risk contributions",
+          "Identical historical annualized return across sleeves",
+          "Equal number of individual tickers inside each sleeve"
         ],
         "correct_index": 1,
         "explanation": "You allocate risk, not money."
@@ -777,10 +777,10 @@
         "id": "m06_l02_q3",
         "scenario": "Bond volatility suddenly doubles. Adjust how?",
         "options": [
-          "Add bonds",
-          "Change nothing",
-          "Cut bond risk budget",
-          "Sell all stocks"
+          "Add more bonds",
+          "Leave weights unchanged to avoid rebalancing turnover costs",
+          "Cut bond weight to preserve risk budget",
+          "Liquidate all equities and move 100% into bonds"
         ],
         "correct_index": 2,
         "explanation": "Volatility changed, so risk contributions must be rebalanced."

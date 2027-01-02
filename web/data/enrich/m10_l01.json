@@ -332,10 +332,10 @@
       "id": "m10_l01_q1",
       "scenario": "一季报期末三月三十一，何时能用？",
       "options": [
-        "四月一日",
+        "报告期末次日四月一日即可写入因子信号",
         "真实披露日后",
-        "期末当天",
-        "随便哪天"
+        "三月三十一日收盘结算当天即可截面打分",
+        "历史回测只需对齐季度标签具体哪天无所谓"
       ],
       "correct_index": 1,
       "explanation": "披露前用就是偷看未来二十四天。"
@@ -344,10 +344,10 @@
       "id": "m10_l01_q2",
       "scenario": "只测今天还上市的股票叫什么？",
       "options": [
-        "前视偏差",
-        "幸存者偏差",
-        "滑点",
-        "复权"
+        "前视未来偏差",
+        "幸存者偏差（遗漏退市股）",
+        "大单吃穿盘口买一卖一导致的冲击滑点偏差",
+        "未处理送转分红缺口导致的价格复权偏差"
       ],
       "correct_index": 1,
       "explanation": "删掉退市输家，收益被虚增。"
@@ -356,10 +356,10 @@
       "id": "m10_l01_q3",
       "scenario": "信号生成后何时撮合更真实？",
       "options": [
-        "同一瞬间",
-        "滞后一拍",
-        "提前一天",
-        "收盘后改"
+        "同一根K线收盘成交",
+        "严格滞后一拍按次期开盘或均价撮合",
+        "提前一天抢先挂单",
+        "盘后微调最优价"
       ],
       "correct_index": 1,
       "explanation": "决策必须晚于数据发布，滞后一拍。"
@@ -753,10 +753,10 @@
         "id": "m10_l01_q1",
         "scenario": "Quarter ends March 31. When can earnings be used?",
         "options": [
-          "April 1",
-          "After true publication",
-          "On period-end day",
-          "Any day"
+          "April 1 right after quarter-end cutoff date",
+          "After filing date",
+          "March 31 closing bell once the quarter ends",
+          "Any date in the quarter once labels align"
         ],
         "correct_index": 1,
         "explanation": "Using them earlier peeks 24 days ahead."
@@ -765,10 +765,10 @@
         "id": "m10_l01_q2",
         "scenario": "What statistical bias arises when a backtest only includes stocks still listed today?",
         "options": [
-          "Lookahead bias",
-          "Survivorship bias",
-          "Slippage",
-          "Adjustment"
+          "Look-ahead bias",
+          "Survivorship bias (omitting delistings)",
+          "Execution slippage bias from sweeping thin order books",
+          "Adjustment bias from unadjusted dividend price gaps"
         ],
         "correct_index": 1,
         "explanation": "Deleting delisted losers inflates returns."
@@ -777,10 +777,10 @@
         "id": "m10_l01_q3",
         "scenario": "When should signals execute most realistically?",
         "options": [
-          "Same instant",
-          "One step later",
-          "One day early",
-          "Rewritten after close"
+          "Fill at signal close",
+          "Lag one bar and execute at next open/VWAP",
+          "Pre-trade one day early",
+          "Post-close parameter tweak"
         ],
         "correct_index": 1,
         "explanation": "Decisions must follow publication, one step later."

@@ -338,10 +338,10 @@
       "id": "m03_l04_q1",
       "scenario": "资产内在价值等于？",
       "options": [
-        "市价",
+        "当日总市值",
         "未来自由现金流折现总和",
-        "账面净资产",
-        "分析师目标价"
+        "资产负债表最新一期归母账面净资产",
+        "卖方机构一致预期未来十二个月目标价"
       ],
       "correct_index": 1,
       "explanation": "全部未来现金折现到今天。"
@@ -350,10 +350,10 @@
       "id": "m03_l04_q2",
       "scenario": "估值模型真正用法是？",
       "options": [
-        "预测十年现金",
-        "市价反推隐含预期",
-        "调参数凑价",
-        "跟目标价"
+        "精准预测十年现金",
+        "用当前市价反推隐含增速与预期",
+        "微调参数凑目标价",
+        "照搬券商一致目标"
       ],
       "correct_index": 1,
       "explanation": "逆向工程看预期是否荒谬。"
@@ -362,10 +362,10 @@
       "id": "m03_l04_q3",
       "scenario": "安全边际的买入标准是？",
       "options": [
-        "市价买入",
-        "保守价值打七折",
-        "目标价买入",
-        "最高价买入"
+        "只要算出的内在价值略高于现价即满仓",
+        "保守估值打七折",
+        "按卖方一致预期目标价的九五折建仓",
+        "在股价突破近一年历史最高价时追入"
       ],
       "correct_index": 1,
       "explanation": "保守内在价值打七折买入，可吸收WACC上行或现金流增速不及预期带来的估值误差。"
@@ -765,10 +765,10 @@
         "id": "m03_l04_q1",
         "scenario": "What determines the intrinsic value of any productive financial asset?",
         "options": [
-          "Market price",
-          "Discounted sum of future free cash flow",
-          "Book net assets",
-          "Analyst target price"
+          "Today's market cap",
+          "Discounted future free cash flows",
+          "Latest balance-sheet book value attributable to shareholders",
+          "Consensus sell-side twelve-month analyst target price"
         ],
         "correct_index": 1,
         "explanation": "All future cash discounted to today."
@@ -777,10 +777,10 @@
         "id": "m03_l04_q2",
         "scenario": "What is the true practical purpose of building a DCF valuation model?",
         "options": [
-          "Forecasting ten-year cash",
-          "Reverse-engineering implied expectations from price",
-          "Tweaking parameters to fit price",
-          "Following target prices"
+          "Predict exact 10Y cash",
+          "Reverse-engineer implied growth from current market price",
+          "Tweak inputs to justify",
+          "Copy analyst targets"
         ],
         "correct_index": 1,
         "explanation": "Reverse engineering tests whether expectations are absurd."
@@ -789,10 +789,10 @@
         "id": "m03_l04_q3",
         "scenario": "What defines a disciplined margin-of-safety entry threshold?",
         "options": [
-          "Buy at market price",
-          "Thirty percent below conservative value",
-          "Buy at target price",
-          "Buy at highest price"
+          "Buy full size whenever fair value exceeds price",
+          "30% safety discount",
+          "Enter at 95% of consensus analyst target price",
+          "Chase breakout highs once price clears 52-week peaks"
         ],
         "correct_index": 1,
         "explanation": "Buying at a 30% discount to conservative value absorbs WACC hikes and cash-flow forecast misses."

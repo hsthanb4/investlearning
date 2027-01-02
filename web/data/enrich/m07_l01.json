@@ -338,10 +338,10 @@
       "id": "m07_l01_q1",
       "scenario": "浮盈6%趋势未破，你最想落袋，正确动作是？",
       "options": [
-        "立即清仓",
-        "上移止损继续持有",
-        "卖盈加仓亏损仓",
-        "撤销止损单"
+        "立刻清仓落袋",
+        "上移保护止损继续持有趋势",
+        "卖掉盈利仓并把资金加仓到套牢 15% 标的",
+        "撤销原有止损单改用主观盘感决定离场"
       ],
       "correct_index": 1,
       "explanation": "盈利区风险规避是本能，移止损锁利让利润跑"
@@ -350,10 +350,10 @@
       "id": "m07_l01_q2",
       "scenario": "浮亏20%想加仓摊平，这属于什么偏差？",
       "options": [
-        "损失厌恶驱动的风险偏好",
-        "理性抄底",
-        "再平衡",
-        "止盈纪律"
+        "损失厌恶驱动的亏损期风险偏好",
+        "基于估值便宜的理性左侧抄底",
+        "组合偏离权重再平衡",
+        "主动止盈仓位优化"
       ],
       "correct_index": 0,
       "explanation": "亏损区大脑切换为风险偏好，幻想回本"
@@ -362,10 +362,10 @@
       "id": "m07_l01_q3",
       "scenario": "根除处置效应最可靠的工具是？",
       "options": [
-        "意志力",
-        "看更多新闻",
-        "预设条件止损单",
-        "频繁盯盘"
+        "反复背诵交易格言靠个人强大意志力克制",
+        "订阅更多财经快讯与实时宏观新闻研报",
+        "预设硬性条件止损单",
+        "全天紧盯分时走势图并缩短到一分钟周期"
       ],
       "correct_index": 2,
       "explanation": "程序化条件单代替脆弱肉身扣扳机"
@@ -765,10 +765,10 @@
         "id": "m07_l01_q1",
         "scenario": "A position is up 6% with the uptrend intact, yet you itch to lock in the profit. What is the disciplined move?",
         "options": [
-          "Exit immediately",
-          "Raise stop and keep holding",
-          "Sell winner, add to loser",
-          "Cancel the stop-loss"
+          "Sell immediately",
+          "Raise trailing stop and hold trend",
+          "Sell the winner and average into a 15% loser",
+          "Cancel the stop order and exit by gut feel"
         ],
         "correct_index": 1,
         "explanation": "Risk aversion in gains is instinct; trail stops and let profits run."
@@ -777,10 +777,10 @@
         "id": "m07_l01_q2",
         "scenario": "Down 20% and wanting to average down reflects which bias?",
         "options": [
-          "Loss-aversion-driven risk seeking",
-          "Rational dip buying",
-          "Rebalancing",
-          "Profit-taking discipline"
+          "Risk-seeking driven by loss aversion in red",
+          "Rational value averaging",
+          "Routine target rebalance",
+          "Proactive exit tuning"
         ],
         "correct_index": 0,
         "explanation": "In losses the brain flips risk-seeking and fantasizes about breakeven."
@@ -789,10 +789,10 @@
         "id": "m07_l01_q3",
         "scenario": "Most reliable tool against the disposition effect?",
         "options": [
-          "Willpower",
-          "More news",
-          "Preset conditional stop orders",
-          "Watching prices constantly"
+          "Rely on personal willpower and trading affirmations",
+          "Subscribe to more real-time financial news feeds",
+          "Pre-set hard conditional stops",
+          "Watch intraday one-minute price ticks continuously"
         ],
         "correct_index": 2,
         "explanation": "Programmed conditional orders replace a fragile human trigger finger."

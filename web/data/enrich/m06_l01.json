@@ -338,10 +338,10 @@
       "id": "m06_l01_q1",
       "scenario": "十只同涨同跌股票算分散吗？",
       "options": [
-        "算",
-        "不算等于一只",
-        "半算",
-        "看数量"
+        "持股十只算分散",
+        "不算，高相关等于单押同源风险",
+        "算半分散，至少消除一半以上系统波动",
+        "是否分散只看持股数量与相关性完全无关"
       ],
       "correct_index": 1,
       "explanation": "组合风险取决于相关性而非数量。"
@@ -350,10 +350,10 @@
       "id": "m06_l01_q2",
       "scenario": "免费午餐指的是什么？",
       "options": [
-        "内幕消息",
-        "负相关搭配降波动",
-        "杠杆放大",
-        "高频交易"
+        "获取并购内幕",
+        "低或负相关资产搭配降低组合方差",
+        "三倍杠杆放大收益",
+        "微秒级高频抢跑"
       ],
       "correct_index": 1,
       "explanation": "反向波动互相抵消，不牺牲收益降风险。"
@@ -362,10 +362,10 @@
       "id": "m06_l01_q3",
       "scenario": "优化器给出极端权重应如何？",
       "options": [
-        "照单全收",
-        "收缩协方差并截断",
-        "加杠杆执行",
-        "忽略风险"
+        "优化器基于严格数学求解应照单全收执行",
+        "收缩协方差并设上限",
+        "顺应优化器极高置信度直接加杠杆配置",
+        "忽略权重集中风险重点关注理论最高夏普"
       ],
       "correct_index": 1,
       "explanation": "样本噪声扭曲权重，须收缩截断。"
@@ -765,10 +765,10 @@
         "id": "m06_l01_q1",
         "scenario": "Are ten stocks that move together diversified?",
         "options": [
-          "Yes",
-          "No, they equal one stock",
-          "Halfway",
-          "Depends on count"
+          "Ten tickers suffice",
+          "No; high correlation acts like one bet",
+          "Half-diversified, cutting systemic volatility roughly in half",
+          "Diversification depends solely on count, not correlation"
         ],
         "correct_index": 1,
         "explanation": "Portfolio risk depends on correlation, not name count."
@@ -777,10 +777,10 @@
         "id": "m06_l01_q2",
         "scenario": "What is the free lunch?",
         "options": [
-          "Inside information",
-          "Negative correlation cutting volatility",
-          "Leverage amplification",
-          "High-frequency trading"
+          "Confidential merger tips",
+          "Combining low-correlation assets to reduce variance",
+          "Tripling returns on margin",
+          "Microsecond queue jumping"
         ],
         "correct_index": 1,
         "explanation": "Opposite moves cancel, cutting risk without surrendering return."
@@ -789,10 +789,10 @@
         "id": "m06_l01_q3",
         "scenario": "A mean-variance optimizer outputs extreme corner weights. How should you handle it?",
         "options": [
-          "Follow them exactly",
-          "Shrink covariance and cap weights",
-          "Add leverage",
-          "Ignore risk"
+          "Execute the optimizer's analytical weights verbatim",
+          "Shrink covariance; cap weights",
+          "Add leverage because extreme weights signal conviction",
+          "Ignore concentration risk to maximize theoretical Sharpe"
         ],
         "correct_index": 1,
         "explanation": "Sample noise distorts weights, so shrink and truncate."

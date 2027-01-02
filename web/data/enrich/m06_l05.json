@@ -133,7 +133,7 @@
       "a9_lens": "保费是生存成本，晴天必买"
     },
     {
-      "retail_trap": "裸卖期权收租觉得稳赚",
+      "retail_trap": "把裸卖期权收租误当作安全收息",
       "a9_lens": "负偏态策略，极端一次亏光"
     },
     {
@@ -183,9 +183,9 @@
             "style": "barbell",
             "label": "杠铃加小仓限定亏损凸性机会",
             "detail": "用杠铃安全垫护体，把投机袖套余下资金配向赔率≥3:1的限定亏损凸性机会。",
-            "return_pct": 5.0,
-            "drawdown_pct": 3.0,
-            "feedback": "两头下注，中间脆弱地带不碰。"
+            "return_pct": -1.9,
+            "drawdown_pct": 2.5,
+            "feedback": "牛市平稳期尾部期权到期作废带来 -1.9% 计划内保费损耗；杠铃策略在晴天本就可能微亏保费，换取极端危机时的非线性赔付。"
           },
           {
             "id": "C",
@@ -333,10 +333,10 @@
       "id": "m06_l05_q1",
       "scenario": "本课实盘反脆弱杠铃的合理结构是？",
       "options": [
-        "全仓中等风险信用债",
-        "80%安全底仓+20%投机袖（年保费≤2%）",
-        "全仓高杠杆股票",
-        "裸卖深度虚值看跌期权"
+        "全仓中风险信用债",
+        "80% 安全底仓 + 20% 受控凸性袖",
+        "把全部资金配置高杠杆成长股博最大弹性",
+        "持续裸卖深度虚值看跌期权赚取权利金"
       ],
       "correct_index": 1,
       "explanation": "放弃脆弱中间地带，80%短债现金守底、20%投机袖封顶年2%买尾部保险，才真正反脆弱。"
@@ -345,22 +345,22 @@
       "id": "m06_l05_q2",
       "scenario": "裸卖期权收租的本质是？",
       "options": [
-        "稳赚策略",
-        "负偏态脆弱策略",
-        "反脆弱",
-        "无风险套利"
+        "低波收租安全策略",
+        "平时收小钱、极端一次重创的负偏态",
+        "越崩盘越赚钱结构",
+        "方向中性低波套利"
       ],
       "correct_index": 1,
-      "explanation": "平时赚小钱，极端一次亏光。"
+      "explanation": "裸卖期权平时小幅收权利金，一旦遭遇极端暴跌可能瞬间回吐多年收益甚至穿仓，属典型负偏态脆弱策略。"
     },
     {
       "id": "m06_l05_q3",
       "scenario": "尾部保险何时买最划算？",
       "options": [
-        "崩盘后",
-        "晴天便宜时",
-        "恐慌时",
-        "永不买"
+        "市场已经暴跌且 VIX 飙破 45 后再买最稳妥",
+        "晴天低波动便宜时",
+        "全网恐慌且虚值看跌溢价飙升时紧急追买",
+        "保险长期拖累收益因此任何时候都别买"
       ],
       "correct_index": 1,
       "explanation": "平静低波期隐含波动率处于低位，深度虚值看跌期权保费便宜；崩盘后再买已贵到买不起。"
@@ -376,8 +376,8 @@
     },
     {
       "id": "m06_l05_fc2",
-      "front": "裸卖期权收租稳赚吗？",
-      "back_answer": "不稳，极端一次亏光。",
+      "front": "裸卖期权收租真的安全无虞吗？",
+      "back_answer": "极其脆弱，极端暴跌一次即可亏光多年收益。",
       "back_mnemonic": "崩盘反赚钱",
       "back_action": "零容忍裸卖，只买保险"
     },
@@ -605,9 +605,9 @@
               "style": "barbell",
               "label": "Barbell plus defined-loss convex opportunities",
               "detail": "Pair the safe core with defined-loss >=3:1 convex opportunities across the remaining speculative sleeve.",
-              "return_pct": 5.0,
-              "drawdown_pct": 3.0,
-              "feedback": "Barbell extremes anchored cleanly while avoiding the fragile middle."
+              "return_pct": -1.9,
+              "drawdown_pct": 2.5,
+              "feedback": "Calm markets let OTM puts expire for a planned -1.9% premium cost—barbell protection deliberately pays small calm-regime tuition for crash convexity."
             },
             {
               "id": "C",
@@ -755,10 +755,10 @@
         "id": "m06_l05_q1",
         "scenario": "What is the practical antifragile barbell structure in this lesson?",
         "options": [
-          "All medium-risk credit",
-          "80% safe core + 20% sleeve (<=2%/yr tail insurance)",
-          "All leveraged equities",
-          "Naked short deep OTM puts"
+          "100% mid-risk credit",
+          "80% safe core + 20% convex sleeve",
+          "Put 100% into leveraged growth stocks for upside",
+          "Continuously write naked OTM puts for steady yield"
         ],
         "correct_index": 1,
         "explanation": "Abandon the fragile middle: pair an 80% T-bill/cash core with a 20% sleeve capping annual tail insurance at 2%."
@@ -767,22 +767,22 @@
         "id": "m06_l05_q2",
         "scenario": "What payoff profile are you truly taking on when selling naked options for premium?",
         "options": [
-          "Sure-money strategy",
-          "Negative-skew fragile strategy",
-          "Antifragile",
-          "Risk-free arbitrage"
+          "Steady low-risk yield",
+          "Negatively skewed fragile strategy with left-tail blowup",
+          "Antifragile crash winner",
+          "Neutral low-risk carry"
         ],
         "correct_index": 1,
-        "explanation": "Small calm profits, total loss in one extreme."
+        "explanation": "Selling naked options collects small premiums in calm regimes but suffers catastrophic left-tail losses during crashes."
       },
       {
         "id": "m06_l05_q3",
         "scenario": "When is tail insurance best bought?",
         "options": [
-          "After crashes",
-          "Cheap in sunshine",
-          "During panic",
-          "Never"
+          "After markets crash and VIX spikes above 45",
+          "Calm low-IV periods",
+          "Mid-panic when OTM put skew surges dramatically",
+          "Never buy protection because premiums always drag returns"
         ],
         "correct_index": 1,
         "explanation": "Implied volatility is cheap in calm regimes; waiting until a crash arrives prices puts out of reach."

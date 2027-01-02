@@ -186,9 +186,9 @@
             "style": "barbell",
             "label": "小仓试多，跌回即走",
             "detail": "在投机袖套仅用极小仓试探，收盘一旦跌回阻力下方立即止损绝不拖延。",
-            "return_pct": 3.0,
-            "drawdown_pct": 3.0,
-            "feedback": "参与但把假突破风险锁死"
+            "return_pct": -1.8,
+            "drawdown_pct": 2.5,
+            "feedback": "早盘放量突破最终演变为假突破扫荡，小仓试多按纪律跌回即走，仅亏 -1.8%，彻底避开满仓追高被埋。"
           },
           {
             "id": "C",
@@ -336,10 +336,10 @@
       "id": "m04_l02_q1",
       "scenario": "假突破扫荡的确认信号是？",
       "options": [
-        "盘中创新高",
-        "收盘跌回阻力下留长上影",
-        "成交量放大",
-        "跳空高开"
+        "盘中刷新新高",
+        "收盘跌回阻力下方留长上影",
+        "突破瞬间成交量放大至二十日均量两倍",
+        "早盘跳空高开并迅速脱离昨日收盘区间"
       ],
       "correct_index": 1,
       "explanation": "收不回阻力上方，突破即诱多。"
@@ -348,10 +348,10 @@
       "id": "m04_l02_q2",
       "scenario": "看涨订单块通常位于？",
       "options": [
-        "最高点",
-        "启动大阳前最后阴线",
-        "跌停板",
-        "均线交叉处"
+        "波段最高价阳线",
+        "主升大阳启动前的最后一根阴线",
+        "首次触及跌停K线",
+        "均线金叉交叉位置"
       ],
       "correct_index": 1,
       "explanation": "位移突破前最后下跌实体区是候选订单块，首次缩量回踩守住才确认承接有效。"
@@ -360,10 +360,10 @@
       "id": "m04_l02_q3",
       "scenario": "订单块回踩几次最有效？",
       "options": [
-        "反复多次",
-        "首次回踩",
-        "第十次",
-        "不回踩"
+        "价格在同一区域反复测试五次以上最可靠",
+        "首次回踩最有效",
+        "至少经历十次支撑确认才说明筹码锁定",
+        "有效订单块绝不会给任何回踩入场机会"
       ],
       "correct_index": 1,
       "explanation": "残单首次吸收最强，之后耗尽。"
@@ -611,9 +611,9 @@
               "style": "barbell",
               "label": "Small long, out if it falls back",
               "detail": "Probe tiny inside the speculative sleeve with a strict rule to exit if the daily close slips back below resistance.",
-              "return_pct": 3.0,
-              "drawdown_pct": 3.0,
-              "feedback": "You participate but cap the fake-breakout risk"
+              "return_pct": -1.8,
+              "drawdown_pct": 2.5,
+              "feedback": "The morning breakout proved a liquidity sweep; exiting immediately on re-entry capped loss at -1.8% instead of a full-size trap."
             },
             {
               "id": "C",
@@ -761,10 +761,10 @@
         "id": "m04_l02_q1",
         "scenario": "What confirms a fake-breakout sweep?",
         "options": [
-          "An intraday new high",
-          "A close back below resistance with a long upper wick",
-          "Expanding volume",
-          "A gap up at the open"
+          "Fresh intraday high",
+          "Closes back below resistance with upper wick",
+          "Breakout volume hits double the twenty-day average",
+          "Opening gap leaves prior closing range far behind"
         ],
         "correct_index": 1,
         "explanation": "If it cannot close above resistance, the breakout was bait."
@@ -773,10 +773,10 @@
         "id": "m04_l02_q2",
         "scenario": "Where does a bullish order block usually sit?",
         "options": [
-          "At the highest point",
-          "The last down candle before the launch thrust",
-          "At a limit-down board",
-          "Where moving averages cross"
+          "Rally peak candle",
+          "Last down candle right before impulsive rally",
+          "First limit-down bar",
+          "Moving-average crossover bar"
         ],
         "correct_index": 1,
         "explanation": "The last down candle before displacement marks the candidate block, validated only if the first quiet retest holds."
@@ -785,10 +785,10 @@
         "id": "m04_l02_q3",
         "scenario": "Which order block retest works best?",
         "options": [
-          "Repeated retests",
-          "The first retest",
-          "The tenth retest",
-          "No retest at all"
+          "Most reliable after five or more repeated retests",
+          "First retest only",
+          "Only valid after ten touches prove strong support",
+          "Valid order blocks never allow any price retest"
         ],
         "correct_index": 1,
         "explanation": "Leftover orders absorb most strongly the first time, then are consumed."

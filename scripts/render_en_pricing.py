@@ -24,7 +24,7 @@ def build_english_pricing_page(
 ) -> None:
     en_dir = web_dir / "en"
     en_dir.mkdir(parents=True, exist_ok=True)
-    canonical = f"{base_url}/en/pricing.html"
+    canonical = f"{base_url}/en/pricing"
     og_image = f"{base_url}/assets/og/pricing-en.png"
 
     offer_ld = {

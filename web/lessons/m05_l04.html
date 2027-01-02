@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Machine Learning Factor Synthesis &amp; Purged CV | 机器学习因子合成与防过拟合 | InvestLearning</title>
   <meta name="description" content="Machine Learning Factor Synthesis &amp; Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor &amp; StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m05_l04.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m05_l04.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m05_l04.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m05_l04.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m05_l04">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m05_l04">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m05_l04?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m05_l04">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Machine Learning Factor Synthesis &amp; Purged CV | 机器学习因子合成与防过拟合 | InvestLearning">
   <meta property="og:description" content="Machine Learning Factor Synthesis &amp; Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor &amp; StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m05_l04.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m05_l04">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="Machine Learning Factor Synthesis &amp; Purged CV — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Module 05 Lesson 04", "description": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor & StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…", "url": "https://invest.payai.win/lessons/m05_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Triple-Barrier labeling and Purged Walk-Forward Cross-Validation to combine nonlinear alpha signals without temporal leakage.", "Mastery Standard: Detect and eliminate overlapping-horizon leakage and lookahead feature contamination in financial machine learning pipelines.", "核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。", "掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 05: Quantitative Multi-Factor & StatArb", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Machine Learning Factor Synthesis & Purged CV", "item": "https://invest.payai.win/lessons/m05_l04.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "金融时序中的样本重叠与 Purging / Embargo 机制：传统机器学习的 K-Fold 随机交叉验证为什么在金融资产回报率预测中是完全失效的？请从前向持有期重叠（Overlapping Labels）导致的严重信息泄露（Information Leakage）推导 López de Prado 的 Purged K-Fold 算法设计原理。", "acceptedAnswer": {"@type": "Answer", "text": "[前向收益标签的时间跨度重叠] ：在量化金融预测中，样本的预测标签通常是未来一段时间的累计收益率（如未来 5 天收益 $y_t = (P_{t+5} - P_t)/P_t$）。如果采用传统随机抽样切分，时刻 $t$ 被划入测试集，而时刻 $t+1$ 被划入训练集。时刻 $t+1$ 的标签包含了 $P_{t+2} \\sim P_{t+6}$ 的价格信息，而这些价格直接决定了测试集样本 $t$ 的走势。模型在训练阶段实际上“偷窥”到了测试集持仓期的未来真实价格，导致严重的信息泄露。 [Purging（样本重叠清洗）的微观物理] ：López de Prado (2018) 提出必须在时序切分边界施加强制清洗…"}}, {"@type": "Question", "name": "线性多因子加权 vs 树模型集成（GBDT/LightGBM）：在挖掘 Alpha 时，树模型相比传统线性 IC 加权的核心优势是什么？树模型如何天然捕获多因子之间的“非线性条件交互”（例如：只有在低估值且高研发支出时，动量因子才显著有效）？", "acceptedAnswer": {"@type": "Answer", "text": "[线性模型的固有结构性缺陷] ：线性 IC 加权假定：因子 $A$ 对预期收益的贡献与因子 $B$ 完全无关，且边际效用恒定。然而在真实商业世界中，单看某个因子往往毫无意义（例如：高研发支出在一家高负债、现金流枯竭的破产边缘公司身上是催命符；而在一家零负债、高 ROIC 的科技巨头身上则是巨大的护城河）。 [树模型的递归分叉与条件拓扑] ：集成树模型通过贪婪搜索最佳信息增益进行递归分叉。根节点切分“ROIC > 15%”，其左子树进入平庸企业池，右子树进入卓越企业池。在右子树的下一级分裂中，模型可以进一步判定“估值 PE 0”。这种层级嵌套决策树天然能够捕获高阶非线性交互（High-order Interactions）与条件阈值…"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Module 05 Lesson 04", "description": "Machine Learning Factor Synthesis & Purged CV (机器学习因子合成与防过拟合) — Quantitative Multi-Factor & StatArb: Combines nonlinear tree ensembles with Triple-Barrier labeling…", "url": "https://invest.payai.win/lessons/m05_l04", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Quantitative Multi-Factor & StatArb", "description": "Covers cross-sectional Rank IC/IR factor testing, Barra multi-factor risk attribution, Engle-Granger cointegration pairs trading, purged ML factor synthesis, and dual-momentum rotation.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Apply Triple-Barrier labeling and Purged Walk-Forward Cross-Validation to combine nonlinear alpha signals without temporal leakage.", "Mastery Standard: Detect and eliminate overlapping-horizon leakage and lookahead feature contamination in financial machine learning pipelines.", "核心内容：掌握三门标记法（Triple Barrier Method）构建高质量训练标签。", "掌握标准：深刻理解时序金融数据重叠标签引发的前视信息泄露；能够独立排查并彻底清除特征工程中的未来函数过拟合陷阱。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 05: Quantitative Multi-Factor & StatArb", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Machine Learning Factor Synthesis & Purged CV", "item": "https://invest.payai.win/lessons/m05_l04"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "金融时序中的样本重叠与 Purging / Embargo 机制：传统机器学习的 K-Fold 随机交叉验证为什么在金融资产回报率预测中是完全失效的？请从前向持有期重叠（Overlapping Labels）导致的严重信息泄露（Information Leakage）推导 López de Prado 的 Purged K-Fold 算法设计原理。", "acceptedAnswer": {"@type": "Answer", "text": "[前向收益标签的时间跨度重叠] ：在量化金融预测中，样本的预测标签通常是未来一段时间的累计收益率（如未来 5 天收益 $y_t = (P_{t+5} - P_t)/P_t$）。如果采用传统随机抽样切分，时刻 $t$ 被划入测试集，而时刻 $t+1$ 被划入训练集。时刻 $t+1$ 的标签包含了 $P_{t+2} \\sim P_{t+6}$ 的价格信息，而这些价格直接决定了测试集样本 $t$ 的走势。模型在训练阶段实际上“偷窥”到了测试集持仓期的未来真实价格，导致严重的信息泄露。 [Purging（样本重叠清洗）的微观物理] ：López de Prado (2018) 提出必须在时序切分边界施加强制清洗…"}}, {"@type": "Question", "name": "线性多因子加权 vs 树模型集成（GBDT/LightGBM）：在挖掘 Alpha 时，树模型相比传统线性 IC 加权的核心优势是什么？树模型如何天然捕获多因子之间的“非线性条件交互”（例如：只有在低估值且高研发支出时，动量因子才显著有效）？", "acceptedAnswer": {"@type": "Answer", "text": "[线性模型的固有结构性缺陷] ：线性 IC 加权假定：因子 $A$ 对预期收益的贡献与因子 $B$ 完全无关，且边际效用恒定。然而在真实商业世界中，单看某个因子往往毫无意义（例如：高研发支出在一家高负债、现金流枯竭的破产边缘公司身上是催命符；而在一家零负债、高 ROIC 的科技巨头身上则是巨大的护城河）。 [树模型的递归分叉与条件拓扑] ：集成树模型通过贪婪搜索最佳信息增益进行递归分叉。根节点切分“ROIC > 15%”，其左子树进入平庸企业池，右子树进入卓越企业池。在右子树的下一级分裂中，模型可以进一步判定“估值 PE 0”。这种层级嵌套决策树天然能够捕获高阶非线性交互（High-order Interactions）与条件阈值…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -82,7 +82,6 @@
       <p class="i18n-zh-only"><strong>课程脉络：</strong>当我们手握几十个通过检验的因子（L01-L02）时，线性等权往往无法表达复杂的条件交互。本课引入决策树（GBDT）与严苛的时序净化交叉验证（Purged Walk-Forward CV），在严防过拟合的前提下提取非线性合成 Alpha；最后，下一课（L05）将落地全球最赚钱的经典量化策略之一——动量复合轮动。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m05_l04" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

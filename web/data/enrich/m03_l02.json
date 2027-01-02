@@ -182,9 +182,9 @@
             "style": "barbell",
             "label": "小仓看跌期权",
             "detail": "仅在出现明确审计/监管线索时用≤0.5%净值买限定亏损看跌，锁死上方逼空风险。",
-            "return_pct": 6.0,
-            "drawdown_pct": 3.0,
-            "feedback": "限定亏损博暴雷赔率"
+            "return_pct": -2.5,
+            "drawdown_pct": 4.0,
+            "feedback": "市场在暴雷前仍狂热拉升，小仓看跌期权遭遇时间损耗；按规则锁死单笔风险预算，保留筹码等待基本面真相兑现。"
           },
           {
             "id": "C",
@@ -332,10 +332,10 @@
       "id": "m03_l02_q1",
       "scenario": "M-Score造假红线是？",
       "options": [
-        "高于0",
-        "高于-1.78",
-        "低于-2",
-        "等于1"
+        "综合得分高于 0 才说明存在盈余操纵嫌疑",
+        "高于 -1.78",
+        "综合得分低于 -2.0 说明财务报表高度异常",
+        "综合得分恰好等于 1.0 时才会触发预警"
       ],
       "correct_index": 1,
       "explanation": "高于-1.78触发盈余操纵深查红线，须进一步核验应收、毛利与现金真实性。"
@@ -344,10 +344,10 @@
       "id": "m03_l02_q2",
       "scenario": "存贷双高意味着？",
       "options": [
-        "现金充足",
-        "现金虚构或被质押",
-        "经营优秀",
-        "低杠杆"
+        "账面现金充裕",
+        "现金疑似受限、质押或虚构",
+        "反映企业扩大再生产意愿强烈经营优秀",
+        "说明企业杠杆率偏低且偿债风险极小"
       ],
       "correct_index": 1,
       "explanation": "账面高现金却借高息债违背财务常识，扣除受限与客户存款后若仍无法解释，现金真实性高度存疑。"
@@ -356,10 +356,10 @@
       "id": "m03_l02_q3",
       "scenario": "触碰造假红线应？",
       "options": [
-        "逢低买入",
-        "一票否决剔除",
-        "等分析师意见",
-        "小仓试试"
+        "逢低分批抄底",
+        "直接一票否决并剔除观察池",
+        "等券商研报更新",
+        "小仓试水等季报"
       ],
       "correct_index": 1,
       "explanation": "造假风险下本金归零，一票否决。"
@@ -603,9 +603,9 @@
               "style": "barbell",
               "label": "Small put-option position",
               "detail": "Allocate <=0.5% of net worth to defined-loss puts only with an audit or regulatory catalyst, avoiding squeeze risk.",
-              "return_pct": 6.0,
-              "drawdown_pct": 3.0,
-              "feedback": "Defined loss betting on blowup odds"
+              "return_pct": -2.5,
+              "drawdown_pct": 4.0,
+              "feedback": "Hype pushed shares higher before the fraud unraveled, causing a small defined option loss; capping per-trade risk kept you solvent for the payoff."
             },
             {
               "id": "C",
@@ -753,10 +753,10 @@
         "id": "m03_l02_q1",
         "scenario": "What is the M-Score fraud red line?",
         "options": [
-          "Above 0",
+          "Score above 0.0 before manipulation turns material",
           "Above -1.78",
-          "Below -2",
-          "Equal to 1"
+          "Score below -2.0 indicating severe accounting distortion",
+          "Score equal to 1.0 triggering mandatory audit review"
         ],
         "correct_index": 1,
         "explanation": "Above -1.78 triggers a forensic earnings-manipulation red flag requiring footnote and cash audits."
@@ -765,10 +765,10 @@
         "id": "m03_l02_q2",
         "scenario": "What is the primary red flag behind simultaneous high cash balances and high interest-bearing debt?",
         "options": [
-          "Ample cash",
-          "Cash is fake or pledged",
-          "Excellent operations",
-          "Low leverage"
+          "Abundant liquid cash",
+          "Cash likely restricted or fabricated",
+          "Strong reinvestment appetite reflecting superior business growth",
+          "Conservative leverage profile with negligible default risk"
         ],
         "correct_index": 1,
         "explanation": "Holding idle cash while paying steep debt rates defies logic unless restricted or customer deposits explain it."
@@ -778,9 +778,9 @@
         "scenario": "A company triggers your accounting-fraud red line. What is your immediate action?",
         "options": [
           "Buy the dip",
-          "Veto and remove",
-          "Wait for analysts",
-          "Try a small position"
+          "Apply an immediate veto and exclude completely",
+          "Wait for broker notes",
+          "Take a small starter"
         ],
         "correct_index": 1,
         "explanation": "Fraud can zero your capital; veto it."

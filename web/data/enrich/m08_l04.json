@@ -338,34 +338,34 @@
       "id": "m08_l04_q1",
       "scenario": "VIX跌破13应如何？",
       "options": [
-        "加杠杆",
-        "提前买保险警惕贪婪",
-        "清仓",
-        "裸卖"
+        "低波大胆加杠杆",
+        "评估低成本保险并严控杠杆",
+        "立刻一次性清仓全部核心权益底仓转现金",
+        "趁隐含波动率偏低大举裸卖虚值看跌收租"
       ],
       "correct_index": 1,
       "explanation": "极低恐慌是暴风雨前夕，保险便宜先买。"
     },
     {
       "id": "m08_l04_q2",
-      "scenario": "VIX飙破40应如何？",
+      "scenario": "VIX 飙破 40 进入极端恐慌区，应如何应对？",
       "options": [
-        "割肉",
-        "分批抄底宽基",
-        "追空",
-        "无视"
+        "恐慌峰值清仓割肉",
+        "按预案小步分批评估并防范二次腰斩",
+        "加杠杆追空股指",
+        "完全忽略维持满仓"
       ],
       "correct_index": 1,
-      "explanation": "极端高波区应按预注册分批与现金纪律评估宽基，而非恐慌割肉或一次梭哈。"
+      "explanation": "VIX 飙破 40 属极端压力区，但 2008 年 10 月 VIX 破 40 后股市仍腰斩；绝非必胜抄底信号，须按预设风控纪律小步分批评估，严禁一把梭哈或加杠杆。"
     },
     {
       "id": "m08_l04_q3",
       "scenario": "虚值看跌为何常年溢价？",
       "options": [
-        "庄家操控",
-        "机构刚性买保险偏斜",
-        "流动性差",
-        "到期近"
+        "做市商与庄家长期串通抬高虚值看跌报价",
+        "机构刚性防暴跌偏斜",
+        "虚值看跌期权几乎无人交易导致流动性差",
+        "到期时间越近越容易被人为拉升时间价值"
       ],
       "correct_index": 1,
       "explanation": "养老金等常年买崩盘保险刻下偏斜。"
@@ -774,34 +774,34 @@
         "id": "m08_l04_q1",
         "scenario": "VIX drops below 13 in a complacent rally. How should you position volatility exposure?",
         "options": [
-          "Add leverage",
-          "Buy insurance early, beware greed",
-          "Liquidate",
-          "Naked sell"
+          "Add bull leverage",
+          "Assess cheap hedges and curb leverage",
+          "Liquidate all core equity holdings into cash immediately",
+          "Write naked OTM puts heavily while IV sits low"
         ],
         "correct_index": 1,
         "explanation": "Ultra-low panic precedes storms; insurance is cheap, buy first."
       },
       {
         "id": "m08_l04_q2",
-        "scenario": "VIX spikes above 40 amid forced liquidation. What is the disciplined barbell move?",
+        "scenario": "When VIX spikes past 40 in extreme panic, what is the disciplined move?",
         "options": [
-          "Cut losses",
-          "Buy broad index in tranches",
-          "Chase shorts",
-          "Ignore it"
+          "Liquidate everything",
+          "Evaluate in small pre-planned tranches guarding re-crash",
+          "Add leveraged shorts",
+          "Keep full margin"
         ],
         "correct_index": 1,
-        "explanation": "Extreme vol calls for pre-tested staged index adds with cash discipline, never panic selling or all-in bets."
+        "explanation": "VIX above 40 signals extreme stress, not a guaranteed bottom (equities fell another ~40%+ after Oct 2008's VIX>40); evaluate only in small pre-planned tranches with strict risk caps."
       },
       {
         "id": "m08_l04_q3",
         "scenario": "Why do out-of-the-money puts carry permanent premium?",
         "options": [
-          "Dealer manipulation",
-          "Institutions must buy crash insurance, creating the skew",
-          "Poor liquidity",
-          "Near expiry"
+          "Market makers collude to inflate OTM put quotes",
+          "Institutional crash-hedge demand",
+          "OTM puts suffer from near-zero trading volume",
+          "Shorter expiries artificially boost extrinsic time value"
         ],
         "correct_index": 1,
         "explanation": "Pensions and others buy crash insurance year-round, carving skew."

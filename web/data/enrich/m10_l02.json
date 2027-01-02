@@ -182,9 +182,9 @@
             "style": "barbell",
             "label": "小仓实盘验证成交",
             "detail": "用小额实盘验证真实排队成交率与滑点，拿柜台真实回报校准回测撮合引擎。",
-            "return_pct": 5.0,
-            "drawdown_pct": 3.0,
-            "feedback": "用真成交价说话。"
+            "return_pct": -1.5,
+            "drawdown_pct": 2.5,
+            "feedback": "小仓实盘检验暴露了涨停排队与滑点磨损，付出 -1.5% 真实成交学费后立刻修正撮合假设，避免大资金盲目上线。"
           },
           {
             "id": "C",
@@ -332,22 +332,22 @@
       "id": "m10_l02_q1",
       "scenario": "每天满仓换手、单次成本0.3%，一年大约剩多少？",
       "options": [
-        "九成",
-        "七成",
-        "约四成九",
-        "几乎不变"
+        "单次仅 0.3% 损耗极小一年后本金仍剩九成",
+        "扣完一年交易成本后账户本金大约还剩七成",
+        "约剩 47%–49%",
+        "双向手续费可以忽略不计本金几乎保持不变"
       ],
       "correct_index": 2,
-      "explanation": "零点九九七的二百四十次方约等于48.6%。"
+      "explanation": "按 (1 - 0.003)^250 ≈ 0.472（约四成七至四成八，按 242 个交易日约四成八），看似微小的单次 0.3% 摩擦在日频满仓换手下会吞噬超一半本金。"
     },
     {
       "id": "m10_l02_q2",
       "scenario": "涨停封板时回测应假设什么？",
       "options": [
-        "足额买到",
-        "买不到或排队尾",
-        "半价买到",
-        "提前买到"
+        "按涨停价足额买到",
+        "默认买不到或排在买一队尾",
+        "系统默认按当日半价撮合并给予一半成交",
+        "自动提前到涨停封板前的均价完成建仓"
       ],
       "correct_index": 1,
       "explanation": "封板排队在队尾，真实成交很难足额。"
@@ -356,10 +356,10 @@
       "id": "m10_l02_q3",
       "scenario": "小单佣金为何比名义费率贵？",
       "options": [
-        "印花税",
-        "五元最低门槛",
-        "滑点",
-        "过户费"
+        "双倍证券印花税",
+        "券商单笔最低五元佣金的固定门槛",
+        "小单滑点显著扩大",
+        "高额固定过户费"
       ],
       "correct_index": 1,
       "explanation": "不足五元按五元收，小单实际费率被放大。"
@@ -603,9 +603,9 @@
               "style": "barbell",
               "label": "Validate fills small live",
               "detail": "Run a small live fill audit to measure real queue execution and calibrate the matching simulator.",
-              "return_pct": 5.0,
-              "drawdown_pct": 3.0,
-              "feedback": "Trust real fill prices."
+              "return_pct": -1.5,
+              "drawdown_pct": 2.5,
+              "feedback": "Live micro-sizing revealed queue slippage at -1.5% cost, forcing realistic fill calibration before scaling real capital."
             },
             {
               "id": "C",
@@ -753,22 +753,22 @@
         "id": "m10_l02_q1",
         "scenario": "Daily full turnover at 0.3% cost: one year leaves about?",
         "options": [
-          "90%",
-          "70%",
-          "About 49%",
-          "Almost unchanged"
+          "Roughly 90% remains since 0.3% per trade looks tiny",
+          "Roughly 70% of starting capital survives one year",
+          "~47%-49% left",
+          "Friction is negligible so capital stays nearly intact"
         ],
         "correct_index": 2,
-        "explanation": "0.997 to the 240th power is about 48.6%."
+        "explanation": "Compounding (1 - 0.003)^250 ≈ 0.472 (~47%–48% left); tiny per-trade friction destroys half your capital under daily full-capital turnover."
       },
       {
         "id": "m10_l02_q2",
         "scenario": "On a locked limit-down or limit-up session, what execution rule must your backtest enforce?",
         "options": [
-          "Full fill",
-          "No fill or queue tail",
-          "Half-price fill",
-          "Bought yesterday"
+          "Fill 100% at limit",
+          "Unfilled or queued at back",
+          "Assume 50% partial fill at mid-day average price",
+          "Back-date entry to average price before limit-up lock"
         ],
         "correct_index": 1,
         "explanation": "Limit-lock queues rarely fill in full."
@@ -777,10 +777,10 @@
         "id": "m10_l02_q3",
         "scenario": "Why do small orders cost more than headline commission?",
         "options": [
-          "Stamp tax",
-          "Minimum fee",
-          "Slippage",
-          "Transfer fee"
+          "Double stamp duty",
+          "Broker minimum 5-CNY per-ticket commission floor",
+          "Higher tiny-lot slippage",
+          "Steep fixed transfer fees"
         ],
         "correct_index": 1,
         "explanation": "The minimum fee magnifies small-order rates."

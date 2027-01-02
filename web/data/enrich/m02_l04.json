@@ -336,10 +336,10 @@
       "id": "m02_l04_q1",
       "scenario": "大额市价单扫空卖盘造成均价畸高，属于哪种冲击？",
       "options": [
-        "永久冲击",
-        "临时冲击",
-        "无冲击",
-        "分红冲击"
+        "永久性信息冲击",
+        "临时性流动性冲击",
+        "仅加快成交速度而不产生冲击成本",
+        "由公司除权除息引发的短期分红冲击"
       ],
       "correct_index": 1,
       "explanation": "吃空流动性的瞬时滑点是临时冲击，拆单可缓解。"
@@ -348,10 +348,10 @@
       "id": "m02_l04_q2",
       "scenario": "拆单太慢的主要代价是什么？",
       "options": [
-        "手续费太高",
-        "踏空与价格波动风险",
-        "软件卡顿",
-        "被监管调查"
+        "佣金费率翻倍",
+        "错失成交的踏空与价格漂移风险",
+        "交易软件频繁卡顿",
+        "触发异常交易警告"
       ],
       "correct_index": 1,
       "explanation": "战线拉长要承受全程价格方差，怕踏空是另一极。"
@@ -360,10 +360,10 @@
       "id": "m02_l04_q3",
       "scenario": "持仓浮亏时正确的风控契约是？",
       "options": [
-        "加倍补仓摊成本",
+        "趁价格下跌加倍补仓快速摊低持仓均价",
         "浮亏绝不加仓",
-        "借钱加仓",
-        "关掉账户"
+        "启用融资融券借钱加仓博取超跌反弹",
+        "暂时卸载软件避免情绪干扰长期持有"
       ],
       "correct_index": 1,
       "explanation": "浮亏加仓放大错误，先停手复核逻辑。"
@@ -762,9 +762,9 @@
         "scenario": "A huge market order empties the asks and inflates the average price. Which impact is that?",
         "options": [
           "Permanent impact",
-          "Temporary impact",
-          "No impact",
-          "Dividend impact"
+          "Temporary liquidity impact",
+          "Zero market impact as long as orders fill",
+          "Short-term adjustment from ex-dividend payout mechanics"
         ],
         "correct_index": 1,
         "explanation": "Instant slippage from eating liquidity is temporary impact; splitting relieves it."
@@ -773,10 +773,10 @@
         "id": "m02_l04_q2",
         "scenario": "What is the main cost of splitting too slowly?",
         "options": [
-          "Fees get too high",
-          "Missing out and price-variance risk",
-          "Software lag",
-          "Regulatory investigation"
+          "Double commission fees",
+          "Missed fills and adverse price drift risk",
+          "Trading terminal lag",
+          "Regulatory alert risk"
         ],
         "correct_index": 1,
         "explanation": "A long campaign bears full price variance; fear of missing out is the other pole."
@@ -785,10 +785,10 @@
         "id": "m02_l04_q3",
         "scenario": "What is the correct risk contract when a position is underwater?",
         "options": [
-          "Double down to average cost",
-          "Never add to a losing position",
-          "Borrow to add more",
-          "Close the account"
+          "Double down on losses to lower average entry cost",
+          "Never add to losers",
+          "Use margin debt to buy deeper dips aggressively",
+          "Stop checking the account until prices recover naturally"
         ],
         "correct_index": 1,
         "explanation": "Adding to losers amplifies the mistake; stop and review the thesis first."

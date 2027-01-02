@@ -107,7 +107,7 @@
     "title": "研报神因子实盘翻车",
     "year": "1980年代",
     "signal_on_tape": "研报称年化50%，却靠两三只暴涨妖股撑起相关性。",
-    "turning_point": "改用排名相关并中性化后，假因子现形，真因子胜率只高2%却靠广度稳赚。",
+    "turning_point": "改用排名相关并中性化后，假因子现形，真因子胜率仅高2%但靠大数广度形成正期望复利。",
     "a9_takeaway": "不看排名月考，不给因子发钱。"
   },
   "a9_checklist": [
@@ -188,9 +188,9 @@
             "style": "barbell",
             "label": "投机仓小注试跑",
             "detail": "在投机袖套用≤2%试跑仓位做样本外验证，确认单调性与成本后收益再谈放大。",
-            "return_pct": 6.0,
-            "drawdown_pct": 4.0,
-            "feedback": "用小钱买信息，赔率划算。"
+            "return_pct": -2.0,
+            "drawdown_pct": 3.5,
+            "feedback": "样本外小额试跑果然暴露妖股驱动的因子衰减，付出 -2.0% 验证学费后及时止损下线，避免重仓实盘翻车。"
           },
           {
             "id": "C",
@@ -338,10 +338,10 @@
       "id": "m05_l01_q1",
       "scenario": "因子回测年化50%但靠妖股，第一步查什么？",
       "options": [
-        "立刻重仓",
-        "排名月考与中性化",
-        "看研报标题",
-        "加杠杆"
+        "立刻重仓实盘",
+        "检验 Rank IC 并行业市值中性化",
+        "核对卖方研报标题与作者过往口碑即可",
+        "先配两倍融资杠杆把理论超额放大一倍"
       ],
       "correct_index": 1,
       "explanation": "先去极值中性化，看排名与涨幅是否一致。"
@@ -350,25 +350,25 @@
       "id": "m05_l01_q2",
       "scenario": "因子入库的硬门槛组合是？",
       "options": [
-        "IC>0.03且ICIR>0.5",
-        "年化>50%",
-        "胜率>90%",
-        "回撤为零"
+        "月度 Rank IC>0.03 且年化 ICIR>1.5",
+        "历史年化超50%",
+        "样本胜率超90%",
+        "回测回撤近零"
       ],
       "correct_index": 0,
-      "explanation": "还要t>2且分组单调才算工业级。"
+      "explanation": "月度 Rank IC > 0.03 且月度 ICIR > 0.50（折合年化 ICIR > 1.73，常规门槛 > 1.50），并需扣除真实费率做样本外检验。"
     },
     {
       "id": "m05_l01_q3",
-      "scenario": "胜率只高2%为何能稳赚？",
+      "scenario": "胜率仅高出 2% 的弱信号为何能形成正期望优势？",
       "options": [
-        "运气好",
-        "广度大重复下注",
-        "杠杆高",
-        "消息灵"
+        "完全依赖少数极端牛市年份的运气与风口",
+        "靠广度分散重复下注",
+        "通过五倍以上高杠杆强行放大微小波动收益",
+        "依赖提前获知财报业绩的内幕信息渠道优势"
       ],
       "correct_index": 1,
-      "explanation": "信息比率约等于准度乘广度平方根。"
+      "explanation": "基本面定律 IR ≈ IC × √BR：微弱但真实的预测优势，只有在足够多独立标的上长期重复分散下注，才能提升风险调整后收益。"
     }
   ],
   "flashcards": [
@@ -616,9 +616,9 @@
               "style": "barbell",
               "label": "Small speculation-sleeve trial",
               "detail": "Run a <=2% live pilot in the speculative sleeve for 6 months to confirm monotonicity after costs and borrow.",
-              "return_pct": 6.0,
-              "drawdown_pct": 4.0,
-              "feedback": "Cheap information, good payoff.",
+              "return_pct": -2.0,
+              "drawdown_pct": 3.5,
+              "feedback": "Out-of-sample micro-allocation exposed outlier-driven decay early; paying -2.0% to disprove a weak factor saved the main portfolio.",
               "bias_tag": "Asymmetric payoff"
             },
             {
@@ -774,10 +774,10 @@
         "id": "m05_l01_q1",
         "scenario": "A factor backtests at 50% but leans on moonshots. First check?",
         "options": [
-          "Go heavy now",
-          "Ranking exam and neutralization",
-          "The report headline",
-          "Add leverage"
+          "Deploy capital now",
+          "Test Rank IC with industry/size neutralization",
+          "Verify broker report title and analyst reputation",
+          "Add 2x margin immediately to double theoretical alpha"
         ],
         "correct_index": 1,
         "explanation": "Winsorize and neutralize, then check rankings against returns."
@@ -786,25 +786,25 @@
         "id": "m05_l01_q2",
         "scenario": "What is the hard admission bar for a factor?",
         "options": [
-          "IC > 0.03 and ICIR > 0.5",
-          "Return > 50%",
-          "Win rate > 90%",
-          "Zero drawdown"
+          "Monthly Rank IC > 0.03 and annualized ICIR > 1.5",
+          "Paper return > 50%",
+          "In-sample win rate > 90%",
+          "Near-zero paper drawdown"
         ],
         "correct_index": 0,
-        "explanation": "Industrial grade also needs t > 2 and monotonic buckets."
+        "explanation": "Require monthly Rank IC > 0.03 and annualized ICIR > 1.5 (monthly ICIR > 0.50 ≈ 1.73 annualized), verified out-of-sample net of realistic costs."
       },
       {
         "id": "m05_l01_q3",
-        "scenario": "Why can a 2% win-rate edge earn steadily?",
+        "scenario": "How can a modest 2% edge build a durable statistical advantage?",
         "options": [
-          "Good luck",
-          "Huge breadth, repeated bets",
-          "High leverage",
-          "Inside tips"
+          "Pure luck concentrated in a few roaring bull years",
+          "Breadth via independent bets",
+          "Applying 5x leverage to magnify tiny price moves",
+          "Early access to unpublished corporate earnings leaks"
         ],
         "correct_index": 1,
-        "explanation": "Information ratio is roughly accuracy times the square root of breadth."
+        "explanation": "By the Fundamental Law (IR ≈ IC × √BR), a small genuine edge builds risk-adjusted expectancy only when diversified across many independent bets."
       }
     ],
     "flashcards": [

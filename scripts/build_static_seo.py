@@ -26,8 +26,22 @@ CURRICULUM_JS = WEB_DIR / "js" / "data-curriculum.js"
 LIVE_DATA_JSON = WEB_DIR / "js" / "live-market-data.json"
 BASE_URL = "https://invest.payai.win"
 REPO_URL = "https://github.com/hsthanb4/investlearning"
-CSS_VERSION = "20261228_v47"
-DOJO_VERSION = "20261228_v260"
+CSS_VERSION = "20270101_v48"
+DOJO_VERSION = "20270101_v261"
+
+# Only English deep-dive pages that are 1:1 topical matches with the same Chinese lesson ID
+# should emit bidirectional hreflang alternates. Module-level EN syntheses (m03_l01, m06_l01)
+# span multiple Chinese lessons and must not falsely declare 1:1 hreflang parity.
+EXACT_EN_ZH_HREFLANG_IDS = {
+    "m01_l01",
+    "m02_l01",
+    "m04_l01",
+    "m05_l01",
+    "m07_l01",
+    "m08_l01",
+    "m09_l01",
+    "m10_l01",
+}
 
 FONTS_HEAD = ""
 
@@ -158,7 +172,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
         title_en = lesson.get("title_en", title)
         summary_en = strip_html(lesson.get("summary_en", ""))
         mod_en = mod.get("title_en", mod["title"])
-        canonical = f"{BASE_URL}/lessons/{lid}.html"
+        canonical = f"{BASE_URL}/lessons/{lid}"
         objectives = [strip_html(o) for o in lesson.get("objectives", [])]
         objectives_en = [strip_html(o) for o in lesson.get("objectives_en", [])]
         bridge = strip_html(lesson.get("chapter_bridge", ""))
@@ -186,16 +200,17 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
             else "<span></span>"
         )
         has_en_deepdive = lid in EN_FLAGSHIP_BY_ID
+        has_exact_en_hreflang = lid in EXACT_EN_ZH_HREFLANG_IDS
         deepdive_cta = (
-            f'<a class="ed-btn i18n-en-only" href="../en/lessons/{esc(lid)}.html">Read Native English Deep Dive</a>'
-            if has_en_deepdive
+            f'        <a class="ed-btn i18n-en-only" href="../en/lessons/{esc(lid)}.html">Read Native English Deep Dive</a>\n'
+            if has_exact_en_hreflang
             else ""
         )
         en_alt_link = (
             f'  <link rel="alternate" hreflang="zh-CN" href="{canonical}">\n'
-            f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/en/lessons/{lid}.html">\n'
+            f'  <link rel="alternate" hreflang="en" href="{BASE_URL}/en/lessons/{lid}">\n'
             f'  <link rel="alternate" hreflang="x-default" href="{canonical}">\n'
-            if has_en_deepdive
+            if has_exact_en_hreflang
             else f'  <link rel="alternate" hreflang="zh-CN" href="{canonical}">\n'
             f'  <link rel="alternate" hreflang="en" href="{canonical}?lang=en">\n'
             f'  <link rel="alternate" hreflang="x-default" href="{canonical}">\n'
@@ -442,8 +457,7 @@ def build_lesson_pages(modules: list[dict[str, Any]]) -> list[str]:
       {bridge_html}
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#{esc(lid)}" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        {deepdive_cta}
-        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
+{deepdive_cta}        <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
         <button type="button" class="ed-utility-btn" id="edShareLessonBtn">
@@ -541,7 +555,7 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
         for l in mod.get("lessons", []):
             lid = l["id"]
             l_en = l.get("title_en", l["title"])
-            if lid in EN_FLAGSHIP_BY_ID:
+            if lid in EXACT_EN_ZH_HREFLANG_IDS:
                 href = f"lessons/{esc(lid)}.html"
                 badge = '<span class="bento-badge-en">EN Deep Dive</span>'
             else:
@@ -741,8 +755,8 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
       <div class="macro-strip">
         <div class="macro-strip-cell">
           <div class="telemetry-label">01 · CURRICULUM</div>
-          <div class="macro-strip-val">{total_lessons} Lessons</div>
-          <div class="macro-strip-meta">10 modules · Practical Dojo, Academic derivations &amp; 138 SM-2 flashcards</div>
+          <div class="macro-strip-val">10 EN + {total_lessons} ZH</div>
+          <div class="macro-strip-meta">10 English deep-dive monographs + complete {total_lessons}-lesson Chinese curriculum with bilingual Dojo &amp; Pyodide labs</div>
         </div>
         <div class="macro-strip-cell">
           <div class="telemetry-label">02 · QUANT &amp; CRISIS LAB</div>
@@ -776,8 +790,8 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     <section class="ed-section" id="deepdives">
       <div class="ed-section-head">
         <div class="ed-eyebrow">PUBLICATION-GRADE ENGLISH CURRICULUM</div>
-        <h2>10 Flagship Quantitative Finance Deep Dives</h2>
-        <p>One complete native English deep-dive per module—with KaTeX mathematical derivations, executable Pyodide Python assertions, institutional Q&amp;A checkpoints, and matching Quant MCP JSON-RPC calls.</p>
+        <h2>10 Flagship English Deep-Dive Monographs</h2>
+        <p>Ten standalone English deep-dive monographs (one per module, including cross-lesson syntheses for Module 03 valuation and Module 06 Kelly/Risk Parity/CVaR) — paired with the full {total_lessons}-lesson Chinese curriculum, interactive bilingual Dojo packs, and Pyodide Python labs.</p>
       </div>
       <div class="ed-deepdive-grid">{deepdive_cards}</div>
     </section>
@@ -785,8 +799,8 @@ def build_english_landing(modules: list[dict[str, Any]], live_data: dict[str, An
     <!-- Section 4: 10-Module Curriculum Bento Grid -->
     <section class="ed-section" id="curriculum">
       <div class="ed-section-head">
-        <h2>Full Curriculum Architecture ({total_lessons} Lessons)</h2>
-        <p>Every lesson ships with English and Chinese metadata, Schema.org markup, and direct entry into the interactive workbook and Pyodide sandbox.</p>
+        <h2>Full Curriculum Architecture (10 EN Monographs + {total_lessons} ZH Lessons)</h2>
+        <p>Every lesson ships with English metadata, bilingual Practical Dojo drills, and browser Pyodide execution. Full long-form text for all {total_lessons} lessons is published in Chinese, while 10 flagship monographs are authored natively in English.</p>
       </div>
       <div class="bento-grid">{''.join(mod_cards)}</div>
     </section>
@@ -1123,15 +1137,14 @@ def build_sitemap(lesson_ids: list[str], en_deepdive_ids: list[str]) -> None:
             (f"{BASE_URL}/", "1.0"),
             (f"{BASE_URL}/en/", "0.9"),
             (f"{BASE_URL}/lab/", "0.9"),
-            (f"{BASE_URL}/en/pricing.html", "0.8"),
-            (f"{BASE_URL}/widget/macro-liquidity.html", "0.7"),
-            (f"{BASE_URL}/llms.txt", "0.8"),
-            (f"{BASE_URL}/legal/disclaimer.html", "0.4"),
-            (f"{BASE_URL}/legal/terms.html", "0.4"),
-            (f"{BASE_URL}/legal/privacy.html", "0.4"),
+            (f"{BASE_URL}/en/pricing", "0.8"),
+            (f"{BASE_URL}/widget/macro-liquidity", "0.7"),
+            (f"{BASE_URL}/legal/disclaimer", "0.4"),
+            (f"{BASE_URL}/legal/terms", "0.4"),
+            (f"{BASE_URL}/legal/privacy", "0.4"),
         ]
-        + [(f"{BASE_URL}/en/lessons/{lid}.html", "0.9") for lid in en_deepdive_ids]
-        + [(f"{BASE_URL}/lessons/{lid}.html", "0.8") for lid in lesson_ids]
+        + [(f"{BASE_URL}/en/lessons/{lid}", "0.9") for lid in en_deepdive_ids]
+        + [(f"{BASE_URL}/lessons/{lid}", "0.8") for lid in lesson_ids]
     )
 
     entries = "\n".join(
@@ -1184,13 +1197,13 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
     lines = [
         "# InvestLearning",
         "",
-        "> Open-source quantitative finance curriculum (10 modules, 46 lessons), browser Pyodide Python sandbox, live Federal Reserve macro liquidity feed, and a deterministic Quant Finance MCP server. Educational purpose only; not investment advice.",
+        "> Open-source quantitative finance curriculum (10 native English deep-dive monographs + complete 46-lesson Chinese curriculum across 10 modules), browser Pyodide Python sandbox, live Federal Reserve macro liquidity feed, and a deterministic Quant Finance MCP server. Educational purpose only; not investment advice.",
         "",
         "## Core Entry Points",
         f"- [English Overview & Quant MCP Guide]({BASE_URL}/en/)",
         f"- [Quant Research & Historical Crisis Lab (FRED Radar, Blind Replay & Pyodide Backtest)]({BASE_URL}/lab/)",
-        f"- [Pricing: Open Core ($0), Quant Pro & HTTP 402 Agent API]({BASE_URL}/en/pricing.html)",
-        f"- [Embeddable Live Macro Net Liquidity Widget]({BASE_URL}/widget/macro-liquidity.html)",
+        f"- [Pricing: Open Core ($0), Quant Pro & HTTP 402 Agent API]({BASE_URL}/en/pricing)",
+        f"- [Embeddable Live Macro Net Liquidity Widget]({BASE_URL}/widget/macro-liquidity)",
         f"- [Interactive Platform (ZH/EN)]({BASE_URL}/)",
         f"- [Live Macro Liquidity JSON]({BASE_URL}/js/live-market-data.json) — Updated {live_data.get('updated_at', '')}; Net Liquidity ${fed.get('net_liquidity_b', '')}B, 10Y-2Y {yc.get('spread_bps', '')} bps",
         f"- [Historical Macro Regime JSON (FRED 2007-2026 Weekly)]({BASE_URL}/data/macro-history.json)",
@@ -1210,11 +1223,11 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
         "## Flagship Native English Deep-Dive Lessons (10 Modules)",
     ]
     for d in EN_FLAGSHIP_LESSONS:
-        lines.append(f"- [{d['id']}: {d['title']}]({BASE_URL}/en/lessons/{d['id']}.html) (MCP: `{d['mcp_tool']}`)")
+        lines.append(f"- [{d['id']}: {d['title']}]({BASE_URL}/en/lessons/{d['id']}) (MCP: `{d['mcp_tool']}`)")
     lines.extend(
         [
             "",
-            "## Full Bilingual Curriculum Index (10 Modules / 46 Lessons)",
+            "## Full Curriculum Index (46 Chinese Lessons with Bilingual Dojo & Pyodide Labs)",
         ]
     )
     for mod in modules:
@@ -1222,14 +1235,14 @@ def build_llms_txt(modules: list[dict[str, Any]], live_data: dict[str, Any]) -> 
         for lesson in mod.get("lessons", []):
             lid = lesson["id"]
             l_en = lesson.get("title_en", lesson["title"])
-            lines.append(f"- [{lid}: {l_en}]({BASE_URL}/lessons/{lid}.html)")
+            lines.append(f"- [{lid}: {l_en}]({BASE_URL}/lessons/{lid})")
     lines.extend(
         [
             "",
             "## Legal & Compliance",
-            f"- [Financial & Educational Disclaimer]({BASE_URL}/legal/disclaimer.html)",
-            f"- [Terms of Use (MIT License)]({BASE_URL}/legal/terms.html)",
-            f"- [Privacy Policy]({BASE_URL}/legal/privacy.html)",
+            f"- [Financial & Educational Disclaimer]({BASE_URL}/legal/disclaimer)",
+            f"- [Terms of Use (MIT License)]({BASE_URL}/legal/terms)",
+            f"- [Privacy Policy]({BASE_URL}/legal/privacy)",
             "",
         ]
     )
@@ -1309,9 +1322,9 @@ def build_agent_card() -> None:
             },
         ],
         "legal": {
-            "disclaimer": f"{BASE_URL}/legal/disclaimer.html",
-            "terms": f"{BASE_URL}/legal/terms.html",
-            "privacy": f"{BASE_URL}/legal/privacy.html",
+            "disclaimer": f"{BASE_URL}/legal/disclaimer",
+            "terms": f"{BASE_URL}/legal/terms",
+            "privacy": f"{BASE_URL}/legal/privacy",
             "license": "MIT",
         },
     }

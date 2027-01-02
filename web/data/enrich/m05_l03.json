@@ -188,9 +188,9 @@
             "style": "barbell",
             "label": "投机仓小注真双子",
             "detail": "在投机袖套小注建立真协整配对，严守|z|≥2.5入场、0.5止盈、3.0止损的3:1几何。",
-            "return_pct": 8.0,
-            "drawdown_pct": 4.0,
-            "feedback": "小仓博回归，风险受控。"
+            "return_pct": -2.8,
+            "drawdown_pct": 4.2,
+            "feedback": "价差继续发散触及 3.0σ 硬止损线，果断离场付出可控亏损；若像赌徒般死扛加仓，协整破裂将造成致命穿仓。"
           },
           {
             "id": "C",
@@ -338,10 +338,10 @@
       "id": "m05_l03_q1",
       "scenario": "相关0.95就能配对套利吗？",
       "options": [
-        "能",
-        "不能，须验价差平稳",
-        "满仓",
-        "加杠杆"
+        "高相关直接能套",
+        "不能，须检验价差协整平稳性",
+        "相关性达 0.95 可直接满仓双向配对套利",
+        "可以搭配三倍以上融券杠杆放大价差收益"
       ],
       "correct_index": 1,
       "explanation": "伪相关价差无限发散必死。"
@@ -350,10 +350,10 @@
       "id": "m05_l03_q2",
       "scenario": "价差破3.0倍标准差怎么办？",
       "options": [
-        "加仓",
-        "硬止损离场",
-        "死扛",
-        "装没看见"
+        "偏离大加倍补仓",
+        "承认协整失效并按硬止损线离场",
+        "坚信相似继续死扛",
+        "关闭提醒等下季报"
       ],
       "correct_index": 1,
       "explanation": "价差突破3.0倍标准差提示协整结构可能断裂，必须严格执行硬止损离场。"
@@ -362,10 +362,10 @@
       "id": "m05_l03_q3",
       "scenario": "兼顾3:1赔付几何的配对入场偏离门槛约？",
       "options": [
-        "0倍",
-        "2.5倍标准差",
-        "10倍",
-        "随意"
+        "价差刚离开均值 0 倍标准差时即可提前埋伏",
+        "约 2.5 倍标准差",
+        "必须等待价差偏离超过 10 倍标准差再入场",
+        "无需量化阈值凭盘感觉得偏离够大即开仓"
       ],
       "correct_index": 1,
       "explanation": "2.5倍标准差入场、0.5倍退出、3.0倍止损，才能在扣成本后留足非对称赔付空间。"
@@ -616,9 +616,9 @@
               "style": "barbell",
               "label": "Small speculation bet on true twins",
               "detail": "Enter a small speculative pair strictly at |z| >=2.5 targeting 0.5 and stopping at 3.0 for 3:1 net payoff.",
-              "return_pct": 8.0,
-              "drawdown_pct": 4.0,
-              "feedback": "Small size, controlled risk, real spring.",
+              "return_pct": -2.8,
+              "drawdown_pct": 4.2,
+              "feedback": "Spread widened past the 3.0-sigma stop for a controlled -2.8% exit; fighting a broken cointegration relationship leads to ruin.",
               "bias_tag": "Asymmetric payoff"
             },
             {
@@ -774,10 +774,10 @@
         "id": "m05_l03_q1",
         "scenario": "Correlation 0.95: pair-trade it?",
         "options": [
-          "Yes",
-          "No, test spread stationarity first",
-          "Go all in",
-          "Add leverage"
+          "Yes, 0.95 suffices",
+          "No; verify spread cointegration and stationarity",
+          "Deploy full capital immediately into both legs",
+          "Apply 3x short leverage to magnify small spreads"
         ],
         "correct_index": 1,
         "explanation": "Spurious spreads diverge forever and kill the trade."
@@ -786,10 +786,10 @@
         "id": "m05_l03_q2",
         "scenario": "A pairs-trading spread stretches past 3.0 standard deviations. What is the right risk action?",
         "options": [
-          "Add more",
-          "Hard stop and exit",
-          "Hold on",
-          "Pretend not to see"
+          "Double down on spread",
+          "Accept cointegration break and exit at hard stop",
+          "Hold trusting similarity",
+          "Wait for next quarter"
         ],
         "correct_index": 1,
         "explanation": "Breaking 3.0 sigma signals a potential structural break in the cointegrated relationship; exit immediately."
@@ -798,10 +798,10 @@
         "id": "m05_l03_q3",
         "scenario": "What entry stretch supports 3:1 payoff geometry?",
         "options": [
-          "0x",
-          "2.5 standard deviations",
-          "10x",
-          "Whenever"
+          "Enter immediately as spread leaves zero sigma",
+          "~2.5 standard deviations",
+          "Wait for an extreme 10-sigma spread divergence first",
+          "Size discretionary entries whenever spreads look wide"
         ],
         "correct_index": 1,
         "explanation": "Entering at 2.5 sigma, targeting 0.5 sigma, and stopping at 3.0 sigma preserves 3:1 net payoff after costs."

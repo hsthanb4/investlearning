@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Risk Parity &amp; Equal Risk Contribution Models | 风险平价 (Risk Parity) 模型 | InvestLearning</title>
   <meta name="description" content="Risk Parity &amp; Equal Risk Contribution Models (风险平价 (Risk Parity) 模型) — Portfolio Theory &amp; Risk Sizing: Applies Euler&#x27;s homogeneous function theorem to compute…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m06_l02.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m06_l02.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m06_l02.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m06_l02.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m06_l02">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m06_l02">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m06_l02?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m06_l02">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Risk Parity &amp; Equal Risk Contribution Models | 风险平价 (Risk Parity) 模型 | InvestLearning">
   <meta property="og:description" content="Risk Parity &amp; Equal Risk Contribution Models (风险平价 (Risk Parity) 模型) — Portfolio Theory &amp; Risk Sizing: Applies Euler&#x27;s homogeneous function theorem to compute…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m06_l02.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m06_l02">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="Risk Parity &amp; Equal Risk Contribution Models — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Risk Parity & Equal Risk Contribution Models (风险平价 (Risk Parity) 模型) — Module 06 Lesson 02", "description": "Risk Parity & Equal Risk Contribution Models (风险平价 (Risk Parity) 模型) — Portfolio Theory & Risk Sizing: Applies Euler's homogeneous function theorem to compute…", "url": "https://invest.payai.win/lessons/m06_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive Marginal Risk Contribution (MRC) and Total Risk Contribution (TRC) via Euler's theorem for portfolio volatility.", "Mastery Standard: Prove quantitatively why traditional 60/40 portfolios concentrate ~90% of variance in equities and solve numerically for exact Risk Parity weights.", "核心内容：基于欧拉齐次定理推导边际风险贡献（MRC）与总风险贡献（TRC）。", "掌握标准：能够定量证明传统 60/40 组合中 90% 风险敞口被股票吞噬的脆弱性缺陷，熟练搭建真正的等风险预算全天候宏观对冲资产包。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 06: Portfolio Theory & Risk Sizing", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Risk Parity & Equal Risk Contribution Models", "item": "https://invest.payai.win/lessons/m06_l02.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "传统 60/40 股债配置的“名义分散化假象”：为什么表面上配置了 40% 债券资金的经典组合，其组合方差风险的 90% 以上仍然被股票风险独占？请从边际风险贡献（MRC）与欧拉方差分解定理进行严密数学推导。", "acceptedAnswer": {"@type": "Answer", "text": "[欧拉齐次函数定理与方差完全展开] ：组合总方差 $\\sigma_p^2 = w^T \\Sigma w$ 是关于权重向量 $w$ 的二阶齐次函数；总波动率 $\\sigma_p(w) = \\sqrt{w^T \\Sigma w}$ 是一阶齐次函数。根据欧拉齐次函数定理： \\sigma_p(w) = \\sum_{i=1}^N w_i \\frac{\\partial \\sigma_p}{\\partial w_i} = \\sum_{i=1}^N w_i \\cdot \\text{MRC}_i = \\sum_{i=1}^N \\text{TRC}_i 其中，资产 $i$ 的边际风险贡献定义为 $\\text{MRC}_i =…"}}, {"@type": "Question", "name": "风险平价（Risk Parity）对高杠杆（Leverage）的依赖与潜在致命死穴：为了让低波动资产（如长期国债）贡献与高波动股票相等的风险预算，风险平价策略必须对债券端进行 2~3 倍的杠杆放大。在 2022 年全球央行激进加息引发“股债双杀（Stock-Bond Positive Correlation Shock）”时，该机制为何遭遇历史性惨烈回撤？", "acceptedAnswer": {"@type": "Answer", "text": "[为了平价被迫加杠杆的内生矛盾] ：风险平价的核心要求是：股票与债券的风险贡献必须相等（$\\text{TRC}_s = \\text{TRC}_b$）。若股票波动率是债券的 4 倍，由 $w_s \\sigma_s \\approx w_b \\sigma_b$ 可得，名义资本权重必须满足 $w_b \\approx 4 w_s$。未加杠杆的纯现金风险平价只能配置 20% 股票 + 80% 债券，其组合预期收益率极低（仅有 4%~5%）。为了达到机构投资者 8%~10% 的目标收益率，策略必须借入廉价短期资金，将低波动债券端放大 2~3 倍杠杆（整体总组合杠杆率达到 200%~300%）。 [股债负相关性假说的基石动摇] ：过去 30 年（…"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Risk Parity & Equal Risk Contribution Models (风险平价 (Risk Parity) 模型) — Module 06 Lesson 02", "description": "Risk Parity & Equal Risk Contribution Models (风险平价 (Risk Parity) 模型) — Portfolio Theory & Risk Sizing: Applies Euler's homogeneous function theorem to compute…", "url": "https://invest.payai.win/lessons/m06_l02", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Portfolio Theory & Risk Sizing", "description": "Derives Markowitz mean-variance optimization, equal-risk-contribution Risk Parity, discrete/continuous Kelly sizing, CVaR tail-risk circuit breakers, and barbell convexity defenses.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive Marginal Risk Contribution (MRC) and Total Risk Contribution (TRC) via Euler's theorem for portfolio volatility.", "Mastery Standard: Prove quantitatively why traditional 60/40 portfolios concentrate ~90% of variance in equities and solve numerically for exact Risk Parity weights.", "核心内容：基于欧拉齐次定理推导边际风险贡献（MRC）与总风险贡献（TRC）。", "掌握标准：能够定量证明传统 60/40 组合中 90% 风险敞口被股票吞噬的脆弱性缺陷，熟练搭建真正的等风险预算全天候宏观对冲资产包。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 06: Portfolio Theory & Risk Sizing", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Risk Parity & Equal Risk Contribution Models", "item": "https://invest.payai.win/lessons/m06_l02"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "传统 60/40 股债配置的“名义分散化假象”：为什么表面上配置了 40% 债券资金的经典组合，其组合方差风险的 90% 以上仍然被股票风险独占？请从边际风险贡献（MRC）与欧拉方差分解定理进行严密数学推导。", "acceptedAnswer": {"@type": "Answer", "text": "[欧拉齐次函数定理与方差完全展开] ：组合总方差 $\\sigma_p^2 = w^T \\Sigma w$ 是关于权重向量 $w$ 的二阶齐次函数；总波动率 $\\sigma_p(w) = \\sqrt{w^T \\Sigma w}$ 是一阶齐次函数。根据欧拉齐次函数定理： \\sigma_p(w) = \\sum_{i=1}^N w_i \\frac{\\partial \\sigma_p}{\\partial w_i} = \\sum_{i=1}^N w_i \\cdot \\text{MRC}_i = \\sum_{i=1}^N \\text{TRC}_i 其中，资产 $i$ 的边际风险贡献定义为 $\\text{MRC}_i =…"}}, {"@type": "Question", "name": "风险平价（Risk Parity）对高杠杆（Leverage）的依赖与潜在致命死穴：为了让低波动资产（如长期国债）贡献与高波动股票相等的风险预算，风险平价策略必须对债券端进行 2~3 倍的杠杆放大。在 2022 年全球央行激进加息引发“股债双杀（Stock-Bond Positive Correlation Shock）”时，该机制为何遭遇历史性惨烈回撤？", "acceptedAnswer": {"@type": "Answer", "text": "[为了平价被迫加杠杆的内生矛盾] ：风险平价的核心要求是：股票与债券的风险贡献必须相等（$\\text{TRC}_s = \\text{TRC}_b$）。若股票波动率是债券的 4 倍，由 $w_s \\sigma_s \\approx w_b \\sigma_b$ 可得，名义资本权重必须满足 $w_b \\approx 4 w_s$。未加杠杆的纯现金风险平价只能配置 20% 股票 + 80% 债券，其组合预期收益率极低（仅有 4%~5%）。为了达到机构投资者 8%~10% 的目标收益率，策略必须借入廉价短期资金，将低波动债券端放大 2~3 倍杠杆（整体总组合杠杆率达到 200%~300%）。 [股债负相关性假说的基石动摇] ：过去 30 年（…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -82,7 +82,6 @@
       <p class="i18n-zh-only"><strong>课程脉络：</strong>上一课（L01）的均值-方差模型在实盘中常因预期收益率算不准而导致权重极端集中。本课彻底抛弃对收益率的主观预测，仅依靠协方差矩阵求解“等风险贡献（Risk Parity）”，让股、债、金各承担相等的风险预算；解决了多资产横向配比后，下一课（L03）解决纵向单笔下注比例。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m06_l02" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

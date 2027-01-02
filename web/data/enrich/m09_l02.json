@@ -332,10 +332,10 @@
       "id": "m09_l02_q1",
       "scenario": "转债110元、溢价率20%，双低值是多少？",
       "options": [
-        "90",
-        "110",
+        "转债价格减去溢价率百分点数得到 90 分",
+        "仅看转债面值与市价直接取价格 110 分",
         "130",
-        "220"
+        "将转债价格乘以二加上溢价率得到 220 分"
       ],
       "correct_index": 2,
       "explanation": "双低值等于现价加溢价率乘一百，即110加20等于130。"
@@ -345,9 +345,9 @@
       "scenario": "哪种转债更符合双低入选？",
       "options": [
         "150元溢价60%",
-        "105元溢价10%",
-        "130元溢价50%",
-        "160元溢价5%"
+        "105 元且溢价率 10%",
+        "现价 130 元且转股溢价率高达 50% 标的",
+        "现价 160 元但转股溢价率仅 5% 的纯股性"
       ],
       "correct_index": 1,
       "explanation": "价格与溢价都低，双低值最低，债底保护更近。"
@@ -356,10 +356,10 @@
       "id": "m09_l02_q3",
       "scenario": "强赎公告后最危险的动作是？",
       "options": [
-        "及时卖出",
-        "转股处理",
-        "死拿不处理",
-        "查看赎回价"
+        "最后交易日前卖出",
+        "按转股价及时转股",
+        "遗忘不处理被按面值加微息低价强赎",
+        "提前核对强赎登记日"
       ],
       "correct_index": 2,
       "explanation": "强赎价常远低于市价，不处理会被低价赎回。"
@@ -753,10 +753,10 @@
         "id": "m09_l02_q1",
         "scenario": "Bond at 110 yuan, premium 20%. Double-low score?",
         "options": [
-          "90",
-          "110",
+          "Price minus premium percentage points equals 90",
+          "Bond price alone without premium equals 110",
           "130",
-          "220"
+          "Double the bond price plus premium equals 220"
         ],
         "correct_index": 2,
         "explanation": "Score equals price plus premium times 100: 110 plus 20 equals 130."
@@ -765,10 +765,10 @@
         "id": "m09_l02_q2",
         "scenario": "Which convertible best fits double-low selection?",
         "options": [
-          "150 yuan, 60% premium",
-          "105 yuan, 10% premium",
-          "130 yuan, 50% premium",
-          "160 yuan, 5% premium"
+          "150 price, 60% premium",
+          "105 price with 10% premium",
+          "130 price carrying a steep 50% conversion premium",
+          "160 price with only 5% conversion premium"
         ],
         "correct_index": 1,
         "explanation": "Low price and low premium give the lowest score and nearest floor."
@@ -777,10 +777,10 @@
         "id": "m09_l02_q3",
         "scenario": "After a forced-redemption notice, the most dangerous move is?",
         "options": [
-          "Sell promptly",
-          "Convert",
-          "Hold and do nothing",
-          "Check the redemption price"
+          "Sell before deadline",
+          "Convert to shares early",
+          "Ignore notice and suffer forced redemption near par",
+          "Check call record date"
         ],
         "correct_index": 2,
         "explanation": "Redemption price is often far below market; inaction gets called away cheap."

@@ -332,10 +332,10 @@
       "id": "m10_l04_q1",
       "scenario": "骑士资本四十五分钟亏了多少？",
       "options": [
-        "四百万",
-        "四千四百万",
-        "四亿四千万",
-        "四十四亿"
+        "触发程序风控后迅速止损仅亏约四百万美元",
+        "系统报错持续数小时累计亏损约四千四百万",
+        "约 4.4 亿美元",
+        "引发全美股闪崩单日亏损高达四十四亿美元"
       ],
       "correct_index": 2,
       "explanation": "无熔断狂发单，四十五分钟亏四亿四千万。"
@@ -344,10 +344,10 @@
       "id": "m10_l04_q2",
       "scenario": "策略订单出门前先过什么？",
       "options": [
-        "直接柜台",
-        "前置风控网关",
-        "社交媒体",
-        "人工审批每单"
+        "直连券商柜台",
+        "独立前置风控拦截网关",
+        "先同步推送到社交媒体与策略社区公示留痕",
+        "每笔自动化拆单必须等待人工弹窗逐笔审批"
       ],
       "correct_index": 1,
       "explanation": "网关查金额、价格、集中度后才放行。"
@@ -356,10 +356,10 @@
       "id": "m10_l04_q3",
       "scenario": "当日回撤超线该做什么？",
       "options": [
-        "加仓扳回",
-        "熔断停单撤单",
-        "再观察",
-        "拔网线"
+        "手动加仓扳回",
+        "自动熔断停单并撤销全部在途挂单",
+        "先继续观察半小时",
+        "直接拔掉本地网线"
       ],
       "correct_index": 1,
       "explanation": "自动熔断比人手快，先停单再核查。"
@@ -753,10 +753,10 @@
         "id": "m10_l04_q1",
         "scenario": "How much did Knight Capital lose in 45 minutes?",
         "options": [
-          "$4 million",
-          "$44 million",
-          "$440 million",
-          "$4.4 billion"
+          "Risk gate tripped quickly limiting losses to $4M",
+          "Several hours of errors cost roughly $44M total",
+          "~$440 million",
+          "Triggered a market-wide crash costing $4.4 billion"
         ],
         "correct_index": 2,
         "explanation": "No kill switch; $440 million in 45 minutes."
@@ -765,10 +765,10 @@
         "id": "m10_l04_q2",
         "scenario": "Strategy orders must pass what first?",
         "options": [
-          "Straight to market",
-          "Pre-trade risk gateway",
-          "Social media",
-          "Manual approval each order"
+          "Direct broker route",
+          "Independent pre-trade risk gateway",
+          "Broadcast order intents to social feeds for logging",
+          "Wait for manual human popup approval per slice"
         ],
         "correct_index": 1,
         "explanation": "Gateway checks size, price, and concentration."
@@ -777,10 +777,10 @@
         "id": "m10_l04_q3",
         "scenario": "Daily drawdown breaches your automated risk limit. What must the system do?",
         "options": [
-          "Add to recover",
-          "Kill switch: stop and cancel",
-          "Watch longer",
-          "Pull the cable"
+          "Manually add size",
+          "Trigger kill-switch and cancel all resting orders",
+          "Watch 30 minutes",
+          "Unplug ethernet cable"
         ],
         "correct_index": 1,
         "explanation": "Automatic kill beats human hands."

@@ -338,9 +338,9 @@
       "scenario": "杜邦分析把回报拆成哪三项？",
       "options": [
         "营收利润现金",
-        "净利率周转率权益乘数",
-        "资产负债权益",
-        "毛利净利股利"
+        "净利率×周转率×权益乘数",
+        "总资产规模、总负债规模与账面净资产",
+        "产品毛利率、期间费用率与股息支付率"
       ],
       "correct_index": 1,
       "explanation": "净利率乘周转率乘权益乘数。"
@@ -350,9 +350,9 @@
       "scenario": "纸面富贵的典型信号是？",
       "options": [
         "现金流大于净利",
-        "净利正但经营现金流负",
-        "低杠杆",
-        "应收下降"
+        "账面净利润为正但经营现金流持续为负",
+        "资产负债率偏低",
+        "应收周转天数下降"
       ],
       "correct_index": 1,
       "explanation": "净利润为正但经营现金流长期为负，说明利润缺乏真实现金回款支撑，极易资金链断裂。"
@@ -361,10 +361,10 @@
       "id": "m03_l01_q3",
       "scenario": "高回报靠权益乘数驱动意味着？",
       "options": [
-        "经营优秀",
-        "杠杆陷阱要警惕",
-        "周转快",
-        "净利率高"
+        "说明公司主营产品极具定价权且经营卓越",
+        "高杠杆脆弱陷阱",
+        "表明公司存货与总资产周转效率极高",
+        "反映公司毛利率与净利率显著领先同业"
       ],
       "correct_index": 1,
       "explanation": "借钱撑的回报一断就暴雷。"
@@ -770,9 +770,9 @@
         "scenario": "DuPont splits return into which three factors?",
         "options": [
           "Revenue, profit, cash",
-          "Net margin, turnover, equity multiplier",
-          "Assets, liabilities, equity",
-          "Gross profit, net profit, dividends"
+          "Margin, turnover, and leverage",
+          "Total assets, total liabilities, and book equity",
+          "Gross margin, expense ratio, and dividend payout"
         ],
         "correct_index": 1,
         "explanation": "Net margin times turnover times equity multiplier."
@@ -781,10 +781,10 @@
         "id": "m03_l01_q2",
         "scenario": "What is the classic sign of paper wealth?",
         "options": [
-          "Cash flow above net profit",
-          "Positive profit, negative operating cash flow",
-          "Low leverage",
-          "Falling receivables"
+          "OCF exceeds net income",
+          "Positive accounting profit with persistently negative OCF",
+          "Conservative low debt",
+          "Falling receivable days"
         ],
         "correct_index": 1,
         "explanation": "Positive profit with persistently negative operating cash flow signals uncollected IOUs and acute liquidity risk."
@@ -793,10 +793,10 @@
         "id": "m03_l01_q3",
         "scenario": "What does a high ROE driven primarily by a rising equity multiplier indicate?",
         "options": [
-          "Excellent operations",
-          "A leverage trap; beware",
-          "Fast turnover",
-          "High net margin"
+          "Proof of strong pricing power and superior operations",
+          "Fragile leverage trap",
+          "Evidence of unusually fast inventory and asset turnover",
+          "Sign of industry-leading gross and net profit margins"
         ],
         "correct_index": 1,
         "explanation": "Returns propped up by borrowing blow up when funding breaks."

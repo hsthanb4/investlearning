@@ -153,7 +153,7 @@ class InvestLearningApp {
 
     // Keep Quant Lab links synchronized with active locale
     const labHref = `lab/index.html?lang=${this.locale}`;
-    ["navLabLink", "mobileNavLabLink", "heroLabCta", "ovTelemetryLabLink"].forEach((id) => {
+    ["navLabLink", "mobileNavLabLink", "heroLabCta", "ovTelemetryLabLink", "trackLabLink"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.setAttribute("href", labHref);
     });
@@ -189,7 +189,7 @@ class InvestLearningApp {
     if (this._legacyScriptPromise) return this._legacyScriptPromise;
     this._legacyScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "js/data-curriculum.js?v=20261225_v42";
+      s.src = "js/data-curriculum.js?v=20270101_v261";
       s.onload = () => {
         if (typeof CURRICULUM_DATA !== "undefined" && Array.isArray(CURRICULUM_DATA)) {
           this._hydrateFromLegacyGlobal(CURRICULUM_DATA);
@@ -216,7 +216,7 @@ class InvestLearningApp {
       return this.curriculumIndex;
     }
     try {
-      const res = await fetch("data/curriculum-index.json");
+      const res = await fetch("data/curriculum-index.json?v=20270101_v261");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       this.curriculumIndex = await res.json();
       return this.curriculumIndex;
@@ -236,7 +236,9 @@ class InvestLearningApp {
 
     const p = (async () => {
       try {
-        const res = await fetch(meta.chunk || `data/${meta.id}.json`);
+        const chunkPath = meta.chunk || `data/${meta.id}.json`;
+        const sep = chunkPath.includes("?") ? "&" : "?";
+        const res = await fetch(`${chunkPath}${sep}v=20270101_v261`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const fullMod = await res.json();
         this._moduleCache.set(modIdx, fullMod);
@@ -511,50 +513,78 @@ class InvestLearningApp {
   // Universal Position Sizing & Real-Time Risk Engine
   // ==========================================
   calcPositionSizing() {
-    const eq = parseFloat(document.getElementById("calcAccountEquity")?.value || 100000);
-    const rPct = parseFloat(document.getElementById("calcRiskPct")?.value || 1.5);
-    const pEntry = parseFloat(document.getElementById("calcEntryPrice")?.value || 25.0);
-    const pStop = parseFloat(document.getElementById("calcStopPrice")?.value || 23.5);
+    const eq = Math.max(0, parseFloat(document.getElementById("calcAccountEquity")?.value || 100000));
+    const rPct = Math.max(0.1, parseFloat(document.getElementById("calcRiskPct")?.value || 1.5));
+    const pEntry = Math.max(0.01, parseFloat(document.getElementById("calcEntryPrice")?.value || 25.0));
+    const pStop = Math.max(0, parseFloat(document.getElementById("calcStopPrice")?.value || 23.5));
+    const maxSinglePct = Math.max(1, Math.min(100, parseFloat(document.getElementById("calcMaxSinglePct")?.value || 15.0)));
+    const feePct = Math.max(0, parseFloat(document.getElementById("calcFeePct")?.value || 0.10));
 
     const riskAmt = eq * (rPct / 100.0);
+    const maxSingleAmt = eq * (maxSinglePct / 100.0);
     const deltaP = Math.abs(pEntry - pStop);
     const pctLoss = pEntry > 0 ? (deltaP / pEntry) * 100.0 : 0;
+    // Include estimated round-trip friction cost per share when computing risk-constrained shares
+    const feePerShare = pEntry * (feePct / 100.0);
+    const effRiskPerShare = deltaP + feePerShare;
 
-    let shares = 0;
-    if (deltaP > 0.001) {
-      shares = Math.floor(riskAmt / deltaP);
+    let rawSharesByRisk = 0;
+    if (effRiskPerShare > 0.001) {
+      rawSharesByRisk = Math.floor(riskAmt / effRiskPerShare);
     }
-    const lots = Math.floor(shares / 100);
+    const maxSharesByCap = Math.floor(maxSingleAmt / pEntry);
+    const cappedBySingleLimit = rawSharesByRisk > maxSharesByCap;
+    const allowedRawShares = Math.min(rawSharesByRisk, maxSharesByCap);
+    // A-share 100-share lot floor rounding
+    const lots = Math.floor(allowedRawShares / 100);
+    const shares = lots * 100;
     const notional = shares * pEntry;
     const posRatio = eq > 0 ? (notional / eq) * 100.0 : 0;
+    const estFee = notional * (feePct / 100.0);
+    const actualRiskAmt = shares * deltaP + estFee;
+    const actualRiskPct = eq > 0 ? (actualRiskAmt / eq) * 100.0 : 0;
+    // Overnight gap-through stress scenario (e.g., extra -3% gap past stop price)
+    const gapLossAmt = shares * (deltaP + pEntry * 0.03) + estFee;
+    const gapLossPct = eq > 0 ? (gapLossAmt / eq) * 100.0 : 0;
 
     const r1 = pEntry + deltaP;
     const r2 = pEntry + 2.0 * deltaP;
     const r3 = pEntry + 3.0 * deltaP;
 
     const riskBadge = document.getElementById("sizingRiskBadge");
-    if (riskBadge) riskBadge.textContent = `锁定风险: ¥${riskAmt.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+    if (riskBadge) {
+      riskBadge.textContent = `实测止损风险: ¥${Math.round(actualRiskAmt).toLocaleString("en-US")} (${actualRiskPct.toFixed(2)}%${cappedBySingleLimit ? ` · 已触单票${maxSinglePct}%封顶` : ""})`;
+    }
 
     const elDeltaP = document.getElementById("sizingDeltaP");
     if (elDeltaP) elDeltaP.textContent = `¥${deltaP.toFixed(2)}`;
 
     const elDeltaPSub = document.getElementById("sizingDeltaPSub");
-    if (elDeltaPSub) elDeltaPSub.textContent = `跌幅 -${pctLoss.toFixed(1)}% 严格止损`;
+    if (elDeltaPSub) elDeltaPSub.textContent = `止损 -${pctLoss.toFixed(1)}% · 预估双边费 ¥${estFee.toFixed(1)}`;
 
     const elShares = document.getElementById("sizingShares");
-    if (elShares) elShares.textContent = `${shares.toLocaleString()} 股`;
+    if (elShares) elShares.textContent = `${shares.toLocaleString()} 股 (${lots.toLocaleString()} 手)`;
 
     const elLotText = document.getElementById("sizingLotText");
-    if (elLotText) elLotText.textContent = `整手: ${lots.toLocaleString()} 手 (A股)`;
+    if (elLotText) {
+      elLotText.textContent = cappedBySingleLimit
+        ? `按单票上限 ≤${maxSinglePct}% 封顶并按 100 股向下取整`
+        : `按 A 股 100 股(1手)向下取整（理论 ${allowedRawShares.toLocaleString()} 股）`;
+    }
 
     const elNotional = document.getElementById("sizingNotional");
     if (elNotional) elNotional.textContent = `¥${notional.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 
     const elPosRatio = document.getElementById("sizingPosRatio");
-    if (elPosRatio) elPosRatio.textContent = `占总本金 ${posRatio.toFixed(1)}%`;
+    if (elPosRatio) elPosRatio.textContent = `占净值 ${posRatio.toFixed(1)}%（上限 ${maxSinglePct}%）`;
 
     const elTargets = document.getElementById("sizingTargets");
     if (elTargets) elTargets.textContent = `¥${r1.toFixed(2)} / ¥${r2.toFixed(2)} / ¥${r3.toFixed(2)}`;
+
+    const elGapWarn = document.getElementById("sizingGapWarning");
+    if (elGapWarn) {
+      elGapWarn.textContent = `⚠️ 跳空穿透警示：若次日跳空低开额外跌穿止损 3%（A股 T+1/跌停无法保证按止损价成交），实际亏损将扩大至约 ¥${Math.round(gapLossAmt).toLocaleString("en-US")}（占净值 ${gapLossPct.toFixed(2)}%）。`;
+    }
   }
 
   injectUniversalSizingTool(containerEl) {
@@ -566,17 +596,21 @@ class InvestLearningApp {
     tool.className = "interactive-sizing-tool";
     tool.innerHTML = `
       <div style="font-size:0.8rem; font-weight:700; color:var(--accent); margin-top:14px; margin-bottom:10px; padding-top:12px; border-top:1px solid var(--border-primary); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span>以损定量仓位计算器（输入账户资金与止损价，实时核算买入股数与止盈位）</span>
-        <span class="live-status-pill" id="sizingRiskBadge">锁定风险: ¥1,500</span>
+        <span>以损定量仓位计算器（服从全站总纲：单笔风险 + 单票上限 + 费率 + A股按手取整）</span>
+        <span class="live-status-pill" id="sizingRiskBadge">实测止损风险: ¥915</span>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(125px, 1fr)); gap:10px; margin-bottom:12px;">
         <div>
           <label for="calcAccountEquity" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">账户总资金 (元)</label>
           <input type="number" class="calc-input" id="calcAccountEquity" value="100000" step="5000" oninput="app.calcPositionSizing()">
         </div>
         <div>
           <label for="calcRiskPct" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">单笔最大风险 (%)</label>
-          <input type="number" class="calc-input" id="calcRiskPct" value="1.5" step="0.1" min="0.5" max="5.0" oninput="app.calcPositionSizing()">
+          <input type="number" class="calc-input" id="calcRiskPct" value="1.5" step="0.1" min="0.2" max="3.0" oninput="app.calcPositionSizing()">
+        </div>
+        <div>
+          <label for="calcMaxSinglePct" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">单票仓位上限 (%)</label>
+          <input type="number" class="calc-input" id="calcMaxSinglePct" value="15" step="1" min="5" max="50" oninput="app.calcPositionSizing()">
         </div>
         <div>
           <label for="calcEntryPrice" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">计划买入价 (元)</label>
@@ -586,28 +620,35 @@ class InvestLearningApp {
           <label for="calcStopPrice" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">技术止损价 (元)</label>
           <input type="number" class="calc-input" id="calcStopPrice" value="23.50" step="0.1" oninput="app.calcPositionSizing()">
         </div>
+        <div>
+          <label for="calcFeePct" style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:4px;">双边费率估算 (%)</label>
+          <input type="number" class="calc-input" id="calcFeePct" value="0.10" step="0.02" min="0" max="1.0" oninput="app.calcPositionSizing()">
+        </div>
       </div>
-      <div class="result-kpi-grid" style="margin-bottom:0;" id="sizingOutputGrid">
+      <div class="result-kpi-grid" style="margin-bottom:8px;" id="sizingOutputGrid">
         <div class="result-kpi-box">
-          <div class="result-kpi-label">每股风险 ΔP</div>
+          <div class="result-kpi-label">每股风险 ΔP &amp; 费率</div>
           <div class="result-kpi-val" id="sizingDeltaP">¥1.50</div>
-          <div class="result-kpi-sub" id="sizingDeltaPSub">跌幅 -6.0% 严格止损</div>
+          <div class="result-kpi-sub" id="sizingDeltaPSub">止损 -6.0% · 预估双边费 ¥15.0</div>
         </div>
         <div class="result-kpi-box">
-          <div class="result-kpi-label">最大允许买入股数</div>
-          <div class="result-kpi-val" id="sizingShares">1,000 股</div>
-          <div class="result-kpi-sub" id="sizingLotText">整手: 10 手 (A股)</div>
+          <div class="result-kpi-label">A股整手可买股数</div>
+          <div class="result-kpi-val" id="sizingShares">600 股 (6 手)</div>
+          <div class="result-kpi-sub" id="sizingLotText">按单票上限 ≤15% 封顶并按 100 股向下取整</div>
         </div>
         <div class="result-kpi-box">
-          <div class="result-kpi-label">开仓金额 / 仓位占比</div>
-          <div class="result-kpi-val" id="sizingNotional">¥25,000</div>
-          <div class="result-kpi-sub" id="sizingPosRatio">占总本金 25.0%</div>
+          <div class="result-kpi-label">实际开仓金额 / 占比</div>
+          <div class="result-kpi-val" id="sizingNotional">¥15,000</div>
+          <div class="result-kpi-sub" id="sizingPosRatio">占净值 15.0%（上限 15%）</div>
         </div>
         <div class="result-kpi-box">
-          <div class="result-kpi-label">止盈路径 (1R / 2R / 3R)</div>
+          <div class="result-kpi-label">参考止盈路径 (1R / 2R / 3R)</div>
           <div class="result-kpi-val" id="sizingTargets">¥26.50 / ¥28.00 / ¥29.50</div>
-          <div class="result-kpi-sub">1R保本 | 2R半仓 | 3R移动止盈</div>
+          <div class="result-kpi-sub">1R减压 | 2R分批 | 3R移动止盈</div>
         </div>
+      </div>
+      <div id="sizingGapWarning" style="font-size:0.76rem; color:var(--text-muted); line-height:1.5; padding:6px 10px; border-radius:4px; background:var(--bg-tertiary); border:1px solid var(--border-subtle);">
+        ⚠️ 跳空穿透警示：隔夜跳空低开或跌停板可能导致实际成交价低于预设止损位。
       </div>
     `;
     calcBox.appendChild(tool);
@@ -707,13 +748,13 @@ class InvestLearningApp {
 
     // For m01_l01 (Fed Net Liquidity), inject interactive live calculator bar
     if (lessonId === 'm01_l01' && !card.querySelector('.live-calc-bar')) {
-      const fl = this.liveMarketData?.metrics?.fed_liquidity || { walcl_b: 6814.2, tga_b: 762.5, rrp_b: 148.3 };
+      const fl = this.liveMarketData?.metrics?.fed_liquidity || { walcl_b: 6749.7, tga_b: 849.7, rrp_b: 9.9, net_liquidity_b: 5890.1 };
       const calcBar = document.createElement('div');
       calcBar.className = 'live-calc-bar';
       calcBar.innerHTML = `
         <div style="font-size:0.78rem; font-weight:700; color:var(--text-primary); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <span>交互式净流动性重算器（支持修改 FRED 最新读数即时验算）</span>
-          <span id="liveNetLiqFormulaReadout" style="font-family:var(--font-mono); color:var(--accent);">$${fl.net_liquidity_b || 5903.4} B</span>
+          <span id="liveNetLiqFormulaReadout" style="font-family:var(--font-mono); color:var(--accent);">$${fl.net_liquidity_b || 5890.1} B</span>
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end;">
           <div>
@@ -740,7 +781,7 @@ class InvestLearningApp {
 
     // For m01_l02 (Yield Curve), inject interactive 10Y-2Y calculator bar
     if (lessonId === 'm01_l02' && !card.querySelector('.live-calc-bar')) {
-      const yc = this.liveMarketData?.metrics?.yield_curve || { us10y: 4.21, us02y: 3.98 };
+      const yc = this.liveMarketData?.metrics?.yield_curve || { us10y: 4.90, us02y: 4.71 };
       const calcBar = document.createElement('div');
       calcBar.className = 'live-calc-bar';
       calcBar.innerHTML = `
@@ -773,29 +814,29 @@ class InvestLearningApp {
     const netVal = w - t - r;
     const net = netVal.toFixed(1);
 
-    // Reference 4-week-ago baseline from live data or default 5820.7
-    const base4w = this.liveMarketData?.metrics?.fed_liquidity?.net_liq_4w_b || 5820.7;
+    // Reference 4-week-ago baseline from live data or snapshot default 5824.5
+    const base4w = this.liveMarketData?.metrics?.fed_liquidity?.net_liq_4w_b || 5824.5;
     const impulseVal = ((netVal - base4w) / base4w) * 100.0;
     const impulseStr = (impulseVal >= 0 ? '+' : '') + impulseVal.toFixed(2) + '%';
 
-    // Determine dynamic regime, position advice, and conclusion text
+    // Determine dynamic regime aligned with unified M01/M06 Risk Charter
     let kpiSubText = '';
     let tableSignal = '';
     let conclusionHtml = '';
     const ts = this.liveMarketData?.updated_at || '刚刚实时重算';
 
     if (impulseVal >= 1.0) {
-      kpiSubText = `4周脉冲 ${impulseStr}（加速扩张）`;
-      tableSignal = `净活水充裕（建议 80%~90% 仓位）`;
-      conclusionHtml = `<span class="status-dot"></span> <b>实时动态结论（同步于 ${ts}）</b>：当前核算美联储净流动性为 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（正脉冲扩张期）</b>；国内 R007-DR007 利差平稳。资金正从逆回购/国库流入市场，分母端折现率下行，<b>当前决策结论：维持积极进攻（建议权益仓位 80%~90%），重点超配高弹性宽基 ETF。</b>`;
+      kpiSubText = `4周脉冲 ${impulseStr}（扩张顺风区）`;
+      tableSignal = `🟢 扩张顺风区（权益上限 70%–85%）`;
+      conclusionHtml = `<span class="status-dot"></span> <b>宏观体制读数（数据同步于 ${ts}）</b>：核算美联储净流动性为 <b>$${net} B</b>，4周脉冲为 <b>${impulseStr}</b>。按全站唯一宏观状态表（需同时核验 VIX &lt; 25），对应扩张顺风区（权益上限 70%–85%，结合个人风险承受度与单票 ≤ 15% 总纲执行，不构成投资建议）。`;
     } else if (impulseVal >= -1.0) {
-      kpiSubText = `4周脉冲 ${impulseStr}（存量震荡）`;
-      tableSignal = `存量拉锯（建议 50%~60% 标配）`;
-      conclusionHtml = `<span class="status-dot status-dot-amber"></span> <b>实时动态结论（同步于 ${ts}）</b>：当前核算美联储净流动性为 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（存量均衡期）</b>。总水源未出现大幅增量，市场以结构性轮动为主，<b>当前决策结论：执行稳健标配（建议权益仓位 50%~60%），回避高估值纯题材炒作，逢低配置高现金流红利与核心蓝筹。</b>`;
+      kpiSubText = `4周脉冲 ${impulseStr}（存量中性区）`;
+      tableSignal = `🟡 存量中性区（权益 40%–60%）`;
+      conclusionHtml = `<span class="status-dot status-dot-amber"></span> <b>宏观体制读数（数据同步于 ${ts}）</b>：核算美联储净流动性为 <b>$${net} B</b>，4周脉冲为 <b>${impulseStr}</b>。按全站唯一宏观状态表对应存量中性区（权益 40%–60%），保持多资产均衡配置（仅供教学参考）。`;
     } else {
-      kpiSubText = `4周脉冲 ${impulseStr}（净抽水警报）`;
-      tableSignal = `紧缩抽水（建议 ≤30% 防御仓位）`;
-      conclusionHtml = `<span class="status-dot status-dot-crimson"></span> <b>实时动态结论（同步于 ${ts}）</b>：<b>流动性紧缩警报。</b>当前核算美联储净流动性已降至 <b>$${net} B</b>（约 $${(netVal/1000).toFixed(2)} 万亿美元），4周变动率为 <b>${impulseStr}（显著负脉冲抽水）</b>。银行准备金水位退潮，<b>当前决策结论：启动紧缩防御模式（将股票仓位压缩至 30% 以内），多余资金转入超短债 ETF 或货币基金规避杀估值风险。</b>`;
+      kpiSubText = `4周脉冲 ${impulseStr}（抽水防御区）`;
+      tableSignal = `🔴 危机防御区（权益 20%–35%）`;
+      conclusionHtml = `<span class="status-dot status-dot-crimson"></span> <b>宏观体制读数（数据同步于 ${ts}）</b>：核算美联储净流动性为 <b>$${net} B</b>，4周脉冲为 <b>${impulseStr}（≤ -1.0% 抽水警戒）</b>。若连续 2 周维持负脉冲，按全站唯一宏观状态表切换至危机防御区（权益 20%–35%，余量配置短债/货基）。`;
     }
 
     const readout = document.getElementById('liveNetLiqFormulaReadout');
@@ -822,13 +863,13 @@ class InvestLearningApp {
     if (rows.length > 0) {
       const lastRow = rows[rows.length - 1];
       const cells = lastRow.querySelectorAll('td');
-      if (cells.length >= 8) {
+      if (cells.length >= 7) {
         cells[1].textContent = w.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
         cells[2].textContent = t.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
         cells[3].textContent = r.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
         cells[4].textContent = netVal.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
         cells[5].textContent = impulseStr;
-        cells[7].textContent = tableSignal;
+        cells[cells.length - 1].textContent = tableSignal;
       }
     }
 
@@ -930,11 +971,13 @@ class InvestLearningApp {
         }
         const footnote = card.querySelector('.result-table-footnote');
         if (footnote) {
-          const dotClass = vx.value > 35 ? 'status-dot status-dot-crimson' : (vx.value < 13 ? 'status-dot status-dot-amber' : 'status-dot');
-          const advice = vx.value > 35
-            ? '当前 VIX 突破 35 极度恐慌阈值，历史级估值折价窗口出现，可分批逆向布局宽基 ETF。'
-            : (vx.value < 13 ? '当前 VIX 低于 13 极度自满阈值，期权保费偏低，可兑现部分浮盈并配置保护性认沽期权。' : '当前 VIX 处于常态平稳区间（13~25），市场无系统性去杠杆风险，按趋势与基本面正常持仓。');
-          footnote.innerHTML = `<span class="${dotClass}"></span> <b>实时动态结论（同步于 ${this.liveMarketData.updated_at}）</b>：最新 CBOE VIX 读数为 <b>${vx.value}</b>（${vx.date}）。${advice}`;
+          const dotClass = vx.value > 30 ? 'status-dot status-dot-crimson' : (vx.value >= 25 || vx.value < 13 ? 'status-dot status-dot-amber' : 'status-dot');
+          const advice = vx.value > 30
+            ? 'VIX 突破 30 危机防御红线：按全站唯一宏观体制表须先压缩权益至 20%–35% 防范二次下探（如 2008 教训），待 VIX 连续 5 日回落 < 28 且期限结构恢复升水后再右侧分批恢复。'
+            : (vx.value >= 25
+              ? 'VIX 位于 25–30 警戒中性区：权益收敛至 40%–60%，严禁新增高 Beta 投机仓。'
+              : (vx.value < 13 ? 'VIX 低于 13 低波自满区：期权保费处于相对低位，可按年度 ≤2% 预算评估虚值 Put，切忌加杠杆追高。' : 'VIX 处于 13–25 常态区间：按全站宏观状态表与基本面正常执行，月频复核。'));
+          footnote.innerHTML = `<span class="${dotClass}"></span> <b>宏观波动率读数（同步于 ${this.liveMarketData.updated_at}）</b>：最新 CBOE VIX 为 <b>${vx.value}</b>（截至 ${vx.date}）。${advice}（仅供教学参考，不构成投资建议。）`;
         }
       }
     }

@@ -332,10 +332,10 @@
       "id": "m09_l04_q1",
       "scenario": "分拆子公司首周大跌主因常是？",
       "options": [
-        "业绩暴雷",
-        "机构契约限制被迫抛售",
-        "散户不喜欢",
-        "行业衰退"
+        "母公司甩卖暴雷",
+        "机构受市值与指数契约限制被迫抛售",
+        "散户看不懂业务",
+        "细分行业突遇衰退"
       ],
       "correct_index": 1,
       "explanation": "市值太小不在机构白名单，契约迫使无脑卖出。"
@@ -344,10 +344,10 @@
       "id": "m09_l04_q2",
       "scenario": "哪种烟蒂安全边际最高？",
       "options": [
-        "破净但烧钱",
-        "净现金高于市值",
-        "热门高估值",
-        "刚涨停的股票"
+        "破净但持续烧钱",
+        "净流动资产高于市值且现金稳",
+        "估值虽高但市场热度极高的前沿概念龙头",
+        "近五个交易日连续放量涨停的强势反弹股"
       ],
       "correct_index": 1,
       "explanation": "净现金高于市值且烧钱受控、资产打折后清算价值仍高于市值时，安全边际最高。"
@@ -356,10 +356,10 @@
       "id": "m09_l04_q3",
       "scenario": "烟蒂组合正确做法是？",
       "options": [
-        "单只满仓",
+        "把全部资金集中单押最便宜的一只博翻倍",
         "分散十只以上等权",
-        "加杠杆",
-        "只买一只最便宜"
+        "动用融资杠杆成倍放大低估值烟蒂股弹性",
+        "只买账面破净幅度最大的单一标的死拿"
       ],
       "correct_index": 1,
       "explanation": "单只可能陷阱，分散靠组合均值回归。"
@@ -753,10 +753,10 @@
         "id": "m09_l04_q1",
         "scenario": "Main cause of a spinoff's week-one plunge is usually?",
         "options": [
-          "Earnings blowup",
-          "Forced selling from mandate limits",
-          "Retail dislike",
-          "Industry decline"
+          "Dumped failing unit",
+          "Forced institutional selling from index and size mandates",
+          "Retail dislikes ticker",
+          "Abrupt sector recession"
         ],
         "correct_index": 1,
         "explanation": "Too small for institutional whitelists; mandates force blind selling."
@@ -765,10 +765,10 @@
         "id": "m09_l04_q2",
         "scenario": "Which cigar butt has the highest margin of safety?",
         "options": [
-          "Below book but burning cash",
-          "Net cash above market cap",
-          "Hot, richly valued",
-          "Just hit limit-up"
+          "Sub-book cash burner",
+          "NCAV above market cap with steady cash",
+          "High-multiple popular theme leader with strong hype",
+          "Rebounding stock printing five straight limit-up sessions"
         ],
         "correct_index": 1,
         "explanation": "When net cash exceeds market cap with controlled burn and asset-haircut liquidation value still beats price, margin of safety is highest."
@@ -777,10 +777,10 @@
         "id": "m09_l04_q3",
         "scenario": "Correct way to run a cigar-butt portfolio?",
         "options": [
-          "Full size in one name",
-          "Ten-plus names, equal weight",
-          "Add leverage",
-          "Only the single cheapest"
+          "Concentrate 100% into the single cheapest net-net",
+          "Equal-weight 10+ names",
+          "Use margin leverage to multiply deep-value upside",
+          "Hold only the deepest price-to-book discount forever"
         ],
         "correct_index": 1,
         "explanation": "Any one name may be a trap; the basket reverts on average."

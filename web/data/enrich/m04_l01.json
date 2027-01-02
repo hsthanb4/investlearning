@@ -338,10 +338,10 @@
       "id": "m04_l01_q1",
       "scenario": "上升趋势完好的结构特征是？",
       "options": [
-        "指标金叉",
-        "高点低点同步抬高",
-        "成交量放大",
-        "均线多头排列"
+        "低位指标金叉",
+        "高点与低点同步抬高",
+        "连续三个交易日成交量较均量温和放大",
+        "短中长期移动平均线呈标准多头排列"
       ],
       "correct_index": 1,
       "explanation": "道氏理论核心：新高更高、新低也更高。"
@@ -350,10 +350,10 @@
       "id": "m04_l01_q2",
       "scenario": "有效突破前高的确认方式是？",
       "options": [
-        "盘中刺破",
-        "放量实体收盘站上",
-        "指标突破",
-        "跳空高开"
+        "盘中影线刺破",
+        "放量实体 K 线收盘有效站上阻力",
+        "震荡指标率先突破",
+        "早盘大幅跳空高开"
       ],
       "correct_index": 1,
       "explanation": "只认收盘实体，盘中刺破多为假突破。"
@@ -362,10 +362,10 @@
       "id": "m04_l01_q3",
       "scenario": "收盘跌破最近抬高的低点意味着？",
       "options": [
-        "洗盘结束",
-        "结构反转质变",
-        "加仓机会",
-        "指标背离"
+        "说明主力已完成最后一次深幅洗盘即将拉升",
+        "上升结构破坏反转",
+        "是趋势延续中难得的低成本右侧加仓买点",
+        "仅代表短周期指标背离不影响中期趋势"
       ],
       "correct_index": 1,
       "explanation": "多头生命线被砸烂，必须离场或减仓。"
@@ -771,10 +771,10 @@
         "id": "m04_l01_q1",
         "scenario": "What structure defines an intact uptrend?",
         "options": [
-          "An indicator golden cross",
-          "Highs and lows rising together",
-          "Expanding volume",
-          "Bullish moving-average alignment"
+          "Bullish MACD cross",
+          "Higher highs and higher lows",
+          "Three straight sessions of rising daily trading volume",
+          "Short and medium moving averages stack upward"
         ],
         "correct_index": 1,
         "explanation": "The Dow-theory core: higher highs and higher lows."
@@ -783,10 +783,10 @@
         "id": "m04_l01_q2",
         "scenario": "How is a valid breakout above a prior high confirmed?",
         "options": [
-          "An intraday poke",
-          "A high-volume closing body above it",
-          "An indicator breakout",
-          "A gap-up open"
+          "Intraday wick poke",
+          "High-volume full candle close above resistance",
+          "Oscillator clears highs",
+          "Wide opening gap up"
         ],
         "correct_index": 1,
         "explanation": "Only closing bodies count; intraday pokes are mostly false breakouts."
@@ -795,10 +795,10 @@
         "id": "m04_l01_q3",
         "scenario": "What does a confirmed close below the latest higher low signal?",
         "options": [
-          "The shakeout is over",
-          "A structural regime change",
-          "A chance to add",
-          "Indicator divergence"
+          "Final shakeout complete before the next upward leg",
+          "Structural trend break",
+          "A rare low-cost dip to scale into longs",
+          "Minor oscillator divergence leaving the uptrend intact"
         ],
         "correct_index": 1,
         "explanation": "The buyers' lifeline is smashed; exit or cut size."

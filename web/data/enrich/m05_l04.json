@@ -182,9 +182,9 @@
             "style": "barbell",
             "label": "投机仓小额试跑",
             "detail": "未完成全量净化前只在投机袖套极小额试跑，把样本外滑点与衰减暴露在阳光下。",
-            "return_pct": 5.0,
-            "drawdown_pct": 4.0,
-            "feedback": "小钱买实盘真相。"
+            "return_pct": -2.1,
+            "drawdown_pct": 3.8,
+            "feedback": "小仓灰度实盘立即验证出过拟合与未来函数缺口，微亏 -2.1% 即触发停机复核，守住了大资金安全线。"
           },
           {
             "id": "C",
@@ -332,10 +332,10 @@
       "id": "m05_l04_q1",
       "scenario": "回测夏普4.5第一步查什么？",
       "options": [
-        "重仓",
-        "标签重叠与泄露",
-        "加杠杆",
-        "看排名"
+        "重仓抢占容量",
+        "审计标签时间重叠与未来泄露",
+        "接入配资杠杆把高夏普转化为高绝对收益",
+        "只核对夏普比率在全市场私募中的排名"
       ],
       "correct_index": 1,
       "explanation": "太完美先怀疑偷看未来答案。"
@@ -344,10 +344,10 @@
       "id": "m05_l04_q2",
       "scenario": "金融数据为何不能随机切分？",
       "options": [
-        "太慢",
-        "标签时间重叠泄露",
-        "不好看",
-        "没区别"
+        "随机切分运行慢",
+        "跨期标签重叠造成未来信息泄露",
+        "净值图表不够美观",
+        "与时间切分没区别"
       ],
       "correct_index": 1,
       "explanation": "相邻样本重叠，训练偷看测试。"
@@ -356,10 +356,10 @@
       "id": "m05_l04_q3",
       "scenario": "净化封锁要做什么？",
       "options": [
-        "打乱",
-        "切重叠加冷却期",
-        "加特征",
-        "调参"
+        "将训练样本随机打乱十次以消除时间顺序",
+        "净化重叠并加封锁期",
+        "不断往模型里堆砌上百个技术指标新特征",
+        "反复网格搜索调参直到样本内夏普破 5"
       ],
       "correct_index": 1,
       "explanation": "物理切除重叠并隔离两周。"
@@ -604,9 +604,9 @@
               "style": "barbell",
               "label": "Small speculation-sleeve live trial",
               "detail": "Keep any live test tiny inside the speculative sleeve until real out-of-sample slippage and decay are measured.",
-              "return_pct": 5.0,
-              "drawdown_pct": 4.0,
-              "feedback": "Small money buys live truth.",
+              "return_pct": -2.1,
+              "drawdown_pct": 3.8,
+              "feedback": "Small live canary exposed overfitting immediately; halting at -2.1% protected core capital from a -25% blowup.",
               "bias_tag": "Asymmetric payoff"
             },
             {
@@ -762,10 +762,10 @@
         "id": "m05_l04_q1",
         "scenario": "Backtest Sharpe 4.5. First check?",
         "options": [
-          "Go heavy",
-          "Label overlap and leakage",
-          "Add leverage",
-          "League rankings"
+          "Deploy heavy size",
+          "Audit label overlap and data leakage",
+          "Add prime-broker leverage to convert Sharpe into profit",
+          "Check leaderboard rank against peer quant funds only"
         ],
         "correct_index": 1,
         "explanation": "Too perfect means suspect peeking at future answers."
@@ -774,10 +774,10 @@
         "id": "m05_l04_q2",
         "scenario": "Why can financial data not be split randomly?",
         "options": [
-          "Too slow",
-          "Labels overlap in time and leak",
-          "Looks ugly",
-          "No difference"
+          "Too slow in Python",
+          "Overlapping holding windows leak future labels",
+          "Messy equity curve plots",
+          "Same as time splits"
         ],
         "correct_index": 1,
         "explanation": "Neighboring samples overlap, so training peeks at the test."
@@ -786,10 +786,10 @@
         "id": "m05_l04_q3",
         "scenario": "What does purging and embargoing do?",
         "options": [
-          "Shuffle harder",
-          "Remove overlap, add cooling gap",
-          "Add features",
-          "Tune parameters"
+          "Randomly reshuffle training rows ten times first",
+          "Purge overlap plus embargo",
+          "Keep adding hundreds of extra technical indicator features",
+          "Grid-search parameters until in-sample Sharpe exceeds 5.0"
         ],
         "correct_index": 1,
         "explanation": "Physically remove overlap and quarantine for two weeks."

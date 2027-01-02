@@ -338,10 +338,10 @@
       "id": "m03_l05_q1",
       "scenario": "周期股最佳买点是？",
       "options": [
-        "倍数3倍狂欢顶",
-        "全行业巨亏大底",
-        "利润新高时",
-        "运价顶峰"
+        "3倍市盈率狂欢顶",
+        "全行业巨亏与产能出清大底",
+        "龙头单季净利润创出历史新高的阶段",
+        "上游运价与现货报价处于十年高点时"
       ],
       "correct_index": 1,
       "explanation": "周期股盈利呈强均值回归，应在全行业亏损、产能出清底部布局，在景气顶低市盈率狂欢期离场。"
@@ -350,10 +350,10 @@
       "id": "m03_l05_q2",
       "scenario": "银行估值应看？",
       "options": [
-        "销售额倍数(PS)",
-        "市净率(PB)配可持续ROE",
-        "利润增速",
-        "经营现金流"
+        "市销率PS横比",
+        "市净率 PB 搭配可持续净资产收益率",
+        "单季净利同比增速",
+        "经营现金流占营收比"
       ],
       "correct_index": 1,
       "explanation": "银行核心资本决定放贷边界，应以PB相对可持续ROE与不良资产质量定价。"
@@ -362,10 +362,10 @@
       "id": "m03_l05_q3",
       "scenario": "成长股性价比小于1意味着？",
       "options": [
-        "贵",
-        "便宜且成长匹配",
-        "亏损",
-        "周期顶"
+        "说明市场给予的估值倍数已严重透支未来",
+        "估值与增速匹配偏低",
+        "表明公司主营陷入亏损导致指标失真",
+        "通常出现在强周期行业盈利见顶前夕"
       ],
       "correct_index": 1,
       "explanation": "倍数除增速小于1才划算。"
@@ -765,10 +765,10 @@
         "id": "m03_l05_q1",
         "scenario": "When is the highest-odds entry window for deep cyclical stocks?",
         "options": [
-          "3x multiple euphoria peak",
-          "Whole-industry huge-loss bottom",
-          "Record profits",
-          "Peak freight rates"
+          "3x P/E boom peak",
+          "Industry-wide losses and capacity trough",
+          "When leaders post record quarterly net profits",
+          "When freight and spot prices hit decade highs"
         ],
         "correct_index": 1,
         "explanation": "Cyclical profits mean-revert sharply: buy when industry losses force supply out, sell when peak profits compress P/E."
@@ -777,10 +777,10 @@
         "id": "m03_l05_q2",
         "scenario": "Which core metrics matter most when valuing commercial banks?",
         "options": [
-          "Price-to-sales (P/S)",
-          "Price-to-book (P/B) against sustainable ROE",
-          "Profit growth alone",
-          "Operating cash flow"
+          "Price-to-sales multiples",
+          "Price-to-book paired with sustainable ROE",
+          "Single-quarter EPS growth",
+          "OCF-to-revenue ratio"
         ],
         "correct_index": 1,
         "explanation": "Bank balance sheets are capital-constrained, so justified P/B hinges on sustainable ROE and credit quality."
@@ -789,10 +789,10 @@
         "id": "m03_l05_q3",
         "scenario": "What does a growth stock trading at a PEG ratio below 1 imply?",
         "options": [
-          "Expensive",
-          "Cheap with matching growth",
-          "Loss-making",
-          "Cycle peak"
+          "Market multiples already overprice distant future growth",
+          "Cheap relative to growth",
+          "Core operations lose money and distort multiples",
+          "Signals a cyclical profit peak before reversal"
         ],
         "correct_index": 1,
         "explanation": "Multiple divided by growth below 1 is worthwhile."
