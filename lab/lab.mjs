@@ -78,7 +78,7 @@ const I18N = {
     hud_cost: "Tx Cost (10 bps)",
     hud_progress: "Horizon",
     replay_chart_sub:
-      "Real weekly FRED NASDAQ Composite normalized to 100.0 at Week 0. Dates remain masked until completion.",
+      "Real weekly FRED NASDAQ Composite (price index, ex-dividends) normalized to 100.0 at Week 0. Cash yield uses FRED 2Y (DGS2) reference rate. Dates remain masked until completion.",
     leg_price: "Indexed Price",
     ctrl_target_alloc: "Target Equity Allocation",
     alloc_cash: "Cash 0%",
@@ -91,7 +91,7 @@ const I18N = {
     stop_15: "15% Equity DD",
     stop_20: "20% Equity DD",
     ctrl_cash_yield: "Cash Yield",
-    cash_dgs2: "FRED 2Y Yield",
+    cash_dgs2: "FRED 2Y Ref (DGS2)",
     cash_zero: "0% Idle Cash",
     ctrl_step: "Step Forward",
     btn_step1: "+1 Week",
@@ -102,7 +102,7 @@ const I18N = {
     btn_reset: "Reset Episode",
     sc_title: "Behavioral Post-Mortem Scorecard",
     sc_sub:
-      "Your net-of-cost equity path vs 100% Buy & Hold, plus Disposition Effect and Half-Kelly sizing discipline audit.",
+      "Your net-of-cost equity path vs 100% Buy & Hold (NASDAQ Composite price index, ex-dividends), scored strictly on ex-ante risk discipline (ex-post Half-Kelly shown for reference only, unpenalized).",
     btn_copy_sc: "Copy Scorecard Summary",
     bt_preset: "Preset",
     bt_cost_bps: "Cost (bps)",
@@ -169,7 +169,8 @@ const I18N = {
     hud_alloc: "权益 / 现金",
     hud_cost: "交易成本 (10 bps)",
     hud_progress: "演练进度",
-    replay_chart_sub: "基于真实 FRED 纳斯达克周度数据（第 0 周标准化为 100.0），完成前隐藏具体年份。",
+    replay_chart_sub:
+      "基于真实 FRED 纳斯达克综合指数（价格指数，不含股息；第 0 周标准化为 100.0）；现金收益参考 FRED 2Y 国债收益率（DGS2，非 3M 短债）。完成前隐藏具体年份。",
     leg_price: "标准化净值",
     ctrl_target_alloc: "目标权益仓位",
     alloc_cash: "空仓 0%",
@@ -182,7 +183,7 @@ const I18N = {
     stop_15: "15% 净值回撤止损",
     stop_20: "20% 净值回撤止损",
     ctrl_cash_yield: "现金收益",
-    cash_dgs2: "FRED 2Y 利率",
+    cash_dgs2: "FRED 2Y 参考利率 (DGS2)",
     cash_zero: "0% 无息现金",
     ctrl_step: "时间推进",
     btn_step1: "+1 周",
@@ -192,7 +193,8 @@ const I18N = {
     btn_finish: "结束并揭晓历史",
     btn_reset: "重置本轮",
     sc_title: "行为金融与风控复盘成绩单",
-    sc_sub: "扣除真实交易费用后的净值曲线对比买入持有，附处置效应指数与半凯利仓位偏离度审计。",
+    sc_sub:
+      "扣除真实交易费用后的净值曲线对比纳指价格指数（不含股息）买入持有；纪律评分仅基于事前风控标准（事后半凯利仅作复盘参考，不计入扣分）。",
     btn_copy_sc: "复制成绩单摘要",
     bt_preset: "策略模板",
     bt_cost_bps: "交易成本 (bps)",
@@ -1014,9 +1016,9 @@ function renderRevealScorecard(ep, st) {
       <div class="gauge-sub">${escapeHtml(dispText)} (${card.dispositionBreakdown.gainReductions}G / ${card.dispositionBreakdown.lossReductions}L)</div>
     </div>
     <div class="score-card">
-      <div class="lab-label">${zh ? "凯利仓位偏离度" : "Kelly Sizing Deviation"}</div>
+      <div class="lab-label">${zh ? "事后半凯利参考（不计入扣分）" : "Ex-Post Half-Kelly Ref (Unpenalized)"}</div>
       <div class="gauge-val" style="margin-top:6px;">${fmtSigned(card.kellyDeviation * 100, 1, "%")}</div>
-      <div class="gauge-sub" style="margin-top:4px;">${zh ? "平均仓位" : "Avg Alloc"} ${fmtNum(card.avgAllocation * 100, 1)}% vs Half-Kelly ${fmtNum(card.kellyOptimalHalf * 100, 1)}%</div>
+      <div class="gauge-sub" style="margin-top:4px;">${zh ? "平均仓位" : "Avg Alloc"} ${fmtNum(card.avgAllocation * 100, 1)}% vs ${zh ? "事后半凯利" : "Ex-Post Half-Kelly"} ${fmtNum(card.kellyOptimalHalf * 100, 1)}%</div>
     </div>
     <div class="score-card">
       <div class="lab-label">${zh ? "执行与止损统计" : "Execution Summary"}</div>

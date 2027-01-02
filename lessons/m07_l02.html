@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pre-Trade Checklists &amp; Tilt Cooldown State Machines | 开仓检查清单与自律状态机 | InvestLearning</title>
   <meta name="description" content="Pre-Trade Checklists &amp; Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance &amp; Psychology: Prevents emotional revenge trading after consecutive losses…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m07_l02.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m07_l02.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m07_l02.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m07_l02.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m07_l02">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m07_l02">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m07_l02?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m07_l02">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Pre-Trade Checklists &amp; Tilt Cooldown State Machines | 开仓检查清单与自律状态机 | InvestLearning">
   <meta property="og:description" content="Pre-Trade Checklists &amp; Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance &amp; Psychology: Prevents emotional revenge trading after consecutive losses…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m07_l02.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m07_l02">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="Pre-Trade Checklists &amp; Tilt Cooldown State Machines — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Module 07 Lesson 02", "description": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance & Psychology: Prevents emotional revenge trading after consecutive losses…", "url": "https://invest.payai.win/lessons/m07_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand emotional tilt after losing streaks and model behavioral execution controls as a deterministic finite state machine.", "Mastery Standard: Enforce consecutive-loss cooldowns and daily drawdown halts (e.g., 5% daily loss lock) to stop revenge-trading blowups.", "核心内容：理解大脑杏仁核情绪劫持（Tilt）对理性决策的生理阻断机制。", "掌握标准：建立连亏冷静期隔离机制（连亏 2 笔强制停止交易 3 个周期，单日亏损达 5% 触发全天硬熔断），阻断报复性高频交易导致的本金毁灭。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 07: Behavioral Finance & Psychology", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Pre-Trade Checklists & Tilt Cooldown State Machines", "item": "https://invest.payai.win/lessons/m07_l02.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么在职业交易规范中，“止损位只能向盈利方向移动（追踪止损），绝不允许向亏损方向扩大（向下移动止损）”被奉为第一铁律？从破产概率（Risk of Ruin）角度推导其因果。", "acceptedAnswer": {"@type": "Answer", "text": "[期望破产概率的非线性爆炸] ：数学上资本回撤与恢复所需涨幅呈非线性暴增（亏 50% 需涨 100%，亏 90% 需涨 900%）。挪动止损把有界损失常数变成无界负期望随机变量，使破产概率（Risk of Ruin）逼近 100%。 [认知失谐与逃避升级] ：挪动止损本质是逃避现实痛苦，随着价格进一步下跌痛苦成倍放大，促使交易员二次、三次挪动，陷入不可逆爆仓。 [吸收壁不可逆性] ：本金清零属于马尔可夫吸收态，向下挪止损实质是主动加速向吸收壁滑落。"}}, {"@type": "Question", "name": "在交易状态机中，为何必须区分“连亏冷静期（COOLDOWN）”与“日内彻底熔断（HALTED）”两个不同层级的状态？", "acceptedAnswer": {"@type": "Answer", "text": "[战术噪声 vs 战略失灵的本质差异] ：连亏 2 次通常是正期望系统的正常方差波动，但会激活生理内分泌冲动； COOLDOWN 核心是阻断多巴胺与肾上腺素的短期情绪循环，让前额叶皮层重新夺回认知主导权。 [日内硬熔断的极端机制防范] ：单日亏损触及 5% 通常意味着市场进入 Regime 突变或流动性挤兑，当前模型完全失效； HALTED 强制物理断开交易席位，避免单日穿仓。 [状态分级的阶梯纵深防御] ：分级控制构建了双重缓冲，既避免对正常回撤过度反应，又在发生系统性危机时提供绝对硬约束。"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Module 07 Lesson 02", "description": "Pre-Trade Checklists & Tilt Cooldown State Machines (开仓检查清单与自律状态机) — Behavioral Finance & Psychology: Prevents emotional revenge trading after consecutive losses…", "url": "https://invest.payai.win/lessons/m07_l02", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Behavioral Finance & Psychology", "description": "Quantifies Prospect Theory and the disposition effect, enforces pre-trade checklists and cooldown state machines, and applies Bayesian post-mortem attribution and probabilistic decision trees.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Understand emotional tilt after losing streaks and model behavioral execution controls as a deterministic finite state machine.", "Mastery Standard: Enforce consecutive-loss cooldowns and daily drawdown halts (e.g., 5% daily loss lock) to stop revenge-trading blowups.", "核心内容：理解大脑杏仁核情绪劫持（Tilt）对理性决策的生理阻断机制。", "掌握标准：建立连亏冷静期隔离机制（连亏 2 笔强制停止交易 3 个周期，单日亏损达 5% 触发全天硬熔断），阻断报复性高频交易导致的本金毁灭。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 07: Behavioral Finance & Psychology", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Pre-Trade Checklists & Tilt Cooldown State Machines", "item": "https://invest.payai.win/lessons/m07_l02"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么在职业交易规范中，“止损位只能向盈利方向移动（追踪止损），绝不允许向亏损方向扩大（向下移动止损）”被奉为第一铁律？从破产概率（Risk of Ruin）角度推导其因果。", "acceptedAnswer": {"@type": "Answer", "text": "[期望破产概率的非线性爆炸] ：数学上资本回撤与恢复所需涨幅呈非线性暴增（亏 50% 需涨 100%，亏 90% 需涨 900%）。挪动止损把有界损失常数变成无界负期望随机变量，使破产概率（Risk of Ruin）逼近 100%。 [认知失谐与逃避升级] ：挪动止损本质是逃避现实痛苦，随着价格进一步下跌痛苦成倍放大，促使交易员二次、三次挪动，陷入不可逆爆仓。 [吸收壁不可逆性] ：本金清零属于马尔可夫吸收态，向下挪止损实质是主动加速向吸收壁滑落。"}}, {"@type": "Question", "name": "在交易状态机中，为何必须区分“连亏冷静期（COOLDOWN）”与“日内彻底熔断（HALTED）”两个不同层级的状态？", "acceptedAnswer": {"@type": "Answer", "text": "[战术噪声 vs 战略失灵的本质差异] ：连亏 2 次通常是正期望系统的正常方差波动，但会激活生理内分泌冲动； COOLDOWN 核心是阻断多巴胺与肾上腺素的短期情绪循环，让前额叶皮层重新夺回认知主导权。 [日内硬熔断的极端机制防范] ：单日亏损触及 5% 通常意味着市场进入 Regime 突变或流动性挤兑，当前模型完全失效； HALTED 强制物理断开交易席位，避免单日穿仓。 [状态分级的阶梯纵深防御] ：分级控制构建了双重缓冲，既避免对正常回撤过度反应，又在发生系统性危机时提供绝对硬约束。"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -82,7 +82,6 @@
       <p class="i18n-zh-only"><strong>课程脉络：</strong>上一课（L01）解决了持仓中的处置效应，而散户另一大死因是连续止损后的情绪失控（Tilt）与报复性频繁开仓。本课引入航空级“开仓前五问核验清单”与连亏强制冷静期状态机（COOLDOWN / HALTED），从制度上锁死冲动交易；执行完交易后，下一课（L03）教你如何科学复盘。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m07_l02" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

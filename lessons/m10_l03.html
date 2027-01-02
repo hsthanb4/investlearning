@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines | 价格复权算法与时序数据对齐 | InvestLearning</title>
   <meta name="description" content="Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture &amp; Execution Engineering: Derives cumulative backward-adjustment…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m10_l03.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m10_l03.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m10_l03.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m10_l03.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m10_l03">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m10_l03">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m10_l03?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m10_l03">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines | 价格复权算法与时序数据对齐 | InvestLearning">
   <meta property="og:description" content="Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture &amp; Execution Engineering: Derives cumulative backward-adjustment…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m10_l03.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m10_l03">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="Price Adjustment Algorithms &amp; Point-in-Time Data Pipelines — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — Module 10 Lesson 03", "description": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture & Execution Engineering: Derives cumulative backward-adjustment…", "url": "https://invest.payai.win/lessons/m10_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive exact cumulative backward-adjustment factors for splits/dividends and bi-temporal Point-in-Time (PIT) schema design.", "Mastery Standard: Build reproducible time-series data pipelines that serve only historical snapshots actually knowable on each backtest date.", "核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。", "掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 10: System Architecture & Execution Engineering", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Price Adjustment Algorithms & Point-in-Time Data Pipelines", "item": "https://invest.payai.win/lessons/m10_l03.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么在做量化多因子回测与技术指标计算时必须使用“前复权（Backward Adjustment）”，而在统计长期投资组合资产净值（NAV）与复合年化收益率（CAGR）时更推荐使用“后复权（Forward Adjustment）”？", "acceptedAnswer": {"@type": "Answer", "text": "[前复权与当前盘口报价的空间保真] ：前复权将当前最新一天的复权因子固定为 1.0，历史所有价格向下平移压缩。这使得策略当前生成的均线突破价、ATR 通道与止损线绝对数值与交易所当前实时行情处于同一真实量纲，可直接用于下单与风控。 [前复权历史价格重写的致命缺陷] ：每当未来发生新的分红送转，历史前复权序列会被全局重写。若从 1990 年开始回测，茅台等牛股的前复权初始价会变成几毛钱甚至负数，微小的 1 分钱跳价会引发几倍的百分比畸变。 [后复权永久冻结历史的复利评价优势] ：后复权以最早初始日为 1.0，历史价格永久冻结不可篡改，未来除权仅向上累计放大，最适合真实反映资金池的长期真实复利增长率（CAGR 与 NAV）。"}}, {"@type": "Question", "name": "很多开源量化库从通用财经网站爬取财务报表时，直接以“报告期（如 06-30、12-31）”作为时序主键。请说明这种做法会给中低频基本面量化策略带来几个月的“幽灵超额（Ghost Alpha）”，并在系统架构层面给出设计工业级 PIT 数据湖的元数据表结构方案。", "acceptedAnswer": {"@type": "Answer", "text": "[报告期主键引发的 4 个月神谕穿越] ：A 股年报与一季报法定披露截止日为次年 4 月 30 日。若以 12-31 为主键关联，相当于策略在 1 月 1 日开盘就提前掌握了全市场尚未公布的第四季度利润，而 1~4 月正是业绩暴雷与分红炒作最激烈的窗口期，产生的超额完全是未来信息泄露的伪 Alpha。 [Bitemporal 工业级 PIT 数据湖架构] ： 必须设计双时间戳不可变快照表： CREATE TABLE fundamental_pit ( symbol VARCHAR…"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — Module 10 Lesson 03", "description": "Price Adjustment Algorithms & Point-in-Time Data Pipelines (价格复权算法与时序数据对齐) — System Architecture & Execution Engineering: Derives cumulative backward-adjustment…", "url": "https://invest.payai.win/lessons/m10_l03", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: System Architecture & Execution Engineering", "description": "Engineers AST lookahead and survivorship-bias audits, realistic slippage and fee matching simulators, point-in-time split/dividend adjustment pipelines, and pre-trade kill-switch gateways.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive exact cumulative backward-adjustment factors for splits/dividends and bi-temporal Point-in-Time (PIT) schema design.", "Mastery Standard: Build reproducible time-series data pipelines that serve only historical snapshots actually knowable on each backtest date.", "核心内容：掌握量化金融时序数据前复权（Backward Adjustment）累计折算因子算法原理。", "掌握标准：能够独立搭建抵御历史财报更正回补的无前视数据处理管道，确保回测所读取的历史数据严格等于该时点真实存在的数据快照。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 10: System Architecture & Execution Engineering", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Price Adjustment Algorithms & Point-in-Time Data Pipelines", "item": "https://invest.payai.win/lessons/m10_l03"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么在做量化多因子回测与技术指标计算时必须使用“前复权（Backward Adjustment）”，而在统计长期投资组合资产净值（NAV）与复合年化收益率（CAGR）时更推荐使用“后复权（Forward Adjustment）”？", "acceptedAnswer": {"@type": "Answer", "text": "[前复权与当前盘口报价的空间保真] ：前复权将当前最新一天的复权因子固定为 1.0，历史所有价格向下平移压缩。这使得策略当前生成的均线突破价、ATR 通道与止损线绝对数值与交易所当前实时行情处于同一真实量纲，可直接用于下单与风控。 [前复权历史价格重写的致命缺陷] ：每当未来发生新的分红送转，历史前复权序列会被全局重写。若从 1990 年开始回测，茅台等牛股的前复权初始价会变成几毛钱甚至负数，微小的 1 分钱跳价会引发几倍的百分比畸变。 [后复权永久冻结历史的复利评价优势] ：后复权以最早初始日为 1.0，历史价格永久冻结不可篡改，未来除权仅向上累计放大，最适合真实反映资金池的长期真实复利增长率（CAGR 与 NAV）。"}}, {"@type": "Question", "name": "很多开源量化库从通用财经网站爬取财务报表时，直接以“报告期（如 06-30、12-31）”作为时序主键。请说明这种做法会给中低频基本面量化策略带来几个月的“幽灵超额（Ghost Alpha）”，并在系统架构层面给出设计工业级 PIT 数据湖的元数据表结构方案。", "acceptedAnswer": {"@type": "Answer", "text": "[报告期主键引发的 4 个月神谕穿越] ：A 股年报与一季报法定披露截止日为次年 4 月 30 日。若以 12-31 为主键关联，相当于策略在 1 月 1 日开盘就提前掌握了全市场尚未公布的第四季度利润，而 1~4 月正是业绩暴雷与分红炒作最激烈的窗口期，产生的超额完全是未来信息泄露的伪 Alpha。 [Bitemporal 工业级 PIT 数据湖架构] ： 必须设计双时间戳不可变快照表： CREATE TABLE fundamental_pit ( symbol VARCHAR…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -82,7 +82,6 @@
       <p class="i18n-zh-only"><strong>课程脉络：</strong>高保真回测（L01-L02）离不开干净的数据底座。本课推导消除分红送配断层的前复权累计因子算法，并构建防止财报更正历史篡改的 Point-in-Time（PIT）双时间戳数据湖；当数据与回测全部验证通过后，最后一课（L04）将正式迈入真金白银的实盘交易网关。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m10_l03" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

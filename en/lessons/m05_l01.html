@@ -5,27 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cross-Sectional Multi-Factor Alpha, Rank IC/IR &amp; Factor Neutralization | Module 05 | InvestLearning</title>
   <meta name="description" content="Raw financial ratios are polluted by extreme outliers, sector tilts, and market-cap bias. Institutional cross-sectional factor pipelines winsorize, standardize…">
-  <link rel="canonical" href="https://invest.payai.win/en/lessons/m05_l01.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/en/lessons/m05_l01.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m05_l01.html">
+  <link rel="canonical" href="https://invest.payai.win/en/lessons/m05_l01">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/en/lessons/m05_l01">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m05_l01">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/en/lessons/m05_l01">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Cross-Sectional Multi-Factor Alpha, Rank IC/IR &amp; Factor Neutralization | InvestLearning">
   <meta property="og:description" content="Raw financial ratios are polluted by extreme outliers, sector tilts, and market-cap bias. Institutional cross-sectional factor pipelines winsorize, standardize…">
-  <meta property="og:url" content="https://invest.payai.win/en/lessons/m05_l01.html">
+  <meta property="og:url" content="https://invest.payai.win/en/lessons/m05_l01">
   <meta property="og:image" content="https://invest.payai.win/assets/og/m05_l01.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://invest.payai.win/assets/og/m05_l01.png">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../../css/editorial.css?v=20261228_v47">
-  <script defer src="../../js/funnel-telemetry.js?v=20261228_v47"></script>
+  <link rel="stylesheet" href="../../css/editorial.css?v=20270101_v48">
+  <script defer src="../../js/funnel-telemetry.js?v=20270101_v48"></script>
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';">
   <script defer src="../../vendor/katex/katex.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';"></script>
   <script defer src="../../vendor/katex/auto-render.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js';"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cross-Sectional Multi-Factor Alpha, Rank IC/IR & Factor Neutralization — Module 05 Deep Dive", "description": "Raw financial ratios are polluted by extreme outliers, sector tilts, and market-cap bias. Institutional cross-sectional factor pipelines winsorize, standardize, and OLS-neutralize signals before measuring out-of-sample Spearman Rank IC, ICIR, and monotonic quantile spreads.", "url": "https://invest.payai.win/en/lessons/m05_l01.html", "inLanguage": "en", "educationalLevel": "Institutional Alpha Research", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 05: Quantitative Multi-Factor & StatArb", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Implement robust cross-sectional preprocessing: MAD outlier clipping, Z-score standardization, and size/industry OLS orthogonalization.", "Evaluate factor predictive power via Spearman Rank IC, Information Ratio (ICIR), and Newey-West / t-statistic significance.", "Apply Grinold's Fundamental Law of Active Management (IR = IC * sqrt(BR)) to scale cross-sectional breadth."]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cross-Sectional Multi-Factor Alpha, Rank IC/IR & Factor Neutralization — Module 05 Deep Dive", "description": "Raw financial ratios are polluted by extreme outliers, sector tilts, and market-cap bias. Institutional cross-sectional factor pipelines winsorize, standardize, and OLS-neutralize signals before measuring out-of-sample Spearman Rank IC, ICIR, and monotonic quantile spreads.", "url": "https://invest.payai.win/en/lessons/m05_l01", "inLanguage": "en", "educationalLevel": "Institutional Alpha Research", "learningResourceType": "Lesson", "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning Module 05: Quantitative Multi-Factor & StatArb", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Implement robust cross-sectional preprocessing: MAD outlier clipping, Z-score standardization, and size/industry OLS orthogonalization.", "Evaluate factor predictive power via Spearman Rank IC, Information Ratio (ICIR), and Newey-West / t-statistic significance.", "Apply Grinold's Fundamental Law of Active Management (IR = IC * sqrt(BR)) to scale cross-sectional breadth."]}</script>
 </head>
 <body>
   <header class="ed-header">

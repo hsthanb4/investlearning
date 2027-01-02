@@ -188,9 +188,9 @@
             "style": "barbell",
             "label": "小仓跟随强势股",
             "detail": "在失业率未抬头前用小额投机仓顺势跟随领涨股，紧贴止损且赔率≥3:1。",
-            "return_pct": 14.0,
-            "drawdown_pct": 5.5,
-            "feedback": "逼空期顺势，止损贴身"
+            "return_pct": -1.8,
+            "drawdown_pct": 3.8,
+            "feedback": "曲线初倒挂时市场惯性冲高，小额尾部保险先付出了时间价值损耗；但保险的意义是在极端黑天鹅中护命，而非每轮必赚。"
           },
           {
             "id": "C",
@@ -338,10 +338,10 @@
       "id": "m01_l02_q1",
       "scenario": "曲线刚倒挂，正确动作是？",
       "options": [
-        "立即清仓做空",
-        "降仓留现金不空仓",
-        "满仓追涨",
-        "无视信号"
+        "立刻清仓做空大盘",
+        "逐步降仓留现金但不空仓",
+        "满仓追涨题材",
+        "完全忽略利差维持满仓杠杆运行"
       ],
       "correct_index": 1,
       "explanation": "倒挂后常有末日逼空，先降仓位防守。"
@@ -350,10 +350,10 @@
       "id": "m01_l02_q2",
       "scenario": "最危险的阶段是？",
       "options": [
-        "初次倒挂",
-        "利差转正降息",
-        "曲线陡峭复苏",
-        "利差走阔"
+        "曲线初次跌破零轴",
+        "利差转正伴随紧急降息阶段",
+        "经济复苏温和陡峭",
+        "通胀回落利差走阔"
       ],
       "correct_index": 1,
       "explanation": "转正伴随紧急降息，衰退暴跌常至。"
@@ -362,10 +362,10 @@
       "id": "m01_l02_q3",
       "scenario": "银行为何倒挂期惜贷？",
       "options": [
-        "存款太多",
-        "借短贷长息差倒贴",
-        "监管禁止",
-        "没人借钱"
+        "商业银行账面活期存款规模突然严重过剩",
+        "借短贷长息差倒挂",
+        "监管机构在倒挂期全面禁止商业银行放贷",
+        "实体企业与居民在倒挂期完全无借款需求"
       ],
       "correct_index": 1,
       "explanation": "短端融资成本高于长端放贷收益，银行净息差压缩甚至倒挂。"
@@ -615,9 +615,9 @@
               "style": "barbell",
               "label": "Small long in market leaders",
               "detail": "Ride leading stocks with a small speculative slice and tight stop while unemployment stays calm.",
-              "return_pct": 14.0,
-              "drawdown_pct": 5.5,
-              "feedback": "You rode the squeeze with a tight stop"
+              "return_pct": -1.8,
+              "drawdown_pct": 3.8,
+              "feedback": "Early inversion saw a final rally and option insurance decayed modestly—protection costs a small planned premium rather than winning every round."
             },
             {
               "id": "C",
@@ -765,10 +765,10 @@
         "id": "m01_l02_q1",
         "scenario": "The curve just inverted. What is the right move?",
         "options": [
-          "Sell everything and short",
-          "Trim exposure, keep cash, stay invested",
-          "Go all-in chasing highs",
-          "Ignore the signal"
+          "Sell everything now",
+          "Trim exposure and hold defensive cash",
+          "Leverage up on dips",
+          "Ignore the spread and keep full margin"
         ],
         "correct_index": 1,
         "explanation": "Final melt-ups often follow inversion, so trim rather than exit."
@@ -777,10 +777,10 @@
         "id": "m01_l02_q2",
         "scenario": "Which phase is most dangerous?",
         "options": [
-          "First inversion",
-          "Positive spread plus rate cuts",
-          "Healthy steepening in recovery",
-          "Spread widening"
+          "First day below zero",
+          "Curve un-inversion paired with emergency cuts",
+          "Healthy recovery steepening",
+          "Orderly spread widening"
         ],
         "correct_index": 1,
         "explanation": "Re-steepening with emergency cuts often marks recession downside."
@@ -789,10 +789,10 @@
         "id": "m01_l02_q3",
         "scenario": "Why do banks tighten lending during inversion?",
         "options": [
-          "Too many deposits",
-          "Borrow-short lend-long margins turn negative",
-          "Regulators ban lending",
-          "Nobody wants loans"
+          "Banks suddenly hold excess checking-account deposits",
+          "Borrow-short margins invert",
+          "Regulators freeze all new corporate loan issuance",
+          "Households and firms stop demanding credit overnight"
         ],
         "correct_index": 1,
         "explanation": "Short-term funding costs exceed long-term lending yields, squeezing net interest margins."

@@ -339,9 +339,9 @@
       "scenario": "连亏2笔后脉冲拉升，你该怎么做？",
       "options": [
         "立刻追入翻本",
-        "停3周期进冷静期",
-        "加倍仓位",
-        "换标的继续"
+        "强制停 3 周期进入冷静期",
+        "把单笔风险上限翻倍以提高回本速度效率",
+        "立刻切换到另一只高波动热门股继续做多"
       ],
       "correct_index": 1,
       "explanation": "连亏2笔强制冷静，阻断情绪上头"
@@ -350,10 +350,10 @@
       "id": "m07_l02_q2",
       "scenario": "组合合并单日亏损达到多少触发全天熔断？",
       "options": [
-        "2%",
-        "3%",
-        "4.5%",
-        "10%"
+        "单日合并回撤达到 2.0% 即锁仓停机",
+        "单日合并回撤达到 3.0% 即锁仓停机",
+        "单日亏损 4.5%",
+        "单日合并回撤达到 10.0% 才触发熔断"
       ],
       "correct_index": 2,
       "explanation": "组合合并日亏4.5%触发硬熔断，全天停止新开仓"
@@ -362,10 +362,10 @@
       "id": "m07_l02_q3",
       "scenario": "开仓清单有一项为否，正确动作？",
       "options": [
-        "小仓试试",
-        "双手离开键盘",
-        "先开仓后补",
-        "看论坛意见"
+        "缩半小仓试水",
+        "严格放弃本次开仓并双手离开键盘",
+        "先开仓后再补填",
+        "先看论坛高赞观点"
       ],
       "correct_index": 1,
       "explanation": "任一为否禁止开仓，如飞行清单"
@@ -765,10 +765,10 @@
         "id": "m07_l02_q1",
         "scenario": "Two losses, then a spike. What do you do?",
         "options": [
-          "Chase at once to get even",
-          "Stop three cycles, enter cooldown",
-          "Double position size",
-          "Switch assets and continue"
+          "Chase to recover",
+          "Pause 3 periods in mandatory cooldown",
+          "Double per-trade risk budget to recover faster",
+          "Switch to another volatile hot ticker right away"
         ],
         "correct_index": 1,
         "explanation": "Two losses force cooldown and block tilt."
@@ -777,10 +777,10 @@
         "id": "m07_l02_q2",
         "scenario": "What combined daily loss threshold triggers the full-day trading circuit breaker?",
         "options": [
-          "2%",
-          "3%",
-          "4.5%",
-          "10%"
+          "2.0% combined daily equity drawdown cutoff",
+          "3.0% combined daily equity drawdown cutoff",
+          "4.5% daily loss",
+          "10.0% combined daily equity drawdown cutoff"
         ],
         "correct_index": 2,
         "explanation": "Combined daily loss of 4.5% triggers the hard breaker; no new entries all day."
@@ -789,10 +789,10 @@
         "id": "m07_l02_q3",
         "scenario": "One mandatory item on your pre-trade checklist fails. What is the required action?",
         "options": [
-          "Try a small position",
-          "Hands off the keyboard",
-          "Trade first, fix later",
-          "Check forum opinion"
+          "Take half size",
+          "Reject the entry and keep hands off keyboard",
+          "Enter then log",
+          "Check trader forums"
         ],
         "correct_index": 1,
         "explanation": "Any single no forbids trading, like a flight checklist."

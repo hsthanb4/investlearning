@@ -526,7 +526,8 @@ export class BlindReplayEngine {
           ? "loss_cutting_disciplined"
           : "neutral_balanced";
 
-    // Ex-post realized Kelly & Half-Kelly benchmark for sizing discipline audit (sample variance)
+    // Ex-post realized Kelly & Half-Kelly benchmark (informational post-mortem reference ONLY;
+    // never deducted from discipline score because future episode mean/variance are unknown ex-ante).
     const n = this._stepEqRets.length;
     const excessRets = this._stepEqRets.map((r, i) => r - this._stepRfRets[i]);
     const meanEx = excessRets.reduce((a, b) => a + b, 0) / n;
@@ -539,13 +540,14 @@ export class BlindReplayEngine {
     );
     const kellyDeviation = round(avgAllocation - halfKelly, 4);
 
-    // Composite Risk Discipline Score (0..100) with minimum market-participation guard
-    // Prevents the 0%-equity idle-cash exploit from scoring an A (100/100).
+    // Composite Risk Discipline Score (0..100) based strictly on ex-ante observable discipline:
+    // drawdown control, risk-adjusted Sharpe vs benchmark, disposition bias, turnover control,
+    // severe absolute drawdown (>25%) penalty, and minimum market-participation guard.
     const ddSaved = Math.abs(benchmarkStats.maxDrawdown) - Math.abs(userStats.maxDrawdown);
     const ddScore = clamp(25 + ddSaved * 100, 0, 35);
     const sharpeDelta = userStats.sharpe - benchmarkStats.sharpe;
     const sharpeScore = clamp(20 + sharpeDelta * 15, 0, 30);
-    const kellyPenalty = Math.min(20, Math.abs(kellyDeviation) * 35);
+    const severeDdPenalty = Math.min(15, Math.max(0, Math.abs(userStats.maxDrawdown) - 0.25) * 60);
     const dispPenalty = Math.max(0, dispositionIndex) * 15;
     const turnoverPenalty = Math.min(10, Math.max(0, this.totalTurnover - 4) * 1.2);
     const participationGap = Math.max(0, 0.25 - avgAllocation) / 0.25;
@@ -557,7 +559,7 @@ export class BlindReplayEngine {
         : 0;
 
     let rawScore = clamp(
-      35 + ddScore + sharpeScore - kellyPenalty - dispPenalty - turnoverPenalty - participationPenalty - oppCostPenalty,
+      35 + ddScore + sharpeScore - severeDdPenalty - dispPenalty - turnoverPenalty - participationPenalty - oppCostPenalty,
       0,
       100
     );
@@ -588,8 +590,11 @@ export class BlindReplayEngine {
       },
       kellyOptimalFull: round(fullKelly, 4),
       kellyOptimalHalf: halfKelly,
+      kellyIsExPostReference: true,
+      kellyPenalty: 0,
       avgAllocation,
       kellyDeviation,
+      severeDdPenalty: round(severeDdPenalty, 2),
       participationPenalty: round(participationPenalty, 2),
       lowParticipationCapped,
       disciplineScore,

@@ -187,9 +187,9 @@
             "style": "barbell",
             "label": "小仓试纺织厂反弹",
             "detail": "只用极小投机仓博弈低估纺织厂的短期估值修复，严设1.5%止损且绝不恋战。",
-            "return_pct": 3.0,
-            "drawdown_pct": 5.0,
-            "feedback": "烟蒂最后一口，风险自担"
+            "return_pct": -3.2,
+            "drawdown_pct": 5.5,
+            "feedback": "低估纺织厂继续阴跌触发硬止损，小仓试探付出可控学费；这正是纪律的胜利——绝不把小错拖成重仓深套。"
           },
           {
             "id": "C",
@@ -337,10 +337,10 @@
       "id": "m03_l03_q1",
       "scenario": "ROIC跑不赢资本成本扩张会？",
       "options": [
-        "创造价值",
-        "毁灭价值",
-        "无影响",
-        "提高股价"
+        "规模创造价值",
+        "资本扩张反而毁灭股东价值",
+        "只要净利润正增长就对内在价值无影响",
+        "资本开支增加会直接抬升市场估值倍数"
       ],
       "correct_index": 1,
       "explanation": "跑不赢成本越扩张越毁价值。"
@@ -349,10 +349,10 @@
       "id": "m03_l03_q2",
       "scenario": "现金奶牛的特征是？",
       "options": [
-        "高开支低效率",
-        "高效率低再投入",
-        "高杠杆",
-        "营收暴增"
+        "高开支低回报",
+        "高资本回报率配极低维护再投入",
+        "高负债推高ROE",
+        "高营收负现金流"
       ],
       "correct_index": 1,
       "explanation": "高ROIC低资本开支才是奶牛。"
@@ -361,10 +361,10 @@
       "id": "m03_l03_q3",
       "scenario": "提价后销量不跌说明？",
       "options": [
-        "运气好",
+        "主要得益于当年宏观通胀与短期行业运气",
         "定价权护城河",
-        "垄断违法",
-        "需求萎缩"
+        "说明企业已构成价格垄断并将遭监管重罚",
+        "反映下游需求萎缩只能靠涨价保营收"
       ],
       "correct_index": 1,
       "explanation": "品牌心智护城河的定价权。"
@@ -613,9 +613,9 @@
               "style": "barbell",
               "label": "Small textile rebound try",
               "detail": "Risk only a tiny speculative slice on a short-term textile bounce with a strict 1.5% stop.",
-              "return_pct": 3.0,
-              "drawdown_pct": 5.0,
-              "feedback": "Last puff of cigar butt, risk your own"
+              "return_pct": -3.2,
+              "drawdown_pct": 5.5,
+              "feedback": "The cheap textile mill kept sliding into your hard stop for a controlled -3.2% tuition—discipline prevents small probes from becoming traps."
             },
             {
               "id": "C",
@@ -763,10 +763,10 @@
         "id": "m03_l03_q1",
         "scenario": "When ROIC sits below the cost of capital (WACC), what does aggressive expansion do to shareholders?",
         "options": [
-          "Creates value",
-          "Destroys value",
-          "No effect",
-          "Raises share price"
+          "Growth creates value",
+          "Capital expansion destroys shareholder value",
+          "Positive net income keeps valuation completely unaffected",
+          "Higher capital spending lifts valuation multiples directly"
         ],
         "correct_index": 1,
         "explanation": "Below capital cost, more expansion destroys more value."
@@ -775,10 +775,10 @@
         "id": "m03_l03_q2",
         "scenario": "Which financial traits define a genuine cash-cow business?",
         "options": [
-          "High spending, low efficiency",
-          "High efficiency, low reinvestment",
-          "High leverage",
-          "Revenue explosion"
+          "High capex, low return",
+          "High ROIC paired with low reinvestment needs",
+          "Debt-inflated ROE",
+          "Fast sales, negative cash"
         ],
         "correct_index": 1,
         "explanation": "High ROIC with low capital spending makes cows."
@@ -787,10 +787,10 @@
         "id": "m03_l03_q3",
         "scenario": "What does steady unit volume after consecutive price hikes signal?",
         "options": [
-          "Good luck",
+          "Mostly temporary inflation tailwinds and lucky timing",
           "Pricing-power moat",
-          "Illegal monopoly",
-          "Shrinking demand"
+          "Evidence of illegal monopoly risking regulatory breakup",
+          "Shrinking demand forcing defensive price hikes"
         ],
         "correct_index": 1,
         "explanation": "Brand mindshare moat pricing power."

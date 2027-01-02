@@ -336,10 +336,10 @@
       "id": "m02_l01_q1",
       "scenario": "薄盘口冷门股想买入计划量两倍于五档卖盘，该怎么做？",
       "options": [
-        "市价一次买满",
-        "限价分拆排队买",
-        "追高改市价",
-        "借钱加倍买"
+        "市价一次扫满",
+        "拆单限价分批排队买入",
+        "追高改市价确保立刻全部成交入场",
+        "融资加倍下单靠大单直接封上涨停"
       ],
       "correct_index": 1,
       "explanation": "市价会吃穿多档造成大滑点，限价分拆把均价守住。"
@@ -348,10 +348,10 @@
       "id": "m02_l01_q2",
       "scenario": "买一巨额托单反复撤单且几乎不成交，更像什么？",
       "options": [
-        "主力真护盘",
-        "托单诱多骗局",
-        "流动性极好",
-        "即将涨停"
+        "主力真金护盘",
+        "频繁撤单的虚假托单诱多陷阱",
+        "盘口流动性极佳",
+        "即将大单封死涨停"
       ],
       "correct_index": 1,
       "explanation": "只挂不成交又频撤，是制造安全感诱散户接盘。"
@@ -360,10 +360,10 @@
       "id": "m02_l01_q3",
       "scenario": "同价位两笔买单谁先成交？",
       "options": [
-        "金额大的",
-        "先到交易所的",
-        "散户的",
-        "随机抽选"
+        "委托申报股数与金额规模最大的买单",
+        "先抵达撮合队列者",
+        "来自个人散户小额委托的优先保护单",
+        "由交易所撮合主机随机抽签决定先后"
       ],
       "correct_index": 1,
       "explanation": "价格优先之后是时间优先，先到先排队首。"
@@ -761,10 +761,10 @@
         "id": "m02_l01_q1",
         "scenario": "In a thin small-cap, your planned buy is twice total five-level ask depth. What do you do?",
         "options": [
-          "Market-buy it all at once",
-          "Split it and queue with limit orders",
-          "Chase higher with a market order",
-          "Borrow and double the size"
+          "Market-buy all at once",
+          "Split orders and queue with limits",
+          "Chase three percent higher via aggressive market order",
+          "Use margin to double size and force a breakout"
         ],
         "correct_index": 1,
         "explanation": "A market order eats through levels and creates heavy slippage; split limits protect your average price."
@@ -773,10 +773,10 @@
         "id": "m02_l01_q2",
         "scenario": "A giant bid wall keeps cancelling and almost never trades. What is it most likely?",
         "options": [
-          "A true institutional floor",
-          "A bait wall designed to lure buyers",
-          "Excellent liquidity",
-          "A guaranteed limit-up"
+          "True institutional floor",
+          "Spoofing bait wall designed to trap buyers",
+          "Deep genuine liquidity",
+          "Imminent limit-up rally"
         ],
         "correct_index": 1,
         "explanation": "Displayed size that never trades and frequently cancels manufactures false safety for chasers."
@@ -785,10 +785,10 @@
         "id": "m02_l01_q3",
         "scenario": "Two buy orders sit at the same price. Which fills first?",
         "options": [
-          "The larger one",
-          "The one that reached the exchange first",
-          "The retail one",
-          "Whichever is drawn at random"
+          "The order with the largest share quantity and value",
+          "First arrival in queue",
+          "Small retail orders under exchange priority protection",
+          "Randomly selected by the matching engine each tick"
         ],
         "correct_index": 1,
         "explanation": "After price priority comes time priority: first arrival owns the front of the queue."

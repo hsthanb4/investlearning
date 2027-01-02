@@ -318,3 +318,25 @@ test("computePerformanceStats uses sample variance (n-1) and detectPeriodsPerYea
   assert.equal(detectPeriodsPerYear(["2024-01-03", "2024-01-10", "2024-01-17", "2024-01-24"]), 52);
   assert.equal(detectPeriodsPerYear(["2024-01-31", "2024-02-29", "2024-03-31", "2024-04-30"]), 12);
 });
+
+test("BlindReplayEngine scorecard does not penalize discipline score using ex-post hindsight Kelly", () => {
+  const episode = {
+    id: "kelly_ref_ep",
+    steps: [
+      { w: 0, d: "2020-01-01", p: 100, y2: 2.0 },
+      { w: 1, d: "2020-01-08", p: 96, y2: 2.0 },
+      { w: 2, d: "2020-01-15", p: 104, y2: 2.0 },
+      { w: 3, d: "2020-01-22", p: 108, y2: 2.0 },
+      { w: 4, d: "2020-01-29", p: 112, y2: 2.0 },
+    ],
+  };
+  const eng = new BlindReplayEngine(episode, {
+    initialAllocation: 0.6,
+    txCostBps: 10,
+    useRiskFreeCash: true,
+  });
+  eng.step(10);
+  const card = eng.getScorecard();
+  assert.equal(card.kellyIsExPostReference, true);
+  assert.equal(card.kellyPenalty, 0);
+});

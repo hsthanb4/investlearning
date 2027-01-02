@@ -870,9 +870,14 @@
       var badgeCls = r.tone === "warn" ? "a9v2-badge-warn" : r.tone === "ok" ? "a9v2-badge-ok" : "a9v2-badge-mid";
       var sep = isEn ? ": " : "：";
       var meterBg = r.tone === "warn" ? "var(--a9v2-warn)" : r.tone === "ok" ? "var(--a9v2-green)" : "var(--a9v2-accent)";
+      var indexNoteTag = !r.hasPhysical
+        ? '<span class="a9v2-tag a9v2-badge-mid">' + (isEn ? "Illustrative Index" : "示意指数") + "</span>"
+        : "";
       readoutEl.innerHTML =
         '<div class="a9v2-readout-line"><strong>' + esc(toy.output_label || (isEn ? "Composite Signal" : "综合信号")) + sep + esc(r.displayValue) + "</strong>" +
-        '<span class="a9v2-tag ' + badgeCls + '">' + esc(r.state) + "</span></div>" +
+        '<span style="display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center;">' +
+        indexNoteTag +
+        '<span class="a9v2-tag ' + badgeCls + '">' + esc(r.state) + "</span></span></div>" +
         '<div class="a9v2-meter"><i style="width:' + r.percent + "%;background:" + meterBg + '"></i></div>';
       sliders.forEach(function (s) {
         var b = root.querySelector('[data-val-for="' + s.id + '"]');
@@ -1180,6 +1185,14 @@
       q.quizMistakes.slice(0, 6).forEach(function (item) {
         var card = document.createElement("div");
         card.className = "a9v2-mistake-item";
+        var presentedOpts =
+          typeof global !== "undefined" &&
+          global.A9Dojo &&
+          typeof global.A9Dojo.getShuffledQuizOptions === "function"
+            ? global.A9Dojo.getShuffledQuizOptions(item.id || item.lessonId, item.wrongCount || 0, item.options)
+            : item.options.map(function (opt, idx) {
+                return { text: opt, origIdx: idx, displayLetter: ["A", "B", "C", "D"][idx] || String(idx + 1) };
+              });
         card.innerHTML =
           '<div class="a9v2-mistake-meta"><strong>' +
           esc(item.lessonTitle || item.lessonId) +
@@ -1190,13 +1203,13 @@
           esc(item.scenario) +
           "</p>" +
           '<div class="a9v2-mistake-opts">' +
-          item.options
-            .map(function (opt, idx) {
+          presentedOpts
+            .map(function (optObj) {
               return (
                 '<button type="button" class="a9v2-mistake-opt" data-m-opt="' +
-                idx +
+                optObj.origIdx +
                 '">' +
-                esc(opt) +
+                esc(optObj.displayLetter) + ". " + esc(optObj.text) +
                 "</button>"
               );
             })
@@ -1207,10 +1220,11 @@
           btn.addEventListener("click", function () {
             var picked = Number(btn.getAttribute("data-m-opt"));
             var isRight = picked === item.correctIndex;
-            card.querySelectorAll("[data-m-opt]").forEach(function (b, bi) {
+            card.querySelectorAll("[data-m-opt]").forEach(function (b) {
+              var origIdx = Number(b.getAttribute("data-m-opt"));
               b.disabled = true;
-              if (bi === item.correctIndex) b.classList.add("is-correct");
-              else if (bi === picked) b.classList.add("is-wrong");
+              if (origIdx === item.correctIndex) b.classList.add("is-correct");
+              else if (origIdx === picked) b.classList.add("is-wrong");
             });
             var fb = card.querySelector("[data-m-fb]");
             if (isRight) {

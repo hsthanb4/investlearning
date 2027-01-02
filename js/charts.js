@@ -506,11 +506,12 @@ class KLineVisualizer {
 // 2. Limit Order Book (LOB) Depth Ladder & Interactive Engine
 // ===================================================================
 class LimitOrderBookEngine {
-  constructor(ladderContainerId, chartCanvasId) {
-    this.container = document.getElementById(ladderContainerId);
-    this.canvas = document.getElementById(chartCanvasId);
-    if (!this.canvas || typeof this.canvas.getContext !== 'function') return;
-    this.ctx = this.canvas.getContext('2d');
+  constructor(ladderContainerId, chartCanvasId, options = {}) {
+    this.headless = Boolean(options && options.headless);
+    this.container = ladderContainerId && typeof document !== "undefined" ? document.getElementById(ladderContainerId) : null;
+    this.canvas = chartCanvasId && typeof document !== "undefined" ? document.getElementById(chartCanvasId) : null;
+    this.ctx = this.canvas && typeof this.canvas.getContext === "function" ? this.canvas.getContext("2d") : null;
+    if (!this.headless && !this.ctx) return;
 
     this.bids = [];
     this.asks = [];
@@ -546,57 +547,87 @@ class LimitOrderBookEngine {
   }
 
   submitOrder(side, type, price, qty) {
-    qty = parseInt(qty) || 100;
-    price = parseFloat(price) || this.midPrice;
-
+    qty = Math.max(1, parseInt(qty, 10) || 100);
+    const limitPrice = Number((parseFloat(price) || this.midPrice).toFixed(2));
+    let remaining = qty;
     let executedQty = 0;
     let totalCost = 0;
     let logMsg = "";
 
     if (type === "MARKET") {
       if (side === "BUY") {
-        while (qty > 0 && this.asks.length > 0) {
-          let topAsk = this.asks[0];
-          let fill = Math.min(qty, topAsk.qty);
-          qty -= fill;
+        while (remaining > 0 && this.asks.length > 0) {
+          const topAsk = this.asks[0];
+          const fill = Math.min(remaining, topAsk.qty);
+          remaining -= fill;
           topAsk.qty -= fill;
           executedQty += fill;
           totalCost += fill * topAsk.price;
           if (topAsk.qty === 0) this.asks.shift();
         }
       } else {
-        while (qty > 0 && this.bids.length > 0) {
-          let topBid = this.bids[0];
-          let fill = Math.min(qty, topBid.qty);
-          qty -= fill;
+        while (remaining > 0 && this.bids.length > 0) {
+          const topBid = this.bids[0];
+          const fill = Math.min(remaining, topBid.qty);
+          remaining -= fill;
           topBid.qty -= fill;
           executedQty += fill;
           totalCost += fill * topBid.price;
           if (topBid.qty === 0) this.bids.shift();
         }
       }
-      let avgP = executedQty > 0 ? (totalCost / executedQty).toFixed(2) : "0.00";
-      logMsg = `市价${side === 'BUY' ? '买入' : '卖出'}成交 ${executedQty} 股，均价 $${avgP}`;
+      const avgP = executedQty > 0 ? (totalCost / executedQty).toFixed(2) : "0.00";
+      logMsg = `市价${side === "BUY" ? "买入" : "卖出"}成交 ${executedQty} 股，均价 $${avgP}`;
     } else {
-      // LIMIT ORDER
+      // LIMIT ORDER: strictly enforce price protection (buy <= limitPrice, sell >= limitPrice); rest unfilled remainder
       if (side === "BUY") {
-        if (this.asks.length > 0 && price >= this.asks[0].price) {
-          return this.submitOrder("BUY", "MARKET", price, qty);
+        while (remaining > 0 && this.asks.length > 0 && this.asks[0].price <= limitPrice + 1e-9) {
+          const topAsk = this.asks[0];
+          const fill = Math.min(remaining, topAsk.qty);
+          remaining -= fill;
+          topAsk.qty -= fill;
+          executedQty += fill;
+          totalCost += fill * topAsk.price;
+          if (topAsk.qty === 0) this.asks.shift();
         }
-        let existing = this.bids.find(b => b.price === price);
-        if (existing) existing.qty += qty;
-        else this.bids.push({ price, qty, cumQty: 0 });
-        this.bids.sort((a, b) => b.price - a.price);
-        logMsg = `挂单限价买入 $${price}，数量 ${qty} 股`;
+        if (remaining > 0) {
+          const existing = this.bids.find((b) => Math.abs(b.price - limitPrice) < 1e-9);
+          if (existing) existing.qty += remaining;
+          else this.bids.push({ price: limitPrice, qty: remaining, cumQty: 0 });
+          this.bids.sort((a, b) => b.price - a.price);
+        }
+        const avgP = executedQty > 0 ? (totalCost / executedQty).toFixed(2) : limitPrice.toFixed(2);
+        if (executedQty > 0 && remaining > 0) {
+          logMsg = `限价买入(≤$${limitPrice.toFixed(2)}) 部分成交 ${executedQty} 股(均价 $${avgP})，余 ${remaining} 股挂单买盘`;
+        } else if (executedQty > 0) {
+          logMsg = `限价买入(≤$${limitPrice.toFixed(2)}) 全部成交 ${executedQty} 股，均价 $${avgP}`;
+        } else {
+          logMsg = `挂单限价买入 $${limitPrice.toFixed(2)}，数量 ${remaining} 股`;
+        }
       } else {
-        if (this.bids.length > 0 && price <= this.bids[0].price) {
-          return this.submitOrder("SELL", "MARKET", price, qty);
+        while (remaining > 0 && this.bids.length > 0 && this.bids[0].price >= limitPrice - 1e-9) {
+          const topBid = this.bids[0];
+          const fill = Math.min(remaining, topBid.qty);
+          remaining -= fill;
+          topBid.qty -= fill;
+          executedQty += fill;
+          totalCost += fill * topBid.price;
+          if (topBid.qty === 0) this.bids.shift();
         }
-        let existing = this.asks.find(a => a.price === price);
-        if (existing) existing.qty += qty;
-        else this.asks.push({ price, qty, cumQty: 0 });
-        this.asks.sort((a, b) => a.price - b.price);
-        logMsg = `挂单限价卖出 $${price}，数量 ${qty} 股`;
+        if (remaining > 0) {
+          const existing = this.asks.find((a) => Math.abs(a.price - limitPrice) < 1e-9);
+          if (existing) existing.qty += remaining;
+          else this.asks.push({ price: limitPrice, qty: remaining, cumQty: 0 });
+          this.asks.sort((a, b) => a.price - b.price);
+        }
+        const avgP = executedQty > 0 ? (totalCost / executedQty).toFixed(2) : limitPrice.toFixed(2);
+        if (executedQty > 0 && remaining > 0) {
+          logMsg = `限价卖出(≥$${limitPrice.toFixed(2)}) 部分成交 ${executedQty} 股(均价 $${avgP})，余 ${remaining} 股挂单卖盘`;
+        } else if (executedQty > 0) {
+          logMsg = `限价卖出(≥$${limitPrice.toFixed(2)}) 全部成交 ${executedQty} 股，均价 $${avgP}`;
+        } else {
+          logMsg = `挂单限价卖出 $${limitPrice.toFixed(2)}，数量 ${remaining} 股`;
+        }
       }
     }
 
@@ -782,7 +813,6 @@ class MarkowitzOptimizer {
 
   solve() {
     this.portfolios = [];
-    const count = 1200;
     let maxSharpe = -Infinity;
     let minVol = Infinity;
 
@@ -792,27 +822,32 @@ class MarkowitzOptimizer {
     const covAC = this.rhoAC * sA * sC;
     const covBC = this.rhoBC * sB * sC;
 
-    for (let i = 0; i < count; i++) {
-      let u1 = Math.random(), u2 = Math.random(), u3 = Math.random();
-      let sum = u1 + u2 + u3;
-      let w1 = u1 / sum, w2 = u2 / sum, w3 = u3 / sum;
+    // Deterministic simplex grid (45 steps => 1,081 exact portfolios, reproducible on every redraw)
+    const steps = 45;
+    for (let i = 0; i <= steps; i++) {
+      for (let j = 0; j <= steps - i; j++) {
+        const k = steps - i - j;
+        const w1 = i / steps;
+        const w2 = j / steps;
+        const w3 = k / steps;
 
-      let pRet = w1 * rA + w2 * rB + w3 * rC;
-      let pVar = (w1 * sA) ** 2 + (w2 * sB) ** 2 + (w3 * sC) ** 2 +
-                 2 * w1 * w2 * covAB + 2 * w1 * w3 * covAC + 2 * w2 * w3 * covBC;
-      let pVol = Math.sqrt(Math.max(0.0001, pVar));
-      let sharpe = (pRet - this.rf) / pVol;
+        const pRet = w1 * rA + w2 * rB + w3 * rC;
+        const pVar = (w1 * sA) ** 2 + (w2 * sB) ** 2 + (w3 * sC) ** 2 +
+                   2 * w1 * w2 * covAB + 2 * w1 * w3 * covAC + 2 * w2 * w3 * covBC;
+        const pVol = Math.sqrt(Math.max(0.0001, pVar));
+        const sharpe = (pRet - this.rf) / pVol;
 
-      let p = { w1, w2, w3, ret: pRet, vol: pVol, sharpe };
-      this.portfolios.push(p);
+        const p = { w1, w2, w3, ret: pRet, vol: pVol, sharpe };
+        this.portfolios.push(p);
 
-      if (sharpe > maxSharpe) {
-        maxSharpe = sharpe;
-        this.tangency = p;
-      }
-      if (pVol < minVol) {
-        minVol = pVol;
-        this.mvp = p;
+        if (sharpe > maxSharpe) {
+          maxSharpe = sharpe;
+          this.tangency = p;
+        }
+        if (pVol < minVol) {
+          minVol = pVol;
+          this.mvp = p;
+        }
       }
     }
   }
@@ -944,6 +979,15 @@ class MarkowitzOptimizer {
       ctx.font = "700 10px system-ui, sans-serif";
       ctx.fillText("MVP 最小方差", mx + 8, my + 14);
     }
+
+    // Parameter sensitivity reminder on canvas
+    ctx.fillStyle = pal.textMuted;
+    ctx.font = "500 10px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    const tanW = this.tangency
+      ? `切点权重: 股${(this.tangency.w1 * 100).toFixed(0)}% / 债${(this.tangency.w2 * 100).toFixed(0)}% / 金${(this.tangency.w3 * 100).toFixed(0)}%（高度依赖上方手填 E(R)）`
+      : "提示：最优权重高度依赖你手动填写的预期收益 E(R)";
+    ctx.fillText(tanW, pad.left + 4, h - 8);
   }
 }
 
@@ -1451,8 +1495,8 @@ class FrictionSimulator {
     this.ctx = this.canvas && typeof this.canvas.getContext === 'function' ? this.canvas.getContext('2d') : null;
     this.capital = 100000;
     this.turnoverMode = "DAILY"; // DAILY (240), WEEKLY (50), MONTHLY (12), QUARTERLY (4)
-    this.orderSize = 10000;
-    this.slippage = 0.0015; // 0.15% 单边
+    this.orderSize = 100000; // Default full-capital rotation to match textbook 240x turnover decay
+    this.slippage = 0.0010; // 0.10% 单边 (双边滑点 0.20% + 印花税 0.05% + 双边佣金 0.05% ≈ 0.30%/次)
     this.stampDuty = 0.0005; // 0.05% 卖出
     this.commissionRate = 0.00025; // 万 2.5 (单笔最低 5 元)
 
@@ -1543,7 +1587,9 @@ class FrictionSimulator {
     if (elRemainPct) elRemainPct.textContent = `剩余本金 ${res.remainingRatio.toFixed(1)}%`;
 
     const elRate = document.getElementById("frictionRatePerRound");
-    if (elRate) elRate.textContent = `${(res.frictionRatePerTrade * 100).toFixed(2)}% / 单笔双边 (¥${res.roundTripFriction.toFixed(1)})`;
+    const sizeSharePct = ((Math.min(this.orderSize, this.capital) / Math.max(1, this.capital)) * 100).toFixed(0);
+    const annTurnover = ((res.tradesPerYear * Math.min(this.orderSize, this.capital)) / Math.max(1, this.capital)).toFixed(1);
+    if (elRate) elRate.textContent = `${(res.frictionRatePerTrade * 100).toFixed(2)}%/次 (单笔占本金 ${sizeSharePct}% · 年周转 ${annTurnover}x)`;
 
     if (!this.ctx || !this.canvas) return;
     const ctx = this.ctx;
@@ -1640,33 +1686,33 @@ class VixRegimeSimulator {
     let volRiskBand = "常态风险敞口";
     let advice = `<span class="status-dot"></span> <b>体制机制分析</b>：VIX 处于 13–25 常态区间且期限结构保持升水（Contango），说明短期对冲需求温和、做市商隐含波动率定价平稳。${disclaimer}`;
 
-    if (vix >= 38.0) {
+    if (vix > 30.0) {
       if (isBackwardation) {
-        regime = "极端压力 · 期限深度倒挂";
-        regimeShort = "极端压力倒挂";
+        regime = "危机防御区 · 期限深度倒挂";
+        regimeShort = "危机防御(VIX>30)";
         termProfile = "Steep Backwardation (近月 >> 远月)";
-        volRiskBand = "高波动·流动性去杠杆区";
-        advice = `<span class="status-dot status-dot-crimson"></span> <b>体制机制分析</b>：VIX 高于 38 且近远月深度倒挂（Backwardation），历史上通常对应急性去杠杆与短期对冲买盘集中涌入阶段（如 2008 / 2020 危机窗口）。此类阶段隐含波动率均值回归特征显著，但短期二次下行尾部风险同样极高，风控建模须严格限制杠杆与仓位集中度。${disclaimer}`;
+        volRiskBand = "权益压至 20%–35%（全站总纲）";
+        advice = `<span class="status-dot status-dot-crimson"></span> <b>体制机制分析（与 M01/M06 统一）</b>：VIX 突破 30 且近远月倒挂（Backwardation），触发全站危机防御红线！历史案例（如 2008 年 10 月 VIX 破 38 后股市仍继续腰斩）警示此时绝不可满仓抄底，应先压缩权益至 20%–35% 防御基线，待 VIX 连续 5 日回落 &lt; 28 且恢复升水后再右侧恢复。${disclaimer}`;
       } else {
-        regime = "高波震荡 · 远月仍具溢价";
-        regimeShort = "高波升水";
+        regime = "危机防御区 · 高波持续";
+        regimeShort = "危机防御(VIX>30)";
         termProfile = "Elevated Contango (远月 > 近月)";
-        volRiskBand = "高波动·持续不确定区";
-        advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析</b>：现货 VIX 处于 38 以上高位，但远月合约仍高于近月（Contango），说明市场预期高波动可能持续而非一次性脉冲出清。期权买方需关注高隐含波动率下的时间价值（Theta）与波动率回落（Vega）损耗。${disclaimer}`;
+        volRiskBand = "权益压至 20%–35%（全站总纲）";
+        advice = `<span class="status-dot status-dot-crimson"></span> <b>体制机制分析（与 M01/M06 统一）</b>：现货 VIX 突破 30 危机防御阈值，即使远月仍呈升水，仍说明市场预期高波动将持续而非一次性出清。须按总纲收紧仓位至防御区间并严控杠杆，警惕高隐波下追买期权的 Theta/Vega 双重损耗。${disclaimer}`;
       }
     } else if (vix >= 25.0) {
       if (isBackwardation) {
-        regime = "短期事件冲击 · 期限倒挂";
-        regimeShort = "事件冲击倒挂";
+        regime = "警戒中性区 · 短期期限倒挂";
+        regimeShort = "警戒倒挂(25–30)";
         termProfile = "Event Backwardation (近月 > 远月)";
-        volRiskBand = "中高波动·短期对冲溢价";
-        advice = `<span class="status-dot status-dot-crimson"></span> <b>体制机制分析</b>：VIX 位于 25–38 区间且出现期限倒挂，通常反映近期存在明确的宏观事件或流动性扰动（如 FOMC、地缘冲击），近月期权隐含波动率被显著推高。研究框架中常将其与信用利差（Baa−10Y）交叉验证以区分短期扰动与系统性风险。${disclaimer}`;
+        volRiskBand = "权益收敛至 40%–60%（中性区）";
+        advice = `<span class="status-dot status-dot-crimson"></span> <b>体制机制分析（与 M01/M06 统一）</b>：VIX 位于 25–30 警戒区间且出现期限倒挂，反映近月宏观事件或流动性冲击显著推高短期对冲需求。组合权益宜收敛至中性区 40%–60%，并与信用利差交叉验证是否升级为系统性危机。${disclaimer}`;
       } else {
-        regime = "偏高波动 · 升水缓冲";
-        regimeShort = "偏高波动升水";
+        regime = "警戒中性区 · 升水缓冲";
+        regimeShort = "警戒升水(25–30)";
         termProfile = "Contango (远月 > 近月)";
-        volRiskBand = "中高波动·审慎风控区";
-        advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析</b>：VIX 处于 25–38 偏高区间，但期限结构维持升水，说明市场对中长期波动率预期高于现货，尚未演化为急性恐慌踩踏。组合风控上通常体现为波动率目标（Vol-Targeting）模型自动下调名义敞口。${disclaimer}`;
+        volRiskBand = "权益收敛至 40%–60%（中性区）";
+        advice = `<span class="status-dot status-dot-amber"></span> <b>体制机制分析（与 M01/M06 统一）</b>：VIX 处于 25–30 偏高区间且保持升水，按全站宏观状态表对应存量中性区（权益 40%–60%），暂停新增高 Beta 投机仓并严守单票 ≤ 15% 上限。${disclaimer}`;
       }
     } else if (vix <= 13.0) {
       if (isBackwardation) {

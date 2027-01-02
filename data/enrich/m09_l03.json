@@ -89,7 +89,7 @@
         "流动性与被动需求双向卡关：自由流通市值≥50亿元、20日均成交额≥1亿元、近20日停牌≤2天；预计被动需求须为日均成交额0.5–3倍（过小无弹性、过大难退出），公告前20日超额涨幅>10%或公告后单日涨>7%伴3倍换手一律放弃。",
         "分批退出不赌单一尾盘：默认在生效日前2至1日卖出至少50%；余仓仅在生效日价差≤20bp、收盘竞价量覆余仓≥3倍且未从高点回撤>5%时留至竞价，否则提前清仓；未入选标的在下一可交易时段果断离场，绝不转为长线持仓。"
       ],
-      "metrics_threshold": "绿灯：候选进入上述缓冲排名、自由流通市值≥50亿元、20日平均成交额≥1亿元、预计被动需求为日均成交额0.5至3倍、公告前20日相对指数超额涨幅≤10%，且官方日历与退出流动性已核对；黄灯：排名在缓冲带边缘、需求估算区间跨越门槛或价差扩大，只允许小仓并提前退出；红灯：公告后追高、预计需求超过日均成交额3倍、停牌、资格条件不确定、把被动基金说成不计价刚性买入，或把事件交易称为无风险套利。"
+      "metrics_threshold": "绿灯：候选进入上述缓冲排名、自由流通市值≥50亿元、20日平均成交额≥1亿元、预计被动需求为日均成交额0.5至3倍、公告前20日相对指数超额涨幅≤10%，且官方日历与退出流动性已核对；黄灯：排名在缓冲带边缘、需求估算区间跨越门槛或价差扩大，只允许小仓并提前退出；红灯：公告后追高、预计需求超过日均成交额3倍、停牌、资格条件不确定、把被动基金说成不计价刚性买入，并严禁把事件交易误称为无风险套利。"
     },
     "spec_20": {
       "title": "20% 适量高赔率投机仓用法",
@@ -336,10 +336,10 @@
       "id": "m09_l03_q1",
       "scenario": "指数调仓套利最佳卖出时点是？",
       "options": [
-        "生效后一周",
-        "生效日前1至2天",
-        "公告前卖光",
-        "永远持有"
+        "生效后一周再卖",
+        "调仓生效日前 1–2 个交易日",
+        "在指数公司尚未发布正式公告前全部卖光",
+        "纳入指数代表永续成长作为核心仓永远持有"
       ],
       "correct_index": 1,
       "explanation": "生效前把筹码卖给刚性买盘，之后需求消失易回落。"
@@ -348,10 +348,10 @@
       "id": "m09_l03_q2",
       "scenario": "为何候选名单能提前推算？",
       "options": [
-        "内幕消息",
-        "编制规则公开透明",
-        "看涨停板",
-        "猜主力意图"
+        "打通评审内幕",
+        "指数编制与纳入规则公开透明可推算",
+        "统计连续涨停板",
+        "猜测主力选股意图"
       ],
       "correct_index": 1,
       "explanation": "市值与流动性等规则公开，可提前一至两个月推算。"
@@ -360,10 +360,10 @@
       "id": "m09_l03_q3",
       "scenario": "公告后已大涨百分之二十五应？",
       "options": [
-        "追高满仓",
-        "放弃或兑现",
-        "加杠杆",
-        "等生效后买"
+        "指数基金刚性买盘必然继续推高应立刻追高",
+        "放弃追高或兑现",
+        "趁公告热度加杠杆博取生效日尾盘冲高",
+        "等到调仓正式生效次日再逢低全仓买入"
       ],
       "correct_index": 1,
       "explanation": "抬轿空间已被透支，剩余赔率差。"
@@ -761,10 +761,10 @@
         "id": "m09_l03_q1",
         "scenario": "Best exit timing in reconstitution arbitrage?",
         "options": [
-          "A week after effectiveness",
-          "One to two days before effectiveness",
-          "Sell all before announcement",
-          "Hold forever"
+          "Week after effective",
+          "1-2 trading days before effective date",
+          "Sell everything before the official index announcement",
+          "Hold forever because index inclusion guarantees growth"
         ],
         "correct_index": 1,
         "explanation": "Scale out into passive index-fund rebalance demand before the effective date; once buying finishes, price typically fades."
@@ -773,10 +773,10 @@
         "id": "m09_l03_q2",
         "scenario": "Why can candidate lists be projected early?",
         "options": [
-          "Inside information",
-          "Index rules are public and transparent",
-          "Watching limit-up boards",
-          "Guessing big-player intent"
+          "Committee insider leaks",
+          "Transparent published index rules allow rule-based modeling",
+          "Counting limit-up days",
+          "Guessing broker tape"
         ],
         "correct_index": 1,
         "explanation": "Market-cap and liquidity rules are public, projectable one to two months ahead."
@@ -785,10 +785,10 @@
         "id": "m09_l03_q3",
         "scenario": "An index-addition stock has already surged 25% after the announcement. How should you respond?",
         "options": [
-          "Chase full size",
-          "Pass or take profit",
-          "Add leverage",
-          "Buy after effectiveness"
+          "Chase aggressively expecting passive funds to push higher",
+          "Skip or take profits",
+          "Add leverage ahead of the closing-auction rebalance",
+          "Buy full size the morning after rebalancing takes effect"
         ],
         "correct_index": 1,
         "explanation": "The lift is already spent; remaining payoff is poor."

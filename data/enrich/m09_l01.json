@@ -101,7 +101,7 @@
     "title": "巴菲特的特殊情况投资",
     "year": "1950-1960年代",
     "signal_on_tape": "现金要约价明确，市价留有折价，走势与大盘脱钩",
-    "turning_point": "合伙企业长期配置三到四成做现金要约套利，靠确定性复利而非猜行情",
+    "turning_point": "合伙企业长期配置三到四成做现金要约套利，靠严控单笔敞口与风控纪律而非猜大盘方向",
     "a9_takeaway": "先算破裂跌多少，再看成功赚多少。"
   },
   "a9_checklist": [
@@ -233,9 +233,9 @@
             "style": "barbell",
             "label": "确认无否决信号后小幅加仓",
             "detail": "确认仅为流程延期而非反垄断否决、且压力损失仍在1.5%内后，才小幅加仓扩利差。",
-            "return_pct": 8.0,
-            "drawdown_pct": 6.0,
-            "feedback": "利差扩大来自时间而非破裂才可加。"
+            "return_pct": -3.8,
+            "drawdown_pct": 5.5,
+            "feedback": "部分要约获配比例低于预期且反垄断审查延长，按分散单笔上限离场亏损 -3.8%；事件驱动绝非稳赚，严控单笔敞口才是铁律。"
           },
           {
             "id": "C",
@@ -332,22 +332,22 @@
       "id": "m09_l01_q1",
       "scenario": "要约20元、市价19.1元、3个月交割，年化约多少？",
       "options": [
-        "4.7%",
-        "约19%",
-        "47%",
-        "1%"
+        "不计年化直接按单次绝对价差计约为 4.7%",
+        "理论成功年化约 19%",
+        "按季度利差乘以十倍杠杆估算约为 47%",
+        "扣除交易佣金与融资利息后净年化不足 1%"
       ],
       "correct_index": 1,
-      "explanation": "利差4.7%除以四分之一年，折合年化约19%，未扣失败风险。"
+      "explanation": "单次绝对价差 0.9/19.1 ≈ 4.71%，3 个月交割简单年化约 18.85%（约 19%）；注意这是交易成功且 100% 获配的理论上限，未计交易破裂大跌与部分要约按比例获配风险。"
     },
     {
       "id": "m09_l01_q2",
       "scenario": "利差突然扩大最先该做什么？",
       "options": [
-        "立刻满仓",
-        "查监管与融资变化",
-        "看大盘涨跌",
-        "追问小道消息"
+        "立刻满仓加注",
+        "核查反垄断审查与融资进展",
+        "先对照当日纳斯达克与大盘涨跌判断原因",
+        "在社交论坛打听小道传闻决定是否加仓"
       ],
       "correct_index": 1,
       "explanation": "利差扩大常是破裂概率上升的信号，先查原因。"
@@ -356,10 +356,10 @@
       "id": "m09_l01_q3",
       "scenario": "并购套利最危险的收益结构是？",
       "options": [
-        "小赚大亏",
-        "大赚小亏",
-        "固定利息",
-        "无风险"
+        "成功小赚利差、破裂大亏的左尾不对称",
+        "大赚小亏正凸性",
+        "类似国债固定利息",
+        "锁死价差低波收益"
       ],
       "correct_index": 0,
       "explanation": "成功只赚利差，破裂可能跌回未受干扰价。"
@@ -398,7 +398,7 @@
         "panel": 1,
         "speaker": "大众散户",
         "mood": "盲目贪婪",
-        "bubble": "十九块一买，二十卖，稳赚！"
+        "bubble": "十九块一买，二十卖，白捡九毛差价！"
       },
       {
         "panel": 2,
@@ -654,9 +654,9 @@
               "style": "barbell",
               "label": "Add a little after confirming no veto signal",
               "detail": "Add a tiny slice only after confirming routine delay rather than a veto signal while break loss stays <=1.5%.",
-              "return_pct": 8.0,
-              "drawdown_pct": 6.0,
-              "feedback": "Add only if widening is time, not break risk."
+              "return_pct": -3.8,
+              "drawdown_pct": 5.5,
+              "feedback": "Lower proration and antitrust delay forced a disciplined -3.8% exit; event-driven trades are never guaranteed, so position caps save the portfolio."
             },
             {
               "id": "C",
@@ -753,22 +753,22 @@
         "id": "m09_l01_q1",
         "scenario": "Offer $20, market $19.10, three months to close. Annualized return?",
         "options": [
-          "4.7%",
-          "About 19%",
-          "47%",
-          "1%"
+          "Unannualized absolute deal spread of roughly 4.7%",
+          "~19% if completed",
+          "Roughly 47% assuming ten-times deal leverage",
+          "Under 1% after commissions and financing drag"
         ],
         "correct_index": 1,
-        "explanation": "A 4.7% spread over a quarter year annualizes to about 19%, before break risk."
+        "explanation": "Gross spread is 0.9/19.1 ≈ 4.71% (~18.85% simple annualized over 3 months), which is the ceiling ONLY if the deal closes cleanly with 100% acceptance—ignoring break downside and proration."
       },
       {
         "id": "m09_l01_q2",
         "scenario": "The spread suddenly widens. What do you do first?",
         "options": [
-          "Go all in at once",
-          "Check regulatory and financing changes",
-          "Watch the broad market",
-          "Chase rumors"
+          "Go all-in now",
+          "Check regulatory and financing risks",
+          "Check broad equity index moves to explain the gap",
+          "Ask online trader chats for unverified deal rumors"
         ],
         "correct_index": 1,
         "explanation": "Widening often signals rising break probability; find the cause first."
@@ -777,10 +777,10 @@
         "id": "m09_l01_q3",
         "scenario": "What is merger arbitrage's most dangerous payoff shape?",
         "options": [
-          "Win small, lose big",
-          "Win big, lose small",
-          "Fixed interest",
-          "Risk-free"
+          "Small deal spread gain versus sharp break downside",
+          "Large-gain tiny-loss convexity",
+          "Fixed Treasury coupon",
+          "Locked low-vol spread"
         ],
         "correct_index": 0,
         "explanation": "Success earns only the spread; a break can fall back to the unaffected price."

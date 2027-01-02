@@ -239,9 +239,9 @@
             "style": "barbell",
             "label": "小仓反向对冲尾部",
             "detail": "用权利金≤1%净值的限定亏损反向期权小仓护尾，不赌方向反转也不摊平。",
-            "return_pct": 3.0,
-            "drawdown_pct": 4.0,
-            "feedback": "对冲有上限，不赌方向反转。"
+            "return_pct": -3.0,
+            "drawdown_pct": 5.0,
+            "feedback": "策略遭遇四连亏后按半凯利与 1.5% 上限机械降仓，仍承受了正常连亏方差 -3.0%，但完全守住账户存活线。"
           },
           {
             "id": "C",
@@ -338,10 +338,10 @@
       "id": "m06_l03_q1",
       "scenario": "仓位超过最优值两倍会怎样？",
       "options": [
-        "赚得更快",
-        "长期增长转负",
-        "风险不变",
-        "胜率提高"
+        "复利赚得更快",
+        "长期几何增长率转负趋向破产",
+        "只放大收益幅度而不改变长期破产风险",
+        "提高下注比例会顺带提升系统长期胜率"
       ],
       "correct_index": 1,
       "explanation": "2倍最优是破产悬崖，优势变负增长。"
@@ -350,10 +350,10 @@
       "id": "m06_l03_q2",
       "scenario": "半凯利保留多少理论速度？",
       "options": [
-        "50%",
-        "75%",
-        "25%",
-        "100%"
+        "保留 50% 增长率同时组合方差减半",
+        "约 75% 理论增速",
+        "仅保留 25% 增长率导致资金效率偏低",
+        "保留 100% 满凯利增速且回撤完全归零"
       ],
       "correct_index": 1,
       "explanation": "半凯利保留约75%速度，风险大降。"
@@ -362,10 +362,10 @@
       "id": "m06_l03_q3",
       "scenario": "连亏四笔后正确动作是？",
       "options": [
-        "加倍回本",
-        "降仓复核",
-        "全仓押注",
-        "借钱补仓"
+        "加倍下注回本",
+        "立刻降仓并暂停加码做系统复核",
+        "全仓押均值回归",
+        "借钱补仓摊成本"
       ],
       "correct_index": 1,
       "explanation": "连亏常态，降仓保住下注资格。"
@@ -666,9 +666,9 @@
               "style": "barbell",
               "label": "Small reverse tail hedge",
               "detail": "Add a small defined-loss tail hedge (<=1% premium) without betting on reversal or averaging down.",
-              "return_pct": 3.0,
-              "drawdown_pct": 4.0,
-              "feedback": "Hedge capped; no bet on reversal"
+              "return_pct": -3.0,
+              "drawdown_pct": 5.0,
+              "feedback": "Even under half-Kelly and 1.5% caps, a four-loss streak produced normal -3.0% variance while keeping survival completely intact."
             },
             {
               "id": "C",
@@ -765,10 +765,10 @@
         "id": "m06_l03_q1",
         "scenario": "What happens to long-run compound growth when position sizing exceeds twice the Kelly optimum?",
         "options": [
-          "Faster earnings",
-          "Long-run growth turns negative",
-          "Risk unchanged",
-          "Win rate rises"
+          "Compounds much faster",
+          "Geometric growth turns negative toward ruin",
+          "Increases upside return without altering ruin probability",
+          "Betting bigger improves the strategy's underlying win rate"
         ],
         "correct_index": 1,
         "explanation": "Twice optimal is the ruin cliff; edge becomes negative growth."
@@ -777,10 +777,10 @@
         "id": "m06_l03_q2",
         "scenario": "Half-Kelly keeps how much theoretical speed?",
         "options": [
-          "50%",
-          "75%",
-          "25%",
-          "100%"
+          "Keeps 50% of growth while halving variance",
+          "~75% of optimal growth",
+          "Keeps only 25% of growth, wasting capital",
+          "Keeps 100% of optimal growth with zero drawdown"
         ],
         "correct_index": 1,
         "explanation": "Half-Kelly keeps about 75% speed with risk sharply lower."
@@ -789,10 +789,10 @@
         "id": "m06_l03_q3",
         "scenario": "After four consecutive losing trades, what is the disciplined sizing adjustment?",
         "options": [
-          "Double to recover",
-          "Cut size and review",
-          "All-in bet",
-          "Borrow to add"
+          "Double size to recover",
+          "Cut sizing immediately and audit the strategy",
+          "Bet full equity now",
+          "Borrow to average down"
         ],
         "correct_index": 1,
         "explanation": "Streaks are normal; cut size to protect your right to bet."

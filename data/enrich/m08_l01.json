@@ -190,9 +190,9 @@
             "style": "barbell",
             "label": "小仓做平价转换套利",
             "detail": "核清价差、借券、融资与费用后平价偏离仍为正，用小仓锁定欧式转换/反转套利。",
-            "return_pct": 14.0,
-            "drawdown_pct": 5.5,
-            "feedback": "偏离扣费后仍有空间，非对称"
+            "return_pct": -1.7,
+            "drawdown_pct": 2.2,
+            "feedback": "大盘横盘慢涨导致保护性看跌期权产生计划内时间价值损耗（-1.7%），这正是年化 ≤2% 预算内必须接受的保险成本。"
           },
           {
             "id": "C",
@@ -340,10 +340,10 @@
       "id": "m08_l01_q1",
       "scenario": "平价公式扣费后偏离0.8%，应如何？",
       "options": [
-        "无视",
-        "做转换/反转套利",
-        "重仓买股票",
-        "裸卖期权"
+        "空间小直接无视",
+        "构建转换或反转平价套利",
+        "放弃期权直接重仓单边买入正股博上涨",
+        "趁期权报价偏贵裸卖深度虚值看跌收租"
       ],
       "correct_index": 1,
       "explanation": "扣清价差、借券、融资与费用后偏离仍为正，方可用转换或反转组合锁定套利。"
@@ -352,10 +352,10 @@
       "id": "m08_l01_q2",
       "scenario": "买看跌保险最佳时点是？",
       "options": [
-        "暴跌后",
-        "低波动保费便宜时",
-        "保费超4%时",
-        "到期前一天"
+        "暴跌恐慌后再买",
+        "低隐含波动率且保费便宜的平静期",
+        "保费飙破4%追买",
+        "到期前一天补买"
       ],
       "correct_index": 1,
       "explanation": "低波动保费低，1%-2%成本锁定尾部风险。"
@@ -364,10 +364,10 @@
       "id": "m08_l01_q3",
       "scenario": "盘面报价比复制成本贵很多时？",
       "options": [
-        "追买",
+        "说明市场抢筹强烈应顺势市价追买该期权",
         "卖出或做反转套利",
-        "加仓底仓",
-        "无视"
+        "顺势加仓正股底仓博取波动率继续飙升",
+        "期权定价偏差会瞬间消失无需任何应对"
       ],
       "correct_index": 1,
       "explanation": "报价高于复制成本，卖方或套利组合占便宜。"
@@ -620,9 +620,9 @@
               "style": "barbell",
               "label": "Small parity conversion arbitrage",
               "detail": "Lock a small European conversion/reversal arbitrage only after verifying positive net spread past fees, borrow, and financing.",
-              "return_pct": 14.0,
-              "drawdown_pct": 5.5,
-              "feedback": "Deviation survives fees; asymmetric edge",
+              "return_pct": -1.7,
+              "drawdown_pct": 2.2,
+              "feedback": "A sideways drift caused planned theta decay (-1.7%) on protective puts—an expected insurance cost within the <=2%/yr budget.",
               "bias_tag": "Asymmetric payoff"
             },
             {
@@ -778,10 +778,10 @@
         "id": "m08_l01_q1",
         "scenario": "Parity deviation is 0.8% after fees. What do you do?",
         "options": [
-          "Ignore it",
-          "Run conversion or reversal arbitrage",
-          "Buy stocks heavy",
-          "Naked sell options"
+          "Ignore 0.8% gap",
+          "Execute conversion or reversal parity trade",
+          "Skip options and buy unhedged stock instead",
+          "Sell naked OTM puts to collect elevated premium"
         ],
         "correct_index": 1,
         "explanation": "Only when deviation stays positive after spreads, borrow, financing, and fees can conversion or reversal arbitrage lock profit."
@@ -790,10 +790,10 @@
         "id": "m08_l01_q2",
         "scenario": "When is the best time to buy put insurance?",
         "options": [
-          "After a crash",
-          "At low vol when premium is cheap",
-          "When premium exceeds 4%",
-          "The day before expiry"
+          "After a 15% crash",
+          "Calm low-IV regimes when put insurance is cheap",
+          "When puts exceed 4%",
+          "Day before expiry"
         ],
         "correct_index": 1,
         "explanation": "Low vol means cheap premium; 1%-2% caps tail risk."
@@ -802,10 +802,10 @@
         "id": "m08_l01_q3",
         "scenario": "Quoted price is far above replication cost. What do you do?",
         "options": [
-          "Chase the buy",
-          "Sell or run reversal arbitrage",
-          "Add to core",
-          "Ignore it"
+          "Chase and buy the expensive option on momentum",
+          "Sell or run reversal",
+          "Increase spot equity size betting IV climbs further",
+          "Ignore mispricing assuming market makers fix it"
         ],
         "correct_index": 1,
         "explanation": "Quotes above replication cost favor sellers and arbitrage combinations."

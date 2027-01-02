@@ -338,10 +338,10 @@
       "id": "m04_l03_q1",
       "scenario": "有效双底两底容差应？",
       "options": [
-        "≤2%",
-        "≤10%",
-        "任意",
-        "越远越好"
+        "两底价格偏差 ≤ 2%",
+        "两底价格允许偏差放宽至 10% 以内均可",
+        "只要形态像字母 W 无论价差多大都成立",
+        "右底比左底低得越多代表洗盘越彻底可靠"
       ],
       "correct_index": 0,
       "explanation": "容差≤2%才过几何过滤网。"
@@ -350,10 +350,10 @@
       "id": "m04_l03_q2",
       "scenario": "双底最佳进场时机是？",
       "options": [
-        "左底抄底",
+        "左底暴跌抄底",
         "突破颈线右侧或回踩确认",
-        "跌停时",
-        "反弹最高点"
+        "二次探底触及跌停板时全仓抢反弹入场",
+        "双底突破后连续大涨的阶段最高点追入"
       ],
       "correct_index": 1,
       "explanation": "右侧确认才进，左侧是飞刀。"
@@ -362,10 +362,10 @@
       "id": "m04_l03_q3",
       "scenario": "右底弹簧效应指？",
       "options": [
-        "涨停",
-        "砸穿左底1%到2%后收回",
-        "跳空",
-        "放量下跌"
+        "右底一字涨停",
+        "短暂下破左底 1%–2% 后放量收回",
+        "跳空越过颈线",
+        "颈线放量长阴"
       ],
       "correct_index": 1,
       "explanation": "诱杀止损后迅速拉回支撑上方。"
@@ -765,10 +765,10 @@
         "id": "m04_l03_q1",
         "scenario": "What tolerance must a valid double bottom's two lows meet?",
         "options": [
-          "Within 2%",
-          "Within 10%",
-          "Any gap works",
-          "The farther apart, the better"
+          "<= 2% tolerance",
+          "Up to 10% gap between bottoms stays valid",
+          "Any W-shaped pattern works regardless of depth gap",
+          "A much deeper right bottom proves stronger accumulation"
         ],
         "correct_index": 0,
         "explanation": "Within 2% passes the geometry filter."
@@ -777,10 +777,10 @@
         "id": "m04_l03_q2",
         "scenario": "When is the best double bottom entry?",
         "options": [
-          "Buying the first low",
-          "Right side of the neckline break, or its confirming retest",
-          "At limit-down",
-          "At the bounce high"
+          "Catch left bottom",
+          "Neckline breakout or confirmed retest",
+          "Go all-in on a limit-down flush at bottom two",
+          "Chase extended highs long after neckline breakout"
         ],
         "correct_index": 1,
         "explanation": "Enter on right-side confirmation; the left side is a falling knife."
@@ -789,10 +789,10 @@
         "id": "m04_l03_q3",
         "scenario": "What is the spring effect at the second low?",
         "options": [
-          "A limit-up move",
-          "A 1% to 2% undercut of the first low that snaps back",
-          "A gap open",
-          "A volume-driven decline"
+          "Locked limit-up",
+          "Brief 1%-2% undercut below left low then reclaim",
+          "Gap past neckline",
+          "Heavy red bar"
         ],
         "correct_index": 1,
         "explanation": "It hunts stops, then quickly reclaims support."

@@ -336,10 +336,10 @@
       "id": "m04_l05_q1",
       "scenario": "筹码控制点POC代表什么？",
       "options": [
-        "最高价",
-        "成交最密集的公允中枢",
-        "最低价",
-        "均线交叉"
+        "周期最高价",
+        "成交最密集的公允价值中枢",
+        "恐慌抛售打出的阶段性最低价格点位",
+        "20日均线与60日均线发生交叉的价格"
       ],
       "correct_index": 1,
       "explanation": "POC是换手最充分的价值中枢。"
@@ -348,10 +348,10 @@
       "id": "m04_l05_q2",
       "scenario": "底部单峰密集意味着？",
       "options": [
-        "主力派发",
-        "吸筹完毕",
-        "无人关注",
-        "即将退市"
+        "主力高位派发",
+        "低位充分换手后的筹码吸筹特征",
+        "长期无人问津",
+        "公司即将退市"
       ],
       "correct_index": 1,
       "explanation": "低位单峰密集叠加放量向上突破价值区与正向主动成交差，才确认筹码锁定与吸筹启动。"
@@ -360,10 +360,10 @@
       "id": "m04_l05_q3",
       "scenario": "跌破70%价值区下沿应？",
       "options": [
-        "逆势抄底",
-        "离场不接飞刀",
-        "加杠杆买",
-        "无视信号"
+        "跌破价值区后估值更便宜应立刻逆势加仓",
+        "破位离场不接刀",
+        "在价值区下沿外启用融资杠杆博取反抽",
+        "价值区边界属滞后统计可直接忽略不管"
       ],
       "correct_index": 1,
       "explanation": "脱离价值区趋势加速，不逆势。"
@@ -761,10 +761,10 @@
         "id": "m04_l05_q1",
         "scenario": "What does the point of control (POC) represent?",
         "options": [
-          "The highest price",
-          "The fair-value center where trading was densest",
-          "The lowest price",
-          "A moving average crossover"
+          "Range highest price",
+          "Highest-volume fair-value midpoint",
+          "Panic-selling lowest wick printed during the range",
+          "Exact midpoint where 20-day and 60-day MAs cross"
         ],
         "correct_index": 1,
         "explanation": "The POC is the value center where turnover was fullest."
@@ -773,10 +773,10 @@
         "id": "m04_l05_q2",
         "scenario": "What does a single peak locked in at the lows mean?",
         "options": [
-          "Institutional distribution",
-          "Accumulation is complete",
-          "Nobody cares",
-          "Delisting is imminent"
+          "High distribution",
+          "Heavy base turnover signaling completed accumulation",
+          "Abandoned illiquid stock",
+          "Imminent delisting"
         ],
         "correct_index": 1,
         "explanation": "A low-level peak paired with an upside value-area breakout and positive delta confirms accumulation."
@@ -785,10 +785,10 @@
         "id": "m04_l05_q3",
         "scenario": "Price breaks decisively below the 70% value area low (VAL). What is the disciplined move?",
         "options": [
-          "Catch the fall against the trend",
-          "Exit; do not catch falling knives",
-          "Buy with leverage",
-          "Ignore the signal"
+          "Value looks cheaper below support; buy aggressively",
+          "Exit; never catch knives",
+          "Deploy margin just under value-area support for bounces",
+          "Ignore value-area breaks because volume profiles lag"
         ],
         "correct_index": 1,
         "explanation": "Leaving the value area accelerates the trend; never fight it."

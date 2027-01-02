@@ -187,9 +187,9 @@
             "style": "barbell",
             "label": "投机仓小仓博成长反弹",
             "detail": "用≤20%投机袖套分批布局成长弹性，单笔止损锁死在总净值1.5%以内。",
-            "return_pct": 14.0,
-            "drawdown_pct": 5.5,
-            "feedback": "活钱转正+情绪悲观，赔率占优"
+            "return_pct": -2.2,
+            "drawdown_pct": 4.5,
+            "feedback": "小仓试探遭遇财政吸金延续而触及 1.5% 止损预算，但底仓守住了 95% 以上本金；好决策也会遇到单次不利方差。"
           },
           {
             "id": "C",
@@ -337,10 +337,10 @@
       "id": "m01_l01_q1",
       "scenario": "总资产上升但财政存款大涨，活钱如何？",
       "options": [
-        "必然大涨",
-        "可能不升反降",
-        "与股市无关",
-        "准备金必增"
+        "银行准备金必然同步扩大推升估值",
+        "净流动性可能不升反降",
+        "财政存款变动与股市流动性完全无关",
+        "商业银行超额准备金必然等额增长"
       ],
       "correct_index": 1,
       "explanation": "财政存款截留抽走准备金，净活钱可能下降。"
@@ -349,10 +349,10 @@
       "id": "m01_l01_q2",
       "scenario": "缩表期股市暴涨最可能因？",
       "options": [
-        "利率归零",
-        "逆回购泄洪回流",
-        "企业盈利翻倍",
-        "散户满仓"
+        "政策利率提前归零",
+        "逆回购沉淀资金加速回流市场",
+        "企业盈利全面翻倍",
+        "散户融资全面创新高"
       ],
       "correct_index": 1,
       "explanation": "逆回购闲钱回市场，净流动性不降反升。"
@@ -362,9 +362,9 @@
       "scenario": "仓位决策最该盯哪个？",
       "options": [
         "总资产口号",
-        "4周净活钱脉冲",
-        "单日涨跌",
-        "新闻标题"
+        "4周净流动性脉冲",
+        "纳斯达克单日收盘涨跌幅度",
+        "媒体对议息会议的情绪解读"
       ],
       "correct_index": 1,
       "explanation": "脉冲方向决定活钱增减与估值压力。"
@@ -619,9 +619,9 @@
               "style": "barbell",
               "label": "Small speculative growth long",
               "detail": "Deploy a small slice of the 20% sleeve into growth beta with a hard 1.5%-of-net-worth stop.",
-              "return_pct": 14.0,
-              "drawdown_pct": 5.5,
-              "feedback": "Positive live cash plus bearish sentiment meant favorable odds"
+              "return_pct": -2.2,
+              "drawdown_pct": 4.5,
+              "feedback": "Small probe hit the 1.5% risk stop as TGA drain persisted, but the core kept capital intact—good process still sees short-term losses."
             },
             {
               "id": "C",
@@ -769,10 +769,10 @@
         "id": "m01_l01_q1",
         "scenario": "Assets rise but Treasury cash surges. What happens to live cash?",
         "options": [
-          "It must surge",
-          "It may fall instead",
-          "It is unrelated to stocks",
-          "Reserves must rise"
+          "Bank reserves automatically rise alongside headline assets",
+          "Net liquidity may fall instead",
+          "Treasury cash swings never affect equity funding",
+          "Commercial reserves expand dollar-for-dollar with assets"
         ],
         "correct_index": 1,
         "explanation": "Treasury cash trapping drains reserves, so net live cash can decline."
@@ -781,10 +781,10 @@
         "id": "m01_l01_q2",
         "scenario": "Why can stocks surge during QT?",
         "options": [
-          "Rates hit zero",
-          "Reverse-repo cash drains back",
-          "Earnings doubled",
-          "Retail went all-in"
+          "Policy rates hit zero",
+          "ON RRP cash drains back into markets",
+          "Corporate profits doubled",
+          "Retail margin hit highs"
         ],
         "correct_index": 1,
         "explanation": "Parked cash returning to markets can lift net liquidity."
@@ -793,10 +793,10 @@
         "id": "m01_l01_q3",
         "scenario": "Which signal deserves the most sizing weight?",
         "options": [
-          "Balance-sheet slogans",
-          "Four-week net-cash impulse",
-          "One-day price moves",
-          "News headlines"
+          "Headline balance-sheet slogans",
+          "Four-week net-liquidity impulse",
+          "Single-day equity closing swings",
+          "Media headlines guessing the next rate vote"
         ],
         "correct_index": 1,
         "explanation": "Impulse direction shows whether live cash is expanding or draining."

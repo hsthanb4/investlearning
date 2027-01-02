@@ -339,9 +339,9 @@
       "scenario": "股票最强黄金买点是？",
       "options": [
         "主动补库末期",
-        "被动去库存见底",
-        "被动补库堆积",
-        "滞胀期"
+        "被动去库存见底阶段",
+        "产成品堆积的被动补库阶段",
+        "高通胀低增长的典型滞胀象限"
       ],
       "correct_index": 1,
       "explanation": "需求回暖库存见底，盈利估值双升。"
@@ -350,10 +350,10 @@
       "id": "m01_l03_q2",
       "scenario": "滞胀象限最优资产是？",
       "options": [
-        "股票",
-        "长债",
-        "现金黄金",
-        "原油股票"
+        "高估值长久期科技成长股与题材股",
+        "30年期超长久期固定票息国债",
+        "现金与黄金",
+        "高杠杆顺周期航运与工业金属股"
       ],
       "correct_index": 2,
       "explanation": "增长↓通胀↑股债双杀，现金为王。"
@@ -362,10 +362,10 @@
       "id": "m01_l03_q3",
       "scenario": "衰退象限最优是？",
       "options": [
-        "大宗商品",
-        "长久期债券",
-        "股票",
-        "现金"
+        "能源工业商品",
+        "高信用等级长久期利率债",
+        "高弹性中小盘股",
+        "低评级高息信用债"
       ],
       "correct_index": 1,
       "explanation": "降息放水，长债逆势大涨。"
@@ -766,9 +766,9 @@
         "scenario": "What is the strongest prime entry point for equities?",
         "options": [
           "Late active restocking",
-          "Passive destocking bottom",
-          "Passive inventory pile-up",
-          "Stagflation phase"
+          "Passive destocking trough phase",
+          "Passive inventory pile-up as orders fall",
+          "Stagflation with rising prices and stalling growth"
         ],
         "correct_index": 1,
         "explanation": "Demand recovers, inventories bottom, earnings and valuations rise together."
@@ -777,10 +777,10 @@
         "id": "m01_l03_q2",
         "scenario": "Best asset in the stagflation quadrant?",
         "options": [
-          "Equities",
-          "Long bonds",
+          "Long-duration growth stocks priced on distant earnings",
+          "30-year fixed-coupon sovereign Treasury bonds",
           "Cash and gold",
-          "Oil stocks"
+          "High-leverage cyclical industrial and shipping stocks"
         ],
         "correct_index": 2,
         "explanation": "Growth down plus inflation up double-kills stocks and bonds; cash rules."
@@ -789,10 +789,10 @@
         "id": "m01_l03_q3",
         "scenario": "Best asset in the recession quadrant?",
         "options": [
-          "Commodities",
-          "Long-duration bonds",
-          "Equities",
-          "Cash"
+          "Industrial commodities",
+          "High-grade long-duration sovereign bonds",
+          "High-beta growth stocks",
+          "High-yield junk credit"
         ],
         "correct_index": 1,
         "explanation": "Rate cuts and easing send long bonds sharply higher."

@@ -283,7 +283,7 @@
             "detail": "股价暴涨30%冲破行权价，按纪律坦然接受行权，稳稳落袋涨幅加全部权利金。",
             "return_pct": 8.0,
             "drawdown_pct": 5.0,
-            "feedback": "封顶但稳赚租金加涨幅"
+            "feedback": "上行收益封顶但按计划落袋行权差价与权利金"
           },
           {
             "id": "B",
@@ -308,11 +308,11 @@
     ],
     "reveal": {
       "real_event": "1993年巴菲特卖可口可乐认沽收750万美元权利金",
-      "lesson_summary": "有现货备兑收租稳赚时间钱，裸卖与追高终被尾部吞没。",
+      "lesson_summary": "有现货备兑以封顶上行换取有限权利金缓冲（仍承担现货几乎全部下跌风险），裸卖与追高易被尾部吞没。",
       "historical_event": "1993年巴菲特卖可口可乐认沽收750万美元权利金",
       "period": "1993",
       "asset_focus": "现货覆盖备兑认购与现金担保认沽",
-      "what_actually_happened": "有现货备兑收租稳赚时间钱，裸卖与追高终被尾部吞没。",
+      "what_actually_happened": "有现货备兑以封顶上行换取有限权利金缓冲（仍承担现货几乎全部下跌风险），裸卖与追高易被尾部吞没。",
       "archetypes": {
         "core": {
           "title": "备兑收租守门人",
@@ -338,10 +338,10 @@
       "id": "m08_l02_q1",
       "scenario": "横盘一月买方为何亏钱？",
       "options": [
-        "方向错",
-        "Theta时间衰减",
-        "手续费",
-        "停牌"
+        "因为标的最终收盘方向与最初判断完全相反",
+        "Theta 时间衰减",
+        "主要是券商固定行权手续费吃光全部本金",
+        "因为标的盘中临时停牌导致合约被迫作废"
       ],
       "correct_index": 1,
       "explanation": "时间价值每天流逝，买方横盘也掉血。"
@@ -350,10 +350,10 @@
       "id": "m08_l02_q2",
       "scenario": "备兑收租前提是？",
       "options": [
-        "裸卖",
-        "持有现货全覆盖",
-        "借钱",
-        "追涨"
+        "无需现货直接裸卖",
+        "足额持有对应正股现货",
+        "通过融资借入保证金放大卖出合约张数规模",
+        "在股价连续暴涨后追高补买现货再卖看跌"
       ],
       "correct_index": 1,
       "explanation": "现货打底卖认购，暴涨最多收益封顶不穿仓。"
@@ -362,10 +362,10 @@
       "id": "m08_l02_q3",
       "scenario": "恐慌波动跳升时租金如何？",
       "options": [
-        "变便宜",
-        "变贵Vega推高保费",
-        "不变",
-        "归零"
+        "权利金大幅变便宜",
+        "Vega 效应推高隐含波动率与期权保费",
+        "价格不变保费不动",
+        "时间价值瞬间归零"
       ],
       "correct_index": 1,
       "explanation": "Vega使保费随恐慌上涨，卖方租金更肥。"
@@ -774,10 +774,10 @@
         "id": "m08_l02_q1",
         "scenario": "Sideways for a month, why do buyers lose?",
         "options": [
-          "Wrong direction",
+          "Spot price moved sharply against trade direction",
           "Theta time decay",
-          "Fees",
-          "Trading halt"
+          "Fixed broker exercise fees consumed the full stake",
+          "Temporary trading halts voided the option contract"
         ],
         "correct_index": 1,
         "explanation": "Time value drains daily; buyers bleed even sideways."
@@ -786,10 +786,10 @@
         "id": "m08_l02_q2",
         "scenario": "What is the prerequisite for covered rent?",
         "options": [
-          "Naked selling",
-          "Hold stock, fully covered",
-          "Borrow money",
-          "Chase rallies"
+          "Write naked calls",
+          "Hold full underlying stock shares",
+          "Use margin debt to multiply short contract count",
+          "Chase rallying shares on margin before writing puts"
         ],
         "correct_index": 1,
         "explanation": "Stock-backed call selling caps gains in rallies, never blows up."
@@ -798,10 +798,10 @@
         "id": "m08_l02_q3",
         "scenario": "Panic volatility jumps; what happens to rent?",
         "options": [
-          "Gets cheaper",
-          "Gets dearer as Vega lifts premium",
-          "Unchanged",
-          "Goes to zero"
+          "Premiums turn cheaper",
+          "Vega pushes implied volatility and premiums higher",
+          "Premiums stay frozen",
+          "Time value hits zero"
         ],
         "correct_index": 1,
         "explanation": "Vega lifts premium with panic; seller rent gets fatter."

@@ -338,10 +338,10 @@
       "id": "m10_l03_q1",
       "scenario": "百元股十转十派十元，除权价约多少？",
       "options": [
-        "一百元",
-        "九十元",
-        "四十九点五元",
-        "五十元整"
+        "送转只是拆分股数并不改变每股名义价仍百元",
+        "扣除每股十元现金分红后除权价约为九十元",
+        "约 49.5 元",
+        "按十转十简单对半切分除权价恰好五十元整"
       ],
       "correct_index": 2,
       "explanation": "一百减一再除以二，等于四十九点五元。"
@@ -350,10 +350,10 @@
       "id": "m10_l03_q2",
       "scenario": "生成交易信号该用哪种价格？",
       "options": [
-        "不复权",
-        "前复权",
-        "原始价",
-        "最高价"
+        "不复权原始价",
+        "前复权（或因果点时复权）",
+        "剔除涨跌停限制后的交易所撮合原始均价",
+        "仅取每个交易日盘中最高价以平滑跳空"
       ],
       "correct_index": 1,
       "explanation": "前复权以今日价为锚，信号与盘口对齐。"
@@ -362,10 +362,10 @@
       "id": "m10_l03_q3",
       "scenario": "测二十年分红再投资收益用哪种？",
       "options": [
-        "前复权",
-        "不复权",
-        "后复权",
-        "昨收价"
+        "基准前复权价格",
+        "不复权原始收盘价",
+        "保留股息再投资复利路径的后复权价",
+        "昨日收盘拼接序列"
       ],
       "correct_index": 2,
       "explanation": "后复权向上累乘，含分红再投资复利。"
@@ -765,10 +765,10 @@
         "id": "m10_l03_q1",
         "scenario": "100-yuan stock, ten-for-ten plus 1 yuan dividend: ex-rights price?",
         "options": [
-          "100 yuan",
-          "90 yuan",
-          "49.5 yuan",
-          "Exactly 50 yuan"
+          "Stock splits never alter nominal share price (~100)",
+          "Subtracting 10 dividend leaves roughly 90 per share",
+          "~49.5 CNY",
+          "Halving for a 10-for-10 bonus yields exactly 50"
         ],
         "correct_index": 2,
         "explanation": "100 minus 1, divided by 2, equals 49.5."
@@ -777,10 +777,10 @@
         "id": "m10_l03_q2",
         "scenario": "Which prices should generate trading signals?",
         "options": [
-          "Unadjusted",
-          "Latest-anchored adjusted",
-          "Raw price",
-          "Highest price"
+          "Raw unadjusted prices",
+          "Forward-adjusted or causal PIT prices",
+          "Unfiltered exchange auction midpoint excluding limit sessions",
+          "Daily intraday highs only to smooth opening gaps"
         ],
         "correct_index": 1,
         "explanation": "Latest-anchored adjustment aligns historical signals with today's price scale."
@@ -789,10 +789,10 @@
         "id": "m10_l03_q3",
         "scenario": "Twenty years of reinvested dividends: use which?",
         "options": [
-          "Latest-anchored adjustment",
-          "Unadjusted",
-          "Earliest-anchored adjustment",
-          "Yesterday close"
+          "Forward-adjusted prices",
+          "Raw unadjusted close",
+          "Backward-adjusted prices capturing total dividend return",
+          "Previous-close chain"
         ],
         "correct_index": 2,
         "explanation": "Earliest-anchored adjustment compounds reinvested dividends forward from the start."
