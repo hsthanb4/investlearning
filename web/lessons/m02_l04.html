@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Market Impact Cost &amp; Almgren-Chriss Optimal Execution | 交易冲击成本与拆单算法 | InvestLearning</title>
   <meta name="description" content="Market Impact Cost &amp; Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Market Microstructure &amp; Order Flow: Separates permanent information leakage from temporary…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m02_l04.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m02_l04.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m02_l04.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m02_l04.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m02_l04">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m02_l04">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m02_l04?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m02_l04">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Market Impact Cost &amp; Almgren-Chriss Optimal Execution | 交易冲击成本与拆单算法 | InvestLearning">
   <meta property="og:description" content="Market Impact Cost &amp; Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Market Microstructure &amp; Order Flow: Separates permanent information leakage from temporary…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m02_l04.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m02_l04">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="Market Impact Cost &amp; Almgren-Chriss Optimal Execution — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Market Impact Cost & Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Module 02 Lesson 04", "description": "Market Impact Cost & Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Market Microstructure & Order Flow: Separates permanent information leakage from temporary…", "url": "https://invest.payai.win/lessons/m02_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Decompose large-order execution cost into permanent information impact and temporary liquidity depletion under the Almgren-Chriss framework.", "Mastery Standard: Apply intraday volume-curve order slicing (TWAP/VWAP) and strict no-averaging-down rules to minimize execution shortfall.", "核心内容：掌握大额订单执行中永久冲击（信息泄露）与临时冲击（流动性吃空）的正交物理分解。", "掌握标准：严格践行“浮亏绝不加仓”的风控契约；掌握基于日内 U 型成交量曲线的智能分拆委托法则，将单笔执行滑点损耗降至最低。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 02: Market Microstructure & Order Flow", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Market Impact Cost & Almgren-Chriss Optimal Execution", "item": "https://invest.payai.win/lessons/m02_l04.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么散户如果按市价单全仓买入小市值股票，瞬间产生的滑点可能直接吃掉全年的策略预期收益？请从微观订单簿深度有限性与平方根冲击法则（Square-Root Law: I ∝ σ √(Q / V)）推导。", "acceptedAnswer": {"@type": "Answer", "text": "[平方根冲击法则与深度非线性损耗] ： [1. 平方根定律经验公理] ：学术界与工业界量化实证普遍证实，大单交易产生的总价格冲击与交易量占日均成交量（ADV）的比例满足普适的平方根法则： I = Y \\cdot \\sigma \\cdot \\sqrt{\\frac{Q}{V}} 其中 $Q$ 为本次订单规模，$V$ 为日均成交量 ADV，$\\sigma$ 为股票日波动率，$Y$ 为常数（通常约在 0.5~0.7 之间）。 [2. 小市值微观盘口的深度极度脆弱] ：小市值股票（如微盘股）日均成交额极低，订单簿每一档的可用流动性仅有数万元至十数万元。当交易者以市价单打入百万级资金时，$Q/V$ 比值极大；同时微盘股固有年化波动率…"}}, {"@type": "Question", "name": "区分 TWAP（时间加权均价）与 VWAP（成交量加权均价）算法在实际算法交易（Execution Algo）中的优缺点与适用场景。在开盘与收盘存在“日内 U 型成交量微笑曲线”（Intraday Volume Smile）时，盲目使用 TWAP 会遭受怎样的非线性滑点惩罚？", "acceptedAnswer": {"@type": "Answer", "text": "[算法执行边界与日内微笑曲面适配] ： [1. TWAP 算法特征与缺陷] ：TWAP 将母单等额切割并均匀分布在固定的时间切片上。其理论优势在于能使二次凸性的临时冲击平方和达到最小；但其致命缺陷在于完全脱离了市场的实际流动性节律。 [2. 日内 U 型成交量微笑曲线] ：全市场股票在交易时间内呈现显著的“两头高、中间低”成交量分布（开盘 09:30~10:00 消化夜间隔夜信息，成交量占全天 25%~30%；午盘 13:00~14:00 极度清淡；尾盘 14:30~15:00 机构调仓再次放量）。 [3. 盲目套用 TWAP 的非线性滑点惩罚] ：若在流动性清淡的午盘时段依然强行执行与开盘相同规模的固定子单…"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Market Impact Cost & Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Module 02 Lesson 04", "description": "Market Impact Cost & Almgren-Chriss Optimal Execution (交易冲击成本与拆单算法) — Market Microstructure & Order Flow: Separates permanent information leakage from temporary…", "url": "https://invest.payai.win/lessons/m02_l04", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Decompose large-order execution cost into permanent information impact and temporary liquidity depletion under the Almgren-Chriss framework.", "Mastery Standard: Apply intraday volume-curve order slicing (TWAP/VWAP) and strict no-averaging-down rules to minimize execution shortfall.", "核心内容：掌握大额订单执行中永久冲击（信息泄露）与临时冲击（流动性吃空）的正交物理分解。", "掌握标准：严格践行“浮亏绝不加仓”的风控契约；掌握基于日内 U 型成交量曲线的智能分拆委托法则，将单笔执行滑点损耗降至最低。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 02: Market Microstructure & Order Flow", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Market Impact Cost & Almgren-Chriss Optimal Execution", "item": "https://invest.payai.win/lessons/m02_l04"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么散户如果按市价单全仓买入小市值股票，瞬间产生的滑点可能直接吃掉全年的策略预期收益？请从微观订单簿深度有限性与平方根冲击法则（Square-Root Law: I ∝ σ √(Q / V)）推导。", "acceptedAnswer": {"@type": "Answer", "text": "[平方根冲击法则与深度非线性损耗] ： [1. 平方根定律经验公理] ：学术界与工业界量化实证普遍证实，大单交易产生的总价格冲击与交易量占日均成交量（ADV）的比例满足普适的平方根法则： I = Y \\cdot \\sigma \\cdot \\sqrt{\\frac{Q}{V}} 其中 $Q$ 为本次订单规模，$V$ 为日均成交量 ADV，$\\sigma$ 为股票日波动率，$Y$ 为常数（通常约在 0.5~0.7 之间）。 [2. 小市值微观盘口的深度极度脆弱] ：小市值股票（如微盘股）日均成交额极低，订单簿每一档的可用流动性仅有数万元至十数万元。当交易者以市价单打入百万级资金时，$Q/V$ 比值极大；同时微盘股固有年化波动率…"}}, {"@type": "Question", "name": "区分 TWAP（时间加权均价）与 VWAP（成交量加权均价）算法在实际算法交易（Execution Algo）中的优缺点与适用场景。在开盘与收盘存在“日内 U 型成交量微笑曲线”（Intraday Volume Smile）时，盲目使用 TWAP 会遭受怎样的非线性滑点惩罚？", "acceptedAnswer": {"@type": "Answer", "text": "[算法执行边界与日内微笑曲面适配] ： [1. TWAP 算法特征与缺陷] ：TWAP 将母单等额切割并均匀分布在固定的时间切片上。其理论优势在于能使二次凸性的临时冲击平方和达到最小；但其致命缺陷在于完全脱离了市场的实际流动性节律。 [2. 日内 U 型成交量微笑曲线] ：全市场股票在交易时间内呈现显著的“两头高、中间低”成交量分布（开盘 09:30~10:00 消化夜间隔夜信息，成交量占全天 25%~30%；午盘 13:00~14:00 极度清淡；尾盘 14:30~15:00 机构调仓再次放量）。 [3. 盲目套用 TWAP 的非线性滑点惩罚] ：若在流动性清淡的午盘时段依然强行执行与开盘相同规模的固定子单…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -82,7 +82,6 @@
       <p class="i18n-zh-only"><strong>课程脉络：</strong>上一课（L03）证明了大额订单流会显著推升价格，那么当我们自己建仓或平仓时，如何避免推高自己的买入成本？本课推导 Almgren-Chriss 最优拆单与散户正金字塔分批建仓法则；除了盘中匿名订单流，下一课（L05）将穿透盘后公开的席位底牌。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m02_l04" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

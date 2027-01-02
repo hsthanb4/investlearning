@@ -332,10 +332,10 @@
       "id": "m06_l04_q1",
       "scenario": "VaR最大的盲区是什么？",
       "options": [
-        "算太慢",
-        "不报门槛外亏多深",
-        "太保守",
-        "不用数据"
+        "计算耗时太长",
+        "只报门槛不揭示穿透后的平均深亏",
+        "估计过于保守",
+        "不依赖历史数据"
       ],
       "correct_index": 1,
       "explanation": "VaR只报门槛，CVaR报极端平均深度。"
@@ -344,10 +344,10 @@
       "id": "m06_l04_q2",
       "scenario": "真实市场收益分布是？",
       "options": [
-        "正态薄尾",
-        "肥尾幂律",
-        "均匀分布",
-        "无尾部"
+        "严格服从对称且尾部衰减极快的正态分布",
+        "肥尾偏态分布",
+        "在上下涨跌停之间呈完全平直均匀分布",
+        "受央行托底影响几乎不存在极端左尾"
       ],
       "correct_index": 1,
       "explanation": "极端暴跌远比正态假设频繁。"
@@ -356,10 +356,10 @@
       "id": "m06_l04_q3",
       "scenario": "回撤触熔断线应如何？",
       "options": [
-        "等反弹",
-        "机械降仓",
-        "加仓摊平",
-        "关掉软件"
+        "等待超跌反弹",
+        "按预设回撤阶梯机械降仓",
+        "趁恐慌回撤加大买入力度以摊低整体成本",
+        "暂时关闭账户净值显示以缓解心理焦虑"
       ],
       "correct_index": 1,
       "explanation": "熔断无条件执行，阻断穿仓。"
@@ -753,10 +753,10 @@
         "id": "m06_l04_q1",
         "scenario": "What is the single biggest blind spot of standard Value at Risk (VaR)?",
         "options": [
-          "Slow computation",
-          "No depth beyond threshold",
-          "Too conservative",
-          "Uses no data"
+          "Runs too slowly",
+          "Ignores average tail severity beyond the cutoff",
+          "Way too conservative",
+          "Skips market data"
         ],
         "correct_index": 1,
         "explanation": "VaR reports thresholds; CVaR reports average extreme depth."
@@ -765,10 +765,10 @@
         "id": "m06_l04_q2",
         "scenario": "How do real-world market return distributions differ from a normal bell curve?",
         "options": [
-          "Normal thin tails",
-          "Fat-tailed power law",
-          "Uniform distribution",
-          "No tails"
+          "Symmetric thin-tailed normal distribution across regimes",
+          "Fat-tailed skewed distribution",
+          "Flat uniform distribution bounded by daily limits",
+          "Zero extreme left tail thanks to policy backstops"
         ],
         "correct_index": 1,
         "explanation": "Extreme crashes occur far more often than normal assumptions allow."
@@ -777,10 +777,10 @@
         "id": "m06_l04_q3",
         "scenario": "Portfolio drawdown breaches your circuit-breaker threshold. What must happen immediately?",
         "options": [
-          "Wait for rebound",
-          "Mechanical de-risking",
-          "Add to average down",
-          "Close the software"
+          "Wait for a bounce",
+          "Cut exposure mechanically by drawdown tier",
+          "Add into the drawdown to average down entry cost",
+          "Stop checking account equity to reduce emotional stress"
         ],
         "correct_index": 1,
         "explanation": "Breakers execute unconditionally, blocking wipeout."

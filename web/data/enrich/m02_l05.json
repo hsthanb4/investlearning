@@ -336,10 +336,10 @@
       "id": "m02_l05_q1",
       "scenario": "买入前五四家机构专用净买超亿，信号偏向？",
       "options": [
-        "接盘陷阱",
-        "基本面背书偏多",
-        "必跌",
-        "无意义"
+        "高位派发陷阱",
+        "基本面与机构共识偏多",
+        "次日必然遭遇获利盘抛压低开大跌",
+        "龙虎榜席位完全随机不具任何意义"
       ],
       "correct_index": 1,
       "explanation": "机构合力往往意味着拐点获长线资金认可。"
@@ -348,10 +348,10 @@
       "id": "m02_l05_q2",
       "scenario": "散户席位霸榜买入且游资卖出，次日风险是？",
       "options": [
-        "继续涨停",
-        "核按钮低开杀跌",
-        "横盘",
-        "分红"
+        "继续缩量涨停",
+        "次日核按钮低开与筹码踩踏风险",
+        "高位长期横盘",
+        "推出高送转分红"
       ],
       "correct_index": 1,
       "explanation": "游资金蝉脱壳，散户接盘后次日抛压集中。"
@@ -360,10 +360,10 @@
       "id": "m02_l05_q3",
       "scenario": "龙虎榜最该穿透看的是什么？",
       "options": [
-        "涨幅大小",
-        "席位身份属性",
-        "股票名字",
-        "热搜排名"
+        "当日龙虎榜榜单上个股的绝对涨跌幅排名",
+        "席位资金身份属性",
+        "上榜股票所属热门概念与简称辨识度",
+        "社交平台与行情软件当日热搜人气榜"
       ],
       "correct_index": 1,
       "explanation": "筹码交给谁决定次日溢价还是杀跌。"
@@ -761,10 +761,10 @@
         "id": "m02_l05_q1",
         "scenario": "Four institutional seats in the top five net-buy over 100 million. The signal leans?",
         "options": [
-          "Bag-holding trap",
-          "Bullish fundamental endorsement",
-          "Guaranteed fall",
-          "Meaningless"
+          "Distribution trap",
+          "Institutional conviction bias",
+          "Next-day profit-taking guarantees a sharp gap-down drop",
+          "Broker seat rankings are noise with zero signal"
         ],
         "correct_index": 1,
         "explanation": "Institutions buying together often mean a turning point won long-term money's approval."
@@ -774,9 +774,9 @@
         "scenario": "Retail seats dominate buying while hot money sells. Tomorrow's risk is?",
         "options": [
           "Another limit-up",
-          "Gap-down dump selling",
-          "Sideways chop",
-          "A dividend"
+          "Next-day gap-down flush and retail stampede risk",
+          "Flat consolidation",
+          "Bonus dividend news"
         ],
         "correct_index": 1,
         "explanation": "Hot money escaped cleanly; retail bag-holders face concentrated selling tomorrow."
@@ -785,10 +785,10 @@
         "id": "m02_l05_q3",
         "scenario": "What matters most to penetrate in the list?",
         "options": [
-          "Size of the gain",
-          "Seat identity",
-          "The stock's name",
-          "Trending rank"
+          "Absolute daily percentage gain rank on the board",
+          "Seat participant identity",
+          "Theme popularity and stock name recognition among traders",
+          "Intraday social-media trending score on trading apps"
         ],
         "correct_index": 1,
         "explanation": "Who received the chips decides tomorrow's premium or dump."

@@ -336,10 +336,10 @@
       "id": "m02_l03_q1",
       "scenario": "OFI持续为正且撤单率低，下一跳更可能？",
       "options": [
-        "向下跳",
-        "向上跳",
-        "纹丝不动",
-        "直接跌停"
+        "下一跳向下跌破",
+        "下一跳向上概率更高",
+        "盘口多空抵消后价格必然纹丝不动",
+        "买盘失衡引发流动性抽离直接跌停"
       ],
       "correct_index": 1,
       "explanation": "净买通量推高价格，真实扫盘时上跳概率大增。"
@@ -348,10 +348,10 @@
       "id": "m02_l03_q2",
       "scenario": "巨额静态托单但净订单流为负，应如何看？",
       "options": [
-        "主力护盘放心买",
-        "疑似诱多谨慎",
-        "必涨信号",
-        "流动性极好"
+        "主力护盘可放心买",
+        "疑似静态诱多托单须保持警惕",
+        "底部反转拉升信号",
+        "盘口真实深度极佳"
       ],
       "correct_index": 1,
       "explanation": "静态挂单可撤，净通量为负说明卖压占优。"
@@ -360,10 +360,10 @@
       "id": "m02_l03_q3",
       "scenario": "传统均线指标的致命死穴是什么？",
       "options": [
-        "太复杂",
+        "计算公式过于复杂导致普通投资者难掌握",
         "基于收盘价必然滞后",
-        "颜色难看",
-        "需要付费"
+        "多条周期均线叠加使走势图过于杂乱",
+        "需要昂贵机构终端付费订阅才能计算"
       ],
       "correct_index": 1,
       "explanation": "指标算完价格已走完，跟进容易高位接盘。"
@@ -761,10 +761,10 @@
         "id": "m02_l03_q1",
         "scenario": "OFI stays positive and cancellation rates stay low. The next jump is most likely?",
         "options": [
-          "Down",
-          "Up",
-          "No move at all",
-          "Straight to limit-down"
+          "Moves downward",
+          "Next tick skews upward",
+          "Balanced quotes guarantee the price stays completely flat",
+          "Order imbalance triggers instant liquidity freeze and drop"
         ],
         "correct_index": 1,
         "explanation": "Net buying flux pushes price up; real sweeps sharply raise jump odds."
@@ -773,10 +773,10 @@
         "id": "m02_l03_q2",
         "scenario": "A giant static support wall, but net order flow is negative. How do you read it?",
         "options": [
-          "Institutions are defending; buy safely",
-          "Suspected bait; stay cautious",
-          "A guaranteed rally signal",
-          "Excellent liquidity"
+          "Safe institutional floor",
+          "Likely static bait wall requiring strict caution",
+          "Confirmed rally bottom",
+          "Deep genuine liquidity"
         ],
         "correct_index": 1,
         "explanation": "Static size can cancel; negative net flux means sell pressure dominates."
@@ -785,10 +785,10 @@
         "id": "m02_l03_q3",
         "scenario": "What is the fatal flaw of classic moving-average indicators?",
         "options": [
-          "Too complicated",
-          "Built on closes, so they must lag",
-          "Ugly colors",
-          "They cost money"
+          "The formula is too complex for individual traders",
+          "Built on closes; lags",
+          "Multiple moving lines clutter price charts visually",
+          "Requires expensive institutional terminal licenses to compute"
         ],
         "correct_index": 1,
         "explanation": "By the time the indicator computes, price has moved; followers buy the top."

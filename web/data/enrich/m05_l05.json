@@ -239,9 +239,9 @@
             "style": "barbell",
             "label": "离场保留小仓观察",
             "detail": "按纪律清出大半权益仓位避险，仅留极小观察仓确认趋势是否假破位。",
-            "return_pct": 3.0,
-            "drawdown_pct": 4.0,
-            "feedback": "先避雨，等天晴再战。"
+            "return_pct": -2.4,
+            "drawdown_pct": 4.5,
+            "feedback": "破 200 日线迅速降仓并保留小仓观察，因信号切换滞后承担了 -2.4% 摩擦亏损，但成功躲开了随后 -35% 主跌浪。"
           },
           {
             "id": "C",
@@ -338,10 +338,10 @@
       "id": "m05_l05_q1",
       "scenario": "大盘跌破200日线怎么办？",
       "options": [
-        "加仓",
-        "清仓切国债",
-        "抄底",
-        "死扛"
+        "回调逆势加仓",
+        "退出动量并切防御债/现金",
+        "趁领涨股大跌 15% 时分批抄底博反弹",
+        "动量策略须忍受回撤直接死扛等趋势回"
       ],
       "correct_index": 1,
       "explanation": "时序过滤亮红灯无条件离场。"
@@ -350,10 +350,10 @@
       "id": "m05_l05_q2",
       "scenario": "截面动量为何剔除近1月？",
       "options": [
-        "偷懒",
-        "避短期反转噪音",
-        "好看",
-        "没区别"
+        "减少清洗工作量",
+        "剔除短期过度反应引发的反转噪音",
+        "让回测图更顺滑",
+        "对收益毫无影响"
       ],
       "correct_index": 1,
       "explanation": "12-1口径剔除微观反转。"
@@ -362,10 +362,10 @@
       "id": "m05_l05_q3",
       "scenario": "多空动量策略为何在熊市急反弹时发生剧烈动量崩溃？",
       "options": [
-        "运气差",
-        "做空落后者遭急反弹暴轧",
-        "太分散",
-        "持仓成本低"
+        "纯属策略在熊市拐点运气不佳遇到随机波动",
+        "空头落后者遭轧空",
+        "组合持有股票数量过多导致风险过于分散",
+        "前期持仓成本太低导致止盈触发过于频繁"
       ],
       "correct_index": 1,
       "explanation": "熊市见底急反弹时，前期超跌落后者报复性飙升，剧烈挤压纯多空动量的空头腿。"
@@ -670,9 +670,9 @@
               "style": "barbell",
               "label": "Exit, keep a small watch position",
               "detail": "Move the bulk to Treasury safety and keep only a tiny watch position to monitor for a fast reclaim.",
-              "return_pct": 3.0,
-              "drawdown_pct": 4.0,
-              "feedback": "Shelter first, race again in sunshine.",
+              "return_pct": -2.4,
+              "drawdown_pct": 4.5,
+              "feedback": "Cutting exposure on the 200-day break incurred -2.4% lag loss, yet avoided the subsequent -35% momentum crash.",
               "bias_tag": "Asymmetric payoff"
             },
             {
@@ -774,10 +774,10 @@
         "id": "m05_l05_q1",
         "scenario": "The benchmark index breaks below its 200-day moving average. How does trend-following risk control respond?",
         "options": [
-          "Add more",
-          "Exit into Treasuries",
-          "Bottom-fish",
-          "Hold on"
+          "Buy the pullback",
+          "Exit momentum into bonds or cash",
+          "Bottom-fish former leaders after a 15% pullback",
+          "Endure full drawdowns unconditionally waiting for recovery"
         ],
         "correct_index": 1,
         "explanation": "The time-series filter flashes red; exit unconditionally."
@@ -786,10 +786,10 @@
         "id": "m05_l05_q2",
         "scenario": "Why skip the latest month in cross-sectional momentum?",
         "options": [
-          "Laziness",
-          "Avoid short-term reversal noise",
-          "Looks better",
-          "No difference"
+          "Saves coding effort",
+          "Avoid short-term reversal noise from recent overreaction",
+          "Smoother backtest charts",
+          "No return difference"
         ],
         "correct_index": 1,
         "explanation": "The 12-1 basis strips micro reversal noise."
@@ -798,10 +798,10 @@
         "id": "m05_l05_q3",
         "scenario": "Why do long-short momentum strategies suffer violent crashes in bear-market rebounds?",
         "options": [
-          "Bad luck",
-          "Beaten-down losers surge and squeeze the short leg",
-          "Too diversified",
-          "Low trading fees"
+          "Pure random bad luck during bear-market turns",
+          "Short losers squeeze hard",
+          "Holding too many stocks over-diversifies returns",
+          "Low entry basis triggers premature profit stops"
         ],
         "correct_index": 1,
         "explanation": "In sharp post-crash rebounds (like spring 2009), oversold losers skyrocket and violently squeeze the short leg of WML momentum."

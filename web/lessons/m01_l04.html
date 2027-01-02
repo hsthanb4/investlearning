@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FX Mechanics, Interest Rate Differentials &amp; Capital Flows | 汇率机制与跨境资本流动 | InvestLearning</title>
   <meta name="description" content="FX Mechanics, Interest Rate Differentials &amp; Capital Flows (汇率机制与跨境资本流动) — Macroeconomics &amp; Liquidity Cycles: Derives Covered Interest Parity (CIP) via FX swaps…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m01_l04.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m01_l04.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m01_l04.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m01_l04.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m01_l04">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m01_l04">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m01_l04?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m01_l04">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="FX Mechanics, Interest Rate Differentials &amp; Capital Flows | 汇率机制与跨境资本流动 | InvestLearning">
   <meta property="og:description" content="FX Mechanics, Interest Rate Differentials &amp; Capital Flows (汇率机制与跨境资本流动) — Macroeconomics &amp; Liquidity Cycles: Derives Covered Interest Parity (CIP) via FX swaps…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m01_l04.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m01_l04">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="FX Mechanics, Interest Rate Differentials &amp; Capital Flows — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "FX Mechanics, Interest Rate Differentials & Capital Flows (汇率机制与跨境资本流动) — Module 01 Lesson 04", "description": "FX Mechanics, Interest Rate Differentials & Capital Flows (汇率机制与跨境资本流动) — Macroeconomics & Liquidity Cycles: Derives Covered Interest Parity (CIP) via FX swaps…", "url": "https://invest.payai.win/lessons/m01_l04.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the Covered Interest Parity (CIP) no-arbitrage condition and cross-currency basis transmission into offshore equity flows.", "Mastery Standard: Quantify foreign-outflow valuation compression during sharp FX depreciation regimes and rotate systematically toward domestic high-dividend defensive assets.", "核心内容：推导外汇掉期抛补利率平价（CIP）无套利均衡条件。", "掌握标准：能够定量测算汇率快速贬值期外资核心资产的折价幅度，并熟练切换至低外资占比的内循环高股息防御板块（如长江电力、煤炭等红利资产）。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 01: Macroeconomics & Liquidity Cycles", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "FX Mechanics, Interest Rate Differentials & Capital Flows", "item": "https://invest.payai.win/lessons/m01_l04.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么人民币汇率快速贬值（如 USD/CNH 向上突破关键心理关口 7.20 / 7.30）时，往往伴随着北向资金（陆股通）的巨额净流出和 A 股核心资产的剧烈估值踩踏？请从外币净值结算、外汇风险敞口对冲成本（FX Hedging Cost）以及海外多资产基金的主动降仓规则推导。", "acceptedAnswer": {"@type": "Answer", "text": "[外币净值结算与对冲成本约束链] ： [1. 外币 NAV 核算的汇兑损失] ：绝大多数全球配置型主权财富基金、海外养老金与 ETF（如跟踪 MSCI 中国指数的海外产品）的基准核算币种为美元。当 USD/CNH 汇率快速贬值时，即便 A 股以人民币计价的股价持平，换算成美元净值直接产生汇兑账面亏损。 [2. 远期锁汇对冲成本过高] ：中美利差深度倒挂使得离岸人民币买入远期汇率贴水严重。海外基金若在离岸外汇衍生品市场进行完全对冲（FX Hedging），其对冲成本年化高达 3%~5%，直接吃光权益投资的所有预期超额 Alpha，导致基金经理放弃对冲、选择直接抛售现货减仓。 [3. VaR 风险预算超限引发被动去杠杆]…"}}, {"@type": "Question", "name": "什么是跨国套利交易（Carry Trade）？2024年8月初“日元套息交易大崩溃”（Yen Carry Trade Unwind）为什么会在短短几天内引发日经225单日暴跌12%、美股七巨头重挫和全球恐慌指数 VIX 飙升至 65？", "acceptedAnswer": {"@type": "Answer", "text": "[跨国低息借贷加杠杆与去杠杆螺旋] ： [1. 套息交易物理架构] ：过去多年日本央行实施极度宽松的零/负利率政策，全球对冲基金借入几乎零息成本的日元（JPY），并在即期市场卖出日元换成美元，加杠杆配置美股高流动性科技巨头（如英伟达、微软）或墨西哥比索等高息资产，赚取息差与资产资本利得双重收益。 [2. 双重触发点引爆平仓] ：2024年7月底，日本央行出人意料宣布加息至 0.25% 并计划削减购债规模；与此同时美国公布疲软的 7 月非农就业数据引发衰退恐慌，美债收益率骤降，日美利差瞬间大幅收窄。 [3. 日元急剧升值的逼仓踩踏] ：借入日元的套息盘面临严重的借贷本金偿付亏损（日元对美元从 161 快速升值至 141，升幅超 12…"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "FX Mechanics, Interest Rate Differentials & Capital Flows (汇率机制与跨境资本流动) — Module 01 Lesson 04", "description": "FX Mechanics, Interest Rate Differentials & Capital Flows (汇率机制与跨境资本流动) — Macroeconomics & Liquidity Cycles: Derives Covered Interest Parity (CIP) via FX swaps…", "url": "https://invest.payai.win/lessons/m01_l04", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Macroeconomics & Liquidity Cycles", "description": "Deconstructs central bank balance sheets, net liquidity transmission, yield-curve recession signals, inventory cycles, FX capital flows, and all-weather regime allocation.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the Covered Interest Parity (CIP) no-arbitrage condition and cross-currency basis transmission into offshore equity flows.", "Mastery Standard: Quantify foreign-outflow valuation compression during sharp FX depreciation regimes and rotate systematically toward domestic high-dividend defensive assets.", "核心内容：推导外汇掉期抛补利率平价（CIP）无套利均衡条件。", "掌握标准：能够定量测算汇率快速贬值期外资核心资产的折价幅度，并熟练切换至低外资占比的内循环高股息防御板块（如长江电力、煤炭等红利资产）。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 01: Macroeconomics & Liquidity Cycles", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "FX Mechanics, Interest Rate Differentials & Capital Flows", "item": "https://invest.payai.win/lessons/m01_l04"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么人民币汇率快速贬值（如 USD/CNH 向上突破关键心理关口 7.20 / 7.30）时，往往伴随着北向资金（陆股通）的巨额净流出和 A 股核心资产的剧烈估值踩踏？请从外币净值结算、外汇风险敞口对冲成本（FX Hedging Cost）以及海外多资产基金的主动降仓规则推导。", "acceptedAnswer": {"@type": "Answer", "text": "[外币 NAV 核算与抛补利率平价的真实方向] ： [1. 未对冲外资的汇兑折算亏损] ：绝大多数跟踪 MSCI 中国或新兴市场指数的海外公募/ETF 以美元计价且默认不做外汇对冲（Unhedged）。当 USD/CNH 走弱时，即便 A 股人民币股价持平，换算成美元净值仍直接产生账面亏损，引发海外持有人赎回。 [2. 抛补利率平价（CIRP）的真实对冲方向纠正] ：切勿把外汇对冲成本方向搞反！根据抛补利率平价 $F/S = (1+y_{\\text{CN}})/(1+y_{\\text{US}})$，当美元利率高于人民币利率（$y_{\\text{US}} > y_{\\text{CN}}$）时，美元基金持有人民币资产并通过远期卖出…"}}, {"@type": "Question", "name": "什么是跨国套利交易（Carry Trade）？2024年8月初“日元套息交易大崩溃”（Yen Carry Trade Unwind）为什么会在短短几天内引发日经225单日暴跌12%、美股七巨头重挫和全球恐慌指数 VIX 飙升至 65？", "acceptedAnswer": {"@type": "Answer", "text": "[跨国低息借贷加杠杆与去杠杆螺旋] ： [1. 套息交易物理架构] ：过去多年日本央行实施极度宽松的零/负利率政策，全球对冲基金借入几乎零息成本的日元（JPY），并在即期市场卖出日元换成美元，加杠杆配置美股高流动性科技巨头（如英伟达、微软）或墨西哥比索等高息资产，赚取息差与资产资本利得双重收益。 [2. 双重触发点引爆平仓] ：2024年7月底，日本央行出人意料宣布加息至 0.25% 并计划削减购债规模；与此同时美国公布疲软的 7 月非农就业数据引发衰退恐慌，美债收益率骤降，日美利差瞬间大幅收窄。 [3. 日元急剧升值的逼仓踩踏] ：借入日元的套息盘面临严重的借贷本金偿付亏损（日元对美元从 161 快速升值至 141，升幅超 12…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -82,7 +82,6 @@
       <p class="i18n-zh-only"><strong>课程脉络：</strong>在理解了国内宏观周期（L03）后，本课引入开放宏观视角，剖析美元指数与中美利差倒挂如何通过外汇掉期驱使外资（北向资金）进出并引发白马股踩踏；汇总前四课的货币、利率、周期与汇率维度后，下一课（L05）将合成终极的全天候宏观对冲策略。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m01_l04" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

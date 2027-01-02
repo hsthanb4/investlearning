@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Order Flow Imbalance (OFI) Short-Horizon Prediction | 订单流不平衡 (OFI) 预测 | InvestLearning</title>
   <meta name="description" content="Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure &amp; Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m02_l03.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m02_l03.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m02_l03.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m02_l03.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m02_l03">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m02_l03">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m02_l03?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m02_l03">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Order Flow Imbalance (OFI) Short-Horizon Prediction | 订单流不平衡 (OFI) 预测 | InvestLearning">
   <meta property="og:description" content="Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure &amp; Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m02_l03.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m02_l03">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="Order Flow Imbalance (OFI) Short-Horizon Prediction — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Module 02 Lesson 03", "description": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure & Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance…", "url": "https://invest.payai.win/lessons/m02_l03.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.", "Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.", "核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。", "掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 02: Market Microstructure & Order Flow", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction", "item": "https://invest.payai.win/lessons/m02_l03.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么 OFI 相比于单纯的“主动买入成交量减主动卖出成交量”（净主动买入额 Net Taker Volume），能够提供信噪比更高、更纯净的短期价格预测能力？请从做市商被动撤单与盘口新挂单事件的信息含量角度推导。", "acceptedAnswer": {"@type": "Answer", "text": "[被动挂撤单信息含量与状态完全捕捉] ： [1. Net Taker Volume 的信息截断] ：主动成交量（Net Taker Volume）仅记录了最终撮合落地的历史事实，而忽略了挂单簿供给侧的动态响应。如果一位知情大买家正在进场，敏锐的做市商会立刻在卖方撤单（减少卖盘供给）并在买方主动垫高买价挂单；在这个过程中，即使尚未发生大额主动撮合成交，价格向上的净压力已经形成。 [2. 撤单事件的隐蔽意图] ：被动撤单（Cancellation）蕴含着极其高浓度的私人信息。例如卖一档出现大规模撤单，通常意味着原本提供流动性的空头做市商认输出逃，上方阻力瞬间被抽空。单纯看主动成交量指标对此类“供给消失引发的暴涨”完全无知无觉，而…"}}, {"@type": "Question", "name": "为什么在实盘高频量化交易中，单步 OFI 对价格变化的解释力在毫秒至秒级极强（R^2 常常达到 50%~70%），但随着预测时间窗口拉长（如 5分钟、15分钟），其预测能力呈现指数级衰减？做市商如何利用 OFI 衰减半衰期设定库存管理风控？", "acceptedAnswer": {"@type": "Answer", "text": "[流动性补充动力学与库存半衰期控制] ： [1. 微观机械冲击的局部性] ：单步 OFI 衡量的是瞬时盘口供需失衡对盘口当前挂单深度的机械性消耗。在极短时间尺度（毫秒至 1~2 秒），由于外部补充挂单尚未到达交易所网络队列，盘口被迫发生确定性价格跳跃以吸纳冲击，因此瞬时线性解释力极高。 [2. 做市商回补与均值回归] ：在几秒钟之后，随着跨市场套利算法、统计套利模型与流动性提供者的新挂单迅速回填被吃穿的深度，盘口流动性重新充裕，甚至产生反向弹性均值回归（Mean Reversion）。原本的微观冲击被宏观大单与跨资产关联流稀释，OFI 的预测残差随时间呈指数级发散衰减。 [3. 做市商库存半衰期风控设定]…"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Module 02 Lesson 03", "description": "Order Flow Imbalance (OFI) Short-Horizon Prediction (订单流不平衡 (OFI) 预测) — Market Microstructure & Order Flow: Derives the Cont-Kukanov-Stoikov Order Flow Imbalance…", "url": "https://invest.payai.win/lessons/m02_l03", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Market Microstructure & Order Flow", "description": "Models limit order book matching, price-limit liquidity droughts, order flow imbalance (OFI), Almgren-Chriss market impact execution, and institutional seat flow diagnostics.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Derive the single-step Cont-Kukanov-Stoikov Order Flow Imbalance (OFI) state transition from best-bid and best-ask queue changes.", "Mastery Standard: Combine multi-level order depth with Micro-Price skew to filter false intraday traps and validate genuine volume-price breakouts.", "核心内容：推导 Cont-Kukanov-Stoikov 订单流不平衡（OFI）单步状态转移方程。", "掌握标准：能够结合多档挂单深度与微观价格倾向，在盘中短线变盘瞬间过滤 70% 以上的诱多诱空假动作，捕捉高胜率的量价异动信号。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 02: Market Microstructure & Order Flow", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Order Flow Imbalance (OFI) Short-Horizon Prediction", "item": "https://invest.payai.win/lessons/m02_l03"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么 OFI 相比于单纯的“主动买入成交量减主动卖出成交量”（净主动买入额 Net Taker Volume），能够提供信噪比更高、更纯净的短期价格预测能力？请从做市商被动撤单与盘口新挂单事件的信息含量角度推导。", "acceptedAnswer": {"@type": "Answer", "text": "[被动挂撤单信息含量与状态完全捕捉] ： [1. Net Taker Volume 的信息截断] ：主动成交量（Net Taker Volume）仅记录了最终撮合落地的历史事实，而忽略了挂单簿供给侧的动态响应。如果一位知情大买家正在进场，敏锐的做市商会立刻在卖方撤单（减少卖盘供给）并在买方主动垫高买价挂单；在这个过程中，即使尚未发生大额主动撮合成交，价格向上的净压力已经形成。 [2. 撤单事件的隐蔽意图] ：被动撤单（Cancellation）蕴含着极其高浓度的私人信息。例如卖一档出现大规模撤单，通常意味着原本提供流动性的空头做市商认输出逃，上方阻力瞬间被抽空。单纯看主动成交量指标对此类“供给消失引发的暴涨”完全无知无觉，而…"}}, {"@type": "Question", "name": "为什么在实盘高频量化交易中，单步 OFI 对价格变化的解释力在毫秒至秒级极强（R^2 常常达到 50%~70%），但随着预测时间窗口拉长（如 5分钟、15分钟），其预测能力呈现指数级衰减？做市商如何利用 OFI 衰减半衰期设定库存管理风控？", "acceptedAnswer": {"@type": "Answer", "text": "[流动性补充动力学与库存半衰期控制] ： [1. 微观机械冲击的局部性] ：单步 OFI 衡量的是瞬时盘口供需失衡对盘口当前挂单深度的机械性消耗。在极短时间尺度（毫秒至 1~2 秒），由于外部补充挂单尚未到达交易所网络队列，盘口被迫发生确定性价格跳跃以吸纳冲击，因此瞬时线性解释力极高。 [2. 做市商回补与均值回归] ：在几秒钟之后，随着跨市场套利算法、统计套利模型与流动性提供者的新挂单迅速回填被吃穿的深度，盘口流动性重新充裕，甚至产生反向弹性均值回归（Mean Reversion）。原本的微观冲击被宏观大单与跨资产关联流稀释，OFI 的预测残差随时间呈指数级发散衰减。 [3. 做市商库存半衰期风控设定]…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -82,7 +82,6 @@
       <p class="i18n-zh-only"><strong>课程脉络：</strong>前两课掌握了盘口静态结构与制度边界，本课进入动态博弈——如何通过买一卖一挂单量的净变化（订单流不平衡 OFI）与内外盘差额，识破主力托单诱多并预判价格跳跃；看懂盘口吞吐后，下一课（L04）将解决我们自己下单时如何减少冲击成本。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m02_l03" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

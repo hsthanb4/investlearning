@@ -7,6 +7,31 @@
   "use strict";
 
   const STORAGE_KEY = "investlearning_a9_dojo_v1";
+  const ENRICH_CACHE_V = "20270101_v261";
+  const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+  function hashString32(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function seededPermute(length, seedStr) {
+    const idxs = Array.from({ length }, (_, i) => i);
+    let state = hashString32(seedStr) || 1;
+    for (let i = idxs.length - 1; i > 0; i -= 1) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const j = state % (i + 1);
+      const tmp = idxs[i];
+      idxs[i] = idxs[j];
+      idxs[j] = tmp;
+    }
+    return idxs;
+  }
   const M01_CATALOG = [
     { id: "m01_l01", num: "L01", modIdx: 0, lIdx: 0, title_zh: "央行资产负债表与净流动性", title_en: "Central Bank Balance Sheet & Net Liquidity", hasVideo: true },
     { id: "m01_l02", num: "L02", modIdx: 0, lIdx: 1, title_zh: "国债收益率曲线与利差倒挂", title_en: "Treasury Yield Curve & Spread Inversions", hasVideo: false },
@@ -153,7 +178,7 @@
     async loadManifest(basePrefix = "") {
       if (this._manifestSet) return this._manifestSet;
       if (!this._manifestPromise) {
-        this._manifestPromise = fetch(`${basePrefix}data/enrich/index.json`)
+        this._manifestPromise = fetch(`${basePrefix}data/enrich/index.json?v=${ENRICH_CACHE_V}`)
           .then((r) => (r.ok ? r.json() : { lessons: [] }))
           .then((d) => {
             this._manifestSet = new Set(Array.isArray(d.lessons) ? d.lessons : []);
@@ -175,7 +200,7 @@
         return null;
       }
       try {
-        const res = await fetch(`${basePrefix}data/enrich/${lessonId}.json`);
+        const res = await fetch(`${basePrefix}data/enrich/${lessonId}.json?v=${ENRICH_CACHE_V}`);
         if (!res.ok) return null;
         const doc = await res.json();
         this._enrichCache.set(lessonId, doc);
@@ -183,6 +208,23 @@
       } catch {
         return null;
       }
+    }
+
+    getShuffledQuizOptions(lessonId, qIdx, options) {
+      const list = Array.isArray(options) ? options : [];
+      const order = seededPermute(list.length, `${lessonId || "lesson"}::quiz::${Number(qIdx) || 0}`);
+      return order.map((origIdx, displayIdx) => ({
+        text: String(list[origIdx] ?? "").replace(/^[A-F][\.、:：\)]\s*/, ""),
+        origIdx,
+        displayIdx,
+        displayLetter: OPTION_LETTERS[displayIdx] || String(displayIdx + 1),
+      }));
+    }
+
+    getShuffledCaseChoices(lessonId, roundIdx, choices) {
+      const list = Array.isArray(choices) ? choices : [];
+      const order = seededPermute(list.length, `${lessonId || "lesson"}::case::${Number(roundIdx) || 0}`);
+      return order.map((origIdx) => list[origIdx]);
     }
 
     isLessonCleared(lessonId) {
@@ -1127,15 +1169,16 @@
           )
           .join("");
 
-        const choicesHtml = rnd.choices
-          .map((ch, idx) => {
+        const presentedChoices = this.getShuffledCaseChoices(lid, rt.roundIdx, rnd.choices);
+        const choicesHtml = presentedChoices
+          .map((ch, displayIdx) => {
             const isPicked = chosenChoice && chosenChoice.id === ch.id;
             const cleanLabel = String(ch.label || "").trim();
             const cleanDetail = String(ch.detail || "").trim();
             const showDetail = Boolean(cleanDetail && cleanDetail !== cleanLabel);
             return `
-            <button type="button" class="dojo-choice-btn ${isPicked ? "is-selected" : ""}" data-choice-idx="${idx}" ${rt.awaitingNext ? "disabled" : ""}>
-              <div class="dojo-sec-num">${t("决策 ", "Option ")}${esc(ch.id)}</div>
+            <button type="button" class="dojo-choice-btn ${isPicked ? "is-selected" : ""}" data-choice-id="${esc(ch.id)}" ${rt.awaitingNext ? "disabled" : ""}>
+              <div class="dojo-sec-num">${t("方案 ", "Option ")}${displayIdx + 1}</div>
               <div class="dojo-choice-title">${esc(cleanLabel)}</div>
               ${showDetail ? `<div class="dojo-choice-detail">${esc(cleanDetail)}</div>` : ""}
             </button>`;
@@ -1257,12 +1300,12 @@
         ${bodyHtml}
       `;
 
-      mountEl.querySelectorAll("[data-choice-idx]").forEach((btn) => {
+      mountEl.querySelectorAll("[data-choice-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (rt.awaitingNext || rt.finished) return;
-          const idx = Number(btn.getAttribute("data-choice-idx"));
+          const choiceId = btn.getAttribute("data-choice-id");
           const rnd = pc.rounds[rt.roundIdx];
-          const ch = rnd.choices[idx];
+          const ch = rnd.choices.find((c) => String(c.id) === String(choiceId));
           if (!ch) return;
 
           const prevCap = rt.capital;
@@ -1391,14 +1434,14 @@
                 <div class="dojo-quiz-item" data-quiz-q="${qIdx}">
                   <p class="dojo-quiz-q">Q${qIdx + 1}. ${esc(q.scenario)}</p>
                   <div class="dojo-quiz-opts">
-                    ${q.options
-                      .map((opt, oIdx) => {
+                    ${this.getShuffledQuizOptions(lid, qIdx, q.options)
+                      .map((optObj) => {
                         let cls = "";
                         if (isAnswered) {
-                          if (oIdx === q.correct_index) cls = "is-correct";
-                          else if (oIdx === picked) cls = "is-wrong";
+                          if (optObj.origIdx === q.correct_index) cls = "is-correct";
+                          else if (optObj.origIdx === picked) cls = "is-wrong";
                         }
-                        return `<button type="button" class="dojo-quiz-opt ${cls}" data-q-idx="${qIdx}" data-o-idx="${oIdx}" ${isAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
+                        return `<button type="button" class="dojo-quiz-opt ${cls}" data-q-idx="${qIdx}" data-o-idx="${optObj.origIdx}" ${isAnswered ? "disabled" : ""}>${esc(optObj.displayLetter)}. ${esc(optObj.text)}</button>`;
                       })
                       .join("")}
                   </div>

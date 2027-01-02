@@ -188,9 +188,9 @@
             "style": "barbell",
             "label": "小仓牛市看涨价差",
             "detail": "用单一组合限价单下小仓牛市看涨价差，靠卖腿回收恐慌溢价并把最大亏损锁在≤1.5%。",
-            "return_pct": 14.0,
-            "drawdown_pct": 5.5,
-            "feedback": "卖腿收溢价锁定亏损"
+            "return_pct": -2.2,
+            "drawdown_pct": 3.0,
+            "feedback": "财报波动低于隐含定价，牛市价差虽遭遇轻微亏损（-2.2%），但因卖腿对冲了 IV 崩塌，亏损远小于裸买期权的腰斩。"
           },
           {
             "id": "C",
@@ -338,10 +338,10 @@
       "id": "m08_l03_q1",
       "scenario": "财报股价涨3.5%期权为何跌45%？",
       "options": [
-        "方向错",
-        "IV崩塌吞利润",
-        "停牌",
-        "手续费"
+        "方向判断失误",
+        "财报落地后 IV 崩塌吞噬利润",
+        "财报披露窗口交易所临时暂停期权流动性",
+        "双边滑点与期权手续费超过了上涨盈利"
       ],
       "correct_index": 1,
       "explanation": "IV从泡沫崩回常态，Vega损失远超方向利润。"
@@ -350,10 +350,10 @@
       "id": "m08_l03_q2",
       "scenario": "财报前想赌上涨应选？",
       "options": [
-        "裸买虚值",
+        "裸买深度虚值末日看涨期权博取十倍暴利",
         "牛市看涨价差",
-        "裸卖",
-        "满仓股票"
+        "财报前裸卖平值看跌期权赚高隐含波动率",
+        "融券加满仓正股硬抗财报夜跳空波动风险"
       ],
       "correct_index": 1,
       "explanation": "价差卖腿收溢价，最大亏损锁定。"
@@ -362,10 +362,10 @@
       "id": "m08_l03_q3",
       "scenario": "IV极高时谁占便宜？",
       "options": [
-        "买方",
-        "卖方收高租金",
-        "都亏",
-        "庄家"
+        "纯虚值期权买方",
+        "风控受限的高波动率期权价差卖方",
+        "买卖双方必然双亏",
+        "仅做市商能盈利"
       ],
       "correct_index": 1,
       "explanation": "高IV保费贵，铁鹰卖方收租占便宜。"
@@ -616,9 +616,9 @@
               "style": "barbell",
               "label": "Small bull call spread",
               "detail": "Enter a small bull call spread via one complex limit order so the short leg offsets fear premium and caps loss <=1.5%.",
-              "return_pct": 14.0,
-              "drawdown_pct": 5.5,
-              "feedback": "Short leg recovers premium, locks loss",
+              "return_pct": -2.2,
+              "drawdown_pct": 3.0,
+              "feedback": "Actual earnings move undershot implied pricing for a -2.2% loss on the spread, far smaller than the IV-crush wipeout of naked calls.",
               "bias_tag": "Asymmetric payoff"
             },
             {
@@ -774,10 +774,10 @@
         "id": "m08_l03_q1",
         "scenario": "Earnings stock up 3.5%, why options down 45%?",
         "options": [
-          "Wrong direction",
-          "IV crush devoured profits",
-          "Trading halt",
-          "Fees"
+          "Wrong price direction",
+          "Post-earnings IV crush erased option value",
+          "Exchanges temporarily froze option liquidity during earnings",
+          "Commissions and bid-ask fees exceeded directional profits"
         ],
         "correct_index": 1,
         "explanation": "IV fell from bubble to normal; Vega loss dwarfed direction profit."
@@ -786,10 +786,10 @@
         "id": "m08_l03_q2",
         "scenario": "You want directional upside ahead of earnings without paying peak IV crush. Which structure fits best?",
         "options": [
-          "Naked out-of-the-money buy",
+          "Buy naked far-OTM weekly calls for 10x lottery upside",
           "Bull call spread",
-          "Naked selling",
-          "Full-size stock"
+          "Sell naked ATM puts before earnings to harvest IV",
+          "Hold 100% leveraged shares through the earnings gap"
         ],
         "correct_index": 1,
         "explanation": "Spread short leg recovers premium; max loss locked."
@@ -798,10 +798,10 @@
         "id": "m08_l03_q3",
         "scenario": "IV extremely high. Who has the edge?",
         "options": [
-          "Buyers",
-          "Sellers collecting rich rent",
-          "Both lose",
-          "The house"
+          "Naked OTM buyers",
+          "Defined-risk spread sellers harvesting rich IV",
+          "Both sides lose",
+          "Market makers only"
         ],
         "correct_index": 1,
         "explanation": "High IV means dear premium; iron condor sellers collect rent with edge."

@@ -338,10 +338,10 @@
       "id": "m04_l04_q1",
       "scenario": "布林带挤压的量化信号是？",
       "options": [
-        "带宽最高",
-        "带宽低于10%历史分位",
-        "价格新高",
-        "量能最大"
+        "带宽创一年新高",
+        "带宽低于 10% 历史分位",
+        "收盘价创六十日新高且量能翻倍放大",
+        "成交量连续五日创上市以来阶段最大"
       ],
       "correct_index": 1,
       "explanation": "带宽收缩至历史低位临近引爆。"
@@ -350,10 +350,10 @@
       "id": "m04_l04_q2",
       "scenario": "挤压后主升浪确认信号是？",
       "options": [
-        "无量刺破",
-        "放量实体大阳打穿上轨",
-        "指标超买",
-        "跳空低开"
+        "无量影线刺破",
+        "放量实体大阳线强势突破上轨",
+        "指标进入超买区",
+        "早盘跳空低开"
       ],
       "correct_index": 1,
       "explanation": "放量大阳加喇叭口撕开才确认。"
@@ -362,10 +362,10 @@
       "id": "m04_l04_q3",
       "scenario": "强趋势中超买钝化应？",
       "options": [
-        "盲目做空",
+        "指标已严重超买应立刻反手建立空头仓位",
         "顺势持有不逆势",
-        "清仓离场",
-        "加杠杆空"
+        "无论趋势结构是否破坏立刻全部清仓离场",
+        "动用杠杆分批加空博取指标必然均值回归"
       ],
       "correct_index": 1,
       "explanation": "钝化是动量强，不是见顶信号。"
@@ -765,10 +765,10 @@
         "id": "m04_l04_q1",
         "scenario": "What is the quantitative squeeze signal?",
         "options": [
-          "BandWidth at its highest",
-          "BandWidth below the 10th historical percentile",
-          "Price at a new high",
-          "Volume at its maximum"
+          "52-week widest bands",
+          "Band width below 10th percentile",
+          "Price hits 60-day highs on double average volume",
+          "Volume hits a multi-year record for five sessions"
         ],
         "correct_index": 1,
         "explanation": "BandWidth contracted to historic lows means ignition is near."
@@ -777,10 +777,10 @@
         "id": "m04_l04_q2",
         "scenario": "What confirms the main advance after a squeeze?",
         "options": [
-          "A thin-volume poke",
-          "A big-bodied volume candle through the upper band",
-          "An overbought indicator reading",
-          "A gap down at the open"
+          "Low-volume wick tap",
+          "High-volume full candle breakout above upper band",
+          "RSI hits overbought",
+          "Opening gap down"
         ],
         "correct_index": 1,
         "explanation": "A volume thrust plus flaring bands confirms it."
@@ -789,10 +789,10 @@
         "id": "m04_l04_q3",
         "scenario": "Oscillators stay pinned in overbought territory during a strong uptrend. How should you respond?",
         "options": [
-          "Short blindly",
-          "Hold with the trend, never against it",
-          "Sell everything and leave",
-          "Add leverage to the short"
+          "Short immediately because overbought readings must revert",
+          "Ride trend; do not fade",
+          "Liquidate every share regardless of intact structure",
+          "Scale into leveraged shorts betting on indicator reversion"
         ],
         "correct_index": 1,
         "explanation": "Pinned overbought is strong momentum, not a top signal."

@@ -26,8 +26,8 @@
   <meta name="twitter:image:alt" content="InvestLearning Quantitative Research and Historical Crisis Lab">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="./lab.css?v=20261228_v47">
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="./lab.css?v=20270101_v48">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -187,7 +187,7 @@
             <button type="button" class="lab-seg-btn" data-radar-metric="yc" data-i18n="m_yc">10Y-2Y</button>
             <button type="button" class="lab-seg-btn" data-radar-metric="vix">VIX</button>
             <button type="button" class="lab-seg-btn" data-radar-metric="cs" data-i18n="m_cs">Credit Spread</button>
-            <button type="button" class="lab-seg-btn" data-radar-metric="ndx">NASDAQ Comp</button>
+            <button type="button" class="lab-seg-btn" data-radar-metric="ndx">NASDAQ Comp (Price)</button>
           </div>
         </div>
         <div class="chart-hover-bar" id="radarHoverBar">
@@ -230,7 +230,7 @@
         <div class="hud-cell">
           <div class="lab-label" data-i18n="hud_alloc">Equity / Cash</div>
           <div class="hud-val" id="hudAlloc">60% / 40%</div>
-          <div class="hud-sub" id="hudCashRate">Cash: FRED 2Y</div>
+          <div class="hud-sub" id="hudCashRate">Cash Ref: FRED 2Y (DGS2)</div>
         </div>
         <div class="hud-cell">
           <div class="lab-label" data-i18n="hud_cost">Tx Cost (10 bps)</div>
@@ -249,7 +249,7 @@
           <div class="lab-card-head">
             <div>
               <h2 class="lab-card-title" id="replayChartTitle">Episode A — Progressive Blind Tape</h2>
-              <p class="lab-card-sub" data-i18n="replay_chart_sub">Real weekly FRED NASDAQ Composite normalized to 100.0 at Week 0. Dates remain masked until completion.</p>
+              <p class="lab-card-sub" data-i18n="replay_chart_sub">Real weekly FRED NASDAQ Composite (price index, ex-dividends) normalized to 100.0 at Week 0. Cash yield uses FRED 2Y (DGS2) reference rate. Dates remain masked until completion.</p>
             </div>
             <div class="chart-legend">
               <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span><span data-i18n="leg_price">Indexed Price</span></span>
@@ -292,7 +292,7 @@
               <div>
                 <label class="lab-label" for="cashYieldSelect" data-i18n="ctrl_cash_yield" style="display:block; margin-bottom:6px;">Cash Yield</label>
                 <select id="cashYieldSelect" class="lab-select" style="width:100%;">
-                  <option value="1" data-i18n="cash_dgs2">FRED 2Y Yield</option>
+                  <option value="1" data-i18n="cash_dgs2">FRED 2Y Ref (DGS2)</option>
                   <option value="0" data-i18n="cash_zero">0% Idle Cash</option>
                 </select>
               </div>
@@ -325,7 +325,7 @@
           <div class="lab-card-head">
             <div>
               <h3 class="lab-card-title" data-i18n="sc_title">Behavioral Post-Mortem Scorecard</h3>
-              <p class="lab-card-sub" data-i18n="sc_sub">Your net-of-cost equity path vs 100% Buy &amp; Hold, plus Disposition Effect and Half-Kelly sizing discipline audit.</p>
+              <p class="lab-card-sub" data-i18n="sc_sub">Your net-of-cost equity path vs 100% Buy &amp; Hold (NASDAQ Composite price index, ex-dividends), scored strictly on ex-ante risk discipline (ex-post Half-Kelly shown for reference only, unpenalized).</p>
             </div>
             <div class="lab-toolbar-group">
               <button type="button" class="ed-btn ed-btn-primary ed-btn-sm" id="copyScorecardBtn" data-i18n="btn_copy_sc">Copy Scorecard Summary</button>
@@ -371,7 +371,7 @@
               <span class="terminal-dot"></span>
               <span class="terminal-dot"></span>
             </div>
-            <span class="tabular" id="btDataSourceBadge" style="font-size:0.72rem; color:var(--code-muted);">FRED Weekly (NASDAQCOM + Macro)</span>
+            <span class="tabular" id="btDataSourceBadge" style="font-size:0.72rem; color:var(--code-muted);">FRED Weekly (NASDAQ Comp Price Index ex-div + Macro)</span>
             <div class="lab-toolbar-group">
               <button type="button" class="ed-btn ed-btn-sm" id="btResetCodeBtn" data-i18n="bt_reset">Reset</button>
               <button type="button" class="ed-btn ed-btn-primary ed-btn-sm" id="btRunBtn" data-i18n="bt_run">Run Python Backtest</button>
@@ -441,7 +441,7 @@
     </div>
   </footer>
 
-  <script type="module" src="./lab.mjs"></script>
+  <script type="module" src="./lab.mjs?v=20270101_v261"></script>
   <script>
     (function () {
       var btn = document.getElementById("edMobileMenuBtn");

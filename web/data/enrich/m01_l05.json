@@ -335,10 +335,10 @@
       "id": "m01_l05_q1",
       "scenario": "六四组合假分散的原因是？",
       "options": [
-        "债券太多",
-        "股票波动四倍于债",
-        "黄金太少",
-        "现金太多"
+        "债券仓位过多",
+        "股票波动率远高于国债",
+        "组合缺少高波动加密货币与黄金资产",
+        "现金等价物比例过高拖累长期复利"
       ],
       "correct_index": 1,
       "explanation": "股票年化波动率约为国债的3至4倍，导致60/40组合约九成风险压在单一增长因子上。"
@@ -347,10 +347,10 @@
       "id": "m01_l05_q2",
       "scenario": "全天候四箱指？",
       "options": [
-        "股债金商",
-        "股股股股",
-        "现金现金",
-        "期货期权"
+        "股票、债券、黄金与商品四类资产",
+        "四只股票指数",
+        "四类存款货币基金",
+        "四组股指期货期权"
       ],
       "correct_index": 0,
       "explanation": "股票、债券、黄金/商品与现金四箱互补，分别承接增长与通胀四象限的不同冲击。"
@@ -359,10 +359,10 @@
       "id": "m01_l05_q3",
       "scenario": "再平衡的纪律是？",
       "options": [
-        "追涨加仓",
-        "年度机械调回比例",
-        "恐慌清仓",
-        "永不调仓"
+        "在上涨资产大涨后继续加仓放大趋势收益",
+        "定期机械调回目标权重",
+        "在组合回撤超过 5% 后一次性恐慌清仓",
+        "建仓后十年内绝不做任何仓位比例调整"
       ],
       "correct_index": 1,
       "explanation": "定期或越带机械调回目标权重，自动实现卖高买低，防止赢家仓位失控。"
@@ -760,9 +760,9 @@
         "scenario": "Why is 60/40 fake diversification?",
         "options": [
           "Too many bonds",
-          "Stocks swing four times bonds",
-          "Too little gold",
-          "Too much cash"
+          "Equity volatility far exceeds bonds",
+          "Portfolio holds zero gold or crypto exposure",
+          "Excess cash drag weakens long-term compounding efficiency"
         ],
         "correct_index": 1,
         "explanation": "Equities carry 3x-4x the volatility of Treasuries, leaving roughly 90% of a 60/40 portfolio's risk tied to growth."
@@ -771,9 +771,9 @@
         "id": "m01_l05_q2",
         "scenario": "What are the all-weather four boxes?",
         "options": [
-          "Stocks, bonds, gold, commodities",
-          "Stocks, stocks, stocks, stocks",
-          "Cash and cash",
+          "Equities, bonds, gold, and commodities sleeves",
+          "Four stock funds",
+          "Four cash accounts",
           "Futures and options"
         ],
         "correct_index": 0,
@@ -783,10 +783,10 @@
         "id": "m01_l05_q3",
         "scenario": "What is rebalancing discipline?",
         "options": [
-          "Add to rising winners",
-          "Annual mechanical return to target weights",
-          "Panic-sell everything",
-          "Never adjust"
+          "Add more capital to whichever sleeve rallied most",
+          "Periodic mechanical rebalancing",
+          "Panic-sell the entire portfolio after a 5% dip",
+          "Never adjust sleeve weights for ten straight years"
         ],
         "correct_index": 1,
         "explanation": "Scheduled or threshold rebalancing mechanically trims winners and tops up laggards."

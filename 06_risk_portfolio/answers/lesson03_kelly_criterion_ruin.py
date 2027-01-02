@@ -54,7 +54,11 @@ import numpy as np
 
 def calculate_discrete_kelly(win_rate: float, win_loss_ratio: float) -> float:
     """
-    计算经典离散二项博弈的凯利最优下注比例
+    计算经典离散全损二项博弈的凯利最优下注比例 f* = (p*b - q) / b。
+    【重要口径说明】该公式假设下注失败时损失全部押注额 (a = 100%)；
+    若用于二级市场带止损交易（盈利幅度 b_ret、止损幅度 a_loss，盈亏比 R = b_ret / a_loss），
+    本函数返回值对应的是“单笔风险资金比例 f_risk”，实际名义仓位 = f_risk / a_loss = p/a_loss - q/b_ret。
+    实盘因胜率与盈亏比存在估计误差，严禁直接使用全凯利，须以全站总纲单笔风险 <= 1.5% 封顶。
     """
     if win_loss_ratio <= 1e-12:
         return 0.0

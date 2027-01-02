@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Convertible Bond Pricing &amp; Double-Low Rotation | 可转债定价与双低轮动策略 | InvestLearning</title>
   <meta name="description" content="Convertible Bond Pricing &amp; Double-Low Rotation (可转债定价与双低轮动策略) — Special Situations &amp; Arbitrage: Values convertible bonds as a bond floor plus embedded call option…">
-  <link rel="canonical" href="https://invest.payai.win/lessons/m09_l02.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m09_l02.html">
-  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m09_l02.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m09_l02.html">
+  <link rel="canonical" href="https://invest.payai.win/lessons/m09_l02">
+  <link rel="alternate" hreflang="zh-CN" href="https://invest.payai.win/lessons/m09_l02">
+  <link rel="alternate" hreflang="en" href="https://invest.payai.win/lessons/m09_l02?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://invest.payai.win/lessons/m09_l02">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
   <meta property="og:title" content="Convertible Bond Pricing &amp; Double-Low Rotation | 可转债定价与双低轮动策略 | InvestLearning">
   <meta property="og:description" content="Convertible Bond Pricing &amp; Double-Low Rotation (可转债定价与双低轮动策略) — Special Situations &amp; Arbitrage: Values convertible bonds as a bond floor plus embedded call option…">
-  <meta property="og:url" content="https://invest.payai.win/lessons/m09_l02.html">
+  <meta property="og:url" content="https://invest.payai.win/lessons/m09_l02">
   <meta property="og:image" content="https://invest.payai.win/assets/og/home-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,10 +29,10 @@
   <meta name="twitter:image:alt" content="Convertible Bond Pricing &amp; Double-Low Rotation — InvestLearning">
   <script>(function(){try{var t=localStorage.getItem('investlearning_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){try{var p=new URLSearchParams(window.location.search);var ql=(p.get('lang')||'').toLowerCase();var sl=localStorage.getItem('investlearning_locale');var loc=(ql==='en'||ql==='zh')?ql:((sl==='en'||sl==='zh')?sl:((navigator.language||'zh').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.setAttribute('data-locale',loc);document.documentElement.setAttribute('lang',loc==='en'?'en':'zh-CN');}catch(e){}})();</script>
-  <link rel="stylesheet" href="../css/editorial.css?v=20261228_v47">
-  <link rel="stylesheet" href="../css/a9-dojo.css?v=20261228_v260">
-  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20261228_v260">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Module 09 Lesson 02", "description": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Special Situations & Arbitrage: Values convertible bonds as a bond floor plus embedded call option…", "url": "https://invest.payai.win/lessons/m09_l02.html", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.", "Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.", "核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。", "掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 09: Special Situations & Arbitrage", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Convertible Bond Pricing & Double-Low Rotation", "item": "https://invest.payai.win/lessons/m09_l02.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么中国可转债市场特有的“向下修正转股价（下修条款）”被视为熊市中绝佳的看跌期权保护？上市公司在何种动力下会主动提议下修？", "acceptedAnswer": {"@type": "Answer", "text": "[下修对转股价值的非线性跳跃式重估] ：当正股遭遇熊市深跌（例如跌破转股价的 85% 持续 15 天），转股价值可能从 100 元跌至 50 元，转股溢价率被动拉高至 100%，转债几乎沦为纯债死狗。一旦上市公司股东大会审议通过下修（将转股价直接下调至当前市价），转股价值瞬间从 50 元暴跳回 100 元，转债市价应声产生 10%~20% 的脉冲暴涨。 [消除刚性债务兑付的内生动力] ：绝大多数发行可转债的中国企业不具备在到期日掏出数十亿流动性现金还本付息的意愿与能力。主动下修转股价大幅降低转股门槛，促使债权人全部转股，将巨额负债直接转入所有者权益（资本公积），完成免还本金的股权再融资。 [博弈防守的制度红利]…"}}, {"@type": "Question", "name": "什么是可转债的“强制赎回条款（强赎）”？为什么当上市公司正式发布“提前赎回公告”后，拥有高转股溢价率的转债会遭遇踩踏式断崖暴跌？", "acceptedAnswer": {"@type": "Answer", "text": "[强赎条款的制度性刚性机制] ：转股期内，若正股收盘价连续 30 个交易日中有 15 天高于转股价的 130%（转股价值突破 130 元），公司有权宣布以“面值 + 当期应计利息”（通常 101~103 元）强制赎回全部未转股的债券。 [高溢价泡沫的瞬间破裂] ：若某转债在游资炒作下价格高达 160 元，而转股价值仅 130 元（溢价率高达 23%）。一旦强赎公告落地并确立最终交易日，持有人若不转股只能被公司以 102 元贱卖强赎（直接巨亏 36%）。 [唯一的理性选择引发踩踏] ：投资者必须在二级市场狂抛转债或转股抛售股票，虚高的 23% 溢价率会在数个交易日内被强制压缩归零（市价从 160 暴跌向 130 靠拢）…"}}]}]}</script>
+  <link rel="stylesheet" href="../css/editorial.css?v=20270101_v48">
+  <link rel="stylesheet" href="../css/a9-dojo.css?v=20270101_v261">
+  <link rel="stylesheet" href="../css/a9-dojo-v2.css?v=20270101_v261">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LearningResource", "name": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Module 09 Lesson 02", "description": "Convertible Bond Pricing & Double-Low Rotation (可转债定价与双低轮动策略) — Special Situations & Arbitrage: Values convertible bonds as a bond floor plus embedded call option…", "url": "https://invest.payai.win/lessons/m09_l02", "inLanguage": ["en", "zh-CN"], "educationalLevel": "Intermediate to Advanced Quantitative Finance", "learningResourceType": "Lesson", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "isPartOf": {"@type": "Course", "name": "InvestLearning: Special Situations & Arbitrage", "description": "Models cash merger-arbitrage implied break probabilities, convertible bond double-low rotation, index reconstitution passive-flow arbitrage, and corporate spinoff / net-net deep value.", "url": "https://invest.payai.win/en/", "provider": {"@type": "Organization", "name": "InvestLearning Open-Source Project", "url": "https://github.com/hsthanb4/investlearning"}}, "teaches": ["Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.", "Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.", "核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。", "掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestLearning", "item": "https://invest.payai.win/"}, {"@type": "ListItem", "position": 2, "name": "Module 09: Special Situations & Arbitrage", "item": "https://invest.payai.win/en/#curriculum"}, {"@type": "ListItem", "position": 3, "name": "Convertible Bond Pricing & Double-Low Rotation", "item": "https://invest.payai.win/lessons/m09_l02"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么中国可转债市场特有的“向下修正转股价（下修条款）”被视为熊市中绝佳的看跌期权保护？上市公司在何种动力下会主动提议下修？", "acceptedAnswer": {"@type": "Answer", "text": "[下修对转股价值的非线性跳跃式重估] ：当正股遭遇熊市深跌（例如跌破转股价的 85% 持续 15 天），转股价值可能从 100 元跌至 50 元，转股溢价率被动拉高至 100%，转债几乎沦为纯债死狗。一旦上市公司股东大会审议通过下修（将转股价直接下调至当前市价），转股价值瞬间从 50 元暴跳回 100 元，转债市价应声产生 10%~20% 的脉冲暴涨。 [消除刚性债务兑付的内生动力] ：绝大多数发行可转债的中国企业不具备在到期日掏出数十亿流动性现金还本付息的意愿与能力。主动下修转股价大幅降低转股门槛，促使债权人全部转股，将巨额负债直接转入所有者权益（资本公积），完成免还本金的股权再融资。 [博弈防守的制度红利]…"}}, {"@type": "Question", "name": "什么是可转债的“强制赎回条款（强赎）”？为什么当上市公司正式发布“提前赎回公告”后，拥有高转股溢价率的转债会遭遇踩踏式断崖暴跌？", "acceptedAnswer": {"@type": "Answer", "text": "[强赎条款的制度性刚性机制] ：转股期内，若正股收盘价连续 30 个交易日中有 15 天高于转股价的 130%（转股价值突破 130 元），公司有权宣布以“面值 + 当期应计利息”（通常 101~103 元）强制赎回全部未转股的债券。 [高溢价泡沫的瞬间破裂] ：若某转债在游资炒作下价格高达 160 元，而转股价值仅 130 元（溢价率高达 23%）。一旦强赎公告落地并确立最终交易日，持有人若不转股只能被公司以 102 元贱卖强赎（直接巨亏 36%）。 [唯一的理性选择引发踩踏] ：投资者必须在二级市场狂抛转债或转股抛售股票，虚高的 23% 溢价率会在数个交易日内被强制压缩归零（市价从 160 暴跌向 130 靠拢）…"}}]}]}</script>
 </head>
 <body>
   <header class="ed-header">
@@ -79,10 +79,9 @@
         <span class="ed-pill" data-i18n-zh="MIT 开源免费" data-i18n-en="MIT Open-Source">MIT 开源免费</span>
       </div>
       <p class="i18n-en-only"><strong>Overview:</strong> Values convertible bonds as a bond floor plus embedded call option with downward reset clauses, and tests systematic Double-Low (price + conversion premium) rotation.</p>
-      <p class="i18n-zh-only"><strong>课程脉络：</strong>可转债完美融合了模块03的债券现金流保底与模块08的看涨期权，更有中国特色的“转股价向下修正条款”。本课完整呈现过去十年年化 15%+、最大回撤低于 8% 的“可转债双低轮动策略”实操全流程；除了公司条款驱动，下一课（L03）将挖掘指数规则驱动的套利机会。</p>
+      <p class="i18n-zh-only"><strong>课程脉络：</strong>可转债兼具债券票息现金流与看涨转股权，并内嵌下修与强赎条款。本课客观拆解可转债定价结构、双低轮动机制及其真实风险边界（信用违约/退市击穿面值、强赎溢价清零与正股联动回撤），严禁轻信“100 元刚性保本 / 十年年化 18% 躺赢”话术；下一课（L03）将探讨指数调仓事件驱动的机制与拥挤度边界。</p>
       <div class="ed-cta-row">
         <a class="ed-btn ed-btn-primary" href="../index.html#m09_l02" data-spa-lesson-link data-i18n-zh="打开交互式课程与 Python 沙盒" data-i18n-en="Open Interactive Lesson &amp; Python Lab">打开交互式课程与 Python 沙盒</a>
-        
         <a class="ed-btn" href="../index.html" data-i18n-zh="返回 10 大模块总览" data-i18n-en="Explore All 10 Modules">返回 10 大模块总览</a>
       </div>
       <div class="ed-utility-strip">
@@ -102,7 +101,7 @@
     <section class="ed-article-card" id="staticAcademicSection">
       <div class="i18n-en-only"><h2>Learning Objectives</h2><ul><li>Core Concepts: Decompose convertible bonds into pure-bond downside protection, embedded equity call optionality, and conversion-price reset mechanics.</li><li>Mastery Standard: Implement a systematic equal-weight Double-Low convertible rotation screen with liquidity, credit, and forced-redemption filters.</li></ul></div>
       <div class="i18n-zh-only"><h2>本课学习目标</h2><ul><li>核心内容：深入剖析中国特色可转债“纯债底刚性防守（跌有下界）”与“转股期权（涨不封顶）”特质。</li><li>掌握标准：能独立执行每周五收盘前调仓一次的“双低排名前 15 只等额轮动策略”，掌握过去 10 年在 A 股实现年化 15%+ 且最大回撤低于 8% 的躺赢投资神器。</li></ul></div>
-      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>可转债是中国股市里最神奇的“保本彩票”：上市公司向你借 100 块钱（面值100元），承诺到期连本带利还你 110 块（这就是纯债底——哪怕股市跌成渣，只要公司不破产，你最惨也能拿回 110 块保底！）；同时它白送你一个特权：如果公司股票大涨，你可以随时把这张债券换成股票跟着翻倍赚大钱！更妙的是，上市公司老板比你更不想还那笔现金，所以哪怕股票跌了，老板也会主动把换股门槛调低（下修转股价），千方百计送你过河促成转股！</p></div>
+      <div class="i18n-zh-only"><h2>第一性原理直觉</h2><p>可转债像一张“附带看涨期权的企业借条”：公司向你借 100 元，承诺到期还本付息（形成纯债价值参考线），同时允许你在正股大涨时换成股票共享弹性。但必须打破“100 元绝对保本”的幻觉： 只有发债公司不违约、不退市，100 元才有效！ 注册制下正股财务造假或经营破产退市时（如蓝盾、搜特、广汇等案例），转债同样会击穿面值跌至 20–40 元区间！</p></div>
       <div class="i18n-zh-only"><h2>核心思考与复盘问题</h2><ul><li>为什么中国可转债市场特有的“向下修正转股价（下修条款）”被视为熊市中绝佳的看跌期权保护？上市公司在何种动力下会主动提议下修？</li><li>什么是可转债的“强制赎回条款（强赎）”？为什么当上市公司正式发布“提前赎回公告”后，拥有高转股溢价率的转债会遭遇踩踏式断崖暴跌？</li></ul></div>
     </section>
 
@@ -165,8 +164,8 @@
       }
     })();
   </script>
-  <script src="../js/a9-dojo.js?v=20261228_v260"></script>
-  <script src="../js/a9-dojo-v2.js?v=20261228_v260"></script>
+  <script src="../js/a9-dojo.js?v=20270101_v261"></script>
+  <script src="../js/a9-dojo-v2.js?v=20270101_v261"></script>
   <script>
     (function() {
       var cachedEnrich = null;

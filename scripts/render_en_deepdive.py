@@ -206,6 +206,26 @@ PYODIDE_PLAYGROUND_SCRIPT = """
 """.rstrip()
 
 
+# Exact 1:1 EN/ZH lesson matches for bidirectional hreflang.
+# Module-level EN syntheses (m03_l01 -> ROIC+DuPont+DCF; m06_l01 -> Kelly+Risk Parity+CVaR)
+# intentionally omit zh-CN hreflang to non-matching single Chinese lessons.
+EXACT_EN_ZH_HREFLANG_IDS = {
+    "m01_l01",
+    "m02_l01",
+    "m04_l01",
+    "m05_l01",
+    "m07_l01",
+    "m08_l01",
+    "m09_l01",
+    "m10_l01",
+}
+
+ZH_COMPANION_HASH = {
+    "m03_l01": "m03_l04",  # DCF & ROIC synthesis companion
+    "m06_l01": "m06_l03",  # Kelly / Risk Parity / CVaR synthesis companion
+}
+
+
 def build_english_deep_dive_pages(
     *,
     web_dir: Path,
@@ -224,8 +244,17 @@ def build_english_deep_dive_pages(
     for idx, lesson in enumerate(EN_FLAGSHIP_LESSONS):
         lid = lesson["id"]
         generated.append(lid)
-        canonical = f"{base_url}/en/lessons/{lid}.html"
-        zh_alt = f"{base_url}/lessons/{lid}.html"
+        canonical = f"{base_url}/en/lessons/{lid}"
+        zh_alt = f"{base_url}/lessons/{lid}"
+        zh_spa_hash = ZH_COMPANION_HASH.get(lid, lid)
+        hreflang_block = (
+            f'  <link rel="alternate" hreflang="en" href="{canonical}">\n'
+            f'  <link rel="alternate" hreflang="zh-CN" href="{zh_alt}">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{canonical}">'
+            if lid in EXACT_EN_ZH_HREFLANG_IDS
+            else f'  <link rel="alternate" hreflang="en" href="{canonical}">\n'
+            f'  <link rel="alternate" hreflang="x-default" href="{canonical}">'
+        )
 
         prev_link = (
             f'<a class="ed-btn ed-btn-sm" href="{EN_FLAGSHIP_LESSONS[idx - 1]["id"]}.html">'
@@ -281,8 +310,7 @@ def build_english_deep_dive_pages(
   <title>{_esc(lesson['title'])} | Module {_esc(lesson['module_num'])} | InvestLearning</title>
   <meta name="description" content="{_esc(_safe_desc(lesson['summary'], 160))}">
   <link rel="canonical" href="{canonical}">
-  <link rel="alternate" hreflang="en" href="{canonical}">
-  <link rel="alternate" hreflang="zh-CN" href="{zh_alt}">
+{hreflang_block}
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="InvestLearning">
@@ -317,7 +345,7 @@ def build_english_deep_dive_pages(
         <a href="../pricing.html">Pricing</a>
       </nav>
       <div class="ed-header-actions">
-        <a href="../../index.html?lang=zh#{_esc(lid)}" class="ed-pill-link">中文 / EN</a>
+        <a href="../../index.html?lang=zh#{_esc(zh_spa_hash)}" class="ed-pill-link">中文 / EN</a>
         <button class="ed-icon-btn" id="edThemeToggle" aria-label="Toggle color theme" title="Toggle color theme"></button>
         <button type="button" class="ed-icon-btn ed-mobile-menu-btn" id="edMobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="edMobileDrawer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -333,7 +361,7 @@ def build_english_deep_dive_pages(
         <a href="#playground">Python Playground</a>
         <a href="#mcp-snippet">Quant MCP</a>
         <a href="../pricing.html">Pricing</a>
-        <a href="../../index.html?lang=zh#{_esc(lid)}">中文主站 (Interactive Lesson)</a>
+        <a href="../../index.html?lang=zh#{_esc(zh_spa_hash)}">中文主站 (Interactive Lesson)</a>
       </div>
     </nav>
   </header>

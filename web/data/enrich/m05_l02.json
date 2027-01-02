@@ -182,9 +182,9 @@
             "style": "barbell",
             "label": "投机仓小额试水",
             "detail": "归因未完成前仅在投机袖套小额试水，绝不因短期排名榜直接重仓托付底仓。",
-            "return_pct": 6.0,
-            "drawdown_pct": 4.0,
-            "feedback": "小钱买信息，不押神话。"
+            "return_pct": -1.6,
+            "drawdown_pct": 3.0,
+            "feedback": "微盘风格在试水期内遭遇回撤，但因只动用极小试探仓位，组合净值几乎无损并迅速识别出纯 Alpha 不足。"
           },
           {
             "id": "C",
@@ -332,10 +332,10 @@
       "id": "m05_l02_q1",
       "scenario": "经理年赚三成，第一步查什么？",
       "options": [
-        "立刻申购",
-        "归因拆风格暴露",
-        "看排名",
-        "加杠杆"
+        "立刻申购上车",
+        "做多因子归因拆分风格暴露",
+        "直接对照同类基金年度收益排名定仓位",
+        "通过质押融资加杠杆满仓买入绩优产品"
       ],
       "correct_index": 1,
       "explanation": "剥离风格行业后剩下的才是真本事。"
@@ -344,10 +344,10 @@
       "id": "m05_l02_q2",
       "scenario": "八成收益来自微盘暴露说明？",
       "options": [
-        "选股神",
-        "坐电梯赚风格钱",
-        "运气差",
-        "必涨"
+        "自下而上选股强",
+        "主要靠暴露风格 Beta 而非纯 Alpha",
+        "运气不佳错失大涨",
+        "未来三年必然领涨"
       ],
       "correct_index": 1,
       "explanation": "纯Alpha可能为负，逆转即雪崩。"
@@ -356,10 +356,10 @@
       "id": "m05_l02_q3",
       "scenario": "微盘暴露0.8的基金能进底仓吗？",
       "options": [
-        "能",
-        "不能，超0.5红线",
-        "满仓",
-        "加杠杆"
+        "只要过去三年年化为正就可以作为核心底仓",
+        "不能，超 0.5 红线",
+        "应当直接满仓买入以最大化牛市弹性收益",
+        "不仅能进底仓还适合搭配两倍杠杆增厚"
       ],
       "correct_index": 1,
       "explanation": "底仓暴露控制在0.3以内。"
@@ -604,9 +604,9 @@
               "style": "barbell",
               "label": "Small speculation-sleeve test",
               "detail": "Limit exposure to a small speculative test until 36-month rolling attribution separates luck from skill.",
-              "return_pct": 6.0,
-              "drawdown_pct": 4.0,
-              "feedback": "Cheap information, no myth-sized bet.",
+              "return_pct": -1.6,
+              "drawdown_pct": 3.0,
+              "feedback": "Micro-cap style dipped during the probe, costing only -1.6% while exposing the lack of true stock-selection alpha.",
               "bias_tag": "Asymmetric payoff"
             },
             {
@@ -762,10 +762,10 @@
         "id": "m05_l02_q1",
         "scenario": "A manager gains 30% in a year. First check?",
         "options": [
-          "Subscribe now",
-          "Attribution split of style exposure",
-          "League rankings",
-          "Add leverage"
+          "Subscribe immediately",
+          "Run factor attribution for style tilt",
+          "Rank peers by trailing one-year return to allocate",
+          "Use leverage to maximize allocation to top performers"
         ],
         "correct_index": 1,
         "explanation": "Only what remains after stripping style and industry is skill."
@@ -774,10 +774,10 @@
         "id": "m05_l02_q2",
         "scenario": "Eighty percent of returns from micro-cap exposure means?",
         "options": [
-          "Stock-picking genius",
-          "Riding the style elevator",
-          "Bad luck",
-          "Guaranteed gains"
+          "Superior stock picking",
+          "Driven by micro-cap style beta rather than alpha",
+          "Unlucky cycle timing",
+          "Guaranteed 3-year leadership"
         ],
         "correct_index": 1,
         "explanation": "Pure alpha may be negative, and reversal means avalanche."
@@ -786,10 +786,10 @@
         "id": "m05_l02_q3",
         "scenario": "Micro-cap exposure of 0.8: core-worthy?",
         "options": [
-          "Yes",
-          "No, above the 0.5 red line",
-          "Go all in",
-          "Add leverage"
+          "Yes, any fund with positive 3-year returns fits",
+          "No; exceeds 0.5 cap",
+          "Allocate 100% to maximize bull-market upside beta",
+          "Suitable for core allocation plus 2x margin overlay"
         ],
         "correct_index": 1,
         "explanation": "Core exposure stays within 0.3."

@@ -113,9 +113,9 @@
     }
   ],
   "legal": {
-    "disclaimer": "https://invest.payai.win/legal/disclaimer.html",
-    "terms": "https://invest.payai.win/legal/terms.html",
-    "privacy": "https://invest.payai.win/legal/privacy.html",
+    "disclaimer": "https://invest.payai.win/legal/disclaimer",
+    "terms": "https://invest.payai.win/legal/terms",
+    "privacy": "https://invest.payai.win/legal/privacy",
     "license": "MIT"
   }
 }

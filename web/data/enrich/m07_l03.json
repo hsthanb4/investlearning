@@ -339,9 +339,9 @@
       "scenario": "违规满仓赚50%，属于哪个象限？",
       "options": [
         "理所应当成功",
-        "合理代价",
-        "坏过程好结果毒药",
-        "正常惩罚"
+        "遵循系统纪律承受的合理试错代价",
+        "坏过程好结果的毒药",
+        "违背交易纪律后必然遭遇的正常惩罚"
       ],
       "correct_index": 2,
       "explanation": "有毒运气强化坏习惯，最危险"
@@ -350,10 +350,10 @@
       "id": "m07_l03_q2",
       "scenario": "守纪律止损亏2%，正确复盘是？",
       "options": [
-        "推翻系统",
-        "标合理代价坚持",
-        "加倍翻本",
-        "改听消息"
+        "推翻重写系统",
+        "归类为合理试错代价并坚持既定规则",
+        "下笔加倍翻本",
+        "改听市场热股消息"
       ],
       "correct_index": 1,
       "explanation": "好过程坏结果是正常商业成本"
@@ -362,10 +362,10 @@
       "id": "m07_l03_q3",
       "scenario": "分辨能力与运气靠什么？",
       "options": [
-        "单笔盈亏",
-        "大样本日志统计",
-        "感觉",
-        "论坛评价"
+        "单笔重仓交易最终实现的绝对盈利金额",
+        "大样本交易日志统计",
+        "交易员盘中对多空节奏的主观自信感受",
+        "社交媒体与投资论坛对近期战绩的点赞"
       ],
       "correct_index": 1,
       "explanation": "贝叶斯后验用大样本剥离运气"
@@ -766,9 +766,9 @@
         "scenario": "Rule-breaking all-in makes 50%. Which quadrant?",
         "options": [
           "Deserved success",
-          "Reasonable cost",
-          "Bad process, good outcome: poison",
-          "Normal punishment"
+          "Routine tuition under disciplined process",
+          "Bad process, lucky outcome",
+          "Expected penalty for breaking sizing rules"
         ],
         "correct_index": 2,
         "explanation": "Toxic luck reinforces bad habits; most dangerous."
@@ -777,10 +777,10 @@
         "id": "m07_l03_q2",
         "scenario": "A disciplined trade hits its pre-set stop for a 2% loss. How should you classify it in review?",
         "options": [
-          "Demolish the system",
-          "Label reasonable cost, keep going",
-          "Double down to recover",
-          "Switch to tips"
+          "Scrap the system",
+          "Log as valid process cost and stick to rules",
+          "Double next bet",
+          "Follow market chatter"
         ],
         "correct_index": 1,
         "explanation": "Good process, bad outcome is normal business cost."
@@ -789,10 +789,10 @@
         "id": "m07_l03_q3",
         "scenario": "How do you separate skill from luck?",
         "options": [
-          "Single-trade profit",
-          "Large-sample journal statistics",
-          "Feelings",
-          "Forum opinions"
+          "Dollar profit earned on one high-conviction bet",
+          "Large-sample journal stats",
+          "Intraday subjective confidence in market rhythm",
+          "Peer praise on trading forums for recent wins"
         ],
         "correct_index": 1,
         "explanation": "Bayesian posteriors use large samples to strip away luck."

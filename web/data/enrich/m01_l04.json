@@ -337,10 +337,10 @@
       "id": "m01_l04_q1",
       "scenario": "利差倒挂加贬值，外资会？",
       "options": [
-        "加仓核心资产",
-        "砍仓换回美元",
-        "无动于衷",
-        "只买小盘股"
+        "加仓核心蓝筹",
+        "减持核心资产换回美元",
+        "因长期持有完全不做任何仓位调整",
+        "清仓蓝筹集中换入低流动性微盘股"
       ],
       "correct_index": 1,
       "explanation": "高息虹吸加折算亏损逼外资提款。"
@@ -349,10 +349,10 @@
       "id": "m01_l04_q2",
       "scenario": "贬值期底仓应切向？",
       "options": [
-        "外资抱团白马",
-        "低外资高股息防御",
-        "高杠杆成长股",
-        "出口亏损股"
+        "外资抱团白马股",
+        "低外资占比的高股息防御板块",
+        "高杠杆远期成长股",
+        "美元负债高企出口股"
       ],
       "correct_index": 1,
       "explanation": "低外资占比抗无差别砍仓。"
@@ -361,10 +361,10 @@
       "id": "m01_l04_q3",
       "scenario": "套息交易赚的是？",
       "options": [
-        "股价差",
-        "两国利差",
-        "分红",
-        "汇率固定差"
+        "同一公司跨市场挂牌交易的股价价差",
+        "两国货币利差",
+        "上市公司按季度派发的常规现金分红",
+        "银行柜台现汇买入与卖出固定点差"
       ],
       "correct_index": 1,
       "explanation": "借低息货币投高息资产赚利差。"
@@ -763,10 +763,10 @@
         "id": "m01_l04_q1",
         "scenario": "When domestic rates sit below U.S. yields and the local currency weakens, how do foreign flows respond?",
         "options": [
-          "Add to core assets",
-          "Cut holdings for dollars",
-          "Do nothing",
-          "Buy only small caps"
+          "Buy blue-chip dips",
+          "Cut liquid holdings back into dollars",
+          "Leave allocations untouched regardless of FX drag",
+          "Rotate from blue chips into illiquid micro-caps"
         ],
         "correct_index": 1,
         "explanation": "High-yield siphon plus translation losses force withdrawals."
@@ -776,9 +776,9 @@
         "scenario": "During a sustained currency depreciation cycle, where should the 80% core rotate?",
         "options": [
           "Foreign-crowded blue chips",
-          "Low-foreign-ownership high-dividend defensives",
-          "High-leverage growth stocks",
-          "Loss-making exporters"
+          "Low-foreign-ownership high-dividend defensive equities",
+          "Leveraged growth stocks",
+          "USD-indebted exporters"
         ],
         "correct_index": 1,
         "explanation": "Low foreign ownership resists indiscriminate cutting."
@@ -787,10 +787,10 @@
         "id": "m01_l04_q3",
         "scenario": "What does the carry trade earn?",
         "options": [
-          "Stock price gaps",
-          "The rate gap between countries",
-          "Dividends",
-          "A fixed FX spread"
+          "Cross-listed share price gaps between exchanges",
+          "Cross-country rate differential",
+          "Quarterly cash dividends paid by equity issuers",
+          "Fixed retail bid-ask spreads at bank counters"
         ],
         "correct_index": 1,
         "explanation": "Borrow in low-rate currency, buy high-yield assets, earn the gap."
