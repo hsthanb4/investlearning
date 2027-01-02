@@ -139,7 +139,7 @@
     },
     {
       "retail_trap": "迷信 VIX 破 35–40 闭眼满仓接飞刀",
-      "a9_lens": "VIX>30先守20%–35%防御区，防2008式腰斩"
+      "a9_lens": "VIX>30先守20%–35%防御区，防2008式续跌四成"
     },
     {
       "retail_trap": "把 VIX 当方向预测或必胜抄底信号",
@@ -232,7 +232,7 @@
             "detail": "VIX 飙破 42 进入极端压力区，严格执行总纲将权益压在 20%–35% 防御区，拒绝在倒挂未解除前逆势满仓抄底，仅记录 35/38/40 观察刻度。",
             "return_pct": 2.5,
             "drawdown_pct": 3.5,
-            "feedback": "VIX>30 先防守保命，彻底躲开 2008 式二次腰斩风险。"
+            "feedback": "VIX>30 先防守保命，彻底躲开 2008 式续跌约四成的尾部风险。"
           },
           {
             "id": "B",
@@ -247,10 +247,10 @@
             "id": "C",
             "style": "degen",
             "label": "盲信恐慌极限满仓加杠杆抄底",
-            "detail": "以为 VIX 破 40 必是铁底，违背总纲直接满仓加杠杆接飞刀，遭遇流动性踩踏二次腰斩。",
+            "detail": "以为 VIX 破 40 必是铁底，违背总纲直接满仓加杠杆接飞刀，遭遇流动性踩踏继续大跌约四成。",
             "return_pct": -22.0,
             "drawdown_pct": 28.0,
-            "feedback": "2008 年 VIX 破 40 后股市仍腰斩；未等波动回落即重仓接刀代价惨痛。"
+            "feedback": "2008-09 至 2009-03 VIX 破 40 后标普 500 仍续跌约四成（约 39%）；未等波动回落即重仓接刀代价惨痛。"
           }
         ]
       },
@@ -351,12 +351,12 @@
       "scenario": "VIX 飙破 40 进入极端恐慌区，应如何应对？",
       "options": [
         "恐慌峰值清仓割肉",
-        "按预案小步分批评估并防范二次腰斩",
+        "按预案小步分批评估并防范二次深跌",
         "加杠杆追空股指",
         "完全忽略维持满仓"
       ],
       "correct_index": 1,
-      "explanation": "VIX 飙破 40 属极端压力区，但 2008 年 10 月 VIX 破 40 后股市仍腰斩；绝非必胜抄底信号，须按预设风控纪律小步分批评估，严禁一把梭哈或加杠杆。"
+      "explanation": "VIX 飙破 40 属极端压力区，但 2008-09 至 2009-03 VIX 破 40 后标普 500 仍续跌约四成（约 39%）；绝非必胜抄底信号，须按预设风控纪律小步分批评估，严禁一把梭哈或加杠杆。"
     },
     {
       "id": "m08_l04_q3",
@@ -382,7 +382,7 @@
     {
       "id": "m08_l04_fc2",
       "front": "VIX 飙破 30 甚至 40 且期限结构倒挂时能直接满仓抄底吗？",
-      "back_answer": "绝不能。2008 年 10 月 VIX 破 40 后股市仍腰斩；须先压至总纲 20%–35% 防御区，35/38/40 仅作待盲测观察。",
+      "back_answer": "绝不能。2008-09 至 2009-03 VIX 破 40 后标普 500 仍续跌约四成（约 39%）；须先压至总纲 20%–35% 防御区，35/38/40 仅作待盲测观察。",
       "back_mnemonic": "VIX破30先防守，连5日下28再恢复",
       "back_action": "守住 20%–35% 防御区，等连续 5 日 VIX<28 再右侧分批恢复"
     },
@@ -682,7 +682,7 @@
               "detail": "Break the Risk Charter and go all-in on margin at VIX 42 assuming panic guarantees an instant rebound, getting crushed in a secondary leg down.",
               "return_pct": -22.0,
               "drawdown_pct": 28.0,
-              "feedback": "Equities fell nearly 50% more after Oct 2008's VIX > 40; catching knives on margin is fatal.",
+              "feedback": "S&P 500 fell roughly 40% more (~39%, Sep 2008 to Mar 2009) after VIX crossed 40; catching knives on margin is fatal.",
               "bias_tag": "Chasing / holding bias"
             }
           ]
@@ -792,7 +792,7 @@
           "Keep full margin"
         ],
         "correct_index": 1,
-        "explanation": "VIX above 40 signals extreme stress, not a guaranteed bottom (equities fell another ~40%+ after Oct 2008's VIX>40); evaluate only in small pre-planned tranches with strict risk caps."
+        "explanation": "VIX above 40 signals extreme stress, not a guaranteed bottom (S&P 500 fell roughly 39% more from late Sep 2008 to Mar 2009 after VIX crossed 40); evaluate only in small pre-planned tranches with strict risk caps."
       },
       {
         "id": "m08_l04_q3",
@@ -818,7 +818,7 @@
       {
         "id": "m08_l04_fc2",
         "front": "VIX spikes past 30 or 40 in backwardation. Should you buy aggressively?",
-        "back_answer": "No. Equities fell nearly 50% more after Oct 2008's VIX > 40. Hold the 20%-35% defensive band and treat 35/38/40 as observational only.",
+        "back_answer": "No. S&P 500 fell roughly 40% more (~39%, Sep 2008 to Mar 2009) after VIX crossed 40. Hold the 20%-35% defensive band and treat 35/38/40 as observational only.",
         "back_mnemonic": "Defend above VIX 30; rebuild after 5 days below 28",
         "back_action": "Defend first; rebuild only after 5 straight days below 28"
       },
